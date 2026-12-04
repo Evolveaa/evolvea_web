@@ -1,35 +1,52 @@
 import { getTranslations } from "next-intl/server";
-import AppShell from "@/components/app/AppShell";
-import { requireRole } from "@/lib/data/user";
+import { AppNav, dsViewport } from "@/components/ds";
+import DsRoot from "@/components/ds/DsRoot";
+import TherapistAside from "@/components/therapist/TherapistAside";
 import { getUnreadCount } from "@/lib/data/unread";
+import { requireRole } from "@/lib/data/user";
+import "@/styles/ds/screens/therapist.css";
 
-export default async function TherapistLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export const viewport = dsViewport;
+
+/**
+ * Therapist portal frame (REDESIGN §5, DESIGN-WEB §5.3): DS root + the shared
+ * navigation (phone tab bar · tablet top bar · desktop rail, content max 1120).
+ * Tabs: Rodiny, Knižnica, Pozvánky, Provízie. The rail footer holds identity,
+ * language/appearance and sign-out.
+ */
+export default async function TherapistLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const profile = await requireRole("therapist");
-  const t = await getTranslations("shell");
-  const unread = await getUnreadCount(profile.id);
+  const [t, te, tt, unread] = await Promise.all([
+    getTranslations("shell"),
+    getTranslations("ev"),
+    getTranslations("evTherapist"),
+    getUnreadCount(profile.id),
+  ]);
 
   return (
-    <AppShell
-      profile={profile}
-      home="/therapist"
-      wide
-      tabsLabel={t("navLabel")}
-      tabs={[
-        {
-          href: "/therapist",
-          label: t("tabs.families"),
-          icon: "families",
-          also: ["/therapist/families"],
-          badge: unread,
-        },
-        { href: "/therapist/library", label: t("tabs.library"), icon: "library" },
-        { href: "/therapist/invites", label: t("tabs.invites"), icon: "invites" },
-        { href: "/therapist/referrals", label: t("tabs.referrals"), icon: "referrals" },
-      ]}
-    >
-      {children}
-    </AppShell>
+    <DsRoot>
+      <AppNav
+        width="wide"
+        homeHref="/therapist"
+        brandSub={tt("nav.brandSub")}
+        navLabel={t("navLabel")}
+        tabs={[
+          {
+            href: "/therapist",
+            label: t("tabs.families"),
+            icon: "users",
+            activeFor: ["/therapist/families"],
+            badge: unread,
+            badgeLabel: te("nav.unread", { n: unread }),
+          },
+          { href: "/therapist/library", label: t("tabs.library"), icon: "library" },
+          { href: "/therapist/invites", label: t("tabs.invites"), icon: "mail" },
+          { href: "/therapist/referrals", label: t("tabs.referrals"), icon: "coin" },
+        ]}
+        aside={<TherapistAside name={profile.full_name} role={tt("nav.role")} />}
+      >
+        {children}
+      </AppNav>
+    </DsRoot>
   );
 }

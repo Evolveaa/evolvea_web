@@ -1,117 +1,76 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import {
-  FOCUS_CATEGORIES,
-  AGE_BANDS,
-  type FocusKey,
-  type AgeBandKey,
-} from "@/lib/exercises/categories";
-import Glyph from "@/components/player/Glyph";
+import { FOCUS_CATEGORIES, type FocusKey } from "@/lib/exercises/categories";
+import { FILTER_AGES } from "@/lib/therapist/library";
+import PillSelect from "./PillSelect";
 
-const activeAllStyle = {
-  background: "var(--accent-soft)",
-  color: "var(--accent-ink)",
-  borderColor: "transparent",
-};
-
-/** Inline styles win over `.chip[aria-pressed]` in every theme, so the per-
- *  category hue always shows without fighting CSS specificity. */
-function hueStyle(hue: string) {
-  return {
-    background: `var(--hue-${hue})`,
-    color: `var(--hue-${hue}-ink)`,
-    borderColor: "transparent" as const,
-  };
-}
+/** "all", a purpose category or the conversation group. */
+export type FocusFilter = FocusKey | "conversation" | "all";
+/** a specific age or every age */
+export type AgeFilter = number | "all";
 
 /**
- * The two purpose/age chip rows, shared by the library and the plan builder so
- * both screens stay in lockstep. Controlled by the parent.
+ * The filter pills of the library and of the plan builder (kept in one place
+ * so both screens stay in lockstep): Oblasť · Vek · (Úroveň). Controlled by the parent.
  */
 export default function CategoryFilter({
   focus,
   setFocus,
-  ageBand,
-  setAgeBand,
-  showAge = true,
+  age,
+  setAge,
+  difficulty,
+  setDifficulty,
+  withConversation = true,
 }: {
-  focus: FocusKey | "all";
-  setFocus: (f: FocusKey | "all") => void;
-  ageBand: AgeBandKey | "all";
-  setAgeBand: (a: AgeBandKey | "all") => void;
-  showAge?: boolean;
+  focus: FocusFilter;
+  setFocus: (f: FocusFilter) => void;
+  age: AgeFilter;
+  setAge: (a: AgeFilter) => void;
+  /** 0 = any; omit both props to hide the level pill */
+  difficulty?: number;
+  setDifficulty?: (d: number) => void;
+  withConversation?: boolean;
 }) {
   const t = useTranslations("therapist.library");
+  const tt = useTranslations("evTherapist.filters");
   const tcat = useTranslations("categories");
-  const tc = useTranslations("common");
+  const te = useTranslations("ev");
 
   return (
-    <>
-      <div className="lib-filter-row" role="group" aria-label={t("focusLabel")}>
-        <span className="lib-filter-label" aria-hidden="true">
-          {t("focusLabel")}
-        </span>
-        <button
-          type="button"
-          className="chip"
-          aria-pressed={focus === "all"}
-          style={focus === "all" ? activeAllStyle : undefined}
-          onClick={() => setFocus("all")}
-        >
-          {t("all")}
-        </button>
-        {FOCUS_CATEGORIES.map((c) => {
-          const active = focus === c.key;
-          return (
-            <button
-              key={c.key}
-              type="button"
-              className="chip"
-              aria-pressed={active}
-              style={active ? hueStyle(c.hue) : undefined}
-              onClick={() => setFocus(active ? "all" : c.key)}
-            >
-              <span className="chip-glyph" aria-hidden="true">
-                <Glyph emoji={c.emoji} size={20} />
-              </span>{" "}
-              {tcat(c.key)}
-            </button>
-          );
-        })}
-      </div>
-
-      {showAge && (
-        <div className="lib-filter-row" role="group" aria-label={t("ageLabel")}>
-          <span className="lib-filter-label" aria-hidden="true">
-            {t("ageLabel")}
-          </span>
-          <button
-            type="button"
-            className="chip"
-            aria-pressed={ageBand === "all"}
-            style={ageBand === "all" ? activeAllStyle : undefined}
-            onClick={() => setAgeBand("all")}
-          >
-            {t("allAges")}
-          </button>
-          {AGE_BANDS.map((b) => {
-            const active = ageBand === b.key;
-            return (
-              <button
-                key={b.key}
-                type="button"
-                className="chip"
-                aria-pressed={active}
-                style={active ? hueStyle("sky") : undefined}
-                onClick={() => setAgeBand(active ? "all" : b.key)}
-              >
-                {tcat(b.key)} · {tc("ageRange", { min: b.min, max: b.max })}
-              </button>
-            );
-          })}
-        </div>
+    <div className="tp-filters" role="group" aria-label={tt("label")}>
+      <PillSelect label={tt("area")} value={focus} active={focus !== "all"} onChange={(v) => setFocus(v as FocusFilter)}>
+        <option value="all">{tt("allAreas")}</option>
+        {withConversation && <option value="conversation">{tt("conversation")}</option>}
+        {FOCUS_CATEGORIES.map((c) => (
+          <option key={c.key} value={c.key}>
+            {tcat(c.key)}
+          </option>
+        ))}
+      </PillSelect>
+      <PillSelect
+        label={tt("age")}
+        value={String(age)}
+        active={age !== "all"}
+        onChange={(v) => setAge(v === "all" ? "all" : Number(v))}
+      >
+        <option value="all">{t("allAges")}</option>
+        {FILTER_AGES.map((a) => (
+          <option key={a} value={a}>
+            {te("count.years", { n: a })}
+          </option>
+        ))}
+      </PillSelect>
+      {difficulty !== undefined && setDifficulty && (
+        <PillSelect label={tt("level")} value={String(difficulty)} active={difficulty !== 0} onChange={(v) => setDifficulty(Number(v))}>
+          <option value="0">{tt("anyLevel")}</option>
+          {[1, 2, 3].map((d) => (
+            <option key={d} value={d}>
+              {tt("levelN", { n: d })}
+            </option>
+          ))}
+        </PillSelect>
       )}
-    </>
+    </div>
   );
 }

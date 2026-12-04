@@ -1,48 +1,38 @@
 "use client";
 
-// Catastrophic errors that break the root layout render here — so it must ship
-// its own <html>/<body> and cannot rely on the i18n provider. Kept minimal.
+import "@/styles/ds/screens/state.css";
+import { useSyncExternalStore } from "react";
+
+// Catastrophic errors that break the root layout render here, so this screen
+// ships its own <html>/<body> and cannot use next-intl, fonts or DS tokens. It
+// mirrors the calm DS empty state with literal values (styles/ds/screens/state.css)
+// and follows the system theme. The language comes from the NEXT_LOCALE cookie.
+const TEXT = {
+  sk: { title: "Niečo sa nepodarilo", body: "Prepáčte, aplikáciu sa nepodarilo načítať. Skúste to prosím znova.", retry: "Skúsiť znova" },
+  en: { title: "Something went wrong", body: "Sorry, the app could not be loaded. Please try again.", retry: "Try again" },
+  de: { title: "Etwas ist schiefgelaufen", body: "Entschuldigung, die App konnte nicht geladen werden. Bitte versuchen Sie es noch einmal.", retry: "Erneut versuchen" },
+} as const;
+type Lang = keyof typeof TEXT;
+
+function readLang(): Lang {
+  const m = /(?:^|;\s*)NEXT_LOCALE=(sk|en|de)(?:;|$)/.exec(document.cookie);
+  return (m?.[1] as Lang | undefined) ?? "sk";
+}
+const subscribe = () => () => {};
+
 export default function GlobalError({ reset }: { error: Error; reset: () => void }) {
+  const lang = useSyncExternalStore(subscribe, readLang, () => "sk" as Lang);
+  const t = TEXT[lang];
   return (
-    <html lang="sk">
-      <body
-        style={{
-          margin: 0,
-          minHeight: "100dvh",
-          display: "grid",
-          placeItems: "center",
-          fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-          background: "#f4f2ec",
-          color: "#161f33",
-          padding: "2rem",
-          textAlign: "center",
-        }}
-      >
-        <div style={{ maxWidth: "28rem" }}>
-          <div style={{ fontSize: "2.2rem", marginBottom: "0.8rem" }}>🌧️</div>
-          <h1 style={{ fontSize: "1.5rem", margin: "0 0 0.5rem", letterSpacing: "-0.03em" }}>
-            Niečo sa pokazilo
-          </h1>
-          <p style={{ color: "#5a6475", lineHeight: 1.55, margin: "0 0 1.4rem" }}>
-            Prepáčte, aplikáciu sa nepodarilo načítať. Skúste to prosím znova.
-          </p>
-          <button
-            type="button"
-            onClick={() => reset()}
-            style={{
-              background: "#161f33",
-              color: "#fff",
-              border: "none",
-              borderRadius: 999,
-              padding: "0.75rem 1.5rem",
-              fontSize: "0.95rem",
-              fontWeight: 600,
-              cursor: "pointer",
-            }}
-          >
-            Skúsiť znova
+    <html lang={lang}>
+      <body className="sv-ge">
+        <main className="sv-ge__box">
+          <h1 className="sv-ge__title">{t.title}</h1>
+          <p className="sv-ge__body">{t.body}</p>
+          <button type="button" className="sv-ge__button" onClick={() => reset()}>
+            {t.retry}
           </button>
-        </div>
+        </main>
       </body>
     </html>
   );

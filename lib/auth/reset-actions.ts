@@ -44,7 +44,7 @@ export async function requestPasswordResetAction(
     if (error.status === 429) return { error: "rate_limit", values: { email } };
     return { error: "unknown", values: { email } };
   }
-  return { sent: true };
+  return { sent: true, values: { email } };
 }
 
 export async function updatePasswordAction(

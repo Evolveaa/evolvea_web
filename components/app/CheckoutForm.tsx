@@ -1,108 +1,87 @@
 "use client";
 
-import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { BottomDock, Button, EmptyState, FieldError, Note, TextField } from "@/components/ds";
 import { activateSubscriptionAction, type CheckoutState } from "@/lib/parent/actions";
 
 /**
- * Mock payment gateway. Clearly labelled as a test: fields are decorative,
- * no card data leaves the browser, nothing is charged.
+ * Mock payment gateway (DESIGN-WEB §3.7, mockup k). Clearly labelled as a test:
+ * the card fields are decorative (read-only, never submitted), nothing is
+ * charged; the action only flips the subscription to `active`. `children` is
+ * the server-rendered header and plan summary above the fields.
  */
-export default function CheckoutForm({ childId }: { childId: string }) {
-  const t = useTranslations("billing");
-  const [state, action, pending] = useActionState<CheckoutState, FormData>(
-    activateSubscriptionAction,
-    null,
-  );
+export default function CheckoutForm({
+  childId,
+  active,
+  back,
+  children,
+}: {
+  childId: string;
+  /** the subscription is already active (no form) */
+  active: boolean;
+  /** back link shown above the done states */
+  back: ReactNode;
+  children: ReactNode;
+}) {
+  const t = useTranslations("evParent.checkout");
+  const [state, action, pending] = useActionState<CheckoutState, FormData>(activateSubscriptionAction, null);
 
-  if (state?.ok) {
+  // after a successful payment the server re-renders this page as "active"; the
+  // component stays mounted, so the success message wins over "already active"
+  if (state?.ok || active) {
     return (
-      <div className="card" role="status" style={{ textAlign: "center" }}>
-        <span style={{ fontSize: "2.4rem" }} aria-hidden="true">
-          🎉
-        </span>
-        <h2 className="card-title" style={{ marginTop: "0.5rem" }}>
-          {t("successTitle")}
-        </h2>
-        <p className="card-sub" style={{ marginBottom: "1.1rem" }}>
-          {t("successLead")}
-        </p>
-        <Link href="/app" className="btn btn-primary">
-          {t("successCta")}
-        </Link>
+      <div className="l-screen pay-done" role={state?.ok ? "status" : undefined}>
+        <div className="l-column pay__main">{back}</div>
+        <EmptyState
+          icon="check-circle"
+          level={1}
+          title={state?.ok ? t("successTitle") : t("activeTitle")}
+          body={state?.ok ? t("successBody") : t("activeBody")}
+          action={{ label: t("toExercises"), href: "/app" }}
+        />
       </div>
     );
   }
 
   return (
-    <form action={action} className="card">
+    <form action={action} className="l-screen pay">
       <input type="hidden" name="child_id" value={childId} />
-
-      <p
-        id="pay-test-note"
-        className="form-success"
-        style={{ background: "var(--warn-soft)", color: "var(--warn-ink)", borderColor: "var(--warn-line)" }}
-      >
-        🧪 {t("testNote")}
-      </p>
-
-      {state?.error && (
-        <p className="form-error" role="alert">
-          {t("payError")}
-        </p>
-      )}
-
-      <div className="field">
-        <label className="label" htmlFor="cc-number">
-          {t("cardNumber")}
-        </label>
-        <input
-          className="input"
-          id="cc-number"
-          inputMode="numeric"
-          autoComplete="off"
-          readOnly
-          aria-describedby="pay-test-note"
-          defaultValue="4242 4242 4242 4242"
-          style={{ fontVariantNumeric: "tabular-nums", letterSpacing: "0.08em" }}
-        />
-      </div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.8rem" }}>
-        <div className="field">
-          <label className="label" htmlFor="cc-exp">
-            {t("cardExpiry")}
-          </label>
-          <input
-            className="input"
+      <div className="l-column pay__main">
+        {children}
+        <Note icon="info" className="pay-test" id="pay-test-note">
+          {t("testNote")}
+        </Note>
+        <div className="pay-fields">
+          <TextField
+            label={t("cardNumber")}
+            id="cc-number"
+            inputMode="numeric"
+            autoComplete="off"
+            readOnly
+            defaultValue="4242 4242 4242 4242"
+            aria-describedby="pay-test-note"
+            className="pay-input"
+          />
+          <TextField
+            label={t("cardExpiry")}
             id="cc-exp"
             autoComplete="off"
             readOnly
+            defaultValue="12 / 29"
             aria-describedby="pay-test-note"
-            defaultValue="12/29"
+            className="pay-input"
+            fieldClassName="pay-half"
           />
         </div>
-        <div className="field">
-          <label className="label" htmlFor="cc-cvc">
-            CVC
-          </label>
-          <input
-            className="input"
-            id="cc-cvc"
-            autoComplete="off"
-            readOnly
-            aria-describedby="pay-test-note"
-            defaultValue="123"
-          />
-        </div>
+        {state?.error && <FieldError className="pay-error">{t("payError")}</FieldError>}
       </div>
-
-      <button type="submit" className="btn btn-primary btn-block" disabled={pending}>
-        {pending ? t("paying") : t("payCta")}
-      </button>
-      <p className="form-hint" style={{ textAlign: "center", marginTop: "0.6rem" }}>
-        {t("cancelAnytime")}
-      </p>
+      <BottomDock>
+        <Button type="submit" busy={pending}>
+          {pending ? t("paying") : t("pay")}
+        </Button>
+        <p className="t-foot t-soft t-center pay-cancel">{t("cancelAnytime")}</p>
+      </BottomDock>
     </form>
   );
 }

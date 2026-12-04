@@ -1,24 +1,21 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { useTranslations } from "next-intl";
+import { Button, EmptyState, IconButton, SectionHeader, Segmented, Switch, Tag, TextField } from "@/components/ds";
+import CategoryFilter, { type AgeFilter, type FocusFilter } from "@/components/exercises/CategoryFilter";
+import { CellTitle, DataTable, type TableColumn, type TableRow } from "@/components/therapist/DataTable";
+import type { Area } from "@/lib/conversation/types";
 import { duplicateExerciseAction, toggleExerciseActiveAction } from "@/lib/therapist/actions";
-import { DomainTile } from "@/components/icons";
-import CategoryFilter from "@/components/exercises/CategoryFilter";
 import { DOMAINS, type ExerciseDomain, type ExerciseModality } from "@/lib/exercises/types";
-import { focusOf, inAgeBand, type FocusKey, type AgeBandKey } from "@/lib/exercises/categories";
+import { focusOf } from "@/lib/exercises/categories";
+import { fitsAge } from "@/lib/therapist/conversation";
 
-/** Submit s pending stavom — dvojklik inak spustí server action dvakrát
- *  (duplikát cvičenia v knižnici). */
-function PendingSubmit({ className, children }: { className: string; children: React.ReactNode }) {
+/** Submit with a pending state — a double click would otherwise run the server action twice. */
+function DuplicateButton({ label }: { label: string }) {
   const { pending } = useFormStatus();
-  return (
-    <button type="submit" className={className} disabled={pending}>
-      {children}
-    </button>
-  );
+  return <IconButton type="submit" icon="copy" label={label} look="plain" iconSize={20} aria-busy={pending || undefined} disabled={pending} />;
 }
 
 export interface LibraryRow {
@@ -34,178 +31,238 @@ export interface LibraryRow {
   is_builtin: boolean;
   is_active: boolean;
   mine: boolean;
+  /** "conversation" for the 20 parent–child conversation exercises */
+  kind: "conversation" | "exercise";
+  area: Area | null;
+  /** questions (conversation) or tasks (other types); 0 = unknown */
+  count: number;
 }
 
-const MODALITY_ICON: Record<ExerciseModality, string> = {
-  interactive: "👆",
-  speech: "🗣️",
-  guided: "🤝",
-};
+const CONVERSATION_PREVIEW = 3;
 
 export default function LibraryBrowser({ exercises }: { exercises: LibraryRow[] }) {
   const t = useTranslations("therapist.library");
-  const tc = useTranslations("common");
+  const tt = useTranslations("evTherapist");
+  const te = useTranslations("ev");
   const td = useTranslations("domains");
 
-  const [focus, setFocus] = useState<FocusKey | "all">("all");
-  const [ageBand, setAgeBand] = useState<AgeBandKey | "all">("all");
+  const [focus, setFocus] = useState<FocusFilter>("all");
+  const [age, setAge] = useState<AgeFilter>("all");
   const [difficulty, setDifficulty] = useState(0);
   const [search, setSearch] = useState("");
   const [onlyMine, setOnlyMine] = useState(false);
-  const [view, setView] = useState<"grid" | "list">("grid");
+  const [view, setView] = useState<"list" | "grid">("list");
+  const [allConversations, setAllConversations] = useState(false);
+
+  const areaOf = (e: LibraryRow) => (e.area ? te(`area.${e.area}.name`) : td(e.domain));
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return exercises.filter(
       (e) =>
-        (focus === "all" || focusOf(e.domain) === focus) &&
-        (ageBand === "all" || inAgeBand(ageBand, e.age_min, e.age_max)) &&
+        (focus === "all" || (focus === "conversation" ? e.kind === "conversation" : e.kind !== "conversation" && focusOf(e.domain) === focus)) &&
+        (age === "all" || fitsAge(age, e.age_min, e.age_max)) &&
         (difficulty === 0 || e.difficulty === difficulty) &&
         (!onlyMine || e.mine) &&
         (q === "" ||
           e.title.toLowerCase().includes(q) ||
           e.summary.toLowerCase().includes(q) ||
-          td(e.domain).toLowerCase().includes(q)),
+          td(e.domain).toLowerCase().includes(q) ||
+          (e.area ? te(`area.${e.area}.name`).toLowerCase().includes(q) : false)),
     );
-  }, [exercises, focus, ageBand, difficulty, search, onlyMine, td]);
+  }, [exercises, focus, age, difficulty, search, onlyMine, td, te]);
+
+  const conversationAll = exercises.filter((e) => e.kind === "conversation");
+  const conversation = filtered.filter((e) => e.kind === "conversation");
+  const filtersOn = focus !== "all" || age !== "all" || difficulty !== 0 || onlyMine || search.trim() !== "";
 
   function clearFilters() {
     setFocus("all");
-    setAgeBand("all");
+    setAge("all");
     setDifficulty(0);
     setSearch("");
     setOnlyMine(false);
   }
 
+  const columns = (countLabel: string): TableColumn[] => [
+    { key: "title", label: tt("library.colExercise"), width: "minmax(0, 2.6fr)" },
+    { key: "area", label: tt("library.colArea"), width: "minmax(0, 1.5fr)", narrow: "meta" },
+    { key: "age", label: tt("library.colAge"), width: "64px", narrow: "meta" },
+    { key: "level", label: tt("library.colLevel"), width: "64px", narrow: "hide" },
+    { key: "count", label: countLabel, width: "72px", narrow: "hide" },
+    { key: "min", label: tt("library.colMin"), width: "52px", align: "end", narrow: "meta" },
+    { key: "actions", label: <span className="visually-hidden">{tt("library.colActions")}</span>, width: "minmax(210px, 1.3fr)", narrow: "hide" },
+  ];
+
+  function actions(e: LibraryRow) {
+    return (
+      <span className="tp-actions">
+        <Button href={`/therapist/preview/${e.id}`} variant="secondary" size="xs" block={false}>
+          {t("preview")}
+        </Button>
+        {e.kind !== "conversation" && (
+          <form action={duplicateExerciseAction}>
+            <input type="hidden" name="exercise_id" value={e.id} />
+            <DuplicateButton label={`${t("duplicate")}: ${e.title}`} />
+          </form>
+        )}
+        {e.mine && (
+          <>
+            <Button href={`/therapist/library/${e.id}`} variant="secondary" size="xs" block={false}>
+              {t("edit")}
+            </Button>
+            <form action={toggleExerciseActiveAction} className="tp-toggle">
+              <input type="hidden" name="exercise_id" value={e.id} />
+              <input type="hidden" name="active" value={String(!e.is_active)} />
+              <Switch
+                checked={e.is_active}
+                label={`${e.is_active ? t("deactivate") : t("activate")}: ${e.title}`}
+                onChange={(ev) => ev.currentTarget.form?.requestSubmit()}
+              />
+            </form>
+          </>
+        )}
+      </span>
+    );
+  }
+
+  const titleCell = (e: LibraryRow) => (
+    <CellTitle
+      title={
+        <>
+          {e.title}
+          {e.kind === "conversation" && <Tag className="tp-tag">{tt("library.tagConversation")}</Tag>}
+          {e.mine && <Tag className="tp-tag">{t("mine")}</Tag>}
+          {!e.is_active && <Tag className="tp-tag">{t("inactive")}</Tag>}
+        </>
+      }
+      meta={e.summary}
+    />
+  );
+
+  const toRow = (e: LibraryRow): TableRow => ({
+    key: e.id,
+    cells: {
+      title: titleCell(e),
+      area: <span className="tp-soft">{areaOf(e)}</span>,
+      age: <span className="ds-num">{e.age_min}–{e.age_max}</span>,
+      level: <span className="ds-num">{e.difficulty}</span>,
+      count: <span className="ds-num">{e.count > 0 ? e.count : "—"}</span>,
+      min: <span className="ds-num">{e.duration_minutes}</span>,
+      actions: actions(e),
+    },
+  });
+
+  const group = (key: string, title: string, rows: LibraryRow[], countLabel: string, aside: string, footer?: React.ReactNode) => (
+    <section key={key} aria-labelledby={`lib-${key}`}>
+      <SectionHeader id={`lib-${key}`} title={title} aside={<span className="t-foot t-soft">{aside}</span>} />
+      {view === "list" ? (
+        <DataTable labelledBy={`lib-${key}`} columns={columns(countLabel)} rows={rows.map(toRow)} footer={footer} />
+      ) : (
+        <>
+          <ul className="tp-grid">
+            {rows.map((e) => (
+              <li key={e.id} className="note tp-card">
+                <p className="tp-card__title">
+                  {e.title}
+                  {e.kind === "conversation" && <Tag className="tp-tag">{tt("library.tagConversation")}</Tag>}
+                  {e.mine && <Tag className="tp-tag">{t("mine")}</Tag>}
+                  {!e.is_active && <Tag className="tp-tag">{t("inactive")}</Tag>}
+                </p>
+                <p className="tp-card__meta t-foot t-soft">
+                  {areaOf(e)} · {te("exercise.ages", { min: e.age_min, max: e.age_max })} · {tt("library.levelN", { n: e.difficulty })} ·{" "}
+                  {te("common.minutes", { n: e.duration_minutes })}
+                </p>
+                <p className="tp-card__summary t-callout">{e.summary}</p>
+                {actions(e)}
+              </li>
+            ))}
+          </ul>
+          {footer && <div className="tp-grid-foot">{footer}</div>}
+        </>
+      )}
+    </section>
+  );
+
+  const conversationShown = allConversations ? conversation : conversation.slice(0, CONVERSATION_PREVIEW);
+  const conversationAside =
+    age !== "all" || filtersOn
+      ? age !== "all"
+        ? tt("library.conversationOfAge", { shown: conversation.length, total: conversationAll.length, age })
+        : tt("library.conversationOf", { shown: conversation.length, total: conversationAll.length })
+      : tt("library.conversationCount", { n: conversationAll.length });
+
   return (
     <>
-      <CategoryFilter focus={focus} setFocus={setFocus} ageBand={ageBand} setAgeBand={setAgeBand} />
-
-      <div style={{ display: "flex", gap: "0.7rem", flexWrap: "wrap", alignItems: "center", marginBottom: "1rem", marginTop: "0.9rem" }}>
-        <input
-          className="input"
-          type="search"
-          placeholder={t("search")}
-          aria-label={t("search")}
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          style={{ maxWidth: 280, minHeight: 42 }}
-        />
-        <select
-          className="select"
-          aria-label={t("difficulty")}
-          value={difficulty}
-          onChange={(e) => setDifficulty(Number(e.target.value))}
-          style={{ width: "auto", minHeight: 42 }}
-        >
-          <option value={0}>{t("anyDifficulty")}</option>
-          <option value={1}>★</option>
-          <option value={2}>★★</option>
-          <option value={3}>★★★</option>
-        </select>
-        <label style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", fontSize: "0.86rem", color: "var(--ink-soft)", cursor: "pointer" }}>
-          <input
-            type="checkbox"
-            checked={onlyMine}
-            onChange={(e) => setOnlyMine(e.target.checked)}
-            style={{ width: 16, height: 16, accentColor: "var(--accent-ink)" }}
+      <div className="tp-toolbar">
+        <div className="tp-toolbar__search">
+          <TextField
+            label={t("search")}
+            hideLabel
+            size="sm"
+            icon="search"
+            type="search"
+            placeholder={t("search")}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
           />
-          {t("onlyMine")}
+        </div>
+        <CategoryFilter
+          focus={focus}
+          setFocus={setFocus}
+          age={age}
+          setAge={setAge}
+          difficulty={difficulty}
+          setDifficulty={setDifficulty}
+          withConversation={conversationAll.length > 0}
+        />
+        <label className="tp-switch-label">
+          <Switch checked={onlyMine} onChange={(e) => setOnlyMine(e.target.checked)} />
+          <span>{t("onlyMine")}</span>
         </label>
-        <span className="card-sub" style={{ marginLeft: "auto" }}>
-          {t("count", { count: filtered.length })}
-        </span>
-        <span className="seg" role="group" aria-label={t("viewLabel")}>
-          <button
-            type="button"
-            aria-pressed={view === "grid"}
-            aria-label={t("viewGrid")}
-            onClick={() => setView("grid")}
-          >
-            ▦
-          </button>
-          <button
-            type="button"
-            aria-pressed={view === "list"}
-            aria-label={t("viewList")}
-            onClick={() => setView("list")}
-          >
-            ☰
-          </button>
-        </span>
+        <Segmented
+          name="lib-view"
+          label={t("viewLabel")}
+          value={view}
+          onChange={setView}
+          options={[
+            { value: "list", label: t("viewList") },
+            { value: "grid", label: t("viewGrid") },
+          ]}
+          className="tp-toolbar__view"
+        />
       </div>
+      <p className="visually-hidden" role="status" aria-live="polite">
+        {t("count", { count: filtered.length })}
+      </p>
 
       {filtered.length === 0 ? (
-        <div className="empty">
-          <span className="empty-emoji" aria-hidden="true">
-            🔍
-          </span>
-          <p>{t("noResults")}</p>
-          <button type="button" className="btn btn-sm btn-outline" onClick={clearFilters}>
-            {t("clearFilters")}
-          </button>
-        </div>
+        <EmptyState
+          icon="search"
+          title={t("noResults")}
+          action={filtersOn ? { label: t("clearFilters"), onClick: clearFilters } : undefined}
+        />
       ) : (
-        DOMAINS.map((domain) => {
-          const group = filtered.filter((e) => e.domain === domain);
-          if (group.length === 0) return null;
-          return (
-            <section key={domain} className="lib-group">
-              <h2 className="lib-group-head">
-                <DomainTile domain={domain} size={26} />
-                <span>{td(domain)}</span>
-                <span className="lib-group-count">{group.length}</span>
-              </h2>
-              <ul className={view === "grid" ? "lib-grid" : "lib-grid lib-list"}>
-                {group.map((e) => (
-                  <li key={e.id} className="lib-card" data-inactive={e.is_active ? undefined : ""}>
-                    <div className="lib-card-head">
-                      <DomainTile domain={e.domain} size={40} />
-                      <span className="lib-card-id">
-                        <span className="lib-card-title">
-                          {e.title}
-                          {e.mine && <span className="chip lib-flag">{t("mine")}</span>}
-                          {!e.is_active && <span className="chip lib-flag">{t("inactive")}</span>}
-                        </span>
-                        <span className="lib-card-meta">
-                          {MODALITY_ICON[e.modality]} {"★".repeat(e.difficulty)} ·{" "}
-                          {tc("ageRange", { min: e.age_min, max: e.age_max })} ·{" "}
-                          {tc("minutes", { count: e.duration_minutes })}
-                        </span>
-                      </span>
-                    </div>
-                    <p className="lib-card-summary">{e.summary}</p>
-                    <div className="lib-card-actions">
-                      <Link href={`/therapist/preview/${e.id}`} className="btn btn-sm btn-outline">
-                        {t("preview")}
-                      </Link>
-                      <form action={duplicateExerciseAction}>
-                        <input type="hidden" name="exercise_id" value={e.id} />
-                        <PendingSubmit className="btn btn-sm btn-outline">
-                          {t("duplicate")}
-                        </PendingSubmit>
-                      </form>
-                      {e.mine && (
-                        <>
-                          <Link href={`/therapist/library/${e.id}`} className="btn btn-sm btn-outline">
-                            {t("edit")}
-                          </Link>
-                          <form action={toggleExerciseActiveAction}>
-                            <input type="hidden" name="exercise_id" value={e.id} />
-                            <input type="hidden" name="active" value={String(!e.is_active)} />
-                            <PendingSubmit className="btn btn-sm btn-danger-ghost">
-                              {e.is_active ? t("deactivate") : t("activate")}
-                            </PendingSubmit>
-                          </form>
-                        </>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })
+        <>
+          {conversation.length > 0 &&
+            group(
+              "conversation",
+              tt("library.conversationTitle"),
+              conversationShown,
+              tt("library.colQuestions"),
+              conversationAside,
+              conversation.length > CONVERSATION_PREVIEW ? (
+                <button type="button" className="tp-link" aria-expanded={allConversations} onClick={() => setAllConversations((v) => !v)}>
+                  {allConversations ? tt("library.showFewer") : tt("library.showAllConversations", { n: conversation.length })}
+                </button>
+              ) : undefined,
+            )}
+          {DOMAINS.map((domain) => {
+            const rows = filtered.filter((e) => e.kind !== "conversation" && e.domain === domain);
+            if (rows.length === 0) return null;
+            return group(domain, td(domain), rows, tt("library.colTasks"), t("count", { count: rows.length }));
+          })}
+        </>
       )}
     </>
   );

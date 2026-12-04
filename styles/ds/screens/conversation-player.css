@@ -1,0 +1,924 @@
+/* ==========================================================================
+   Conversation player (P3) — DESIGN.md §8.4, §6.14–6.23 (final-mockup #d–#h, #j).
+   Port of evolvea_app/src/styles/screens/player.css: every `player-` class is
+   `cvp-` here (legacy app.css owns `.player-wrap`, REDESIGN §4.3). Nested in
+   :where(.ev) like every DS rule. Owned by components/conversation/*.
+   ========================================================================== */
+
+/* keyframes cannot be nested; `ev-` prefix keeps them apart from legacy names */
+@keyframes ev-cvp-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+:where(.ev) {
+  .cvp {
+    background: var(--bg);
+    overscroll-behavior-y: none;
+  }
+
+  /* ---------------------------------------------------------------- frame */
+  .cvp-body {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    padding-top: 22px;
+    padding-bottom: 28px;
+  }
+  .cvp--question .cvp-body {
+    padding-top: 20px;
+  }
+  .cvp--question .cvp-body--choose {
+    padding-top: 26px;
+    padding-bottom: calc(16px + var(--safe-bottom));
+  }
+
+  /* one step = one keyed block; a ≤150ms fade is the only motion between steps */
+  .cvp-step {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    animation: ev-cvp-fade 150ms linear;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cvp-step {
+      animation: none !important;
+    }
+  }
+
+  /* step heading: overline + spoken title in one <h1> (focus target on every step) */
+  .cvp-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    font: inherit;
+  }
+  .cvp-heading:focus {
+    outline: none;
+  }
+  .cvp-over {
+    display: block;
+  }
+  .cvp-title {
+    display: block;
+    color: var(--text);
+  }
+  .cvp-read-title {
+    display: block;
+    margin-top: -2px;
+  }
+
+  /* ---------------------------------------------------------------- reading text (intro, story) */
+  .cvp-read {
+    margin-top: 10px;
+  }
+  .cvp-read-title + * {
+    margin-top: 14px;
+  }
+  .cvp-heading:has(.cvp-read-title) + .cvp-read {
+    margin-top: 14px;
+  }
+
+  .cvp-rich__line {
+    display: block;
+  }
+  .cvp-rich__h {
+    font-weight: 600;
+  }
+  .cvp-rich__list {
+    padding-left: 1.15em;
+  }
+  .cvp-rich__list--ul {
+    list-style: disc;
+  }
+  .cvp-rich__list--ol {
+    list-style: decimal;
+  }
+  .cvp-rich__list li + li {
+    margin-top: 4px;
+  }
+  .t-read .cvp-rich__list,
+  .t-read .cvp-rich__h {
+    margin-top: 15px;
+  }
+  .t-read > :first-child {
+    margin-top: 0;
+  }
+  .t-read .cvp-rich__list li + li {
+    margin-top: 6px;
+  }
+  /* the paragraph after a list keeps the paragraph gap (10 inside the parent note) */
+  .cvp-rich :is(ul, ol) + p {
+    margin-top: 15px;
+  }
+  .cvp-parent :is(ul, ol) + p {
+    margin-top: 10px;
+  }
+  /* a "Stopy:" subhead sits close to the list it introduces */
+  .t-read .cvp-rich__h + :is(ul, ol, p) {
+    margin-top: 6px;
+  }
+
+  /* parent-only instructions / word lists (Inter, inside a note) */
+  .cvp-heading + .note {
+    margin-top: 18px;
+  }
+  .cvp-parent > * + * {
+    margin-top: 12px;
+  }
+  .cvp-parent .cvp-rich__h {
+    margin-top: 20px;
+    font-size: var(--fs-foot);
+    line-height: var(--lh-foot);
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: var(--text);
+  }
+  .cvp-parent > .cvp-rich__h:first-child {
+    margin-top: 0;
+  }
+  .cvp-parent .cvp-rich__h + * {
+    margin-top: 6px;
+  }
+  .cvp-rich__label {
+    font-weight: 600;
+  }
+
+  /* ---------------------------------------------------------------- pictures (§6.22) */
+  .cvp-pics {
+    margin-top: 14px;
+  }
+  .cvp-pics__scroller {
+    /* never taller than the space between the bars (landscape phones, short windows) */
+    max-width: min(100%, max(240px, calc((100dvh - var(--player-bar-h) - var(--dock-h) - 150px) * 4 / 3)));
+    margin-inline: auto;
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-radius: var(--r-choice);
+  }
+  .cvp-pics__scroller::-webkit-scrollbar {
+    display: none;
+  }
+  .cvp-pics__scroller:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .cvp-pics__panel {
+    position: relative;
+    flex: 0 0 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--r-choice);
+    background: var(--raised);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    cursor: zoom-in;
+  }
+  .cvp-pics__panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--line);
+    pointer-events: none;
+  }
+  .cvp-pics__panel img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .cvp-pics__panel:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .cvp-pager {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .cvp-pager__mid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .cvp-pager__dots {
+    display: flex;
+    gap: 6px;
+  }
+  .cvp-pager__dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line-strong);
+  }
+  .cvp-pager__dots i.is-on {
+    width: 18px;
+    background: var(--accent);
+  }
+  .cvp-pics__desc {
+    margin-top: 16px;
+  }
+  .cvp-pics__scroller--single + .cvp-pics__desc {
+    margin-top: 18px;
+  }
+
+  /* question steps of picture exercises: strip of 4:3 thumbnails, the one the question is about outlined */
+  .cvp-qpics {
+    margin-top: 14px;
+  }
+  .cvp-qpics__label {
+    margin-bottom: 6px;
+  }
+  .cvp-qpics__strip {
+    display: flex;
+    gap: 8px;
+    /* room for the outline / focus ring, which a scroller would clip */
+    margin: -4px -20px;
+    padding: 4px 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 20px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .cvp-qpics__strip::-webkit-scrollbar {
+    display: none;
+  }
+  .cvp-qpics__thumb {
+    flex: none;
+    display: block;
+    height: 72px;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    scroll-snap-align: start;
+    cursor: zoom-in;
+    transition: opacity var(--t-press) linear;
+  }
+  .cvp-qpics__thumb:active,
+  .cvp-qpics__one:active {
+    opacity: 0.7;
+  }
+  .cvp-qpics__frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: inherit;
+    background: var(--raised);
+  }
+  .cvp-qpics__frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--line);
+    pointer-events: none;
+  }
+  .cvp-qpics__thumb.is-current .cvp-qpics__frame::after {
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+  .cvp-qpics__thumb:not(.is-current) img {
+    opacity: 0.85;
+  }
+  .cvp-qpics__frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  /* one picture (exercises 9, 19): inline, capped so the question and choices stay in view */
+  .cvp-qpics__one {
+    display: block;
+    height: min(28dvh, calc((100dvh - var(--player-bar-h) - var(--dock-h) - 150px)));
+    min-height: 120px;
+    max-width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--r-choice);
+    cursor: zoom-in;
+    transition: opacity var(--t-press) linear;
+  }
+  .cvp-q--after .cvp-qpics {
+    margin-top: 12px;
+  }
+
+  /* "Zobraziť príbeh" / "Zobraziť zadanie": right of the overline before the choice, under the question after it */
+  /* The heading stays a real box (subgrid instead of display: contents), so it can take focus
+     on every step change; the reference button sits in the second column of the overline row. */
+  .cvp-q__head--ref {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 8px;
+  }
+  .cvp-q__head--ref .cvp-heading {
+    grid-column: 1 / -1;
+    grid-row: 1 / 3;
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+    gap: 0 8px;
+  }
+  .cvp-q__head--ref .cvp-over {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+  .cvp-q__head--ref .cvp-q__ref {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    margin: -14px -12px -14px 0;
+  }
+  .cvp-q__head--ref .cvp-q__ask {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 8px;
+  }
+  .cvp-q--after .cvp-q__ref {
+    margin: 2px 0 -6px -12px;
+  }
+  .cvp-q__refbtn.ds-btn--text {
+    gap: 6px;
+  }
+
+  /* story / instructions sheet */
+  .cvp-story {
+    padding-bottom: 8px;
+  }
+  .cvp-story__over {
+    margin: 4px 0 10px;
+  }
+
+  /* full-bleed viewer: --bg backdrop, never black */
+  .cvp-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+    background: var(--bg);
+    /* visible by default; enter with a from-only keyframe, leave via the class (usePresence keeps it mounted) */
+    animation: ev-cvp-fade 150ms linear;
+    transition: opacity 150ms linear;
+  }
+  .cvp-viewer.is-leaving {
+    animation: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cvp-viewer {
+      animation: none;
+      transition-duration: 100ms;
+    }
+  }
+  .cvp-viewer:focus {
+    outline: none;
+  }
+  .cvp-viewer__bar {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    height: var(--player-bar-h);
+    padding: 0 12px 0 8px;
+  }
+  .cvp-viewer__count {
+    text-align: center;
+  }
+  .cvp-viewer__stage {
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    padding: 8px 12px;
+    touch-action: pinch-zoom pan-x pan-y;
+  }
+  .cvp-viewer__stage img {
+    /* next/image sets width/height attributes: let the 4:3 picture keep its ratio inside the stage */
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: var(--r-choice);
+    background: var(--raised);
+  }
+  .cvp-viewer__pager {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding: 8px 0 16px;
+  }
+
+  /* ---------------------------------------------------------------- question, before choice (#f) */
+  .cvp-q {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .cvp-body--choose .cvp-q {
+    justify-content: space-between;
+  }
+  .cvp-q__ask {
+    display: block;
+  }
+  .cvp-q__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    margin-top: 16px;
+  }
+  .cvp-q__meta .tag {
+    flex: none;
+  }
+  .cvp-q__meta > .t-foot {
+    flex: 1 1 12em;
+    min-width: 0;
+  }
+  /* long questions (> 120 chars: 24/30; > 180: the compact face) so the choices start in the first viewport */
+  .cvp-q__ask--long {
+    font-size: calc(1.5rem * var(--read-scale));
+    line-height: 1.25;
+    font-variation-settings: "opsz" 32;
+  }
+  .cvp-q__bottom {
+    margin-top: 32px;
+  }
+  .cvp-q__hint {
+    margin-top: 2px;
+  }
+  .cvp-choices {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .cvp-choice {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 68px;
+    padding: 10px 16px;
+    border-radius: var(--r-choice);
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--t-press) linear, box-shadow var(--t-press) linear;
+  }
+  .cvp-choice__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .cvp-choice__label {
+    font-size: var(--fs-headline);
+    line-height: var(--lh-headline);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .cvp-choice__hint {
+    margin-top: 1px;
+    font-size: var(--fs-foot);
+    line-height: var(--lh-foot);
+    color: var(--soft);
+  }
+  .cvp-choice--strong:active {
+    background: var(--strong-tint);
+    box-shadow: inset 0 0 0 1.5px var(--strong-mark);
+  }
+  .cvp-choice--partial:active {
+    background: var(--partial-tint);
+    box-shadow: inset 0 0 0 1.5px var(--partial-mark);
+  }
+  .cvp-choice--needs:active {
+    background: var(--needs-tint);
+    box-shadow: inset 0 0 0 1.5px var(--needs-mark);
+  }
+  .cvp-choice:active .cvp-choice__hint {
+    color: var(--text);
+  }
+  @media (hover: hover) {
+    .cvp-choice:hover {
+      background: color-mix(in srgb, var(--surface) 40%, var(--fill));
+    }
+  }
+  .cvp-q__links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 8px -12px 0;
+  }
+  .cvp-q__all.ds-btn--text {
+    flex: 0 1 auto;
+    min-width: 0;
+    text-align: left;
+  }
+  .cvp-q__skip.ds-btn--text {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  /* ---------------------------------------------------------------- question, after choice (#g) */
+  .cvp-switch {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1.75fr;
+    height: 44px;
+    margin-top: 14px;
+    padding: 3px;
+    border-radius: var(--r-track);
+    background: var(--fill);
+  }
+  .cvp-switch__seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 0 6px;
+    border-radius: var(--r-thumb);
+    color: var(--soft);
+    font-size: var(--fs-foot);
+    line-height: var(--lh-foot);
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: opacity var(--t-press) linear;
+  }
+  .cvp-switch__seg span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cvp-switch__seg:not(.is-on):active {
+    opacity: 0.6;
+  }
+  .cvp-switch__seg.is-on {
+    font-weight: 600;
+    box-shadow: var(--shadow-thumb);
+  }
+  .cvp-switch__seg--strong.is-on {
+    background: var(--strong-tint);
+    color: var(--strong-ink);
+  }
+  .cvp-switch__seg--partial.is-on {
+    background: var(--partial-tint);
+    color: var(--partial-ink);
+  }
+  .cvp-switch__seg--needs.is-on {
+    background: var(--needs-tint);
+    color: var(--needs-ink);
+  }
+  .cvp-switch__seg:focus-visible {
+    outline-offset: 0;
+  }
+  /* very narrow phones (320–359): keep all three labels whole instead of ellipsising them */
+  @media (max-width: 359px) {
+    .cvp-switch {
+      grid-template-columns: 1fr 1.4fr 2.1fr;
+    }
+    .cvp-switch__seg {
+      gap: 4px;
+      padding: 0 3px;
+      font-size: 0.75rem;
+    }
+  }
+
+  .cvp-helper {
+    margin-top: 10px;
+  }
+
+  .cvp-callout {
+    margin-top: 14px;
+    padding: 14px 18px 18px;
+    border-radius: var(--r-callout);
+    background: var(--accent-tint);
+  }
+  .cvp-callout__over {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .cvp-callout .t-say {
+    color: var(--text);
+  }
+
+  .cvp-examples {
+    margin-top: 10px;
+  }
+  .cvp-examples__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .cvp-examples__all.ds-btn--text {
+    margin-right: -12px;
+  }
+  .cvp-examples__group {
+    display: block;
+  }
+  .cvp-example {
+    position: relative;
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 0 12px;
+    width: 100%;
+    padding: 13px 16px 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--t-press) linear;
+  }
+  .cvp-example + .cvp-example::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50px;
+    right: 0;
+    height: 1px;
+    background: var(--line);
+  }
+  .cvp-example:active {
+    background: var(--fill);
+  }
+  @media (hover: hover) {
+    .cvp-example:hover {
+      background: var(--hover);
+    }
+  }
+  .cvp-radio {
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--control);
+  }
+  .cvp-example.is-on .cvp-radio {
+    background: var(--accent);
+    box-shadow:
+      inset 0 0 0 2px var(--accent),
+      inset 0 0 0 5px var(--surface);
+  }
+  .cvp-example__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .cvp-example__why {
+    margin-top: 4px;
+    font-size: var(--fs-foot);
+    line-height: var(--lh-foot);
+    color: var(--soft);
+  }
+  .cvp-example__why b,
+  .cvp-all__why {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ---------------------------------------------------------------- all-answers sheet (§6.21) */
+  .cvp-all {
+    padding-bottom: 4px;
+  }
+  .cvp-all__section + .cvp-all__section {
+    margin-top: 22px;
+  }
+  .cvp-all__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 10px;
+  }
+  .cvp-all__title--strong {
+    color: var(--strong-ink);
+  }
+  .cvp-all__title--partial {
+    color: var(--partial-ink);
+  }
+  .cvp-all__title--needs {
+    color: var(--needs-ink);
+  }
+  .cvp-all__group {
+    display: block;
+  }
+  .cvp-all__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    padding: 13px 16px 14px;
+    text-align: left;
+  }
+  .cvp-all__row--use {
+    padding-bottom: 4px;
+    cursor: pointer;
+    transition: background-color var(--t-press) linear;
+  }
+  .cvp-all__row--use:active {
+    background: var(--fill);
+  }
+  @media (hover: hover) {
+    .cvp-all__row--use:hover {
+      background: var(--hover);
+    }
+  }
+  .cvp-all__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .cvp-all__line {
+    margin-top: 4px;
+    font-size: var(--fs-foot);
+    line-height: var(--lh-foot);
+    color: var(--soft);
+  }
+  .cvp-all__say {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  /* the action on its own last line, right-aligned (the text keeps the full row width) */
+  .cvp-all__use {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 40px;
+    color: var(--accent);
+    font-size: var(--fs-body);
+    line-height: 20px;
+    font-weight: 500;
+  }
+
+  /* ---------------------------------------------------------------- wrap-up (#h) */
+  .cvp-summary .tier-counts {
+    margin-inline: -4px; /* the group keeps the 20px screen margin while the text column is 24 */
+  }
+  .cvp-summary .tier-counts__bar:has(.tier-bar:empty) {
+    display: none;
+  }
+  .cvp-wrap {
+    margin-top: 10px;
+  }
+  .cvp-summary {
+    margin-top: 26px;
+  }
+  .cvp-summary__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .cvp-summary__skipped {
+    margin-top: 10px;
+  }
+  .cvp-summary__note {
+    margin-top: 12px;
+  }
+  .cvp-reflect.ds-btn--text {
+    align-self: flex-start;
+    margin: 14px -12px 0;
+    text-align: left;
+  }
+
+  /* intro: what to prepare (materials), above "Povedzte dieťaťu" */
+  .cvp-prepare {
+    margin-bottom: 22px;
+  }
+  .cvp-prepare .cvp-rich__line + .cvp-rich__line {
+    margin-top: 4px;
+  }
+
+  /* conflict: the requested exercise sits inert behind the dialog */
+  .cvp-backdrop {
+    display: contents;
+  }
+  .cvp-dialog-title:focus {
+    outline: none;
+  }
+
+  /* ---------------------------------------------------------------- dock: Späť (44px chevron) + one primary */
+  .cvp-dock {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+  .cvp-dock--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cvp-dock__back.ds-icon-btn {
+    height: var(--btn-h, 52px);
+    margin-left: -6px;
+    border-radius: var(--r-group);
+  }
+
+  /* ---------------------------------------------------------------- wide screens (§9) */
+  @media (min-width: 768px) {
+    .cvp-body {
+      padding-top: 32px;
+      padding-bottom: 40px;
+    }
+    .cvp-body--choose .cvp-q {
+      justify-content: flex-start;
+    }
+    .cvp-body--choose .cvp-q__bottom {
+      margin-top: 40px;
+    }
+    .cvp-dock {
+      max-width: 400px;
+      margin-inline: auto;
+      width: 100%;
+    }
+  }
+
+  /* desktop: on short steps the dock follows the content (like the detail's "Začať") */
+  @media (min-width: 1100px) {
+    .cvp--inline-dock .cvp-body {
+      flex-grow: 0;
+    }
+    .cvp--inline-dock .dock--inline-desktop {
+      max-width: calc(var(--player-col) + 48px);
+      padding: 12px 24px 48px;
+    }
+    .cvp--inline-dock .dock--inline-desktop .dock__inner {
+      max-width: none;
+    }
+  }
+
+  /* landscape phone: choices follow the question instead of sticking to the bottom */
+  @media (max-height: 500px) {
+    .cvp-body--choose .cvp-q {
+      justify-content: flex-start;
+    }
+  }
+
+  /* ---------------------------------------------------------------- web additions (REDESIGN §3.1) */
+  /* preview / content-language notices above the intro (same rhythm as "Pripravte si") */
+  .cvp-notice {
+    margin-bottom: 12px;
+  }
+  .cvp-notice + .cvp-heading {
+    margin-top: 10px;
+  }
+  /* optional note for the therapist on the wrap-up */
+  .cvp-note {
+    margin-top: 22px;
+    margin-inline: -4px; /* like the summary group: 20px screen margin while the text column is 24 */
+  }
+  .cvp-note .disclosure__body {
+    padding: 2px 16px 16px;
+  }
+  .cvp-note .ds-field {
+    margin: 0;
+  }
+  /* save error above the dock button: no red (DESIGN rule 5) */
+  .cvp-save-error {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+    margin-bottom: 8px;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .cvp-save-error .icon {
+    margin-top: 2px;
+  }
+  @media (min-width: 768px) {
+    .cvp-save-error {
+      width: 100%;
+      max-width: 400px;
+      margin-inline: auto;
+    }
+  }
+}
+
+:where(.ev) {
+  /* content cannot be read: the empty state centred in the viewport */
+  .cvp-unavailable {
+    flex: 1 0 auto;
+    display: grid;
+    place-items: center;
+    padding-top: calc(var(--safe-top) + 48px);
+    padding-bottom: calc(var(--safe-bottom) + 48px);
+  }
+}

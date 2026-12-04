@@ -1,16 +1,12 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import ExerciseForm from "@/components/therapist/ExerciseForm";
+import PageHeader from "@/components/therapist/PageHeader";
 import { getSessionProfile } from "@/lib/data/user";
 import { createClient } from "@/lib/supabase/server";
 import type { ExerciseRow } from "@/lib/exercises/types";
 
-export default async function EditExercisePage({
-  params,
-}: {
-  params: Promise<{ exerciseId: string }>;
-}) {
+export default async function EditExercisePage({ params }: { params: Promise<{ exerciseId: string }> }) {
   const { exerciseId } = await params;
   const t = await getTranslations("therapist.exerciseForm");
   const session = await getSessionProfile();
@@ -27,14 +23,8 @@ export default async function EditExercisePage({
   if (!exercise) notFound();
 
   return (
-    <div style={{ maxWidth: 760 }}>
-      <p style={{ marginBottom: "0.8rem" }}>
-        <Link href="/therapist/library" className="back-link">
-          ← {t("backToLibrary")}
-        </Link>
-      </p>
-      <h1 className="page-h">{t("editTitle")}</h1>
-      <p className="page-sub">{t("editLead")}</p>
+    <div className="tp-page-narrow">
+      <PageHeader back={{ href: "/therapist/library", label: t("backToLibrary") }} title={t("editTitle")} lede={t("editLead")} />
       <ExerciseForm exercise={exercise as ExerciseRow} />
     </div>
   );

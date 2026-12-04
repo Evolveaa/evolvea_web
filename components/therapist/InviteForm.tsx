@@ -2,14 +2,19 @@
 
 import { useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
+import { Button, FieldError, SelectField, TextField } from "@/components/ds";
 import { createInviteAction, type InviteState } from "@/lib/therapist/actions";
 
+/** Copies `text`; the label swaps to the confirmation for a moment ("Skopírované"). */
 export function CopyButton({ text, label, copied }: { text: string; label: string; copied: string }) {
   const [done, setDone] = useState(false);
   return (
-    <button
-      type="button"
-      className="btn btn-sm btn-outline"
+    <Button
+      variant="secondary"
+      size="xs"
+      icon="copy"
+      block={false}
+      aria-live="polite"
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(text);
@@ -21,16 +26,14 @@ export function CopyButton({ text, label, copied }: { text: string; label: strin
       }}
     >
       {done ? copied : label}
-    </button>
+    </Button>
   );
 }
 
 export default function InviteForm() {
   const t = useTranslations("therapist.invites");
-  const [state, action, pending] = useActionState<InviteState, FormData>(
-    createInviteAction,
-    null,
-  );
+  const tt = useTranslations("evTherapist.invites");
+  const [state, action, pending] = useActionState<InviteState, FormData>(createInviteAction, null);
   // lets the therapist mint several codes in a row without a page reload
   const [dismissedCode, setDismissedCode] = useState<string | null>(null);
 
@@ -39,88 +42,57 @@ export default function InviteForm() {
 
   if (state?.code && state.code !== dismissedCode) {
     return (
-      <div className="card" role="status">
-        <h2 className="card-title">{t("createdTitle")}</h2>
-        <p className="card-sub">{t("createdLead")}</p>
-        <p
-          style={{
-            fontSize: "2rem",
-            fontWeight: 800,
-            letterSpacing: "0.3em",
-            textAlign: "center",
-            margin: "1.1rem 0",
-            fontVariantNumeric: "tabular-nums",
-          }}
-        >
+      <section className="group tp-form-card" role="status" aria-labelledby="inv-created">
+        <h2 id="inv-created" className="t-headline">
+          {t("createdTitle")}
+        </h2>
+        <p className="t-body t-soft">{t("createdLead")}</p>
+        <p className="tp-code" aria-label={state.code}>
           {state.code}
         </p>
-        <div style={{ display: "flex", gap: "0.6rem", justifyContent: "center", flexWrap: "wrap" }}>
-          <CopyButton text={state.code} label={t("copy")} copied={t("copied")} />
-          <a
-            className="btn btn-sm btn-outline"
+        <div className="tp-actions tp-actions--center">
+          <CopyButton text={state.code} label={t("copy")} copied={tt("copied")} />
+          <Button
+            variant="secondary"
+            size="xs"
+            icon="mail"
+            block={false}
             href={`mailto:?subject=${encodeURIComponent(t("mailSubject"))}&body=${encodeURIComponent(t("mailBody", { code: state.code }))}`}
           >
-            ✉️ {t("sendByMail")}
-          </a>
+            {t("sendByMail")}
+          </Button>
         </div>
-        <p className="form-hint" style={{ textAlign: "center", marginTop: "0.9rem" }}>
-          {t("createdHint")}
-        </p>
-        <button
-          type="button"
-          className="btn btn-outline btn-block"
-          style={{ marginTop: "0.6rem" }}
-          onClick={() => setDismissedCode(state.code ?? null)}
-        >
-          ＋ {t("createAnother")}
-        </button>
-      </div>
+        <p className="t-foot t-soft t-center">{t("createdHint")}</p>
+        <Button variant="secondary" size="compact" icon="plus" onClick={() => setDismissedCode(state.code ?? null)}>
+          {t("createAnother")}
+        </Button>
+      </section>
     );
   }
 
   return (
-    <form action={action} className="card">
-      <h2 className="card-title">{t("formTitle")}</h2>
-      <p className="card-sub" style={{ marginBottom: "1rem" }}>
-        {t("formLead")}
-      </p>
+    <form action={action} className="group tp-form-card" aria-labelledby="inv-form">
+      <h2 id="inv-form" className="t-headline">
+        {t("formTitle")}
+      </h2>
+      <p className="t-body t-soft">{t("formLead")}</p>
 
-      {state?.error && (
-        <p className="form-error" role="alert">
-          {t(`errors.${state.error}`)}
-        </p>
-      )}
+      {state?.error && <FieldError>{t(`errors.${state.error}`)}</FieldError>}
 
-      <div className="field">
-        <label className="label" htmlFor="inv-name">
-          {t("childName")}
-        </label>
-        <input className="input" id="inv-name" name="child_first_name" maxLength={60} required />
-        <p className="form-hint">{t("childNameHint")}</p>
-      </div>
-      <div className="field">
-        <label className="label" htmlFor="inv-year">
-          {t("birthYear")}
-        </label>
-        <select className="select" id="inv-year" name="child_birth_year" defaultValue="">
-          <option value="">{t("birthYearUnset")}</option>
-          {years.map((y) => (
-            <option key={y} value={y}>
-              {y}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div className="field">
-        <label className="label" htmlFor="inv-note">
-          {t("note")}
-        </label>
-        <input className="input" id="inv-note" name="note" maxLength={500} placeholder={t("notePlaceholder")} />
-      </div>
+      <TextField label={t("childName")} name="child_first_name" maxLength={60} required hint={t("childNameHint")} autoComplete="off" />
+      <SelectField label={t("birthYear")} name="child_birth_year" defaultValue="">
+        <option value="">{t("birthYearUnset")}</option>
+        {years.map((y) => (
+          <option key={y} value={y}>
+            {y}
+          </option>
+        ))}
+      </SelectField>
+      <TextField label={t("note")} name="note" maxLength={500} optional placeholder={t("notePlaceholder")} autoComplete="off" />
 
-      <button type="submit" className="btn btn-primary btn-block" disabled={pending}>
+      <Button type="submit" size="compact" block busy={pending}>
         {pending ? t("creating") : t("create")}
-      </button>
+      </Button>
     </form>
   );
 }

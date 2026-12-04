@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { buttonClass } from "@/components/ds";
+import "@/styles/ds/screens/review.css";
 
 /**
  * Two-step destructive button: first tap arms it (label swaps to an explicit
@@ -12,7 +14,7 @@ export default function TwoStepButton({
   label,
   confirmLabel,
   onConfirm,
-  className = "btn btn-sm btn-danger-ghost",
+  className = buttonClass("secondary", "xs", false, "tp-twostep"),
   disabled,
   ariaLabel,
 }: {

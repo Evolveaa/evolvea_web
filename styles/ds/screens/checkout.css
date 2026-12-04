@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Predplatné (mock gateway) — design/DESIGN-WEB.md §3.7 (mockup k);
+   docs/REDESIGN.md §1.8. No tab bar; one docked primary.
+   ========================================================================== */
+
+:where(.ev) {
+  .pay__main {
+    padding-top: var(--safe-top);
+    padding-bottom: 24px;
+  }
+  .pay-title {
+    margin-top: 8px;
+  }
+  .pay .pa-lead {
+    margin-top: 8px;
+  }
+  .pay-plan {
+    margin-top: 18px;
+  }
+  .pay-plan__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+  }
+  .pay-plan__name {
+    font-weight: 600;
+  }
+  .pay-plan__price {
+    text-align: right;
+  }
+  .pay-plan__benefits {
+    display: grid;
+    gap: 8px;
+    padding: 12px 16px 14px;
+    border-top: 1px solid var(--line);
+  }
+  .pay-plan__benefits li {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+  }
+  .pay-plan__benefits .icon {
+    margin-top: 1.5px;
+    color: var(--soft);
+  }
+  .pay-test {
+    margin-top: 12px;
+  }
+  .pay-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 12px;
+    margin-top: 16px;
+  }
+  .pay-fields > .ds-field:first-child {
+    grid-column: 1 / -1;
+  }
+  .pay-fields > .ds-field + .ds-field {
+    margin-top: 0;
+  }
+  .pay-input {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--soft);
+  }
+  .pay-error {
+    margin-top: 12px;
+  }
+  .pay-cancel {
+    margin-top: 4px;
+  }
+  .pay-done .empty-state {
+    margin: auto;
+    padding: 48px 0;
+  }
+  @media (min-width: 1100px) {
+    .pay__main {
+      padding-top: 16px;
+    }
+  }
+}

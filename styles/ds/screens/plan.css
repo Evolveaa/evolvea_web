@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Celý plán — docs/REDESIGN.md §1.4 (sub-screen of Cvičenia, tab bar kept).
+   ========================================================================== */
+
+:where(.ev) {
+  .pplan-from {
+    margin-top: 6px;
+  }
+  .pplan-note {
+    margin-top: 18px;
+  }
+  .pplan-note .note__body {
+    white-space: pre-line;
+  }
+  .pplan-group__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 16px 2px 8px 0;
+  }
+  .pplan-group__head .ds-day {
+    margin: 0 0 0 2px;
+  }
+  .section-header + .pplan-group .pplan-group__head {
+    margin-top: 0;
+  }
+  .pplan-rhythm {
+    margin-top: 26px;
+  }
+  .pplan-rhythm__lead {
+    padding: 0 16px;
+  }
+  .pplan-days {
+    margin-top: 10px;
+    padding-bottom: 6px;
+  }
+  .pplan-day {
+    position: relative;
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 4px 12px;
+    align-items: baseline;
+    padding: 10px 16px;
+  }
+  .pplan-day + .pplan-day::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 0;
+    height: 1px;
+    background: var(--line);
+  }
+  .pplan-day__name {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    font-weight: 500;
+  }
+  .pplan-day__items {
+    min-width: 0;
+  }
+  .pplan-empty {
+    margin: 48px auto 0;
+  }
+  @media (max-width: 379px) {
+    .pplan-day {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

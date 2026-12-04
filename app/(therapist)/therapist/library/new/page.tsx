@@ -1,18 +1,12 @@
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import ExerciseForm from "@/components/therapist/ExerciseForm";
+import PageHeader from "@/components/therapist/PageHeader";
 
 export default async function NewExercisePage() {
   const t = await getTranslations("therapist.exerciseForm");
   return (
-    <div style={{ maxWidth: 760 }}>
-      <p style={{ marginBottom: "0.8rem" }}>
-        <Link href="/therapist/library" className="back-link">
-          ← {t("backToLibrary")}
-        </Link>
-      </p>
-      <h1 className="page-h">{t("newTitle")}</h1>
-      <p className="page-sub">{t("newLead")}</p>
+    <div className="tp-page-narrow">
+      <PageHeader back={{ href: "/therapist/library", label: t("backToLibrary") }} title={t("newTitle")} lede={t("newLead")} />
       <ExerciseForm />
     </div>
   );

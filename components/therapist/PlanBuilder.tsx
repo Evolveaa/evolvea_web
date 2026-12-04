@@ -2,13 +2,16 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { publishPlanAction, type PlanItemInput } from "@/lib/therapist/actions";
-import { DomainTile } from "@/components/icons";
-import CategoryFilter from "@/components/exercises/CategoryFilter";
+import { Button, DayHeader, EmptyState, FieldError, Group, Icon, Segmented, Stepper, Tag, TextArea, TextField } from "@/components/ds";
+import CategoryFilter, { type AgeFilter, type FocusFilter } from "@/components/exercises/CategoryFilter";
+import PageHeader from "@/components/therapist/PageHeader";
 import TemplatesMenu from "@/components/therapist/TemplatesMenu";
 import type { PlanTemplateRow, TemplateItem } from "@/lib/data/clinical";
-import type { ExerciseDomain } from "@/lib/exercises/types";
-import { focusOf, inAgeBand, type FocusKey, type AgeBandKey } from "@/lib/exercises/categories";
+import type { Area } from "@/lib/conversation/types";
+import { DOMAINS, type ExerciseDomain } from "@/lib/exercises/types";
+import { focusOf } from "@/lib/exercises/categories";
+import { publishPlanAction, type PlanItemInput } from "@/lib/therapist/actions";
+import { fitsAge, weeklyLoad } from "@/lib/therapist/conversation";
 
 /** Trimmed exercise row — the builder never needs the content payload. */
 export interface LibraryItem {
@@ -21,11 +24,18 @@ export interface LibraryItem {
   age_max: number;
   summary: string;
   is_builtin: boolean;
+  /** conversation exercises have no support level (the player does not vary by it) */
+  kind: "conversation" | "exercise";
+  area: Area | null;
+  /** questions (conversation) or tasks (other types); 0 = unknown */
+  count: number;
 }
 
 interface DraftItem extends PlanItemInput {
   key: number;
 }
+
+const SUPPORT_LEVELS = [1, 2, 3] as const;
 
 export default function PlanBuilder({
   childId,
@@ -34,7 +44,7 @@ export default function PlanBuilder({
   initialTitle,
   initialNote,
   initialItems,
-  defaultAgeBand = "all",
+  defaultAge = "all",
   templates = [],
 }: {
   childId: string;
@@ -43,45 +53,52 @@ export default function PlanBuilder({
   initialTitle: string;
   initialNote: string;
   initialItems: PlanItemInput[];
-  defaultAgeBand?: AgeBandKey | "all";
+  /** the child's age when 4–12, otherwise "all" */
+  defaultAge?: AgeFilter;
   templates?: (PlanTemplateRow & { parsedItems: TemplateItem[] })[];
 }) {
   const t = useTranslations("therapist.builder");
-  const tc = useTranslations("common");
-  const tt = useTranslations("therapist");
+  const tt = useTranslations("evTherapist.builder");
+  const tl = useTranslations("therapist.library");
+  const te = useTranslations("ev");
+  const td = useTranslations("domains");
+  const ts = useTranslations("therapist");
 
   const [title, setTitle] = useState(initialTitle);
   const [note, setNote] = useState(initialNote);
-  const [items, setItems] = useState<DraftItem[]>(
-    initialItems.map((item, i) => ({ ...item, key: i })),
-  );
-  const [focus, setFocus] = useState<FocusKey | "all">("all");
-  const [ageBand, setAgeBand] = useState<AgeBandKey | "all">(defaultAgeBand);
+  const [items, setItems] = useState<DraftItem[]>(initialItems.map((item, i) => ({ ...item, key: i })));
+  const [nextKey, setNextKey] = useState(initialItems.length);
+  const [focus, setFocus] = useState<FocusFilter>("all");
+  const [age, setAge] = useState<AgeFilter>(defaultAge);
   const [search, setSearch] = useState("");
+  const [pane, setPane] = useState<"library" | "plan">("library");
   const [error, setError] = useState(false);
   const [pending, startTransition] = useTransition();
 
   const byId = useMemo(() => new Map(library.map((e) => [e.id, e])), [library]);
+  const minutesById = useMemo(() => new Map(library.map((e) => [e.id, e.duration_minutes])), [library]);
+  const hasConversation = library.some((e) => e.kind === "conversation");
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return library.filter(
       (e) =>
-        (focus === "all" || focusOf(e.domain) === focus) &&
-        (ageBand === "all" || inAgeBand(ageBand, e.age_min, e.age_max)) &&
+        (focus === "all" || (focus === "conversation" ? e.kind === "conversation" : e.kind !== "conversation" && focusOf(e.domain) === focus)) &&
+        (age === "all" || fitsAge(age, e.age_min, e.age_max)) &&
         (q === "" || e.title.toLowerCase().includes(q) || e.summary.toLowerCase().includes(q)),
     );
-  }, [library, focus, ageBand, search]);
+  }, [library, focus, age, search]);
 
-  function add(id: string) {
-    setItems((prev) =>
-      prev.some((i) => i.exerciseId === id)
-        ? prev
-        : [
-            ...prev,
-            { exerciseId: id, timesPerWeek: 2, supportLevel: 3, key: Date.now() + prev.length },
-          ],
-    );
+  const conversation = filtered.filter((e) => e.kind === "conversation");
+  const inPlan = (id: string) => items.some((i) => i.exerciseId === id);
+
+  function toggle(id: string) {
+    if (inPlan(id)) {
+      setItems((prev) => prev.filter((i) => i.exerciseId !== id));
+      return;
+    }
+    setItems((prev) => [...prev, { exerciseId: id, timesPerWeek: 2, supportLevel: 3, key: nextKey }]);
+    setNextKey((k) => k + 1);
   }
 
   function move(index: number, dir: -1 | 1) {
@@ -105,169 +122,230 @@ export default function PlanBuilder({
         childId,
         title,
         note,
-        items.map(({ exerciseId, timesPerWeek, supportLevel }) => ({
-          exerciseId,
-          timesPerWeek,
-          supportLevel,
-        })),
+        items.map(({ exerciseId, timesPerWeek, supportLevel }) => ({ exerciseId, timesPerWeek, supportLevel })),
       );
       if (result?.error) setError(true);
     });
   }
 
-  const weeklyTotal = items.reduce((n, i) => n + i.timesPerWeek, 0);
+  const load = weeklyLoad(items, minutesById);
+  const canPublish = items.length > 0 && title.trim() !== "";
+
+  const meta = (e: LibraryItem) =>
+    e.kind === "conversation"
+      ? [
+          e.area ? te(`area.${e.area}.name`) : null,
+          te("exercise.ages", { min: e.age_min, max: e.age_max }),
+          e.count > 0 ? te("count.questions", { n: e.count }) : null,
+          te("common.minutes", { n: e.duration_minutes }),
+        ]
+      : [
+          te("exercise.ages", { min: e.age_min, max: e.age_max }),
+          tt("levelN", { n: e.difficulty }),
+          e.count > 0 ? tt("tasksN", { n: e.count }) : null,
+          te("common.minutes", { n: e.duration_minutes }),
+        ];
+
+  const row = (e: LibraryItem) => {
+    const added = inPlan(e.id);
+    return (
+      <li key={e.id} className="tp-lib-row">
+        <span className="tp-lib-row__text">
+          <span className="tp-lib-row__title">
+            {e.title}
+            {e.kind === "conversation" && <Tag className="tp-tag">{tt("tagConversation")}</Tag>}
+            {!e.is_builtin && <Tag className="tp-tag">{t("custom")}</Tag>}
+          </span>
+          <span className="tp-lib-row__meta">{meta(e).filter(Boolean).join(" · ")}</span>
+        </span>
+        <button
+          type="button"
+          className={["tp-add", added && "is-added"].filter(Boolean).join(" ")}
+          aria-pressed={added}
+          aria-label={added ? tt("removeFromPlan", { title: e.title }) : tt("addToPlan", { title: e.title })}
+          onClick={() => toggle(e.id)}
+        >
+          <Icon name={added ? "tick" : "plus"} size={20} />
+        </button>
+      </li>
+    );
+  };
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "1.2rem", alignItems: "start" }}>
-      {/* ------- library pane ------- */}
-      <div>
-        <h2 className="section-label">{t("libraryPane")}</h2>
-        <div style={{ marginBottom: "0.5rem" }}>
-          <CategoryFilter focus={focus} setFocus={setFocus} ageBand={ageBand} setAgeBand={setAgeBand} />
-        </div>
-        <input
-          className="input"
-          type="search"
-          placeholder={t("searchPlaceholder")}
-          aria-label={t("searchPlaceholder")}
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          style={{ marginBottom: "0.7rem" }}
-        />
-        <ul className="row-list" style={{ maxHeight: 520, overflowY: "auto" }}>
-          {filtered.map((e) => {
-            const added = items.some((i) => i.exerciseId === e.id);
-            return (
-              <li key={e.id} className="row-item" style={{ padding: "0.7rem 0.9rem" }}>
-                <DomainTile domain={e.domain} size={36} />
-                <span className="row-body">
-                  <span className="row-title" style={{ fontSize: "0.9rem" }}>
-                    {e.title}
-                    {!e.is_builtin && <span className="chip" style={{ marginLeft: 6, fontSize: "0.64rem" }}>{t("custom")}</span>}
-                  </span>
-                  <span className="row-sub">
-                    {"★".repeat(e.difficulty)} · {tc("ageRange", { min: e.age_min, max: e.age_max })} ·{" "}
-                    {tc("minutes", { count: e.duration_minutes })}
-                  </span>
-                </span>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline"
-                  disabled={added}
-                  onClick={() => add(e.id)}
-                >
-                  {added ? "✓" : "＋"}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      {/* ------- plan pane ------- */}
-      <div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.6rem" }}>
-          <h2 className="section-label">{t("planPane", { name: childName })}</h2>
+    <div className="tp-builder" data-pane={pane}>
+      <PageHeader
+        back={{ href: `/therapist/families/${childId}`, label: childName }}
+        title={t("pageTitle", { name: childName })}
+        lede={t("pageLead")}
+        actions={
           <TemplatesMenu
             templates={templates}
-            currentItems={items.map(({ exerciseId, timesPerWeek, supportLevel }) => ({
-              exerciseId,
-              timesPerWeek,
-              supportLevel,
-            }))}
-            onApply={(tplItems) =>
+            currentItems={items.map(({ exerciseId, timesPerWeek, supportLevel }) => ({ exerciseId, timesPerWeek, supportLevel }))}
+            onApply={(tplItems) => {
               setItems(
                 tplItems
                   // drop items whose exercise is no longer visible (deleted custom)
                   .filter((it) => byId.has(it.exerciseId))
-                  .map((it, i) => ({ ...it, key: Date.now() + i })),
-              )
-            }
+                  .map((it, i) => ({ ...it, key: nextKey + i })),
+              );
+              setNextKey((k) => k + tplItems.length);
+            }}
           />
-        </div>
-        <div className="card">
-          <div className="field">
-            <label className="label" htmlFor="plan-title">{t("titleLabel")}</label>
-            <input
-              className="input"
-              id="plan-title"
-              value={title}
-              maxLength={200}
-              onChange={(e) => setTitle(e.target.value)}
-            />
+        }
+      />
+
+      <Segmented
+        name="builder-pane"
+        label={tt("paneSwitch")}
+        value={pane}
+        onChange={setPane}
+        className="tp-builder__switch"
+        options={[
+          { value: "library", label: t("libraryPane") },
+          { value: "plan", label: tt("planTab", { n: items.length }) },
+        ]}
+      />
+
+      <div className="tp-builder__panes">
+        {/* ------- library pane ------- */}
+        <section className="tp-pane tp-pane--library" aria-labelledby="bld-lib">
+          <div className="tp-pane__head">
+            <h2 id="bld-lib" className="t-section">
+              {t("libraryPane")}
+            </h2>
+            <span className="t-foot t-soft">{tl("count", { count: library.length })}</span>
           </div>
-          <div className="field">
-            <label className="label" htmlFor="plan-note">{t("noteLabel")}</label>
-            <textarea
-              className="textarea"
-              id="plan-note"
-              rows={2}
+          <TextField
+            label={t("searchPlaceholder")}
+            hideLabel
+            icon="search"
+            type="search"
+            placeholder={t("searchPlaceholder")}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          <CategoryFilter focus={focus} setFocus={setFocus} age={age} setAge={setAge} withConversation={hasConversation} />
+          <p className="visually-hidden" role="status" aria-live="polite">
+            {tl("count", { count: filtered.length })}
+          </p>
+
+          {filtered.length === 0 && <EmptyState icon="search" title={tl("noResults")} />}
+
+          {conversation.length > 0 && (
+            <>
+              <DayHeader as="h3">{`${tt("conversationGroup")} · ${conversation.length}`}</DayHeader>
+              <Group list className="tp-lib-group">
+                {conversation.map(row)}
+              </Group>
+            </>
+          )}
+          {DOMAINS.map((domain) => {
+            const rows = filtered.filter((e) => e.kind !== "conversation" && e.domain === domain);
+            if (rows.length === 0) return null;
+            return (
+              <div key={domain}>
+                <DayHeader as="h3">{`${td(domain)} · ${rows.length}`}</DayHeader>
+                <Group list className="tp-lib-group">
+                  {rows.map(row)}
+                </Group>
+              </div>
+            );
+          })}
+        </section>
+
+        {/* ------- plan pane ------- */}
+        <section className="tp-pane tp-pane--plan" aria-labelledby="bld-plan">
+          <div className="tp-pane__head">
+            <h2 id="bld-plan" className="t-section">
+              {tt("planPane")}
+            </h2>
+            <span className="t-foot t-soft" aria-live="polite">
+              {te("count.exercises", { n: items.length })}
+            </span>
+          </div>
+
+          <div className="group tp-plan-meta">
+            <TextField label={t("titleLabel")} value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} />
+            <TextArea
+              label={t("noteLabel")}
+              rows={3}
               maxLength={2000}
               placeholder={t("notePlaceholder")}
               value={note}
-              // auto-grow aj pri mounte — existujúca dlhá poznámka by inak
-              // ostala orezaná na 2 riadky až do prvého stlačenia klávesy
-              ref={(el) => {
-                if (el && el.scrollHeight > el.clientHeight) {
-                  el.style.height = `${el.scrollHeight + 2}px`;
-                }
-              }}
-              onChange={(e) => {
-                setNote(e.target.value);
-                // auto-grow: the therapist's message must never clip mid-sentence
-                e.target.style.height = "auto";
-                e.target.style.height = `${e.target.scrollHeight + 2}px`;
-              }}
+              onChange={(e) => setNote(e.target.value)}
             />
           </div>
 
           {items.length === 0 ? (
-            <p className="card-sub" style={{ padding: "0.6rem 0" }}>{t("emptyPlan")}</p>
+            <div className="group tp-plan-empty">
+              <EmptyState icon="calendar" title={tt("emptyTitle")} body={t("emptyPlan")} />
+            </div>
           ) : (
-            <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
+            <ul className="group group--dividers tp-plan-items" aria-label={tt("planPane")}>
               {items.map((item, i) => {
                 const ex = byId.get(item.exerciseId);
                 if (!ex) return null;
+                const conv = ex.kind === "conversation";
                 return (
-                  <li key={item.key} style={{ border: "1px solid var(--ink-line)", borderRadius: 12, padding: "0.6rem 0.7rem" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                      <DomainTile domain={ex.domain} size={24} />
-                      <b style={{ flex: 1, fontSize: "0.88rem" }}>{ex.title}</b>
-                      <button type="button" className="icon-btn" style={{ width: 32, height: 32 }} aria-label={t("moveUp")} disabled={i === 0} onClick={() => move(i, -1)}>↑</button>
-                      <button type="button" className="icon-btn" style={{ width: 32, height: 32 }} aria-label={t("moveDown")} disabled={i === items.length - 1} onClick={() => move(i, 1)}>↓</button>
-                      <button type="button" className="icon-btn" style={{ width: 32, height: 32, color: "var(--danger-ink)" }} aria-label={t("remove")} onClick={() => setItems((prev) => prev.filter((_, j) => j !== i))}>✕</button>
+                  <li key={item.key} className="tp-plan-item">
+                    <div className="tp-plan-item__top">
+                      <span className="tp-plan-item__move">
+                        <button type="button" aria-label={t("moveUp")} aria-disabled={i === 0 || undefined} onClick={() => i > 0 && move(i, -1)}>
+                          <Icon name="chevron-up" size={18} />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label={t("moveDown")}
+                          aria-disabled={i === items.length - 1 || undefined}
+                          onClick={() => i < items.length - 1 && move(i, 1)}
+                        >
+                          <Icon name="chevron-down" size={18} />
+                        </button>
+                      </span>
+                      <span className="tp-plan-item__text">
+                        <span className="tp-plan-item__title">{ex.title}</span>
+                        <span className="tp-plan-item__meta">
+                          {conv && ex.area
+                            ? `${tt("tagConversation")} · ${te(`area.${ex.area}.name`)} · ${te("common.minutes", { n: ex.duration_minutes })}`
+                            : `${td(ex.domain)} · ${te("common.minutes", { n: ex.duration_minutes })}`}
+                        </span>
+                      </span>
+                      <button
+                        type="button"
+                        className="tp-plan-item__remove"
+                        aria-label={`${t("remove")}: ${ex.title}`}
+                        onClick={() => setItems((prev) => prev.filter((_, j) => j !== i))}
+                      >
+                        <Icon name="close" size={20} />
+                      </button>
                     </div>
-                    <div style={{ display: "flex", gap: "0.8rem", marginTop: "0.55rem", flexWrap: "wrap", alignItems: "center" }}>
-                      <span className="seg-field">
-                        <span className="seg-label">{t("perWeek")}</span>
-                        <span className="seg" role="group" aria-label={t("perWeek")}>
-                          {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-                            <button
-                              key={n}
-                              type="button"
-                              aria-pressed={item.timesPerWeek === n}
-                              onClick={() => patch(i, { timesPerWeek: n })}
-                            >
-                              {n}×
-                            </button>
-                          ))}
-                        </span>
+                    <div className="tp-plan-item__ctl">
+                      <span className="tp-plan-item__times">
+                        <Stepper
+                          value={item.timesPerWeek}
+                          min={1}
+                          max={7}
+                          label={`${t("perWeek")}: ${ex.title}`}
+                          decreaseLabel={te("stepper.decrease")}
+                          increaseLabel={te("stepper.increase")}
+                          onChange={(n) => patch(i, { timesPerWeek: n })}
+                        />
+                        <span className="t-foot t-soft">{tt("perWeekShort")}</span>
                       </span>
-                      <span className="seg-field">
-                        <span className="seg-label">{t("support")}</span>
-                        <span className="seg" role="group" aria-label={t("support")}>
-                          {[3, 2, 1].map((n) => (
-                            <button
-                              key={n}
-                              type="button"
-                              aria-pressed={item.supportLevel === n}
-                              onClick={() => patch(i, { supportLevel: n })}
-                            >
-                              {tt(`supportShort.${n}`)}
-                            </button>
-                          ))}
-                        </span>
-                      </span>
+                      {conv ? (
+                        <span className="tp-plan-item__nosupport t-foot t-soft">{tt("noSupport")}</span>
+                      ) : (
+                        <Segmented
+                          name={`support-${item.key}`}
+                          label={`${t("support")}: ${ex.title}`}
+                          value={String(item.supportLevel) as "1" | "2" | "3"}
+                          onChange={(v) => patch(i, { supportLevel: Number(v) })}
+                          options={SUPPORT_LEVELS.map((n) => {
+                            const l = ts(`supportShort.${n}`);
+                            return { value: String(n) as "1" | "2" | "3", label: l.charAt(0).toLocaleUpperCase() + l.slice(1) };
+                          })}
+                        />
+                      )}
                     </div>
                   </li>
                 );
@@ -275,24 +353,17 @@ export default function PlanBuilder({
             </ul>
           )}
 
-          <p className="form-hint" style={{ margin: "0.8rem 0" }}>
-            {t("weeklyLoad", { count: weeklyTotal })}
-          </p>
-
-          {error && <p className="form-error" role="alert">{t("publishError")}</p>}
-
-          <button
-            type="button"
-            className="btn btn-primary btn-block"
-            disabled={pending || items.length === 0 || title.trim() === ""}
-            onClick={publish}
-          >
-            {pending ? t("publishing") : t("publish")}
-          </button>
-          <p className="form-hint" style={{ textAlign: "center", marginTop: "0.5rem" }}>
-            {t("publishHint")}
-          </p>
-        </div>
+          <div className="tp-plan-foot">
+            <div className="tp-plan-foot__text t-foot t-soft">
+              <p>{load.count > 0 ? tt("load", { count: load.count, minutes: load.minutes }) : tt("loadNone")}</p>
+              <p>{t("publishHint")}</p>
+            </div>
+            <Button size="compact" block={false} onClick={publish} disabled={!canPublish} busy={pending}>
+              {pending ? t("publishing") : t("publish")}
+            </Button>
+          </div>
+          {error && <FieldError>{t("publishError")}</FieldError>}
+        </section>
       </div>
     </div>
   );

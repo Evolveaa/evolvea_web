@@ -1,0 +1,63 @@
+{
+  "bar": {
+    "close": "Übung schließen",
+    "progress": "Fortschritt der Übung"
+  },
+  "step": {
+    "intro": "Einstieg",
+    "strategy": "Mein Plan",
+    "selfEval": "Rückblick",
+    "task": "Aufgabe {n} von {total}",
+    "guided": "Schritt {n} von {total}",
+    "closing": "Zum Abschluss"
+  },
+  "intro": {
+    "over": "Übung von der Logopädin",
+    "overPreview": "Vorschau der Übung",
+    "area": "Bereich",
+    "duration": "Dauer",
+    "level": "Stufe",
+    "levelValue": "{n} von 3",
+    "minutes": "etwa {count} Min.",
+    "supportOver": "Unterstützung heute",
+    "sayOver": "Sagen Sie dem Kind",
+    "start": "Starten"
+  },
+  "quit": {
+    "title": "Übung beenden?",
+    "body": "Der Fortschritt wird nicht gespeichert.",
+    "confirm": "Beenden",
+    "cancel": "Mit der Übung fortfahren"
+  },
+  "task": {
+    "myPlan": "Mein Plan: {title}",
+    "help": "Leitfaden",
+    "helpLabel": "Zum Elternleitfaden",
+    "stage": "Aufgabe für das Kind"
+  },
+  "choice": {
+    "chosen": "Gewählt"
+  },
+  "done": {
+    "title": "Geschafft",
+    "sayOver": "Sagen Sie es gemeinsam laut",
+    "today": "Heutige Übung",
+    "tasks": "{n, plural, one {# Aufgabe} other {# Aufgaben}}",
+    "steps": "{n, plural, one {# Schritt} other {# Schritte}}",
+    "spoken": "{n, plural, one {# gesprochene Aufgabe} other {# gesprochene Aufgaben}}",
+    "minutes": "{n} Min.",
+    "kvPlan": "Plan des Kindes",
+    "kvSelf": "Wie das Kind es erlebt hat",
+    "kvHints": "Hilfen",
+    "detailNote": "Die Logopädin erhält das ausführliche Protokoll. Sie müssen sich die Zahlen nicht ansehen.",
+    "save": "Speichern und senden",
+    "savedTitle": "Gespeichert und gesendet",
+    "previewNote": "Das war eine Vorschau der Übung, es wird nichts gespeichert.",
+    "next": "Weiter: {title}",
+    "backHome": "Zurück zu den Übungen",
+    "closePreview": "Vorschau schließen",
+    "dayDoneTitle": "Der heutige Plan ist erledigt",
+    "dayDoneLead": "Kurz und regelmäßig, so wächst man. Bis morgen.",
+    "noteLabel": "Notiz für die Logopädin"
+  }
+}

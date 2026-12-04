@@ -1,16 +1,17 @@
 "use client";
 
-import { useActionState, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useActionState, useMemo, useState, useTransition } from "react";
 import { useFormatter, useTranslations } from "next-intl";
-import {
-  addNoteAction,
-  deleteNoteAction,
-  type ClinicalFormState,
-} from "@/lib/therapist/clinical-actions";
-import type { TherapistNoteRow } from "@/lib/data/clinical";
+import { Button, DayHeader, FieldError, SectionHeader, Tag, TextArea, TextField } from "@/components/ds";
 import TwoStepButton from "@/components/app/TwoStepButton";
+import { addNoteAction, deleteNoteAction, type ClinicalFormState } from "@/lib/therapist/clinical-actions";
+import type { TherapistNoteRow } from "@/lib/data/clinical";
 
-
+/**
+ * Private clinical notes (DESIGN-WEB §5.5 aside): tag "Súkromné", the latest
+ * notes grouped by day and a composer opened by "Nová poznámka" (open from the
+ * start while there are no notes).
+ */
 export default function NotesPanel({
   childId,
   notes,
@@ -22,36 +23,32 @@ export default function NotesPanel({
   sinceLastNote?: { sessions: number; avgPct: number | null; days: number } | null;
 }) {
   const t = useTranslations("therapist.notes");
+  const tt = useTranslations("evTherapist.notes");
   const format = useFormatter();
 
   const [formKey, setFormKey] = useState(0);
+  const [composerOpen, setComposerOpen] = useState(notes.length === 0);
   const [rowError, setRowError] = useState(false);
   const [copied, setCopied] = useState(false);
   const [, startTransition] = useTransition();
 
-  const [state, action, pending] = useActionState<ClinicalFormState, FormData>(
-    addNoteAction,
-    null,
-  );
+  const [state, action, pending] = useActionState<ClinicalFormState, FormData>(addNoteAction, null);
 
   // successful save → reset the uncontrolled composer for the next note
   // (render-time adjustment instead of an effect, per React guidance)
   const [seenState, setSeenState] = useState<ClinicalFormState>(null);
   if (state !== seenState) {
     setSeenState(state);
-    if (state?.ok) setFormKey((k) => k + 1);
+    if (state?.ok) {
+      setFormKey((k) => k + 1);
+      setComposerOpen(false);
+    }
   }
 
   // reverse-chron, grouped by the clinical date (noted_on)
   const groups = useMemo(() => {
     const sorted = [...notes].sort((a, b) =>
-      a.noted_on === b.noted_on
-        ? a.created_at < b.created_at
-          ? 1
-          : -1
-        : a.noted_on < b.noted_on
-          ? 1
-          : -1,
+      a.noted_on === b.noted_on ? (a.created_at < b.created_at ? 1 : -1) : a.noted_on < b.noted_on ? 1 : -1,
     );
     const out: { day: string; notes: TherapistNoteRow[] }[] = [];
     for (const note of sorted) {
@@ -66,15 +63,11 @@ export default function NotesPanel({
     sinceLastNote === null
       ? null
       : sinceLastNote.avgPct !== null
-        ? t("sinceLast", {
-            sessions: sinceLastNote.sessions,
-            pct: sinceLastNote.avgPct,
-            days: sinceLastNote.days,
-          })
+        ? t("sinceLast", { sessions: sinceLastNote.sessions, pct: sinceLastNote.avgPct, days: sinceLastNote.days })
         : t("sinceLastNoPct", { sessions: sinceLastNote.sessions, days: sinceLastNote.days });
 
-  // Deň v časovej zóne aplikácie — server (UTC) by okolo polnoci predvyplnil
-  // iný dátum než prehliadač logopéda a spôsobil hydration mismatch.
+  // The day in the app timezone — a UTC server would pre-fill another date than
+  // the therapist's browser around midnight and cause a hydration mismatch.
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Bratislava" });
 
   function remove(noteId: string) {
@@ -88,31 +81,25 @@ export default function NotesPanel({
   }
 
   return (
-    <section>
-      <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", flexWrap: "wrap" }}>
-        <h2 className="section-label" style={{ flex: 1 }}>
-          {t("title")}
-        </h2>
-        <span className="chip" title={t("privateHint")}>
-          🔒 {t("privateChip")}
-        </span>
-      </div>
+    <section aria-labelledby="notes-h">
+      <SectionHeader
+        id="notes-h"
+        title={t("title")}
+        aside={
+          <Tag icon="lock">
+            <span title={t("privateHint")}>{tt("private")}</span>
+          </Tag>
+        }
+      />
+      <p className="tp-notes__hint t-foot t-soft">{t("privateHint")}</p>
 
       {contextLine && (
-        <p
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "0.5rem",
-            fontSize: "0.8rem",
-            color: "var(--ink-soft)",
-            margin: "0.15rem 0 0.7rem",
-          }}
-        >
-          <span style={{ flex: 1 }}>{contextLine}</span>
+        <div className="tp-notes__context">
+          <p className="t-foot t-soft">{contextLine}</p>
           <button
             type="button"
-            className="btn btn-sm btn-outline"
+            className="tp-textbtn"
+            aria-live="polite"
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(contextLine);
@@ -123,112 +110,26 @@ export default function NotesPanel({
               }
             }}
           >
-            {copied ? t("copied") : t("copy")}
-          </button>
-        </p>
-      )}
-
-      <form key={formKey} action={action} className="card" style={{ marginBottom: "0.9rem" }}>
-        <input type="hidden" name="child_id" value={childId} />
-
-        {state?.error && (
-          <p className="form-error" role="alert">
-            {t(`errors.${state.error}`)}
-          </p>
-        )}
-
-        <div className="field">
-          <label className="label" htmlFor="note-body">
-            {t("composer.label")}
-          </label>
-          <textarea
-            className="textarea"
-            id="note-body"
-            name="body"
-            rows={4}
-            maxLength={8000}
-            required
-            placeholder={t("composer.placeholder")}
-          />
-        </div>
-        <div style={{ display: "flex", gap: "0.7rem", alignItems: "flex-end", flexWrap: "wrap" }}>
-          <div className="field" style={{ flex: "0 1 170px", marginBottom: 0 }}>
-            <label className="label" htmlFor="note-date">
-              {t("composer.date")}
-            </label>
-            <input
-              className="input"
-              id="note-date"
-              name="noted_on"
-              type="date"
-              defaultValue={today}
-              max={today}
-            />
-          </div>
-          <button
-            type="submit"
-            className="btn btn-primary"
-            style={{ flex: "1 1 auto" }}
-            disabled={pending}
-          >
-            {pending ? t("composer.saving") : t("composer.submit")}
+            {copied ? tt("copied") : t("copy")}
           </button>
         </div>
-      </form>
-
-      {rowError && (
-        <p className="form-error" role="alert" style={{ marginBottom: "0.7rem" }}>
-          {t("errors.unknown")}
-        </p>
       )}
 
-      {notes.length === 0 ? (
-        <div className="empty">
-          <span className="empty-emoji" aria-hidden="true">
-            📝
-          </span>
-          <b>{t("empty.title")}</b>
-          <p>{t("empty.lead")}</p>
-        </div>
-      ) : (
-        <div style={{ display: "flex", flexDirection: "column", gap: "0.9rem" }}>
+      {rowError && <FieldError>{t("errors.unknown")}</FieldError>}
+
+      {groups.length > 0 && (
+        <div className="tp-notes">
           {groups.map((group) => (
             <div key={group.day}>
-              <p
-                style={{
-                  fontSize: "0.74rem",
-                  fontWeight: 700,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
-                  color: "var(--ink-soft)",
-                  marginBottom: "0.4rem",
-                }}
-              >
-                {format.dateTime(new Date(`${group.day}T00:00:00`), {
-                  weekday: "short",
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                })}
-              </p>
-              <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+              <DayHeader as="h3">
+                {format.dateTime(new Date(`${group.day}T00:00:00`), { weekday: "short", day: "numeric", month: "long", year: "numeric" })}
+              </DayHeader>
+              <ul className="group group--dividers">
                 {group.notes.map((note) => (
-                  <li key={note.id} className="card" style={{ padding: "0.75rem 0.85rem" }}>
-                    <p style={{ whiteSpace: "pre-wrap", fontSize: "0.89rem", lineHeight: 1.55 }}>
-                      {note.body}
-                    </p>
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "flex-end",
-                        marginTop: "0.45rem",
-                      }}
-                    >
-                      <TwoStepButton
-                        label={t("delete")}
-                        confirmLabel={t("confirmDelete")}
-                        onConfirm={() => remove(note.id)}
-                      />
+                  <li key={note.id} className="tp-note">
+                    <p className="tp-note__body">{note.body}</p>
+                    <div className="tp-textbtns">
+                      <TwoStepButton className="tp-textbtn" label={t("delete")} confirmLabel={t("confirmDelete")} onConfirm={() => remove(note.id)} />
                     </div>
                   </li>
                 ))}
@@ -236,6 +137,38 @@ export default function NotesPanel({
             </div>
           ))}
         </div>
+      )}
+
+      {notes.length === 0 && (
+        <div className="note">
+          <p className="t-row">{t("empty.title")}</p>
+          <p className="t-callout t-soft">{t("empty.lead")}</p>
+        </div>
+      )}
+
+      {composerOpen ? (
+        <form key={formKey} action={action} className="group tp-form-card tp-form-card--raised">
+          <input type="hidden" name="child_id" value={childId} />
+          {state?.error && <FieldError>{t(`errors.${state.error}`)}</FieldError>}
+          <TextArea
+            label={t("composer.label")}
+            name="body"
+            rows={4}
+            maxLength={8000}
+            required
+            placeholder={t("composer.placeholder")}
+          />
+          <TextField label={t("composer.date")} name="noted_on" type="date" defaultValue={today} max={today} />
+          <Button type="submit" size="compact" block busy={pending}>
+            {pending ? t("composer.saving") : t("composer.submit")}
+          </Button>
+        </form>
+      ) : (
+        <p className="tp-more tp-more--start">
+          <button type="button" className="tp-link" onClick={() => setComposerOpen(true)}>
+            {tt("newNote")}
+          </button>
+        </p>
       )}
     </section>
   );

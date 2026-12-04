@@ -1,0 +1,162 @@
+{
+  "nav": {
+    "brandSub": "Portál logopéda",
+    "role": "Logopéd"
+  },
+  "aside": {
+    "sheetTitle": "Jazyk a vzhľad"
+  },
+  "sub": {
+    "trialDays": "Skúšobné, {n, plural, =0 {posledný deň} one {# deň} few {# dni} other {# dní}}"
+  },
+  "dash": {
+    "lede": "Najprv rodiny, pri ktorých má zmysel ozvať sa. Ostatné cvičia podľa plánu.",
+    "statsLabel": "Rodiny v kocke",
+    "createInvite": "Vytvoriť pozvánku",
+    "attention": "Vyžadujú pozornosť",
+    "others": "Ostatné rodiny",
+    "allFamilies": "Všetky rodiny",
+    "familiesCount": "{n, plural, one {# rodina} few {# rodiny} other {# rodín}}",
+    "showAll": "Zobraziť všetkých {n}",
+    "showFewer": "Zobraziť menej",
+    "colChild": "Dieťa",
+    "colWeek": "Tento týždeň",
+    "colSub": "Predplatné",
+    "colReason": "Dôvod",
+    "colLast": "Posledná aktivita",
+    "today": "dnes",
+    "yesterday": "včera",
+    "daysAgo": "pred {days} dňami",
+    "notYet": "zatiaľ necvičili · prepojenie {date}",
+    "weekCount": "{count, plural, one {# cvičenie} few {# cvičenia} other {# cvičení}}"
+  },
+  "thread": {
+    "todayAt": "Dnes {time}",
+    "yesterdayAt": "Včera {time}",
+    "dateAt": "{date} {time}",
+    "planAssigned": "Nový plán: {title}",
+    "welcome": "Rodina je prepojená s logopédom",
+    "systemGeneric": "Systémová udalosť",
+    "show": "Zobraziť",
+    "emptyTitle": "Zatiaľ žiadne správy",
+    "emptyLead": "Napíšte, ako sa vám doma darí, alebo sa spýtajte na cvičenie.",
+    "emptyLeadTherapist": "Napíšte rodičovi prvú správu. Odpoveď zvyčajne príde do dňa.",
+    "logLabel": "Správy",
+    "read": "Prečítané",
+    "sendError": "Správu sa nepodarilo odoslať. Skúste to znova.",
+    "composerLabel": "Nová správa",
+    "composerPlaceholder": "Napíšte správu…",
+    "send": "Odoslať",
+    "sending": "Odosielam…"
+  },
+  "session": {
+    "metaLabel": "Sebahodnotenie dieťaťa",
+    "mentioned": "spomenuté",
+    "notMentioned": "nespomenuté",
+    "tone": {
+      "speech": {
+        "great": "výborne",
+        "ok": "skoro",
+        "grow": "ešte precvičiť"
+      },
+      "interactive": {
+        "great": "na prvý pokus",
+        "ok": "dokončené",
+        "grow": "po oprave"
+      }
+    }
+  },
+  "conv": {
+    "answersLabel": "Odpovede dieťaťa na otázky",
+    "pickedExample": "rodič vybral príklad"
+  },
+  "filters": {
+    "label": "Filtre",
+    "area": "Oblasť",
+    "allAreas": "Všetky",
+    "conversation": "Rozhovory rodič–dieťa",
+    "age": "Vek",
+    "level": "Úroveň",
+    "anyLevel": "Každá",
+    "levelN": "Úroveň {n}"
+  },
+  "library": {
+    "lede": "{builtIn, plural, one {# overené cvičenie} few {# overené cvičenia} other {# overených cvičení}}, {conversations, plural, one {# rozhovor} few {# rozhovory} other {# rozhovorov}} rodič–dieťa a vaše vlastné.",
+    "ledeNoConv": "{builtIn, plural, one {# overené cvičenie} few {# overené cvičenia} other {# overených cvičení}} a vaše vlastné.",
+    "domainNote": "Rozhovory sa v prehľadoch počítajú ako cvičenia v oblastiach Rozprávanie, Slovná zásoba, Hlásky a zvuky a Spoločné aktivity. Do percent úspešnosti nevstupujú.",
+    "colExercise": "Cvičenie",
+    "colArea": "Oblasť",
+    "colAge": "Vek",
+    "colLevel": "Úroveň",
+    "colMin": "Min",
+    "colActions": "Akcie",
+    "colQuestions": "Otázky",
+    "colTasks": "Úlohy",
+    "tagConversation": "Rozhovor",
+    "levelN": "úroveň {n}",
+    "conversationTitle": "Rozhovory rodič–dieťa",
+    "conversationOfAge": "{shown} z {total} pre vek {age, plural, one {# rok} few {# roky} other {# rokov}}",
+    "conversationOf": "{shown} z {total}",
+    "conversationCount": "{n, plural, one {# cvičenie} few {# cvičenia} other {# cvičení}}",
+    "showFewer": "Zobraziť menej",
+    "showAllConversations": "Zobraziť všetkých {n}"
+  },
+  "builder": {
+    "templateSaved": "Šablóna je uložená.",
+    "levelN": "úroveň {n}",
+    "tasksN": "{n, plural, one {# úloha} few {# úlohy} other {# úloh}}",
+    "tagConversation": "Rozhovor",
+    "removeFromPlan": "Odstrániť z plánu: {title}",
+    "addToPlan": "Pridať do plánu: {title}",
+    "paneSwitch": "Knižnica alebo plán",
+    "planTab": "Plán ({n})",
+    "conversationGroup": "Rozhovory rodič–dieťa",
+    "planPane": "Plán",
+    "emptyTitle": "Plán je zatiaľ prázdny",
+    "perWeekShort": "× týž.",
+    "noSupport": "Rozhovor · opora sa nenastavuje",
+    "load": "Týždenne spolu {count, plural, one {# cvičenie} few {# cvičenia} other {# cvičení}}, asi {minutes} minút. Odporúčame 5 až 10.",
+    "loadNone": "Pridajte cvičenia z knižnice. Odporúčame 5 až 10 cvičení týždenne."
+  },
+  "invites": {
+    "copied": "Skopírované"
+  },
+  "notes": {
+    "private": "Súkromné",
+    "copied": "Skopírované",
+    "newNote": "Nová poznámka"
+  },
+  "detail": {
+    "subTrial": "Skúšobné, {n, plural, =0 {končí dnes} one {ešte # deň} few {ešte # dni} other {ešte # dní}}",
+    "parentLine": "rodič {name}",
+    "statConversations": "rozhovory",
+    "report": "Správa o priebehu",
+    "last90": "posledných 90 dní",
+    "colDomain": "Oblasť",
+    "colSessions": "Cvičenia",
+    "colAvg": "Priemer",
+    "colTrend": "Priebeh",
+    "colDelta": "Zmena",
+    "conversations": "Rozhovory rodič–dieťa",
+    "conversationsCount": "{sessions, plural, one {# rozhovor} few {# rozhovory} other {# rozhovorov}} · {questions, plural, one {# otázka} few {# otázky} other {# otázok}}",
+    "tagConversation": "Rozhovor",
+    "tagConversationLower": "rozhovor",
+    "hints": "{n, plural, one {# pomôcka} few {# pomôcky} other {# pomôcok}}",
+    "parentNote": "Poznámka rodiča:",
+    "asideLabel": "Plán, ciele, správy a poznámky",
+    "edit": "Upraviť",
+    "weekDone": "{done} z {total} tento týždeň",
+    "newMessages": "{n, plural, one {# nová} few {# nové} other {# nových}}",
+    "deltaFlat": "bez zmeny",
+    "deltaPts": "{n} b.",
+    "sparkLabel": "z {from} % na {to} %"
+  },
+  "report": {
+    "conversationsTitle": "Rozhovory rodič–dieťa",
+    "conversationsLead": "{sessions, plural, one {# rozhovor} few {# rozhovory} other {# rozhovorov}} ({exercises, plural, one {# cvičenie} few {# cvičenia} other {# cvičení}}), {questions, plural, one {# otázka} few {# otázky} other {# otázok}}. Odpovede sa hodnotia podľa úplnosti, nie ako skóre.",
+    "thDate": "Dátum",
+    "thExercise": "Cvičenie",
+    "thAnswers": "Odpovede",
+    "needsTitle": "Otázky, pri ktorých dieťa potrebovalo oporu"
+  }
+}

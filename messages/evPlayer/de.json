@@ -1,0 +1,28 @@
+{
+  "answerChosen": "Ausgewählt",
+  "otherBody": "Sie haben eine andere Übung nicht beendet. Wenn Sie „{next}“ beginnen, geht der bisherige Stand verloren.",
+  "contentLangNote": "Die Übungsinhalte sind auf Slowakisch.",
+  "saving": "Wird gespeichert…",
+  "retry": "Erneut versuchen",
+  "saveError": {
+    "unknown": "Die Übung konnte nicht gespeichert werden. Prüfen Sie die Verbindung und versuchen Sie es erneut. Die Antworten bleiben auf diesem Gerät.",
+    "invalid": "Die Übung lässt sich gerade nicht speichern. Die Antworten bleiben auf diesem Gerät, versuchen Sie es später noch einmal."
+  },
+  "note": {
+    "title": "Notiz für die Logopädin (optional)",
+    "label": "Notiz für die Logopädin",
+    "hint": "Zum Beispiel, was Ihr Kind interessiert hat oder was ihm schwerfiel. Die Logopädin sieht die Notiz bei dieser Übung."
+  },
+  "preview": {
+    "note": "Vorschau: So sehen Eltern die Übung. Antworten werden nicht gespeichert.",
+    "close": "Vorschau schließen",
+    "exitBody": "In der Vorschau wird nichts gespeichert.",
+    "summaryNote": "So sehen Eltern die Zusammenfassung. In der Vorschau wird nichts gespeichert."
+  },
+  "broken": {
+    "title": "Die Übung lässt sich nicht öffnen",
+    "lead": "Der Inhalt der Übung konnte nicht geladen werden. Bitte informieren Sie Ihre Logopädin.",
+    "back": "Zurück zu den Übungen",
+    "closePreview": "Vorschau schließen"
+  }
+}

@@ -1,57 +1,68 @@
+import "@/styles/ds/screens/auth.css";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
-import ThemeToggle from "@/components/ThemeToggle";
-import { IconCheck } from "@/components/icons";
-import "@/styles/app.css";
+import AuthLanguage from "@/components/auth/AuthLanguage";
+import { Icon, dsViewport, type IconName } from "@/components/ds";
+import DsRoot from "@/components/ds/DsRoot";
 
+export const viewport = dsViewport;
+
+const POINTS: { key: "point1" | "point2" | "point3"; icon: IconName }[] = [
+  { key: "point1", icon: "calendar" },
+  { key: "point2", icon: "speech" },
+  { key: "point3", icon: "lock" },
+];
+
+/**
+ * Calm DS frame for sign-in, sign-up and password reset (DESIGN-WEB §3.6, §5.2).
+ * Phone / tablet: wordmark + language pill on top, one centred form column
+ * (400). ≥ 1100: a `--surface` left panel (wordmark, statement, three trust
+ * lines, disclaimer; no imagery) next to the form. The theme toggle is not
+ * here: the system theme applies before sign-in (§9.9).
+ */
 export default async function AuthLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const t = await getTranslations("auth");
-  const tf = await getTranslations("footer");
-  const points = [t("heroPoint1"), t("heroPoint2"), t("heroPoint3")];
+  const t = await getTranslations("evAuth");
+  const te = await getTranslations("ev");
 
   return (
-    <div className="auth-shell">
-      {/* Left brand panel — desktop only; a warm, reassuring first impression. */}
-      <aside className="auth-brand" aria-hidden="true">
-        <div className="auth-brand-head">
-          <Link href="/" className="brand" aria-label="Evolvea" tabIndex={-1}>
-            <span className="brand-dot" />
-            Evolvea
-          </Link>
-        </div>
-        <div className="auth-brand-body">
-          <h2 className="auth-brand-title">{t("heroHeadline")}</h2>
-          <ul className="auth-brand-points">
-            {points.map((p) => (
-              <li key={p}>
-                <span className="auth-brand-tick">
-                  <IconCheck size={15} />
-                </span>
-                {p}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p className="auth-brand-quote">{tf("quote")}</p>
-      </aside>
+    <DsRoot>
+      <div className="au-shell">
+        <a className="skip-link" href="#main">
+          {te("common.skipToContent")}
+        </a>
 
-      {/* Right panel — the form, with a compact header (brand + language). */}
-      <main className="auth-panel">
-        <header className="auth-panel-top">
-          <Link href="/" className="brand auth-panel-brand" aria-label="Evolvea">
-            <span className="brand-dot" aria-hidden="true" />
+        <aside className="au-aside">
+          <Link href="/" className="wordmark au-wordmark au-aside__brand" aria-label={t("brandLabel")}>
             Evolvea
           </Link>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginLeft: "auto" }}>
-            <ThemeToggle />
-            <LanguageSwitcher />
+          <div className="au-aside__body">
+            <p className="t-large au-aside__title">{t("panel.headline")}</p>
+            <ul className="au-trust">
+              {POINTS.map(({ key, icon }) => (
+                <li key={key}>
+                  <Icon name={icon} size={24} />
+                  <span>{t(`panel.${key}`)}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </header>
-        <div className="auth-panel-main">{children}</div>
-      </main>
-    </div>
+          <p className="t-foot t-soft">{t("panel.disclaimer")}</p>
+        </aside>
+
+        <div className="au-col">
+          <header className="au-top">
+            <Link href="/" className="wordmark au-wordmark" aria-label={t("brandLabel")}>
+              Evolvea
+            </Link>
+            <AuthLanguage />
+          </header>
+          <main id="main" className="au-main" tabIndex={-1}>
+            {children}
+          </main>
+        </div>
+      </div>
+    </DsRoot>
   );
 }

@@ -15,6 +15,8 @@ export interface FamilyOverview {
   parentName: string;
   subscription: SubscriptionRow | null;
   lastSessionAt: string | null;
+  /** Title of the exercise done in the last session (null = none in the window). */
+  lastExerciseTitle: string | null;
   sessionsWeek: number;
   sessions30: number;
   unread: number;
@@ -43,7 +45,7 @@ export const getFamilies = cache(async (therapistId: string): Promise<FamilyOver
     supabase.from("subscriptions").select("*"),
     supabase
       .from("sessions")
-      .select("id, child_id, started_at")
+      .select("id, child_id, started_at, exercise_id")
       .not("completed_at", "is", null)
       .gte("started_at", since.toISOString()),
     supabase
@@ -67,6 +69,19 @@ export const getFamilies = cache(async (therapistId: string): Promise<FamilyOver
       (p.plan_items ?? []).reduce((n, i) => n + (i.times_per_week ?? 0), 0),
     ]),
   );
+
+  // titles of the exercises of each child's last session ("dnes · Čí je dáždnik?")
+  const lastExerciseByChild = new Map<string, { at: string; exerciseId: string }>();
+  for (const s of sessions) {
+    const prev = lastExerciseByChild.get(s.child_id);
+    if (!prev || s.started_at > prev.at) lastExerciseByChild.set(s.child_id, { at: s.started_at, exerciseId: s.exercise_id });
+  }
+  const lastIds = [...new Set([...lastExerciseByChild.values()].map((l) => l.exerciseId))];
+  const titleById = new Map<string, string>();
+  if (lastIds.length > 0) {
+    const { data: titles } = await supabase.from("exercises").select("id, title").in("id", lastIds);
+    for (const e of titles ?? []) titleById.set(e.id, e.title);
+  }
 
   const DAY = 86_400_000;
   const now = Date.now();
@@ -95,6 +110,7 @@ export const getFamilies = cache(async (therapistId: string): Promise<FamilyOver
       parentName: parent?.full_name ?? "—",
       subscription: subs.get(child.id) ?? null,
       lastSessionAt: last,
+      lastExerciseTitle: titleById.get(lastExerciseByChild.get(child.id)?.exerciseId ?? "") ?? null,
       sessionsWeek: mine.filter((s) => new Date(s.started_at) >= weekAgo).length,
       sessions30: mine.length,
       unread: unread.filter((m) => m.child_id === child.id).length,

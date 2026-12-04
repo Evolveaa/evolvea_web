@@ -1,8 +1,13 @@
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import ConversationPlayer from "@/components/conversation/ConversationPlayer";
+import PlayerUnavailable from "@/components/conversation/PlayerUnavailable";
+import { parseReviewQuery, reviewAllowed, wantsRestart } from "@/components/conversation/review";
+import { conversationTitles, reflectionHrefFor } from "@/components/conversation/server";
 import ExercisePlayer from "@/components/player/ExercisePlayer";
 import { hasAccess } from "@/lib/billing";
+import { contentLangFor, loadConversation } from "@/lib/conversation/content";
+import { getConversationRows } from "@/lib/data/conversation";
 import {
   buildWeekOverview,
   computeStreak,
@@ -15,10 +20,20 @@ import { requireRole } from "@/lib/data/user";
 import { createClient } from "@/lib/supabase/server";
 import { asSupportLevel, tryParseExerciseContent, type ExerciseRow } from "@/lib/exercises/types";
 
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+/**
+ * A plan item from the therapist (any exercise type). Dispatches on the content
+ * type (REDESIGN §3.1): conversation exercises open the conversation player
+ * (the session links to this plan item), every other type the legacy
+ * ExercisePlayer with unchanged props.
+ */
 export default async function ExercisePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ planItemId: string }>;
+  searchParams: SearchParams;
 }) {
   await requireRole("parent");
   const { planItemId } = await params;
@@ -39,17 +54,41 @@ export default async function ExercisePage({
   // Voice recording (describe-the-picture) is opt-in per child.
   const { data: childRow } = await supabase
     .from("children")
-    .select("speech_consent_at")
+    .select("speech_consent_at, therapist_id, birth_year")
     .eq("id", item.plans.child_id)
     .maybeSingle();
   const speechConsent = !!childRow?.speech_consent_at;
 
   const exercise = item.exercises as ExerciseRow;
   const content = tryParseExerciseContent(exercise.content);
+  const childId = item.plans.child_id;
+
+  if (!content) return <PlayerUnavailable href="/app" />;
+
+  // Parent–child conversation assigned by the therapist: the conversation player.
+  if (content.type === "conversation") {
+    const [locale, rows, sp] = await Promise.all([getLocale(), getConversationRows(), searchParams]);
+    const lang = contentLangFor(locale);
+    const [bundle, titles] = await Promise.all([loadConversation(content.slug, lang), conversationTitles(lang)]);
+    if (!bundle) return <PlayerUnavailable href="/app" />;
+    return (
+      <ConversationPlayer
+        exercise={bundle}
+        mode="live"
+        childId={childId}
+        planItemId={item.id}
+        closeHref="/app"
+        hasTherapist={!!childRow?.therapist_id}
+        restart={wantsRestart(sp)}
+        review={reviewAllowed("live") ? parseReviewQuery(sp) : null}
+        reflectionHref={reflectionHrefFor(content.slug, childRow?.birth_year, rows)}
+        titles={titles}
+      />
+    );
+  }
 
   // Session chaining: after saving, offer the next exercise from today's
   // adaptive queue instead of bouncing the parent back home between each one.
-  const childId = item.plans.child_id;
   const [plan, sessions] = await Promise.all([
     getActivePlan(childId),
     getRecentSessions(childId),
@@ -70,27 +109,12 @@ export default async function ExercisePage({
   const practisedToday = sessions.some((s) => localDayKey(s.started_at) === todayKey);
   const streakAfterSave = computeStreak(sessions) + (practisedToday ? 0 : 1);
 
-  if (!content) {
-    const t = await getTranslations("player");
-    return (
-      <div className="auth-main" style={{ paddingTop: "3rem" }}>
-        <div className="auth-card">
-          <h1 className="auth-title">{t("brokenTitle")}</h1>
-          <p className="auth-lead">{t("brokenLead")}</p>
-          <Link href="/app" className="btn btn-primary btn-block">
-            {t("backHome")}
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <ExercisePlayer
       exercise={exercise}
       content={content}
       supportLevel={asSupportLevel(item.support_level)}
-      childId={item.plans.child_id}
+      childId={childId}
       planItemId={item.id}
       mode="live"
       closeHref="/app"

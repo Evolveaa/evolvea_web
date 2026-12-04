@@ -1,0 +1,231 @@
+{
+  "nav": {
+    "label": "Hlavná navigácia"
+  },
+  "back": {
+    "exercises": "Cvičenia",
+    "profile": "Profil"
+  },
+  "pricePerMonth": "{value} / mesiac",
+  "home": {
+    "sub": {
+      "title": "Skúšobné obdobie",
+      "daysLeft": "{n, plural, one {Ešte # deň} few {Ešte # dni} other {Ešte # dní}}, potom {value} mesačne.",
+      "lastDay": "Končí dnes. Potom {value} mesačne.",
+      "action": "Aktivovať"
+    },
+    "card": {
+      "fromPlan": "Ďalšie z plánu od logopéda",
+      "start": "Začať",
+      "locked": {
+        "expired": "Skúšobné obdobie sa skončilo",
+        "canceled": "Predplatné je zrušené",
+        "none": "Predplatné nie je aktívne",
+        "title": "Pokračujte tam, kde ste skončili",
+        "body": "Plán aj história zostávajú uložené. {value} mesačne, zrušíte kedykoľvek.",
+        "action": "Aktivovať predplatné"
+      }
+    },
+    "dose": {
+      "title": "Od logopéda dnes",
+      "titleWeek": "Od logopéda",
+      "weekCount": "{n} z {total} tento týždeň",
+      "weekDone": "Tento týždeň máte plán splnený.",
+      "wholePlan": "Celý plán",
+      "doneToday": "Hotové dnes",
+      "minutes": "asi {n} min",
+      "conversation": "Rozhovor"
+    },
+    "conversations": {
+      "title": "Rozhovory",
+      "lead": "Môžete ich robiť kedykoľvek, aj nad rámec plánu od logopéda.",
+      "agePill": "Vek {n} rokov",
+      "empty": "Rozhovory sa nepodarilo načítať. Skúste obnoviť stránku."
+    },
+    "therapist": {
+      "title": "Váš logopéd",
+      "meta": "odpovedá zvyčajne do 24 hodín"
+    },
+    "support": {
+      "1": "samostatne",
+      "2": "s pomocou",
+      "3": "s oporou"
+    }
+  },
+  "child": {
+    "sheetTitle": "Ktoré dieťa cvičí?",
+    "add": "Pridať ďalšie dieťa",
+    "switch": "Prepnúť",
+    "pillLabel": "Cvičí {value}. Prepnúť dieťa",
+    "age": "{n, plural, one {# rok} few {# roky} other {# rokov}}",
+    "ageUnknown": "Vek neuvedený"
+  },
+  "redeem": {
+    "title": "Zadajte kód od logopéda",
+    "lead": "Kód prepojí vaše dieťa s jeho logopédom. Dostali ste ho v pozvánke.",
+    "codeLabel": "Kód pozvánky",
+    "codeHint": "8 znakov, napríklad ABCD2345.",
+    "noCodeTitle": "Nemáte kód?",
+    "noCodeBody": "Požiadajte oň svojho logopéda. Vytvorí ho za pár sekúnd a pošle vám ho e-mailom.",
+    "link": "Prepojiť dieťa",
+    "linking": "Prepájame…",
+    "linked": "Dieťa je prepojené s logopédom."
+  },
+  "detail": {
+    "deNote": "Obsah cvičenia je v slovenčine.",
+    "activate": "Aktivovať predplatné"
+  },
+  "plan": {
+    "title": "Celý plán",
+    "from": "{value} · od {date}",
+    "fromNoTherapist": "Od {date}",
+    "note": "Odkaz od logopéda",
+    "week": "Tento týždeň",
+    "itemMeta": "{n}× týždenne · tento týždeň {count}×",
+    "targetMet": "Tento týždeň splnené",
+    "rhythm": "Odporúčaný týždenný rytmus",
+    "rhythmLead": "Takto si môžete cvičenia rozložiť počas týždňa. Ak deň vynecháte, nič sa nestratí: na Cvičeniach vždy uvidíte, čo je na rade.",
+    "free": "Voľno",
+    "today": "Dnes",
+    "days": {
+      "mon": "Pondelok",
+      "tue": "Utorok",
+      "wed": "Streda",
+      "thu": "Štvrtok",
+      "fri": "Piatok",
+      "sat": "Sobota",
+      "sun": "Nedeľa"
+    },
+    "empty": {
+      "title": "Logopéd zatiaľ nepripravil plán",
+      "body": "Keď ho pripraví, nájdete ho tu. Dovtedy môžete robiť rozhovory alebo napísať logopédovi.",
+      "action": "Späť na cvičenia"
+    }
+  },
+  "progress": {
+    "intro": "Prehľad cvičení, ktoré ste spolu urobili. Nejde o body ani o skóre.",
+    "statSessions": "{n, plural, one {dokončené cvičenie za 90 dní} few {dokončené cvičenia za 90 dní} other {dokončených cvičení za 90 dní}}",
+    "statTried": "vyskúšaných rozhovorov",
+    "statOf": "z {total}",
+    "statsLabel": "Súhrn",
+    "plan": "Plán od logopéda",
+    "thisWeek": "Tento týždeň",
+    "goals": "Na čom pracujeme",
+    "goalsCount": "{n, plural, one {# cieľ} few {# ciele} other {# cieľov}}",
+    "goalsHint": "Ciele nastavuje logopéd a priebežne ich s vami upraví.",
+    "goalStatus": {
+      "start": "Začíname",
+      "onWay": "Na ceste",
+      "near": "Blízko cieľa"
+    },
+    "goalDue": "do {date}",
+    "goalDone": "Splnené {date}",
+    "goalDoneLabel": "Splnené",
+    "goalSheet": {
+      "status": "Stav",
+      "feeds": "Cvičenia z plánu k tomuto cieľu",
+      "noItems": "V aktuálnom pláne k nemu zatiaľ nie je žiadne cvičenie.",
+      "write": "Napísať logopédovi"
+    },
+    "repeat": "Oplatí sa zopakovať",
+    "historyOlder": "Staršie záznamy",
+    "sheet": {
+      "meta": "{date} · {min} min",
+      "parentNote": "Vaša poznámka pre logopéda",
+      "repeat": "Zopakovať cvičenie",
+      "noDetail": "Pri tomto cvičení sa podrobný záznam neukladá."
+    },
+    "privacy": "Záznamy vidíte vy a váš logopéd. Uložené sú v EÚ."
+  },
+  "messages": {
+    "title": "Správy",
+    "therapistFoot": "Váš logopéd · odpovedá zvyčajne do 24 hodín",
+    "noTherapist": "Keď dieťa prepojíte s logopédom, budete si tu môcť písať."
+  },
+  "profile": {
+    "title": "Profil",
+    "child": "Dieťa",
+    "name": "Meno",
+    "nameHint": "Stačí krstné meno alebo prezývka.",
+    "birthYear": "Rok narodenia",
+    "birthYearUnset": "Neuvedený",
+    "save": "Uložiť",
+    "saving": "Ukladá sa…",
+    "saved": "Uložené.",
+    "saveError": "Uloženie sa nepodarilo. Skúste to znova.",
+    "nameError": "Napíšte meno dieťaťa.",
+    "therapist": "Logopéd",
+    "therapistPlan": "Plán „{title}“ od {date}",
+    "therapistNoPlan": "Plán ešte nepripravil",
+    "writeMessage": "Napísať správu",
+    "unread": "{n, plural, one {# nová} few {# nové} other {# nových}}",
+    "subscription": "Predplatné",
+    "planName": "Rodinný plán",
+    "state": {
+      "trial": "{n, plural, =0 {Skúšobné, končí dnes} one {Skúšobné, ešte # deň} few {Skúšobné, ešte # dni} other {Skúšobné, ešte # dní}}",
+      "active": "Aktívne",
+      "expired": "Skončilo sa",
+      "canceled": "Zrušené",
+      "none": "Neaktívne"
+    },
+    "activate": "Aktivovať predplatné",
+    "voice": "Hlasové nahrávky",
+    "voiceSwitch": "Povoliť nahrávanie pri cvičeniach",
+    "voiceHint": "Pri cvičeniach s opisom obrázka sa nahrá, ako dieťa rozpráva, a pomocník posúdi, či spomenulo, čo malo. Nahrávky vidí len váš logopéd, po 30 dňoch sa samy vymažú a súhlas môžete kedykoľvek odvolať.",
+    "voiceOn": "Nahrávanie je povolené.",
+    "voiceOff": "Nahrávanie je vypnuté.",
+    "voiceError": "Zmenu sa nepodarilo uložiť. Skúste to znova.",
+    "settings": "Nastavenia",
+    "app": "O aplikácii",
+    "aboutMethod": "O metóde",
+    "privacy": "Súkromie a údaje",
+    "account": "Účet",
+    "email": "E-mail",
+    "addChild": "Pridať ďalšie dieťa",
+    "signOut": "Odhlásiť sa",
+    "cancelSub": "Zrušiť predplatné",
+    "cancelSubTitle": "Zrušiť predplatné?",
+    "cancelSubBody": "Prístup k cvičeniam sa skončí. Plán, história aj správy zostanú uložené a predplatné môžete kedykoľvek obnoviť.",
+    "cancelSubConfirm": "Zrušiť predplatné",
+    "cancelSubKeep": "Ponechať predplatné",
+    "deleteChild": "Vymazať údaje dieťaťa",
+    "deleteTitle": "Vymazať všetky údaje dieťaťa {value}?",
+    "deleteBody": "Natrvalo sa odstráni profil dieťaťa, plán, všetky záznamy z cvičení a správy s logopédom. Toto sa nedá vrátiť späť.",
+    "deleteConfirm": "Vymazať natrvalo",
+    "deleteKeep": "Ponechať údaje",
+    "deleteError": "Údaje sa nepodarilo vymazať. Skúste to znova.",
+    "version": "Verzia {version}"
+  },
+  "about": {
+    "intro": "Ako fungujú cvičenia, z akého výskumu vychádzajú a čo je dobré vedieť.",
+    "metodika": "Metodika cvičení od logopéda",
+    "metodikaLead": "Cvičenia, ktoré vám logopéd zaradí do plánu, vychádzajú z overených metód prevencie a terapie porúch reči a čítania. Pri každej oblasti je metóda a jej autori.",
+    "metodikaSources": "Zdroje metodiky",
+    "privacy": "Súkromie a údaje"
+  },
+  "checkout": {
+    "title": "Predplatné",
+    "leadTrial": "{n, plural, =0 {Skúšobné obdobie sa končí dnes. Po aktivácii môžete cvičiť bez prerušenia.} one {Skúšobné obdobie beží ešte # deň. Po aktivácii môžete cvičiť bez prerušenia.} few {Skúšobné obdobie beží ešte # dni. Po aktivácii môžete cvičiť bez prerušenia.} other {Skúšobné obdobie beží ešte # dní. Po aktivácii môžete cvičiť bez prerušenia.}}",
+    "leadExpired": "Aktivujte predplatné a pokračujte tam, kde ste skončili. Plán aj história zostávajú uložené.",
+    "planName": "Rodinný plán",
+    "planFor": "{value} · plný prístup",
+    "perMonth": "mesačne",
+    "benefits": "Čo predplatné zahŕňa",
+    "benefit1": "Denné cvičenia podľa plánu od logopéda",
+    "benefit2": "20 rozhovorov pre vás a dieťa",
+    "benefit3": "História pre vás aj pre logopéda",
+    "benefit4": "Správy s logopédom",
+    "testNote": "Toto je testovacia platobná brána. Nezadávajte skutočné údaje o karte, nič sa neúčtuje.",
+    "cardNumber": "Číslo karty",
+    "cardExpiry": "Platnosť",
+    "pay": "Zaplatiť a aktivovať",
+    "paying": "Spracúva sa…",
+    "payError": "Platbu sa nepodarilo spracovať. Skúste to znova.",
+    "cancelAnytime": "Zrušíte kedykoľvek v Profile.",
+    "successTitle": "Predplatné je aktívne",
+    "successBody": "Ďakujeme. Môžete cvičiť bez obmedzení.",
+    "activeTitle": "Predplatné už beží",
+    "activeBody": "Máte plný prístup ku všetkým cvičeniam.",
+    "toExercises": "Späť na cvičenia"
+  }
+}

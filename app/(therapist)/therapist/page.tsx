@@ -1,173 +1,207 @@
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
-import { getSessionProfile } from "@/lib/data/user";
+import { Avatar, Button, EmptyState, SectionHeader, StatStrip, Tag } from "@/components/ds";
+import { AdherenceMeter, CellTitle, DataTable, type TableRow } from "@/components/therapist/DataTable";
+import PageHeader from "@/components/therapist/PageHeader";
+import { accessState, trialDaysLeft } from "@/lib/billing";
+import { childAge } from "@/lib/conversation/age";
 import { getFamilies, type FamilyOverview } from "@/lib/data/therapist";
-import { accessState } from "@/lib/billing";
+import { getSessionProfile } from "@/lib/data/user";
+import { localDayKey } from "@/lib/data/parent";
+import { splitFamilies, triageReasons } from "@/lib/therapist/triage";
 
-const STATE_HUE: Record<string, string> = {
-  active: "hue-green",
-  trial: "hue-sky",
-  expired: "hue-amber",
-  canceled: "hue-rose",
-  none: "hue-navy",
-};
+const CALM_LIMIT = 8;
 
-/** A family lands in triage when the data says the therapist should act. */
-function needsAttention(f: FamilyOverview): boolean {
-  return (
-    f.unread > 0 ||
-    f.engagement === "silent" ||
-    f.engagement === "slowed" ||
-    (f.weeklyTarget > 0 && f.sessionsWeek < Math.ceil(f.weeklyTarget / 2) && f.engagement !== "fresh")
-  );
+/** Whole calendar days between two day keys (YYYY-MM-DD, Europe/Bratislava). */
+function dayDiff(fromKey: string, toKey: string): number {
+  return Math.round((Date.parse(`${toKey}T00:00:00Z`) - Date.parse(`${fromKey}T00:00:00Z`)) / 86_400_000);
 }
 
-export default async function TherapistDashboard() {
-  const t = await getTranslations("therapist");
-  const tc = await getTranslations("common");
-  const format = await getFormatter();
-  const session = await getSessionProfile();
+export default async function TherapistDashboard({ searchParams }: { searchParams: Promise<{ all?: string }> }) {
+  const { all } = await searchParams;
+  const [t, te, tt, format, session] = await Promise.all([
+    getTranslations("therapist"),
+    getTranslations("ev"),
+    getTranslations("evTherapist"),
+    getFormatter(),
+    getSessionProfile(),
+  ]);
   if (!session) return null;
 
   const families = await getFamilies(session.profile.id);
   const activeWeek = families.filter((f) => f.sessionsWeek > 0).length;
   const unreadTotal = families.reduce((n, f) => n + f.unread, 0);
+  const { attention, calm } = splitFamilies(families);
+  const shownCalm = all === "1" ? calm : calm.slice(0, CALM_LIMIT);
+  const todayKey = localDayKey(new Date());
 
-  // families with no session in the 30-day window sort as most-quiet, not least
-  const quietDays = (f: FamilyOverview) =>
-    f.daysSinceLast ?? (f.engagement === "fresh" ? -1 : 9999);
-  const attention = families
-    .filter(needsAttention)
-    .sort((a, b) => quietDays(b) - quietDays(a) || b.unread - a.unread);
-  const calm = families.filter((f) => !needsAttention(f));
-
-  const renderRow = (f: FamilyOverview, triage: boolean) => {
-    const state = accessState(f.subscription);
-    const behindPlan =
-      f.weeklyTarget > 0 && f.sessionsWeek < Math.ceil(f.weeklyTarget / 2) && f.engagement !== "fresh";
-    return (
-      <li key={f.child.id}>
-        <Link href={`/therapist/families/${f.child.id}`} className="row-item" data-triage={triage ? f.engagement : undefined}>
-          <span className="row-ico" aria-hidden="true">
-            {f.child.avatar}
-          </span>
-          <span className="row-body">
-            <span className="row-title">
-              {f.child.first_name}
-              {f.child.birth_year
-                ? ` · ${tc("ageYears", { age: new Date().getFullYear() - f.child.birth_year })}`
-                : ""}
-              {f.unread > 0 && (
-                <span className="badge-count" style={{ marginLeft: "0.5rem" }}>
-                  {f.unread}
-                </span>
-              )}
-            </span>
-            <span className="row-sub">
-              {f.parentName} ·{" "}
-              {f.lastSessionAt
-                ? t("lastActivity", {
-                    date: format.relativeTime(new Date(f.lastSessionAt)),
-                  })
-                : f.engagement === "fresh"
-                  ? t("noActivityYet")
-                  : t("noRecentActivity")}
-            </span>
-            {triage && (
-              <span className="row-flags">
-                {f.engagement === "silent" && (
-                  <span className="flag flag-alert">
-                    {f.daysSinceLast === null
-                      ? t("flags.quiet30")
-                      : t("flags.silentDays", { days: f.daysSinceLast })}
-                  </span>
-                )}
-                {f.engagement === "slowed" && (
-                  <span className="flag flag-warn">{t("flags.slowed")}</span>
-                )}
-                {behindPlan && f.engagement !== "silent" && (
-                  <span className="flag flag-warn">{t("flags.behindPlan")}</span>
-                )}
-                {f.unread > 0 && <span className="flag flag-info">{t("flags.unread")}</span>}
-              </span>
-            )}
-          </span>
-          <span className="row-end">
-            <span className={`chip chip-hue ${STATE_HUE[state]}`}>
-              {t(`subState.${state}`)}
-            </span>
-            <span style={{ display: "block", marginTop: "0.25rem" }}>
-              {f.weeklyTarget > 0
-                ? t("weekAdherence", { done: f.sessionsWeek, target: f.weeklyTarget })
-                : t("weekSessions", { count: f.sessionsWeek })}
-            </span>
-          </span>
-        </Link>
-      </li>
-    );
+  const child = (f: FamilyOverview) => {
+    const age = childAge(f.child.birth_year);
+    return {
+      lead: <Avatar name={f.child.first_name} size={32} />,
+      cell: <CellTitle title={f.child.first_name} meta={age !== null ? te("count.years", { n: age }) : undefined} />,
+    };
   };
+
+  const subscription = (f: FamilyOverview) => {
+    const state = accessState(f.subscription);
+    if (state === "trial" && f.subscription) return tt("sub.trialDays", { n: trialDaysLeft(f.subscription) });
+    return t(`subState.${state}`);
+  };
+
+  const week = (f: FamilyOverview) =>
+    f.weeklyTarget > 0 ? (
+      <AdherenceMeter done={f.sessionsWeek} target={f.weeklyTarget} label={te("common.nOfTotal", { n: f.sessionsWeek, total: f.weeklyTarget })} />
+    ) : (
+      <span className="tp-soft ds-num">{tt("dash.weekCount", { count: f.sessionsWeek })}</span>
+    );
+
+  const reasonText = (r: ReturnType<typeof triageReasons>[number]) => {
+    switch (r.kind) {
+      case "silent":
+        return r.days === null ? t("flags.quiet30") : t("flags.silentDays", { days: r.days });
+      case "behind":
+        return t("flags.behindPlan");
+      case "slowed":
+        return t("flags.slowed");
+      case "unread":
+        return t("flags.unread");
+    }
+  };
+
+  const lastActivity = (f: FamilyOverview) => {
+    if (!f.lastSessionAt) {
+      const since = format.dateTime(new Date(f.child.created_at), { day: "numeric", month: "numeric" });
+      return f.engagement === "fresh"
+        ? tt("dash.notYet", { date: since })
+        : t("noRecentActivity");
+    }
+    const days = Math.max(0, dayDiff(localDayKey(f.lastSessionAt), todayKey));
+    const when = days === 0 ? tt("dash.today") : days === 1 ? tt("dash.yesterday") : tt("dash.daysAgo", { days });
+    return f.lastExerciseTitle ? `${when} · ${f.lastExerciseTitle}` : when;
+  };
+
+  const attentionRows: TableRow[] = attention.map((f) => {
+    const c = child(f);
+    return {
+      key: f.child.id,
+      href: `/therapist/families/${f.child.id}`,
+      linkLabel: f.child.first_name,
+      lead: c.lead,
+      cells: {
+        child: c.cell,
+        parent: f.parentName,
+        reason: (
+          <span className="tp-tags">
+            {triageReasons(f).map((r, i) => (
+              <Tag key={r.kind} tone={i === 0 ? "inverse" : "neutral"}>
+                {reasonText(r)}
+              </Tag>
+            ))}
+          </span>
+        ),
+        week: week(f),
+        sub: subscription(f),
+      },
+    };
+  });
+
+  const calmRows: TableRow[] = shownCalm.map((f) => {
+    const c = child(f);
+    return {
+      key: f.child.id,
+      href: `/therapist/families/${f.child.id}`,
+      linkLabel: f.child.first_name,
+      lead: c.lead,
+      cells: {
+        child: c.cell,
+        parent: f.parentName,
+        last: <span className="tp-soft">{lastActivity(f)}</span>,
+        week: week(f),
+        sub: subscription(f),
+      },
+    };
+  });
+
+  const cols = (third: { key: string; label: string }) => [
+    { key: "child", label: tt("dash.colChild"), width: "minmax(0, 1.1fr)" },
+    { key: "parent", label: t("parentLabel"), width: "minmax(0, 1.1fr)", narrow: "meta" as const },
+    { key: third.key, label: third.label, width: "minmax(0, 1.7fr)", narrow: third.key === "reason" ? ("hide" as const) : ("meta" as const) },
+    { key: "week", label: tt("dash.colWeek"), width: "108px", narrow: "meta" as const },
+    { key: "sub", label: tt("dash.colSub"), width: "minmax(0, 1fr)", narrow: "meta" as const },
+  ];
 
   return (
     <>
-      <div className="card-head" style={{ marginBottom: 0 }}>
-        <div>
-          <h1 className="page-h">{t("dashTitle")}</h1>
-          <p className="page-sub">{t("dashLead", { name: session.profile.full_name })}</p>
-        </div>
-        <Link href="/therapist/invites" className="btn btn-primary btn-sm">
-          ＋ {t("newInvite")}
-        </Link>
-      </div>
+      <PageHeader
+        title={t("dashTitle")}
+        lede={tt("dash.lede")}
+        actions={
+          <Button href="/therapist/invites" size="compact" icon="plus" block={false}>
+            {t("newInvite")}
+          </Button>
+        }
+      />
 
-      <div className="stat-grid" style={{ marginBottom: "1.4rem" }}>
-        <div className="stat">
-          <b>{families.length}</b>
-          <span>{t("statFamilies")}</span>
-        </div>
-        <div className="stat">
-          <b>{activeWeek}</b>
-          <span>{t("statActiveWeek")}</span>
-        </div>
-        <div className="stat">
-          <b>{unreadTotal}</b>
-          <span>{t("statUnread", { count: unreadTotal })}</span>
-        </div>
-        <div className="stat" data-tone={attention.length > 0 ? "warn" : "ok"}>
-          <b>{attention.length}</b>
-          <span>{t("statAttention")}</span>
-        </div>
-      </div>
+      <StatStrip
+        label={tt("dash.statsLabel")}
+        items={[
+          { value: families.length, label: t("statFamilies") },
+          { value: activeWeek, label: t("statActiveWeek") },
+          { value: attention.length, label: t("statAttention") },
+          { value: unreadTotal, label: t("statUnread", { count: unreadTotal }) },
+        ]}
+      />
 
       {families.length === 0 ? (
-        <div className="empty">
-          <span className="empty-emoji" aria-hidden="true">👪</span>
-          <b>{t("noFamiliesTitle")}</b>
-          <p>{t("noFamiliesLead")}</p>
-          <div style={{ marginTop: "1rem" }}>
-            <Link href="/therapist/invites" className="btn btn-primary btn-sm">
-              {t("newInvite")}
-            </Link>
-          </div>
-        </div>
+        <EmptyState
+          icon="users"
+          title={t("noFamiliesTitle")}
+          body={t("noFamiliesLead")}
+          action={{ label: tt("dash.createInvite"), href: "/therapist/invites" }}
+        />
       ) : (
         <>
           {attention.length > 0 && (
-            <>
-              <p className="section-label section-label-warn">
-                {t("attentionTitle", { count: attention.length })}
-              </p>
-              <ul className="row-list row-grid" style={{ marginBottom: "1.4rem" }}>
-                {attention.map((f) => renderRow(f, true))}
-              </ul>
-            </>
+            <section aria-labelledby="tp-attention">
+              <SectionHeader
+                id="tp-attention"
+                title={tt("dash.attention")}
+                aside={<span className="t-foot t-soft">{tt("dash.familiesCount", { n: attention.length })}</span>}
+              />
+              <DataTable
+                labelledBy="tp-attention"
+                columns={cols({ key: "reason", label: tt("dash.colReason") })}
+                rows={attentionRows}
+              />
+            </section>
           )}
           {calm.length > 0 && (
-            <>
-              {attention.length > 0 && (
-                <p className="section-label">{t("calmTitle")}</p>
-              )}
-              <ul className="row-list row-grid">{calm.map((f) => renderRow(f, false))}</ul>
-            </>
+            <section aria-labelledby="tp-calm">
+              <SectionHeader
+                id="tp-calm"
+                title={attention.length > 0 ? tt("dash.others") : tt("dash.allFamilies")}
+                aside={<span className="t-foot t-soft">{tt("dash.familiesCount", { n: calm.length })}</span>}
+              />
+              <DataTable
+                labelledBy="tp-calm"
+                columns={cols({ key: "last", label: tt("dash.colLast") })}
+                rows={calmRows}
+                footer={
+                  calm.length > CALM_LIMIT ? (
+                    all === "1" ? (
+                      <Link href="/therapist" className="tp-link" scroll={false}>
+                        {tt("dash.showFewer")}
+                      </Link>
+                    ) : (
+                      <Link href="/therapist?all=1" className="tp-link" scroll={false}>
+                        {tt("dash.showAll", { n: calm.length })}
+                      </Link>
+                    )
+                  ) : undefined
+                }
+              />
+            </section>
           )}
         </>
       )}

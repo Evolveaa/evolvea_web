@@ -1,28 +1,29 @@
-import { getTranslations } from "next-intl/server";
-import AppShell from "@/components/app/AppShell";
-import { requireRole } from "@/lib/data/user";
+// legacy classes are still used by the shared MessageThread / SessionDetail until they are restyled (REDESIGN §4.2)
+import "@/styles/app.css";
+import "@/styles/ds/screens/home.css";
+import DsRoot from "@/components/ds/DsRoot";
+import { dsViewport } from "@/components/ds";
+import { ParentNav } from "@/components/parent/ParentNav";
+import { getChildren } from "@/lib/data/parent";
 import { getUnreadCount } from "@/lib/data/unread";
+import { requireRole } from "@/lib/data/user";
 
-export default async function ParentLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export const viewport = dsViewport;
+
+/**
+ * Parent area (docs/REDESIGN.md §1): DS root + 4-tab shell. Without a linked
+ * child the navigation is hidden and every page shows the invite-code screen
+ * (DESIGN-WEB §3.5).
+ */
+export default async function ParentLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const profile = await requireRole("parent");
-  const t = await getTranslations("shell");
-  const unread = await getUnreadCount(profile.id);
+  const [unread, kids] = await Promise.all([getUnreadCount(profile.id), getChildren()]);
 
   return (
-    <AppShell
-      profile={profile}
-      home="/app"
-      tabsLabel={t("navLabel")}
-      tabs={[
-        { href: "/app", label: t("tabs.today"), icon: "home" },
-        { href: "/app/plan", label: t("tabs.plan"), icon: "plan" },
-        { href: "/app/progress", label: t("tabs.progress"), icon: "progress" },
-        { href: "/app/messages", label: t("tabs.messages"), icon: "messages", badge: unread },
-      ]}
-    >
-      {children}
-    </AppShell>
+    <DsRoot>
+      <ParentNav unread={unread} bare={kids.length === 0}>
+        {children}
+      </ParentNav>
+    </DsRoot>
   );
 }

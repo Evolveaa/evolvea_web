@@ -1,0 +1,63 @@
+{
+  "bar": {
+    "close": "Zavrieť cvičenie",
+    "progress": "Postup cvičením"
+  },
+  "step": {
+    "intro": "Úvod",
+    "strategy": "Môj plán",
+    "selfEval": "Ohliadnutie",
+    "task": "Úloha {n} z {total}",
+    "guided": "Krok {n} z {total}",
+    "closing": "Na záver"
+  },
+  "intro": {
+    "over": "Cvičenie od logopéda",
+    "overPreview": "Náhľad cvičenia",
+    "area": "Oblasť",
+    "duration": "Trvanie",
+    "level": "Úroveň",
+    "levelValue": "{n} z 3",
+    "minutes": "asi {count} min",
+    "supportOver": "Miera opory dnes",
+    "sayOver": "Povedzte dieťaťu",
+    "start": "Začať"
+  },
+  "quit": {
+    "title": "Ukončiť cvičenie?",
+    "body": "Postup sa neuloží.",
+    "confirm": "Ukončiť",
+    "cancel": "Pokračovať v cvičení"
+  },
+  "task": {
+    "myPlan": "Môj plán: {title}",
+    "help": "Sprievodca",
+    "helpLabel": "Prejsť na sprievodcu pre rodiča",
+    "stage": "Úloha pre dieťa"
+  },
+  "choice": {
+    "chosen": "Vybrané"
+  },
+  "done": {
+    "title": "Hotovo",
+    "sayOver": "Povedzte spolu nahlas",
+    "today": "Dnešné cvičenie",
+    "tasks": "{n, plural, one {# úloha} few {# úlohy} other {# úloh}}",
+    "steps": "{n, plural, one {# krok} few {# kroky} other {# krokov}}",
+    "spoken": "{n, plural, one {# povedaná úloha} few {# povedané úlohy} other {# povedaných úloh}}",
+    "minutes": "{n} min",
+    "kvPlan": "Plán dieťaťa",
+    "kvSelf": "Ako to videlo dieťa",
+    "kvHints": "Pomôcky",
+    "detailNote": "Podrobný záznam dostane logopéd. Vy sa nemusíte pozerať na čísla.",
+    "save": "Uložiť a poslať",
+    "savedTitle": "Uložené a odoslané",
+    "previewNote": "Toto bol náhľad cvičenia, nič sa neukladá.",
+    "next": "Ďalej: {title}",
+    "backHome": "Späť na cvičenia",
+    "closePreview": "Zavrieť náhľad",
+    "dayDoneTitle": "Dnešný plán je hotový",
+    "dayDoneLead": "Krátko a pravidelne, presne takto sa rastie. Vidíme sa zajtra.",
+    "noteLabel": "Poznámka pre logopéda"
+  }
+}

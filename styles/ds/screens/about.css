@@ -1,0 +1,114 @@
+/* ==========================================================================
+   O metóde — evolvea_app/design/DESIGN.md §8.6 (mockup #k), docs/REDESIGN.md §1.7
+   (+ the old Metodika at #metodika, privacy at #sukromie).
+   ========================================================================== */
+
+:where(.ev) {
+  .about__lead {
+    margin: -2px 4px 10px;
+  }
+  .about-anchor {
+    scroll-margin-top: 16px;
+  }
+  @media (min-width: 768px) and (max-width: 1099px) {
+    .about-anchor {
+      scroll-margin-top: calc(var(--topnav-h) + 16px);
+    }
+  }
+  .about-refsrow {
+    margin-top: 10px;
+  }
+  .about-refs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 2px;
+    margin-top: 8px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .about-refs > span {
+    margin-right: 4px;
+  }
+  .about-ref {
+    min-width: 44px;
+    min-height: 44px;
+    margin: -6px -4px;
+    padding: 0 6px;
+    border-radius: 8px;
+    color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+    text-underline-offset: 3px;
+  }
+  @media (hover: hover) {
+    .about-ref:hover {
+      text-decoration: underline;
+    }
+  }
+  .about-ref:focus-visible {
+    text-decoration: underline;
+  }
+  .about-principles {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .about-tier,
+  .about-qtype {
+    display: grid;
+    gap: 2px 12px;
+    padding: 12px 16px;
+  }
+  .about-tier {
+    grid-template-columns: 18px minmax(0, 1fr);
+    align-items: start;
+    --divider-inset: 46px;
+  }
+  .about-tier .tier-glyph {
+    margin-top: 3px;
+  }
+  .about-tier__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .about-qtype {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about__disclaimer {
+    margin: 20px 4px 0;
+  }
+  .about-reflist {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 8px;
+  }
+  .about-reflist li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 12px;
+    padding: 4px 6px;
+    border-radius: 8px;
+  }
+  .about-reflist li.is-target {
+    background: var(--accent-tint);
+  }
+  .about-reflist__n {
+    color: var(--soft);
+    text-align: right;
+  }
+  .about-reflist--sources {
+    font-size: var(--fs-callout);
+    line-height: var(--lh-callout);
+  }
+  .about-source__work {
+    display: block;
+    font-weight: 500;
+  }
+  .about-source__note {
+    display: block;
+    margin-top: 2px;
+  }
+}

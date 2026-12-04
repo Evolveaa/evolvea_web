@@ -1,47 +1,28 @@
 import { useTranslations } from "next-intl";
+import "@/styles/ds/screens/review.css";
+import ConversationSessionDetail from "@/components/therapist/ConversationSessionDetail";
 import type { Json } from "@/lib/database.types";
+import { parseConversationDetail } from "@/lib/conversation/session";
+import { hasSessionDetail } from "@/lib/therapist/session-detail";
 
 const isObj = (v: Json | undefined): v is { [k: string]: Json | undefined } =>
   typeof v === "object" && v !== null && !Array.isArray(v);
 
-/** Whether <SessionDetail> would render anything — so callers can skip offering
- *  an empty expansion for sessions that carry no reviewable detail. */
-export function hasSessionDetail(detail: Json | null): boolean {
-  if (!isObj(detail)) return false;
-  if (isObj(detail.metacognition)) {
-    const m = detail.metacognition;
-    if (typeof m.strategy === "string" || typeof m.selfEval === "string") return true;
-  }
-  if (
-    Array.isArray(detail.steps) &&
-    detail.steps.some(
-      (s) =>
-        isObj(s) &&
-        ((Array.isArray(s.choices) && s.choices.length > 0) ||
-          (isObj(s.fields) && Object.keys(s.fields).length > 0)),
-    )
-  )
-    return true;
-  if (Array.isArray(detail.items) && detail.items.length > 0) return true;
-  if (typeof detail.moves === "number") return true;
-  if (Array.isArray(detail.rounds) && detail.rounds.length > 0) return true;
-  return false;
-}
-
-const SELF_ICON: Record<string, string> = { great: "🌟", ok: "🙂", hard: "🌱" };
+export { hasSessionDetail };
 
 /** One per-item status → a tone. "Practice/grow" stays warm, not a failure:
  *  growth framing matters on a screen a parent reads about their kid. */
 type Tone = "great" | "ok" | "grow";
-function itemTone(it: { [k: string]: Json | undefined }): Tone {
+type Kind = "speech" | "interactive";
+function itemTone(it: { [k: string]: Json | undefined }): { tone: Tone; kind: Kind } {
   if (typeof it.score === "string") {
-    if (it.score === "great") return "great";
-    if (it.score === "almost") return "ok";
-    return "grow";
+    if (it.score === "great") return { tone: "great", kind: "speech" };
+    if (it.score === "almost") return { tone: "ok", kind: "speech" };
+    return { tone: "grow", kind: "speech" };
   }
-  if (it.firstTry === true) return "great";
-  if (it.firstTry === false) return "grow";
-  return "ok";
+  if (it.firstTry === true) return { tone: "great", kind: "interactive" };
+  if (it.firstTry === false) return { tone: "grow", kind: "interactive" };
+  return { tone: "ok", kind: "interactive" };
 }
 
 /** The child's plan → self-evaluation, plus calibration vs. the real score. */
@@ -55,6 +36,7 @@ function Metacognition({
   scoreTotal: number | null;
 }) {
   const t = useTranslations("therapist.session");
+  const tt = useTranslations("evTherapist.session");
   const strategy = typeof meta.strategy === "string" ? meta.strategy : null;
   const selfEval = typeof meta.selfEval === "string" ? meta.selfEval : null;
   const helped = typeof meta.strategyHelped === "string" ? meta.strategyHelped : null;
@@ -69,23 +51,13 @@ function Metacognition({
   }
 
   return (
-    <div className="rev-meta">
-      <div className="rev-chips">
-        {strategy && <span className="rev-chip">🧭 {t("strategyChip", { strategy })}</span>}
-        {selfEval && ["great", "ok", "hard"].includes(selfEval) && (
-          <span className="rev-chip">
-            {SELF_ICON[selfEval]} {t(`selfEval.${selfEval}`)}
-          </span>
-        )}
-        {helped && ["yes", "some", "no"].includes(helped) && (
-          <span className="rev-chip">{t(`helped.${helped}`)}</span>
-        )}
-      </div>
-      {calibration && (
-        <p className="rev-cal" data-cal={calibration}>
-          {t(`calibration.${calibration}`)}
-        </p>
-      )}
+    <div className="tp-rev__meta">
+      <ul className="chip-list" aria-label={tt("metaLabel")}>
+        {strategy && <li className="ds-chip">{t("strategyChip", { strategy })}</li>}
+        {selfEval && ["great", "ok", "hard"].includes(selfEval) && <li className="ds-chip">{t(`selfEval.${selfEval}`)}</li>}
+        {helped && ["yes", "some", "no"].includes(helped) && <li className="ds-chip">{t(`helped.${helped}`)}</li>}
+      </ul>
+      {calibration && <p className="tp-rev__cal t-foot t-soft">{t(`calibration.${calibration}`)}</p>}
     </div>
   );
 }
@@ -93,6 +65,9 @@ function Metacognition({
 /**
  * Human rendering of a session's `detail` jsonb — the window into what actually
  * happened at the table, per item, so a parent or therapist can browse mistakes.
+ * Conversation sessions (`detail.conversation`) render the answer list of
+ * DESIGN-WEB §2.19; legacy sessions keep their per-item views, restyled with
+ * neutral marks and written labels (no emoji, no colour for results).
  */
 export default function SessionDetail({
   detail,
@@ -104,20 +79,20 @@ export default function SessionDetail({
   scoreTotal?: number | null;
 }) {
   const t = useTranslations("therapist.session");
+  const tt = useTranslations("evTherapist.session");
   if (!isObj(detail)) return null;
 
+  const conversation = parseConversationDetail(detail);
+  if (conversation) return <ConversationSessionDetail detail={conversation} />;
+
   const metaBlock = isObj(detail.metacognition) ? (
-    <Metacognition
-      meta={detail.metacognition}
-      scoreCorrect={scoreCorrect}
-      scoreTotal={scoreTotal}
-    />
+    <Metacognition meta={detail.metacognition} scoreCorrect={scoreCorrect} scoreTotal={scoreTotal} />
   ) : null;
 
   // recorded "describe the picture" attempts — transcript + LLM concept check
   if (Array.isArray(detail.speech)) {
     return (
-      <div className="rev">
+      <div className="tp-rev">
         {metaBlock}
         {detail.speech.map((raw, i) => {
           if (!isObj(raw)) return null;
@@ -125,44 +100,39 @@ export default function SessionDetail({
           const status = typeof raw.status === "string" ? raw.status : "pending";
           const transcript = typeof raw.transcript === "string" ? raw.transcript : "";
           const feedback = typeof raw.feedback === "string" ? raw.feedback : "";
-          const mentioned = new Set(
-            Array.isArray(raw.mentioned) ? raw.mentioned.map(String) : [],
-          );
+          const mentioned = new Set(Array.isArray(raw.mentioned) ? raw.mentioned.map(String) : []);
           const expected = Array.isArray(raw.expected) ? raw.expected.map(String) : [];
           return (
-            <div className="rev-speech" key={i}>
-              <p className="rev-speech-prompt">🖼️ {prompt}</p>
+            <div className="tp-rev__block" key={i}>
+              <p className="tp-rev__title">{prompt}</p>
               {status === "done" ? (
                 <>
                   {transcript && (
-                    <p className="rev-speech-said">
-                      <span className="rev-field-k">{t("saidLabel")}</span>„{transcript}“
+                    <p className="tp-rev__said">
+                      <span className="tp-rev__k">{t("saidLabel")}</span>
+                      <span className="t-quote">„{transcript}“</span>
                     </p>
                   )}
                   {expected.length > 0 && (
                     <>
-                      <span className="rev-caption">{t("mentionedLabel")}</span>
-                      <ul className="rev-items">
+                      <p className="tp-rev__k tp-rev__k--block">{t("mentionedLabel")}</p>
+                      <ul className="tp-rev__items">
                         {expected.map((c, j) => (
-                          <li
-                            className="rev-item"
-                            data-tone={mentioned.has(c) ? "great" : "grow"}
-                            key={j}
-                          >
-                            <span className="rev-label">{c}</span>
+                          <li className="tp-rev__item" key={j}>
+                            <span className={`tp-mark tp-mark--${mentioned.has(c) ? "great" : "grow"}`} aria-hidden="true" />
+                            <span className="tp-rev__label">{c}</span>
+                            <span className="tp-rev__state">{mentioned.has(c) ? tt("mentioned") : tt("notMentioned")}</span>
                           </li>
                         ))}
                       </ul>
                     </>
                   )}
-                  {feedback && <p className="rev-note">💬 {feedback}</p>}
+                  {feedback && <p className="tp-rev__note">{feedback}</p>}
                 </>
               ) : status === "failed" ? (
-                <p className="rev-note">{t("recFailed")}</p>
+                <p className="tp-rev__note">{t("recFailed")}</p>
               ) : (
-                <p className="rev-note">
-                  <span className="spinner" /> {t("recPending")}
-                </p>
+                <p className="tp-rev__note">{t("recPending")}</p>
               )}
             </div>
           );
@@ -174,31 +144,27 @@ export default function SessionDetail({
   // guided_steps: reflection answers are the payload
   if (Array.isArray(detail.steps)) {
     return (
-      <div className="rev">
+      <div className="tp-rev">
         {detail.steps.map((step, i) => {
           if (!isObj(step)) return null;
-          const choices = Array.isArray(step.choices)
-            ? step.choices.filter((c) => typeof c === "string")
-            : [];
+          const choices = Array.isArray(step.choices) ? step.choices.filter((c) => typeof c === "string") : [];
           const fields = isObj(step.fields) ? Object.entries(step.fields) : [];
           if (choices.length === 0 && fields.length === 0) return null;
           return (
-            <div className="rev-step" key={i}>
-              <b className="rev-step-title">
-                {typeof step.title === "string" ? step.title : `${i + 1}.`}
-              </b>
+            <div className="tp-rev__block" key={i}>
+              <p className="tp-rev__title">{typeof step.title === "string" ? step.title : `${i + 1}.`}</p>
               {choices.length > 0 && (
-                <div className="rev-chips">
+                <ul className="chip-list">
                   {choices.map((c, j) => (
-                    <span key={j} className="rev-chip">
+                    <li key={j} className="ds-chip">
                       {String(c)}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               )}
               {fields.map(([label, value]) => (
-                <p key={label} className="rev-field">
-                  <span className="rev-field-k">{label}</span>
+                <p key={label} className="tp-rev__field">
+                  <span className="tp-rev__k">{label}</span>
                   {typeof value === "string" && value.trim() ? value : "—"}
                 </p>
               ))}
@@ -212,9 +178,9 @@ export default function SessionDetail({
   // per-item lists (choice / sound_boxes / memory / story / speech)
   if (Array.isArray(detail.items)) {
     return (
-      <div className="rev">
+      <div className="tp-rev">
         {metaBlock}
-        <ul className="rev-items">
+        <ul className="tp-rev__items">
           {detail.items.map((item, i) => {
             if (!isObj(item)) return null;
             const label =
@@ -226,18 +192,17 @@ export default function SessionDetail({
               (typeof item.label === "string" && item.label) ||
               (typeof item.sentence === "string" && item.sentence) ||
               (typeof item.instruction === "string" && item.instruction) ||
-              (typeof item.a === "string" && typeof item.b === "string"
-                ? `${item.a} – ${item.b}`
-                : false) ||
+              (typeof item.a === "string" && typeof item.b === "string" ? `${item.a} – ${item.b}` : false) ||
               `${i + 1}.`;
+            const { tone, kind } = itemTone(item);
             return (
-              <li className="rev-item" data-tone={itemTone(item)} key={i}>
-                <span className="rev-label">{label}</span>
-                {item.hinted === true && (
-                  <span className="rev-hint" title={t("hinted")} aria-label={t("hinted")}>
-                    💡
-                  </span>
-                )}
+              <li className="tp-rev__item" key={i}>
+                <span className={`tp-mark tp-mark--${tone}`} aria-hidden="true" />
+                <span className="tp-rev__label">{label}</span>
+                <span className="tp-rev__state">
+                  {tt(`tone.${kind}.${tone}`)}
+                  {item.hinted === true ? ` · ${t("hinted")}` : ""}
+                </span>
               </li>
             );
           })}
@@ -248,13 +213,10 @@ export default function SessionDetail({
 
   if (typeof detail.moves === "number") {
     return (
-      <div className="rev">
+      <div className="tp-rev">
         {metaBlock}
-        <p className="rev-note">
-          {t("pairsMoves", {
-            moves: detail.moves,
-            pairs: typeof detail.pairs === "number" ? detail.pairs : 0,
-          })}
+        <p className="tp-rev__note">
+          {t("pairsMoves", { moves: detail.moves, pairs: typeof detail.pairs === "number" ? detail.pairs : 0 })}
         </p>
       </div>
     );
@@ -262,15 +224,11 @@ export default function SessionDetail({
 
   if (Array.isArray(detail.rounds)) {
     return (
-      <div className="rev">
+      <div className="tp-rev">
         {metaBlock}
-        <p className="rev-note">
+        <p className="tp-rev__note">
           {detail.rounds
-            .map((r, i) =>
-              isObj(r) && typeof r.errors === "number"
-                ? t("roundErrors", { round: i + 1, errors: r.errors })
-                : null,
-            )
+            .map((r, i) => (isObj(r) && typeof r.errors === "number" ? t("roundErrors", { round: i + 1, errors: r.errors }) : null))
             .filter(Boolean)
             .join(" · ")}
         </p>

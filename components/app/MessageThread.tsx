@@ -1,66 +1,88 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState, useTransition, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
-import { markThreadReadAction, sendMessageAction, type MessageState } from "@/lib/parent/actions";
+import { Icon } from "@/components/ds";
+import { markThreadReadAction, sendMessageAction } from "@/lib/parent/actions";
+import type { Json } from "@/lib/database.types";
 import type { MessageRow } from "@/lib/data/messages";
+import "@/styles/ds/screens/review.css";
 
-function systemLabel(
-  meta: MessageRow["meta"],
-  t: (key: string, values?: Record<string, string | number>) => string,
-): string {
-  const event =
-    meta && typeof meta === "object" && !Array.isArray(meta) ? meta.event : undefined;
-  if (event === "plan_assigned") {
-    const title =
-      meta && typeof meta === "object" && !Array.isArray(meta) && typeof meta.plan_title === "string"
-        ? meta.plan_title
-        : "";
-    return t("planAssigned", { title });
-  }
-  if (event === "welcome") return t("welcome");
-  return t("systemGeneric");
-}
+const isObj = (v: Json | null | undefined): v is { [k: string]: Json | undefined } =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
+/** Consecutive bubbles of one sender closer than this share one time line. */
+const GROUP_MS = 10 * 60_000;
 
 /**
- * Two-party thread (parent ↔ therapist) around one child.
- * Marks incoming messages read on mount.
+ * Two-party thread (parent ↔ therapist) around one child — DESIGN-WEB §2.9,
+ * shared by the therapist's family detail and the parent's Správy.
+ *
+ * - bubbles: incoming `--surface` + hairline, outgoing `--fill`; no accent bubble
+ *   (the send button is the only filled element);
+ * - system events are centred `foot` lines with an icon (no emoji);
+ * - `role="log"` + `aria-live="polite"`, composer with a visible label for screen readers;
+ * - marks incoming messages read on mount, refreshes every 30 s while visible.
+ *
+ * Optional props (all backwards compatible):
+ * - `layout`: "inline" (default; a card in a column, the log scrolls inside max-height 420)
+ *   or "page" (Správy: the log flows with the page and the composer sticks above the tab bar);
+ * - `now`: ISO instant from the server, enables "Dnes / Včera" in the time lines;
+ * - `otherName`: name shown in the time line of incoming messages;
+ * - `planHref`: shows a "Zobraziť" link in "plan assigned" events (parent: "/app/plan");
+ * - `viewer`: "parent" (default) or "therapist" — only changes the empty-state text.
  */
 export default function MessageThread({
   childId,
   myId,
   messages,
   hasUnread,
+  layout = "inline",
+  now,
+  otherName,
+  planHref,
+  viewer = "parent",
 }: {
   childId: string;
   myId: string;
   messages: MessageRow[];
   hasUnread: boolean;
+  layout?: "inline" | "page";
+  now?: string;
+  otherName?: string;
+  planHref?: string;
+  viewer?: "parent" | "therapist";
 }) {
-  const t = useTranslations("messagesUi");
+  const t = useTranslations("evTherapist.thread");
   const format = useFormatter();
-  const [state, action, pending] = useActionState<MessageState, FormData>(
-    sendMessageAction,
-    null,
-  );
-  const formRef = useRef<HTMLFormElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
+  const [body, setBody] = useState("");
+  const [failed, setFailed] = useState(false);
+  const [pending, startTransition] = useTransition();
+  const listRef = useRef<HTMLDivElement>(null);
+  const endRef = useRef<HTMLDivElement>(null);
+  const fieldRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     if (hasUnread) void markThreadReadAction(childId);
   }, [childId, hasUnread]);
 
-  // Skroluj len kontajner vlákna — scrollIntoView skákal celou stránkou
-  // (na detaile rodiny logopéda odsúval obsah nad vláknom mimo obraz).
+  // New messages scroll into view without animation. Only the log container
+  // scrolls (inline); scrollIntoView would move the whole page, so the page
+  // layout does it only when the newest message is what the parent came for.
   useEffect(() => {
-    const el = listRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
-  }, [messages.length]);
+    if (layout === "inline") {
+      const el = listRef.current;
+      if (el) el.scrollTop = el.scrollHeight;
+    } else if (messages.length > 0) {
+      endRef.current?.scrollIntoView({ block: "end" });
+    }
+  }, [messages.length, layout]);
 
-  // Odpoveď druhej strany dorazí aj bez akcie používateľa (sľubujeme 24 h) —
-  // ľahký poll, len keď je karta viditeľná.
+  // The reply of the other side arrives without any action of the reader
+  // (promised within 24 h): a light poll, only while the tab is visible.
   useEffect(() => {
     const id = window.setInterval(() => {
       if (document.visibilityState === "visible") router.refresh();
@@ -68,70 +90,160 @@ export default function MessageThread({
     return () => window.clearInterval(id);
   }, [router]);
 
-  useEffect(() => {
-    if (!pending && !state?.error) formRef.current?.reset();
-  }, [pending, state]);
+  const dayKey = (iso: string) => new Date(iso).toLocaleDateString("en-CA", { timeZone: "Europe/Bratislava" });
+  const today = now ? dayKey(now) : null;
+  const yesterday = now ? dayKey(new Date(new Date(now).getTime() - 86_400_000).toISOString()) : null;
+
+  const stamp = (iso: string) => {
+    const time = format.dateTime(new Date(iso), { hour: "2-digit", minute: "2-digit" });
+    const key = dayKey(iso);
+    if (today && key === today) return t("todayAt", { time });
+    if (yesterday && key === yesterday) return t("yesterdayAt", { time });
+    return t("dateAt", { date: format.dateTime(new Date(iso), { day: "numeric", month: "numeric" }), time });
+  };
+
+  const systemLine = (m: MessageRow) => {
+    const event = isObj(m.meta) ? m.meta.event : undefined;
+    if (event === "plan_assigned") {
+      const title = isObj(m.meta) && typeof m.meta.plan_title === "string" ? m.meta.plan_title : "";
+      return { icon: "calendar" as const, text: t("planAssigned", { title }), link: planHref };
+    }
+    if (event === "welcome") return { icon: "users" as const, text: t("welcome"), link: undefined };
+    return { icon: "info" as const, text: t("systemGeneric"), link: undefined };
+  };
+
+  function send() {
+    const text = body.trim();
+    if (!text || pending) return;
+    setFailed(false);
+    startTransition(async () => {
+      const fd = new FormData();
+      fd.set("child_id", childId);
+      fd.set("body", text);
+      const res = await sendMessageAction(null, fd);
+      if (res?.error) {
+        setFailed(true);
+      } else {
+        setBody("");
+        if (fieldRef.current) fieldRef.current.style.height = "";
+      }
+    });
+  }
+
+  // Enter sends on desktop, Shift+Enter adds a line; on phones (coarse pointer) Enter adds a line.
+  function onKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
+    if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    e.preventDefault();
+    send();
+  }
+
+  const empty = body.trim() === "";
+
+  // index of the last bubble of each group (carries the time line)
+  const rendered = messages.map((m, i) => {
+    if (m.kind === "system") return { m, last: false, system: true };
+    const next = messages[i + 1];
+    const last =
+      !next ||
+      next.kind === "system" ||
+      next.sender_id !== m.sender_id ||
+      new Date(next.created_at).getTime() - new Date(m.created_at).getTime() > GROUP_MS;
+    return { m, last, system: false };
+  });
 
   return (
-    <>
+    <div className={`thread thread--${layout}`}>
       {messages.length === 0 ? (
-        <div className="empty">
-          <span className="empty-emoji" aria-hidden="true">💬</span>
-          <b>{t("emptyTitle")}</b>
-          <p>{t("emptyLead")}</p>
+        <div className="thread__empty">
+          <Icon name="chat" size={24} className="thread__empty-icon" />
+          <p className="thread__empty-title t-headline">{t("emptyTitle")}</p>
+          <p className="thread__empty-body t-body t-soft">{t(viewer === "therapist" ? "emptyLeadTherapist" : "emptyLead")}</p>
         </div>
       ) : (
-        <div className="msg-list" aria-live="polite" ref={listRef}>
-          {messages.map((m) => {
-            if (m.kind === "system")
+        <div className="thread__log" role="log" aria-live="polite" aria-label={t("logLabel")} ref={listRef}>
+          {rendered.map(({ m, last, system }) => {
+            if (system) {
+              const line = systemLine(m);
               return (
-                <div key={m.id} className="msg msg-system">
-                  {systemLabel(m.meta, t)}
+                <div key={m.id} className="thread__system">
+                  <Icon name={line.icon} size={16} />
+                  <span>{line.text}</span>
+                  {line.link && (
+                    <Link href={line.link} className="thread__system-link">
+                      {t("show")}
+                    </Link>
+                  )}
                 </div>
               );
+            }
             const mine = m.sender_id === myId;
             return (
-              <div key={m.id} className={mine ? "msg msg-mine" : "msg msg-theirs"}>
-                {m.body}
-                <span className="msg-time">
-                  {format.dateTime(new Date(m.created_at), {
-                    day: "numeric",
-                    month: "short",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
-                </span>
+              <div key={m.id} className={`thread__item thread__item--${mine ? "mine" : "theirs"}${last ? " thread__item--last" : ""}`}>
+                <div className="thread__bubble">{m.body}</div>
+                {last && (
+                  <p className="thread__time">
+                    {mine
+                      ? `${stamp(m.created_at)}${m.read_at ? ` · ${t("read")}` : ""}`
+                      : `${otherName ? `${otherName} · ` : ""}${stamp(m.created_at)}`}
+                  </p>
+                )}
               </div>
             );
           })}
+          <div ref={endRef} aria-hidden="true" />
         </div>
       )}
 
-      {state?.error && (
-        <p className="form-error" role="alert" style={{ marginTop: "0.8rem" }}>
-          {t("sendError")}
-        </p>
-      )}
-
-      <form ref={formRef} action={action} className="msg-composer">
-        <input type="hidden" name="child_id" value={childId} />
-        <label className="sr-only" htmlFor="msg-body">
-          {t("composerLabel")}
-        </label>
-        <textarea
-          className="textarea"
-          id="msg-body"
-          name="body"
-          rows={2}
-          maxLength={4000}
-          placeholder={t("composerPlaceholder")}
-          required
-          style={{ flex: 1 }}
-        />
-        <button type="submit" className="btn btn-primary" disabled={pending}>
-          {pending ? t("sendingBtn") : t("sendBtn")}
-        </button>
-      </form>
-    </>
+      <div className="thread__composer">
+        {failed && (
+          <p className="thread__error" role="alert">
+            <Icon name="info" size={16} />
+            {t("sendError")}
+          </p>
+        )}
+        <form
+          className="thread__form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            send();
+          }}
+        >
+          <label className="visually-hidden" htmlFor={`msg-${childId}`}>
+            {t("composerLabel")}
+          </label>
+          <textarea
+            ref={fieldRef}
+            id={`msg-${childId}`}
+            className="thread__field"
+            name="body"
+            rows={1}
+            maxLength={4000}
+            placeholder={t("composerPlaceholder")}
+            value={body}
+            aria-invalid={failed || undefined}
+            onKeyDown={onKeyDown}
+            onChange={(e) => {
+              setBody(e.target.value);
+              e.target.style.height = "auto";
+              e.target.style.height = `${e.target.scrollHeight}px`;
+            }}
+          />
+          <button
+            type="submit"
+            className="thread__send"
+            aria-label={pending ? t("sending") : t("send")}
+            aria-disabled={empty || pending || undefined}
+            aria-busy={pending || undefined}
+            data-empty={empty || undefined}
+            onClick={(e) => {
+              if (empty || pending) e.preventDefault();
+            }}
+          >
+            <Icon name="send" size={24} />
+          </button>
+        </form>
+      </div>
+    </div>
   );
 }

@@ -3,8 +3,8 @@ import { getTranslations } from "next-intl/server";
 import LoginForm from "@/components/auth/LoginForm";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("auth");
-  return { title: `${t("loginTitle")} · Evolvea` };
+  const t = await getTranslations("evAuth.login");
+  return { title: `${t("title")} · Evolvea` };
 }
 
 export default async function LoginPage({

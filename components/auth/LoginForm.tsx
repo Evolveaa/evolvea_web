@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
+import { Button, FieldError, TextField } from "@/components/ds";
 import { loginAction, type AuthState } from "@/lib/auth/actions";
 import ResendButton from "./ResendButton";
 
@@ -15,75 +16,66 @@ export default function LoginForm({
   calloutError?: boolean;
   confirmNotice?: boolean;
 }) {
-  const t = useTranslations("auth");
+  const t = useTranslations("evAuth");
   const [state, action, pending] = useActionState<AuthState, FormData>(loginAction, null);
 
+  // Wrong credentials sit under the password field (DESIGN-WEB §3.6);
+  // every other failure is one form-level line above the button.
+  const passwordError = state?.error === "invalid" ? t("errors.invalid") : undefined;
+  const formError = state?.error && state.error !== "invalid" ? t(`errors.${state.error}`) : undefined;
+  const pageNotice = !state ? (confirmNotice ? "confirm" : calloutError ? "callback" : null) : null;
+
   return (
-    <div className="auth-card">
-      <h1 className="auth-title">{t("loginTitle")}</h1>
-      <p className="auth-lead">{t("loginLead")}</p>
+    <div className="au-card">
+      <h1 className="t-large au-title">{t("login.title")}</h1>
+      <p className="t-body au-lead">{t("login.lead")}</p>
 
-      {confirmNotice && !state && (
-        <p className="form-success" role="status">
-          {t("confirmNotice")}
-        </p>
-      )}
-      {calloutError && !confirmNotice && !state && (
-        <p className="form-error" role="alert">
-          {t("errors.callback")}
-        </p>
-      )}
-      {state?.error && (
-        <p className="form-error" role="alert">
-          {t(`errors.${state.error}`)}
-        </p>
-      )}
+      <form action={action} className="au-form">
+        {pageNotice === "confirm" && (
+          <div className="note au-notice" role="status">
+            {t("login.confirmNotice")}
+          </div>
+        )}
+        {pageNotice === "callback" && <FieldError className="au-notice">{t("errors.callback")}</FieldError>}
 
-      <form action={action}>
         {next && <input type="hidden" name="next" value={next} />}
-        <div className="field">
-          <label className="label" htmlFor="email">
-            {t("email")}
-          </label>
-          <input
-            className="input"
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            defaultValue={state?.values?.email}
-            required
-          />
+        <TextField
+          id="email"
+          name="email"
+          type="email"
+          label={t("login.email")}
+          autoComplete="email"
+          defaultValue={state?.values?.email}
+          required
+        />
+        <TextField
+          id="password"
+          name="password"
+          type="password"
+          label={t("login.password")}
+          autoComplete="current-password"
+          error={passwordError}
+          required
+        />
+        <div className="au-forgot">
+          <Button variant="text" href="/forgot-password">
+            {t("login.forgot")}
+          </Button>
         </div>
-        <div className="field">
-          <label className="label" htmlFor="password">
-            {t("password")}
-          </label>
-          <input
-            className="input"
-            id="password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            required
-          />
-          <p className="form-hint" style={{ textAlign: "right", marginTop: "0.35rem" }}>
-            <Link href="/forgot-password">{t("forgotPassword")}</Link>
-          </p>
-        </div>
-        <button type="submit" className="btn btn-primary btn-block" disabled={pending}>
-          {pending ? t("signingIn") : t("signIn")}
-        </button>
+
+        {formError && <FieldError className="au-form-error">{formError}</FieldError>}
+        <Button type="submit" busy={pending} className="au-submit">
+          {pending ? t("login.submitting") : t("login.submit")}
+        </Button>
       </form>
 
-      {state?.error === "unconfirmed" && state.sentTo && (
-        <div style={{ marginTop: "0.8rem" }}>
-          <ResendButton email={state.sentTo} />
-        </div>
-      )}
+      {state?.error === "unconfirmed" && state.sentTo && <ResendButton email={state.sentTo} className="au-extra" />}
 
-      <p className="auth-alt">
-        {t("noAccount")} <Link href="/register">{t("goRegister")}</Link>
+      <p className="t-body au-alt">
+        {t("login.noAccount")}{" "}
+        <Link href="/register" className="au-link">
+          {t("login.goRegister")}
+        </Link>
       </p>
     </div>
   );

@@ -1,0 +1,231 @@
+{
+  "nav": {
+    "label": "Hauptnavigation"
+  },
+  "back": {
+    "exercises": "Übungen",
+    "profile": "Profil"
+  },
+  "pricePerMonth": "{value} / Monat",
+  "home": {
+    "sub": {
+      "title": "Testphase",
+      "daysLeft": "{n, plural, one {Noch # Tag} other {Noch # Tage}}, danach {value} pro Monat.",
+      "lastDay": "Endet heute. Danach {value} pro Monat.",
+      "action": "Aktivieren"
+    },
+    "card": {
+      "fromPlan": "Als Nächstes aus dem Plan Ihres Logopäden",
+      "start": "Starten",
+      "locked": {
+        "expired": "Die Testphase ist beendet",
+        "canceled": "Das Abo ist gekündigt",
+        "none": "Das Abo ist nicht aktiv",
+        "title": "Machen Sie dort weiter, wo Sie aufgehört haben",
+        "body": "Plan und Verlauf bleiben gespeichert. {value} pro Monat, jederzeit kündbar.",
+        "action": "Abo aktivieren"
+      }
+    },
+    "dose": {
+      "title": "Heute vom Logopäden",
+      "titleWeek": "Vom Logopäden",
+      "weekCount": "{n} von {total} diese Woche",
+      "weekDone": "Den Plan für diese Woche haben Sie erledigt.",
+      "wholePlan": "Ganzer Plan",
+      "doneToday": "Heute erledigt",
+      "minutes": "etwa {n} Min.",
+      "conversation": "Gespräch"
+    },
+    "conversations": {
+      "title": "Gespräche",
+      "lead": "Sie können sie jederzeit führen, auch zusätzlich zum Plan Ihres Logopäden.",
+      "agePill": "Alter {n}",
+      "empty": "Die Gespräche konnten nicht geladen werden. Laden Sie die Seite bitte neu."
+    },
+    "therapist": {
+      "title": "Ihr Logopäde",
+      "meta": "antwortet meist innerhalb von 24 Stunden"
+    },
+    "support": {
+      "1": "selbstständig",
+      "2": "mit etwas Hilfe",
+      "3": "mit voller Unterstützung"
+    }
+  },
+  "child": {
+    "sheetTitle": "Welches Kind übt?",
+    "add": "Weiteres Kind hinzufügen",
+    "switch": "Wechseln",
+    "pillLabel": "{value} übt. Kind wechseln",
+    "age": "{n, plural, one {# Jahr} other {# Jahre}}",
+    "ageUnknown": "Alter nicht angegeben"
+  },
+  "redeem": {
+    "title": "Code vom Logopäden eingeben",
+    "lead": "Der Code verbindet Ihr Kind mit seinem Logopäden. Sie haben ihn mit der Einladung erhalten.",
+    "codeLabel": "Einladungscode",
+    "codeHint": "8 Zeichen, zum Beispiel ABCD2345.",
+    "noCodeTitle": "Kein Code?",
+    "noCodeBody": "Fragen Sie Ihren Logopäden. Er erstellt ihn in wenigen Sekunden und schickt ihn Ihnen per E-Mail.",
+    "link": "Kind verbinden",
+    "linking": "Wird verbunden…",
+    "linked": "Ihr Kind ist mit dem Logopäden verbunden."
+  },
+  "detail": {
+    "deNote": "Der Inhalt der Übung ist auf Slowakisch.",
+    "activate": "Abo aktivieren"
+  },
+  "plan": {
+    "title": "Ganzer Plan",
+    "from": "{value} · seit {date}",
+    "fromNoTherapist": "Seit {date}",
+    "note": "Nachricht vom Logopäden",
+    "week": "Diese Woche",
+    "itemMeta": "{n}× pro Woche · diese Woche {count}×",
+    "targetMet": "Für diese Woche erledigt",
+    "rhythm": "Empfohlener Wochenrhythmus",
+    "rhythmLead": "So können Sie die Übungen über die Woche verteilen. Wenn Sie einen Tag auslassen, geht nichts verloren: Unter Übungen sehen Sie immer, was als Nächstes kommt.",
+    "free": "Frei",
+    "today": "Heute",
+    "days": {
+      "mon": "Montag",
+      "tue": "Dienstag",
+      "wed": "Mittwoch",
+      "thu": "Donnerstag",
+      "fri": "Freitag",
+      "sat": "Samstag",
+      "sun": "Sonntag"
+    },
+    "empty": {
+      "title": "Ihr Logopäde hat noch keinen Plan erstellt",
+      "body": "Sobald er fertig ist, finden Sie ihn hier. Bis dahin können Sie Gespräche führen oder Ihrem Logopäden schreiben.",
+      "action": "Zurück zu den Übungen"
+    }
+  },
+  "progress": {
+    "intro": "Ein Überblick über die Übungen, die Sie gemeinsam gemacht haben. Es geht nicht um Punkte oder Noten.",
+    "statSessions": "{n, plural, one {abgeschlossene Übung in 90 Tagen} other {abgeschlossene Übungen in 90 Tagen}}",
+    "statTried": "ausprobierte Gespräche",
+    "statOf": "von {total}",
+    "statsLabel": "Überblick",
+    "plan": "Plan vom Logopäden",
+    "thisWeek": "Diese Woche",
+    "goals": "Woran wir arbeiten",
+    "goalsCount": "{n, plural, one {# Ziel} other {# Ziele}}",
+    "goalsHint": "Die Ziele legt der Logopäde fest und passt sie gemeinsam mit Ihnen laufend an.",
+    "goalStatus": {
+      "start": "Am Anfang",
+      "onWay": "Auf dem Weg",
+      "near": "Nah am Ziel"
+    },
+    "goalDue": "bis {date}",
+    "goalDone": "Erreicht am {date}",
+    "goalDoneLabel": "Erreicht",
+    "goalSheet": {
+      "status": "Stand",
+      "feeds": "Übungen aus dem Plan zu diesem Ziel",
+      "noItems": "Im aktuellen Plan gibt es dazu noch keine Übung.",
+      "write": "Dem Logopäden schreiben"
+    },
+    "repeat": "Lohnt sich zu wiederholen",
+    "historyOlder": "Ältere Einträge",
+    "sheet": {
+      "meta": "{date} · {min} Min.",
+      "parentNote": "Ihre Notiz für den Logopäden",
+      "repeat": "Übung wiederholen",
+      "noDetail": "Bei dieser Übung wird kein ausführlicher Eintrag gespeichert."
+    },
+    "privacy": "Die Einträge sehen nur Sie und Ihr Logopäde. Sie werden in der EU gespeichert."
+  },
+  "messages": {
+    "title": "Nachrichten",
+    "therapistFoot": "Ihr Logopäde · antwortet meist innerhalb von 24 Stunden",
+    "noTherapist": "Sobald Ihr Kind mit einem Logopäden verbunden ist, können Sie sich hier schreiben."
+  },
+  "profile": {
+    "title": "Profil",
+    "child": "Kind",
+    "name": "Name",
+    "nameHint": "Ein Vorname oder Spitzname genügt.",
+    "birthYear": "Geburtsjahr",
+    "birthYearUnset": "Nicht angegeben",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "saved": "Gespeichert.",
+    "saveError": "Speichern fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "nameError": "Bitte geben Sie den Namen Ihres Kindes ein.",
+    "therapist": "Logopäde",
+    "therapistPlan": "Plan „{title}“ seit {date}",
+    "therapistNoPlan": "Noch kein Plan",
+    "writeMessage": "Nachricht schreiben",
+    "unread": "{n, plural, one {# neue} other {# neue}}",
+    "subscription": "Abo",
+    "planName": "Familienplan",
+    "state": {
+      "trial": "{n, plural, =0 {Testphase endet heute} one {Testphase: noch # Tag} other {Testphase: noch # Tage}}",
+      "active": "Aktiv",
+      "expired": "Beendet",
+      "canceled": "Gekündigt",
+      "none": "Nicht aktiv"
+    },
+    "activate": "Abo aktivieren",
+    "voice": "Sprachaufnahmen",
+    "voiceSwitch": "Aufnahmen bei Übungen erlauben",
+    "voiceHint": "Bei Übungen mit Bildbeschreibung wird aufgenommen, wie Ihr Kind spricht, und ein Helfer prüft, ob es das Wichtige erwähnt hat. Die Aufnahmen sieht nur Ihr Logopäde, sie werden nach 30 Tagen automatisch gelöscht, und Sie können die Einwilligung jederzeit widerrufen.",
+    "voiceOn": "Aufnahmen sind erlaubt.",
+    "voiceOff": "Aufnahmen sind ausgeschaltet.",
+    "voiceError": "Die Änderung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+    "settings": "Einstellungen",
+    "app": "Über die App",
+    "aboutMethod": "Über die Methode",
+    "privacy": "Datenschutz und Daten",
+    "account": "Konto",
+    "email": "E-Mail",
+    "addChild": "Weiteres Kind hinzufügen",
+    "signOut": "Abmelden",
+    "cancelSub": "Abo kündigen",
+    "cancelSubTitle": "Abo kündigen?",
+    "cancelSubBody": "Der Zugang zu den Übungen endet. Plan, Verlauf und Nachrichten bleiben gespeichert, und Sie können das Abo jederzeit erneuern.",
+    "cancelSubConfirm": "Abo kündigen",
+    "cancelSubKeep": "Abo behalten",
+    "deleteChild": "Daten des Kindes löschen",
+    "deleteTitle": "Alle Daten von {value} löschen?",
+    "deleteBody": "Damit werden das Profil des Kindes, der Plan, alle Übungseinträge und die Nachrichten mit dem Logopäden endgültig entfernt. Das lässt sich nicht rückgängig machen.",
+    "deleteConfirm": "Endgültig löschen",
+    "deleteKeep": "Daten behalten",
+    "deleteError": "Die Daten konnten nicht gelöscht werden. Bitte versuchen Sie es erneut.",
+    "version": "Version {version}"
+  },
+  "about": {
+    "intro": "Wie die Übungen funktionieren, auf welcher Forschung sie beruhen und was gut zu wissen ist.",
+    "metodika": "Methoden hinter den Übungen vom Logopäden",
+    "metodikaLead": "Die Übungen, die Ihr Logopäde in den Plan aufnimmt, beruhen auf bewährten Methoden zur Vorbeugung und Behandlung von Sprach- und Lesestörungen. Zu jedem Bereich sind die Methode und ihre Autoren angegeben.",
+    "metodikaSources": "Quellen der Methoden",
+    "privacy": "Datenschutz und Daten"
+  },
+  "checkout": {
+    "title": "Abo",
+    "leadTrial": "{n, plural, =0 {Ihre Testphase endet heute. Nach der Aktivierung üben Sie ohne Unterbrechung weiter.} one {Ihre Testphase läuft noch # Tag. Nach der Aktivierung üben Sie ohne Unterbrechung weiter.} other {Ihre Testphase läuft noch # Tage. Nach der Aktivierung üben Sie ohne Unterbrechung weiter.}}",
+    "leadExpired": "Aktivieren Sie das Abo und machen Sie dort weiter, wo Sie aufgehört haben. Plan und Verlauf bleiben gespeichert.",
+    "planName": "Familienplan",
+    "planFor": "{value} · voller Zugriff",
+    "perMonth": "pro Monat",
+    "benefits": "Was das Abo enthält",
+    "benefit1": "Tägliche Übungen nach dem Plan Ihres Logopäden",
+    "benefit2": "20 Gespräche für Sie und Ihr Kind",
+    "benefit3": "Verlauf für Sie und Ihren Logopäden",
+    "benefit4": "Nachrichten mit dem Logopäden",
+    "testNote": "Dies ist ein Test-Zahlungsformular. Geben Sie keine echten Kartendaten ein, es wird nichts abgebucht.",
+    "cardNumber": "Kartennummer",
+    "cardExpiry": "Gültig bis",
+    "pay": "Bezahlen und aktivieren",
+    "paying": "Wird verarbeitet…",
+    "payError": "Die Zahlung konnte nicht verarbeitet werden. Bitte versuchen Sie es erneut.",
+    "cancelAnytime": "Jederzeit im Profil kündbar.",
+    "successTitle": "Ihr Abo ist aktiv",
+    "successBody": "Vielen Dank. Sie können jetzt ohne Einschränkungen üben.",
+    "activeTitle": "Ihr Abo läuft bereits",
+    "activeBody": "Sie haben vollen Zugriff auf alle Übungen.",
+    "toExercises": "Zurück zu den Übungen"
+  }
+}

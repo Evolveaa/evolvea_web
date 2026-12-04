@@ -1,59 +1,58 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
+import { Button, FieldError, Icon, TextField } from "@/components/ds";
 import {
   requestPasswordResetAction,
   type ResetRequestState,
 } from "@/lib/auth/reset-actions";
 
 export default function ForgotPasswordForm() {
-  const t = useTranslations("auth.reset");
+  const t = useTranslations("evAuth");
   const [state, action, pending] = useActionState<ResetRequestState, FormData>(
     requestPasswordResetAction,
     null,
   );
+  const sent = !!state?.sent;
 
   return (
-    <div className="auth-card">
-      <h1 className="auth-title">{t("forgotTitle")}</h1>
-      <p className="auth-lead">{t("forgotLead")}</p>
+    <div className="au-card">
+      <Button variant="text" href="/login" icon="chevron-left" className="au-back">
+        {t("forgot.back")}
+      </Button>
+      <h1 className="t-large au-title au-title--after-back">{t("forgot.title")}</h1>
+      <p className="t-body au-lead">{t("forgot.lead")}</p>
 
-      {state?.sent && (
-        <p className="form-success" role="status">
-          {t("sentNotice")}
-        </p>
-      )}
-      {state?.error && (
-        <p className="form-error" role="alert">
-          {t(`errors.${state.error}`)}
-        </p>
-      )}
-
-      <form action={action}>
-        <div className="field">
-          <label className="label" htmlFor="email">
-            {t("email")}
-          </label>
-          <input
-            className="input"
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            defaultValue={state?.values?.email}
-            required
-          />
-        </div>
-        <button type="submit" className="btn btn-primary btn-block" disabled={pending}>
-          {pending ? t("sending") : t("sendLink")}
-        </button>
+      <form action={action} className="au-form">
+        <TextField
+          id="email"
+          name="email"
+          type="email"
+          label={t("forgot.email")}
+          autoComplete="email"
+          defaultValue={state?.values?.email}
+          required
+        />
+        {state?.error && <FieldError className="au-form-error">{t(`forgot.errors.${state.error}`)}</FieldError>}
+        <Button
+          type="submit"
+          variant={sent ? "secondary" : "primary"}
+          busy={pending}
+          className="au-submit au-submit--first"
+        >
+          {pending ? t("forgot.sending") : sent ? t("forgot.sendAgain") : t("forgot.send")}
+        </Button>
       </form>
 
-      <p className="auth-alt">
-        <Link href="/login">{t("backToLogin")}</Link>
-      </p>
+      <div className="au-live" role="status">
+        {sent && (
+          <div className="note au-note">
+            <Icon name="mail" size={20} />
+            <p>{t("forgot.sentNotice")}</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

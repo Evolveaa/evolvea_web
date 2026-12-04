@@ -1,0 +1,162 @@
+{
+  "nav": {
+    "brandSub": "Speech therapist portal",
+    "role": "Speech therapist"
+  },
+  "aside": {
+    "sheetTitle": "Language and appearance"
+  },
+  "sub": {
+    "trialDays": "Trial, {n, plural, =0 {last day} one {# day} other {# days}}"
+  },
+  "dash": {
+    "lede": "Families worth a message come first. The rest are practising on plan.",
+    "statsLabel": "Families at a glance",
+    "createInvite": "Create an invitation",
+    "attention": "Need attention",
+    "others": "Other families",
+    "allFamilies": "All families",
+    "familiesCount": "{n, plural, one {# family} other {# families}}",
+    "showAll": "Show all {n}",
+    "showFewer": "Show fewer",
+    "colChild": "Child",
+    "colWeek": "This week",
+    "colSub": "Subscription",
+    "colReason": "Reason",
+    "colLast": "Last activity",
+    "today": "today",
+    "yesterday": "yesterday",
+    "daysAgo": "{days} days ago",
+    "notYet": "no practice yet · connected {date}",
+    "weekCount": "{count, plural, one {# exercise} other {# exercises}}"
+  },
+  "thread": {
+    "todayAt": "Today {time}",
+    "yesterdayAt": "Yesterday {time}",
+    "dateAt": "{date} {time}",
+    "planAssigned": "New plan: {title}",
+    "welcome": "The family is connected with their speech therapist",
+    "systemGeneric": "System event",
+    "show": "View",
+    "emptyTitle": "No messages yet",
+    "emptyLead": "Tell them how it is going at home, or ask about an exercise.",
+    "emptyLeadTherapist": "Write the parent a first message. A reply usually comes within a day.",
+    "logLabel": "Messages",
+    "read": "Read",
+    "sendError": "The message could not be sent. Please try again.",
+    "composerLabel": "New message",
+    "composerPlaceholder": "Write a message…",
+    "send": "Send",
+    "sending": "Sending…"
+  },
+  "session": {
+    "metaLabel": "The child's reflection",
+    "mentioned": "mentioned",
+    "notMentioned": "not mentioned",
+    "tone": {
+      "speech": {
+        "great": "well done",
+        "ok": "almost",
+        "grow": "needs practice"
+      },
+      "interactive": {
+        "great": "first try",
+        "ok": "completed",
+        "grow": "after a correction"
+      }
+    }
+  },
+  "conv": {
+    "answersLabel": "The child's answers to the questions",
+    "pickedExample": "parent picked an example"
+  },
+  "filters": {
+    "label": "Filters",
+    "area": "Area",
+    "allAreas": "All",
+    "conversation": "Parent–child conversations",
+    "age": "Age",
+    "level": "Level",
+    "anyLevel": "Any",
+    "levelN": "Level {n}"
+  },
+  "library": {
+    "lede": "{builtIn, plural, one {# verified exercise} other {# verified exercises}}, {conversations, plural, one {# parent–child conversation} other {# parent–child conversations}} and your own.",
+    "ledeNoConv": "{builtIn, plural, one {# verified exercise} other {# verified exercises}} and your own.",
+    "domainNote": "In the overviews, conversations count as exercises in the areas Narrative, Vocabulary, Sounds and Shared activities. They never enter a success percentage.",
+    "colExercise": "Exercise",
+    "colArea": "Area",
+    "colAge": "Age",
+    "colLevel": "Level",
+    "colMin": "Min",
+    "colActions": "Actions",
+    "colQuestions": "Questions",
+    "colTasks": "Tasks",
+    "tagConversation": "Conversation",
+    "levelN": "level {n}",
+    "conversationTitle": "Parent–child conversations",
+    "conversationOfAge": "{shown} of {total} for age {age}",
+    "conversationOf": "{shown} of {total}",
+    "conversationCount": "{n, plural, one {# exercise} other {# exercises}}",
+    "showFewer": "Show fewer",
+    "showAllConversations": "Show all {n}"
+  },
+  "builder": {
+    "templateSaved": "The template is saved.",
+    "levelN": "level {n}",
+    "tasksN": "{n, plural, one {# task} other {# tasks}}",
+    "tagConversation": "Conversation",
+    "removeFromPlan": "Remove from plan: {title}",
+    "addToPlan": "Add to plan: {title}",
+    "paneSwitch": "Library or plan",
+    "planTab": "Plan ({n})",
+    "conversationGroup": "Parent–child conversations",
+    "planPane": "Plan",
+    "emptyTitle": "The plan is empty",
+    "perWeekShort": "× a week",
+    "noSupport": "Conversation · support is not set",
+    "load": "{count, plural, one {# exercise} other {# exercises}} a week in total, about {minutes} minutes. We recommend 5 to 10.",
+    "loadNone": "Add exercises from the library. We recommend 5 to 10 exercises a week."
+  },
+  "invites": {
+    "copied": "Copied"
+  },
+  "notes": {
+    "private": "Private",
+    "copied": "Copied",
+    "newNote": "New note"
+  },
+  "detail": {
+    "subTrial": "Trial, {n, plural, =0 {ends today} one {# day left} other {# days left}}",
+    "parentLine": "parent {name}",
+    "statConversations": "conversations",
+    "report": "Progress report",
+    "last90": "last 90 days",
+    "colDomain": "Area",
+    "colSessions": "Exercises",
+    "colAvg": "Average",
+    "colTrend": "Trend",
+    "colDelta": "Change",
+    "conversations": "Parent–child conversations",
+    "conversationsCount": "{sessions, plural, one {# conversation} other {# conversations}} · {questions, plural, one {# question} other {# questions}}",
+    "tagConversation": "Conversation",
+    "tagConversationLower": "conversation",
+    "hints": "{n, plural, one {# hint} other {# hints}}",
+    "parentNote": "Parent's note:",
+    "asideLabel": "Plan, goals, messages and notes",
+    "edit": "Edit",
+    "weekDone": "{done} of {total} this week",
+    "newMessages": "{n} new",
+    "deltaFlat": "no change",
+    "deltaPts": "{n} pts",
+    "sparkLabel": "from {from} % to {to} %"
+  },
+  "report": {
+    "conversationsTitle": "Parent–child conversations",
+    "conversationsLead": "{sessions, plural, one {# conversation} other {# conversations}} ({exercises, plural, one {# exercise} other {# exercises}}), {questions, plural, one {# question} other {# questions}}. Answers are rated by how complete they are, not as a score.",
+    "thDate": "Date",
+    "thExercise": "Exercise",
+    "thAnswers": "Answers",
+    "needsTitle": "Questions where the child needed support"
+  }
+}

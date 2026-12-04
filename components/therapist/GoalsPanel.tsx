@@ -1,22 +1,21 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState, useTransition } from "react";
+import { useActionState, useState, useTransition } from "react";
 import { useFormatter, useTranslations } from "next-intl";
-import { DomainTile } from "@/components/icons";
-import { DOMAINS, type ExerciseDomain } from "@/lib/exercises/types";
-import {
-  createGoalAction,
-  deleteGoalAction,
-  setGoalStatusAction,
-  type ClinicalFormState,
-} from "@/lib/therapist/clinical-actions";
-import type { GoalRow } from "@/lib/data/clinical";
+import { Button, Disclosure, FieldError, Group, SectionHeader, SelectField, TextField } from "@/components/ds";
 import TwoStepButton from "@/components/app/TwoStepButton";
-
+import { DOMAINS, type ExerciseDomain } from "@/lib/exercises/types";
+import { createGoalAction, deleteGoalAction, setGoalStatusAction, type ClinicalFormState } from "@/lib/therapist/clinical-actions";
+import type { GoalRow } from "@/lib/data/clinical";
 
 const TARGET_OPTIONS = [60, 70, 80, 90];
 const SUGGESTION_KEYS = ["s1", "s2"] as const;
 
+/**
+ * Therapy goals (DESIGN-WEB §5.5 aside): a group of goals, each with its title,
+ * a `foot` meta line ("74 % → cieľ 80 % · do 31. 1.") and a 6px meter with a
+ * 2 × 12 tick at the target. Numbers are plain text; no colour for results.
+ */
 export default function GoalsPanel({
   childId,
   goals,
@@ -38,10 +37,7 @@ export default function GoalsPanel({
   const [rowError, setRowError] = useState(false);
   const [, startTransition] = useTransition();
 
-  const [state, action, pending] = useActionState<ClinicalFormState, FormData>(
-    createGoalAction,
-    null,
-  );
+  const [state, action, pending] = useActionState<ClinicalFormState, FormData>(createGoalAction, null);
 
   // successful create → collapse and reset the form for the next goal
   // (render-time adjustment instead of an effect, per React guidance)
@@ -81,98 +77,63 @@ export default function GoalsPanel({
 
   function goalMeta(goal: GoalRow): string {
     const current = domainPct[goal.domain];
-    const parts: string[] = [];
-    if (current !== undefined && goal.target_pct !== null)
-      parts.push(t("metaProgress", { current, target: goal.target_pct }));
+    const parts: string[] = [td(goal.domain)];
+    if (current !== undefined && goal.target_pct !== null) parts.push(t("metaProgress", { current, target: goal.target_pct }));
     else if (current !== undefined) parts.push(t("metaCurrent", { current }));
     else parts.push(t("metaNoData"));
     if (goal.baseline_pct !== null) parts.push(t("metaBaseline", { baseline: goal.baseline_pct }));
     if (goal.target_date)
       parts.push(
         t("metaDate", {
-          date: format.dateTime(new Date(`${goal.target_date}T00:00:00`), {
-            day: "numeric",
-            month: "short",
-            year: "numeric",
-          }),
+          date: format.dateTime(new Date(`${goal.target_date}T00:00:00`), { day: "numeric", month: "numeric" }),
         }),
       );
     return parts.join(" · ");
   }
 
-  function GoalBar({ goal }: { goal: GoalRow }) {
+  /** 6px meter: current mean success (0–100 %) with a 2 × 12 tick at the target. */
+  function meter(goal: GoalRow) {
     const current = domainPct[goal.domain];
-    const base = goal.baseline_pct ?? 0;
-    const target = goal.target_pct ?? 100;
-    const span = Math.max(1, target - base);
-    const progress =
-      current === undefined ? 0 : Math.max(0, Math.min(1, (current - base) / span));
+    const cur = current === undefined ? 0 : Math.max(0, Math.min(100, current));
+    const tick = goal.target_pct === null ? null : Math.max(0, Math.min(100, goal.target_pct));
     return (
-      <span className={`goal-bar bar-${goal.domain}`} aria-hidden="true">
-        <i style={{ width: `${Math.round(progress * 100)}%` }} />
-        {current !== undefined && <b style={{ left: `${Math.round(progress * 100)}%` }} />}
+      <span className="tp-goal-meter" aria-hidden="true">
+        <span className="tp-goal-meter__fill" style={{ width: `${cur}%` }} />
+        {tick !== null && <span className="tp-goal-meter__tick" style={{ left: `${tick}%` }} />}
       </span>
     );
   }
 
   return (
-    <section>
-      <div style={{ display: "flex", alignItems: "baseline", gap: "0.7rem" }}>
-        <h2 className="section-label" style={{ flex: 1 }}>
-          {t("title")}
-        </h2>
-        <button
-          type="button"
-          className="btn btn-sm btn-outline"
-          aria-expanded={open}
-          onClick={() => setOpen((o) => !o)}
-        >
-          {open ? t("cancel") : `＋ ${t("add")}`}
-        </button>
-      </div>
+    <section aria-labelledby="goals-h">
+      <SectionHeader
+        id="goals-h"
+        title={t("title")}
+        aside={
+          <button type="button" className="tp-link" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+            {open ? t("cancel") : t("add")}
+          </button>
+        }
+      />
 
-      {rowError && (
-        <p className="form-error" role="alert" style={{ marginBottom: "0.7rem" }}>
-          {t("errors.unknown")}
-        </p>
-      )}
+      {rowError && <FieldError>{t("errors.unknown")}</FieldError>}
 
       {open && (
-        <form key={formKey} action={action} className="card" style={{ marginBottom: "0.9rem" }}>
+        <form key={formKey} action={action} className="group tp-form-card tp-form-card--raised">
           <input type="hidden" name="child_id" value={childId} />
+          {state?.error && <FieldError>{t(`errors.${state.error}`)}</FieldError>}
 
-          {state?.error && (
-            <p className="form-error" role="alert">
-              {t(`errors.${state.error}`)}
-            </p>
-          )}
+          <SelectField label={t("form.domain")} name="domain" value={domain} onChange={(e) => setDomain(e.target.value as ExerciseDomain)}>
+            {DOMAINS.map((d) => (
+              <option key={d} value={d}>
+                {td(d)}
+              </option>
+            ))}
+          </SelectField>
 
-          <div className="field">
-            <label className="label" htmlFor="goal-domain">
-              {t("form.domain")}
-            </label>
-            <select
-              className="select"
-              id="goal-domain"
-              name="domain"
-              value={domain}
-              onChange={(e) => setDomain(e.target.value as ExerciseDomain)}
-            >
-              {DOMAINS.map((d) => (
-                <option key={d} value={d}>
-                  {td(d)}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="field">
-            <label className="label" htmlFor="goal-title">
-              {t("form.title")}
-            </label>
-            <input
-              className="input"
-              id="goal-title"
+          <div>
+            <TextField
+              label={t("form.title")}
               name="title"
               maxLength={300}
               required
@@ -180,17 +141,11 @@ export default function GoalsPanel({
               placeholder={t("form.titlePlaceholder")}
               onChange={(e) => setTitle(e.target.value)}
             />
-            <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.45rem" }}>
+            <div className="tp-suggest">
               {SUGGESTION_KEYS.map((k) => {
                 const text = t(`suggestions.${domain}.${k}`);
                 return (
-                  <button
-                    key={k}
-                    type="button"
-                    className="chip"
-                    aria-pressed={title === text}
-                    onClick={() => setTitle(text)}
-                  >
+                  <button key={k} type="button" className="ds-chip tp-suggest__chip" aria-pressed={title === text} onClick={() => setTitle(text)}>
                     {text}
                   </button>
                 );
@@ -198,167 +153,90 @@ export default function GoalsPanel({
             </div>
           </div>
 
-          <div style={{ display: "flex", gap: "0.7rem", flexWrap: "wrap" }}>
-            <div className="field" style={{ flex: "1 1 120px" }}>
-              <label className="label" htmlFor="goal-target">
-                {t("form.target")}
-              </label>
-              <select className="select" id="goal-target" name="target_pct" defaultValue="80">
-                <option value="">{t("form.targetNone")}</option>
-                {TARGET_OPTIONS.map((n) => (
-                  <option key={n} value={n}>
-                    {n} %
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="field" style={{ flex: "1 1 140px" }}>
-              <label className="label" htmlFor="goal-date">
-                {t("form.targetDate")}
-              </label>
-              <input className="input" id="goal-date" name="target_date" type="date" />
-            </div>
-            <div className="field" style={{ flex: "1 1 120px" }}>
-              <label className="label" htmlFor="goal-baseline">
-                {t("form.baseline")}
-              </label>
-              <input
-                className="input"
-                id="goal-baseline"
-                name="baseline_pct"
-                type="number"
-                min={0}
-                max={100}
-                inputMode="numeric"
-                placeholder="%"
-              />
-            </div>
+          <div className="tp-form-row">
+            <SelectField label={t("form.target")} name="target_pct" defaultValue="80">
+              <option value="">{t("form.targetNone")}</option>
+              {TARGET_OPTIONS.map((n) => (
+                <option key={n} value={n}>
+                  {n} %
+                </option>
+              ))}
+            </SelectField>
+            <TextField label={t("form.targetDate")} name="target_date" type="date" optional />
           </div>
+          <TextField
+            label={t("form.baseline")}
+            name="baseline_pct"
+            type="number"
+            min={0}
+            max={100}
+            inputMode="numeric"
+            placeholder="%"
+            optional
+          />
 
-          <button type="submit" className="btn btn-primary btn-block" disabled={pending}>
+          <Button type="submit" size="compact" block busy={pending}>
             {pending ? t("form.saving") : t("form.submit")}
-          </button>
+          </Button>
         </form>
       )}
 
       {goals.length === 0 && !open ? (
-        <div className="empty">
-          <span className="empty-emoji" aria-hidden="true">
-            🎯
-          </span>
-          <b>{t("empty.title")}</b>
-          <p>{t("empty.lead")}</p>
+        <div className="note">
+          <p className="t-row">{t("empty.title")}</p>
+          <p className="t-callout t-soft">{t("empty.lead")}</p>
         </div>
       ) : (
         <>
-          <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
-            {active.map((goal) => (
-              <li key={goal.id} className="card" style={{ padding: "0.8rem 0.9rem" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
-                  <DomainTile domain={goal.domain} size={28} />
-                  <span style={{ flex: 1, minWidth: 0 }}>
-                    <b style={{ display: "block", fontSize: "0.9rem" }}>{goal.title}</b>
-                    <span style={{ fontSize: "0.76rem", color: "var(--ink-soft)" }}>
-                      {goalMeta(goal)}
-                    </span>
-                  </span>
-                </div>
-                <div style={{ margin: "0.6rem 0 0.55rem" }}>
-                  <GoalBar goal={goal} />
-                </div>
-                <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
-                  <button
-                    type="button"
-                    className="btn btn-sm btn-outline"
-                    onClick={() => setStatus(goal.id, "achieved")}
-                  >
-                    ✓ {t("achieve")}
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-sm btn-outline"
-                    onClick={() => setStatus(goal.id, "archived")}
-                  >
-                    {t("archive")}
-                  </button>
-                  <TwoStepButton
-                    label={t("delete")}
-                    confirmLabel={t("confirmDelete")}
-                    onConfirm={() => remove(goal.id)}
-                  />
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          {active.length === 0 && goals.length > 0 && (
-            <p className="card-sub" style={{ margin: "0.3rem 0 0.6rem" }}>
-              {t("noActive")}
-            </p>
+          {active.length > 0 && (
+            <ul className="group group--dividers tp-goals">
+              {active.map((goal) => (
+                <li key={goal.id} className="tp-goal">
+                  <p className="tp-goal__title">{goal.title}</p>
+                  <p className="tp-goal__meta">{goalMeta(goal)}</p>
+                  {meter(goal)}
+                  <div className="tp-textbtns">
+                    <button type="button" className="tp-textbtn" onClick={() => setStatus(goal.id, "achieved")}>
+                      {t("achieve")}
+                    </button>
+                    <button type="button" className="tp-textbtn" onClick={() => setStatus(goal.id, "archived")}>
+                      {t("archive")}
+                    </button>
+                    <TwoStepButton className="tp-textbtn" label={t("delete")} confirmLabel={t("confirmDelete")} onConfirm={() => remove(goal.id)} />
+                  </div>
+                </li>
+              ))}
+            </ul>
           )}
 
+          {active.length === 0 && goals.length > 0 && <p className="t-callout t-soft tp-goals__none">{t("noActive")}</p>}
+
           {done.length > 0 && (
-            <details style={{ marginTop: "0.7rem" }}>
-              <summary
-                style={{ cursor: "pointer", fontSize: "0.85rem", fontWeight: 700, color: "var(--ink-soft)" }}
-              >
-                {t("doneGroup", { count: done.length })}
-              </summary>
-              <ul
-                style={{
-                  listStyle: "none",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "0.45rem",
-                  marginTop: "0.6rem",
-                }}
-              >
-                {done.map((goal) => (
-                  <li
-                    key={goal.id}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "0.6rem",
-                      border: "1px solid var(--ink-line)",
-                      borderRadius: 12,
-                      padding: "0.55rem 0.7rem",
-                    }}
-                  >
-                    <DomainTile domain={goal.domain} size={24} />
-                    <span style={{ flex: 1, minWidth: 0, fontSize: "0.86rem" }}>
-                      {goal.title}
-                      {goal.status === "achieved" && goal.achieved_at && (
-                        <span style={{ display: "block", fontSize: "0.72rem", color: "var(--ink-soft)" }}>
-                          {t("achievedOn", {
-                            date: format.dateTime(new Date(goal.achieved_at), {
-                              day: "numeric",
-                              month: "short",
-                              year: "numeric",
-                            }),
-                          })}
-                        </span>
-                      )}
-                    </span>
-                    <span className={`chip chip-hue ${goal.status === "achieved" ? "hue-green" : "hue-navy"}`}>
-                      {t(`status.${goal.status === "achieved" ? "achieved" : "archived"}`)}
-                    </span>
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-outline"
-                      onClick={() => setStatus(goal.id, "active")}
-                    >
-                      {t("reactivate")}
-                    </button>
-                    <TwoStepButton
-                      label={t("delete")}
-                      confirmLabel={t("confirmDelete")}
-                      onConfirm={() => remove(goal.id)}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </details>
+            <Group className="tp-goals-done">
+              <Disclosure title={t("doneGroup", { count: done.length })} body="plain">
+                <ul className="tp-goals-done__list">
+                  {done.map((goal) => (
+                    <li key={goal.id} className="tp-goal tp-goal--done">
+                      <p className="tp-goal__title">{goal.title}</p>
+                      <p className="tp-goal__meta">
+                        {td(goal.domain)} ·{" "}
+                        {goal.status === "achieved" && goal.achieved_at
+                          ? t("achievedOn", {
+                              date: format.dateTime(new Date(goal.achieved_at), { day: "numeric", month: "numeric", year: "numeric" }),
+                            })
+                          : t(`status.${goal.status === "achieved" ? "achieved" : "archived"}`)}
+                      </p>
+                      <div className="tp-textbtns">
+                        <button type="button" className="tp-textbtn" onClick={() => setStatus(goal.id, "active")}>
+                          {t("reactivate")}
+                        </button>
+                        <TwoStepButton className="tp-textbtn" label={t("delete")} confirmLabel={t("confirmDelete")} onConfirm={() => remove(goal.id)} />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </Disclosure>
+            </Group>
           )}
         </>
       )}

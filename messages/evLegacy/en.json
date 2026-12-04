@@ -1,0 +1,63 @@
+{
+  "bar": {
+    "close": "Close exercise",
+    "progress": "Exercise progress"
+  },
+  "step": {
+    "intro": "Intro",
+    "strategy": "My plan",
+    "selfEval": "Looking back",
+    "task": "Task {n} of {total}",
+    "guided": "Step {n} of {total}",
+    "closing": "Wrap-up"
+  },
+  "intro": {
+    "over": "Exercise from the therapist",
+    "overPreview": "Exercise preview",
+    "area": "Area",
+    "duration": "Duration",
+    "level": "Level",
+    "levelValue": "{n} of 3",
+    "minutes": "about {count} min",
+    "supportOver": "Level of support today",
+    "sayOver": "Say to your child",
+    "start": "Start"
+  },
+  "quit": {
+    "title": "End the exercise?",
+    "body": "Progress will not be saved.",
+    "confirm": "End",
+    "cancel": "Continue the exercise"
+  },
+  "task": {
+    "myPlan": "My plan: {title}",
+    "help": "Guide",
+    "helpLabel": "Go to the parent guide",
+    "stage": "Task for the child"
+  },
+  "choice": {
+    "chosen": "Chosen"
+  },
+  "done": {
+    "title": "Done",
+    "sayOver": "Say it out loud together",
+    "today": "Today's exercise",
+    "tasks": "{n, plural, one {# task} other {# tasks}}",
+    "steps": "{n, plural, one {# step} other {# steps}}",
+    "spoken": "{n, plural, one {# spoken task} other {# spoken tasks}}",
+    "minutes": "{n} min",
+    "kvPlan": "Your child's plan",
+    "kvSelf": "How it felt to your child",
+    "kvHints": "Hints",
+    "detailNote": "Your therapist receives the detailed record. You do not need to look at the numbers.",
+    "save": "Save and send",
+    "savedTitle": "Saved and sent",
+    "previewNote": "This was a preview of the exercise, nothing is saved.",
+    "next": "Next: {title}",
+    "backHome": "Back to exercises",
+    "closePreview": "Close preview",
+    "dayDoneTitle": "Today's plan is done",
+    "dayDoneLead": "Short and regular, that is how children grow. See you tomorrow.",
+    "noteLabel": "Note for the therapist"
+  }
+}

@@ -3,12 +3,13 @@
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
-import { ACTIVE_CHILD_COOKIE } from "@/lib/data/parent";
+import { ACTIVE_CHILD_COOKIE, getSubscription } from "@/lib/data/parent";
+import { hasAccess } from "@/lib/billing";
 import type { Json } from "@/lib/database.types";
 
 const YEAR = 60 * 60 * 24 * 365;
 
-export type RedeemState = { error?: "invalid_code" | "only_parent" | "fields" | "unknown" } | null;
+export type RedeemState = { error?: "invalid_code" | "only_parent" | "fields" | "unknown"; ok?: boolean } | null;
 
 /** Link a child to this parent account using the therapist's invite code. */
 export async function redeemInviteAction(
@@ -30,7 +31,7 @@ export async function redeemInviteAction(
   const store = await cookies();
   store.set(ACTIVE_CHILD_COOKIE, childId, { path: "/", maxAge: YEAR, sameSite: "lax" });
   revalidatePath("/", "layout");
-  return null;
+  return { ok: true };
 }
 
 export async function setActiveChildAction(childId: string): Promise<void> {
@@ -175,7 +176,11 @@ export interface SessionPayload {
 
 export async function completeSessionAction(
   payload: SessionPayload,
-): Promise<{ ok: boolean }> {
+): Promise<{ ok: boolean; error?: "access" }> {
+  // RLS does not know about subscriptions: practising needs an active trial or
+  // subscription (REDESIGN §2.8, R3) — same gate as the player pages.
+  if (!payload.childId || !hasAccess(await getSubscription(payload.childId))) return { ok: false, error: "access" };
+
   const detailSize = payload.detail ? JSON.stringify(payload.detail).length : 0;
   if (detailSize > 40_000 || payload.parentNote.length > 2000) return { ok: false };
 

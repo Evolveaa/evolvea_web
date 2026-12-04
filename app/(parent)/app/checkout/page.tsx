@@ -1,103 +1,66 @@
-import Link from "next/link";
-import { getFormatter, getTranslations } from "next-intl/server";
+import "@/styles/ds/screens/checkout.css";
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { Icon } from "@/components/ds";
 import CheckoutForm from "@/components/app/CheckoutForm";
-import RedeemInviteForm from "@/components/app/RedeemInviteForm";
-import { IconCheck } from "@/components/icons";
+import { BackLink } from "@/components/parent/BackLink";
+import { RedeemScreen } from "@/components/parent/RedeemScreen";
+import { accessState, trialDaysLeft } from "@/lib/billing";
 import { getActiveChild, getSubscription } from "@/lib/data/parent";
-import { accessState, MONTHLY_PRICE_EUR, trialDaysLeft } from "@/lib/billing";
+import { monthlyPrice } from "@/lib/parent/data";
 
-function Benefits({ t }: { t: (k: string) => string }) {
-  return (
-    <div className="info-card">
-      <span className="section-label" style={{ margin: "0 0 0.85rem" }}>
-        {t("benefitsTitle")}
-      </span>
-      <ul className="benefits">
-        {["benefit1", "benefit2", "benefit3", "benefit4"].map((k) => (
-          <li key={k} className="benefit">
-            <span className="benefit-ico" aria-hidden="true">
-              <IconCheck size={15} />
-            </span>
-            {t(k)}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("evParent.checkout");
+  return { title: `${t("title")} · Evolvea` };
 }
 
-export default async function CheckoutPage() {
-  const t = await getTranslations("billing");
-  const format = await getFormatter();
+const BENEFITS = ["benefit1", "benefit2", "benefit3", "benefit4"] as const;
+
+/**
+ * Predplatné (REDESIGN §1.8, DESIGN-WEB §3.7, mockup k): no tab bar; plan line
+ * with the price, four benefits, the always-visible test-gateway note, the
+ * decorative card fields and one docked primary. Same mock gateway action.
+ */
+export default async function CheckoutPage({ searchParams }: { searchParams: Promise<{ from?: string }> }) {
   const { child } = await getActiveChild();
+  if (!child) return <RedeemScreen />;
 
-  if (!child) {
-    return (
-      <>
-        <h1 className="page-h">{t("checkoutTitle")}</h1>
-        <RedeemInviteForm />
-      </>
-    );
-  }
-
-  const sub = await getSubscription(child.id);
+  const [sp, tp, sub, price] = await Promise.all([
+    searchParams,
+    getTranslations("evParent"),
+    getSubscription(child.id),
+    monthlyPrice(),
+  ]);
   const state = accessState(sub);
-
-  if (state === "active") {
-    return (
-      <>
-        <h1 className="page-h">{t("checkoutTitle")}</h1>
-        <div className="pane">
-          <div className="card checkout-done">
-            <span className="checkout-done-ico" aria-hidden="true">
-              <IconCheck size={30} />
-            </span>
-            <h2 className="card-title" style={{ marginTop: "0.6rem" }}>
-              {t("alreadyActiveTitle")}
-            </h2>
-            <p className="card-sub" style={{ marginBottom: "1.1rem" }}>{t("alreadyActiveLead")}</p>
-            <Link href="/app" className="btn btn-primary">
-              {t("successCta")}
-            </Link>
-          </div>
-          <aside className="pane-rail">
-            <Benefits t={t} />
-          </aside>
-        </div>
-      </>
-    );
-  }
+  const back = sp.from === "home" ? { href: "/app", label: tp("back.exercises") } : { href: "/app/profile", label: tp("back.profile") };
 
   return (
-    <>
-      <h1 className="page-h">{t("checkoutTitle")}</h1>
-      <p className="page-sub">
-        {state === "trial" && sub
-          ? t("checkoutLeadTrial", { count: trialDaysLeft(sub) })
-          : t("checkoutLeadExpired")}
+    <CheckoutForm childId={child.id} active={state === "active"} back={<BackLink {...back} />}>
+      <BackLink {...back} />
+      <h1 className="t-large pay-title">{tp("checkout.title")}</h1>
+      <p className="t-body t-soft pa-lead">
+        {state === "trial" && sub ? tp("checkout.leadTrial", { n: trialDaysLeft(sub) }) : tp("checkout.leadExpired")}
       </p>
-
-      <div className="pane">
-        <div className="col-stack">
-          <div className="order-card">
-            <div className="order-top">
-              <div>
-                <h2 className="card-title">Evolvea · {t("planName")}</h2>
-                <p className="card-sub">{t("planFor", { name: child.first_name })}</p>
-              </div>
-              <b className="order-price">
-                {format.number(MONTHLY_PRICE_EUR, { style: "currency", currency: "EUR" })}
-                <span>{t("perMonth")}</span>
-              </b>
-            </div>
+      <div className="group pay-plan">
+        <div className="pay-plan__head">
+          <div>
+            <p className="t-row pay-plan__name">{tp("checkout.planName")}</p>
+            <p className="t-foot t-soft">{tp("checkout.planFor", { value: child.first_name })}</p>
           </div>
-          <CheckoutForm childId={child.id} />
+          <div className="pay-plan__price">
+            <p className="t-stat ds-num">{price}</p>
+            <p className="t-foot t-soft">{tp("checkout.perMonth")}</p>
+          </div>
         </div>
-
-        <aside className="pane-rail">
-          <Benefits t={t} />
-        </aside>
+        <ul className="pay-plan__benefits t-callout" aria-label={tp("checkout.benefits")}>
+          {BENEFITS.map((k) => (
+            <li key={k}>
+              <Icon name="tick" size={18} />
+              <span>{tp(`checkout.${k}`)}</span>
+            </li>
+          ))}
+        </ul>
       </div>
-    </>
+    </CheckoutForm>
   );
 }

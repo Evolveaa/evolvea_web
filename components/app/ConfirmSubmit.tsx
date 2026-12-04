@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { buttonClass } from "@/components/ds";
+import "@/styles/ds/screens/review.css";
 
 /**
  * Two-step destructive submit: the first tap arms the button (label swaps to
@@ -11,7 +13,7 @@ import { useEffect, useRef, useState } from "react";
 export default function ConfirmSubmit({
   label,
   confirmLabel,
-  className = "btn btn-sm btn-danger-ghost",
+  className = buttonClass("secondary", "xs", false, "tp-twostep"),
 }: {
   label: string;
   confirmLabel: string;

@@ -1,32 +1,42 @@
-import "@/styles/app.css";
+import "@/styles/ds/index.css";
+import "@/styles/ds/screens/state.css";
+import Link from "next/link";
+import { dsFontVariables } from "@/app/fonts";
+import { EmptyState, type IconName } from "@/components/ds";
 
 /**
- * Shared full-screen state (error / not-found / big empty). One warm, calm
- * visual: a gradient icon badge, a title, a lead, and an optional action.
- * Imports the app design system so it styles correctly even when rendered
- * from the root layout (error.tsx / not-found.tsx), which only ships globals.css.
+ * Full-screen global state (error boundary, 404): the DS empty-state look
+ * (DESIGN §6.29) — a quiet 24px icon, a headline, one line of body and one
+ * secondary button; no emoji badge, no gradient. It renders its own `.ev` root
+ * because app/error.tsx and app/not-found.tsx sit directly under the root
+ * layout, which has no DsRoot (and DsRoot is server-only). Text scale: default.
  */
 export default function StateView({
   icon,
-  tone = "brand",
   title,
   lead,
   action,
+  brandLabel,
 }: {
-  icon: React.ReactNode;
-  tone?: "brand" | "warn" | "soft";
+  icon: IconName;
   title: string;
   lead: string;
-  action?: React.ReactNode;
+  action?: { label: string; href?: string; onClick?: () => void };
+  /** accessible name of the wordmark link */
+  brandLabel: string;
 }) {
   return (
-    <div className="state-view" role="status">
-      <span className="state-icon" data-tone={tone} aria-hidden="true">
-        {icon}
-      </span>
-      <h1 className="state-title">{title}</h1>
-      <p className="state-lead">{lead}</p>
-      {action && <div className="state-action">{action}</div>}
+    <div className={`ev ${dsFontVariables}`}>
+      <div className="sv-screen">
+        <header className="sv-top">
+          <Link href="/" className="wordmark sv-brand" aria-label={brandLabel}>
+            Evolvea
+          </Link>
+        </header>
+        <main id="main" className="sv-main">
+          <EmptyState level={1} icon={icon} title={title} body={lead} action={action} />
+        </main>
+      </div>
     </div>
   );
 }

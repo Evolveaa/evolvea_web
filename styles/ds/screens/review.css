@@ -1,0 +1,343 @@
+/* ==========================================================================
+   Shared review UI — the message thread, the session detail (legacy item lists
+   and the conversation answer list) and the two-step buttons. Used by the
+   therapist portal AND by the parent screens (Správy, Pokrok sheet), so it is
+   imported by the components themselves (components/app/MessageThread.tsx,
+   components/therapist/SessionDetail.tsx, …), not by a layout.
+   DESIGN-WEB §2.9, §2.19. Scoped in `:where(.ev)`; every class is prefixed
+   `thread-`/`tp-` (no legacy collisions). Specificity never relies on the
+   order of CSS chunks.
+   ========================================================================== */
+
+:where(.ev) {
+  /* -------------------------------------------------------------- thread (§2.9) */
+  .thread {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .thread__log {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 16px;
+    overflow-anchor: none;
+  }
+  .thread--inline .thread__log {
+    max-height: 420px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .thread--page .thread__log {
+    padding: 16px 0 24px;
+  }
+  .thread__item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .thread__item--mine {
+    align-items: flex-end;
+  }
+  .thread__item--theirs {
+    align-items: flex-start;
+  }
+  .thread__item--last + .thread__item {
+    margin-top: 12px;
+  }
+  .thread__bubble {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--text);
+  }
+  .thread__item--theirs .thread__bubble {
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+    border-bottom-left-radius: 6px;
+  }
+  .thread__item--mine .thread__bubble {
+    background: var(--fill);
+    border-bottom-right-radius: 6px;
+  }
+  .thread__time {
+    margin-top: 4px;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--soft);
+  }
+  .thread__system {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 12px 0;
+    padding: 0 16px;
+    text-align: center;
+    font-size: var(--fs-foot);
+    line-height: var(--lh-foot);
+    color: var(--soft);
+  }
+  .thread__system-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 6px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .thread__empty {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 36px 24px;
+    text-align: center;
+  }
+  .thread__empty-icon {
+    color: var(--soft);
+  }
+  .thread__empty-body {
+    max-width: 280px;
+  }
+
+  .thread__composer {
+    padding: 12px;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+  }
+  .thread--inline .thread__composer {
+    background: var(--surface);
+  }
+  .thread--page .thread__composer {
+    position: sticky;
+    bottom: calc(var(--tabbar-h) + var(--safe-bottom));
+    z-index: 5;
+    margin-inline: calc(var(--pad-left) * -1) calc(var(--pad-right) * -1);
+    padding: 8px max(12px, var(--safe-right)) 8px max(20px, var(--safe-left));
+  }
+  @media (min-width: 768px) {
+    .thread--page .thread__composer {
+      bottom: 0;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+  }
+  .thread__form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: 8px;
+    align-items: end;
+  }
+  .thread__field {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    max-height: 132px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: var(--raised);
+    box-shadow: inset 0 0 0 1px var(--control);
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 24px;
+    resize: none;
+    overflow-y: auto;
+  }
+  .thread__field::placeholder {
+    color: var(--soft);
+  }
+  .thread__field:focus,
+  .thread__field:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+  .thread__field[aria-invalid="true"] {
+    box-shadow: inset 0 0 0 2px var(--text);
+  }
+  .thread__send {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--accent);
+    color: var(--on-accent);
+    transition: background-color var(--t-press) linear;
+  }
+  .thread__send:active {
+    background: var(--accent-press);
+  }
+  .thread__send[data-empty] {
+    background: var(--fill);
+    color: var(--soft);
+  }
+  .thread__send[aria-busy="true"] {
+    opacity: 0.6;
+  }
+  .thread__error {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    font-size: var(--fs-foot);
+    line-height: var(--lh-foot);
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  /* -------------------------------------------------------------- two-step buttons */
+  .tp-twostep[data-armed] {
+    background: var(--text);
+    color: var(--bg);
+    box-shadow: none;
+  }
+
+  /* -------------------------------------------------------------- session detail (legacy lists) */
+  .tp-rev {
+    display: grid;
+    gap: 14px;
+  }
+  .tp-rev__meta {
+    display: grid;
+    gap: 8px;
+  }
+  .tp-rev__cal {
+    margin: 0;
+  }
+  .tp-rev__block {
+    display: grid;
+    gap: 6px;
+  }
+  .tp-rev__title {
+    margin: 0;
+    font-size: var(--fs-callout);
+    line-height: var(--lh-callout);
+    font-weight: 600;
+  }
+  .tp-rev__k {
+    display: inline-block;
+    margin-right: 8px;
+    font-size: var(--fs-foot);
+    line-height: var(--lh-foot);
+    color: var(--soft);
+  }
+  .tp-rev__k--block {
+    display: block;
+    margin: 4px 0 0;
+  }
+  .tp-rev__said,
+  .tp-rev__field,
+  .tp-rev__note {
+    margin: 0;
+    font-size: var(--fs-callout);
+    line-height: var(--lh-callout);
+  }
+  .tp-rev__said .t-quote {
+    font-family: var(--font-read);
+    font-size: 0.9375rem;
+    line-height: 21px;
+    font-variation-settings: "opsz" 18;
+  }
+  .tp-rev__note {
+    color: var(--soft);
+  }
+  .tp-rev__items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+  .tp-rev__item {
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 10px;
+    padding: 7px 0;
+    font-size: var(--fs-callout);
+    line-height: 20px;
+  }
+  .tp-rev__item + .tp-rev__item {
+    border-top: 1px solid var(--line);
+  }
+  .tp-rev__label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .tp-rev__state {
+    font-size: var(--fs-foot);
+    line-height: var(--lh-foot);
+    color: var(--soft);
+    text-align: right;
+  }
+  /* neutral result marks: filled · half · ring (colour is reserved for tiers) */
+  .tp-mark {
+    position: relative;
+    top: 2px;
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    color: var(--soft);
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  .tp-mark--great {
+    background: currentColor;
+  }
+  .tp-mark--ok {
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  }
+
+  /* -------------------------------------------------------------- conversation answer list (§2.19) */
+  .tp-answers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+  .tp-answers__row {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 12px 0;
+  }
+  .tp-answers__row + .tp-answers__row {
+    border-top: 1px solid var(--line);
+  }
+  .tp-answers__mark {
+    display: flex;
+    justify-content: center;
+    padding-top: 3px;
+  }
+  .tp-answers__body {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .tp-answers__q {
+    font-size: var(--fs-callout);
+    line-height: 20px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .tp-answers__meta {
+    font-size: var(--fs-foot);
+    line-height: var(--lh-foot);
+    color: var(--soft);
+  }
+  .tp-answers__quote {
+    margin-top: 4px;
+    font-family: var(--font-read);
+    font-size: 0.9375rem;
+    line-height: 21px;
+    font-weight: 400;
+    font-variation-settings: "opsz" 18;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+}

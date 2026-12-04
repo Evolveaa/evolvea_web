@@ -1,0 +1,200 @@
+/* ==========================================================================
+   Legacy exercise player chrome (docs/REDESIGN.md §3.2, DESIGN-WEB §4,
+   mockup l / m / n). Owned by components/player/ExercisePlayer.tsx.
+   Scoped under :where(.ev) like the rest of the DS; every class is prefixed
+   `lp-` so nothing collides with styles/app.css. The 13 task components keep
+   their app.css classes inside `.lp-stage`.
+   ========================================================================== */
+:where(.ev) {
+  .lp {
+    background: var(--bg);
+    touch-action: manipulation;
+  }
+
+  .lp-body {
+    flex: 1 0 auto;
+    padding-bottom: 28px;
+  }
+  .lp-body > :first-child,
+  .lp-body > .visually-hidden + * {
+    margin-top: 22px;
+  }
+
+  /* ---------------------------------------------------------- intro / closing */
+  .lp-title {
+    margin-top: 6px;
+  }
+  .lp-over + .lp-title {
+    margin-top: 6px;
+  }
+  .lp-summary {
+    margin-top: 8px;
+  }
+  .lp-facts {
+    margin-top: 18px;
+  }
+  .lp-section-over {
+    margin: 24px 0 10px;
+  }
+  .lp-disclosures {
+    margin-top: 12px;
+  }
+  .lp-authors {
+    display: block;
+    margin-top: 2px;
+    font-size: var(--fs-foot);
+    line-height: var(--lh-foot);
+  }
+  .lp-link {
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .lp-link:hover {
+    text-decoration: underline;
+  }
+  .lp-say {
+    margin-top: 0;
+  }
+  .lp-over + .lp-say {
+    margin-top: 8px;
+  }
+  .lp-pending {
+    margin-top: 18px;
+  }
+  .lp-detail-note {
+    margin: 10px 4px 0;
+  }
+  .lp-note-field {
+    min-height: 96px;
+  }
+  .lp-detail-note + .ds-field,
+  .lp-detail-note + * {
+    margin-top: 22px;
+  }
+  .lp-facts-line {
+    margin-top: 14px;
+  }
+
+  /* ---------------------------------------------------------- strategy / self-evaluation */
+  .lp-ask {
+    margin-top: 6px;
+  }
+  .lp-lead {
+    margin-top: 10px;
+  }
+  .lp-choices {
+    display: grid;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .lp-choices--row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 12px;
+  }
+  .lp-choice {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 68px;
+    padding: 10px 16px;
+    border-radius: var(--r-choice);
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--text);
+    font-size: var(--fs-headline);
+    line-height: var(--lh-headline);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-align: left;
+    transition: background-color var(--t-press) linear, color var(--t-press) linear;
+  }
+  .lp-choice--compact {
+    justify-content: center;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .lp-choice:active {
+    background: var(--fill);
+  }
+  .lp-choice.is-chosen {
+    background: var(--accent-tint);
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+  .lp-choice.is-dim {
+    color: var(--soft);
+  }
+  .lp-choice__glyph {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+  }
+  .lp-choice__label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .lp-choice__check {
+    flex: none;
+    color: var(--accent);
+  }
+  .lp-followup {
+    margin-top: 28px;
+  }
+  .lp-followup__q {
+    text-wrap: balance;
+  }
+  @media (hover: hover) {
+    .lp-choice:hover:not(.is-chosen) {
+      background: color-mix(in srgb, var(--surface) 70%, var(--fill));
+    }
+  }
+
+  /* ---------------------------------------------------------- task frame (DESIGN-WEB §2.11) */
+  .lp-plan {
+    margin-top: 16px;
+  }
+  .lp-plan + .lp-stage {
+    margin-top: 14px;
+  }
+  .lp-stage {
+    margin-top: 18px;
+    padding: 20px 16px 16px;
+    border-radius: 20px;
+    background: var(--raised);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  /* guided activities draw their own card */
+  .lp-stage--bare {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .lp-stage__inner {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+  .lp-guide {
+    margin-top: 14px;
+  }
+  .lp-help {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 8px;
+    color: var(--accent);
+    font-size: var(--fs-row);
+    line-height: var(--lh-row);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .lp-help:active {
+    color: var(--text);
+  }
+}

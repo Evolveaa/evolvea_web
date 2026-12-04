@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { Skeleton, SkeletonFrame, SkeletonRows } from "@/components/ds";
 
 /**
  * Loading skeletons shown instantly on navigation (via route loading.tsx).
@@ -54,19 +55,22 @@ export async function ParentSkeleton() {
   );
 }
 
-/** Therapist screens (dashboard / family detail / library). */
-export async function TherapistSkeleton() {
+/**
+ * Therapist screens (dashboard / family detail / library): DS placeholders —
+ * title + lede, a stat strip and two row groups, static (no shimmer).
+ * Renders inside the therapist DsRoot, so it needs no legacy CSS.
+ */
+export function TherapistSkeleton() {
   return (
-    <Frame>
-      <Line w="40%" h={26} />
-      <Line w="60%" h={12} mt={10} />
-      <div className="sk-stat-grid" aria-hidden="true">
-        {Array.from({ length: 4 }, (_, i) => (
-          <span key={i} className="sk sk-stat" />
-        ))}
-      </div>
-      <Rows n={4} />
-    </Frame>
+    <SkeletonFrame className="tp-skel">
+      <Skeleton kind="title" width="34%" height={36} />
+      <Skeleton width="56%" height={14} style={{ marginTop: 12 }} />
+      <Skeleton kind="block" height={76} style={{ marginTop: 28 }} />
+      <Skeleton width={160} height={14} style={{ margin: "30px 0 12px" }} />
+      <SkeletonRows rows={3} />
+      <Skeleton width={120} height={14} style={{ margin: "30px 0 12px" }} />
+      <SkeletonRows rows={2} />
+    </SkeletonFrame>
   );
 }
 

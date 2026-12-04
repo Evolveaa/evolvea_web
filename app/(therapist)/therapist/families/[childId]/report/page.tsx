@@ -13,7 +13,10 @@ import {
 } from "@/lib/data/parent";
 import { createClient } from "@/lib/supabase/server";
 import type { Database, Json } from "@/lib/database.types";
+import { Icon, TierBar, TierGlyph } from "@/components/ds";
 import ReportActions from "@/components/therapist/ReportActions";
+import { TIERS } from "@/lib/conversation/types";
+import { summarizeConversations } from "@/lib/therapist/conversation";
 import "@/styles/report.css";
 
 type GoalRow = Database["public"]["Tables"]["goals"]["Row"];
@@ -102,6 +105,8 @@ export default async function ReportPage({
   const weeks = WEEK_OPTIONS.includes(parsed) ? parsed : 8;
 
   const t = await getTranslations("therapist.report");
+  const tr = await getTranslations("evTherapist.report");
+  const te = await getTranslations("ev");
   const tc = await getTranslations("common");
   const td = await getTranslations("domains");
   const format = await getFormatter();
@@ -170,6 +175,7 @@ export default async function ReportPage({
     for (const [domain, e] of acc) currentByDomain.set(domain, Math.round(e.sum / e.n));
   }
 
+  const conv = summarizeConversations(sessions);
   const meta = summarizeMetacognition(sessions);
   const parentNotes = sessions.filter((s) => s.parent_note).slice(0, 6);
 
@@ -184,10 +190,11 @@ export default async function ReportPage({
   const age = child.birth_year ? now.getFullYear() - child.birth_year : null;
 
   return (
-    <div className="report-print-root">
+    <div className="report-print-root" data-report>
       <div className="report-toolbar">
         <Link href={`/therapist/families/${childId}`} className="report-back">
-          ← {t("backToChild")}
+          <Icon name="chevron-left" size={18} />
+          {t("backToChild")}
         </Link>
         <ReportActions childId={childId} weeks={weeks} />
       </div>
@@ -195,9 +202,7 @@ export default async function ReportPage({
       <article className="report">
         {/* 1 — header */}
         <header className="report-head">
-          <p className="report-brand">
-            <span className="brand-dot" aria-hidden="true" /> Evolvea
-          </p>
+          <p className="report-brand">Evolvea</p>
           <h1 className="report-title">{t("docTitle")}</h1>
           <dl className="report-meta">
             <div>
@@ -277,9 +282,7 @@ export default async function ReportPage({
                     <td>{td(s.domain)}</td>
                     <td className="num">{s.sessions}</td>
                     <td className="num">{pctText(s.avgPct)}</td>
-                    <td className="num" data-delta={s.delta === null ? undefined : s.delta > 0 ? "up" : s.delta < 0 ? "down" : "flat"}>
-                      {deltaText(s.delta)}
-                    </td>
+                    <td className="num">{deltaText(s.delta)}</td>
                     <td className="num">{trickyPerDomain.get(s.domain) ?? 0}</td>
                   </tr>
                 ))}
@@ -287,6 +290,70 @@ export default async function ReportPage({
             </table>
           )}
         </section>
+
+        {/* 3b — parent–child conversations */}
+        {conv.sessions > 0 && (
+          <section className="report-section report-tiers">
+            <h2 className="report-h2">{tr("conversationsTitle")}</h2>
+            <p className="report-lead">
+              {tr("conversationsLead", { sessions: conv.sessions, exercises: conv.exercises, questions: conv.questions })}
+            </p>
+            <TierBar counts={conv.counts} />
+            <ul className="report-legend">
+              {TIERS.map((k) => (
+                <li key={k}>
+                  <TierGlyph tier={k} size={12} />
+                  <span>{te(`tier.${k}.name`)}</span>
+                  <b>{conv.counts[k]}</b>
+                </li>
+              ))}
+              {conv.counts.skipped > 0 && (
+                <li>
+                  <span>{te("tier.none.name")}</span>
+                  <b>{conv.counts.skipped}</b>
+                </li>
+              )}
+            </ul>
+            <table className="report-table">
+              <thead>
+                <tr>
+                  <th>{tr("thDate")}</th>
+                  <th>{tr("thExercise")}</th>
+                  <th>{tr("thAnswers")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {conv.perSession.map((r) => (
+                  <tr key={r.id}>
+                    <td className="report-nowrap">{fmtShort(r.startedAt)}</td>
+                    <td>{exercises.get(r.exerciseId)?.title ?? "—"}</td>
+                    <td>
+                      <span className="report-row-bar">
+                        <TierBar counts={r.counts} size="sm" />
+                      </span>
+                      <span className="report-counts">
+                        {TIERS.map((k) => `${te(`tier.${k}.short`)} ${r.counts[k]}`).join(" · ")}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {conv.needsSupport.length > 0 && (
+              <>
+                <h3 className="report-h3 report-h3--gap">{tr("needsTitle")}</h3>
+                <ul className="report-list report-list--plain">
+                  {conv.needsSupport.map((q, i) => (
+                    <li key={`${q.exerciseId}:${i}`}>
+                      <span>{q.question}</span>
+                      <span className="report-soft">{exercises.get(q.exerciseId)?.title ?? "—"}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </section>
+        )}
 
         {/* 4 — goals */}
         <section className="report-section">

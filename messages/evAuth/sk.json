@@ -1,0 +1,107 @@
+{
+  "panel": {
+    "headline": "Logopedická terapia, ktorá pokračuje aj doma",
+    "point1": "Cvičenia na mieru od vášho logopéda.",
+    "point2": "20 rozhovorov, ktoré rozvíjajú reč a myslenie.",
+    "point3": "Súkromne a bezpečne. Údaje sú uložené v EÚ.",
+    "disclaimer": "Evolvea nenahrádza odbornú starostlivosť."
+  },
+  "brandLabel": "Evolvea, úvodná stránka",
+  "language": {
+    "label": "Jazyk"
+  },
+  "errors": {
+    "fields": "Vyplňte všetky polia.",
+    "invalid": "Nesprávny e-mail alebo heslo.",
+    "unconfirmed": "Účet ešte nie je potvrdený. Skontrolujte si e-mail alebo si nechajte poslať potvrdenie znova.",
+    "exists": "Účet s týmto e-mailom už existuje. Skúste sa prihlásiť.",
+    "weak_password": "Heslo musí mať aspoň 8 znakov.",
+    "rate_limit": "Priveľa pokusov. Skúste to o chvíľu.",
+    "unknown": "Niečo sa pokazilo. Skúste to znova.",
+    "callback": "Odkaz už nie je platný. Prihláste sa alebo si nechajte poslať nový."
+  },
+  "login": {
+    "title": "Prihlásenie",
+    "lead": "Pokračujte tam, kde ste skončili.",
+    "email": "E-mail",
+    "password": "Heslo",
+    "forgot": "Zabudnuté heslo?",
+    "submit": "Prihlásiť sa",
+    "submitting": "Prihlasujem…",
+    "noAccount": "Ešte nemáte účet?",
+    "goRegister": "Zaregistrujte sa",
+    "confirmNotice": "Ak ste klikli na potvrdzovací odkaz v e-maile, váš účet je už potvrdený. Stačí sa prihlásiť."
+  },
+  "register": {
+    "title": "Registrácia",
+    "lead": "Rodičia sa po registrácii prepoja s logopédom kódom z pozvánky.",
+    "roleLabel": "Kto ste?",
+    "roleParent": "Rodič",
+    "roleParentHint": "Budem cvičiť s dieťaťom doma.",
+    "roleTherapist": "Logopéd",
+    "roleTherapistHint": "Vediem terapie a odporúčam cvičenia.",
+    "fullName": "Meno a priezvisko",
+    "email": "E-mail",
+    "password": "Heslo",
+    "passwordHint": "Aspoň 8 znakov.",
+    "consent": "Súhlasím so spracúvaním údajov na účely poskytovania služby Evolvea. Údaje uchovávame v EÚ a neposkytujeme ich tretím stranám.",
+    "submit": "Vytvoriť účet",
+    "submitting": "Vytváram…",
+    "haveAccount": "Už máte účet?",
+    "goLogin": "Prihláste sa",
+    "sentTitle": "Skontrolujte si e-mail",
+    "sentLead": "Na {value} sme poslali potvrdzovací odkaz. Kliknite naň a účet bude pripravený.",
+    "backToLogin": "Späť na prihlásenie"
+  },
+  "resend": {
+    "action": "Poslať potvrdenie znova",
+    "sending": "Posielam…",
+    "done": "Odoslané. Skontrolujte si schránku, aj spam."
+  },
+  "forgot": {
+    "back": "Prihlásenie",
+    "title": "Zabudnuté heslo",
+    "lead": "Zadajte e-mail, s ktorým ste sa registrovali. Pošleme vám odkaz na nastavenie nového hesla.",
+    "email": "E-mail",
+    "send": "Poslať odkaz",
+    "sendAgain": "Poslať odkaz znova",
+    "sending": "Posielam…",
+    "sentNotice": "Ak účet existuje, poslali sme naň odkaz. Skontrolujte si schránku aj spam.",
+    "errors": {
+      "fields": "Zadajte platný e-mail.",
+      "rate_limit": "Priveľa pokusov. Skúste to prosím o chvíľu.",
+      "unknown": "Niečo sa pokazilo. Skúste to prosím znova."
+    }
+  },
+  "reset": {
+    "title": "Nové heslo",
+    "lead": "Zvoľte si nové heslo. Po uložení budete rovno prihlásení.",
+    "password": "Nové heslo",
+    "passwordHint": "Aspoň 8 znakov.",
+    "confirm": "Zopakujte nové heslo",
+    "save": "Uložiť heslo",
+    "saving": "Ukladám…",
+    "expiredTitle": "Odkaz už nie je platný",
+    "expiredLead": "Odkaz na obnovenie hesla vypršal alebo už bol použitý. Nechajte si poslať nový.",
+    "goForgot": "Poslať nový odkaz",
+    "backToLogin": "Späť na prihlásenie",
+    "errors": {
+      "weak_password": "Heslo musí mať aspoň 8 znakov.",
+      "mismatch": "Heslá sa nezhodujú.",
+      "session": "Platnosť odkazu vypršala. Nechajte si poslať nový odkaz na stránke Zabudnuté heslo.",
+      "unknown": "Niečo sa pokazilo. Skúste to prosím znova."
+    }
+  },
+  "state": {
+    "home": "Späť na začiatok",
+    "error": {
+      "title": "Niečo sa nepodarilo",
+      "body": "Prepáčte, túto stránku sa nepodarilo načítať. Skúste to prosím znova.",
+      "retry": "Skúsiť znova"
+    },
+    "notFound": {
+      "title": "Stránka sa nenašla",
+      "body": "Táto stránka neexistuje alebo bola presunutá."
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "panel": {
+    "headline": "Logopädische Therapie, die zu Hause weitergeht",
+    "point1": "Übungen nach Maß von Ihrer Logopädin oder Ihrem Logopäden.",
+    "point2": "20 Gespräche, die Sprache und Denken fördern.",
+    "point3": "Privat und sicher. Die Daten werden in der EU gespeichert.",
+    "disclaimer": "Evolvea ersetzt keine fachliche Betreuung."
+  },
+  "brandLabel": "Evolvea, Startseite",
+  "language": {
+    "label": "Sprache"
+  },
+  "errors": {
+    "fields": "Bitte füllen Sie alle Felder aus.",
+    "invalid": "E-Mail oder Passwort ist falsch.",
+    "unconfirmed": "Das Konto ist noch nicht bestätigt. Prüfen Sie Ihre E-Mails oder lassen Sie die Bestätigung erneut senden.",
+    "exists": "Ein Konto mit dieser E-Mail-Adresse existiert bereits. Versuchen Sie, sich anzumelden.",
+    "weak_password": "Das Passwort muss mindestens 8 Zeichen lang sein.",
+    "rate_limit": "Zu viele Versuche. Bitte versuchen Sie es gleich noch einmal.",
+    "unknown": "Etwas ist schiefgelaufen. Bitte versuchen Sie es noch einmal.",
+    "callback": "Der Link ist nicht mehr gültig. Melden Sie sich an oder fordern Sie einen neuen an."
+  },
+  "login": {
+    "title": "Anmelden",
+    "lead": "Machen Sie dort weiter, wo Sie aufgehört haben.",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "forgot": "Passwort vergessen?",
+    "submit": "Anmelden",
+    "submitting": "Anmeldung läuft…",
+    "noAccount": "Noch kein Konto?",
+    "goRegister": "Registrieren",
+    "confirmNotice": "Wenn Sie auf den Bestätigungslink in der E-Mail geklickt haben, ist Ihr Konto bereits bestätigt. Melden Sie sich einfach an."
+  },
+  "register": {
+    "title": "Registrieren",
+    "lead": "Eltern verbinden sich nach der Registrierung mit dem Code aus der Einladung mit ihrer Logopädin oder ihrem Logopäden.",
+    "roleLabel": "Wer sind Sie?",
+    "roleParent": "Elternteil",
+    "roleParentHint": "Ich übe zu Hause mit meinem Kind.",
+    "roleTherapist": "Logopäde / Logopädin",
+    "roleTherapistHint": "Ich leite Therapien und empfehle Familien Übungen.",
+    "fullName": "Vor- und Nachname",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "passwordHint": "Mindestens 8 Zeichen.",
+    "consent": "Ich stimme der Verarbeitung meiner Daten zur Bereitstellung des Dienstes Evolvea zu. Die Daten werden in der EU gespeichert und nicht an Dritte weitergegeben.",
+    "submit": "Konto erstellen",
+    "submitting": "Wird erstellt…",
+    "haveAccount": "Sie haben schon ein Konto?",
+    "goLogin": "Anmelden",
+    "sentTitle": "Prüfen Sie Ihre E-Mails",
+    "sentLead": "Wir haben einen Bestätigungslink an {value} geschickt. Klicken Sie darauf, dann ist Ihr Konto bereit.",
+    "backToLogin": "Zurück zur Anmeldung"
+  },
+  "resend": {
+    "action": "Bestätigung erneut senden",
+    "sending": "Wird gesendet…",
+    "done": "Gesendet. Prüfen Sie Ihr Postfach und den Spam-Ordner."
+  },
+  "forgot": {
+    "back": "Anmelden",
+    "title": "Passwort vergessen",
+    "lead": "Geben Sie die E-Mail-Adresse ein, mit der Sie sich registriert haben. Wir schicken Ihnen einen Link zum Festlegen eines neuen Passworts.",
+    "email": "E-Mail",
+    "send": "Link senden",
+    "sendAgain": "Link erneut senden",
+    "sending": "Wird gesendet…",
+    "sentNotice": "Falls ein Konto existiert, haben wir einen Link dorthin geschickt. Prüfen Sie Ihr Postfach und den Spam-Ordner.",
+    "errors": {
+      "fields": "Geben Sie eine gültige E-Mail-Adresse ein.",
+      "rate_limit": "Zu viele Versuche. Bitte versuchen Sie es gleich noch einmal.",
+      "unknown": "Etwas ist schiefgelaufen. Bitte versuchen Sie es noch einmal."
+    }
+  },
+  "reset": {
+    "title": "Neues Passwort",
+    "lead": "Wählen Sie ein neues Passwort. Nach dem Speichern sind Sie direkt angemeldet.",
+    "password": "Neues Passwort",
+    "passwordHint": "Mindestens 8 Zeichen.",
+    "confirm": "Neues Passwort wiederholen",
+    "save": "Passwort speichern",
+    "saving": "Wird gespeichert…",
+    "expiredTitle": "Der Link ist nicht mehr gültig",
+    "expiredLead": "Der Link zum Zurücksetzen des Passworts ist abgelaufen oder wurde schon verwendet. Fordern Sie einen neuen an.",
+    "goForgot": "Neuen Link senden",
+    "backToLogin": "Zurück zur Anmeldung",
+    "errors": {
+      "weak_password": "Das Passwort muss mindestens 8 Zeichen lang sein.",
+      "mismatch": "Die Passwörter stimmen nicht überein.",
+      "session": "Der Link ist abgelaufen. Fordern Sie auf der Seite „Passwort vergessen“ einen neuen an.",
+      "unknown": "Etwas ist schiefgelaufen. Bitte versuchen Sie es noch einmal."
+    }
+  },
+  "state": {
+    "home": "Zurück zum Anfang",
+    "error": {
+      "title": "Etwas ist schiefgelaufen",
+      "body": "Entschuldigung, diese Seite konnte nicht geladen werden. Bitte versuchen Sie es noch einmal.",
+      "retry": "Erneut versuchen"
+    },
+    "notFound": {
+      "title": "Seite nicht gefunden",
+      "body": "Diese Seite existiert nicht oder wurde verschoben."
+    }
+  }
+}

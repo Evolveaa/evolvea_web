@@ -1,59 +1,64 @@
 import { getFormatter, getTranslations } from "next-intl/server";
-import InviteForm, { CopyButton } from "@/components/therapist/InviteForm";
+import { Group, Row, SectionHeader, Tag, EmptyState } from "@/components/ds";
 import ConfirmSubmit from "@/components/app/ConfirmSubmit";
-import { deleteInviteAction } from "@/lib/therapist/actions";
+import InviteForm, { CopyButton } from "@/components/therapist/InviteForm";
+import PageHeader from "@/components/therapist/PageHeader";
 import { getInvites } from "@/lib/data/therapist";
+import { deleteInviteAction } from "@/lib/therapist/actions";
 
 export default async function InvitesPage() {
-  const t = await getTranslations("therapist.invites");
-  const format = await getFormatter();
-  const invites = await getInvites();
+  const [t, tt, format, invites] = await Promise.all([
+    getTranslations("therapist.invites"),
+    getTranslations("evTherapist.invites"),
+    getFormatter(),
+    getInvites(),
+  ]);
 
   return (
     <>
-      <h1 className="page-h">{t("pageTitle")}</h1>
-      <p className="page-sub">{t("pageLead")}</p>
+      <PageHeader title={t("pageTitle")} lede={t("pageLead")} />
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "1.2rem", alignItems: "start" }}>
+      <div className="tp-split">
         <InviteForm />
 
-        <div>
-          <h2 className="section-label" style={{ marginTop: 0 }}>
-            {t("listTitle")}
-          </h2>
+        <section aria-labelledby="inv-list">
+          <SectionHeader id="inv-list" flush title={t("listTitle")} />
           {invites.length === 0 ? (
-            <p className="card-sub">{t("noInvites")}</p>
+            <EmptyState icon="mail" title={t("noInvites")} />
           ) : (
-            <ul className="row-list">
+            <Group list>
               {invites.map((inv) => (
-                <li key={inv.id} className="row-item">
-                  <span className="row-body">
-                    <span className="row-title" style={{ fontVariantNumeric: "tabular-nums", letterSpacing: "0.12em" }}>
-                      {inv.code}
-                    </span>
-                    <span className="row-sub">
-                      {inv.child_first_name}
-                      {inv.child_birth_year ? ` (${inv.child_birth_year})` : ""} ·{" "}
-                      {format.dateTime(new Date(inv.created_at), { day: "numeric", month: "short" })}
-                      {inv.note ? ` · ${inv.note}` : ""}
-                    </span>
-                  </span>
-                  {inv.redeemed_at ? (
-                    <span className="chip chip-hue hue-green">✓ {t("redeemed")}</span>
-                  ) : (
-                    <span style={{ display: "flex", gap: "0.4rem" }}>
-                      <CopyButton text={inv.code} label={t("copy")} copied={t("copied")} />
-                      <form action={deleteInviteAction}>
-                        <input type="hidden" name="invite_id" value={inv.id} />
-                        <ConfirmSubmit label={t("delete")} confirmLabel={t("deleteConfirm")} />
-                      </form>
-                    </span>
-                  )}
-                </li>
+                <Row
+                  key={inv.id}
+                  title={<span className="tp-code-sm">{inv.code}</span>}
+                  meta={
+                    <>
+                      <span className="row__meta-item">
+                        {inv.child_first_name}
+                        {inv.child_birth_year ? ` (${inv.child_birth_year})` : ""}
+                      </span>
+                      <span className="row__meta-item">{format.dateTime(new Date(inv.created_at), { day: "numeric", month: "numeric" })}</span>
+                      {inv.note && <span className="row__meta-item">{inv.note}</span>}
+                    </>
+                  }
+                  trailing={
+                    inv.redeemed_at ? (
+                      <Tag icon="tick">{t("redeemed")}</Tag>
+                    ) : (
+                      <span className="tp-actions">
+                        <CopyButton text={inv.code} label={t("copy")} copied={tt("copied")} />
+                        <form action={deleteInviteAction}>
+                          <input type="hidden" name="invite_id" value={inv.id} />
+                          <ConfirmSubmit label={t("delete")} confirmLabel={t("deleteConfirm")} />
+                        </form>
+                      </span>
+                    )
+                  }
+                />
               ))}
-            </ul>
+            </Group>
           )}
-        </div>
+        </section>
       </div>
     </>
   );

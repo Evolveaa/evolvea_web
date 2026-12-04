@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Pokrok — evolvea_app/design/DESIGN.md §8.5, design/DESIGN-WEB.md §3.2, §5.1
+   (mockup c); docs/REDESIGN.md §1.5.
+   ========================================================================== */
+
+:where(.ev) {
+  .progress-stats {
+    margin-top: 18px;
+  }
+  .progress-hint {
+    margin: 8px 4px 0;
+  }
+  .progress-goal .row__title {
+    text-wrap: pretty;
+  }
+  /* history header: the legend drops under the title when it does not fit */
+  .progress-history .section-header {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .progress-history .section-header__title {
+    white-space: nowrap;
+  }
+  .progress-history .section-header__aside {
+    flex: 0 1 auto;
+  }
+  .progress-history .section-header + .progress-day .ds-day {
+    margin-top: 0;
+  }
+  .progress-history .row--custom-trail {
+    grid-template-columns: minmax(0, 1fr) 64px;
+    min-height: 62px;
+  }
+  .progress-history .row--custom-trail .row__trail {
+    justify-self: stretch;
+  }
+  .progress-history .tier-bar--sm {
+    width: 64px;
+  }
+  .progress-history .row__title {
+    -webkit-line-clamp: 1;
+    text-wrap: nowrap;
+  }
+  .progress-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 4px;
+    font-size: var(--fs-body);
+  }
+  .progress-privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 14px 4px 0;
+  }
+  .progress-privacy .icon {
+    flex: none;
+    margin-top: 1px;
+  }
+  .progress-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44dvh;
+  }
+
+  /* sheets (history record, goal) */
+  .progress-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 8px;
+  }
+  .progress-sheet__bar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .progress-sheet__note .t-over {
+    margin-bottom: 6px;
+  }
+  .progress-sheet__note .t-body {
+    white-space: pre-line;
+  }
+  .progress-sheet__status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .progress-sheet__h {
+    margin-top: 6px;
+  }
+  .progress-sheet__actions {
+    display: flex;
+    flex-direction: column;
+    margin-top: 6px;
+  }
+
+  /* ≥ 1280: main 640 + context column 300 with "Plán od logopéda" and "Na čom pracujeme" */
+  @media (min-width: 1280px) {
+    .progress {
+      display: grid;
+      grid-template-columns: minmax(0, 640px) var(--aside-w);
+      grid-template-rows: auto auto auto auto auto 1fr;
+      column-gap: 48px;
+      justify-content: center;
+      align-items: start;
+    }
+    .progress > * {
+      grid-column: 1;
+    }
+    .progress-head {
+      grid-row: 1;
+    }
+    .progress-stats {
+      grid-row: 2;
+    }
+    .progress-repeat,
+    .progress-empty {
+      grid-row: 3;
+    }
+    .progress-history {
+      grid-row: 4;
+    }
+    .progress-privacy {
+      grid-row: 5;
+    }
+    .progress > .progress-aside {
+      grid-column: 2;
+      grid-row: 2 / -1;
+      position: sticky;
+      top: 40px;
+      margin-top: 18px;
+    }
+    .progress-aside > section:first-child .section-header {
+      margin-top: 0;
+    }
+    .progress-aside > section + section .section-header {
+      margin-top: 22px;
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "panel": {
+    "headline": "Speech therapy that continues at home",
+    "point1": "Exercises tailored by your speech therapist.",
+    "point2": "20 conversations that build language and thinking.",
+    "point3": "Private and secure. Your data is stored in the EU.",
+    "disclaimer": "Evolvea does not replace professional care."
+  },
+  "brandLabel": "Evolvea, home page",
+  "language": {
+    "label": "Language"
+  },
+  "errors": {
+    "fields": "Please fill in all fields.",
+    "invalid": "Incorrect email or password.",
+    "unconfirmed": "Your account is not confirmed yet. Check your email, or have the confirmation sent again.",
+    "exists": "An account with this email already exists. Try signing in.",
+    "weak_password": "The password must be at least 8 characters.",
+    "rate_limit": "Too many attempts. Please try again in a moment.",
+    "unknown": "Something went wrong. Please try again.",
+    "callback": "This link is no longer valid. Sign in, or request a new one."
+  },
+  "login": {
+    "title": "Sign in",
+    "lead": "Pick up where you left off.",
+    "email": "Email",
+    "password": "Password",
+    "forgot": "Forgot your password?",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "noAccount": "Don't have an account yet?",
+    "goRegister": "Sign up",
+    "confirmNotice": "If you clicked the confirmation link in the email, your account is already confirmed. Just sign in."
+  },
+  "register": {
+    "title": "Sign up",
+    "lead": "Parents link up with their speech therapist after signing up, using the code from the invitation.",
+    "roleLabel": "Who are you?",
+    "roleParent": "Parent",
+    "roleParentHint": "I will practise with my child at home.",
+    "roleTherapist": "Speech therapist",
+    "roleTherapistHint": "I run therapy and recommend exercises.",
+    "fullName": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters.",
+    "consent": "I agree to the processing of my data for the purpose of providing the Evolvea service. Data is stored in the EU and is never passed on to third parties.",
+    "submit": "Create account",
+    "submitting": "Creating…",
+    "haveAccount": "Already have an account?",
+    "goLogin": "Sign in",
+    "sentTitle": "Check your email",
+    "sentLead": "We sent a confirmation link to {value}. Click it and your account will be ready.",
+    "backToLogin": "Back to sign in"
+  },
+  "resend": {
+    "action": "Send confirmation again",
+    "sending": "Sending…",
+    "done": "Sent. Check your inbox, and your spam folder."
+  },
+  "forgot": {
+    "back": "Sign in",
+    "title": "Forgot your password",
+    "lead": "Enter the email you signed up with. We will send you a link to set a new password.",
+    "email": "Email",
+    "send": "Send link",
+    "sendAgain": "Send link again",
+    "sending": "Sending…",
+    "sentNotice": "If an account exists, we sent a link to it. Check your inbox and your spam folder.",
+    "errors": {
+      "fields": "Enter a valid email.",
+      "rate_limit": "Too many attempts. Please try again in a moment.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "reset": {
+    "title": "New password",
+    "lead": "Choose a new password. Once it is saved you will be signed in.",
+    "password": "New password",
+    "passwordHint": "At least 8 characters.",
+    "confirm": "Repeat the new password",
+    "save": "Save password",
+    "saving": "Saving…",
+    "expiredTitle": "This link is no longer valid",
+    "expiredLead": "The password reset link has expired or has already been used. Request a new one.",
+    "goForgot": "Send a new link",
+    "backToLogin": "Back to sign in",
+    "errors": {
+      "weak_password": "The password must be at least 8 characters.",
+      "mismatch": "The passwords do not match.",
+      "session": "This link has expired. Request a new one on the Forgot your password page.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "state": {
+    "home": "Back to the start",
+    "error": {
+      "title": "Something went wrong",
+      "body": "Sorry, this page could not be loaded. Please try again.",
+      "retry": "Try again"
+    },
+    "notFound": {
+      "title": "Page not found",
+      "body": "This page does not exist or has been moved."
+    }
+  }
+}

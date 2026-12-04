@@ -1,0 +1,162 @@
+{
+  "nav": {
+    "brandSub": "Logopädie-Portal",
+    "role": "Logopäde"
+  },
+  "aside": {
+    "sheetTitle": "Sprache und Darstellung"
+  },
+  "sub": {
+    "trialDays": "Testphase, {n, plural, =0 {letzter Tag} one {# Tag} other {# Tage}}"
+  },
+  "dash": {
+    "lede": "Zuerst die Familien, bei denen sich eine Nachricht lohnt. Die anderen üben nach Plan.",
+    "statsLabel": "Familien im Überblick",
+    "createInvite": "Einladung erstellen",
+    "attention": "Brauchen Aufmerksamkeit",
+    "others": "Weitere Familien",
+    "allFamilies": "Alle Familien",
+    "familiesCount": "{n, plural, one {# Familie} other {# Familien}}",
+    "showAll": "Alle {n} anzeigen",
+    "showFewer": "Weniger anzeigen",
+    "colChild": "Kind",
+    "colWeek": "Diese Woche",
+    "colSub": "Abo",
+    "colReason": "Grund",
+    "colLast": "Letzte Aktivität",
+    "today": "heute",
+    "yesterday": "gestern",
+    "daysAgo": "vor {days} Tagen",
+    "notYet": "noch nicht geübt · verbunden seit {date}",
+    "weekCount": "{count, plural, one {# Übung} other {# Übungen}}"
+  },
+  "thread": {
+    "todayAt": "Heute {time}",
+    "yesterdayAt": "Gestern {time}",
+    "dateAt": "{date} {time}",
+    "planAssigned": "Neuer Plan: {title}",
+    "welcome": "Die Familie ist mit dem Logopäden verbunden",
+    "systemGeneric": "Systemereignis",
+    "show": "Anzeigen",
+    "emptyTitle": "Noch keine Nachrichten",
+    "emptyLead": "Schreiben Sie, wie es zu Hause läuft, oder fragen Sie nach einer Übung.",
+    "emptyLeadTherapist": "Schreiben Sie den Eltern eine erste Nachricht. Eine Antwort kommt meist innerhalb eines Tages.",
+    "logLabel": "Nachrichten",
+    "read": "Gelesen",
+    "sendError": "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+    "composerLabel": "Neue Nachricht",
+    "composerPlaceholder": "Nachricht schreiben…",
+    "send": "Senden",
+    "sending": "Wird gesendet…"
+  },
+  "session": {
+    "metaLabel": "Selbsteinschätzung des Kindes",
+    "mentioned": "genannt",
+    "notMentioned": "nicht genannt",
+    "tone": {
+      "speech": {
+        "great": "gut gelungen",
+        "ok": "fast",
+        "grow": "noch üben"
+      },
+      "interactive": {
+        "great": "beim ersten Versuch",
+        "ok": "abgeschlossen",
+        "grow": "nach einer Korrektur"
+      }
+    }
+  },
+  "conv": {
+    "answersLabel": "Antworten des Kindes auf die Fragen",
+    "pickedExample": "Eltern wählten ein Beispiel"
+  },
+  "filters": {
+    "label": "Filter",
+    "area": "Bereich",
+    "allAreas": "Alle",
+    "conversation": "Gespräche Eltern–Kind",
+    "age": "Alter",
+    "level": "Stufe",
+    "anyLevel": "Jede",
+    "levelN": "Stufe {n}"
+  },
+  "library": {
+    "lede": "{builtIn, plural, one {# erprobte Übung} other {# erprobte Übungen}}, {conversations, plural, one {# Gespräch} other {# Gespräche}} Eltern–Kind und Ihre eigenen.",
+    "ledeNoConv": "{builtIn, plural, one {# erprobte Übung} other {# erprobte Übungen}} und Ihre eigenen.",
+    "domainNote": "Gespräche zählen in den Übersichten als Übungen in den Bereichen Erzählen, Wortschatz, Laute und Gemeinsame Aktivitäten. In Erfolgsquoten gehen sie nicht ein.",
+    "colExercise": "Übung",
+    "colArea": "Bereich",
+    "colAge": "Alter",
+    "colLevel": "Stufe",
+    "colMin": "Min",
+    "colActions": "Aktionen",
+    "colQuestions": "Fragen",
+    "colTasks": "Aufgaben",
+    "tagConversation": "Gespräch",
+    "levelN": "Stufe {n}",
+    "conversationTitle": "Gespräche Eltern–Kind",
+    "conversationOfAge": "{shown} von {total} für {age} Jahre",
+    "conversationOf": "{shown} von {total}",
+    "conversationCount": "{n, plural, one {# Übung} other {# Übungen}}",
+    "showFewer": "Weniger anzeigen",
+    "showAllConversations": "Alle {n} anzeigen"
+  },
+  "builder": {
+    "templateSaved": "Die Vorlage ist gespeichert.",
+    "levelN": "Stufe {n}",
+    "tasksN": "{n, plural, one {# Aufgabe} other {# Aufgaben}}",
+    "tagConversation": "Gespräch",
+    "removeFromPlan": "Aus dem Plan entfernen: {title}",
+    "addToPlan": "Zum Plan hinzufügen: {title}",
+    "paneSwitch": "Bibliothek oder Plan",
+    "planTab": "Plan ({n})",
+    "conversationGroup": "Gespräche Eltern–Kind",
+    "planPane": "Plan",
+    "emptyTitle": "Der Plan ist noch leer",
+    "perWeekShort": "× pro Woche",
+    "noSupport": "Gespräch · Unterstützung wird nicht eingestellt",
+    "load": "Pro Woche insgesamt {count, plural, one {# Übung} other {# Übungen}}, etwa {minutes} Minuten. Wir empfehlen 5 bis 10.",
+    "loadNone": "Fügen Sie Übungen aus der Bibliothek hinzu. Wir empfehlen 5 bis 10 Übungen pro Woche."
+  },
+  "invites": {
+    "copied": "Kopiert"
+  },
+  "notes": {
+    "private": "Privat",
+    "copied": "Kopiert",
+    "newNote": "Neue Notiz"
+  },
+  "detail": {
+    "subTrial": "Testphase, {n, plural, =0 {endet heute} one {noch # Tag} other {noch # Tage}}",
+    "parentLine": "Elternteil {name}",
+    "statConversations": "Gespräche",
+    "report": "Verlaufsbericht",
+    "last90": "letzte 90 Tage",
+    "colDomain": "Bereich",
+    "colSessions": "Übungen",
+    "colAvg": "Durchschnitt",
+    "colTrend": "Verlauf",
+    "colDelta": "Veränderung",
+    "conversations": "Gespräche Eltern–Kind",
+    "conversationsCount": "{sessions, plural, one {# Gespräch} other {# Gespräche}} · {questions, plural, one {# Frage} other {# Fragen}}",
+    "tagConversation": "Gespräch",
+    "tagConversationLower": "Gespräch",
+    "hints": "{n, plural, one {# Hilfe} other {# Hilfen}}",
+    "parentNote": "Notiz der Eltern:",
+    "asideLabel": "Plan, Ziele, Nachrichten und Notizen",
+    "edit": "Bearbeiten",
+    "weekDone": "{done} von {total} diese Woche",
+    "newMessages": "{n} neu",
+    "deltaFlat": "unverändert",
+    "deltaPts": "{n} Pkt.",
+    "sparkLabel": "von {from} % auf {to} %"
+  },
+  "report": {
+    "conversationsTitle": "Gespräche Eltern–Kind",
+    "conversationsLead": "{sessions, plural, one {# Gespräch} other {# Gespräche}} ({exercises, plural, one {# Übung} other {# Übungen}}), {questions, plural, one {# Frage} other {# Fragen}}. Antworten werden nach Vollständigkeit eingeordnet, nicht als Punktzahl.",
+    "thDate": "Datum",
+    "thExercise": "Übung",
+    "thAnswers": "Antworten",
+    "needsTitle": "Fragen, bei denen das Kind Unterstützung brauchte"
+  }
+}

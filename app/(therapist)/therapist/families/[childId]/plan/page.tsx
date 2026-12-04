@@ -1,17 +1,14 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { FieldError } from "@/components/ds";
 import PlanBuilder, { type LibraryItem } from "@/components/therapist/PlanBuilder";
-import { getFamilyChild, getLibrary } from "@/lib/data/therapist";
+import { childAge } from "@/lib/conversation/age";
 import { getPlanTemplates, parseTemplateItems } from "@/lib/data/clinical";
 import { getActivePlan } from "@/lib/data/parent";
-import { ageBandFor } from "@/lib/exercises/categories";
+import { getFamilyChild, getLibrary } from "@/lib/data/therapist";
+import { FILTER_AGES, contentFacts } from "@/lib/therapist/library";
 
-export default async function PlanBuilderPage({
-  params,
-}: {
-  params: Promise<{ childId: string }>;
-}) {
+export default async function PlanBuilderPage({ params }: { params: Promise<{ childId: string }> }) {
   const { childId } = await params;
   const t = await getTranslations("therapist.builder");
 
@@ -35,6 +32,7 @@ export default async function PlanBuilderPage({
       age_max: e.age_max,
       summary: e.summary,
       is_builtin: e.is_builtin,
+      ...contentFacts(e.content),
     }));
 
   const templates = templateRows.map((row) => ({
@@ -54,32 +52,17 @@ export default async function PlanBuilderPage({
   // but the therapist must LEARN about it, not silently republish less
   const droppedCount = (plan?.plan_items.length ?? 0) - initialItems.length;
 
+  const age = childAge(family.child.birth_year);
+  const defaultAge = age !== null && (FILTER_AGES as readonly number[]).includes(age) ? age : "all";
+
   return (
     <>
-      <p style={{ marginBottom: "0.8rem" }}>
-        <Link
-          href={`/therapist/families/${childId}`}
-          className="back-link"
-        >
-          ← {family.child.first_name}
-        </Link>
-      </p>
-      <h1 className="page-h">{t("pageTitle", { name: family.child.first_name })}</h1>
-      <p className="page-sub">{t("pageLead")}</p>
-
-      {droppedCount > 0 && (
-        <p className="form-error" role="alert" style={{ maxWidth: "72ch" }}>
-          {t("droppedItems", { count: droppedCount })}
-        </p>
-      )}
-
+      {droppedCount > 0 && <FieldError>{t("droppedItems", { count: droppedCount })}</FieldError>}
       <PlanBuilder
         childId={childId}
         childName={family.child.first_name}
         library={slim}
-        defaultAgeBand={ageBandFor(
-          family.child.birth_year ? new Date().getFullYear() - family.child.birth_year : null,
-        )}
+        defaultAge={defaultAge}
         initialTitle={plan?.title ?? t("defaultTitle", { name: family.child.first_name })}
         initialNote={plan?.note ?? ""}
         initialItems={initialItems}

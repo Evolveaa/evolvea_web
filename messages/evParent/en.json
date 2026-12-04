@@ -1,0 +1,231 @@
+{
+  "nav": {
+    "label": "Main navigation"
+  },
+  "back": {
+    "exercises": "Exercises",
+    "profile": "Profile"
+  },
+  "pricePerMonth": "{value} / month",
+  "home": {
+    "sub": {
+      "title": "Free trial",
+      "daysLeft": "{n, plural, one {# more day} other {# more days}}, then {value} a month.",
+      "lastDay": "Ends today. Then {value} a month.",
+      "action": "Activate"
+    },
+    "card": {
+      "fromPlan": "Next from your therapist’s plan",
+      "start": "Start",
+      "locked": {
+        "expired": "Your free trial has ended",
+        "canceled": "Your subscription is cancelled",
+        "none": "Your subscription is not active",
+        "title": "Pick up where you left off",
+        "body": "Your plan and history are kept. {value} a month, cancel anytime.",
+        "action": "Activate subscription"
+      }
+    },
+    "dose": {
+      "title": "From your therapist today",
+      "titleWeek": "From your therapist",
+      "weekCount": "{n} of {total} this week",
+      "weekDone": "You have finished this week’s plan.",
+      "wholePlan": "Full plan",
+      "doneToday": "Done today",
+      "minutes": "about {n} min",
+      "conversation": "Conversation"
+    },
+    "conversations": {
+      "title": "Conversations",
+      "lead": "You can do them any time, also beyond your therapist’s plan.",
+      "agePill": "Age {n}",
+      "empty": "The conversations could not be loaded. Try reloading the page."
+    },
+    "therapist": {
+      "title": "Your therapist",
+      "meta": "usually replies within 24 hours"
+    },
+    "support": {
+      "1": "on their own",
+      "2": "with some help",
+      "3": "with full support"
+    }
+  },
+  "child": {
+    "sheetTitle": "Which child is practising?",
+    "add": "Add another child",
+    "switch": "Switch",
+    "pillLabel": "{value} is practising. Switch child",
+    "age": "{n, plural, one {# year old} other {# years old}}",
+    "ageUnknown": "Age not set"
+  },
+  "redeem": {
+    "title": "Enter the code from your therapist",
+    "lead": "The code links your child with their speech therapist. You received it in the invitation.",
+    "codeLabel": "Invitation code",
+    "codeHint": "8 characters, for example ABCD2345.",
+    "noCodeTitle": "No code?",
+    "noCodeBody": "Ask your speech therapist. They can create one in a few seconds and email it to you.",
+    "link": "Link child",
+    "linking": "Linking…",
+    "linked": "Your child is linked with the therapist."
+  },
+  "detail": {
+    "deNote": "The exercise content is in Slovak.",
+    "activate": "Activate subscription"
+  },
+  "plan": {
+    "title": "Full plan",
+    "from": "{value} · since {date}",
+    "fromNoTherapist": "Since {date}",
+    "note": "Note from your therapist",
+    "week": "This week",
+    "itemMeta": "{n}× a week · {count}× this week",
+    "targetMet": "Done for this week",
+    "rhythm": "Suggested weekly rhythm",
+    "rhythmLead": "This is one way to spread the exercises over the week. If you skip a day, nothing is lost: Exercises always shows what comes next.",
+    "free": "Free day",
+    "today": "Today",
+    "days": {
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday"
+    },
+    "empty": {
+      "title": "Your therapist has not prepared a plan yet",
+      "body": "Once they do, you will find it here. Until then you can do the conversations or write to your therapist.",
+      "action": "Back to exercises"
+    }
+  },
+  "progress": {
+    "intro": "An overview of the exercises you have done together. It is not about points or scores.",
+    "statSessions": "{n, plural, one {exercise completed in 90 days} other {exercises completed in 90 days}}",
+    "statTried": "conversations tried",
+    "statOf": "of {total}",
+    "statsLabel": "Summary",
+    "plan": "Your therapist’s plan",
+    "thisWeek": "This week",
+    "goals": "What we are working on",
+    "goalsCount": "{n, plural, one {# goal} other {# goals}}",
+    "goalsHint": "Your therapist sets the goals and adjusts them with you along the way.",
+    "goalStatus": {
+      "start": "Getting started",
+      "onWay": "On the way",
+      "near": "Close to the goal"
+    },
+    "goalDue": "by {date}",
+    "goalDone": "Reached {date}",
+    "goalDoneLabel": "Reached",
+    "goalSheet": {
+      "status": "Status",
+      "feeds": "Plan exercises for this goal",
+      "noItems": "The current plan has no exercise for it yet.",
+      "write": "Write to your therapist"
+    },
+    "repeat": "Worth repeating",
+    "historyOlder": "Older records",
+    "sheet": {
+      "meta": "{date} · {min} min",
+      "parentNote": "Your note for the therapist",
+      "repeat": "Repeat exercise",
+      "noDetail": "This exercise does not keep a detailed record."
+    },
+    "privacy": "Only you and your therapist can see the records. They are stored in the EU."
+  },
+  "messages": {
+    "title": "Messages",
+    "therapistFoot": "Your therapist · usually replies within 24 hours",
+    "noTherapist": "Once your child is linked with a therapist, you can write to each other here."
+  },
+  "profile": {
+    "title": "Profile",
+    "child": "Child",
+    "name": "Name",
+    "nameHint": "A first name or nickname is enough.",
+    "birthYear": "Year of birth",
+    "birthYearUnset": "Not set",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved.",
+    "saveError": "Saving failed. Please try again.",
+    "nameError": "Please enter your child’s name.",
+    "therapist": "Therapist",
+    "therapistPlan": "Plan “{title}” since {date}",
+    "therapistNoPlan": "No plan yet",
+    "writeMessage": "Write a message",
+    "unread": "{n, plural, one {# new} other {# new}}",
+    "subscription": "Subscription",
+    "planName": "Family plan",
+    "state": {
+      "trial": "{n, plural, =0 {Trial ends today} one {Trial: # more day} other {Trial: # more days}}",
+      "active": "Active",
+      "expired": "Ended",
+      "canceled": "Cancelled",
+      "none": "Not active"
+    },
+    "activate": "Activate subscription",
+    "voice": "Voice recordings",
+    "voiceSwitch": "Allow recording during exercises",
+    "voiceHint": "In picture-description exercises we record how your child speaks, and a helper checks whether they mentioned what they should. Only your therapist sees the recordings, they are deleted automatically after 30 days, and you can withdraw consent at any time.",
+    "voiceOn": "Recording is allowed.",
+    "voiceOff": "Recording is off.",
+    "voiceError": "The change could not be saved. Please try again.",
+    "settings": "Settings",
+    "app": "About the app",
+    "aboutMethod": "About the method",
+    "privacy": "Privacy and data",
+    "account": "Account",
+    "email": "Email",
+    "addChild": "Add another child",
+    "signOut": "Sign out",
+    "cancelSub": "Cancel subscription",
+    "cancelSubTitle": "Cancel the subscription?",
+    "cancelSubBody": "Access to the exercises ends. Your plan, history and messages stay saved, and you can renew the subscription at any time.",
+    "cancelSubConfirm": "Cancel subscription",
+    "cancelSubKeep": "Keep subscription",
+    "deleteChild": "Delete child’s data",
+    "deleteTitle": "Delete all of {value}’s data?",
+    "deleteBody": "This permanently removes the child’s profile, plan, every exercise record and the messages with the therapist. It cannot be undone.",
+    "deleteConfirm": "Delete permanently",
+    "deleteKeep": "Keep data",
+    "deleteError": "The data could not be deleted. Please try again.",
+    "version": "Version {version}"
+  },
+  "about": {
+    "intro": "How the exercises work, the research behind them and what is good to know.",
+    "metodika": "Methods behind your therapist’s exercises",
+    "metodikaLead": "The exercises your therapist adds to the plan are based on proven methods for preventing and treating speech and reading difficulties. Each area lists its method and authors.",
+    "metodikaSources": "Sources of the methods",
+    "privacy": "Privacy and data"
+  },
+  "checkout": {
+    "title": "Subscription",
+    "leadTrial": "{n, plural, =0 {Your free trial ends today. After activation you can keep practising without a break.} one {Your free trial runs for # more day. After activation you can keep practising without a break.} other {Your free trial runs for # more days. After activation you can keep practising without a break.}}",
+    "leadExpired": "Activate the subscription and pick up where you left off. Your plan and history are kept.",
+    "planName": "Family plan",
+    "planFor": "{value} · full access",
+    "perMonth": "a month",
+    "benefits": "What the subscription includes",
+    "benefit1": "Daily exercises following your therapist’s plan",
+    "benefit2": "20 conversations for you and your child",
+    "benefit3": "History for you and your therapist",
+    "benefit4": "Messages with your therapist",
+    "testNote": "This is a test payment gateway. Do not enter real card details; nothing is charged.",
+    "cardNumber": "Card number",
+    "cardExpiry": "Expiry",
+    "pay": "Pay and activate",
+    "paying": "Processing…",
+    "payError": "The payment could not be processed. Please try again.",
+    "cancelAnytime": "Cancel anytime in Profile.",
+    "successTitle": "Your subscription is active",
+    "successBody": "Thank you. You can now practise without limits.",
+    "activeTitle": "Your subscription is already active",
+    "activeBody": "You have full access to all exercises.",
+    "toExercises": "Back to exercises"
+  }
+}

@@ -1,331 +1,317 @@
+import "@/styles/ds/screens/progress.css";
+import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
-import RedeemInviteForm from "@/components/app/RedeemInviteForm";
 import {
-  DomainTile,
-  IconCheck,
-  IconChevronDown,
-  IconClock,
-  IconFlame,
-  IconPlay,
-  ProgressRing,
-  Sparkline,
-  TrendPill,
-} from "@/components/icons";
+  Button,
+  DayHeader,
+  EmptyState,
+  Group,
+  Icon,
+  Row,
+  SectionHeader,
+  SettingsRow,
+  StatStrip,
+  Tag,
+  TierBar,
+  TierLegend,
+} from "@/components/ds";
+import { RedeemScreen } from "@/components/parent/RedeemScreen";
+import { MetaParts } from "@/components/parent/MetaParts";
+import { SheetRow } from "@/components/parent/SheetRow";
+import SessionDetail, { hasSessionDetail } from "@/components/therapist/SessionDetail";
+import { parseConversationDetail } from "@/lib/conversation/session";
+import { getGoals } from "@/lib/data/clinical";
+import { getConversationProgress } from "@/lib/data/conversation";
 import {
   buildWeekOverview,
-  computeStreak,
-  domainStats,
   getActiveChild,
   getActivePlan,
   getExercisesByIds,
   getRecentSessions,
   groupSessionsByDay,
   trickyByExercise,
+  type SessionRow,
 } from "@/lib/data/parent";
-import SessionDetail, { hasSessionDetail } from "@/components/therapist/SessionDetail";
-import { getGoals } from "@/lib/data/clinical";
-import Link from "next/link";
+import { conversationCatalog } from "@/lib/parent/data";
+import {
+  HISTORY_PAGE,
+  conversationRef,
+  goalStatus,
+  historyPages,
+  repeatLabels,
+  sessionMinutes,
+  visibleGoals,
+} from "@/lib/parent/view";
 
-function scoreTone(pct: number | null): "good" | "mid" | "low" | "none" {
-  if (pct === null) return "none";
-  if (pct >= 80) return "good";
-  if (pct >= 50) return "mid";
-  return "low";
-}
-
-export default async function ProgressPage() {
-  const t = await getTranslations("parent");
-  const td = await getTranslations("domains");
-  const format = await getFormatter();
+/**
+ * Pokrok (REDESIGN §1.5, DESIGN-WEB §3.2, mockup c): stat strip, the therapist's
+ * plan and goals (status words, never numbers), "Oplatí sa zopakovať",
+ * history by day with tier bars for conversations, privacy line. No scores,
+ * percentages, streaks or rings for parents (D5).
+ */
+export default async function ProgressPage({ searchParams }: { searchParams: Promise<{ history?: string | string[] }> }) {
   const { child } = await getActiveChild();
+  if (!child) return <RedeemScreen />;
 
-  if (!child) {
-    return (
-      <>
-        <h1 className="page-h">{t("progressTitle")}</h1>
-        <RedeemInviteForm />
-      </>
-    );
-  }
-
-  const [sessions, plan, goals] = await Promise.all([
+  const [sp, t, tp, td, format, sessions, plan, goals, progress, catalog] = await Promise.all([
+    searchParams,
+    getTranslations("ev"),
+    getTranslations("evParent"),
+    getTranslations("domains"),
+    getFormatter(),
     getRecentSessions(child.id, 90),
     getActivePlan(child.id),
     getGoals(child.id),
+    getConversationProgress(child.id),
+    conversationCatalog(),
   ]);
-  const activeGoals = goals.filter((g) => g.status === "active");
   const exercises = await getExercisesByIds(sessions.map((s) => s.exercise_id));
-  const stats = domainStats(sessions, exercises).sort((a, b) => b.sessions - a.sessions);
-  const tricky = trickyByExercise(sessions, exercises, 6);
-  const planItemByExercise = new Map(
-    (plan?.plan_items ?? []).map((pi) => [pi.exercise_id, pi.id]),
-  );
-  const HISTORY_LIMIT = 15;
-  const dayGroups = groupSessionsByDay(sessions.slice(0, HISTORY_LIMIT));
-  const moreCount = Math.max(0, sessions.length - HISTORY_LIMIT);
-  const streak = computeStreak(sessions);
-  const week = buildWeekOverview(plan, sessions);
-  const totalMinutes = Math.round(
-    sessions.reduce((n, s) => n + (s.duration_seconds ?? 0), 0) / 60,
-  );
-  const weekPct =
-    week.targetTotal > 0 ? Math.round((100 * week.doneTotal) / week.targetTotal) : 0;
-  const weekDone = week.targetTotal > 0 && week.doneTotal >= week.targetTotal;
-  const weekMsg = weekDone ? t("weekComplete") : week.doneTotal === 0 ? t("weekFresh") : null;
+  const now = new Date();
+  const week = buildWeekOverview(plan, sessions, now);
+  const planItemByExercise = new Map((plan?.plan_items ?? []).map((pi) => [pi.exercise_id, pi.id]));
+  const langAttr = catalog.list[0] && catalog.list[0].lang !== catalog.locale ? catalog.list[0].lang : undefined;
+  const sep = t("common.separator");
+  const dateShort = (iso: string) => format.dateTime(new Date(iso), { day: "numeric", month: "numeric" });
+
+  /* ---------------- goals */
+  const shownGoals = visibleGoals(goals, now);
+  const domainOf = (id: string) => exercises.get(id)?.domain;
+
+  /* ---------------- repeat */
+  const tricky = trickyByExercise(sessions, exercises, 3);
+
+  /* ---------------- history */
+  const pages = historyPages(sp.history);
+  const shown = sessions.slice(0, pages * HISTORY_PAGE);
+  const days = groupSessionsByDay(shown, now);
+  const hasMore = sessions.length > shown.length;
+  const dayLabel = (iso: string, isToday: boolean, isYesterday: boolean) => {
+    if (isToday) return t("progress.today");
+    if (isYesterday) return t("progress.yesterday");
+    const s = format.dateTime(new Date(iso), { weekday: "long", day: "numeric", month: "long" });
+    return s.charAt(0).toLocaleUpperCase(catalog.locale) + s.slice(1);
+  };
+  const historyRow = (s: SessionRow) => {
+    const ex = exercises.get(s.exercise_id);
+    const conv = parseConversationDetail(s.detail);
+    const ref = conv ? { slug: conv.slug, area: conv.area } : conversationRef(ex);
+    const title = (ref && catalog.bySlug.get(ref.slug)?.title) || ex?.title || "—";
+    const label = ref ? t(`area.${ref.area}.name`) : ex ? td(ex.domain) : "";
+    const time = format.dateTime(new Date(s.started_at), { hour: "2-digit", minute: "2-digit" });
+    const min = sessionMinutes(s);
+    const repeatHref = ref
+      ? `/app/conversation/${ref.slug}`
+      : planItemByExercise.has(s.exercise_id)
+        ? `/app/exercise/${planItemByExercise.get(s.exercise_id)}`
+        : null;
+    const detailed = hasSessionDetail(s.detail);
+    return (
+      <SheetRow
+        key={s.id}
+        title={<span lang={ref ? langAttr : undefined}>{title}</span>}
+        meta={<MetaParts parts={[time, label, t("common.minutes", { n: min })]} sep={sep} />}
+        trailing={conv ? <TierBar size="sm" counts={conv.counts} /> : "chevron"}
+        sheetTitle={<span lang={ref ? langAttr : undefined}>{title}</span>}
+      >
+        <div className="progress-sheet">
+          <p className="t-foot t-soft">
+            {tp("progress.sheet.meta", {
+              date: format.dateTime(new Date(s.started_at), { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }),
+              min,
+            })}
+          </p>
+          {conv && (
+            <div className="progress-sheet__bar">
+              <TierBar counts={conv.counts} />
+              <TierLegend />
+            </div>
+          )}
+          {s.parent_note && (
+            <section className="progress-sheet__note">
+              <h3 className="t-over">{tp("progress.sheet.parentNote")}</h3>
+              <p className="t-body">„{s.parent_note}“</p>
+            </section>
+          )}
+          {detailed ? (
+            <div className="progress-sheet__detail">
+              <SessionDetail detail={s.detail} scoreCorrect={null} scoreTotal={null} />
+            </div>
+          ) : (
+            !s.parent_note && <p className="t-callout t-soft progress-sheet__empty">{tp("progress.sheet.noDetail")}</p>
+          )}
+          {repeatHref && (
+            <div className="progress-sheet__actions">
+              <Button href={repeatHref}>{tp("progress.sheet.repeat")}</Button>
+            </div>
+          )}
+        </div>
+      </SheetRow>
+    );
+  };
+
+  const triedTotal = catalog.list.length || 20;
+  const planSection = plan ? (
+    <section aria-labelledby="progress-plan">
+      <SectionHeader id="progress-plan" title={tp("progress.plan")} />
+      <Group list labelledBy="progress-plan">
+        <SettingsRow
+          label={tp("progress.thisWeek")}
+          value={<span className="ds-num">{t("common.nOfTotal", { n: week.doneTotal, total: week.targetTotal })}</span>}
+          href="/app/plan"
+        />
+      </Group>
+    </section>
+  ) : null;
+
+  const goalsSection =
+    shownGoals.length > 0 ? (
+      <section aria-labelledby="progress-goals">
+        <SectionHeader
+          id="progress-goals"
+          title={tp("progress.goals")}
+          aside={<span className="t-foot t-soft">{tp("progress.goalsCount", { n: shownGoals.length })}</span>}
+        />
+        <Group list labelledBy="progress-goals">
+          {shownGoals.map((g) => {
+            const achieved = g.status === "achieved";
+            const status = achieved ? null : goalStatus(g, sessions, domainOf, now);
+            const meta = [
+              td(g.domain),
+              achieved && g.achieved_at
+                ? tp("progress.goalDone", { date: dateShort(g.achieved_at) })
+                : g.target_date
+                  ? tp("progress.goalDue", { date: dateShort(g.target_date) })
+                  : null,
+            ]
+              .filter(Boolean)
+              .join(sep);
+            const feeds = (plan?.plan_items ?? []).filter((pi) => pi.exercises.domain === g.domain);
+            return (
+              <SheetRow
+                key={g.id}
+                title={g.title}
+                meta={meta}
+                trailing={achieved ? "check" : status ? <Tag>{tp(`progress.goalStatus.${status}`)}</Tag> : "chevron"}
+                trailingLabel={achieved ? tp("progress.goalDoneLabel") : undefined}
+                sheetTitle={g.title}
+                className="progress-goal"
+              >
+                <div className="progress-sheet">
+                  <p className="t-foot t-soft">{meta}</p>
+                  {(status || achieved) && (
+                    <p className="progress-sheet__status">
+                      <span className="t-foot t-soft">{tp("progress.goalSheet.status")}</span>
+                      <Tag>{achieved ? tp("progress.goalDoneLabel") : tp(`progress.goalStatus.${status!}`)}</Tag>
+                    </p>
+                  )}
+                  <h3 className="t-section progress-sheet__h">{tp("progress.goalSheet.feeds")}</h3>
+                  {feeds.length > 0 ? (
+                    <Group list>
+                      {feeds.map((pi) => {
+                        const ref = conversationRef(pi.exercises);
+                        return (
+                          <Row
+                            key={pi.id}
+                            href={`/app/exercise/${pi.id}`}
+                            title={<span lang={ref ? langAttr : undefined}>{(ref && catalog.bySlug.get(ref.slug)?.title) || pi.exercises.title}</span>}
+                            meta={tp("plan.itemMeta", { n: pi.times_per_week, count: week.all.find((e) => e.item.id === pi.id)?.doneThisWeek ?? 0 })}
+                            wrap
+                          />
+                        );
+                      })}
+                    </Group>
+                  ) : (
+                    <p className="t-callout t-soft">{tp("progress.goalSheet.noItems")}</p>
+                  )}
+                  <div className="progress-sheet__actions">
+                    <Button variant="secondary" href="/app/messages">
+                      {tp("progress.goalSheet.write")}
+                    </Button>
+                  </div>
+                </div>
+              </SheetRow>
+            );
+          })}
+        </Group>
+        <p className="t-foot t-soft progress-hint">{tp("progress.goalsHint")}</p>
+      </section>
+    ) : null;
 
   return (
-    <>
-      <h1 className="page-h">{t("progressTitle")}</h1>
-      <p className="page-sub">{t("progressLead", { name: child.first_name })}</p>
+    <div className="progress pa-screen-end">
+      <header className="progress-head">
+        <h1 className="t-large pa-title">{t("progress.title")}</h1>
+        <p className="t-body t-soft pa-lead">{tp("progress.intro")}</p>
+      </header>
 
-      {/* week hero: ring + key numbers */}
-      <section className="hero-day hero-progress" aria-label={t("weekSection")}>
-        <ProgressRing
-          value={week.doneTotal}
-          max={week.targetTotal}
-          size={104}
-          stroke={10}
-          label={week.targetTotal > 0 ? `${weekPct}%` : "—"}
-          sub={t("weekRingSub")}
-          tone={weekDone ? "good" : "brand"}
+      {sessions.length > 0 && (
+        <StatStrip
+          className="progress-stats"
+          label={tp("progress.statsLabel")}
+          items={[
+            { value: sessions.length, label: tp("progress.statSessions", { n: sessions.length }) },
+            { value: progress.size, of: tp("progress.statOf", { total: triedTotal }), label: tp("progress.statTried") },
+          ]}
         />
-        <div className="hero-day-body">
-          <p className="hero-day-title">
-            {t("weekProgress", { done: week.doneTotal, target: week.targetTotal })}
-          </p>
-          {weekMsg && <p className="hero-day-sub">{weekMsg}</p>}
-        </div>
-        <div className="hero-stats">
-          <div className="hero-stat">
-            <i className="mini-stat-ico ico-sky" aria-hidden="true">
-              <IconPlay size={15} />
-            </i>
-            <b>{sessions.length}</b>
-            <span>{t("statSessions")}</span>
-          </div>
-          <div className="hero-stat">
-            <i className="mini-stat-ico ico-violet" aria-hidden="true">
-              <IconClock size={15} />
-            </i>
-            <b>{totalMinutes}</b>
-            <span>{t("statMinutes")}</span>
-          </div>
-          <div className="hero-stat">
-            <i className="mini-stat-ico ico-coral" aria-hidden="true">
-              <IconFlame size={15} />
-            </i>
-            <b>{streak}</b>
-            <span>{t("statStreak")}</span>
-          </div>
-        </div>
-      </section>
+      )}
 
-      {sessions.length === 0 ? (
-        <div className="empty">
-          <b>{t("noSessionsTitle")}</b>
-          <p>{t("noSessionsLead")}</p>
-        </div>
-      ) : (
-        <div className="dash">
-          <aside className="dash-side">
-            {activeGoals.length > 0 && (
-              <div className="info-card" style={{ marginBottom: "1rem" }}>
-                <span className="section-label" style={{ margin: "0 0 0.6rem" }}>
-                  {t("goalsSection")}
-                </span>
-                <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.55rem" }}>
-                  {activeGoals.map((g) => (
-                    <li key={g.id} style={{ display: "flex", alignItems: "center", gap: "0.55rem", fontSize: "0.88rem" }}>
-                      <DomainTile domain={g.domain} size={26} />
-                      <span style={{ flex: 1, minWidth: 0 }}>{g.title}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="form-hint" style={{ marginTop: "0.6rem" }}>
-                  {t("goalsHint")}
-                </p>
-              </div>
-            )}
-            {stats.length > 0 && (
-              <div>
-                <h2 className="section-label">{t("domainsSection")}</h2>
-                <ul className="dstat-list">
-                  {stats.map((s) => (
-                    <li key={s.domain} className="dcard">
-                      <div className="dcard-head">
-                        <DomainTile domain={s.domain} size={38} />
-                        <span className="dcard-id">
-                          <span className="dcard-name">{td(s.domain)}</span>
-                          <span className="dcard-meta">
-                            {t("domainMeta", { count: s.sessions })}
-                          </span>
-                        </span>
-                        <span className="dcard-score">
-                          {s.qualitative ? (
-                            <span className="dcard-qual">🗣️ {t("domainQualitative")}</span>
-                          ) : (
-                            <>
-                              <span
-                                className="dcard-pct"
-                                data-none={s.avgPct === null ? "" : undefined}
-                              >
-                                {s.avgPct !== null ? `${s.avgPct}%` : "—"}
-                              </span>
-                              <TrendPill delta={s.delta} />
-                            </>
-                          )}
-                        </span>
-                      </div>
-                      {!s.qualitative && (
-                        <span className={`pbar bar-${s.domain}`} aria-hidden="true">
-                          {s.avgPct !== null && <i style={{ width: `${s.avgPct}%` }} />}
-                        </span>
-                      )}
-                      {s.trend.length >= 3 && (
-                        <div className="dcard-spark">
-                          <span className="dcard-spark-label">{t("trendCaption")}</span>
-                          <Sparkline domain={s.domain} values={s.trend} />
-                        </div>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-          </aside>
-
-          <div className="dash-main">
-            {tricky.length > 0 && (
-              <>
-                <h2 className="section-label">{t("trickyTitle")}</h2>
-                <p className="tricky-lead">{t("trickyLead")}</p>
-                <ul className="tx-list">
-                  {tricky.map((te) => {
-                    const ex = exercises.get(te.exerciseId);
-                    if (!ex) return null;
-                    const planItemId = planItemByExercise.get(te.exerciseId);
-                    const words = te.labels.filter((l) => l.length <= 16).slice(0, 5);
-                    return (
-                      <li key={te.exerciseId} className="tx-card">
-                        <DomainTile domain={ex.domain} size={44} />
-                        <div className="tx-body">
-                          <div className="tx-title">{ex.title}</div>
-                          {words.length > 0 ? (
-                            <div className="tx-words">
-                              {words.map((w) => (
-                                <span key={w} className="tx-word">
-                                  {w}
-                                </span>
-                              ))}
-                            </div>
-                          ) : (
-                            <div className="tx-meta">
-                              {td(ex.domain)} · {t("trickyHardCount", { count: te.misses })}
-                            </div>
-                          )}
-                        </div>
-                        {planItemId && (
-                          <Link href={`/app/exercise/${planItemId}`} className="btn btn-primary btn-sm tx-cta">
-                            {t("trickyPractise")}
-                          </Link>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </>
-            )}
-
-            <h2 className="section-label">{t("historySection")}</h2>
-            <div className="hist-groups">
-              {dayGroups.map((g) => (
-                <div key={g.dayKey} className="hist-group">
-                  <div className="hist-day-label">
-                    {g.isToday
-                      ? t("histToday")
-                      : g.isYesterday
-                        ? t("histYesterday")
-                        : format.dateTime(new Date(g.sessions[0].started_at), {
-                            weekday: "long",
-                            day: "numeric",
-                            month: "long",
-                          })}
-                    <span className="n">{t("histCount", { count: g.sessions.length })}</span>
-                  </div>
-                  <ul className="hist-list">
-                    {g.sessions.map((s) => {
-                      const ex = exercises.get(s.exercise_id);
-                      const scored =
-                        !!s.score_total && s.score_total > 0 && s.score_correct !== null;
-                      const shared = ex?.modality === "guided";
-                      const pct = scored
-                        ? Math.round((100 * (s.score_correct ?? 0)) / (s.score_total ?? 1))
-                        : null;
-                      const expandable = hasSessionDetail(s.detail) || !!s.parent_note;
-                      const head = (
-                        <>
-                          {ex ? (
-                            <DomainTile domain={ex.domain} size={30} />
-                          ) : (
-                            <span className="row-ico" aria-hidden="true" style={{ width: 30, height: 30 }}>
-                              <IconCheck size={16} />
-                            </span>
-                          )}
-                          <span className="hist-main">
-                            <span className="hist-title">{ex?.title ?? "—"}</span>
-                            {shared && <span className="hist-note">{t("histSharedActivity")}</span>}
-                          </span>
-                          {scored ? (
-                            <span className="score-pill" data-tone={scoreTone(pct)}>
-                              {s.score_correct}/{s.score_total}
-                            </span>
-                          ) : (
-                            <span className="hist-done">
-                              <IconCheck size={13} /> {t("pathDone")}
-                            </span>
-                          )}
-                          {expandable && (
-                            <span className="hist-chev" aria-hidden="true">
-                              <IconChevronDown size={16} />
-                            </span>
-                          )}
-                        </>
-                      );
-                      return (
-                        <li key={s.id}>
-                          {expandable ? (
-                            <details className="hist-item" data-shared={shared ? "" : undefined}>
-                              <summary>{head}</summary>
-                              <div className="hist-detail">
-                                {s.parent_note && (
-                                  <p className="hist-parent-note">„{s.parent_note}“</p>
-                                )}
-                                <SessionDetail
-                                  detail={s.detail}
-                                  scoreCorrect={s.score_correct}
-                                  scoreTotal={s.score_total}
-                                />
-                              </div>
-                            </details>
-                          ) : (
-                            <div className="hist-item" data-shared={shared ? "" : undefined}>
-                              <div className="hist-row">{head}</div>
-                            </div>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
-            </div>
-            {moreCount > 0 && (
-              <p className="hist-more">{t("histMore", { count: moreCount })}</p>
-            )}
-          </div>
+      {(planSection || goalsSection) && (
+        <div className="progress-aside">
+          {planSection}
+          {goalsSection}
         </div>
       )}
-    </>
+
+      {sessions.length === 0 ? (
+        <div className="progress-empty">
+          <EmptyState icon="bars" title={t("progress.empty.title")} body={t("progress.empty.body")} action={{ label: t("progress.empty.action"), href: "/app" }} />
+        </div>
+      ) : (
+        <>
+          {tricky.length > 0 && (
+            <section className="progress-repeat" aria-labelledby="progress-repeat">
+              <SectionHeader id="progress-repeat" title={tp("progress.repeat")} />
+              <Group list labelledBy="progress-repeat">
+                {tricky.map((te) => {
+                  const ex = exercises.get(te.exerciseId);
+                  if (!ex) return null;
+                  const pi = planItemByExercise.get(te.exerciseId);
+                  const words = repeatLabels(te.labels);
+                  return (
+                    <Row
+                      key={te.exerciseId}
+                      href={pi ? `/app/exercise/${pi}` : undefined}
+                      title={ex.title}
+                      meta={<MetaParts parts={words.length > 0 ? words : [td(ex.domain)]} sep={sep} />}
+                      wrap
+                    />
+                  );
+                })}
+              </Group>
+            </section>
+          )}
+
+          <section className="progress-history" aria-labelledby="progress-history">
+            <SectionHeader id="progress-history" title={t("progress.history")} aside={<TierLegend />} />
+            {days.map((d) => (
+              <div key={d.dayKey} className="progress-day">
+                <DayHeader id={`progress-day-${d.dayKey}`}>{dayLabel(d.sessions[0].started_at, d.isToday, d.isYesterday)}</DayHeader>
+                <Group list labelledBy={`progress-day-${d.dayKey}`}>{d.sessions.map(historyRow)}</Group>
+              </div>
+            ))}
+            {hasMore && (
+              <Link href={`/app/progress?history=${pages + 1}`} scroll={false} className="link progress-more">
+                {tp("progress.historyOlder")}
+              </Link>
+            )}
+          </section>
+        </>
+      )}
+
+      <p className="t-foot t-soft progress-privacy">
+        <Icon name="lock" size={16} />
+        <span>{tp("progress.privacy")}</span>
+      </p>
+    </div>
   );
 }

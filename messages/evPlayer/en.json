@@ -1,0 +1,28 @@
+{
+  "answerChosen": "Chosen",
+  "otherBody": "You have not finished another exercise. If you start “{next}”, that progress will be discarded.",
+  "contentLangNote": "The exercise content is in Slovak.",
+  "saving": "Saving…",
+  "retry": "Try again",
+  "saveError": {
+    "unknown": "The exercise could not be saved. Check your connection and try again. Your answers stay on this device.",
+    "invalid": "The exercise cannot be saved right now. Your answers stay on this device, please try again later."
+  },
+  "note": {
+    "title": "Note for your speech therapist (optional)",
+    "label": "Note for your speech therapist",
+    "hint": "For example, what caught your child’s interest or what they found hard. Your therapist will see it with this exercise."
+  },
+  "preview": {
+    "note": "Preview: this is how parents see the exercise. Answers are not saved.",
+    "close": "Close preview",
+    "exitBody": "Nothing is saved in the preview.",
+    "summaryNote": "This is the summary parents see. Nothing is saved in the preview."
+  },
+  "broken": {
+    "title": "This exercise can’t be opened",
+    "lead": "The exercise content could not be loaded. Please let your speech therapist know.",
+    "back": "Back to exercises",
+    "closePreview": "Close preview"
+  }
+}

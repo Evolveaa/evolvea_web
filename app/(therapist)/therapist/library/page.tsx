@@ -1,16 +1,15 @@
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { Button, Note } from "@/components/ds";
 import LibraryBrowser, { type LibraryRow } from "@/components/therapist/LibraryBrowser";
-import { getSessionProfile } from "@/lib/data/user";
+import PageHeader from "@/components/therapist/PageHeader";
 import { getLibrary } from "@/lib/data/therapist";
+import { getSessionProfile } from "@/lib/data/user";
+import { contentFacts } from "@/lib/therapist/library";
 
-export default async function LibraryPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ saved?: string }>;
-}) {
-  const t = await getTranslations("therapist.library");
-  const [session, library, { saved }] = await Promise.all([
+export default async function LibraryPage({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {
+  const [t, tt, session, library, { saved }] = await Promise.all([
+    getTranslations("therapist.library"),
+    getTranslations("evTherapist.library"),
     getSessionProfile(),
     getLibrary(),
     searchParams,
@@ -30,35 +29,33 @@ export default async function LibraryPage({
     is_builtin: e.is_builtin,
     is_active: e.is_active,
     mine: e.created_by === session.profile.id,
+    ...contentFacts(e.content),
   }));
+  const conversations = rows.filter((r) => r.kind === "conversation").length;
+  const builtIn = rows.filter((r) => r.is_builtin && r.kind !== "conversation").length;
 
   return (
     <>
-      <div className="card-head">
-        <div>
-          <h1 className="page-h">{t("pageTitle")}</h1>
-          <p className="page-sub" style={{ marginBottom: 0 }}>
-            {t("pageLead")}
-          </p>
-        </div>
-        <Link href="/therapist/library/new" className="btn btn-primary btn-sm">
-          ＋ {t("create")}
-        </Link>
-      </div>
+      <PageHeader
+        title={t("pageTitle")}
+        lede={conversations > 0 ? tt("lede", { builtIn, conversations }) : tt("ledeNoConv", { builtIn })}
+        actions={
+          <Button href="/therapist/library/new" size="compact" icon="plus" block={false}>
+            {t("create")}
+          </Button>
+        }
+      />
 
       {saved && (
-        <p className="form-success" role="status" style={{ margin: "0.9rem 0" }}>
+        <Note icon="tick" role="status">
           {t("savedBanner")}
-        </p>
+        </Note>
       )}
 
-      <div style={{ marginTop: "1rem" }}>
-        <LibraryBrowser exercises={rows} />
-      </div>
+      <LibraryBrowser exercises={rows} />
 
-      <p className="form-hint" style={{ marginTop: "1.4rem", maxWidth: "70ch" }}>
-        {t("methodNote")}
-      </p>
+      <p className="tp-footnote t-foot t-soft">{t("methodNote")}</p>
+      {conversations > 0 && <p className="tp-footnote t-foot t-soft">{tt("domainNote")}</p>}
     </>
   );
 }

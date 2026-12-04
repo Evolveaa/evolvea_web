@@ -2,15 +2,17 @@
 
 import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import {
-  deleteTemplateAction,
-  saveTemplateAction,
-  type ClinicalFormState,
-} from "@/lib/therapist/clinical-actions";
-import type { PlanTemplateRow, TemplateItem } from "@/lib/data/clinical";
+import { Button, FieldError, Icon, TextField } from "@/components/ds";
 import TwoStepButton from "@/components/app/TwoStepButton";
+import { deleteTemplateAction, saveTemplateAction, type ClinicalFormState } from "@/lib/therapist/clinical-actions";
+import type { PlanTemplateRow, TemplateItem } from "@/lib/data/clinical";
 
-
+/**
+ * "Šablóny" menu of the plan builder: apply a saved template to the draft,
+ * delete one, or save the current draft as a template. A popover under a
+ * secondary compact button; closes on outside click / Escape (focus returns
+ * to the trigger).
+ */
 export default function TemplatesMenu({
   templates,
   onApply,
@@ -23,7 +25,7 @@ export default function TemplatesMenu({
   currentItems: TemplateItem[];
 }) {
   const t = useTranslations("therapist.templates");
-
+  const tt = useTranslations("evTherapist.builder");
   const [open, setOpen] = useState(false);
   const [formKey, setFormKey] = useState(0);
   const [rowError, setRowError] = useState(false);
@@ -31,10 +33,7 @@ export default function TemplatesMenu({
   const wrapRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
-  const [state, action, pending] = useActionState<ClinicalFormState, FormData>(
-    saveTemplateAction,
-    null,
-  );
+  const [state, action, pending] = useActionState<ClinicalFormState, FormData>(saveTemplateAction, null);
 
   // successful save → clear the mini-form, keep the popover open as feedback
   // (render-time adjustment instead of an effect, per React guidance)
@@ -44,7 +43,6 @@ export default function TemplatesMenu({
     if (state?.ok) setFormKey((k) => k + 1);
   }
 
-  // close on outside click / Escape (focus returns to the trigger)
   useEffect(() => {
     if (!open) return;
     function onDown(e: MouseEvent) {
@@ -81,47 +79,32 @@ export default function TemplatesMenu({
   }
 
   return (
-    <div className="tpl-wrap" ref={wrapRef}>
+    <div className="tp-pop-wrap" ref={wrapRef}>
       <button
         ref={triggerRef}
         type="button"
-        className="chip"
+        className="ds-btn ds-btn--secondary ds-btn--compact"
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((o) => !o)}
       >
-        📁 {t("trigger")}
+        <span className="ds-btn__label">{t("trigger")}</span>
+        <Icon name="chevron-down" size={18} />
       </button>
 
       {open && (
-        <div className="tpl-pop">
-          {rowError && (
-            <p className="form-error" role="alert" style={{ marginBottom: "0.6rem" }}>
-              {t("errors.unknown")}
-            </p>
-          )}
+        <div className="tp-pop" role="group" aria-label={t("trigger")}>
+          {rowError && <FieldError>{t("errors.unknown")}</FieldError>}
 
           {templates.length === 0 ? (
-            <p className="card-sub" style={{ padding: "0.2rem 0 0.4rem" }}>
-              {t("empty")}
-            </p>
+            <p className="tp-pop__empty t-callout t-soft">{t("empty")}</p>
           ) : (
-            <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.45rem" }}>
+            <ul className="tp-pop__list">
               {templates.map((template) => (
-                <li
-                  key={template.id}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                    border: "1px solid var(--ink-line)",
-                    borderRadius: 12,
-                    padding: "0.5rem 0.6rem",
-                  }}
-                >
-                  <span style={{ flex: 1, minWidth: 0 }}>
-                    <b style={{ display: "block", fontSize: "0.86rem" }}>{template.title}</b>
-                    <span style={{ fontSize: "0.73rem", color: "var(--ink-soft)" }}>
+                <li key={template.id} className="tp-pop__item">
+                  <span className="tp-pop__text">
+                    <span className="tp-pop__title">{template.title}</span>
+                    <span className="tp-pop__meta">
                       {t("count", { count: template.parsedItems.length })}
                       {template.description ? ` · ${template.description}` : ""}
                     </span>
@@ -130,22 +113,17 @@ export default function TemplatesMenu({
                     <TwoStepButton
                       label={t("apply")}
                       confirmLabel={t("confirmApply")}
-                      className="btn btn-sm btn-outline"
                       onConfirm={() => apply(template.parsedItems)}
                     />
                   ) : (
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-outline"
-                      onClick={() => apply(template.parsedItems)}
-                    >
+                    <Button variant="secondary" size="xs" block={false} onClick={() => apply(template.parsedItems)}>
                       {t("apply")}
-                    </button>
+                    </Button>
                   )}
                   <TwoStepButton
-                    label="✕"
+                    label="×"
                     confirmLabel={t("confirmDelete")}
-                    ariaLabel={t("deleteLabel")}
+                    ariaLabel={`${t("deleteLabel")}: ${template.title}`}
                     onConfirm={() => remove(template.id)}
                   />
                 </li>
@@ -153,58 +131,21 @@ export default function TemplatesMenu({
             </ul>
           )}
 
-          <hr
-            style={{
-              border: "none",
-              borderTop: "1px solid var(--ink-line)",
-              margin: "0.75rem 0",
-            }}
-          />
-
-          <form key={formKey} action={action}>
-            <p style={{ fontSize: "0.82rem", fontWeight: 700, marginBottom: "0.5rem" }}>
-              {t("saveTitle")}
-            </p>
-
-            {state?.error && (
-              <p className="form-error" role="alert" style={{ marginBottom: "0.6rem" }}>
-                {t(`errors.${state.error}`)}
-              </p>
-            )}
+          <form key={formKey} action={action} className="tp-pop__form">
+            <p className="tp-pop__h t-over">{t("saveTitle")}</p>
+            {state?.error && <FieldError>{t(`errors.${state.error}`)}</FieldError>}
             {state?.ok && (
-              <p
-                role="status"
-                style={{ fontSize: "0.8rem", color: "var(--success-ink)", marginBottom: "0.5rem" }}
-              >
-                {t("saved")}
+              <p role="status" className="tp-pop__ok t-foot">
+                {tt("templateSaved")}
               </p>
             )}
-
             <input type="hidden" name="items" value={JSON.stringify(currentItems)} />
-            <div className="field" style={{ marginBottom: "0.5rem" }}>
-              <label className="label" htmlFor="tpl-title">
-                {t("form.title")}
-              </label>
-              <input className="input" id="tpl-title" name="title" maxLength={200} required />
-            </div>
-            <div className="field" style={{ marginBottom: "0.6rem" }}>
-              <label className="label" htmlFor="tpl-desc">
-                {t("form.description")}
-              </label>
-              <input className="input" id="tpl-desc" name="description" maxLength={600} />
-            </div>
-            <button
-              type="submit"
-              className="btn btn-primary btn-sm btn-block"
-              disabled={pending || currentItems.length === 0}
-            >
+            <TextField label={t("form.title")} name="title" maxLength={200} required size="sm" />
+            <TextField label={t("form.description")} name="description" maxLength={600} size="sm" />
+            <Button type="submit" variant="secondary" size="compact" block disabled={pending || currentItems.length === 0} busy={pending}>
               {pending ? t("form.saving") : t("form.submit")}
-            </button>
-            {currentItems.length === 0 && (
-              <p className="form-hint" style={{ marginTop: "0.4rem" }}>
-                {t("emptyDraftHint")}
-              </p>
-            )}
+            </Button>
+            {currentItems.length === 0 && <p className="tp-pop__hint t-foot t-soft">{t("emptyDraftHint")}</p>}
           </form>
         </div>
       )}

@@ -1,0 +1,28 @@
+{
+  "answerChosen": "Vybraté",
+  "otherBody": "Iné cvičenie ste nedokončili. Ak začnete „{next}“, rozpracované sa zahodí.",
+  "contentLangNote": "Obsah cvičenia je v slovenčine.",
+  "saving": "Ukladá sa…",
+  "retry": "Skúsiť znova",
+  "saveError": {
+    "unknown": "Cvičenie sa nepodarilo uložiť. Skontrolujte pripojenie a skúste to znova. Odpovede zostávajú v tomto zariadení.",
+    "invalid": "Cvičenie sa teraz nedá uložiť. Odpovede zostávajú v tomto zariadení, skúste to neskôr."
+  },
+  "note": {
+    "title": "Poznámka pre logopéda (nepovinné)",
+    "label": "Poznámka pre logopéda",
+    "hint": "Napríklad čo dieťa zaujalo alebo čo mu robilo ťažkosti. Logopéd ju uvidí pri tomto cvičení."
+  },
+  "preview": {
+    "note": "Náhľad: takto cvičenie uvidí rodič. Odpovede sa neukladajú.",
+    "close": "Zavrieť náhľad",
+    "exitBody": "V náhľade sa nič neukladá.",
+    "summaryNote": "Takto zhrnutie uvidí rodič. V náhľade sa nič neukladá."
+  },
+  "broken": {
+    "title": "Cvičenie sa nedá otvoriť",
+    "lead": "Obsah cvičenia sa nepodarilo načítať. Dajte, prosím, vedieť svojmu logopédovi.",
+    "back": "Späť na cvičenia",
+    "closePreview": "Zavrieť náhľad"
+  }
+}
