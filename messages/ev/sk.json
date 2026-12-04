@@ -309,6 +309,10 @@
       "strong": "Silná",
       "partial": "Čiastočná",
       "needs": "Potrebuje oporu"
+    },
+    "emptyOld": {
+      "title": "Za posledné 3 mesiace tu nič nie je",
+      "body": "Posledné cvičenie ste robili {date}. Keď dokončíte ďalšie, nájdete ho tu."
     }
   },
   "about": {

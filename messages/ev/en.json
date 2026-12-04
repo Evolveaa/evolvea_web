@@ -309,6 +309,10 @@
       "strong": "Strong",
       "partial": "Partial",
       "needs": "Needs support"
+    },
+    "emptyOld": {
+      "title": "Nothing in the last 3 months",
+      "body": "Your last exercise was on {date}. When you finish the next one, you will find it here."
     }
   },
   "about": {

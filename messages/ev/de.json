@@ -309,6 +309,10 @@
       "strong": "Stark",
       "partial": "Teilweise",
       "needs": "Braucht Unterstützung"
+    },
+    "emptyOld": {
+      "title": "In den letzten 3 Monaten nichts",
+      "body": "Ihre letzte Übung war am {date}. Wenn Sie die nächste abschließen, finden Sie sie hier."
     }
   },
   "about": {

@@ -85,6 +85,20 @@ export const getRecentSessions = cache(
   },
 );
 
+/** started_at of the child's latest completed session, any age (null = never). One indexed row. */
+export const getLastSessionAt = cache(async (childId: string): Promise<string | null> => {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("sessions")
+    .select("started_at")
+    .eq("child_id", childId)
+    .not("completed_at", "is", null)
+    .order("started_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  return data?.started_at ?? null;
+});
+
 /* ---------------- derived, pure helpers ---------------- */
 
 /**

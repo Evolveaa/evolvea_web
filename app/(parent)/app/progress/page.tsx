@@ -27,6 +27,7 @@ import {
   getActiveChild,
   getActivePlan,
   getExercisesByIds,
+  getLastSessionAt,
   getRecentSessions,
   groupSessionsByDay,
   trickyByExercise,
@@ -53,7 +54,7 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
   const { child } = await getActiveChild();
   if (!child) return <RedeemScreen />;
 
-  const [sp, t, tp, td, format, sessions, plan, goals, progress, catalog] = await Promise.all([
+  const [sp, t, tp, td, format, sessions, plan, goals, progress, catalog, lastSessionAt] = await Promise.all([
     searchParams,
     getTranslations("ev"),
     getTranslations("evParent"),
@@ -64,6 +65,7 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
     getGoals(child.id),
     getConversationProgress(child.id),
     conversationCatalog(),
+    getLastSessionAt(child.id),
   ]);
   const exercises = await getExercisesByIds(sessions.map((s) => s.exercise_id));
   const now = new Date();
@@ -270,8 +272,12 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
         <div className="progress-empty">
           <EmptyState
             icon="bars"
-            title={t("progress.empty.title")}
-            body={t("progress.empty.body")}
+            title={t(lastSessionAt ? "progress.emptyOld.title" : "progress.empty.title")}
+            body={
+              lastSessionAt
+                ? t("progress.emptyOld.body", { date: format.dateTime(new Date(lastSessionAt), { day: "numeric", month: "long", year: "numeric" }) })
+                : t("progress.empty.body")
+            }
             action={canStart ? { label: t("progress.empty.action"), href: "/app" } : undefined}
           />
         </div>
