@@ -1,0 +1,400 @@
+{
+  "slug": "cv-15",
+  "n": 15,
+  "lang": "sk",
+  "area": "logic",
+  "title": "Čo sem nepatrí?",
+  "format": "Hádanka na triedenie",
+  "ageMin": 6,
+  "ageMax": 8,
+  "time": "8–12 min",
+  "frameworks": [
+    "Dialogické čítanie (CROWD/PEER)",
+    "Zóna najbližšieho vývinu a postupná opora"
+  ],
+  "skills": [
+    "Logické uvažovanie a triedenie",
+    "Zdôvodňovanie a premýšľanie o vlastnom myslení",
+    "Pružné myslenie a zmena pohľadu",
+    "Slovná zásoba a významové vzťahy"
+  ],
+  "materials": "Nič netreba, šesť obrázkov po štyroch predmetoch máte na obrazovke.",
+  "setup": "Dnes si zahráme hru s hádankami. Budem ti ukazovať po štyri obrázky. Tvojou úlohou je nájsť ten, ktorý nepatrí k ostatným trom. A háčik je v tom, že mi musíš povedať aj PREČO. Správnych odpovedí môže byť aj viac, tak sa riaď tým, čo si myslíš ty.",
+  "stimulusLabel": "Obrázok",
+  "stimulus": "SADA 1: jablko, pomaranč, banán, červené auto. (Ovocie a dopravný prostriedok; alebo červené veci a ostatné; alebo prírodné a vyrobené veci.)\n\nSADA 2: stolička, stôl, lampa, lopta. (Nábytok a hračka; alebo veci s nohami a bez nôh; alebo veci, ktoré stoja, a vec, ktorá sa kotúľa.)\n\nSADA 3: pes, mačka, vták, ryba. (Všetko sú zvieratá; alebo domáce a divoké; alebo zvieratá na súši a vo vode; alebo so štyrmi nohami, s dvoma nohami a s plutvami.)\n\nSADA 4: lyžica, vidlička, nôž, tanier. (Veci, ktorými jeme, a vec, na ktorej jedlo leží; alebo kov a keramika; alebo veci, ktoré dávame do úst, a vec, ktorá drží jedlo.)\n\nSADA 5: slnko, mesiac, hviezda, oblak. (Všetko sú veci na oblohe; alebo veci, ktoré svietia, a oblak z vodnej pary; alebo nebeské telesá a počasie; alebo to, čo vidno cez deň, v noci a kedykoľvek.)\n\nSADA 6: ponožka, topánka, čiapka, rukavica. (Všetko je oblečenie; alebo veci na nohy, na hlavu a na ruky; alebo veci, ktoré sa nosia v páre, a vec, ktorá sa nosí po jednej; alebo do tepla a do zimy.)\n\nKaždá sada je jeden obrázok so štyrmi jasne oddelenými predmetmi na jednoduchom svetlom pozadí.",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Pozri sa na sadu 1: jablko, pomaranč, banán a červené auto. Čo z toho sem nepatrí?",
+      "purpose": "Aktivuje prvé triedenie a pomáha všimnúť si, že pravidiel môže byť viac",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Červené auto, lebo ostatné tri sú ovocie, ktoré sa dá jesť.",
+          "why": "Dieťa jasne pomenovalo pravidlo (jedlé veci) a úplne ho zdôvodnilo.",
+          "next": "Presne tak! Auto sa jesť nedá. A keby sme použili iné pravidlo, mohlo by sem nepatriť aj niečo iné?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Auto sem nepatrí, lebo ostatné sú okrúhle.",
+          "why": "Dieťa našlo platné pravidlo podľa tvaru, hoci banán nie je celkom okrúhly. Ukazuje, že vie myslieť pružne.",
+          "next": "Dobrý nápad! Aj takto sa dá triediť. A keby sme triedili podľa toho, čo sa dá jesť, patrilo by sem auto?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Červené auto, lebo je červené a ostatné nie.",
+          "why": "Dieťa správne určilo auto, ale pravidlo nesedí: jablko je tiež červené.",
+          "next": "Vidím, že ťa zaujala farba auta. Pozrime sa však ešte raz: nie je červené aj jablko? A čo keby sme triedili podľa pravidla „červené veci“?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Banán.",
+          "why": "Dieťa vybralo ovocie, ale bez zdôvodnenia. Možno má na mysli žltú farbu alebo tvar, no pravidlo nepoznáme.",
+          "next": "Banán môže byť dobrá odpoveď! Povedz mi, prečo si to myslíš. Čím sa líši od jablka, pomaranča a auta?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Jablko, lebo je malé.",
+          "why": "Dieťa uviedlo vlastnosť, ale nie je to stabilné pravidlo: pomaranč je tiež malý a veľkosť sa z obrázka ťažko posudzuje.",
+          "next": "Aj veľkosť si môžeme všímať. Ale sú ostatné veci naozaj veľké? Čo ešte vidíš na jablku?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Všetko vyzerá rovnako.",
+          "why": "Dieťa váha, zatiaľ sa nezapojilo do triedenia a nevšimlo si rozdiely.",
+          "next": "Pozrime sa spolu. Čo z toho sa dá zjesť na obed?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Hovoríš, že jablko je červené a auto je tiež červené. Fungovalo by teda pravidlo „červené veci“?",
+      "purpose": "Preveruje pravidlo, ktoré dieťa navrhlo, a vedie ho k oprave neúplnej úvahy",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Nie, lebo pomaranč je oranžový, nie červený. Takže „červené veci“ nesedí na všetky.",
+          "why": "Dieťa porovnalo pravidlo so všetkými vecami a zistilo, že nefunguje. Ukazuje logické overovanie.",
+          "next": "Výborne! Pravidlo sme vyskúšali a vidíme, že nefunguje. Takže „čo sa dá jesť“ je lepšie pravidlo, však?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Nie, lebo banán predsa nie je červený.",
+          "why": "Dieťa správne odmietlo pravidlo, lebo banán by doň nepatril. Rovnaká úvaha na inom príklade.",
+          "next": "Presne! Potrebujeme pravidlo, ktoré platí pre jablko, pomaranč AJ banán. Čo majú spoločné, čo auto nemá?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hej, s červenými vecami by to išlo, keď vyberieš len jablko a auto.",
+          "why": "Dieťa premýšľa, ale ešte nechápe, že pravidlo musí vysvetliť, prečo je JEDNA vec iná, nielen prečo sú dve podobné.",
+          "next": "Pekný pokus! Ale pamätaj: hľadáme pravidlo, ktoré dá tri veci dokopy a jednu nechá bokom. Dá pravidlo „červené veci“ tri veci dokopy a jednu bokom?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Možno. Pomaranč je trochu červený?",
+          "why": "Dieťa váha a pokúša sa pravidlo natiahnuť. Overuje ho, ale tým, čo vidí, si nie je isté.",
+          "next": "Pozrime sa na pomaranč spolu. Je viac oranžový, alebo červený? A čo banán?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nie, lebo červená je farba a farby sa jesť nedajú.",
+          "why": "Dieťa si pojmy pomiešalo: farbu a jedenie. Snaží sa uvažovať, ale úvaha sa zamotala.",
+          "next": "Vidím, že premýšľaš o červenej farbe a o jedle, to sú dobré nápady! Spýtam sa inak: dá sa červené auto zjesť?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Možno tam pomaranč nie je?",
+          "why": "Dieťa sa do skúšania pravidla nezapojilo; zdá sa, že uhýba alebo úvahu nesleduje.",
+          "next": "Ukážme si na pomaranč. Tu je, vidím ho. Povedz mi: dá sa pomaranč zjesť?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Teraz sa pozri na sadu 2: stolička, stôl, lampa a lopta. Čo sem nepatrí a aké je tvoje pravidlo?",
+      "purpose": "Učí dieťa nájsť pravidlo a samo ho vysvetliť",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Lopta, lebo ostatné tri sú nábytok, ktorý máme doma, a lopta je na hranie.",
+          "why": "Jasná kategória (nábytok a hračka) s podrobným zdôvodnením.",
+          "next": "Výborné pravidlo! A mohla by sem podľa iného pravidla nepatriť aj iná vec?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Lampa sem nepatrí, lebo na stoličke a pri stole sedíš, ale lampa svieti.",
+          "why": "Dieťa použilo platné pravidlo (nábytok, na ktorom alebo pri ktorom sedíme, a vec, ktorá svieti). Je užšie než „nábytok“, no ukazuje, že sa dieťa pozorne pozerá.",
+          "next": "To je múdro vymyslené! Lampa je iná, lebo na nej nesedíme. A kde by sme našli lampu, stoličku a stôl?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Lopta, lebo sa s ňou hráš.",
+          "why": "Správna odpoveď a základné zdôvodnenie, pravidlo je však vyslovené jednoducho a bez ďalšieho vysvetlenia.",
+          "next": "Áno! Lopta je na hranie. A načo sú ostatné? Hráme sa s nimi, alebo ich používame inak?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Stolička, lebo má štyri nohy a ostatné nie.",
+          "why": "Pozorovanie je sčasti pravdivé (nohy má aj stôl a často aj lampa), pre túto sadu však pravidlo nie je celkom presné.",
+          "next": "To je pekné pozorovanie o nohách! Pozri sa ale na stôl: má nohy? A lampa?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Stôl, lebo je veľký.",
+          "why": "Dieťa uvádza veľkosť, no nezvážilo, že stolička aj lampa môžu byť veľké. Pravidlo nie je stabilné.",
+          "next": "Veľkosť si môžeme všímať. Ale je stolička vždy menšia ako stôl? Spýtam sa inak: čo robíš s každou z týchto vecí?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Hm… lampa je žltá?",
+          "why": "Dieťa spomína zrakovú vlastnosť, ktorá nemusí súvisieť s triedením. Zatiaľ nenašlo pravidlo podľa použitia alebo významu.",
+          "next": "Dobre sa pozeráš! Ale je to práve farba, čím sa lampa líši od ostatných? Načo je lampa?"
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Hovoríš, že lopta sem nepatrí, lebo ostatné tri sú nábytok. Dalo by sa použiť iné pravidlo a povedať, že sem nepatrí niečo iné?",
+      "purpose": "Rozvíja pružné myslenie a ukazuje, že platných pravidiel môže byť viac",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Áno! Lampa sem nepatrí, lebo svieti, a ostatné nie. Tie sú len obyčajné veci.",
+          "why": "Dieťa vymyslelo druhé platné pravidlo (funkcia: svieti a nesvieti), čo ukazuje myšlienkovú pružnosť.",
+          "next": "Skvelé! Teraz máme dve rôzne pravidlá. Povedz mi, je „nábytok“ dobré pravidlo? A je dobré pravidlo „veci, ktoré svietia“?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Stolička, lebo na nej sedíš a na ostatných nie.",
+          "why": "Dieťa navrhlo pravidlo (sedenie a nesedenie), ktoré pre túto sadu platí, hoci je užšie.",
+          "next": "Pekne premýšľaš! Už máme tri rôzne pravidlá, ktoré fungujú. Pri ktorom z nich je rozdiel NAJVÄČŠÍ?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Stôl sem nepatrí, lebo pri ňom jeme a pri ostatných nie.",
+          "why": "Dieťa použilo pravidlo podľa použitia, no tvrdenie nie je celkom presné (aj na stoličke pri jedle sedíme). Smer úvahy je však správny.",
+          "next": "Vidím, že myslíš na to, čo s vecami robíme. Ale ako pri stole jeme? Na čom pritom sedíme?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Možno stolička, lebo sa hýbe?",
+          "why": "Dieťa skúša pravidlo, ale je to len dohad, ktorý nevychádza z obrázka. Tvrdenie môže, ale nemusí byť pravdivé.",
+          "next": "Hýbe sa stolička vždy? A nemôže sa pohnúť aj stôl alebo lampa? Predstav si stoličku v kuchyni. Hýbe sa?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Lopta je okrúhla a ostatné nie sú okrúhle.",
+          "why": "Dieťa sa zameralo na tvar, nie na použitie alebo kategóriu. Pravidlo sa dá pozorovať, ale hlbšie vzťahy mu unikajú.",
+          "next": "Dobre si všímaš tvar! Lopta je okrúhla. Ale premýšľajme, načo je každá vec. Čo robíš s loptou?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nepatria sem všetky. Každá je iná.",
+          "why": "Dieťa nepochopilo, že úloha hľadá JEDNU vec, ktorá sa líši od TROCH podobných. Ide o zásadné nepochopenie zadania.",
+          "next": "Áno, každá je trochu iná! Skús ale nájsť JEDNU vec, ktorá je iná ako ostatné TRI. Tri veci patria k sebe. Ktoré tri?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Teraz sada 3: pes, mačka, vták a ryba. Ktoré zviera sem nepatrí?",
+      "purpose": "Cvičí triedenie v rámci širšej kategórie (všetko sú zvieratá) pomocou jemnejších rozdielov",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Ryba, lebo pes, mačka a vták žijú na súši, ale ryba žije vo vode.",
+          "why": "Dieťa použilo jasné pravidlo podľa prostredia a správne zaradilo všetky zvieratá, čo ukazuje znalosť domovov zvierat.",
+          "next": "Výborne! To je jedno pravidlo. Ale napadá mi: aj pes, mačka a vták sa od seba líšia. Je to rovnaký druh zvierat?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Vták, lebo má krídla a ostatné majú srsť.",
+          "why": "Dieťa triedi podľa toho, čím je telo pokryté. Pravidlo je platné, hoci podľa neho sa od ostatných líši aj ryba.",
+          "next": "Skvelé pozorovanie! Triedíš podľa toho, čo pokrýva telo. A čo ryba, má srsť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Ryba sem nepatrí, lebo ostatné sú domáce zvieratá.",
+          "why": "Dieťa použilo platné pravidlo (domáce zviera), no zdôvodnenie nie je úplné: aj ryba môže byť domáci miláčik.",
+          "next": "Myslíš na domáce zvieratá, to je dobrý nápad! Ale môže byť ryba domáce zviera? Poznáš niekoho, kto má doma akvárium s rybičkami?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Pes, lebo mačky a vtáky toľko nespia.",
+          "why": "Dieťa skúsilo rozlíšiť podľa správania, ale tvrdenie je nepresné a nevychádza z viditeľných rozdielov medzi skupinami.",
+          "next": "Zaujímavý nápad! Ale spýtam sa: kde žije každé z týchto zvierat? Žije pes vo vode?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mačka, lebo robí „mňau“ a ostatné vydávajú iné zvuky.",
+          "why": "Dieťa si všimlo vlastnosť (zvuk), ale nie je to zmysluplný rozdiel medzi skupinami. Podstatné rozdiely mu unikli.",
+          "next": "Počúvaš, aké zvuky zvieratá vydávajú! Ale skúsme nájsť väčší rozdiel: kde žije ryba? A kde žije mačka?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Myslím, že pes, lebo je veľký.",
+          "why": "Dieťa použilo veľkosť, ale tá je relatívna a nie je tu kľúčovým pravidlom triedenia.",
+          "next": "Niektoré psy sú veľké, niektoré malé. A niektoré ryby sú tiež veľké! Spýtam sa: ktoré z nich žije vo vode?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Hovoríš, že ryba žije vo vode a pes, mačka a vták na súši. Dalo by sa nájsť ešte iné pravidlo, podľa ktorého by sem nepatrilo iné zviera?",
+      "purpose": "Podporuje pohľad z viacerých strán a pružné triedenie",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Áno! Vták sem nepatrí, lebo vie lietať a pes, mačka a ryba nie.",
+          "why": "Dieťa navrhlo druhé platné pravidlo (lietanie) so správnym zdôvodnením, čo ukazuje pružné myslenie.",
+          "next": "Výborne! Už máme dve rôzne pravidlá. Pri ktorom z nich je podľa teba rozdiel NAJVÄČŠÍ: súš a voda, alebo lietanie?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Mačka, lebo má štyri nohy a vták má dve.",
+          "why": "Dieťa našlo telesný rozdiel; úvaha je neúplná (štyri nohy má aj pes a ryba nemá žiadne), ale pozorovanie platí.",
+          "next": "Správne, mačka má štyri nohy! Spýtam sa: koľko nôh má vták? A ryba?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Možno pes, lebo psy sú domáce a ostatné divoké.",
+          "why": "Dieťa použilo kategóriu, ale nie vždy presne: mačka, vták aj ryba môžu byť domáce zvieratá.",
+          "next": "Niektoré z nich môžu byť domáce. Môže byť mačka domáce zviera? A vták? A ryba?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Vták, lebo znáša vajíčka?",
+          "why": "Dieťa spomína biologickú vlastnosť, ale vedomosť je neúplná: vajíčka znáša aj ryba, takže pravidlo je neisté.",
+          "next": "To je dobrý nápad zo sveta prírody! Znášajú vtáky vajíčka? Znáša vajíčka aj ryba?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Pes, lebo ľudia majú psov najradšej.",
+          "why": "Dieťa vyjadrilo obľubu, nie pravidlo triedenia. Nenašlo rozdiel podľa stavby tela alebo spôsobu života.",
+          "next": "Psy sa ti páčia! Ale použime pravidlo, ktoré vidíme alebo poznáme. Čo má ryba, čo jej pomáha žiť vo vode?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Sú to všetko zvieratá, tak neviem.",
+          "why": "Dieťa pozná nadradenú kategóriu, ale zatiaľ nehľadalo rozdiely vnútri nej. Váha.",
+          "next": "Máš pravdu, všetko sú zvieratá! Ale sú to rôzne druhy zvierat. Niektoré žijú vo vode, iné na súši. Ukážeš mi to, ktoré žije vo vode?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Pozri sa na sadu 5: slnko, mesiac, hviezda a oblak. Čo sem nepatrí a prečo?",
+      "purpose": "Uplatňuje naučený postup na nový materiál a rozširuje ho na nebeské telesá a počasie",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Oblak sem nepatrí, lebo slnko, mesiac a hviezda svietia, ale oblak nesvieti.",
+          "why": "Dieťa použilo jasné pravidlo (svieti a nesvieti); úvaha je úplná a správna.",
+          "next": "Úžasné! Slnko, mesiac aj hviezda svietia a oblak nie. Napadá ťa ešte nejaké iné pravidlo?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Slnko sem nepatrí, lebo ho vidno len cez deň, a mesiac a hviezdy vychádzajú v noci.",
+          "why": "Dieťa použilo časové pravidlo, ktoré ukazuje znalosť dňa a noci, hoci oblaky sú na oblohe aj cez deň, aj v noci.",
+          "next": "Pekná myšlienka s dňom a nocou! Ale nedá sa mesiac niekedy vidieť aj cez deň?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Oblak, lebo cez neho nevidno slnko.",
+          "why": "Dieťa si všimlo, ako oblak pôsobí na svetlo, ale pravidlo nevyjadrilo jasne.",
+          "next": "Dobré pozorovanie! Oblaky zakrývajú svetlo. A čo nám DÁVAJÚ slnko, mesiac a hviezda? A čo robí oblak?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hviezda je veľmi ďaleko, tak sem nepatrí.",
+          "why": "Dieťa si všimlo vzdialenosť, ale nevšimlo si, že slnko a mesiac sú tiež ďaleko. Úvaha je neúplná.",
+          "next": "Hviezda naozaj JE ďaleko. A čo slnko a mesiac? Sú blízko nás, alebo tiež ďaleko?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mesiac, lebo je biely.",
+          "why": "Dieťa uviedlo farbu, no oblaky sú tiež biele, takže pravidlo nič nerozlišuje.",
+          "next": "Mesiac môže vyzerať biely. Ale čo oblak, nie je tiež biely? Čím je mesiac iný?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Vidím oblak a je nadýchaný. Neviem.",
+          "why": "Dieťa si všimlo vlastnosť, ale triedenie ani pravidlo ešte nehľadalo.",
+          "next": "Oblaky sú naozaj nadýchané! A čo vidíš na nočnej oblohe? Vidíš tam nadýchané veci?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Pri sade 5 sme vymysleli dve rôzne pravidlá: jedno o svietení a druhé o dni a noci. Ktoré pravidlo podľa teba rozdeľuje veci LEPŠIE?",
+      "purpose": "Rozvíja premýšľanie o vlastnom myslení (ktoré pravidlo je silnejšie) a vedie dieťa k zdôvodneniu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Lepšie je pravidlo o svietení, lebo aj keď mesiac vidíš cez deň, stále svieti. A oblaky môžu byť cez deň aj v noci.",
+          "why": "Dieťa porovnalo obe pravidlá, všimlo si výnimku a zdôvodnilo, prečo je jedno spoľahlivejšie. Je to myslenie o myslení.",
+          "next": "Presne! Zistili sme, že pravidlo o dni a noci má výnimky, ale pravidlo o svietení platí vždy. To je výborná úvaha!"
+        },
+        {
+          "tier": "strong",
+          "quote": "Myslím, že pravidlo o dni a noci, lebo slnko vidím cez deň.",
+          "why": "Dieťa pravidlo vybralo a obhájilo jasným príkladom. Úvaha je správna, ale nezahŕňa výnimky.",
+          "next": "To je pravda! Ale čo ak niekto uvidí mesiac cez deň? Môže sa to stať? Ktoré pravidlo by fungovalo aj vtedy?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Obe pravidlá sú dobré, lebo obe oddelia oblak.",
+          "why": "Dieťa vidí, že obe pravidlá fungujú, ale nepokúsilo sa posúdiť, ktoré je silnejšie alebo spoľahlivejšie.",
+          "next": "Máš pravdu, obe pravidlá oddelia oblak. Ale keby sme cez deň videli mesiac, prestalo by niektoré z nich platiť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Pravidlo o svietení, lebo… hm… viac svieti?",
+          "why": "Dieťa pravidlo pomenovalo, no zdôvodnenie sa točí v kruhu. Zatiaľ nevyjadrilo, prečo je lepšie.",
+          "next": "Pravidlo o svietení je o veciach, ktoré svietia. Platí pre slnko, mesiac a hviezdu aj v noci?"
+        },
+        {
+          "tier": "needs",
+          "quote": "To so svietením sa mi páči.",
+          "why": "Dieťa vyjadrilo obľubu bez hodnotiacej úvahy. Do porovnávania sa zatiaľ nezapojilo.",
+          "next": "Teší ma, že sa ti páči! Ale povedz mi: ktoré pravidlo funguje LEPŠIE? Ktoré funguje VŽDY?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Obe sú dobré.",
+          "why": "Dieťa sa ich nepokúsilo rozlíšiť. Váha alebo sa nezapojilo.",
+          "next": "Poďme na to spolu. Keby sme cez deň videli mesiac, fungovalo by ešte pravidlo o dni a noci? A fungovalo by pravidlo o svietení?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Dnes ti to skvele myslelo! Objavili sme veľa spôsobov, ako veci triediť, a mnohé pravidlá prišli priamo od teba. Keď budeš niekedy veci triediť, môžeš si položiť otázky: „Čo majú tieto tri veci spoločné? Čím sa od nich líši táto jedna?“ Správnych odpovedí býva aj viac a preto je také zaujímavé vysvetliť, PREČO sme vybrali práve túto.",
+  "research": "Cvičenie využíva dialogické čítanie prostredníctvom štruktúrovaných otázok typu CROWD (otvorené, otázky čo–prečo, vybavenie, doplnenie a prepojenie so životom), vďaka ktorým dieťa preberá úlohu toho, kto vymýšľa pravidlá a obhajuje ich. Každá vaša reakcia vychádza z modelu PEER: podnecujete ďalšie uvažovanie, hodnotíte ho podľa pravidla, rozširujete ho o iné pravidlá a zopakujete úvahu. Zóna najbližšieho vývinu (Vygotskij) sa rešpektuje tak, že pri odpovediach „Potrebuje oporu“ ponúkate len nenápadnú oporu, ktorá dieťa jemne nasmeruje, no odpoveď mu neprezradí. Zámerná nejednoznačnosť úlohy (viac platných pravidiel pre jednu sadu) zodpovedá triedeniu v skutočnom živote a bráni mechanickým odpovediam, takže dieťa pracuje s pojmami naozaj.",
+  "stimulusKind": "pictures",
+  "pictures": [
+    {
+      "src": "/illustrations/cv/ex15-1.svg",
+      "alt": "Štyri obrázky: červené jablko, pomaranč, banán a červené auto."
+    },
+    {
+      "src": "/illustrations/cv/ex15-2.svg",
+      "alt": "Štyri obrázky: stolička, stôl, rozsvietená lampa a lopta."
+    },
+    {
+      "src": "/illustrations/cv/ex15-3.svg",
+      "alt": "Štyri obrázky: pes, mačka, vták a ryba vo vode."
+    },
+    {
+      "src": "/illustrations/cv/ex15-4.svg",
+      "alt": "Štyri obrázky: lyžica, vidlička, nôž a tanier."
+    },
+    {
+      "src": "/illustrations/cv/ex15-5.svg",
+      "alt": "Štyri obrázky: slnko, mesiac, hviezda a oblak."
+    },
+    {
+      "src": "/illustrations/cv/ex15-6.svg",
+      "alt": "Štyri obrázky: ponožka, topánka, čiapka a rukavica."
+    }
+  ]
+}

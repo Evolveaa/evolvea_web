@@ -1,0 +1,311 @@
+{
+  "slug": "cv-06",
+  "n": 6,
+  "lang": "sk",
+  "area": "stories",
+  "title": "Stratený balón",
+  "format": "Obrázkový príbeh",
+  "ageMin": 6,
+  "ageMax": 8,
+  "time": "10–15 min",
+  "frameworks": [
+    "Gramatika príbehu",
+    "Dialogické čítanie (CROWD/PEER)"
+  ],
+  "skills": [
+    "Radenie udalostí v príbehu",
+    "Príčiny a následky",
+    "Zaujatie pohľadu druhého",
+    "Časové poradie",
+    "Rozvíjanie slovnej zásoby"
+  ],
+  "materials": "Žiadne",
+  "setup": "Pozrieme sa spolu na príbeh v obrázkoch. Nie sú v ňom žiadne slová, len obrázky. Príbeh budeš rozprávať ty a povieš mi, čo sa v ňom deje. Každý obrázok si dobre poprezeraj. Ja ti budem klásť otázky, ktoré ti pomôžu porozprávať celý príbeh.",
+  "stimulusLabel": "Opis obrázkov",
+  "stimulus": "Obrázok 1: Dievčatko, asi sedemročné, stojí v slnečnom parku a drží šnúrku jasne červeného balóna. Usmieva sa a pozerá hore na balón. Za ním je zelená tráva, niekoľko stromov a v diaľke ihrisko s hojdačkou. Balón sa ani nepohne, šnúrku má dievčatko priviazanú k zápästiu.\nObrázok 2: Dievčatko balón pustilo, alebo sa mu šnúrka vyšmykla z ruky. Červený balón teraz stúpa a ako sa dvíha do modrej oblohy, je stále menší. Dievčatko stojí dolu s vystretou rukou a pozerá, ako sa vzďaľuje. Má otvorené ústa od prekvapenia alebo zármutku. Park je ten istý ako na prvom obrázku.\nObrázok 3: Balón letí ešte vyššie a je už celkom malý. Dole sa dievčatko rozbehlo za ním cez trávnik. Cudzí pán v žltom tričku si balón tiež všimol a beží k nemu z druhej strany parku s pohľadom upretým hore. Obloha je jasná, sú na nej oblaky.\nObrázok 4: Detail: pán v žltom tričku vyskakuje alebo sa vystiera na špičkách, vysoko načahuje ruku a snaží sa balón chytiť. Dievčatko beží bližšie k nemu. V rozmazanom pozadí sa dívajú ďalší ľudia v parku. Balón je na dosah.\nObrázok 5: Pán chytil červený balón. Stojí, usmieva sa a drží šnúrku. Dievčatko k nemu dobehlo a naťahuje sa po balóne, na tvári má úľavu a radosť. Pán jej balón podáva. Slnečný park, v pozadí ostatní ľudia tlieskajú alebo mávajú.",
+  "questions": [
+    {
+      "type": "wh",
+      "text": "Čo vidíš na úplne prvom obrázku? Povedz mi o dievčatku a o balóne.",
+      "purpose": "Zistiť, ako dieťa opíše východiskovú situáciu, a uviesť gramatiku príbehu (prostredie a stav postavy)",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Dievčatko drží červený balón a je veselé. Stojí v parku a pozerá sa naňho.",
+          "why": "Jasne pomenúva postavu, predmet, miesto aj náladu a pridáva podrobnosti.",
+          "next": "Presne tak! Dievčatko drží balón a vyzerá veselo. Čo myslíš, čo s ním bude robiť?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Dievčatko s červeným balónom. Je v parku.",
+          "why": "Pomenúva základné prvky (postava, predmet, miesto) jasne, ale stručne.",
+          "next": "Áno, dievčatko s balónom v parku. A pozri sa dievčatku na tvár. Čo si na nej všimneš?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Je tam dievčatko a balón. Je červený.",
+          "why": "Pomenúva postavu a predmet, ale podrobností je málo a chýba miesto.",
+          "next": "Dobre, červený balón. A kde je to dievčatko? Čo je okolo neho?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Dievčatko sa hrá. Má balón.",
+          "why": "Zachytáva činnosť aj predmet, o okolnostiach však hovorí nejasne.",
+          "next": "Hrá sa. A aký je ten balón? Drží ho pevne?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Je tam balón.",
+          "why": "Veľmi stručná odpoveď: pomenúva len predmet, chýba postava, miesto aj dianie.",
+          "next": "Áno, je. A kto ho má? Kde sú?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Dievčatko je vonku a má niečo červené.",
+          "why": "Miesto a predmet naznačuje len neurčito; balón nepomenúva a nehovorí, čo s ním dievčatko robí.",
+          "next": "Presne, je vonku. To červené je balón. Čo s ním robí?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Teraz sa pozri na druhý obrázok. Čo sa stalo s balónom? Ako to vieš?",
+      "purpose": "Z detailov na obrázku odvodiť zmenu a jej príčiny a následky; rozvíjať pozorovanie a usudzovanie",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Balón odletel! Je už vysoko na oblohe. Dievčatko ho pustilo, alebo sa mu šnúrka vyšmykla, a teraz naň nedočiahne.",
+          "why": "Opisuje zmenu, odvodzuje jej príčinu a podrobne vysvetľuje následok.",
+          "next": "Výborne, šnúrka sa vyšmykla a balón odletel! Ako sa asi cíti dievčatko, keď to vidí?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Balón letí hore do vzduchu. Dievčatko má prázdnu ruku.",
+          "why": "Jasne si všíma hlavnú zmenu a opiera sa o to, čo je na obrázku vidieť.",
+          "next": "Presne tak, ruku má prázdnu a balón stúpa. A čo ti prezrádza tvár dievčatka?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Balón ušiel. Ide hore.",
+          "why": "Zmenu pozoruje správne, ale nevysvetľuje, ako alebo prečo sa to stalo.",
+          "next": "Dobre, ide hore. A prečo ide hore a nie dole?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Balón je teraz na oblohe.",
+          "why": "Všíma si zmenu miesta, ale nevysvetľuje príčinu a neodhaduje, ako sa dievčatko cíti.",
+          "next": "To je pravda. Tak čo sa asi stalo? Malo ešte dievčatko šnúrku v ruke?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Je to iné. Balón je väčší.",
+          "why": "Všíma si rozdiel, ale zle vyhodnotí pohyb: balón sa vzďaľuje, preto vyzerá menší.",
+          "next": "Máš pravdu, niečo je tam iné. Pozri sa pozorne: je balón teraz bližšie, alebo ďalej?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Balón sa pohol.",
+          "why": "Veľmi stručné pozorovanie; nenaznačuje, že dieťa chápe príčinu ani následok.",
+          "next": "Pohol sa. A kam sa dostal? Porovnaj, kde je teraz a kde bol na prvom obrázku."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Na treťom obrázku sa dievčatko rozbehne. Prečo podľa teba beží? Čo sa snaží urobiť?",
+      "purpose": "Odvodiť motiváciu a cieľ; prepojiť konanie postavy s predchádzajúcimi udalosťami",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Beží, lebo chce chytiť balón. Odlieta preč a chce ho mať späť.",
+          "why": "Jasne odvodzuje motiváciu a cieľ a vysvetľuje ich príčinou.",
+          "next": "Áno! Naozaj chce balón späť. A pozri, beží ešte niekto. Kto to podľa teba je?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Naháňa balón. Chce ho chytiť, kým celkom neodletí.",
+          "why": "Pomenúva cieľ aj dôvod a rozumie logike príbehu.",
+          "next": "Presne, naháňa ho. Ale je od neho ďaleko. Myslíš, že ho dokáže chytiť bez pomoci?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Beží za ním, lebo ho chce.",
+          "why": "Cieľ určuje správne, ale stroho a bez zmienky o tom, že dievčatko balón stratilo.",
+          "next": "Naozaj ho chce. A čo sa stalo na predošlom obrázku?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Beží. Balón je ďaleko.",
+          "why": "Všíma si činnosť aj vzdialenosť, ale cieľ nepomenúva.",
+          "next": "Beží. A čo chce s balónom urobiť?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Hrá sa na naháňačku a beží rýchlo.",
+          "why": "Motiváciu chápe ako hru, nie ako snahu vyriešiť problém; uniká mu, že dievčatko balón stratilo.",
+          "next": "Hmm, hrá sa, alebo sa na predošlom obrázku stalo niečo zlé?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Dievčatko sa hýbe.",
+          "why": "Všíma si činnosť, ale nenaznačuje, že rozumie dôvodu ani cieľu.",
+          "next": "Hýbe sa. Ale prečo? Čo sa stalo s balónom?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Na štvrtom obrázku sa pán načahuje a snaží sa balón chytiť. Dievčatko sa pozerá. Čo myslíš, čo sa stane potom?",
+      "purpose": "Predvídať výsledok na základe logiky príbehu; spojiť ho s vlastnou skúsenosťou s pomáhaním alebo s prijatím pomoci",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Pán ho chytí! Skáče fakt vysoko a balón je už úplne pri ňom. Potom ho dá dievčatku a to bude mať radosť.",
+          "why": "Predvída jasné vyriešenie a chápe pozitívny dôsledok pre obe postavy.",
+          "next": "Aj ja si to myslím! To by dievčatko potešilo. Pomohol ti už niekedy niekto, keď sa ti niečo stratilo?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Chytí balón a dá jej ho.",
+          "why": "Predvída výsledok a odvodzuje úmysel vrátiť predmet.",
+          "next": "Chytí. A čo urobí dievčatko potom?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Možno ho chytí. Alebo odletí ešte ďalej.",
+          "why": "Pripúšťa, že sa to môže podariť, ale nerozhodne sa pre jednu možnosť a nezdôvodní ju.",
+          "next": "Možno. Ale pozri, ako blízko má ruku pri balóne. Myslíš, že ho chytí?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Balón sa chytí.",
+          "why": "Uvádza pravdepodobný výsledok, ale neosobne: nehovorí, kto balón chytí, ani čo bude potom.",
+          "next": "Chytí sa. A kto ho chytí? A čo bude potom?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Balón vyletí strašne vysoko a nechytia ho.",
+          "why": "Predpovedá zlý koniec, hoci obrázok ukazuje, že balón je na dosah.",
+          "next": "Mohol by odletieť vyššie. Ale pozri sa na pánovu ruku. Ako ďaleko je od nej balón?"
+        },
+        {
+          "tier": "needs",
+          "quote": "S balónom sa niečo stane.",
+          "why": "Predpoveď je veľmi nejasná, bez úvahy o výsledku alebo dôsledkoch.",
+          "next": "Niečo sa stane. Bude to dobré, alebo smutné? Pozri sa, či pán na balón dosiahne."
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Sme pri poslednom obrázku. Povedz mi, čo urobil pán a ako sa teraz cíti dievčatko.",
+      "purpose": "Zhrnúť kľúčový čin a odvodiť citový záver príbehu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Pán chytil červený balón! A dievčatko je teraz veľmi šťastné, lebo jej ho vrátil. Usmieva sa a naťahuje sa po ňom.",
+          "why": "Presne uvádza kľúčový čin a spája ho s pocitmi dievčatka, pričom sa opiera o obrázok.",
+          "next": "Je šťastné! A pán mu pomohol. Prečo to podľa teba urobil?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Chytil balón a dáva ho dievčatku. Teší sa.",
+          "why": "Presne a stručne zachytáva vyriešenie príbehu aj pocity dievčatka.",
+          "next": "Áno, teší sa. A vieš, z čoho má takú radosť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Pán chytil balón. Dievčatko je teraz šťastné.",
+          "why": "Pomenúva čin aj pocit, ale chýbajú podrobnosti a súvislosť medzi nimi.",
+          "next": "Je šťastné. A prečo je šťastné?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Balón je chytený. Dievčatko sa usmieva.",
+          "why": "Všíma si čin aj výsledok, ale nehovorí, kto balón chytil a prečo sa dievčatko usmieva.",
+          "next": "Kto ho chytil? A prečo sa dievčatko usmieva?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Balón je v parku a všetci sa hrajú.",
+          "why": "Uniká mu, že sa balón vrátil k dievčatku; scénu chápe ako bežnú hru, nie ako záchranu a šťastný koniec.",
+          "next": "A keby balón zostal stratený? Usmievalo by sa dievčatko aj vtedy?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Balón tam je a dievčatko tam je.",
+          "why": "Len konštatuje, čo je na obrázku; nevidno, že by chápalo, čo sa stalo a prečo sa dievčatko tak cíti.",
+          "next": "Sú tam obaja. Pozri sa na tvár dievčatka a na pánovu ruku. Čo pán s balónom robí?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Od začiatku do konca mi porozprávaj celý príbeh. Aký bol problém a ako sa vyriešil?",
+      "purpose": "Upevniť dejový oblúk; zhrnúť gramatiku príbehu (prostredie → problém → riešenie)",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Dievčatko malo v parku červený balón a bolo veselé. Ale potom mu balón odletel a nedokázalo ho chytiť. Bežalo za ním, ale bol moc vysoko. Jeden milý pán pribehol, vyskočil a balón chytil. Potom ho vrátil dievčatku a to bolo zasa šťastné.",
+          "why": "Prerozpráva celý dejový oblúk s jasným problémom, pokusmi aj riešením; ukazuje, že rozumie pocitom postáv.",
+          "next": "Celý príbeh máš úplne presne, od začiatku až do konca! Čo myslíš, prečo chcel ten pán dievčatku pomôcť?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Dievčatku v parku odletel balón. Snažilo sa ho chytiť, ale nedokázalo to. Pán ho chytil a vrátil mu ho. Koniec.",
+          "why": "Zhŕňa hlavné udalosti (strata, pokus, záchrana) v jasnom poradí.",
+          "next": "Áno! A ako sa dievčatko cítilo na začiatku a ako na konci?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Dievčatko stratilo balón. Potom ho pán chytil a dal mu ho.",
+          "why": "Uvádza problém aj riešenie, ale vynecháva pokusy dievčatka a pocity na začiatku a na konci.",
+          "next": "Správne. A čo urobilo dievčatko skôr, než pán balón chytil?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Balón odletel hore a dievčatko bolo smutné. Potom ho niekto chytil.",
+          "why": "Zachytáva zmenu nálady a záchranu, ale chýba príčinná súvislosť a to, čo dievčatko robilo.",
+          "next": "Bolo smutné. A čo sa stalo, že už smutné nebolo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Dievčatko, pán a balón sú v parku a všetci sú veselí.",
+          "why": "Opisuje len koncový stav; nevníma poradie udalostí ani problém, ktorým sa príbeh začal.",
+          "next": "Na konci sú veselí. Ale čo sa stalo predtým? O čom je ten príbeh?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Je tam červený balón, dievčatko a pán.",
+          "why": "Vymenúva postavy a predmety, ale nevidno, že by chápalo poradie udalostí či ich príčiny.",
+          "next": "Sú tam. A čo sa stalo s balónom? Malo ho dievčatko celý čas pri sebe?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "To bol krásny príbeh! Rozprávanie ti išlo od začiatku až do konca. Dievčatko malo problém: odletel mu balón. Ale milý cudzí pán to zbadal a pomohol mu. A práve to robí ľudí šťastnými: keď im niekto pomôže a vráti im niečo, čo stratili. Pomohol ti už niekedy niekto tak, ako ten pán pomohol dievčatku? A pomohol si niekedy ty niekomu?",
+  "research": "Cvičenie uplatňuje gramatiku príbehu: dieťa vediete cez prostredie (otázka 1), stupňovanie deja a príčinné súvislosti (otázky 2 až 4) až k vyriešeniu (otázky 5 a 6), čím kopíruje klasický dejový oblúk. Každá otázka sleduje dialogický cyklus PEER: dieťa vyzvete (Prompt) otvorenou otázkou, ktorá ho pozýva rozprávať, jeho odpoveď zhodnotíte (Evaluate) tak, že potvrdíte, čo je správne, a naznačíte, čo chýba, rozšírite ju (Expand) bohatšou rečou alebo doplňujúcou otázkou a nakoniec jeho najlepšiu formuláciu zopakujete (Repeat), aby sa upevnila. Postup od konkrétneho pozorovania (otázky čo/prečo) cez usudzovanie (otvorené otázky) až po zhrnutie (záverečná otvorená otázka) rozvíja metakognitívne uvedomenie toho, ako príbehy fungujú.",
+  "stimulusKind": "pictures",
+  "pictures": [
+    {
+      "src": "/illustrations/cv/ex06-1.svg",
+      "alt": "Dievčatko stojí v parku, usmieva sa a drží šnúrku červeného balóna."
+    },
+    {
+      "src": "/illustrations/cv/ex06-2.svg",
+      "alt": "Balón odlieta do neba, dievčatko za ním prekvapene naťahuje prázdnu ruku."
+    },
+    {
+      "src": "/illustrations/cv/ex06-3.svg",
+      "alt": "Dievčatko beží za balónom a z druhej strany parku beží aj pán v žltom tričku."
+    },
+    {
+      "src": "/illustrations/cv/ex06-4.svg",
+      "alt": "Pán v žltom tričku vyskakuje a načahuje sa za balónom, dievčatko beží k nemu."
+    },
+    {
+      "src": "/illustrations/cv/ex06-5.svg",
+      "alt": "Pán drží chytený balón a podáva ho šťastnému dievčatku, ľudia v pozadí tlieskajú a mávajú."
+    }
+  ]
+}

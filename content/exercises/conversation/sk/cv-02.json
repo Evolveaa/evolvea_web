@@ -1,0 +1,288 @@
+{
+  "slug": "cv-02",
+  "n": 2,
+  "lang": "sk",
+  "area": "logic",
+  "title": "Záhada zmiznutých keksíkov",
+  "format": "Logická hádanka (detektívka)",
+  "ageMin": 8,
+  "ageMax": 10,
+  "time": "15–20 min",
+  "frameworks": [
+    "Metakognitívne reflexívne otázky",
+    "Dialogické čítanie (CROWD/PEER)"
+  ],
+  "skills": [
+    "Uvažovanie podložené dôkazmi",
+    "Logika vylučovania",
+    "Posúdenie istoty",
+    "Vysvetlenie vlastného postupu uvažovania"
+  ],
+  "materials": "Nič netreba, stopy aj podozrivých máte na obrazovke. Voliteľne malé rekvizity (omrvinky z keksíka, papierová stopa labky, lístok s odkazom).",
+  "setup": "Spolu vyriešime jednu záhadu. Niekto zobral keksíky z kuchynskej linky a my máme stopy. Pozrime sa na dôkazy a zistime, kto to bol.",
+  "stimulusLabel": "Hádanka",
+  "stimulus": "Záhada: Kto zobral keksíky?\n\nDnes ráno mama upiekla dvanásť keksíkov s kúskami čokolády a nechala ich na kuchynskej linke. Do obeda bol tanier prázdny. Doma boli traja členovia rodiny: ocko, tvoja sestra Maja a váš pes Bruno.\n\nStopy:\n1. Na kuchynskom stole sú omrvinky a čokoládové šmuhy.\n2. Na bielej kuchynskej stoličke je malá stopa zablatenej labky.\n3. Pri prázdnom tanieri leží lístok: „Prepáčte, hlad ma premohol.“\n4. Ocko bol celý čas v záhrade. Mama ho tam videla.\n5. Maja má čokoládu na rukách a hovorí, že si robila desiatu.\n6. Bruno má zablatené labky, lebo sa tesne pred obedom hral vonku.\n\nPodozriví:\n- Ocko: vonku v záhrade (svedkom je mama).\n- Maja: v dome, má čokoládu na rukách.\n- Bruno: v dome, má zablatené labky.",
+  "questions": [
+    {
+      "type": "wh",
+      "text": "Pozri sa na stopy. Podľa čoho vieme, že pri stole niekto bol – alebo aspoň niečia labka?",
+      "purpose": "Všimnúť si konkrétne dôkazy a začať logicky uvažovať",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Tá stopa od blata na stoličke a omrvinky na stole. To znamená, že kto zjedol keksíky, sedel tam a narobil neporiadok.",
+          "why": "Dieťa spája viac stôp a vyvodzuje z nich, kde sa keksíky jedli a čo sa tam dialo. Ukazuje tým logické prepájanie.",
+          "next": "Presne tak. Stopy nám prezrádzajú, kde sa keksíky jedli."
+        },
+        {
+          "tier": "strong",
+          "quote": "Omrvinky na stole ukazujú, že keksíky sa jedli tam, a je tam aj zablatená labka.",
+          "why": "Dieťa uvádza dva dôkazy a spája ich s tou istou udalosťou, hoci menej podrobne.",
+          "next": "Dobre, máš obe stopy: omrvinky aj stopu labky."
+        },
+        {
+          "tier": "partial",
+          "quote": "Je tam stopa labky a omrvinky.",
+          "why": "Dieťa vymenúva stopy, ale zatiaľ nevysvetľuje, prečo sú dôležité spolu.",
+          "next": "Áno. A čo nám tie stopy prezrádzajú o tom, kde sa keksíky jedli?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Zablatená labka.",
+          "why": "Dieťa uvádza jednu stopu a vynecháva omrvinky, ktoré tiež patria k dôkazom.",
+          "next": "Správne, stopa labky je jedna stopa. A na stole je ešte ďalšia. Aká?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Bruno má zablatené labky.",
+          "why": "Dieťa hovorí o vlastnosti podozrivého namiesto toho, aby skúmalo dôkazy na mieste činu.",
+          "next": "Bruno má zablatené labky, to je pravda. Teraz sa pozri na stopy. Akú stopu od blata sme našli v kuchyni?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem… niekto ich zjedol?",
+          "why": "Dieťa robí rozumný všeobecný záver, ale zatiaľ sa nezaoberá konkrétnymi dôkazmi.",
+          "next": "To je pravda, niekto ich zjedol. Pozrime sa, čo po sebe nechal. Vidíš omrvinky alebo stopu labky?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Mohol keksíky zobrať ocko? Čo nám o tom prezrádza to, čo videla mama?",
+      "purpose": "Použiť alibi ako dôvod na vylúčenie podozrivého",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Nie, lebo mama videla ocka celý čas v záhrade. Nemohol jesť keksíky v kuchyni, keď bol vonku.",
+          "why": "Dieťa logicky využíva alibi na vylúčenie podozrivého a jasne vysvetľuje príčinu.",
+          "next": "Výborne. Mama ho celý čas videla v záhrade, takže ocko nemohol byť pri stole, kde sú omrvinky."
+        },
+        {
+          "tier": "strong",
+          "quote": "Nie, ocko bol v záhrade, takže ich nezobral.",
+          "why": "Dieťa správne vylúči ocka a uvedie ako dôvod, kde bol, hoci stručnejšie.",
+          "next": "Áno, to je pevný dôkaz, že to ocko nebol."
+        },
+        {
+          "tier": "partial",
+          "quote": "Nie, lebo bol vonku.",
+          "why": "Dieťa vyvodí správny záver, ale nevysvetlí, prečo ho pobyt vonku vylučuje.",
+          "next": "Dobre, bol vonku. Mohol byť zároveň pri stole a jesť keksíky?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Mama ho videla v záhrade.",
+          "why": "Dieťa pomenuje stopu, ale zatiaľ z nej nevyvodí záver, že ocka vylučuje.",
+          "next": "Presne, mama ho tam videla. Čo nám to hovorí o tom, či mohol ocko zjesť keksíky?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Možno ich zobral, keď sa mama nepozerala?",
+          "why": "Dieťa si zatiaľ neuvedomilo, čo znamenajú slová „celý čas“ v tom, čo mama videla. Alibi preň ešte nie je nepriestrelné.",
+          "next": "Prečítam to ešte raz: mama ho videla v záhrade celý čas. Takže nebola ani chvíľka, keď by sa mohol vkradnúť do kuchyne, však?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Myslím, že to možno bol ocko.",
+          "why": "Dieťa zatiaľ nepoužíva alibi ako nástroj na vylučovanie podozrivých.",
+          "next": "Skúsme to overiť: ak mama celý čas videla ocka v záhrade, kde teda bol? Mohol byť v tej istej chvíli v kuchyni?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Teraz sa zamysli nad Majou a Brunom. Čo vieme o každom z nich, čo ho spája so stopami?",
+      "purpose": "Priradiť vlastnosti podozrivých k dôkazom na mieste činu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Maja má čokoládu na rukách, a to sa hodí k čokoládovým šmuhám na stole. A Bruno má zablatené labky, takže mohol nechať tú stopu na stoličke.",
+          "why": "Dieťa priraďuje každému podozrivému dôkaz, ktorý mohol zanechať. Ukazuje jasné logické spájanie.",
+          "next": "Výborne, ku každému podozrivému máš stopu. Takže obaja mohli na mieste činu zanechať dôkazy."
+        },
+        {
+          "tier": "strong",
+          "quote": "Maja má čokoládu na rukách a Bruno zablatené labky, a to sa hodí k tým stopám.",
+          "why": "Dieťa správne spája oboch podozrivých s príslušnými stopami, len to vyjadruje stručnejšie.",
+          "next": "Správne. Obaja majú niečo, čo sa k stopám hodí."
+        },
+        {
+          "tier": "partial",
+          "quote": "Maja má čokoládu a Bruno zablatené labky.",
+          "why": "Dieťa vymenúva vlastnosti podozrivých, ale zatiaľ ich výslovne nespája s dôkazmi na stole.",
+          "next": "Dobre. A čo mohli ich ruky alebo labky zanechať pri stole?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bruno má zablatené labky.",
+          "why": "Dieťa uvádza vlastnosť jedného podozrivého, ale nespomenie Maju ani neporovnáva dôkazy.",
+          "next": "Áno, Bruno má zablatené labky. A čo Maja? Čo má na rukách?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mohli to urobiť obaja?",
+          "why": "Dieťa vníma oboch ako podozrivých, ale zatiaľ nevie povedať, aký konkrétny dôkaz každého spája s miestom činu.",
+          "next": "Možno. Pozrime sa: aké stopy sme našli pri stole? A kto mohol také stopy zanechať?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Zjedol ich Bruno?",
+          "why": "Dieťa len háda a zatiaľ nehľadá súvislosť medzi vlastnosťami podozrivých a dôkazmi na mieste činu.",
+          "next": "Zamyslime sa: Bruno má zablatené labky. Mohli zablatené labky nechať tú stopu, ktorú sme našli? A čo tie čokoládové šmuhy?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Teraz príde niečo zložitejšie: Maja má na rukách čokoládu a Bruno zablatené labky. Znamená to, že keksíky zobrali obaja? Na čo sa ešte musíme pozrieť?",
+      "purpose": "Pochopiť, že jedna stopa nestačí, a spojiť viac dôkazov dokopy",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Nie, nemusí to tak byť. Maja má čokoládu z desiatej, sama to povedala. Ale lístok napísal ten, kto zobral keksíky. Napísala ho Maja? A Bruno ho napísať nemohol, psy nevedia písať.",
+          "why": "Dieťa používa viac stôp (Majino vysvetlenie, lístok a to, že pes nevie písať) a podľa nich rozlišuje medzi podozrivými.",
+          "next": "Skvelé. Lístok mohol napísať len človek a Majina čokoláda môže byť z jej vlastnej desiatej, nie z keksíkov."
+        },
+        {
+          "tier": "strong",
+          "quote": "Na lístku je napísané „prepáčte, hlad ma premohol“. Bruno nevie písať, takže to musel byť niekto, kto vie držať pero. Maja by to napísať vedela, Bruno nie.",
+          "why": "Dieťa používa lístok ako rozhodujúcu stopu a logicky uvažuje o tom, čo kto dokáže. Mohlo by ešte spomenúť, že Maja si robila desiatu.",
+          "next": "Presne tak. Lístok zužuje okruh podozrivých, lebo písať vedia len ľudia."
+        },
+        {
+          "tier": "partial",
+          "quote": "Musíme sa pozrieť na lístok, lebo je na ňom napísané „prepáčte, hlad ma premohol“.",
+          "why": "Dieťa vníma lístok ako dôležitý, ale zatiaľ nevysvetľuje, prečo vylučuje Bruna alebo ukazuje na niekoho iného.",
+          "next": "Dobrý postreh, lístok je dôležitá stopa. A kto ho mohol napísať?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Možno to urobili spolu?",
+          "why": "Dieťa vníma nejasnosť, ale zatiaľ nepoužilo lístok ani Majino vysvetlenie, aby ju vyriešilo.",
+          "next": "Zaujímavý nápad. Pozrime sa ešte raz na lístok. Kto z nich naozaj vie napísať slová na papier?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Bol to Bruno, lebo má zablatené labky.",
+          "why": "Dieťa sa sústredí na jednu stopu (zablatené labky) a prehliada lístok, ktorý hovorí proti tomu, že by páchateľom bol pes.",
+          "next": "Bruno má zablatené labky, to je pravda. Ale je tu lístok, na ktorom je napísané „prepáčte, hlad ma premohol“. Vie Bruno písať?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Maja má čokoládu a Bruno blato, takže ich zobrali obaja?",
+          "why": "Dieťa si zatiaľ neuvedomuje, že čokoláda na Majiných rukách môže byť z desiatej, nielen z keksíkov.",
+          "next": "Maja povedala, že čokoládu má zo svojej desiatej. Pozrime sa radšej na stopu, ktorú mohol zanechať len človek: lístok s písmom. Kto ho napísal?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Teraz dajme všetky stopy dokopy: lístok, stopu labky, omrvinky a to, čo vieme o Maji a Brunovi. Kto podľa teba zobral keksíky a prečo?",
+      "purpose": "Spojiť všetky dôkazy do zdôvodneného záveru",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Myslím, že keksíky zobrala Maja, lebo na lístku je napísané „prepáčte, hlad ma premohol“ a to môže napísať len človek. Bruno má zablatené labky, ale lístok napísať nevie. A Maja mala čokoládu na rukách, čo mohlo byť z keksíkov.",
+          "why": "Dieťa spája lístok, to, čo dokáže len človek, a stopy po keksíkoch a skladá z nich súdržné zdôvodnenie.",
+          "next": "Výborné uvažovanie. Všetky stopy ti zapadli do jedného jasného príbehu."
+        },
+        {
+          "tier": "strong",
+          "quote": "Bola to Maja, lebo ona napísala lístok. Psy nevedia písať, takže aj keď má Bruno zablatené labky, lístok nenapísal.",
+          "why": "Dieťa používa lístok ako rozhodujúcu stopu a správne uvažuje, že Bruno je vylúčený.",
+          "next": "Silná logika. Lístok je kľúčová stopa a ukazuje na Maju."
+        },
+        {
+          "tier": "partial",
+          "quote": "Bola to Maja, lebo má čokoládu a nechala lístok.",
+          "why": "Dieťa určí páchateľa a uvedie dve stopy, ale nevysvetlí, prečo je Bruno vylúčený.",
+          "next": "Dobre, tvoj tip je Maja. A prečo nemohol ten lístok napísať Bruno?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Myslím, že to bola Maja.",
+          "why": "Dieťa dospeje k správnej odpovedi, ale zatiaľ ju nezdôvodní.",
+          "next": "Myslíš, že to bola Maja? Povedz mi prečo. Ktorá stopa ťa presvedčila, že to nebol Bruno?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Bol to Bruno, lebo má zablatené labky a nechal na stoličke stopu.",
+          "why": "Dieťa našlo skutočný dôkaz, ale prehliadlo rozhodujúcu stopu: pes nevie napísať lístok.",
+          "next": "Bruno tam naozaj nechal stopu labky, to je dobrý postreh. Ale tu je háčik: Bruno nevie písať. Mohol napísať ten lístok?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Myslím, že to urobili obaja.",
+          "why": "Dieťa zatiaľ nepoužilo lístok a to, kto vie písať, aby vylúčilo Bruna a vybralo jedného páchateľa.",
+          "next": "Možno si obaja nejaký keksík dali. Ale kto zobral keksíky z taniera a nechal tam ten lístok? Kto vie písať?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Nakoľko je podľa teba isté, že keksíky zobrala Maja? Nie celkom isté, dosť isté, alebo úplne isté? Prečo si to myslíš?",
+      "purpose": "Rozvíjať metakognitívne posudzovanie istoty a uvedomovanie si, aké silné je vlastné uvažovanie",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Úplne isté, lebo lístok je najdôležitejšia stopa. Je na ňom niečo napísané a písať vie len človek. Bruno to nevie, takže to musela byť Maja.",
+          "why": "Dieťa výslovne vyjadrí, nakoľko si je isté, a uvedie silný logický dôvod spojený s rozhodujúcou stopou.",
+          "next": "To je dobré uvažovanie. Máš stopu, ktorá celú vec rozhoduje."
+        },
+        {
+          "tier": "strong",
+          "quote": "Dosť isté, lebo Maja má čokoládu na rukách a niekto napísal lístok. Psy lístky nepíšu.",
+          "why": "Dieťa vyjadrí primeranú mieru istoty a zdôvodní ju súvisiacimi stopami, hoci menej dôrazne.",
+          "next": "Presvedčivé zdôvodnenie. Máš pravdu, lístok ukazuje na človeka, nie na zviera."
+        },
+        {
+          "tier": "partial",
+          "quote": "Dosť isté kvôli lístku.",
+          "why": "Dieťa vyjadrí mieru istoty a pomenuje kľúčovú stopu, ale nevysvetlí, prečo je lístok dôležitý.",
+          "next": "Lístok je dôležitý. Čo na tom lístku ti hovorí, že to bola Maja, a nie Bruno?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nie celkom isté. Možno Bruno? Neviem.",
+          "why": "Dieťa vyjadrí neistotu, ale zatiaľ si nedalo dôkazy dokopy natoľko, aby si bolo istejšie.",
+          "next": "Vráťme sa k tomu: vie Bruno držať pero a napísať „prepáčte, hlad ma premohol“? A vie to Maja?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Úplne isté, lebo keksíky zjedol Bruno.",
+          "why": "Dieťa vyjadrí vysokú istotu, ale dospelo k nesprávnemu záveru. Jeho uvažovanie zatiaľ nie je podložené.",
+          "next": "Znie to veľmi presvedčene. Ale spýtam sa: mohol Bruno napísať ten lístok so slovami?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Myslím, že sa to nedá vedieť naisto.",
+          "why": "Dieťa vyjadrí neistotu, ale zatiaľ sa dôkazmi nezaoberalo natoľko, aby videlo, že lístok rozhoduje.",
+          "next": "Zdá sa ti to neisté, však? Ale máme jednu stopu, ktorú mohol zanechať len človek. Kto vie písať, pes, alebo človek?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Dnes sme spolu odviedli poriadnu detektívnu prácu. Mali sme samostatné stopy – stopu zablatenej labky, omrvinky a lístok – a keď sme ich dali dokopy, dospeli sme k jedinej odpovedi: bola to Maja. Všimli sme si, že niektoré dôkazy, napríklad lístok, sú najsilnejšie, lebo ich mohol zanechať len človek. Presne takto uvažujú skutoční vyšetrovatelia. Keď nabudúce narazíš na hádanku, môžeš postupovať rovnako: zozbieraj stopy, zamysli sa, čo kto mohol a čo nemohol urobiť, a skladaj svoje riešenie kúsok po kúsku.",
+  "research": "Cvičenie využíva dialogické čítanie (CROWD) v šiestich otázkach, ktoré sa posúvajú od vybavenia dôkazov (otázky čo a prečo) cez otvorené uvažovanie až po záverečnú reflexiu. Každá otázka ponúka modelovú reakciu rodiča, ktorá zodpovedá fáze rozšírenia (Expand) v metóde PEER: pomenuje krok v uvažovaní, zvýrazní logiku alebo dieťa postupne podporí tak, aby sa vrátilo do zóny najbližšieho vývinu. Metakognitívna reflexia (otázka 6) výslovne žiada dieťa, aby posúdilo svoju istotu a vysvetlilo, prečo je niektorá stopa silná. Učí ho tak uvedomovať si kvalitu vlastného uvažovania, čo je jadrom metakognitívneho vývinu u 8- až 10-ročných detí.",
+  "stimulusKind": "read"
+}

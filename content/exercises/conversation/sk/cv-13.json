@@ -1,0 +1,358 @@
+{
+  "slug": "cv-13",
+  "n": 13,
+  "lang": "sk",
+  "area": "logic",
+  "title": "Sušienky, ktoré sa nepodarili",
+  "format": "Hádanka: postupnosť a predpoveď",
+  "ageMin": 7,
+  "ageMax": 9,
+  "time": "10–15 min",
+  "frameworks": [
+    "Gramatika príbehu",
+    "Metakognitívne reflexívne otázky"
+  ],
+  "skills": [
+    "Určovanie postupnosti a uvažovanie o príčinách a následkoch",
+    "Hľadanie chyby a jej oprava",
+    "Predvídanie",
+    "Metakognitívna reflexia",
+    "Slovná zásoba: suroviny a pečenie"
+  ],
+  "materials": "Nič netreba, šesť obrázkov s receptom na sušienky máte na obrazovke.",
+  "setup": "Dnes sa pozrieme, ako niekto piekol sušienky podľa receptu. Lenže niečo sa pokazilo! Budeš detektív: nájdi chybu a potom mi povedz, čo sa podľa teba stane, ak sušienky upečieme takto.",
+  "stimulusLabel": "Obrázkový príbeh",
+  "stimulus": "Opis obrázkov – Recept na sušienky (6 obrázkov)\n\nObrázok 1: Kuchynská linka. Dieťa v zástere stojí pri mise. Vedľa misy je vrecko múky, biela škatuľka s veľkým, dobre čitateľným nápisom SOĽ, vajíčka v obale a kocka masla.\n\nObrázok 2: Dieťa rozbíja vajíčko do misy. Do misy sa sype múka. Škatuľka so soľou stojí na linke, je otvorená a dobre ju vidno.\n\nObrázok 3: Dieťa naberá lyžicou biele zrnká zo škatuľky s nápisom SOĽ a sype ich do misy. Za škatuľkou stojí dóza s cukrom, z ktorej si dieťa nevzalo. Nápis SOĽ je jasne čitateľný.\n\nObrázok 4: Dieťa usilovne mieša cesto. Cesto v mise je bledé a hrudkovité.\n\nObrázok 5: Dieťa dáva lyžicou kôpky cesta na plech a vkladá ho do rúry. Na rúre je nastavená minútka.\n\nObrázok 6: Dvierka rúry sa otvárajú. Na plechu sú zlatisté sušienky, ale zvláštne sa lesknú a dieťa sa tvári zmätene alebo prekvapene.\n\nObrázky ukazujú pečenie s úmyselnou chybou (soľ namiesto cukru), ktorá vedie k nečakanému, nejedlému výsledku. Dieťa má chybu nájsť a predpovedať, čo z nej bude.",
+  "questions": [
+    {
+      "type": "recall",
+      "text": "Pozri sa postupne na všetky obrázky. Vieš mi povedať, čo sa dieťa snaží pripraviť?",
+      "purpose": "Ujasňuje, čo je cieľom receptu, a uvádza do deja",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Sušienky! Dieťa pečie sušienky.",
+          "why": "Jasne pomenovalo, čo sa pripravuje, aj samotnú činnosť, pečenie.",
+          "next": "Áno! A pozri sa, aké suroviny používa. Čo si všimneš na surovinách na prvom obrázku?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Sušienky.",
+          "why": "Správna odpoveď, stručná a jasná, ale bez rozvedenia.",
+          "next": "Presne tak. Teraz sa pozrime na suroviny. Čo vidíš na linke?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Niečo robí v mise. Nejaký recept.",
+          "why": "Rozumie, že ide o prípravu jedla, ale zatiaľ nepovedalo, čo presne vzniká.",
+          "next": "Dobrý postreh, niečo pripravuje! Vidíš, čo sa na konci dáva do rúry? Ako sa tomu hovorí?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, pečie. Niečo pečie.",
+          "why": "Pomenovalo činnosť (pečenie), ale nie to, čo sa pečie.",
+          "next": "Áno, niečo pečie. Pozri sa na obrázok 6. Čo vyberá z rúry?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Jedlo.",
+          "why": "Príliš všeobecná odpoveď. Nepovedalo, čo sa pripravuje, a nevidno, že sleduje obrázky.",
+          "next": "Áno, je to jedlo! Poď, pomôžem ti. Na samom konci dieťa otvorí rúru a vyberie… čo myslíš? Pozri sa, aký tvar majú tie veci na plechu."
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, čo robí.",
+          "why": "Zatiaľ nesleduje obrázky ani príbeh.",
+          "next": "To nevadí, začnime prvým obrázkom. Čo tam dieťa robí? Hrá sa, stavia niečo, alebo varí?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Teraz sa pozri veľmi pozorne na obrázky 3 a 4. Dieťa dáva do misy niečo z jednej z nádob na linke. Vidíš, ktorú škatuľku alebo dózu používa?",
+      "purpose": "Rozvíja pozornosť k detailom a pripravuje na hľadanie chyby",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Používa škatuľku so soľou! Je na nej napísané SOĽ a to biele sype do misy.",
+          "why": "Určilo škatuľku podľa nápisu a presne opísalo, čo dieťa robí.",
+          "next": "Výborne! Prečítal si nápis. A pamätáš si, čo dávame do cesta na sušienky? Zvyčajne soľ, alebo cukor?"
+        },
+        {
+          "tier": "strong",
+          "quote": "To je soľ. Na škatuľke je napísané SOĽ.",
+          "why": "Správne určilo škatuľku podľa nápisu, odpoveď je jasná a priama.",
+          "next": "Áno, dobrý postreh! A patrí soľ do sušienok?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Berie z tej bielej škatuľky.",
+          "why": "Ukázalo na správnu nádobu, ale nepomenovalo ju podľa nápisu.",
+          "next": "Dobre, vidíš bielu škatuľku. Vieš prečítať, čo je na nej napísané? Pozri sa zblízka."
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, myslím, že je to cukor.",
+          "why": "Tipuje surovinu, ktorú by čakalo, ale nesprávne určilo tú, ktorá je na obrázku.",
+          "next": "Pozrime sa spolu na nápis na škatuľke. Akým písmenom sa začína? C ako cukor, alebo S ako soľ?"
+        },
+        {
+          "tier": "needs",
+          "quote": "To biele z linky.",
+          "why": "Nejasne určilo zdroj a nevšíma si nápis ani rozdiel medzi soľou a cukrom.",
+          "next": "Rozumiem, pozeráš sa na tie biele zrnká. Vidíš slovo napísané na škatuľke? Pomôžem ti: prvé písmeno je S. Je tam napísané SOĽ, alebo CUKOR?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nie som si istý. Je v tom nejaký rozdiel?",
+          "why": "Zapája sa len minimálne a rozdiel medzi surovinami ešte nerozlišuje.",
+          "next": "Dobrá otázka! Medzi soľou a cukrom je veľký rozdiel. Soľ dáva jedlu slanú chuť, cukor sladkú. Pozri sa na obrázok. Ktorú z nich si podľa teba dieťa vzalo?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Prečo je podľa teba problém, keď do sušienok dáme soľ namiesto cukru?",
+      "purpose": "Podporuje príčinné uvažovanie a chápanie, na čo ktorá surovina slúži",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Lebo soľ je strašne slaná a fuj a cukor robí sušienky sladké a dobré. Takže budú slané a hnusné, nie sladké, ako majú byť.",
+          "why": "Vysvetľuje rozdiel medzi surovinami a jasne predpovedá, aká bude chuť.",
+          "next": "Presne tak! Chápeš, že soľ a cukor robia úplne iné veci. Čo ešte by sa mohlo stať? Budú sušienky aj na dotyk také ako zvyčajne?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Lebo sušienky majú byť sladké a soľ je slaná. Takže nebudú dobré.",
+          "why": "Správne spája surovinu s chuťou a rozumie, v čom je problém.",
+          "next": "Áno! Sušienky majú byť sladké. A budú podľa teba vyzerať normálne, alebo inak?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Budú mať zlú chuť, lebo soľ je slaná.",
+          "why": "Pomenovalo jadro problému (soľ dá slanú chuť), ale neporovnáva ju s cukrom.",
+          "next": "Máš pravdu, soľ je slaná a sušienky budú mať zlú chuť. Prečo je teda v recepte cukor?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, lebo soľ sa do sušienok nedáva.",
+          "why": "Uvádza pravidlo, ale nevysvetľuje dôvod ani dôsledok na chuť.",
+          "next": "Dobre, soľ do sušienok nepatrí. Ale prečo nie? Čo by si zistil, keby si ich ochutnal?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Je to zle.",
+          "why": "Vie, že je tam chyba, ale nedáva dôvod ani predpoveď.",
+          "next": "Máš pravdu, je to zle. Spýtam sa inak: keby si ochutnal soľ, akú chuť by si cítil v ústach? Slanú, alebo sladkú?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Možno sa sušienky neupečú.",
+          "why": "Predpovedá iný problém (nepodarí sa pečenie) namiesto chuti. Uvažuje, ale nesprávnym smerom.",
+          "next": "To je zaujímavý tip! Ale sušienky sa asi upečú úplne normálne. Problém je v tom, aké budú na chuť. Predstav si, že olízneš soľ. Chcel by si takú chuť v sušienke?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Predstav si, že si odhryzneš z jednej z tých sušienok so soľou. Čo by si ucítil ako prvé?",
+      "purpose": "Spája abstraktné chápanie s osobnou zmyslovou skúsenosťou a predvídaním",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Hneď by som ucítil soľ a bolo by to strašne hnusné. V ústach by som mal slanú, divnú chuť, vôbec nie sladkú ako pri normálnej sušienke. Asi by som ju vypľul.",
+          "why": "Opisuje chuť a pocit v ústach z vlastnej perspektívy a podrobne predpovedá, ako by realisticky zareagovalo.",
+          "next": "Presne to by sa stalo! Tvoj jazyk by povedal: „Toto nie je ono!“ Uvažuješ ako skutočný pekár. Čo by si urobil potom?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Bola by slaná, nie sladká. Nechutilo by mi to.",
+          "why": "Jasne predpovedá chuť a pridáva vlastný názor, odpoveď je súvislá a priama.",
+          "next": "Presne! A teraz už vieš, čo sa pokazilo. Keby si bol pekár, ako by si to opravil?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Mala by divnú a zlú chuť.",
+          "why": "Predpovedá zlú chuť, ale nehovorí, akú presne (slaná, nie sladká).",
+          "next": "Áno, chutila by čudne! A povedz presnejšie: bola by sladká, alebo slaná?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nebola by dobrá.",
+          "why": "Vyjadruje vlastný názor, ale bez zmyslových detailov a bez predpovede.",
+          "next": "Máš pravdu. Ale čo by ti povedal jazyk? Chutilo by to slano, sladko, alebo inak?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Žul by som ju a bola by chrumkavá.",
+          "why": "Zameriava sa na to, aká je sušienka na hryz, namiesto chuti, a míňa hlavný dôsledok zámeny.",
+          "next": "Dobre, že myslíš aj na to, či je chrumkavá! Ale ešte predtým, než ju začneš žuť: čo by si ucítil, keď sa dotkne jazyka? Chutila by sladko ako sušienka, alebo slano?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Možno by bola v poriadku?",
+          "why": "Zapája sa len minimálne, nič nepredpovedá a nevidno, že chápe, čo spraví soľ.",
+          "next": "Poď, pomôžem ti. Máš rád slané lupienky aj sladké cukríky, však? Tieto sušienky by chutili ako slané lupienky, nie ako cukrík. Preto by nechutili tak, ako majú."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Pozri sa ešte raz na obrázky. Keby si tomuto dieťaťu pomáhal, čo by si mu poradil, aby urobilo inak?",
+      "purpose": "Rozvíja riešenie problémov a schopnosť dávať jasné pokyny; dieťa využíva, čo pochopilo z obrázkov",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Povedal by som: „Stop! Daj cukor z dózy, nie soľ zo škatuľky.“ Ukázal by som na cukor a povedal: „Daj toto biele, je to v dóze za soľou.“ A potom by boli sušienky sladké.",
+          "why": "Dáva jasný a použiteľný pokyn, ukazuje správnu náhradu a vidno, že vie, ako chybu opraviť.",
+          "next": "Skvelé! Tvoj pokyn je veľmi jasný. A kedy by bolo najlepšie mu to povedať? Skôr, než cesto zamieša, alebo až potom?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Povedal by som mu, nech dá cukor namiesto soli, lebo do sušienok patrí cukor.",
+          "why": "Určilo správnu náhradu a jasne vysvetlilo dôvod.",
+          "next": "Presne! A napadne ťa ešte niečo biele a zrnité? Ako by si mu pomohol tie veci rozlíšiť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nech dá cukor.",
+          "why": "Určilo správnu surovinu, ale pokyn je stručný a bez dôvodu.",
+          "next": "Dobre! Kde je ten cukor? Čo by si povedal, aby ho dieťa našlo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nech nedáva soľ. Nech dá niečo iné.",
+          "why": "Pomenovalo problém, ale nie správnu náhradu.",
+          "next": "Máš pravdu, soľ dávať nemá. Ale čo má dať namiesto nej? Pozri sa na obrázok, aká iná biela surovina tam je?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Povedal by som mu, že sa pomýlil.",
+          "why": "Upozornilo na chybu, ale nedáva riešenie ani radu.",
+          "next": "Áno, pomýlilo sa. A ako by si to opravil? Čo má ísť do misy?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Možno nech radšej sušienky nepečie.",
+          "why": "Nezapája sa do riešenia problému a navrhuje radšej to vzdať, než recept opraviť.",
+          "next": "To je jedna možnosť, ale mám aj inú: čo keby sa nevzdalo a zmenilo len jednu vec? Čo keby dalo cukor? Bolo by to lepšie?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Ako si prišiel na to, že chyba je v soli? Čo si hľadal?",
+      "purpose": "Rozvíja uvedomenie si vlastného „detektívneho“ postupu vrátane čítania nápisov",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Pozeral som sa na nápisy na škatuľkách a dózach. Na škatuľke som videl napísané SOĽ a spomenul som si, že do sušienok sa dáva cukor, nie soľ. Tak som vedel, že je to zlá surovina.",
+          "why": "Opisuje jasnú stratégiu (čítanie nápisov a porovnanie s vlastnými vedomosťami) a vysvetľuje úvahu.",
+          "next": "Páni, presne takto pracuje detektív! Využil si stopu (nápis) aj to, čo už vieš. Aké ďalšie stopy by ti mohli pomôcť?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Prečítal som si, čo je na škatuľke, a bolo tam SOĽ. Viem, že do sušienok patrí cukor, tak to bolo zle.",
+          "why": "Jednoducho a jasne opisuje svoj postup; spája to, čo videlo, s tým, čo už vie.",
+          "next": "Výborne! Prečítal si nápis a porovnal si ho s tým, čo vieš o receptoch. To je múdre uvažovanie."
+        },
+        {
+          "tier": "partial",
+          "quote": "Pozrel som sa na obrázok a videl som, že je tam niečo zle.",
+          "why": "Zapája sa, ale neopisuje konkrétnu stratégiu ani úvahu.",
+          "next": "Dobre! Čo ti napovedalo, že je to zle? Bol to nápis, tvar, alebo niečo iné?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, proste som vedel, že je to soľ.",
+          "why": "Uvádza záver, ale nevysvetľuje postup ani úvahu.",
+          "next": "Prišiel si na to! Ale ako? Prečítal si niečo, alebo si si spomenul na niečo o sušienkach?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Lebo to vyzeralo zle.",
+          "why": "Vyjadruje len nejasný dojem; nehovorí, čo videlo ani ako uvažovalo.",
+          "next": "Naozaj tam niečo nebolo v poriadku! Ale čo presne ti padlo do oka? Škatuľka, nápis, farba, alebo niečo iné?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nie som si istý. Len som sa pozeral na obrázky.",
+          "why": "Do premýšľania o vlastnom postupe sa zapája len minimálne a nepomenúva žiadnu stratégiu.",
+          "next": "To je dobrý začiatok. Poď, pomôžem ti: na obrázku 3 dieťa berie bielu škatuľku. Čo na nej bolo napísané?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Keby dieťa postupovalo správne podľa receptu a dalo do cesta cukor, ako by podľa teba vyzerali a chutili sušienky na obrázku 6?",
+      "purpose": "Upevňuje pochopenie porovnaním pokazeného a správneho výsledku",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Boli by zlatisté a výborné! Chutili by sladko, boli by mäkké a chcel by som ich zjesť. Aj by krásne voňali. Také majú byť sušienky.",
+          "why": "Bohato opisuje výsledok viacerými zmyslami (chuť, mäkkosť, vôňa, vzhľad) a výslovne ho porovnáva s tým, aké majú sušienky byť.",
+          "next": "Áno! Teraz vidíš rozdiel medzi pokazenými a vydarenými sušienkami. Prečo podľa teba na cukre tak veľmi záleží?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Sušienky by boli sladké a zlatisté a chutili by dobre. Také sú pravé sušienky.",
+          "why": "Jasne opisuje očakávaný výsledok vrátane chuti a vzhľadu, chápe rozdiel.",
+          "next": "Presne! Vďaka cukru sú sladké a chutné. Urobila by to aj soľ?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Boli by dobré a sladké.",
+          "why": "Správne určilo chuť, ale neopisuje vzhľad ani to, aké by boli na hryz.",
+          "next": "Áno, boli by sladké! A ako by vyzerali? Boli by hnedé, alebo zlatisté? Tvrdé, alebo mäkké?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Boli by fajn.",
+          "why": "Úsudok je správny, ale bez zmyslových detailov.",
+          "next": "To áno! Ale povedz mi viac: čo znamená „fajn“? Sladké? Mäkké? Chrumkavé?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Boli by to sušienky.",
+          "why": "Uvádza samozrejmý výsledok bez opisu rozdielu v chuti.",
+          "next": "Máš pravdu, stále by to boli sušienky! Ale chutili by dobre, alebo zle? Sladko, alebo slano?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Možno by boli rovnaké ako tie slané?",
+          "why": "Nechápe rozdiel medzi výsledkom so soľou a zamýšľaným výsledkom, rozumie len minimálne.",
+          "next": "Kdeže, boli by úplne iné! S cukrom by boli sladké a výborné. So soľou by boli slané a nechutné. Ktoré by si radšej zjedol?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Dnes si skvele premýšľal! Našiel si chybu, vysvetlil si, prečo je to problém, a vymyslel si, ako ju opraviť. Presne to robí pekár aj detektív: pozorne sa pozrie na jednotlivé kroky, všimne si, čo je inak, a premýšľa, čo sa stane ďalej. Keď budeš niekedy naozaj pomáhať niekomu dospelému piecť, pamätaj: čítaj nápisy na dózach a škatuľkách a mysli na to, na čo ktorá surovina slúži. Dobrí detektívi ako ty odhalia chybu skôr, než sa stane!",
+  "research": "Cvičenie využíva gramatiku príbehu: dieťa určuje hlavnú postavu (pekára), cieľ (sladké sušienky), problém (soľ namiesto cukru) a dôsledok (nejedlý výsledok), a tak si buduje chápanie postupnosti a vzťahov medzi príčinou a následkom. Metakognitívna reflexia je zahrnutá v 6. otázke (ako dieťa chybu našlo) a vo vetách „Povedzte“ (krok Rozšírenie), v ktorých rodič pomenúva, ako dieťa uvažuje („Uvažuješ ako detektív“, „Uvažuješ ako skutočný pekár“), a vyzýva ho, aby svoje postupy vyslovilo. Podporuje to uvedomené učenie a prenos naučeného do iných situácií.",
+  "stimulusKind": "pictures",
+  "pictures": [
+    {
+      "src": "/illustrations/cv/ex13-1.sk.svg",
+      "alt": "Dieťa v zástere stojí pri mise; na linke je múka, škatuľka s nápisom SOĽ, vajíčka a maslo."
+    },
+    {
+      "src": "/illustrations/cv/ex13-2.sk.svg",
+      "alt": "Dieťa rozbíja vajíčko do misy a sype do nej múku; otvorená škatuľka so soľou stojí na linke."
+    },
+    {
+      "src": "/illustrations/cv/ex13-3.sk.svg",
+      "alt": "Dieťa sype lyžicou biele zrnká zo škatuľky SOĽ do misy; zatvorená dóza s cukrom stojí za ňou."
+    },
+    {
+      "src": "/illustrations/cv/ex13-4.sk.svg",
+      "alt": "Dieťa usilovne mieša bledé, hrudkovité cesto; vedľa stojí otvorená soľ a zatvorený cukor."
+    },
+    {
+      "src": "/illustrations/cv/ex13-5.svg",
+      "alt": "Dieťa vkladá plech s kôpkami cesta do rúry; na rúre je nastavená minútka."
+    },
+    {
+      "src": "/illustrations/cv/ex13-6.svg",
+      "alt": "Rúra je otvorená, na plechu sú zlatisté sušienky, ktoré sa zvláštne lesknú, a dieťa sa tvári prekvapene."
+    }
+  ]
+}

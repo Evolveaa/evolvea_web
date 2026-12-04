@@ -1,0 +1,289 @@
+{
+  "slug": "cv-12",
+  "n": 12,
+  "lang": "en",
+  "area": "feelings",
+  "title": "The Two Friends Who Disagreed",
+  "format": "Social-emotional story",
+  "ageMin": 9,
+  "ageMax": 11,
+  "time": "10–15 min",
+  "frameworks": [
+    "Dialogic reading (CROWD/PEER)",
+    "Metacognitive reflective questioning"
+  ],
+  "skills": [
+    "Perspective-taking",
+    "Emotional vocabulary",
+    "Conflict resolution reasoning",
+    "Metacognitive reflection",
+    "Inferencing about character intentions"
+  ],
+  "materials": "None",
+  "setup": "Today we're going to read a story about two friends who have a disagreement. As you listen, think about how each friend feels and what happens to their friendship. After the story, I'll ask you some questions about what they could do to fix things.",
+  "stimulusLabel": "Story to read aloud",
+  "stimulus": "Marta and Zuzana had been best friends since second grade. One afternoon, Marta asked to borrow Zuzana's new board game for the weekend—the one with the shiny box and all the pieces. \"Sure!\" said Zuzana, happy to share. On Monday, Marta handed the game back. Zuzana opened the box and gasped. Three pieces were missing. \"You lost my pieces!\" she said angrily. \"You didn't even care about my game!\" Marta felt her face go hot. \"I was careful! Maybe they fell out when I carried it home,\" she said. But Zuzana didn't listen. She stuffed the game back in her bag. \"I don't want to be friends anymore if you're so careless,\" she said, and walked away. Marta stood alone in the hallway, confused and hurt. She hadn't meant to lose the pieces. That evening, Marta thought about what Zuzana had said. She realized that Zuzana was probably sad and angry, not just mean. And Zuzana hadn't asked what really happened—she'd just blamed her. Maybe they both needed to talk properly about it.",
+  "questions": [
+    {
+      "type": "recall",
+      "text": "At the start of the story, what was Zuzana's feeling when Marta asked to borrow the game?",
+      "purpose": "Retrieving explicit emotional information to build a baseline for comparison",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "She was happy because she wanted to share her game with Marta.",
+          "why": "Correctly names the emotion and gives a reason from the text.",
+          "next": "Yes—Zuzana was happy to share with her best friend. How do you think that changed by Monday?"
+        },
+        {
+          "tier": "strong",
+          "quote": "She felt happy and she said yes really quickly.",
+          "why": "Identifies happiness and shows understanding of Zuzana's eagerness through action.",
+          "next": "Exactly—she was excited to let her friend borrow it. What changed her mood?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Happy.",
+          "why": "Correct emotion but no elaboration or reason.",
+          "next": "Good—she was happy. Do you remember why she was happy about sharing?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She wanted to help Marta.",
+          "why": "Captures a motive but uses 'help' rather than the story's 'happy to share'.",
+          "next": "That's kind—she did want to help. The story said something more about how she felt—do you remember?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She was sad because Marta wanted the game.",
+          "why": "Misreads the emotion and confuses cause and effect.",
+          "next": "Actually, Zuzana felt happy at first—look at the words: 'Sure! Happy to share.' What happened after the weekend?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know.",
+          "why": "No response; child needs scaffolding back to the text.",
+          "next": "The story said Zuzana said 'Sure!' in a happy way. That tells us she felt happy, didn't it?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "What pieces of information did Zuzana NOT know when she got angry at Marta?",
+      "purpose": "Inferring incomplete knowledge and how that shapes emotion and judgment",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "She didn't know that Marta was careful with it or that the pieces maybe fell out when Marta was carrying it home. She just thought Marta lost them on purpose.",
+          "why": "Identifies multiple pieces of missing information and their impact on Zuzana's interpretation.",
+          "next": "Exactly—Zuzana didn't hear Marta's explanation. She made up her own story about what happened."
+        },
+        {
+          "tier": "strong",
+          "quote": "She didn't know if the pieces really fell out or got lost or where they went.",
+          "why": "Recognizes Zuzana's lack of knowledge about the cause and connects it to her anger.",
+          "next": "That's it—she didn't know HOW the pieces got lost, so she just blamed Marta without asking."
+        },
+        {
+          "tier": "partial",
+          "quote": "She didn't know that Marta was trying to be careful.",
+          "why": "Identifies one key piece of missing information but doesn't explain its importance.",
+          "next": "Right—Zuzana didn't know Marta was being careful. What did that make her think instead?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She didn't know what happened to the pieces.",
+          "why": "Broadly correct but vague about what Zuzana wrongly assumed.",
+          "next": "Good start. Because she didn't know, what DID she think—what story did she tell herself?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She didn't know that Marta broke them.",
+          "why": "Conflates missing pieces with breaking; suggests a misreading of the text.",
+          "next": "Actually, the pieces didn't break—they went missing. But you're right that Zuzana guessed wrong about what happened. What did she guess?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Marta's mom didn't tell her to be careful.",
+          "why": "Introduces information not in the story; misses the point about Zuzana's missing knowledge.",
+          "next": "Let's focus on what Zuzana knew that Monday. She saw the box was open—what did she think right away?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "How do you think Marta felt when Zuzana said 'I don't want to be friends anymore'? Use a feeling word and say why.",
+      "purpose": "Naming and reasoning about another character's emotion and its source",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Marta felt really hurt and confused because Zuzana didn't even listen to her explanation about how the pieces fell out, and she thought they were best friends.",
+          "why": "Names two emotions, explains both with textual details, and shows understanding of lost trust.",
+          "next": "Wow—you caught that Marta tried to explain but Zuzana wouldn't listen. That would hurt anyone."
+        },
+        {
+          "tier": "strong",
+          "quote": "She felt sad and scared because Zuzana said she didn't want to be friends. Marta didn't mean to lose the pieces.",
+          "why": "Offers multiple emotions and connects them to specific story events and Marta's intent.",
+          "next": "Yes—losing a friend would feel scary and sad, especially when it was an accident."
+        },
+        {
+          "tier": "partial",
+          "quote": "Marta felt bad because Zuzana was mad at her.",
+          "why": "Identifies a feeling and acknowledges the situation but uses vague language.",
+          "next": "That's true. Can you use a bigger feeling word—did she feel hurt, scared, ashamed, or something else?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She was upset.",
+          "why": "Correct general feeling but no explanation of why.",
+          "next": "She was upset, yes. What in the story made her feel that way—what did Zuzana say or do?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She felt angry because it was Zuzana's fault for not asking her carefully.",
+          "why": "Misattributes blame and emotion; suggests Marta was angry at Zuzana rather than at herself.",
+          "next": "Actually, Marta felt hurt—she wasn't angry at Zuzana. Why might Marta feel hurt instead of angry?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I think she was OK because she has other friends.",
+          "why": "Dismisses Marta's emotional experience; doesn't engage with the text.",
+          "next": "But Zuzana was her BEST friend since second grade. Losing your best friend would hurt, wouldn't it?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Why do you think Marta started to understand how Zuzana was feeling that evening, even though Zuzana was angry at her?",
+      "purpose": "Inferring a character's metacognitive turn and the willingness to see another's perspective",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Marta thought about what Zuzana had said and realized that Zuzana was sad and angry about the game, not just being mean. She put herself in Zuzana's shoes and understood that Zuzana didn't know it was an accident.",
+          "why": "Shows metacognitive reasoning ('thought about'), emotional insight, and explicit perspective-taking.",
+          "next": "Beautiful—Marta gave herself time to think instead of just staying angry. That's a big skill."
+        },
+        {
+          "tier": "strong",
+          "quote": "Because Marta cared about Zuzana and wanted to fix their friendship. She knew Zuzana wasn't being mean on purpose.",
+          "why": "Identifies Marta's emotional motivation and her empathetic reframing of Zuzana's behavior.",
+          "next": "Exactly—Marta realized this wasn't meanness; Zuzana was just upset about losing her game."
+        },
+        {
+          "tier": "partial",
+          "quote": "Marta thought about what happened and felt sorry for Zuzana.",
+          "why": "Captures empathy and reflection but doesn't explain Marta's reasoning process.",
+          "next": "Good—she felt sorry. What did she realize that made her feel sorry instead of just angry?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Because Zuzana was her best friend.",
+          "why": "True but surface-level; doesn't explain the thinking process.",
+          "next": "That's true, and that matters. But what did Marta REALIZE about why Zuzana was angry?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Marta felt bad about losing the pieces, so she wanted to say sorry.",
+          "why": "Shows guilt but conflates it with understanding Zuzana's emotional state.",
+          "next": "Marta did feel bad, but the story says she REALIZED something about Zuzana. What did she figure out about Zuzana?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know—she just thought about it.",
+          "why": "Restates the text without adding inference or reasoning.",
+          "next": "The story says she realized Zuzana was sad and angry about the lost pieces, not just mean. Why would a friend be sad about that?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "What could Zuzana have done differently on Monday when she saw the pieces were missing?",
+      "purpose": "Generating alternative actions and reflecting on how communication can prevent or repair conflict",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Zuzana could have asked Marta questions first instead of just getting angry. She could have said, 'Oh no, some pieces are missing—what happened?' Then she would have heard that they fell out by accident, and she wouldn't have blamed Marta so quickly.",
+          "why": "Offers a specific, realistic alternative with clear reasoning about its impact on the conflict.",
+          "next": "That's exactly right—asking first, before blaming, would have changed everything."
+        },
+        {
+          "tier": "strong",
+          "quote": "She could have listened to Marta when Marta tried to explain about the pieces falling out. That way Zuzana would have known it was an accident.",
+          "why": "Identifies the critical moment and explains how listening would have prevented the misunderstanding.",
+          "next": "Yes—Marta DID try to explain, but Zuzana didn't listen. Listening is hard when you're upset."
+        },
+        {
+          "tier": "partial",
+          "quote": "She could have asked Marta what happened instead of being angry.",
+          "why": "Identifies the right alternative but states it simply without elaborating on consequences.",
+          "next": "Good—asking instead of assuming. What do you think Marta would have said if Zuzana had asked?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She could have been nicer about it.",
+          "why": "Vague recognition that her tone mattered, but no specific action or reasoning.",
+          "next": "What would being nicer sound like? How could she have said her words differently?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She could have yelled less.",
+          "why": "Focuses on volume rather than communication strategy; misses the deeper issue.",
+          "next": "You're right she was upset, but the bigger problem was that she didn't ask questions. What's one question she could have asked?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She could have just kept the game and not let Marta borrow things anymore.",
+          "why": "Suggests avoidance and punishment rather than repair or understanding.",
+          "next": "That would avoid the problem, but it wouldn't fix the friendship or solve anything. What could she ask Marta instead?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Think of a time when you got upset with someone and found out later you'd misunderstood what happened. What did you learn about yourself from that moment?",
+      "purpose": "Linking the story to personal experience and consolidating metacognitive insight about judgment, emotion, and repair",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "My brother took my toy without asking and I got really mad. But then I found out he was just trying to show his friend how cool it was. I learned that I should ask him what he's doing before I get angry, because I might not understand the whole story.",
+          "why": "Offers a realistic parallel, shows growth, and articulates a generalizable lesson about asking before blaming.",
+          "next": "That's a perfect example—and you figured out something important that will help you with friends forever."
+        },
+        {
+          "tier": "strong",
+          "quote": "My friend didn't come to my birthday and I thought she didn't like me. But she was sick. I learned that sometimes people have reasons you don't know about, so you should ask them before you get upset.",
+          "why": "Demonstrates clear parallel to the story's core theme and shows understanding of incomplete information.",
+          "next": "Wow—that's exactly like Marta and Zuzana. You learned to listen and ask questions."
+        },
+        {
+          "tier": "partial",
+          "quote": "I got mad at my friend once, but I can't really remember why. But yeah, we were friends again.",
+          "why": "Confirms the experience exists but offers minimal reflection on the learning.",
+          "next": "Good that you worked it out! Next time something like that happens, what could you do right away to fix it?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I learned that sometimes you are wrong about people.",
+          "why": "Correctly names an insight but doesn't give a specific example or extend it.",
+          "next": "That's true. Can you think of a time when that happened? What did you get wrong?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't really get upset with people. I'm usually right.",
+          "why": "Dismisses the question and shows little self-reflection.",
+          "next": "Everyone misunderstands sometimes—that's OK and human. Can you think of ANY time you jumped to conclusions?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't remember.",
+          "why": "No engagement with the reflective question.",
+          "next": "That's OK. What if you saw a friend walking away from you without saying hi? What might you think first? What might really be happening?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "You've thought carefully today about how friends can misunderstand each other, and how slowing down to ask questions can help. When you get upset with someone, remember what Marta learned that evening—sometimes the other person didn't mean to hurt you, and sometimes you haven't heard the whole story yet. Being a good friend means being curious and giving people a chance to explain.",
+  "research": "This exercise operationalises dialogic reading through six sequenced PEER-cycle questions: Prompts move from Recall (Q1) through Open-ended and Wh- inference (Q2–5) to Distancing (Q6). Each Model Answer exemplifies Evaluate (tier judgement) and Expand (parent_move feedback). Metacognitive questioning is embedded in Q4 (Marta's reflective turn) and Q6 (child's own reflective experience), inviting children to observe and articulate their own thinking about emotion, blame, and perspective-taking.",
+  "stimulusKind": "read"
+}

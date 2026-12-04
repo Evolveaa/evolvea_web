@@ -1,0 +1,289 @@
+{
+  "slug": "cv-16",
+  "n": 16,
+  "lang": "en",
+  "area": "stories",
+  "title": "The Time Capsule",
+  "format": "Open-ended imaginative story",
+  "ageMin": 9,
+  "ageMax": 12,
+  "time": "10–15 min",
+  "frameworks": [
+    "Dialogic reading (CROWD/PEER)",
+    "Metacognitive reflective questioning"
+  ],
+  "skills": [
+    "Justification and reasoning",
+    "Perspective-taking",
+    "Decision-making under constraints",
+    "Metacognitive awareness of own choices",
+    "Oral elaboration"
+  ],
+  "materials": "A box or container (real or imagined); optional: paper and pencil to sketch items",
+  "setup": "We're going to imagine together that we're creating a time capsule to bury in the ground—something kids 100 years from now will dig up and open. You get to decide what goes inside. Let's think about what would be really interesting and important for them to find.",
+  "stimulusLabel": "Read aloud",
+  "stimulus": "A time capsule is a sealed container buried in the ground or hidden away, designed to be opened in the future—sometimes 50 or 100 years later. The people who open it get to see what life was like when it was buried. Imagine it's the year 2024, and you are creating a time capsule that children 100 years from now, in the year 2124, will find and open. They will have never seen the things you put inside. They will know nothing about how you live right now, what you care about, what makes you laugh, or what a normal day looks like for you. The capsule can hold about as much as a big shoebox. You choose five or six things to put in it—objects, messages, drawings, photos, or even recordings of your voice—that will teach those future kids something true and interesting about you and your life today.",
+  "questions": [
+    {
+      "type": "open",
+      "text": "If you could put one object in the time capsule that shows what you love or enjoy, what would it be?",
+      "purpose": "Invites initial personal choice and ownership of the task",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I'd put in my favorite book because I love reading stories, and I want them to know that kids today still love books even though we have screens.",
+          "why": "Specific, reasoned choice that connects the object to a value and to future understanding.",
+          "next": "That's a smart choice—you're thinking about what that book will tell them about you. What story is in that book?"
+        },
+        {
+          "tier": "strong",
+          "quote": "A picture of my skateboard, because I skate all the time and it makes me happy. I want them to see something cool from now.",
+          "why": "Clear personal choice with implicit reasoning about both joy and cultural documentation.",
+          "next": "I like that—skateboarding is something that matters to you. Why do you think it would matter to kids in 100 years to see it?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'd put in my phone, because that's the thing I use the most and it's really important to me.",
+          "why": "Personal and honest, but the reasoning is a bit thin and assumes the future child will understand a phone.",
+          "next": "Your phone is definitely a big part of your life right now. But what could you put inside it or write about it so they'd understand what it actually does?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, maybe a toy I like? Or a game?",
+          "why": "The child is thinking of objects they enjoy, but isn't yet committing to a choice or explaining why.",
+          "next": "Good—you're thinking of things you play with. Pick one right now: which toy or game matters most to you?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'd put in something to eat, like chocolate or candy.",
+          "why": "Food won't survive 100 years, suggesting the child hasn't yet grasped the time-capsule concept fully.",
+          "next": "Food is fun, but remember—this capsule will be in the ground for 100 years. What would still be there and not rot?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Um… I don't know. Maybe a ball?",
+          "why": "Tentative answer that suggests the child hasn't engaged with the personal-meaning aspect yet.",
+          "next": "A ball is okay, but let's think: what do *you* really like to do? What do your friends know you're good at or crazy about?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Why did you pick that thing? What does it tell someone about you or about how kids live today?",
+      "purpose": "Develops metacognitive reasoning and justification",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "It tells them that we still read stories even though we have computers and TVs, and it shows what kinds of stories matter to kids my age. Plus, the book is funny and beautiful, so they'll know we care about things that make us feel good, not just things that are useful.",
+          "why": "Multi-layered reasoning that connects object to both cultural practice and emotional value.",
+          "next": "Exactly—you're showing them something about what's important to kids in 2024. What's the story about?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Because skateboarding is fun and challenging, and I think kids in the future might not do the same sports we do. It shows what we think is cool and how we spend time with our friends.",
+          "why": "Clear causal connection between object and both personal identity and social practice.",
+          "next": "You're really thinking about the future—what makes you think they might not skate the same way?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Because I use my phone every day and it's something every kid has. So they'll see how important technology is to us.",
+          "why": "Captures the cultural-documentation idea but remains general; doesn't explore the *personal* meaning.",
+          "next": "You're right that phones are everywhere. But what do *you* actually do on your phone that says something about who you are?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I like playing with it, and it shows I like fun things.",
+          "why": "Basic connection between object and pleasure, but lacks specificity about what the object reveals.",
+          "next": "That's true. But is there something special about *that* toy? Why not a different toy?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Because… it's mine? And I play with it?",
+          "why": "Circular reasoning; the child hasn't accessed the deeper idea that objects communicate something to an outsider.",
+          "next": "It is yours, and you play with it. But imagine someone from the future picks it up—what would they guess about you from that toy?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know. Just because I like balls.",
+          "why": "The child is not yet engaging with the communicative or documentary purpose of the time capsule.",
+          "next": "Okay. Let's try a different way: when you play with your ball, what are you doing? Are you alone or with friends?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Now imagine something from your life that you think the future kids should *not* know about or see. What would you leave out, and why?",
+      "purpose": "Encourages metacognition about privacy, shame, and social values; develops critical filtering",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I wouldn't put in videos of me crying or being really sad or angry, because those are private moments and they don't really show the real me—just the worst moments. I'd want them to know me for the things I'm proud of, not the times when I messed up.",
+          "why": "Sophisticated reasoning about representation, privacy, and self-presentation.",
+          "next": "That makes sense—you're choosing what story you want to tell about yourself. Are all the good moments still true, even if the sad moments are also real?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I wouldn't put in pictures of my diary or secrets I've written down, because those are personal and not meant for strangers, even ones in the future. I'd put in things I don't mind sharing.",
+          "why": "Clear understanding of privacy boundaries and what is appropriate to share with an audience.",
+          "next": "Good thinking. Would you feel comfortable explaining those secrets to a friend, or are they just for you?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I wouldn't put in anything about mean stuff I did at school, or like, a bad test grade, because I don't want them to think I'm stupid.",
+          "why": "Identifies something private but for reassurance/reputation reasons rather than purely privacy reasons.",
+          "next": "I hear you—you don't want them to judge you. But do you think everyone gets bad grades sometimes, even really smart people?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, maybe things that are embarrassing? Like, I don't know, pictures of me in the bathtub when I was little.",
+          "why": "Recognizes the concept of embarrassment and privacy but hesitantly, with less confident reasoning.",
+          "next": "Right, embarrassing things. Can you think of why those feel embarrassing? What is it about them?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I wouldn't put in anything bad.",
+          "why": "The child is repeating a moral judgment without engaging with the question about selective documentation.",
+          "next": "Got it. But what about something that's *not* bad—just private? Something you'd rather keep for yourself?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Um… nothing? I think everything about me should go in.",
+          "why": "The child hasn't yet grasped that curation is normal or that privacy matters; may be uncomfortable with the concept of hiding.",
+          "next": "That's generous! But what about something really silly you did—would you want everyone, even in the future, to know about that?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "What's something from today—something you see or do almost every day—that you think would surprise kids 100 years from now, or that they might not have anymore?",
+      "purpose": "Develops perspective-taking and noticing the ordinary as historically significant",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Our smartphones and how much we use them. We scroll through them all the time, checking messages and videos. I think in 100 years they might have something totally different—like something in their head or like, we won't even need phones. And they'd be shocked at how much time we spend just staring at a screen.",
+          "why": "Identifies a ubiquitous modern habit, imagines future difference, and recognizes it as historically noteworthy.",
+          "next": "Great observation—you're noticing something so normal that we almost forget to see it. Do you think that's good or bad about us?"
+        },
+        {
+          "tier": "strong",
+          "quote": "School the way it is now, with classrooms and teachers and homework. Maybe in the future kids learn completely differently—like maybe everything is virtual or maybe they don't have grades anymore. It's so normal to us now that we don't think about it being weird.",
+          "why": "Recognizes an institutional structure as contingent and historically specific; imagines plausible alternatives.",
+          "next": "You're thinking like a historian! What part of school do you think might actually change, and what might stay the same?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Cars with people driving them. Maybe in the future all cars drive themselves, so they wouldn't understand that we have to pay attention and could crash.",
+          "why": "Captures the idea of technological change but in a somewhat abstract way.",
+          "next": "Good—you're imagining technology changing. What else do we do every day that a robot or computer might do for us?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Eating meat, I guess? Like, maybe in the future everyone is vegetarian or they make it in a lab?",
+          "why": "Identifies a daily practice and speculates about future change, but the connection is loose.",
+          "next": "Interesting idea. But what do you eat almost every single day that might seem weird or shocking to someone from the future?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Playgrounds? Because like, maybe they won't have those anymore.",
+          "why": "Generic answer without explanation of why playgrounds would be surprising or significant.",
+          "next": "Maybe! But tell me what you actually do at a playground—what would you want them to know about it?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Uh… going to school? And doing homework?",
+          "why": "Lists activities without analyzing why they might be historically notable or surprising.",
+          "next": "You do both of those, yes. But what is *school* like for you right now? What happens there every day?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "You can also put a message or letter inside the capsule. What would you want to write to a child 100 years from now? What do you want them to know?",
+      "purpose": "Develops voice, values clarification, and perspective on what is meaningful across time",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I'd write something like, 'Hi! My name is [name], and I'm 11 years old. I want you to know that even though we have all this technology, we still laugh with our friends and we still feel scared and happy and bored, just like you probably do. And if the world seems really hard or different now, know that people like me believed in kindness and tried our best.' That way they'd know we were real people, not just old names in a history book.",
+          "why": "Personal, empathetic, and philosophically sophisticated; bridges individual identity with universal human experience.",
+          "next": "That's beautiful—you're creating a connection across time. What do you think they'd most want to hear from someone in 2024?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I'd tell them about my best friend and what we did together, like all our jokes and adventures. And I'd say I hope they still have best friends, because friendship is the most important thing to me. I'd draw pictures of us so they could see what my friend looks like.",
+          "why": "Prioritizes human relationship and values; makes the message personal and emotional.",
+          "next": "That's lovely—friendship across 100 years. If you wrote that, what's the one story about your friend you'd most want to tell?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'd write my name and how old I am and what I like to do, like play soccer and eat pizza. That way they'd know who I am and what kind of person lived in 2024.",
+          "why": "Functional self-introduction with relevant details, but lacks emotional depth or broader reflection.",
+          "next": "Good start! You're introducing yourself. But what's something you wish or hope or dream about that you'd want them to know?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, I'd say… hi! And like, tell them about my school and my pets?",
+          "why": "Beginning to formulate a message, but it's tentative and focuses on facts rather than meaning.",
+          "next": "Those are good things to tell them. What's your favorite memory with your pet that shows who you are?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know what to write. Maybe just like, 'Hello, kids in the future'?",
+          "why": "The child is uncertain about what would be meaningful to communicate across time.",
+          "next": "That's a good start. Now, imagine they're reading that message—what's one thing you want them to feel or understand about you?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Maybe I'd ask them what it's like in the future? And if they have flying cars?",
+          "why": "Turns the message into a question rather than a statement; sidesteps the reflection about self and values.",
+          "next": "That's an interesting question to ask them! But before you ask them, what's something *you* want to tell them first?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "If you could look inside a time capsule buried by kids 100 years *ago* (in 1924), what do you think would be inside, and what would surprise you most about it?",
+      "purpose": "Anchors perspective-taking in historical reality; helps child recognize their own present as future history",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I think they'd have old photographs, handwritten letters, maybe a newspaper from that day, a pocket watch or old coin, and clothes. What would surprise me is that they probably didn't worry about climate change or social media, and they probably thought their technology—like cars and radios—was the coolest thing ever, just like we think about smartphones. It would be weird to see them excited about things that seem normal now.",
+          "why": "Imaginative and historically grounded; recognizes the parallels between past and present, and understands cultural relativity.",
+          "next": "Wow—you just realized something really smart: every generation thinks their own stuff is amazing. What will kids in 2124 think is normal about *our* technology?"
+        },
+        {
+          "tier": "strong",
+          "quote": "There'd probably be stuff about their hobbies, like maybe a baseball, or a toy train, or a school report. And I'd be surprised that they had basically the same feelings and worries as us, but about totally different things. Like, they were probably nervous about tests and friends, just like I am, but they didn't have the internet to stress about.",
+          "why": "Identifies both artifacts and emotional continuity across time; recognizes universal human experience amid historical change.",
+          "next": "You're really seeing across time. Do you think kids in 1924 ever felt left out or worried about fitting in, even without social media?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, probably old toys and pictures and stuff they liked. And old coins or money. Maybe a letter that someone wrote. I'd be surprised at how different it would look from now.",
+          "why": "Reasonable guesses about artifacts, but the element of surprise is vague and underdeveloped.",
+          "next": "Good guesses! But let's get specific: if you could pick one thing from a 1924 capsule, what would you most want to see?"
+        },
+        {
+          "tier": "partial",
+          "quote": "They'd probably have toys in there, and old clothes, and like, a radio or something? And I'd be surprised at how old it would be.",
+          "why": "Generically sensible but shows little engagement with the deeper purpose or meaning of a time capsule.",
+          "next": "Yes—everything would be really old! But why do you think someone in 1924 decided to bury those things? What were they trying to show?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know… maybe old stuff? Like dinosaur bones?",
+          "why": "Shows confusion between archaeology and time capsules; hasn't grasped the concept that it's about people deliberately preserving their present.",
+          "next": "Dinosaur bones would be from way longer ago than 1924! Remember, a time capsule is something people *buried on purpose* to show what their life was like. What would people in 1924 want us to know?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Maybe like a book or something? I'm not sure what would be in there.",
+          "why": "Uncertain and vague; hasn't developed imaginative or historical thinking about the exercise.",
+          "next": "That's okay. Let me ask differently: what's something *you* have right now that a kid in 1924 would think was magical or weird?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "What a thoughtful time capsule you've made. You've thought carefully about what matters to you, what you're proud of, and what someone in the future needs to know to understand your life right now. Remember: the things that feel most normal to you—your phone, your school, the games you play—are the things that historians in the future will be most curious about. You're the expert on what it's like to be a kid in 2024, and that's something no one else can tell them. Well done.",
+  "research": "This exercise operationalises dialogic reading through CROWD-type variety (Open-ended, Wh-, and Distancing questions), with model answers and parent_moves implementing the Evaluate–Expand cycle of the PEER framework: parents affirm, diagnose misconceptions gently, and scaffold into the Zone of Proximal Development. Metacognitive reflective questioning surfaces throughout—questions 2, 3, and 5 explicitly ask children to justify choices and articulate values, while question 6 anchors perspective-taking in historical reality, so children recognise their own present as meaningful history.",
+  "stimulusKind": "read"
+}

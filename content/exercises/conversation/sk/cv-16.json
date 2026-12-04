@@ -1,0 +1,289 @@
+{
+  "slug": "cv-16",
+  "n": 16,
+  "lang": "sk",
+  "area": "stories",
+  "title": "Časová schránka",
+  "format": "Otvorená úloha na predstavivosť",
+  "ageMin": 9,
+  "ageMax": 12,
+  "time": "10–15 min",
+  "frameworks": [
+    "Dialogické čítanie (CROWD/PEER)",
+    "Metakognitívne reflexívne otázky"
+  ],
+  "skills": [
+    "Zdôvodňovanie a argumentácia",
+    "Zaujatie pohľadu druhého",
+    "Rozhodovanie v obmedzených podmienkach",
+    "Metakognícia (uvedomovanie si vlastných rozhodnutí)",
+    "Ústne rozvíjanie myšlienok"
+  ],
+  "materials": "Škatuľa alebo nádoba (skutočná alebo len v predstavách); voliteľne papier a ceruzka na načrtnutie vecí",
+  "setup": "Poďme si spolu predstaviť, že vyrábame časovú schránku. Zakopeme ju do zeme a o sto rokov ju nájdu a otvoria deti. Ty rozhodneš, čo bude vo vnútri. Zamyslime sa, čo by pre ne bolo naozaj zaujímavé a dôležité nájsť.",
+  "stimulusLabel": "Text na čítanie nahlas",
+  "stimulus": "Časová schránka je zapečatená nádoba, ktorú ľudia zakopú do zeme alebo niekam ukryjú, aby ju niekto otvoril až v budúcnosti, niekedy o 50 alebo aj o 100 rokov. Tí, čo ju otvoria, uvidia, ako sa žilo v čase, keď ju ukryli. Predstav si, že vyrábaš časovú schránku, ktorú o sto rokov nájdu a otvoria deti. Tie deti nikdy nevideli veci, ktoré do nej dáš. Nebudú nič vedieť o tom, ako dnes žiješ, na čom ti záleží, čo ťa rozosmeje a ako vyzerá tvoj bežný deň. Do schránky sa zmestí asi toľko, čo do veľkej škatule od topánok. Vyberieš do nej päť alebo šesť vecí: predmety, odkazy, kresby, fotografie alebo aj nahrávky svojho hlasu. Tie veci majú budúce deti naučiť niečo pravdivé a zaujímavé o tebe a o tom, ako dnes žiješ.",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Keby si mohol dať do časovej schránky jeden predmet, ktorý ukáže, čo ťa baví a čo máš rád, čo by to bolo?",
+      "purpose": "Vyzýva dieťa k prvému osobnému výberu a pomáha mu prevziať úlohu za svoju",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Dal by som tam svoju najobľúbenejšiu knihu. Rád čítam príbehy a chcem, aby vedeli, že deti majú aj dnes rady knihy, aj keď máme všade obrazovky.",
+          "why": "Konkrétny a zdôvodnený výber, ktorý spája predmet s hodnotou aj s tým, čo pochopia deti v budúcnosti.",
+          "next": "To je múdry výber. Rozmýšľaš nad tým, čo tá kniha o tebe povie. O čom je ten príbeh v nej?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Fotku svojho skejtu, lebo jazdím stále a mám z toho radosť. Chcem, aby videli niečo super z dneška.",
+          "why": "Jasný osobný výber, v ktorom je nepriamo ukrytá radosť aj snaha zachytiť, ako sa dnes žije.",
+          "next": "Páči sa mi to, skejtovanie je pre teba dôležité. Prečo by podľa teba bolo pre deti o sto rokov dôležité to vidieť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Dal by som tam mobil, lebo ho používam najviac a je pre mňa strašne dôležitý.",
+          "why": "Osobné a úprimné, ale zdôvodnenie je slabšie a dieťa predpokladá, že budúce deti budú vedieť, čo je mobil.",
+          "next": "Mobil je teraz naozaj veľkou súčasťou tvojho života. Čo by si doň mohol uložiť alebo k nemu napísať, aby pochopili, na čo vlastne slúži?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, možno nejakú hračku, ktorú mám rád? Alebo hru?",
+          "why": "Dieťa premýšľa o veciach, ktoré ho bavia, ale ešte sa nerozhodlo a nevysvetľuje prečo.",
+          "next": "Dobre, rozmýšľaš o veciach, s ktorými sa hráš. Vyber jednu hneď teraz: ktorá hračka alebo hra je pre teba najdôležitejšia?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Dal by som tam niečo na jedenie, napríklad čokoládu alebo cukríky.",
+          "why": "Jedlo sto rokov nevydrží, takže dieťa ešte celkom nepochopilo, čo je to časová schránka.",
+          "next": "Jedlo je fajn, ale pamätaj, že schránka bude v zemi sto rokov. Čo by tam vydržalo a nezhnilo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "No… neviem. Možno loptu?",
+          "why": "Neistá odpoveď ukazuje, že dieťa sa ešte nezamyslelo nad tým, čo je preň osobne dôležité.",
+          "next": "Lopta je v poriadku, ale poďme sa zamyslieť: čo naozaj rád robíš ty? Čo o tebe vedia kamaráti, v čom si dobrý alebo čo úplne zbožňuješ?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Prečo si si vybral práve túto vec? Čo prezrádza o tebe alebo o tom, ako dnes žijú deti?",
+      "purpose": "Rozvíja metakognitívne uvažovanie a schopnosť zdôvodniť svoj výber",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Ukazuje, že aj keď máme počítače a televízory, stále čítame príbehy, a aj to, aké príbehy majú rady deti v mojom veku. A tá kniha je vtipná a krásna, takže budú vedieť, že nám záleží aj na veciach, z ktorých máme radosť, nielen na užitočných.",
+          "why": "Viacvrstvové zdôvodnenie, ktoré spája predmet s kultúrnym zvykom aj s emóciami.",
+          "next": "Presne tak, ukazuješ im, na čom dnes deťom záleží. O čom ten príbeh je?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Lebo skejtovanie je zábavné a náročné a deti v budúcnosti možno nebudú robiť rovnaké športy ako my. Ukazuje to, čo považujeme za cool a ako trávime čas s kamarátmi.",
+          "why": "Jasne spája predmet s osobnou identitou aj so spoločenskými zvykmi.",
+          "next": "Naozaj myslíš na budúcnosť. Prečo si myslíš, že by už nemuseli skejtovať tak ako my?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Lebo mobil používam každý deň a má ho každé dieťa. Tak uvidia, aké sú pre nás technológie dôležité.",
+          "why": "Dieťa vystihlo, že predmet ukazuje dobu, ale zostáva pri všeobecnej odpovedi a nehovorí o osobnom význame.",
+          "next": "Máš pravdu, mobily sú všade. Ale čo konkrétne robíš na mobile ty, čo by o tebe niečo prezradilo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Rád sa s tým hrám a ukazuje to, že mám rád zábavu.",
+          "why": "Základné spojenie medzi predmetom a radosťou, ale chýba konkrétnosť v tom, čo predmet prezrádza.",
+          "next": "To je pravda. Je na tej hračke niečo výnimočné? Prečo práve ona a nie iná?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Lebo… je moja? A hrám sa s ňou?",
+          "why": "Zdôvodnenie sa točí v kruhu. Dieťa ešte nepochopilo, že predmet môže niečo povedať niekomu cudziemu.",
+          "next": "Je tvoja a hráš sa s ňou. Teraz si predstav, že ju vezme do rúk niekto z budúcnosti. Čo by si podľa nej o tebe pomyslel?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Proste mám rád lopty.",
+          "why": "Dieťa sa ešte nezapája do myšlienky, že schránka má niečo sprostredkovať ľuďom v budúcnosti.",
+          "next": "Dobre. Skúsme to inak: čo robíš, keď sa hráš s loptou? Hráš sa osamote, alebo s kamarátmi?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Teraz si predstav niečo zo svojho života, čo by podľa teba deti z budúcnosti nemali vidieť ani o tom vedieť. Čo by si do schránky nedal a prečo?",
+      "purpose": "Podporuje premýšľanie o súkromí, hanbe a spoločenských hodnotách a rozvíja schopnosť premyslene vyberať",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Nedal by som tam videá, na ktorých plačem alebo som veľmi smutný alebo nahnevaný. Sú to súkromné chvíle a neukazujú, aký naozaj som, iba tie najhoršie momenty. Chcel by som, aby ma poznali podľa vecí, na ktoré som hrdý, a nie podľa toho, keď som niečo pokazil.",
+          "why": "Premyslené uvažovanie o tom, ako sa dieťa prezentuje a čo je súkromné.",
+          "next": "To dáva zmysel, vyberáš si, aký príbeh o sebe chceš povedať. Sú tie dobré chvíle stále pravdivé, aj keď tie smutné sú tiež skutočné?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Nedal by som tam fotky denníka ani tajomstvá, ktoré som si zapísal. Sú osobné a nie sú pre cudzích, ani pre tých z budúcnosti. Dal by som tam len veci, ktoré mi nevadí ukázať.",
+          "why": "Jasne chápe hranice súkromia a to, čo je vhodné ukázať publiku.",
+          "next": "Dobre rozmýšľaš. Povedal by si tie tajomstvá pokojne kamarátovi, alebo sú len pre teba?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nedal by som tam nič o tom, keď som bol v škole na niekoho zlý, ani zlú známku, lebo nechcem, aby si mysleli, že som hlúpy.",
+          "why": "Dieťa našlo niečo súkromné, ale dôvodom je strach z hodnotenia, nie samotné súkromie.",
+          "next": "Rozumiem, nechceš, aby ťa posudzovali. Myslíš si, že zlú známku občas dostane každý, aj veľmi múdri ľudia?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, možno trápne veci? Napríklad, neviem, fotky z vane, keď som bol malý.",
+          "why": "Dieťa chápe pojem trápnosti a súkromia, ale váhavo a bez istého zdôvodnenia.",
+          "next": "Áno, trápne veci. Prečo ti pripadajú trápne? Čo je na nich také?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nedal by som tam nič zlé.",
+          "why": "Dieťa len opakuje morálny súd a nevenuje sa otázke, že niektoré veci zámerne vynechávame.",
+          "next": "Rozumiem. A čo niečo, čo nie je zlé, len súkromné? Niečo, čo by si si radšej nechal pre seba?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Hm… nič? Myslím, že tam má ísť všetko o mne.",
+          "why": "Dieťa ešte nechápe, že je v poriadku vyberať si, čo ukázať, a že súkromie je dôležité. Skrývanie môže byť pre neho nepríjemná predstava.",
+          "next": "To je od teba štedré! A čo nejaká naozaj hlúpa vec, ktorú si urobil? Chcel by si, aby o nej vedeli všetci, aj v budúcnosti?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Čo z dneška, niečo, čo vidíš alebo robíš skoro každý deň, by podľa teba prekvapilo deti o sto rokov? Alebo čo už možno ani nebudú mať?",
+      "purpose": "Rozvíja zaujatie pohľadu druhého a schopnosť všimnúť si, že aj obyčajné veci môžu byť v histórii významné",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Naše mobily a to, koľko ich používame. Stále na nich scrollujeme, pozeráme správy a videá. Myslím, že o sto rokov budú mať niečo úplne iné, možno niečo priamo v hlave, alebo už telefóny vôbec nebudú potrebovať. A boli by šokovaní, koľko času trávime len pozeraním do obrazovky.",
+          "why": "Dieťa pomenovalo bežný zvyk, predstavilo si, aké to bude v budúcnosti, a uvedomuje si, že je to pre históriu pozoruhodné.",
+          "next": "Skvelé pozorovanie, všímaš si niečo také bežné, že si to už skoro ani nevšímame. Myslíš, že to o nás hovorí niečo dobré, alebo zlé?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Škola tak, ako je dnes, s triedami, učiteľmi a domácimi úlohami. Možno sa deti v budúcnosti budú učiť úplne inak, napríklad všetko bude virtuálne, alebo už nebudú mať známky. Je to pre nás také bežné, že nás ani nenapadne, že je to zvláštne.",
+          "why": "Dieťa chápe, že školský systém nie je daný raz navždy, a vie si predstaviť rozumné alternatívy.",
+          "next": "Rozmýšľaš ako historik. Ktorá časť školy by sa podľa teba mohla zmeniť a ktorá by zostala rovnaká?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Autá, ktoré šoférujú ľudia. Možno budú v budúcnosti všetky autá jazdiť samy, takže by nechápali, že my musíme dávať pozor a môžeme nabúrať.",
+          "why": "Dieťa vystihlo myšlienku technologickej zmeny, ale zostáva dosť abstraktné.",
+          "next": "Dobre, predstavuješ si, ako sa mení technika. Čo ešte robíme každý deň, čo by za nás mohol robiť robot alebo počítač?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Asi to, že jeme mäso? Možno budú v budúcnosti všetci vegetariáni, alebo ho budú vyrábať v laboratóriu?",
+          "why": "Dieťa pomenovalo každodenný zvyk a hádá, ako sa môže zmeniť, ale súvislosť je voľná.",
+          "next": "Zaujímavý nápad. Ale čo ty ješ skoro každý deň, čo by človeku z budúcnosti mohlo prísť čudné alebo šokujúce?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ihriská? Lebo možno už žiadne nebudú.",
+          "why": "Všeobecná odpoveď bez vysvetlenia, prečo by ihriská boli prekvapivé alebo dôležité.",
+          "next": "Možno! Ale povedz mi, čo na ihrisku naozaj robíš. Čo by si chcel, aby o ňom vedeli?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ehm… že chodíme do školy? A píšeme domáce úlohy?",
+          "why": "Dieťa len vymenúva činnosti a nerozoberá, prečo by boli pre históriu pozoruhodné.",
+          "next": "Áno, obe tie veci robíš. Ale aká je škola pre teba teraz? Čo sa tam deje každý deň?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Do schránky môžeš dať aj odkaz alebo list. Čo by si chcel napísať dieťaťu, ktoré bude žiť o sto rokov? Čo by malo vedieť?",
+      "purpose": "Rozvíja vlastný hlas, ujasňovanie hodnôt a pohľad na to, čo je dôležité naprieč časom",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Napísal by som niečo ako: „Ahoj! Volám sa [meno] a mám 11 rokov. Chcem, aby si vedel, že aj keď máme všetky tie technológie, stále sa smejeme s kamarátmi a stále sa bojíme, tešíme aj nudíme, tak ako asi aj ty. A ak ti svet teraz pripadá ťažký alebo iný, vedz, že ľudia ako ja verili v láskavosť a snažili sa, ako najlepšie vedeli.“ Tak budú vedieť, že sme boli skutoční ľudia, nielen staré mená v učebnici dejepisu.",
+          "why": "Osobný, empatický a premyslený odkaz, ktorý spája vlastnú identitu so skúsenosťou spoločnou všetkým ľuďom.",
+          "next": "To je krásne, vytváraš spojenie cez čas. Čo by sa podľa teba dieťa z budúcnosti najradšej dozvedelo od niekoho z dnešnej doby?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Napísal by som im o svojom najlepšom kamarátovi a o tom, čo sme spolu robili, o všetkých našich vtipoch a dobrodružstvách. A napísal by som, že dúfam, že aj oni majú najlepších kamarátov, lebo priateľstvo je pre mňa najdôležitejšie. Nakreslil by som nás, aby videli, ako môj kamarát vyzerá.",
+          "why": "Dieťa stavia na vzťahoch a hodnotách a robí odkaz osobným a citovým.",
+          "next": "To je pekné, priateľstvo cez sto rokov. Keby si to písal, ktorý jeden príbeh o kamarátovi by si im najradšej vyrozprával?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Napísal by som svoje meno, koľko mám rokov a čo rád robím, napríklad hrať futbal a jesť pizzu. Tak budú vedieť, kto som a aký človek žil v našej dobe.",
+          "why": "Funkčné predstavenie sa s užitočnými údajmi, ale chýba hĺbka a širšia úvaha.",
+          "next": "Dobrý začiatok, predstavuješ sa. A je niečo, čo si želáš, v čo dúfaš alebo o čom snívaš, čo by si im chcel povedať?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, napísal by som… ahoj! A niečo o škole a o svojich zvieratkách?",
+          "why": "Dieťa začína formulovať odkaz, ale váhavo a zameriava sa na fakty, nie na význam.",
+          "next": "To sú dobré veci, o ktorých im môžeš napísať. Akú najkrajšiu spomienku máš na svoje zvieratko? Takú, ktorá ukazuje, aký si."
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, čo napísať. Možno len niečo ako „Ahoj, deti z budúcnosti“?",
+          "why": "Dieťa si nie je isté, čo by bolo dôležité odkázať cez čas.",
+          "next": "To je dobrý začiatok. Teraz si predstav, že tvoj odkaz čítajú. Čo jedno by si chcel, aby o tebe pocítili alebo pochopili?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Možno by som sa ich spýtal, aké to je v budúcnosti? A či majú lietajúce autá?",
+          "why": "Dieťa mení odkaz na otázku a vyhýba sa úvahe o sebe a svojich hodnotách.",
+          "next": "To je zaujímavá otázka! Ale skôr než sa ich niečo opýtaš, čo im chceš najprv povedať ty?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Keby si mohol nazrieť do časovej schránky, ktorú zakopali deti pred sto rokmi, čo by v nej podľa teba bolo? A čo by ťa na nej najviac prekvapilo?",
+      "purpose": "Opiera zaujatie pohľadu druhého o skutočnú históriu a pomáha dieťaťu uvedomiť si, že aj jeho súčasnosť sa raz stane históriou",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Myslím, že by tam boli staré fotky, listy písané rukou, možno noviny z toho dňa, vreckové hodinky alebo stará minca a oblečenie. Prekvapilo by ma, že sa asi netrápili klimatickou zmenou ani sociálnymi sieťami a svoju techniku, napríklad autá a rádiá, považovali za to najlepšie na svete, tak ako my mobily. Bolo by zvláštne vidieť, že sa tešili z vecí, ktoré nám dnes pripadajú obyčajné.",
+          "why": "Predstavivosť opretá o históriu. Dieťa vidí podobnosti medzi minulosťou a súčasnosťou a chápe, že to, čo ľudia považujú za úžasné, závisí od doby.",
+          "next": "Páni, práve si prišiel na niečo naozaj múdre: každá generácia si myslí, že jej veci sú úžasné. Čo z našej techniky bude deťom o sto rokov pripadať úplne obyčajné?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Asi by tam boli veci, ktoré súvisia s ich koníčkami, možno lopta, vláčik alebo nejaká práca zo školy. A prekvapilo by ma, že mali v podstate rovnaké pocity a starosti ako my, len kvôli úplne iným veciam. Asi sa tiež báli písomiek a riešili kamarátov ako ja, ale nemali internet, ktorý by ich stresoval.",
+          "why": "Dieťa rozpoznalo predmety aj to, že pocity sa cez čas nemenia, a vidí, čo je ľuďom spoločné napriek zmenám v dejinách.",
+          "next": "Naozaj sa vieš pozrieť naprieč časom. Myslíš, že aj deti pred sto rokmi sa niekedy cítili vynechané alebo sa báli, že nezapadnú, aj keď nemali sociálne siete?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, asi staré hračky a obrázky a veci, ktoré mali radi. A staré mince alebo peniaze. Možno nejaký list, čo niekto napísal. Prekvapilo by ma, ako inak by to všetko vyzeralo oproti dnešku.",
+          "why": "Rozumné odhady predmetov, ale prekvapenie je nejasné a nedotiahnuté.",
+          "next": "Dobré odhady! Skúsme to konkrétnejšie: keby si si mohol vybrať jednu vec zo schránky spred sto rokov, čo by si najviac chcel vidieť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Asi by tam boli hračky, staré oblečenie a možno nejaké rádio? A prekvapilo by ma, aké je to všetko staré.",
+          "why": "Všeobecne rozumné, ale dieťa sa málo zapája do hlbšieho zmyslu časovej schránky.",
+          "next": "Áno, všetko by bolo naozaj staré! Ale prečo si myslíš, že niekto pred sto rokmi zakopal práve tieto veci? Čo chcel ukázať?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem… možno staré veci? Napríklad kosti dinosaurov?",
+          "why": "Dieťa si pletie archeológiu s časovou schránkou. Ešte nepochopilo, že ľudia do nej zámerne ukladajú to, ako žijú v súčasnosti.",
+          "next": "Kosti dinosaurov sú oveľa, oveľa staršie ako sto rokov! Pamätaj, časovú schránku ľudia zakopú naschvál, aby ukázali, ako žijú. Čo by nám chceli ukázať ľudia spred sto rokov?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Možno nejaká kniha? Nie som si istý, čo by tam bolo.",
+          "why": "Neisté a nejasné, dieťa ešte nerozvinulo predstavivosť ani historické myslenie pri tejto úlohe.",
+          "next": "To je v poriadku. Spýtam sa inak: čo máš ty teraz, čo by dieťaťu spred sto rokov pripadalo čarovné alebo čudné?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Vytvoril si naozaj premyslenú časovú schránku. Dôkladne si premýšľal o tom, na čom ti záleží, na čo si hrdý a čo musí niekto z budúcnosti vedieť, aby pochopil, ako dnes žiješ. Pamätaj: veci, ktoré ti pripadajú najobyčajnejšie, napríklad mobil, škola alebo hry, ktoré hráš, budú pre historikov v budúcnosti najzaujímavejšie. Ty si odborník na to, aké je byť dnes dieťaťom, a to im nikto iný nepovie. Výborne.",
+  "research": "Cvičenie uplatňuje dialogické čítanie pomocou rôznych typov otázok CROWD (otvorené, čo/prečo a prepojenie so životom). Vzorové odpovede a reakcie rodiča sledujú cyklus Vyhodnoť–Rozšír z rámca PEER: rodič odpoveď potvrdí, jemne objasní nedorozumenie a dieťa postupne podporí v zóne najbližšieho vývinu. Metakognitívne reflexívne otázky sa objavujú v celom cvičení: otázky 2, 3 a 5 vedú dieťa k zdôvodneniu výberu a k pomenovaniu hodnôt, otázka 6 ukotvuje zaujatie pohľadu druhého v skutočnej histórii, aby dieťa rozpoznalo, že aj jeho súčasnosť je dôležitou súčasťou dejín.",
+  "stimulusKind": "read"
+}

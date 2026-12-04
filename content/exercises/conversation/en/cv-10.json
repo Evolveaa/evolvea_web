@@ -1,0 +1,290 @@
+{
+  "slug": "cv-10",
+  "n": 10,
+  "lang": "en",
+  "area": "feelings",
+  "title": "The Sharing Problem",
+  "format": "Social-emotional dilemma",
+  "ageMin": 8,
+  "ageMax": 10,
+  "time": "10–15 min",
+  "frameworks": [
+    "Dialogic reading (CROWD/PEER)",
+    "Zone of Proximal Development & scaffolding",
+    "Perspective-taking"
+  ],
+  "skills": [
+    "Perspective-taking",
+    "Fairness reasoning",
+    "Conflict resolution",
+    "Negotiation",
+    "Empathetic listening"
+  ],
+  "materials": "None",
+  "setup": "Today we're thinking about a tricky problem two siblings had. Listen carefully, and then we'll talk about what they could do.",
+  "stimulusLabel": "Story to read aloud",
+  "stimulus": "Matej and Petra were hungry after school. Their mum had left one slice of pizza in the fridge — just one. Both wanted it badly. \"I'm starving,\" said Matej. \"I got home late from football and haven't eaten all day.\" Petra shook her head. \"I skipped lunch because we had a class trip, so I'm starving too!\" They stared at the slice. Matej wanted to cut it in half, but Petra said, \"That won't fill either of us.\" Petra wanted to flip a coin, but Matej said, \"That's not fair — why should luck decide?\" They also had one tablet their parents let them share. Matej wanted to use it for homework. Petra wanted to watch her show. Both had time before dinner. They looked at each other. How could they both feel okay?",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Why do you think Matej and Petra couldn't just cut the pizza in half and be happy?",
+      "purpose": "Builds understanding of the problem's true constraint — size alone won't satisfy hunger",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Because they're both really hungry and a half slice wouldn't fill up either of them, they'd still be hungry after.",
+          "why": "Child recognizes that the problem isn't just division but adequacy of satisfaction.",
+          "next": "Exactly — sometimes fair doesn't mean the same size; it means everyone gets what they need."
+        },
+        {
+          "tier": "strong",
+          "quote": "Because half a slice is too small. They both want a whole slice.",
+          "why": "Child grasps the core conflict: each needs more than half to feel satisfied.",
+          "next": "Right, and that's the tricky part — there's only one whole slice but two hungry people."
+        },
+        {
+          "tier": "partial",
+          "quote": "Because they both are hungry and the pizza isn't enough.",
+          "why": "Child identifies the scarcity but doesn't elaborate on why halving fails.",
+          "next": "Yes — and what would happen to each of them if they each ate half instead of a whole slice?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Matej said it wouldn't fill them. He didn't want to cut it.",
+          "why": "Child reports the story detail but doesn't explain the reasoning behind it.",
+          "next": "Good — so what was Matej thinking? Why would a half not fill him?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know, maybe they just didn't want to.",
+          "why": "Child has not engaged with the reasoning in the story.",
+          "next": "Let me ask differently: if you're really, really hungry and you eat half a slice, will you still feel hungry?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Because it would be weird.",
+          "why": "Child offers no reasoning tied to hunger, fullness, or fairness.",
+          "next": "I hear you. Let's think about their bellies — Matej said he hadn't eaten all day. Would half a slice be enough for him?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Petra wanted to flip a coin to decide who gets the pizza. What do you think about that idea?",
+      "purpose": "Encourages evaluation of fairness: is randomness fair when needs are known and unequal?",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I think it's not fair because it's just luck, and we already know Matej is really hungry from not eating all day. It should go to whoever needs it more.",
+          "why": "Child rejects the coin-flip solution because it ignores known, relevant differences in need.",
+          "next": "That's thoughtful — you're saying fair might mean looking at who needs it more, not just using luck."
+        },
+        {
+          "tier": "strong",
+          "quote": "A coin flip is kind of random, so neither of them chose it. But Matej is hungrier so maybe he should get it instead.",
+          "why": "Child grasps randomness and then moves toward a need-based alternative.",
+          "next": "Good thinking — you noticed that a coin flip doesn't look at what they actually need."
+        },
+        {
+          "tier": "partial",
+          "quote": "It's kind of fair because both have a chance to win.",
+          "why": "Child sees formal equality (equal chance) but doesn't weigh it against known inequality of need.",
+          "next": "That's one way to think about it — but does it matter that we already know one person is hungrier?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Flipping a coin is fair. You have a 50% chance.",
+          "why": "Child applies probabilistic fairness but ignores context.",
+          "next": "True about the chance — but do you remember why Matej didn't want the coin flip?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I guess it could work? Like heads or tails?",
+          "why": "Child shows minimal reasoning; offers the mechanic but not a judgment.",
+          "next": "It could work mechanically — but if you knew your brother was hungrier than you, would you feel okay losing a coin flip for the food?"
+        },
+        {
+          "tier": "needs",
+          "quote": "No, because… um… maybe he doesn't like coins?",
+          "why": "Child misses the substance of the conflict and invents a trivial objection.",
+          "next": "I don't think that was it. Let's think: Matej hadn't eaten all day. Would he feel it's fair if luck, not his need, decides?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Matej also wanted to share the tablet for his homework, but Petra wanted to use it to watch her show. What's fair there — how could they both be okay?",
+      "purpose": "Applies fairness thinking to a different resource with different time constraints",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "They could take turns — like Matej does his homework first for maybe 15 minutes, then Petra watches her show after. That way they both get to use it.",
+          "why": "Child proposes a practical, sequential solution that honors both needs with time division.",
+          "next": "That's a good plan — splitting time instead of the tablet itself. How would they know when to switch?"
+        },
+        {
+          "tier": "strong",
+          "quote": "They could use it at different times. Matej could do homework first, and then Petra could watch later before dinner.",
+          "why": "Child recognizes that timing solves the conflict; suggests a logical sequence.",
+          "next": "Yes — and you even noticed that 'before dinner' gives them a deadline so they both know it's coming."
+        },
+        {
+          "tier": "partial",
+          "quote": "Maybe they take turns? Or like half the time each person uses it.",
+          "why": "Child has the right idea (turn-taking) but is vague about the structure.",
+          "next": "Good idea — and what would you say to help them each know how long they get?"
+        },
+        {
+          "tier": "partial",
+          "quote": "They could both use it? Like at the same time?",
+          "why": "Child hasn't grasped that the resource is inherently singular; suggests simultaneity.",
+          "next": "Hmm — can you watch a show and do homework on the same tablet at the same time?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Um… Matej could get the tablet, I guess.",
+          "why": "Child defaults to giving it to one person and doesn't solve the fairness dilemma.",
+          "next": "That's one option — but what about Petra? Would she be okay waiting the whole time?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know. Maybe they fight about it?",
+          "why": "Child offers no constructive solution and predicts conflict rather than resolution.",
+          "next": "They might, if they don't come up with a plan. Can you think of a way they both could get what they need?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Now, think of a time YOU wanted something at the same time as a brother, sister, or friend. What was it, and how did you figure it out — or not?",
+      "purpose": "Bridges the story to child's lived experience; builds metacognitive awareness of own fairness reasoning",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "My brother and I both wanted to play with the same Lego set. We decided to each build something different but share the pieces, and then we made one big castle together. It made us both happy.",
+          "why": "Child recalls a concrete example and describes a creative, collaborative solution.",
+          "next": "That's wonderful — so instead of taking turns, you made it into something you could do together. Smart!"
+        },
+        {
+          "tier": "strong",
+          "quote": "My friend and I wanted the swing at the same time. We timed it — she got five minutes, then I got five minutes, and that felt fair.",
+          "why": "Child recalls a real example and a fair time-sharing solution with clear metrics.",
+          "next": "Nice — you gave yourselves a timer so you both knew it was fair. Did that work?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Me and my sister wanted to watch different shows. We picked a time for hers first and then mine.",
+          "why": "Child offers a similar solution but doesn't explain the negotiation or how they decided the order.",
+          "next": "Good — so you took turns. How did you decide who went first?"
+        },
+        {
+          "tier": "partial",
+          "quote": "We wanted the same toy, and my mum made us share it.",
+          "why": "Child describes an outcome but not the reasoning or how fairness was determined.",
+          "next": "So an adult decided for you. Did it feel fair to you, or do you think you and your sibling could have figured it out yourselves?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Um, I think I wanted a snack and my brother did too.",
+          "why": "Child recalls a vague situation but doesn't describe resolution or any reasoning.",
+          "next": "What kind of snack? And what happened — did you both get one, or did someone go without?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't remember.",
+          "why": "Child has no immediate memory to retrieve or is not engaging.",
+          "next": "That's okay — think about right now: is there something you and a friend or sibling both want this week?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Let's say you're advising Matej and Petra on the pizza *and* the tablet. What's one thing that would make them both feel the solution is actually fair?",
+      "purpose": "Synthesizes fairness principles and requires child to articulate what fairness *feels* like, not just looks like",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "They should both agree on the plan before they do it. Like they talk about it together and say, 'Okay, we both think this is fair,' so nobody feels tricked or left out.",
+          "why": "Child identifies consensus and mutual agreement as the key emotional validity condition.",
+          "next": "Exactly — fairness isn't just what happens; it's how they feel about it together."
+        },
+        {
+          "tier": "strong",
+          "quote": "Both of them should get something they wanted, even if it's not everything. Like Matej gets the pizza *and* some tablet time, and Petra gets tablet time *and* maybe a snack later.",
+          "why": "Child applies a principle of partial satisfaction across both conflicts and recognizes dignity.",
+          "next": "That's really wise — you're saying nobody should feel they lost completely."
+        },
+        {
+          "tier": "partial",
+          "quote": "They could say sorry to each other and promise to share better next time.",
+          "why": "Child recognizes emotional repair but doesn't clearly articulate fairness of the *current* solution.",
+          "next": "That's kind — and do you think saying sorry would also help them feel like the solution is fair?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Whoever is hungrier should get the pizza first.",
+          "why": "Child applies a fairness principle but doesn't address the fuller picture or the tablet.",
+          "next": "Good rule for the pizza — and for the tablet, what would make that feel fair to both?"
+        },
+        {
+          "tier": "needs",
+          "quote": "They should like the answer? Or… they should stop fighting?",
+          "why": "Child gestures toward emotional agreement but lacks language for fairness.",
+          "next": "Yes — and what would help them stop fighting and feel okay? What would make them both say, 'That's fair'?"
+        },
+        {
+          "tier": "needs",
+          "quote": "They should take turns.",
+          "why": "Child repeats a solution mechanism but doesn't address the emotional or relational condition.",
+          "next": "Turning is part of it — but think: if you're the one who has to wait for the pizza, what would help you feel okay about waiting?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "If you were Matej or Petra, what would you want the other one to *understand* about your side before you make the plan?",
+      "purpose": "Deepens perspective-taking and reveals child's understanding of empathy as prerequisite to fairness",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "If I was Matej, I'd want Petra to know that I really, truly hadn't eaten since morning, so I wasn't just being greedy — my body actually needed the food. And if I was Petra, I'd want him to know that I've been looking forward to my show all day and it makes me feel happy, so it matters to me too.",
+          "why": "Child articulates both perspectives, validates each as legitimate, and distinguishes need from entitlement.",
+          "next": "That's beautiful — you're saying both needs are real, even though they're different kinds of needs."
+        },
+        {
+          "tier": "strong",
+          "quote": "If I was Matej, I'd want her to know I'm really hungry. And if I was Petra, I'd want him to know I've been waiting a long time to relax and watch my show.",
+          "why": "Child explains both positions clearly and recognizes different but equally valid motivations.",
+          "next": "Good — so you're saying they each need to understand the other's *reason*, not just the thing they want."
+        },
+        {
+          "tier": "partial",
+          "quote": "I'd want them to understand that they're both hungry or both want something, so it's not that one is mean.",
+          "why": "Child recognizes mutual legitimacy but doesn't develop understanding of *why* each person's need matters.",
+          "next": "Right — neither one is being selfish on purpose. So what details would help each understand the other's side better?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'd want them to know that I really wanted it.",
+          "why": "Child expresses desire but doesn't elaborate on context or deeper understanding.",
+          "next": "That matters — and can you tell me *why* you wanted it so badly? What would that help the other person understand?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Um, that they should have to wait.",
+          "why": "Child misunderstands the question; confuses understanding with acceptance of unfairness.",
+          "next": "No, let me rephrase: if your sibling was in your shoes, what would you want them to *feel* about your side?"
+        },
+        {
+          "tier": "needs",
+          "quote": "That it's not fair.",
+          "why": "Child states the problem but not the empathetic insight needed to solve it.",
+          "next": "It's not fair — but what's the thing about *you* — your hunger, or your feelings about your show — that makes it hard?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "You've done some really thoughtful thinking today. Fairness isn't always easy, especially when two people want different things and there isn't enough for everyone. The best solutions happen when both people understand *why* the other one cares, and when they make the plan together so both feel heard. When you're in a fairness problem with a friend or sibling, try to remember Matej and Petra — and ask yourself: Do I understand *their* side? And will they understand *mine?* That's often the first step to finding a plan that actually works.",
+  "research": "This exercise operationalizes PEER (Prompt, Evaluate, Expand, Repeat) through six scaffolded questions that build from story comprehension (Qs 1–2) through problem-solving (Q 3), lived experience (Q 4), and synthesis (Qs 5–6). Each model answer tier provides a concrete parent 'move' — an expand (for Strong/Partial) or ZPD-sensitive scaffold (for Needs support) — that keeps the child in productive challenge. The Distancing question (Q 4) bridges narrative to child's own fairness episodes, deepening metacognitive awareness. Questions 5–6 elevate from *what is fair* to *what makes fairness feel real* (agreement, dignity, empathy), embodying Vygotsky's principle that understanding deepens through dialogic co-construction.",
+  "stimulusKind": "read"
+}

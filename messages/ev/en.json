@@ -1,0 +1,397 @@
+{
+  "app": {
+    "name": "Evolvea",
+    "tagline": "Short conversations that grow language and thinking.",
+    "subtitle": "Exercises for parents and children aged 6 to 12"
+  },
+  "tabs": {
+    "exercises": "Exercises",
+    "progress": "Progress",
+    "about": "About",
+    "messages": "Messages",
+    "profile": "Profile"
+  },
+  "common": {
+    "next": "Next",
+    "back": "Back",
+    "close": "Close",
+    "cancel": "Cancel",
+    "ok": "Got it",
+    "loading": "Loading…",
+    "skipToContent": "Skip to content",
+    "minutes": "{n} min",
+    "separator": " · ",
+    "nOfTotal": "{n} of {total}",
+    "doneOfTotal": "{n} of {total} done",
+    "textSizeNow": "Text size: {size}",
+    "optional": "(optional)",
+    "signOut": "Sign out"
+  },
+  "count": {
+    "questions": "{n, plural, one {# question} other {# questions}}",
+    "exercises": "{n, plural, one {# exercise} other {# exercises}}",
+    "years": "{n, plural, one {# year} other {# years}}",
+    "answers": "{n, plural, one {# answer} other {# answers}}",
+    "sessions": "{n, plural, one {# exercise completed} other {# exercises completed}}"
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "day": "Hello",
+      "evening": "Good evening"
+    },
+    "intro": "Choose an exercise. All you need is a quiet spot and about 10 minutes.",
+    "recommended": {
+      "label": "Recommended next",
+      "first": "Start with this one",
+      "action": "Start",
+      "openExercise": "Open exercise",
+      "materials": "You need: {materials}"
+    },
+    "continue": {
+      "label": "Unfinished exercise",
+      "progress": "You're on question {n} of {total}",
+      "action": "Continue",
+      "restart": "Start over"
+    },
+    "allDone": {
+      "title": "You have done every exercise for this age",
+      "body": "Feel free to come back to them. Children often answer more fully the second time."
+    },
+    "filter": {
+      "label": "Show exercises",
+      "ageLabel": "For age {n}",
+      "all": "All",
+      "sheetTitle": "Show exercises",
+      "note": "Showing exercises for {n}-year-olds.",
+      "showAll": "Show all",
+      "age": {
+        "option": "{n} years"
+      }
+    },
+    "list": {
+      "title": "All exercises",
+      "label": "Exercises by area"
+    },
+    "empty": "There are no exercises for this age yet.",
+    "agePillLabel": "Age {n}",
+    "agePill": {
+      "label": "Child's age: {value}. Change"
+    },
+    "restart": {
+      "title": "Start over?",
+      "body": "The answers you have recorded so far will be discarded.",
+      "confirm": "Start over"
+    }
+  },
+  "exercise": {
+    "number": "Exercise {n}",
+    "ages": "Ages {min}–{max}",
+    "done": "Done",
+    "doneOn": "Done {date}",
+    "doneTimes": "Done {n}×",
+    "inProgress": "In progress",
+    "notStarted": "Not tried yet",
+    "agesValue": "{min}–{max} years"
+  },
+  "area": {
+    "label": "Area",
+    "stories": {
+      "name": "Stories and understanding",
+      "desc": "Your child retells a story and looks for causes and connections."
+    },
+    "logic": {
+      "name": "Logic and reasoning",
+      "desc": "Puzzles, sequences and sorting. Your child explains why they think so."
+    },
+    "sounds": {
+      "name": "Words and sounds",
+      "desc": "Games with words and sounds that prepare for reading and writing."
+    },
+    "feelings": {
+      "name": "Feelings and relationships",
+      "desc": "Conversations about feelings, friendship and what is right."
+    },
+    "thinking": {
+      "name": "Thinking about thinking",
+      "desc": "Your child plans, judges how sure they are, and reviews what went well."
+    }
+  },
+  "qtype": {
+    "label": "Question type",
+    "completion": {
+      "name": "Completion",
+      "desc": "Your child finishes a sentence. Practises vocabulary and memory."
+    },
+    "recall": {
+      "name": "Recall",
+      "desc": "Your child remembers what happened. Practises memory and the order of events."
+    },
+    "open": {
+      "name": "Open-ended",
+      "desc": "Your child talks in their own words. Builds connected speech."
+    },
+    "wh": {
+      "name": "Wh- question",
+      "desc": "Who, what, where, why, how. Builds vocabulary and reasoning about causes."
+    },
+    "distancing": {
+      "name": "Distancing",
+      "desc": "Your child links the story to their own life."
+    }
+  },
+  "tier": {
+    "label": "Your child's answer",
+    "strong": {
+      "name": "Strong",
+      "hint": "Complete and clear",
+      "helper": "The answer is complete. Now you can stretch your child a little further.",
+      "short": "Strong"
+    },
+    "partial": {
+      "name": "Partial",
+      "hint": "Part of it is there",
+      "helper": "Part of the answer is there. A small hint will help fill in the rest.",
+      "short": "Partial"
+    },
+    "needs": {
+      "name": "Needs support",
+      "hint": "Silence, “I don't know”, or off topic",
+      "helper": "Not a failure, but an invitation to help. Offer a smaller hint, not the answer.",
+      "short": "Needs support"
+    },
+    "none": {
+      "name": "Not recorded"
+    }
+  },
+  "detail": {
+    "format": "Format",
+    "ages": "Ages",
+    "duration": "Duration",
+    "area": "Area",
+    "questions": "Questions",
+    "skills": "Skills",
+    "materials": "Materials",
+    "materialsNone": "Nothing needed",
+    "frameworks": "Methods",
+    "beforeStart": "Before you start",
+    "beforeStartBody": "Sit next to your child somewhere quiet. You hold the phone and read aloud. If your child gets tired, it is fine to stop and come back another time.",
+    "slovakNote": "Note on Slovak",
+    "research": "Research behind this exercise",
+    "start": "Start",
+    "continue": "Continue",
+    "restart": "Start over",
+    "lastDone": "Last done {date}",
+    "back": "Exercises",
+    "summary": {
+      "read": "You read a short text together and talk about it ({questions}).",
+      "pictures": "You show your child pictures and talk about them ({questions}).",
+      "parent": "You play together, then talk about it ({questions}).",
+      "reflection": "A short reflection together right after another exercise ({questions})."
+    },
+    "researchFrameworks": "Methods: {list}",
+    "activeOther": "You have “{title}” in progress.",
+    "beforeStartPictures": "Sit next to your child somewhere quiet. Hold the phone so your child can see the picture well, and read the questions aloud.",
+    "beforeStartReflection": "Do this exercise right after any other one, while it is still fresh for you and your child."
+  },
+  "stimulus": {
+    "story": "Story",
+    "puzzle": "Puzzle",
+    "game": "Game",
+    "picture": "Picture",
+    "reflection": "Reflection"
+  },
+  "player": {
+    "progress": "Exercise progress",
+    "close": "Close exercise",
+    "intro": "Intro",
+    "sayToChild": "Say to your child",
+    "readAloud": "Read aloud",
+    "showPicture": "Show your child the picture",
+    "pictureDescription": "Picture description",
+    "pictureOf": "Picture {n} of {total}",
+    "picturePrev": "Previous picture",
+    "pictureNext": "Next picture",
+    "questionOf": "Question {n} of {total}",
+    "purpose": "What it develops",
+    "ask": "Ask",
+    "listenTip": "Give your child time to think.",
+    "howAnswered": "How did your child answer?",
+    "chooseHint": "Choose the closest option. None of them is wrong.",
+    "sayNext": "You say next",
+    "examples": "Example answers",
+    "childSaid": "Child said",
+    "why": "Why",
+    "showAll": "All example answers",
+    "hideAll": "Hide example answers",
+    "changeTier": "Change answer",
+    "next": "Next",
+    "back": "Back",
+    "toWrapUp": "Wrap up",
+    "wrapUp": "Wrap up together",
+    "done": "Done",
+    "textSize": "Text size",
+    "textSmaller": "Smaller text",
+    "textLarger": "Larger text",
+    "exit": {
+      "title": "End the exercise?",
+      "body": "We will save where you are. You can continue later.",
+      "confirm": "End",
+      "cancel": "Keep going",
+      "discard": "Discard progress"
+    },
+    "toQuestions": "On to the questions",
+    "forParent": "For you, not to read aloud",
+    "skipQuestion": "Skip this question",
+    "whichExample": "What was your child's answer most like?",
+    "showAllShort": "All",
+    "allAnswers": "Example answers",
+    "useAnswer": "Choose",
+    "useAnswerLabel": "Choose this answer",
+    "summaryTitle": "Today's exercise",
+    "summaryNote": "These are not points or grades. Questions where your child needed support show you what to try next time.",
+    "skipped": "Not recorded: {n}",
+    "pictures": "Pictures",
+    "openPicture": "Enlarge picture",
+    "pictureViewer": "Full-screen picture",
+    "other": {
+      "title": "Another exercise is in progress",
+      "body": "You have not finished “{title}”. If you start “{next}”, that progress will be discarded.",
+      "keep": "Continue that exercise",
+      "discard": "Discard and start new"
+    },
+    "showStory": "Show the story",
+    "showInstructions": "Show instructions",
+    "showPictures": "Show pictures",
+    "prepare": "Get ready: {materials}",
+    "reflectNext": "Continue with a short reflection (5 min)"
+  },
+  "summary": {
+    "title": "Exercise complete",
+    "thanks": "Thank you for the time together.",
+    "answered": "Together you went through {questions}.",
+    "tiers": "Strong: {strong} · Partial: {partial} · Needs support: {needs}",
+    "note": "Questions where your child needed support show you what to try next time.",
+    "saved": "Saved to Progress.",
+    "done": "Done",
+    "toList": "Back to exercises"
+  },
+  "progress": {
+    "title": "Progress",
+    "intro": "An overview of the exercises you have done together. No points, no scores.",
+    "tried": "{n} of {total} exercises tried",
+    "history": "History",
+    "item": "{date} · {title}",
+    "itemTiers": "Strong: {strong}, partial: {partial}, needs support: {needs}",
+    "unfinished": "Unfinished",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "empty": {
+      "title": "Nothing here yet",
+      "body": "When you finish your first exercise, you will find it here.",
+      "action": "Choose an exercise"
+    },
+    "stat": {
+      "sessionsLabel": "exercises completed",
+      "tried": "exercises tried",
+      "questions": "questions answered",
+      "of": "of {total}",
+      "sessions": "{n, plural, one {exercise completed} other {exercises completed}}"
+    },
+    "open": "Open record: {title}",
+    "detail": {
+      "answers": "Your child's answers",
+      "unanswered": "Not recorded"
+    },
+    "repeat": "Repeat this exercise",
+    "resume": "Continue exercise: {title}",
+    "legend": {
+      "strong": "Strong",
+      "partial": "Partial",
+      "needs": "Needs support"
+    }
+  },
+  "about": {
+    "title": "About the method",
+    "howItWorks": "How it works",
+    "research": "The research behind the exercises",
+    "principles": "Good to know",
+    "references": "References",
+    "refsLabel": "References: {refs}",
+    "privacy": "Privacy",
+    "disclaimer": "Please note",
+    "settingsLabel": "Settings",
+    "version": "Version {version}",
+    "refsClose": "References",
+    "tiersLabel": "Three answer levels",
+    "tiers": {
+      "intro": "After each question you choose the example your child's answer is most like. It is not a grade, just a guide to what to say next."
+    },
+    "qtypes": "Five question types",
+    "settings": {
+      "preview": "This is how the text you read aloud will look."
+    },
+    "refsOpen": "Open reference {n}"
+  },
+  "settings": {
+    "title": "Settings",
+    "childAgeLabel": "Child's age",
+    "childAge": {
+      "help": "We suggest exercises based on age.",
+      "notSet": "Not set"
+    },
+    "languageLabel": "Language",
+    "language": {
+      "sk": "Slovenčina",
+      "en": "English",
+      "de": "Deutsch",
+      "deHint": "Exercise content stays in Slovak."
+    },
+    "themeLabel": "Appearance",
+    "theme": {
+      "system": "Match system",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "textSizeLabel": "Text size",
+    "textSize": {
+      "small": "Smaller",
+      "normal": "Default",
+      "large": "Larger",
+      "xlarge": "Largest",
+      "preview": "This is how the text you read aloud will look."
+    }
+  },
+  "toast": {
+    "dismiss": "Close"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page does not exist or has moved.",
+    "action": "Back to exercises"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "Please try again. If the problem continues, reload the page.",
+    "retry": "Try again"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "unread": "{n, plural, one {# new message} other {# new messages}}"
+  },
+  "format": {
+    "story": "Story",
+    "pictureStory": "Picture story",
+    "picture": "Picture",
+    "riddle": "Puzzle",
+    "wordGame": "Word game",
+    "dilemma": "Dilemma",
+    "reflection": "Reflection",
+    "task": "Task"
+  },
+  "stepper": {
+    "decrease": "Fewer",
+    "increase": "More",
+    "value": "Value: {n}"
+  }
+}

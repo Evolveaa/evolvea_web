@@ -1,0 +1,88 @@
+{
+  "intro": "Evolvea guides you step by step through short conversations with your child aged 6 to 12. The exercises are based on established research into how children learn to talk, understand and think.",
+  "howItWorks": [
+    {
+      "title": "Read",
+      "body": "First read the intro aloud, then the story, the puzzle or the rules of the game. In picture exercises, show your child the pictures."
+    },
+    {
+      "title": "Ask",
+      "body": "Ask the questions one at a time, in order. Each one shows its question type and what it develops."
+    },
+    {
+      "title": "Listen and tap",
+      "body": "Give your child time. Then choose the example answer that is closest to theirs: strong, partial or needs support."
+    },
+    {
+      "title": "Say next",
+      "body": "The app suggests a line to follow on with. After a strong answer, you use it to stretch your child a little further; otherwise you give a gentle hint without handing over the answer."
+    }
+  ],
+  "pillars": [
+    {
+      "title": "Dialogic reading",
+      "body": "The parent becomes the listener and the child becomes the storyteller. Research has shown that when parents ask questions and let the child talk, children make measurable gains in expressive language. That is why every exercise is a conversation: you ask, notice the answer, add a little to it, and invite your child to say it again.",
+      "refs": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "title": "Story grammar",
+      "body": "Children understand and remember stories better when they know how stories are built: a setting, a problem, attempts to solve it, and an ending. The questions follow this order, from “What is happening?” to “How was it solved, and how did everyone feel?”.",
+      "refs": [
+        4
+      ]
+    },
+    {
+      "title": "Zone of Proximal Development and scaffolding",
+      "body": "Between what a child can do alone and what they can do with a little help lies the space where they learn most. That is why every question has several example answers instead of one right one. When your child needs support, you offer a smaller hint rather than the answer.",
+      "refs": [
+        5,
+        6
+      ]
+    },
+    {
+      "title": "Metacognition (thinking about thinking)",
+      "body": "Metacognition means thinking about your own thinking, for example judging how sure you are. Research shows children can learn this and that it helps them reason better. Some exercises end with “How sure are you? Why?” or a Plan, Do, Review cycle.",
+      "refs": [
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "title": "Phonemic awareness",
+      "body": "The word and sound games build on D. B. Elkonin's method: the child pushes a token into a box for each sound in a word, so the sounds become visible. M. Mikulajová adapted the method for Slovak, which is why the games use Slovak example words.",
+      "refs": [
+        11,
+        12,
+        13
+      ]
+    }
+  ],
+  "principles": [
+    "There is no single right answer. The levels describe how complete an answer is, not how good your child is.",
+    "“Needs support” is not a failure. It is an invitation to help with a small hint.",
+    "Little and often works best. If your child is tired, it is fine to stop and come back another time."
+  ],
+  "references": [
+    "Whitehurst, G. J., Falco, F. L., Lonigan, C. J., Fischel, J. E., DeBaryshe, B. D., Valdez-Menchaca, M. C., & Caulfield, M. (1988). Accelerating language development through picture book reading. Developmental Psychology, 24(4), 552–559.",
+    "Zevenbergen, A. A., & Whitehurst, G. J. (2003). Dialogic reading: A shared picture book reading intervention for preschoolers. In A. van Kleeck, S. A. Stahl, & E. B. Bauer (Eds.), On reading books to children: Parents and teachers (pp. 177–200). Lawrence Erlbaum Associates.",
+    "What Works Clearinghouse. (2007). Dialogic Reading: WWC Intervention Report. U.S. Department of Education, Institute of Education Sciences.",
+    "Stein, N. L., & Glenn, C. G. (1979). An analysis of story comprehension in elementary school children. In R. O. Freedle (Ed.), New directions in discourse processing (Vol. 2, pp. 53–120). Ablex.",
+    "Vygotsky, L. S. (1978). Mind in society: The development of higher psychological processes (M. Cole, V. John-Steiner, S. Scribner, & E. Souberman, Eds.). Harvard University Press.",
+    "Wood, D., Bruner, J. S., & Ross, G. (1976). The role of tutoring in problem solving. Journal of Child Psychology and Psychiatry, 17(2), 89–100.",
+    "van Loon, M. H., de Bruin, A. B. H., van Gog, T., van Merriënboer, J. J. G., & Dunlosky, J. (2017). Can students evaluate their understanding of cause-and-effect relations? The effects of diagram completion on monitoring accuracy. Acta Psychologica, 173, 128–136.",
+    "Roebers, C. M. (2017). Executive function and metacognition: Towards a unifying framework of cognitive self-regulation. Developmental Review, 45, 31–51.",
+    "Education Endowment Foundation. (2021). Metacognition and Self-Regulated Learning: Guidance Report (2nd ed.). London: EEF.",
+    "Flavell, J. H. (1979). Metacognition and cognitive monitoring: A new area of cognitive–developmental inquiry. American Psychologist, 34(10), 906–911.",
+    "Mikulajová, M., et al. (2012). Trénink jazykových schopností podle D. B. Eľkonina [Training of language abilities according to D. B. Elkonin: Slovak adaptation]. Bratislava: Dialóg.",
+    "Elkonin, D. B. (1973). U.S.S.R. In J. Downing (Ed.), Comparative reading: Cross-national studies of behavior and processes in reading and writing (pp. 551–579). Macmillan.",
+    "Adams, M. J., Foorman, B. R., Lundberg, I., & Beeler, T. (1998). Phonemic awareness in young children: A classroom curriculum. Baltimore: Paul H. Brookes."
+  ],
+  "privacy": "We store only your child's first name, year of birth and avatar. The data is kept on servers in the European Union and only you and the speech therapist you are linked with can see it. You can permanently delete all of your child's data in Profile at any time. We never record your child's voice unless you explicitly allow it in Profile.",
+  "disclaimer": "Evolvea supports language and thinking at home, but it does not replace a speech therapist or psychologist. If you are worried about your child's development, please talk to a professional."
+}

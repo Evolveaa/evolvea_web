@@ -1,0 +1,358 @@
+{
+  "slug": "cv-13",
+  "n": 13,
+  "lang": "en",
+  "area": "logic",
+  "title": "The Recipe Gone Wrong",
+  "format": "Sequence & prediction puzzle",
+  "ageMin": 7,
+  "ageMax": 9,
+  "time": "10–15 min",
+  "frameworks": [
+    "Story grammar",
+    "Metacognitive reflective questioning"
+  ],
+  "skills": [
+    "Sequencing and causal reasoning",
+    "Error detection and self-correction",
+    "Predictive thinking",
+    "Metacognitive reflection",
+    "Vocabulary: ingredients and baking methods"
+  ],
+  "materials": "Nothing needed: the six recipe pictures are on screen.",
+  "setup": "Today we're going to look at someone's recipe for making cookies. But something went wrong! Your job is to be a detective and find the mistake, then tell me what you think will happen if we bake it like this.",
+  "stimulusLabel": "Picture sequence (for the illustrator)",
+  "stimulus": "The Cookie Recipe Sequence (6 panels for an illustrator):\n\nPanel 1: A kitchen counter. A child in an apron stands with a mixing bowl. Next to the bowl: a bag of flour, a box marked \"SALT\" (close-up, very clear), eggs in a carton, and a stick of butter.\n\nPanel 2: The child cracks an egg into the bowl. Flour is being poured in. The salt box is still visible and open on the counter.\n\nPanel 3: The child is spooning a white granular substance from the SALT box (not the sugar jar, which sits unpoured behind it) into the bowl. The salt box is clearly labelled.\n\nPanel 4: The child stirs the mixture vigorously. The bowl contents look pale and lumpy.\n\nPanel 5: The child drops spoonfuls of dough onto a baking tray and slides it into an oven. A timer is set.\n\nPanel 6: The oven door opens. Golden cookies sit on the tray, but they have an unusual sheen and the child's face shows confusion or surprise.\n\nThis sequence is meant to show a baking narrative with a deliberate error (salt instead of sugar) that will produce an unexpected, inedible result. The child must spot the substitution and predict the consequence.",
+  "questions": [
+    {
+      "type": "recall",
+      "text": "Look at all the pictures in order. Can you tell me what the child is trying to make?",
+      "purpose": "Establishes the intended goal of the recipe and story context",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Cookies! The child is making cookies for baking.",
+          "why": "Clearly identifies the product and acknowledges the action of baking.",
+          "next": "Yes! And look at all the ingredients they're using. What do you notice about the ingredients in the first picture?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Cookies.",
+          "why": "Correct answer, direct and clear, though not elaborated.",
+          "next": "That's right. Now let's look at the ingredients. What can you see on the counter?"
+        },
+        {
+          "tier": "partial",
+          "quote": "They're making something in the bowl. Like a recipe thing.",
+          "why": "Shows understanding of the baking action but does not name the product yet.",
+          "next": "Good observation—they are making something! Do you see what goes into the oven at the end? What do we call that?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, baking. They're baking.",
+          "why": "Identifies the action (baking) but not the specific product.",
+          "next": "Yes, they're baking something. At the end, look at picture 6—what comes out of the oven?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Food.",
+          "why": "Too vague; does not name the intended product or show engagement with the sequence.",
+          "next": "Yes, it's food! Let me help: at the very end, the child opens the oven and takes out… what do you think? Look at the shape of the things on the tray."
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know what they're making.",
+          "why": "No engagement with the visual sequence or the narrative.",
+          "next": "That's okay—let's start with the first picture. What do you see the child doing? Is he eating, building, or cooking?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Now look very carefully at pictures 3 and 4. The child has put something in the bowl from one of these containers. Can you see which box or jar they're using?",
+      "purpose": "Develops visual attention to detail and sets up the error detection task",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "They're using the salt box! It says SALT on it, and they're putting the white stuff in the bowl.",
+          "why": "Identifies the salt box by reading the label and describes the action accurately.",
+          "next": "Excellent! You read the label. Now, do you remember—when we make cookies, do we usually put salt or sugar in the dough?"
+        },
+        {
+          "tier": "strong",
+          "quote": "That's the salt. The box says salt.",
+          "why": "Correctly identifies the salt box and labels it; clear and direct.",
+          "next": "Yes, well spotted! And is salt the right ingredient for cookies?"
+        },
+        {
+          "tier": "partial",
+          "quote": "They're using that white box thing.",
+          "why": "Points to the correct container but does not name it by reading the label.",
+          "next": "Good—you can see a white container. Can you read what's written on the box? Look closely."
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, I think it's sugar.",
+          "why": "Guesses the expected ingredient but misidentifies the actual one shown.",
+          "next": "Let's look together at the label on the box. What letters do you see? Does it say S-U… or S-A…?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The white stuff from the counter.",
+          "why": "Vaguely identifies the source but does not engage with the label or the distinction between salt and sugar.",
+          "next": "I see—you're looking at the white powder. Can you see the word written on the box? It starts with an 'S'. Is it S-A-L-T or S-U-G-A-R?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'm not sure. Is there a difference?",
+          "why": "Shows minimal engagement and does not yet distinguish between the two ingredients.",
+          "next": "Great question! There is a big difference. Salt makes food salty and bitter. Sugar makes food sweet. Look at the picture—which one do you think the child grabbed?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Why do you think using salt instead of sugar is a problem for the cookies?",
+      "purpose": "Promotes causal reasoning and understanding of ingredient function",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Because salt tastes really salty and yucky, and sugar makes cookies sweet and delicious. So the cookies will taste gross and salty, not sweet like they should be.",
+          "why": "Explains the contrast between the two ingredients and predicts the sensory outcome clearly.",
+          "next": "Exactly! You understand that salt and sugar do completely different things. What else might happen? What about the texture—will the cookies feel the same?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Because cookies are supposed to be sweet, and salt is salty. So they won't taste good.",
+          "why": "Correct causal link between ingredient and taste; demonstrates understanding of the problem.",
+          "next": "Yes! Cookies are supposed to be sweet. Now, do you think the cookies will still look normal, or will they look different?"
+        },
+        {
+          "tier": "partial",
+          "quote": "It makes them taste bad because salt is salty.",
+          "why": "Identifies the core problem (salt makes things salty) but does not elaborate on the contrast with sugar.",
+          "next": "You're right—salt is salty and will make the cookies taste wrong. Why did the recipe ask for sugar instead?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, because you're not supposed to put salt in cookies.",
+          "why": "States the rule but does not explain the reasoning or sensory consequence.",
+          "next": "Good—salt isn't meant for cookies. But why not? What would happen if you tasted it?"
+        },
+        {
+          "tier": "needs",
+          "quote": "It's wrong.",
+          "why": "Recognizes an error but offers no reasoning or prediction.",
+          "next": "You're right that it's wrong. Let me ask differently: If you tasted salt, what would your mouth feel like? Salty or sweet?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know. Maybe the cookies won't cook.",
+          "why": "Predicts a different problem (cooking failure) rather than the taste/texture issue; shows some reasoning but off-track.",
+          "next": "That's a thoughtful guess! But actually, the cookies will probably bake just fine. The problem is: how will they taste? Think about licking salt—does it taste good in cookies?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Imagine you took a bite of one of these cookies made with salt. What would you notice first?",
+      "purpose": "Connects abstract understanding to personal sensory experience and prediction",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I would taste salt right away and it would be super gross. My mouth would feel salty and weird, not sweet like a real cookie. I'd probably spit it out.",
+          "why": "Uses personal sensory language ('taste', 'mouth would feel') and predicts a realistic reaction with elaboration.",
+          "next": "That's exactly what would happen! Your taste buds would say 'This is not right!' You're thinking like a real baker now. What would you do next?"
+        },
+        {
+          "tier": "strong",
+          "quote": "It would taste salty, not sweet. I wouldn't like it.",
+          "why": "Makes a clear sensory prediction and adds a personal judgment; connected and direct.",
+          "next": "Right! And now you know what went wrong. If you were the baker, what would you do to fix it?"
+        },
+        {
+          "tier": "partial",
+          "quote": "It would taste weird and bad.",
+          "why": "Predicts a negative taste outcome but does not specify the sensory detail (salty vs. sweet).",
+          "next": "Yes, it would taste strange! More specifically, would it taste sweet or salty?"
+        },
+        {
+          "tier": "partial",
+          "quote": "It would not be good.",
+          "why": "Offers a personal judgment but minimal sensory or predictive detail.",
+          "next": "You're right. But what would your tongue tell you? Would it taste salty, sweet, or something else?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'd chew it and it would be crunchy.",
+          "why": "Focuses on texture rather than taste; misses the core consequence of the salt substitution.",
+          "next": "Good thinking about the texture! But before you even chew it, what would happen when it touches your tongue? Would it taste like a sweet cookie or something salty?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know. Maybe it would be okay?",
+          "why": "Minimally engaged; does not commit to a prediction or show understanding of salt's effect.",
+          "next": "Let me help: you like salty potato chips and sweet candy, right? These cookies would taste like salty chips, not candy. That's why they'd taste wrong!"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Look back at the pictures. If you were helping this child, what would you tell them to do instead?",
+      "purpose": "Develops problem-solving and directional language; child applies understanding to the sequence",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I would say, 'Stop! Use the sugar jar instead of the salt box.' I'd point to the sugar and say, 'Use this white stuff—it's in the jar behind the salt.' Then they'd have sweet cookies.",
+          "why": "Provides a clear, actionable instruction and explains the alternative; demonstrates grasp of the fix.",
+          "next": "Brilliant! You'd give them very clear directions. Now, when would be the best time to tell them—before they mix it, or after?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I'd tell them to use sugar instead of salt, because sugar is what you put in cookies.",
+          "why": "Identifies the correct swap and explains the reasoning clearly.",
+          "next": "Exactly! And can you think of any other things that are white and granular? How would you help them tell the difference?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Use the sugar box.",
+          "why": "Identifies the correct ingredient but gives minimal direction or reasoning.",
+          "next": "Good! Where is the sugar? What would you say to show them where it is?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Don't use the salt. Use something else.",
+          "why": "Identifies the problem but does not name the correct alternative.",
+          "next": "You're right—don't use salt. But what should they use instead? Look at the picture: what other white ingredient is there?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Tell them they made a mistake.",
+          "why": "Points out the error but offers no solution or guidance.",
+          "next": "Yes, they made a mistake. Now, how would you fix it? What ingredient should go into the bowl?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know. Maybe they shouldn't bake cookies.",
+          "why": "Does not engage with the problem-solving task; suggests abandoning the recipe rather than fixing it.",
+          "next": "That's one idea, but I have another: instead of giving up, what if you help them change one thing? What if they used sugar instead? Would that work better?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "How did you figure out that salt was the mistake? What did you look for?",
+      "purpose": "Develops metacognitive awareness of detective strategies and label-reading",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I looked at the labels on the boxes and jars. I saw the word 'SALT' written on the box, and then I remembered that we usually put sugar in cookies, not salt. So I knew that was the wrong ingredient.",
+          "why": "Articulates a clear strategy (reading labels + comparing to prior knowledge) and explains the reasoning.",
+          "next": "Wow, you're describing exactly how a detective works! You used the clue (the label) and what you already know. What other clues could have helped you?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I read the box and it said 'salt'. I know cookies need sugar, so that was wrong.",
+          "why": "Explains the detection strategy simply and clearly; uses both visual clue and prior knowledge.",
+          "next": "Perfect! You read the label and compared it to what you know about recipes. That's smart thinking."
+        },
+        {
+          "tier": "partial",
+          "quote": "I looked at the picture and saw it was the wrong thing.",
+          "why": "Shows engagement with the task but does not articulate the specific strategy or reasoning.",
+          "next": "Good! What did you see that made you know it was wrong? Was it the label, or the shape, or something else?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, I just knew it was salt.",
+          "why": "States a conclusion but does not explain the process or reasoning behind it.",
+          "next": "You figured it out! But how? Did you read something, or remember something about cookies?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Because it looked bad.",
+          "why": "Offers a vague judgment without explaining what was observed or how the reasoning works.",
+          "next": "It did look like something was wrong! But what exactly did you notice? Was it the box, the label, the colour, or something else?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'm not sure. I just looked at the pictures.",
+          "why": "Shows minimal engagement with the metacognitive reflection; no strategy articulated.",
+          "next": "That's a good start. Let me help: when you looked at picture 3, you saw the child picking up a white box. What was written on that box?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "If the child had followed the recipe correctly with sugar, what do you think the cookies in picture 6 would look and taste like?",
+      "purpose": "Consolidates understanding by contrasting the error outcome with the intended outcome",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "They would be golden and delicious! They'd taste sweet and soft, and I would want to eat them. They'd smell yummy, too. That's what cookies are supposed to be like.",
+          "why": "Provides a rich, multisensory description (taste, texture, smell, appearance) and explicitly contrasts with the error outcome.",
+          "next": "Yes! Now you can see the difference between a mistake and a success. Why do you think sugar makes such a big difference?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The cookies would be sweet and golden, and they'd taste good. That's what real cookies are like.",
+          "why": "Clearly describes the expected outcome with taste and appearance; understands the contrast.",
+          "next": "Exactly! Sugar makes them sweet and delicious. Did salt do that?"
+        },
+        {
+          "tier": "partial",
+          "quote": "They would be good and sweet.",
+          "why": "Identifies the taste outcome correctly but offers minimal description of appearance or texture.",
+          "next": "Yes, they'd be sweet! What would they look like? Would they be brown, golden, hard, or soft?"
+        },
+        {
+          "tier": "partial",
+          "quote": "They would taste nice.",
+          "why": "Makes a correct judgment but does not elaborate with sensory details.",
+          "next": "They would! But tell me more: what would 'nice' mean? Sweet? Soft? Crunchy?"
+        },
+        {
+          "tier": "needs",
+          "quote": "They would be cookies.",
+          "why": "States an obvious outcome without describing the sensory or taste difference.",
+          "next": "You're right—they'd still be cookies! But would they taste good or bad? Sweet or salty?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know. Maybe the same as the salty ones?",
+          "why": "Does not grasp the contrast between the salt outcome and the intended outcome; shows minimal understanding.",
+          "next": "Actually, they'd be very different! With sugar, they'd taste sweet and yummy. With salt, they'd taste icky and salty. Which would you rather eat?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "You did wonderful thinking today! You found the mistake, figured out why it was a problem, and explained how to fix it. That's exactly what a baker—or a detective—does: look carefully at the steps, notice what's different, and think about what happens next. If you ever help an adult bake for real, remember: read the labels on the jars and boxes, and think about what each ingredient does. Good detectives like you catch mistakes before they happen!",
+  "research": "This exercise operationalises story grammar by requiring the child to identify the protagonist (the baker), goal (sweet cookies), problem (salt/sugar substitution), and consequence (inedible outcome), developing sequential understanding and causal chains. Metacognitive reflection is embedded in Q6 (detection strategy) and throughout the Expand moves, where the parent explicitly names the child's thinking process (\"You're thinking like a detective\"; \"You're thinking like a real baker\") and invites articulation of strategies, promoting self-aware learning and transfer.",
+  "stimulusKind": "pictures",
+  "pictures": [
+    {
+      "src": "/illustrations/cv/ex13-1.en.svg",
+      "alt": "A child in an apron stands by a mixing bowl; on the counter are flour, a box marked SALT, eggs and butter."
+    },
+    {
+      "src": "/illustrations/cv/ex13-2.en.svg",
+      "alt": "The child cracks an egg into the bowl and pours in flour; the open salt box stands on the counter."
+    },
+    {
+      "src": "/illustrations/cv/ex13-3.en.svg",
+      "alt": "The child spoons white grains from the SALT box into the bowl; the closed sugar jar sits behind it."
+    },
+    {
+      "src": "/illustrations/cv/ex13-4.en.svg",
+      "alt": "The child stirs the pale, lumpy dough hard; the open salt and the closed sugar stand beside it."
+    },
+    {
+      "src": "/illustrations/cv/ex13-5.svg",
+      "alt": "The child slides a tray of dough mounds into the oven; the oven timer is set."
+    },
+    {
+      "src": "/illustrations/cv/ex13-6.svg",
+      "alt": "The oven is open, the golden cookies on the tray have a strange shine, and the child looks surprised."
+    }
+  ]
+}

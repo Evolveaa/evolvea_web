@@ -1,0 +1,289 @@
+{
+  "slug": "cv-08",
+  "n": 8,
+  "lang": "en",
+  "area": "logic",
+  "title": "Whose Umbrella?",
+  "format": "Logic puzzle",
+  "ageMin": 8,
+  "ageMax": 10,
+  "time": "15–20 min",
+  "frameworks": [
+    "Metacognitive reflective questioning",
+    "Dialogic reading (CROWD/PEER)"
+  ],
+  "skills": [
+    "Logical reasoning",
+    "Working memory",
+    "Explaining reasoning aloud",
+    "Eliminating impossible options",
+    "Sequential deduction"
+  ],
+  "materials": "Paper and a pencil. Draw a grid on paper with three rows (children) and three columns (umbrella colours). Optional: red, blue and yellow pencils.",
+  "setup": "Say: \"Today we're puzzle detectives. Three friends each have an umbrella—red, blue, or yellow. I'll give you three clues, and you work out who owns which umbrella. You can draw a grid or just think it through, and tell me your reasoning as you go.\"",
+  "stimulusLabel": "The puzzle",
+  "stimulus": "Three friends—Maya, Ethan, and Sophie—walked to school in the rain. Each had a different coloured umbrella: red, blue, or yellow. Here are the clues:\n1. Maya's umbrella is not blue.\n2. Ethan's umbrella is either red or yellow.\n3. Sophie's umbrella is not yellow.\n\nUse the clues to figure out: Who owns the red umbrella? Who owns the blue umbrella? Who owns the yellow umbrella?",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Look at clue 1: Maya's umbrella is not blue. What colour could Maya's umbrella be?",
+      "purpose": "Identifies the logical range once one option is ruled out",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Maya's umbrella could be red or yellow, because it's not blue.",
+          "why": "Names both remaining options with explicit reasoning.",
+          "next": "Exactly—you ruled out blue, so two colours are left. Great start."
+        },
+        {
+          "tier": "strong",
+          "quote": "Red or yellow, 'cause the clue said not blue.",
+          "why": "Correct options clearly stated with brief causal link.",
+          "next": "Perfect—those are the only two that fit that clue."
+        },
+        {
+          "tier": "partial",
+          "quote": "Red or yellow.",
+          "why": "Correct answer but no reasoning given.",
+          "next": "Yes! How did you know those two? What did clue 1 rule out?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Maybe red?",
+          "why": "Names one correct option but misses the other and sounds uncertain.",
+          "next": "Red is one—could she have yellow too, looking at clue 1?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know. Maybe all of them?",
+          "why": "Shows the child hasn't applied the negation constraint.",
+          "next": "The clue says her umbrella is *not* blue. Cross blue off—what two colours are left?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Blue, because she has a blue one.",
+          "why": "Directly contradicts clue 1, suggesting the child hasn't engaged with it.",
+          "next": "Let's read clue 1 again together: 'Maya's umbrella is NOT blue.' So what colours *could* it be?"
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Now look at clue 2: Ethan's umbrella is either red or yellow. That rules out one colour for Ethan. Which colour can't he have?",
+      "purpose": "Applies a positive constraint to identify what is excluded",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Ethan can't have blue. Clue 2 says his umbrella is red or yellow, so blue is ruled out.",
+          "why": "Identifies the excluded colour and explains using the clue's structure.",
+          "next": "Yes—if he can only have red or yellow, blue is definitely out."
+        },
+        {
+          "tier": "strong",
+          "quote": "He can't have blue, because it says red or yellow.",
+          "why": "Correct conclusion with brief justification.",
+          "next": "Right—red and yellow are his only options, so blue's eliminated."
+        },
+        {
+          "tier": "partial",
+          "quote": "Blue.",
+          "why": "Correct answer with no supporting reasoning.",
+          "next": "Good. Why can't he have blue?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Uh, red?",
+          "why": "Names a colour Ethan *can* have, not the one he can't; shows confusion about the question.",
+          "next": "Red is possible for him. But what about blue? Can he have blue or not?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know.",
+          "why": "Indicates the child hasn't processed the either/or constraint.",
+          "next": "The clue says Ethan's umbrella is red *or* yellow. Does that mean he could have blue?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Yellow.",
+          "why": "Identifies a colour Ethan *can* have, not the one he can't; suggests a logic error.",
+          "next": "Clue 2 says he *can* have yellow. So blue is the one he can't have. Do you see why?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Now clue 3: Sophie's umbrella is not yellow. What colours *could* Sophie's umbrella be?",
+      "purpose": "Applies negation to narrow Sophie's options",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Sophie's could be red or blue, because yellow is ruled out.",
+          "why": "Both options named with explicit negation logic.",
+          "next": "Perfect—yellow is out, so you're left with red and blue."
+        },
+        {
+          "tier": "strong",
+          "quote": "Red or blue—not yellow.",
+          "why": "Correct options stated concisely with the ruled-out colour.",
+          "next": "Exactly. Two colours left for Sophie."
+        },
+        {
+          "tier": "partial",
+          "quote": "Red or blue.",
+          "why": "Correct but no reasoning.",
+          "next": "Yes. What did clue 3 rule out for her?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Maybe red?",
+          "why": "One correct option but uncertain and incomplete.",
+          "next": "Red is possible. Could she have blue too?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Yellow.",
+          "why": "Names the colour clue 3 explicitly rules out.",
+          "next": "The clue says she's *not* yellow. So what colours *are* left?"
+        },
+        {
+          "tier": "needs",
+          "quote": "All three colours.",
+          "why": "Shows the child hasn't applied the exclusion.",
+          "next": "Clue 3 says her umbrella is not yellow. Cross off yellow. What two colours remain?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "So far, we know: Maya can have red or yellow. Ethan can have red or yellow. Sophie can have red or blue. Look at those options—there's one colour that only one person can have. Which colour is it, and who must own it?",
+      "purpose": "Recognises unique constraint as a deduction lever",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Blue. Only Sophie can have blue, because Maya and Ethan can't—they can only have red or yellow.",
+          "why": "Correctly identifies blue as exclusive to Sophie and explains why using all three constraints.",
+          "next": "Brilliant! You've narrowed it down by spotting that Sophie is the only one who *can* have blue."
+        },
+        {
+          "tier": "strong",
+          "quote": "Sophie has blue, 'cause she's the only one who can.",
+          "why": "Correct deduction stated confidently with basic reasoning.",
+          "next": "Yes—that's how puzzles work. When only one person fits, they must be the answer."
+        },
+        {
+          "tier": "partial",
+          "quote": "Blue is Sophie's.",
+          "why": "Correct answer but no explanation of the reasoning.",
+          "next": "Right! How did you figure that out? Who else *could* have blue?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Blue? Or maybe red?",
+          "why": "Identifies blue correctly but sounds uncertain and doesn't firmly establish the owner.",
+          "next": "Blue is a strong guess. Does anyone else *have* to be able to have blue?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'm not sure. Maybe they all have different colours?",
+          "why": "Recognises that people have different colours but hasn't applied the constraints.",
+          "next": "Yes, they each have a different colour. Let's look: can Maya have blue?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Red.",
+          "why": "Names a colour but doesn't identify which person or the unique constraint logic.",
+          "next": "Red is one colour, yes. But which colour can *only one person* have? Look at blue—who can have blue?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Great! Sophie has blue. Now Maya and Ethan share red and yellow between them. Both can have red or yellow. Is there anything else that would help you figure out who gets which?",
+      "purpose": "Prompts reflection on whether additional information is needed or constraints are sufficient",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "No, because we don't have another clue. But it doesn't matter—we know each person gets one, so if one has red, the other gets yellow.",
+          "why": "Recognises the absence of additional constraints and uses the mutual-exclusion principle correctly.",
+          "next": "Exactly—you only need one more piece of info, and the last one falls into place automatically."
+        },
+        {
+          "tier": "strong",
+          "quote": "We just know they have to split red and yellow, so it could be either way.",
+          "why": "Correctly identifies that both assignments are valid and no further constraint exists.",
+          "next": "Smart—the clues don't tell us which one gets which, so either way works."
+        },
+        {
+          "tier": "partial",
+          "quote": "No, there's no more clues.",
+          "why": "Correct observation but doesn't reflect on the logical consequence.",
+          "next": "Right, no more clues. So what does that mean—do we know who gets red and who gets yellow?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, maybe they both can have either colour?",
+          "why": "Correct idea expressed with hesitation.",
+          "next": "Yes! Since we can't tell from the clues, either assignment works. You could pick one."
+        },
+        {
+          "tier": "needs",
+          "quote": "We need to know more.",
+          "why": "Suggests there's more information to find, when the puzzle is logically complete for Sophie.",
+          "next": "We have all the clues. What *do* we know for certain about Maya and Ethan's umbrellas?"
+        },
+        {
+          "tier": "needs",
+          "quote": "One of them has to have red.",
+          "why": "True but incomplete; doesn't address that the assignment is indeterminate.",
+          "next": "Yes, one has red and one has yellow. But which person has which? Can we tell from the clues?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "So here's our answer: Sophie has the blue umbrella. Maya and Ethan have red and yellow—but we can't tell from these clues who has which. What was the smartest clue to use first, and why did it help?",
+      "purpose": "Metacognitive reflection on the strategy that led to the solution",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Clue 2, because Ethan rules out blue, and then blue could only be Sophie's. That's how we solved it.",
+          "why": "Reflects on the strategic value of the constraint and its role in the chain of reasoning.",
+          "next": "Brilliant—you found the key piece that unlocked the whole puzzle."
+        },
+        {
+          "tier": "strong",
+          "quote": "I used clue 1 and 3 together, 'cause they both ruled things out, and then Sophie was the only one left for blue.",
+          "why": "Identifies a multi-step strategy and explains how it narrowed possibilities.",
+          "next": "Good thinking—combining clues helped you see the pattern."
+        },
+        {
+          "tier": "partial",
+          "quote": "Clue 2, because it ruled out blue for Ethan.",
+          "why": "Identifies a helpful clue but doesn't fully articulate why it was the key.",
+          "next": "Right. And then what did that let you figure out?"
+        },
+        {
+          "tier": "partial",
+          "quote": "All the clues, because they tell you stuff.",
+          "why": "Correct that all clues mattered but lacks strategic reflection.",
+          "next": "They all helped, yes. But which one helped you solve it fastest?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I just guessed, and I got it right.",
+          "why": "Denies the logical work that was done; suggests the child didn't track their own reasoning.",
+          "next": "You didn't guess—look, you ruled out colours and figured out who *had* to have blue. That's solving, not guessing."
+        },
+        {
+          "tier": "needs",
+          "quote": "I'm not sure. It was hard.",
+          "why": "Reflects difficulty but doesn't attempt to identify which clue or strategy worked.",
+          "next": "You did it, though. When did you first know Sophie had blue? Which clue helped you see that?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "You solved it! You took clues, ruled things out one by one, and found what had to be true. That's what detectives and mathematicians do—they narrow down the possibilities until one answer is left. Next time you see a puzzle or problem, you can use this same trick: start with what you *know can't be*, and see what's left. Great thinking.",
+  "research": "The exercise operationalises metacognitive reflection through Q6, which asks the child to identify the strategic move that cracked the puzzle—moving beyond \"I solved it\" to \"here's why this clue mattered most.\" PEER is embedded throughout: each parent move (Expand or scaffold) is a single, warm response that either elaborates on correct reasoning (Strong/Partial tiers) or gently nudges the child toward the constraint logic they haven't yet grasped (Needs support). The puzzle itself is a logic grid designed for 8–10 year-olds: it has exactly enough constraints to force one certain answer (Sophie → blue) while leaving one pair of values indeterminate—a realistic cognitive load that rewards working memory and sequential constraint-checking without overwhelming.",
+  "stimulusKind": "read"
+}

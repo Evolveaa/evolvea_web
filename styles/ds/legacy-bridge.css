@@ -1,0 +1,18 @@
+/* ==========================================================================
+   Legacy bridge (docs/REDESIGN.md §4.4). Legacy screens rendered inside the
+   DS root (the 13 task components, therapist screens until P6, shared
+   SessionDetail / MessageThread) keep their styles/app.css classes. Their
+   colours already match the DS palette; this file only points the legacy
+   font and link variables at the DS ones, so inside `.ev`:
+   - display headings use the DS reading serif (variable Fraunces, opsz),
+   - body text uses the DS interface font (set on `.ev` itself),
+   - links use the one accent, including the sky accent in dark mode.
+   Specificity is zero, so nothing here overrides a legacy class rule.
+   ========================================================================== */
+
+:where(.ev) {
+  --font-display: var(--font-read);
+  --font-inter: var(--font-ui);
+  --font-fraunces: var(--font-read);
+  --accent-ink: var(--accent);
+}

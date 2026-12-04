@@ -1,0 +1,400 @@
+{
+  "slug": "cv-15",
+  "n": 15,
+  "lang": "en",
+  "area": "logic",
+  "title": "What Doesn't Belong?",
+  "format": "Categorisation puzzle",
+  "ageMin": 6,
+  "ageMax": 8,
+  "time": "8–12 min",
+  "frameworks": [
+    "Dialogic reading (CROWD/PEER)",
+    "Zone of Proximal Development & scaffolding"
+  ],
+  "skills": [
+    "Logical reasoning and classification",
+    "Justification and meta-reasoning",
+    "Flexible thinking and perspective-taking",
+    "Vocabulary and semantic relationships"
+  ],
+  "materials": "Nothing needed: six pictures of four items each are on screen.",
+  "setup": "Today we're playing a puzzle game. I'm going to show you four pictures at a time. Your job is to find which one doesn't belong with the other three—and the tricky part is, you have to tell me WHY. There might be more than one right answer, so listen to your own thinking.",
+  "stimulusLabel": "Picture sequence (for the illustrator)",
+  "stimulus": "SET 1: Apple, Orange, Banana, Red car. (Fruits vs. vehicle; or red things vs. natural vs. manufactured.)\n\nSET 2: Chair, Table, Lamp, Ball. (Furniture vs. toy; or things with legs vs. without; or stationary vs. rolling.)\n\nSET 3: Dog, Cat, Bird, Fish. (All animals; or pets vs. wild; or land animals vs. water; or four-legged vs. two-legged vs. fins.)\n\nSET 4: Spoon, Fork, Knife, Plate. (Eating tools vs. holding tool; or metal vs. ceramic; or things that go in mouth vs. things that hold food.)\n\nSET 5: Sun, Moon, Star, Cloud. (All sky objects; or things that shine vs. water vapor; or celestial objects vs. weather; or day vs. night vs. either.)\n\nSET 6: Sock, Shoe, Hat, Glove. (All clothing/wearables; or things for feet vs. head vs. hands; or pairs vs. singular; or warm-weather vs. cold-weather wear.)",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Look at Set 1: the apple, orange, banana, and red car. Which one doesn't belong?",
+      "purpose": "To activate initial categorisation and notice multiple possible rules",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The red car, because the other three are fruits you can eat.",
+          "why": "Clear category rule (edible/food) identified with full reasoning.",
+          "next": "Exactly! The car isn't food. Now, could anything else be the 'odd one out' if we used a different rule?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The car doesn't belong because the others are round.",
+          "why": "Identifies a valid visual/physical rule, though not all three fruits are equally round; shows flexible thinking.",
+          "next": "Good thinking! That's one way to group them. Would any of those fruits be the odd one if we used 'things you can eat'?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The red car, because it's red and the others aren't.",
+          "why": "Names the car as odd but the rule is incomplete—the apple IS red, so the reasoning doesn't hold up.",
+          "next": "Hmm, I see you picked up that the car is red—but look again: is the apple red too? What if we said 'things that are red'?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The banana.",
+          "why": "Names a fruit, but provides no reasoning; might mean it's yellow, or curved differently, but we don't know the rule.",
+          "next": "The banana could work! Tell me why you think so. What makes it different from the apple, orange, and car?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The apple, because it's small.",
+          "why": "Offers a physical attribute but it's not a stable rule—oranges are small too, and we can't confirm from a picture alone.",
+          "next": "That's one thing we could notice—size. But look: are all the other things really big? What else do you see about the apple?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know. They all look the same.",
+          "why": "Shows hesitation; the child hasn't yet engaged with categorisation or noticed differences.",
+          "next": "Let's look together. Can you tell me: which things in this set can you eat for lunch?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "I heard you say the apple is red and the car is red too. So if we said 'red things,' would that work as a rule?",
+      "purpose": "To test the child's rule and encourage revision of incomplete logic",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "No, because the orange is orange, not red. So 'red things' doesn't work for all of them.",
+          "why": "Child checks the rule against all items and identifies it as faulty; shows logical verification.",
+          "next": "Perfect! You tested the rule and it didn't work. So 'what you can eat' is a better rule, right?"
+        },
+        {
+          "tier": "strong",
+          "quote": "No, because then the banana wouldn't be red.",
+          "why": "Correctly rejects the rule because it excludes the banana; same logical reasoning, different example.",
+          "next": "Right! So we need a rule that works for the apple, orange, AND banana. What do they have in common that the car doesn't?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Yeah, 'red things' could work if you only pick the apple and the car.",
+          "why": "Child is thinking, but hasn't fully internalised that a rule must explain why ONE thing is different, not just why two ARE alike.",
+          "next": "Good try! But remember—we need a rule that puts three things together and leaves one out. Does 'red things' leave one out and put three together?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Maybe. The orange is a little bit red?",
+          "why": "Shows uncertainty and tries to stretch the rule; child is testing but not confident in observation.",
+          "next": "Let's look at the orange together. Is it more orange, or more red? And what about the banana?"
+        },
+        {
+          "tier": "needs",
+          "quote": "No, it doesn't work because red is a colour and you can't eat colours.",
+          "why": "Confuses the concept; tries to reason but the logic is tangled (colour and eating are being mixed).",
+          "next": "I see you're thinking about red and eating—good ideas! But let me ask differently: can you eat the red car?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know. Maybe the orange isn't there?",
+          "why": "Child hasn't engaged with the rule-testing; seems to be deflecting or not following the reasoning.",
+          "next": "Let's point to the orange. I can see it. Now: can you eat an orange?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Now look at Set 2: chair, table, lamp, and ball. Which one doesn't fit, and what's your rule?",
+      "purpose": "To practise identifying a rule and explaining it unprompted",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The ball, because the other three are furniture you use in your house, and the ball is for playing.",
+          "why": "Clear category (furniture vs. toy) with detailed, justified reasoning.",
+          "next": "Excellent rule! Could any other item also be the odd one out, using a different rule?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The lamp doesn't belong because you sit on the chair and table, but the lamp is light.",
+          "why": "Identifies a rule (seating/support furniture vs. lighting), valid but narrower than 'furniture'; shows careful observation.",
+          "next": "That's smart! So you're saying the lamp is different because it doesn't hold your body. But where would you find the lamp, the chair, and the table?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The ball, because you play with it.",
+          "why": "Correct answer and basic reasoning, but rule is stated simply without fuller explanation.",
+          "next": "Yes! So the ball is for play. What are the others for? Do you use them for play, or something else?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The chair, 'cause it has four legs and the others don't.",
+          "why": "Observation is partially true (chair and table both have legs, but lamp often does too), yet the rule holds for this specific set.",
+          "next": "That's a great observation about legs! But look at the table—does it have legs? And the lamp?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The table, because it's big.",
+          "why": "Attributes size but hasn't considered that chairs and lamps can be big too; rule is unstable.",
+          "next": "Size is something we can notice. But is a chair always smaller than a table? Let me ask: what do you DO with each of these things?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Um… the lamp is yellow?",
+          "why": "Child is naming a visual feature that may or may not be relevant to categorisation; hasn't identified a functional or semantic rule.",
+          "next": "You're looking closely! But is the lamp's colour what makes it different from the others? What is a lamp for?"
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "You said the ball doesn't belong because the other three are furniture. Could we use a different rule and say a different thing doesn't belong?",
+      "purpose": "To develop flexible thinking and show that multiple valid rules can exist",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Yes! The lamp doesn't belong because it gives light and the others don't. They're just objects.",
+          "why": "Child proposes a second, valid rule (function: light-giving vs. non-light-giving) showing cognitive flexibility.",
+          "next": "Brilliant! So we have two different rules now. Tell me: is 'furniture' a good rule? Is 'things that light up' a good rule?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The chair, because you sit on it and you don't sit on the others.",
+          "why": "Proposes a rule (seating furniture vs. non-seating) that is valid for this set, though narrower.",
+          "next": "Good thinking! So now we have three different rules that could work. Which one do you think is the BIGGEST difference?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The table doesn't belong because it's for eating and the others aren't.",
+          "why": "Identifies a function-based rule, though the premise isn't entirely accurate (chairs are also for eating, lamp is not), but reasoning direction is sound.",
+          "next": "I see—you're thinking about what you DO with each thing. But do you sit at the table alone? What about the chair?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Maybe the chair, because it moves?",
+          "why": "Child attempts a rule but it's speculative and not grounded in the image; the statement may or may not be true.",
+          "next": "Does a chair always move? And can a lamp or table move? Let's think of a chair in your kitchen—does it move?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The ball is round and the others aren't round.",
+          "why": "Focuses on shape rather than function or category; the rule is physically observable but misses deeper relationships.",
+          "next": "Good eye for shape! The ball is round. But let's think about what each thing is FOR. What do you do with a ball?"
+        },
+        {
+          "tier": "needs",
+          "quote": "They all don't belong. They're all different.",
+          "why": "Child hasn't understood that the task asks for ONE thing that differs from three that are alike; shows fundamental misunderstanding.",
+          "next": "I hear that they're all different! But I want you to find the ONE thing that's different from the other THREE. Three things go together. Which three?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Now look at Set 3: dog, cat, bird, and fish. What doesn't belong?",
+      "purpose": "To classify within a broader category (all animals) using finer distinctions",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The fish, because the dog, cat, and bird all live on land, but the fish lives in water.",
+          "why": "Identifies a clear environmental rule with all items correctly classified; shows knowledge of habitats.",
+          "next": "Perfect! That's one rule. But I'm wondering—dog, cat, and bird are all different too. Are they the same type of animal?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The bird, because it has wings and the others have fur.",
+          "why": "Distinguishes by physical feature (covering type); valid rule, though fish also differs by this measure.",
+          "next": "Great observation! So you're sorting by what covers their bodies. But what about the fish—does it have fur?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The fish doesn't belong because the others are pets.",
+          "why": "Identifies a valid (social/domestic) rule, but the reasoning isn't complete—fish can be pets too.",
+          "next": "You're thinking about pets—that's smart! But can fish be pets? Have you ever seen a fish in a tank at home?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The dog, because cats and birds don't sleep as much.",
+          "why": "Attempts a behavioural distinction but it's inaccurate and not grounded in observable category differences.",
+          "next": "Interesting idea! But let me ask: where does each of these animals live? Does a dog live in water?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The cat, because it goes 'meow' and the others make different sounds.",
+          "why": "Identifies a feature (vocalization) but it's not a meaningful category distinction; misses fundamental differences.",
+          "next": "You're listening to the sounds they make! But let's think bigger: where does a fish live? Where does a cat live?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I think the dog, because it's big.",
+          "why": "Child assigns size as a rule, but size is relative and not the key categorisation principle here.",
+          "next": "Some dogs are big, some are small. And some fish are big too! Let me ask: which one of these lives in water?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "You said the fish lives in water and the dog, cat, and bird live on land. Are there any other rules we could use to say a different animal doesn't belong?",
+      "purpose": "To encourage multiple perspectives and flexible categorisation",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Yes! The bird doesn't belong because it can fly and the dog, cat, and fish can't.",
+          "why": "Proposes a second valid rule (flight) with correct reasoning; shows cognitive flexibility.",
+          "next": "Excellent! So now we have two different rules. Which one do you think is the BIGGEST difference—land vs. water, or flying vs. not flying?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The cat, because it has four legs and the bird has two legs.",
+          "why": "Identifies a physical distinction, though the premise is incomplete (dog and fish also differ); still a valid observation.",
+          "next": "Right, the cat has four legs! Let me ask: how many legs does the bird have? And the fish?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Maybe the dog, because dogs are pets and the others are wild.",
+          "why": "Applies a category rule, but it's not consistently accurate—cats, birds, and fish can all be pets.",
+          "next": "Some of these can be pets. Can a cat be a pet? Can a bird? What about a fish?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The bird, because it lays eggs?",
+          "why": "Names a biological distinction, but the knowledge is incomplete—fish lay eggs too, and the rule is uncertain.",
+          "next": "That's a good science idea! Do birds lay eggs? Do fish lay eggs too?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The dog, because people like dogs best.",
+          "why": "Expresses a preference rather than a categorisation rule; doesn't identify a structural or functional distinction.",
+          "next": "You like dogs! But let's use a rule we can see or know about. What does a fish have that helps it live in water?"
+        },
+        {
+          "tier": "needs",
+          "quote": "They're all animals so I don't know.",
+          "why": "Child recognises the superordinate category but hasn't engaged with subdivision; shows hesitation.",
+          "next": "You're right—they're all animals! But they're different KINDS of animals. Some live in water, some on land. Can you point to the one that lives in water?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Look at Set 5: sun, moon, star, and cloud. Which one doesn't belong, and why?",
+      "purpose": "To apply learned strategy to new material and extend to celestial/weather concepts",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The cloud doesn't belong because the sun, moon, and star are all shiny and bright, but clouds are white and not shiny.",
+          "why": "Identifies a clear visual/physical rule (luminescence vs. non-luminescence); reasoning is complete and accurate.",
+          "next": "Wonderful! So the sun, moon, and star all shine, and the cloud doesn't. Can you think of any other rule?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The sun doesn't belong because it only comes out in the day, and the moon and stars come out at night.",
+          "why": "Uses a temporal rule; correct and shows knowledge of sky cycles, though clouds appear both day and night.",
+          "next": "Smart thinking about day and night! But I'm wondering—does the moon always come out at night where you live?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The cloud, because you can't see the sun through it.",
+          "why": "Observes an interaction between cloud and light sources but doesn't articulate the underlying rule clearly.",
+          "next": "Good observation! So clouds block the light. What do the sun, moon, and star MAKE or GIVE? What does the cloud do?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The star is really far away, so it doesn't belong.",
+          "why": "Recognises distance as a feature, but doesn't recognise that the sun and moon are also distant; incomplete reasoning.",
+          "next": "The star IS far away. But are the sun and moon close? Let me ask: are the moon and sun close to us?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The moon, because it's white.",
+          "why": "Names a colour attribute, but clouds are also white; the rule doesn't distinguish.",
+          "next": "The moon can look white. But what about the cloud—is it white too? What's different about the moon?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I see a cloud and it's fluffy. I don't know.",
+          "why": "Child observes a visual property but hasn't attempted categorisation or rule-building.",
+          "next": "Clouds ARE fluffy! Now tell me: what do you see when you look up at the night sky? Do you see fluffy things?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "You found two different rules for Set 5—one about shining, and one about day and night. Which rule do you think separates the things BEST?",
+      "purpose": "To develop metacognitive awareness of rule strength and invite the child to justify their thinking",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The shining rule is better because even if you see the moon in the daytime, it's still shiny. But clouds can be in the day or night.",
+          "why": "Child evaluates both rules, notes an exception, and justifies why one is more reliable; shows meta-reasoning.",
+          "next": "Exactly! You noticed that the day-and-night rule has exceptions, but the shining rule works every time. That's smart thinking!"
+        },
+        {
+          "tier": "strong",
+          "quote": "I think the day-and-night one, because I see the sun during the day.",
+          "why": "Child chooses a rule and defends it with a clear example; sound reasoning, though not as complete as recognising exceptions.",
+          "next": "That's true! But what if someone sees the moon during the day? Can that happen? Which rule would still work?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Both rules are good because they both separate the cloud.",
+          "why": "Child recognises that both rules work but doesn't engage with the evaluation of which is stronger or more reliable.",
+          "next": "You're right—both rules DO separate the cloud. But if we saw a moon during the daytime, would one rule break?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The shining rule, because… um… it's shinier?",
+          "why": "Child names the rule but the justification is circular; hasn't articulated why it's better.",
+          "next": "The shining rule is about things that make light. Does that work for the sun, moon, and star even at nighttime?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I like the shining one.",
+          "why": "Child expresses a preference without evaluative reasoning; hasn't engaged with the comparative task.",
+          "next": "I'm glad you like it! But tell me: which rule works BETTER? Which rule ALWAYS works?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know. They're both good.",
+          "why": "Child hasn't attempted to differentiate; shows hesitation or lack of engagement.",
+          "next": "Let me help. If we saw the moon during the day, would the day-night rule still work? Would the shining rule still work?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "You did such brilliant thinking today! You found lots of different ways to sort things, and you came up with your own rules. Remember: when you're sorting or grouping things, you can always ask yourself, 'What's the same about these three? What's different about this one?' There's usually more than one right answer—and that's what makes it fun to explain WHY you chose what you did.",
+  "research": "This exercise operationalises dialogic reading through six structured CROWD questions (Open-ended, Wh-, Recall, Completion, and Distancing reflection) that place the child in the role of rule-maker and rule-justifier. Each parent move applies PEER scaffolding: prompting further reasoning, evaluating against the rule, expanding to alternative rules, and repeating the logic. Vygotsky's ZPD is honoured by offering 'Needs support' model answers with low-scaffolding parent moves that gently redirect without telling, keeping reasoning in the child's reach. The puzzle's deliberate ambiguity (multiple valid rules per set) mirrors real categorisation tasks and resists rote answering, pushing the child into genuine conceptual work.",
+  "stimulusKind": "pictures",
+  "pictures": [
+    {
+      "src": "/illustrations/cv/ex15-1.svg",
+      "alt": "Four pictures: a red apple, an orange, a banana and a red car."
+    },
+    {
+      "src": "/illustrations/cv/ex15-2.svg",
+      "alt": "Four pictures: a chair, a table, a lit lamp and a ball."
+    },
+    {
+      "src": "/illustrations/cv/ex15-3.svg",
+      "alt": "Four pictures: a dog, a cat, a bird and a fish in water."
+    },
+    {
+      "src": "/illustrations/cv/ex15-4.svg",
+      "alt": "Four pictures: a spoon, a fork, a knife and a plate."
+    },
+    {
+      "src": "/illustrations/cv/ex15-5.svg",
+      "alt": "Four pictures: the sun, the moon, a star and a cloud."
+    },
+    {
+      "src": "/illustrations/cv/ex15-6.svg",
+      "alt": "Four pictures: a sock, a shoe, a winter hat and a glove."
+    }
+  ]
+}

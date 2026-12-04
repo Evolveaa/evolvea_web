@@ -1,0 +1,376 @@
+{
+  "slug": "cv-01",
+  "n": 1,
+  "lang": "en",
+  "area": "stories",
+  "title": "The Stuck Kitten",
+  "format": "Story",
+  "ageMin": 6,
+  "ageMax": 8,
+  "time": "10–15 min",
+  "frameworks": [
+    "Dialogic reading (CROWD/PEER)",
+    "Story grammar"
+  ],
+  "skills": [
+    "Narrative comprehension",
+    "Causal reasoning",
+    "Problem-solving language",
+    "Character motivation",
+    "Sequential ordering",
+    "Reflective thinking"
+  ],
+  "materials": "None",
+  "setup": "Today we're going to read a story together about a little kitten who gets into trouble. Listen carefully because I'm going to ask you questions about what happens.",
+  "stimulusLabel": "Story to read aloud",
+  "stimulus": "Mila was playing in her garden when she heard a tiny mew. She looked around and saw a small orange kitten sitting by the fence. The kitten's eyes were bright with curiosity.\n\n\"Hello, little kitten!\" Mila called. The kitten walked right up to her, purring loudly. Mila sat down to play with it, and they rolled a ball back and forth. The kitten loved the game.\n\nThen a beautiful blue butterfly flew past them. The kitten's ears perked up. It pounced once, twice—and suddenly bolted toward the big oak tree at the edge of the garden. Up and up the tree it climbed, leaping from branch to branch, always chasing that butterfly.\n\n\"Come back!\" Mila shouted. But the kitten was too excited to listen.\n\nThe butterfly finally flew away, and the kitten looked down. The tree was very tall. The kitten cried out: \"Mew! Mew! Mew!\" It was stuck on a high branch, too frightened to climb down.\n\nMila didn't know what to do. Then she saw her neighbour, Mrs. Novak, watering her plants next door.\n\n\"Mrs. Novak! Mrs. Novak! A kitten is stuck in the tree!\" Mila called.\n\nMrs. Novak came over quickly. She looked up at the scared kitten. \"Don't worry,\" she said kindly. \"Let's think together.\" They talked and talked. Finally, Mrs. Novak had an idea. She brought a big, soft blanket and held it open underneath the tree. Then she called up to the kitten in a gentle voice: \"Here, kitten! You can jump down safely!\"\n\nThe kitten was still scared, but Mrs. Novak's calm voice helped. It gathered its courage and jumped. Down it came, landing softly in the blanket. Mila rushed over and hugged the kitten gently.\n\n\"You're safe now,\" Mila whispered. The kitten purred and purred, as if saying thank you.",
+  "questions": [
+    {
+      "type": "recall",
+      "text": "At the start of the story, what was Mila doing in the garden?",
+      "purpose": "Retrieving explicit opening detail",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "She was playing and then she heard a kitten crying and she saw it by the fence.",
+          "why": "Recalls the action and the trigger moment with clear sequence.",
+          "next": "Yes! She heard a little mew and found the kitten. That's how the story starts."
+        },
+        {
+          "tier": "strong",
+          "quote": "She was playing with a kitten.",
+          "why": "Captures the essential action and names the key character she meets.",
+          "next": "That's right—and where did she first find that kitten? Do you remember?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She was outside in her garden.",
+          "why": "Correct location but missing the active detail about what she was doing.",
+          "next": "Good, the garden—and what happened when she was there? What did she hear?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Playing with the ball.",
+          "why": "Names one activity (the ball game) but omits that she first found the kitten.",
+          "next": "Yes, she did play with a ball! But first, what did she hear that made her look around?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She was in the garden with the butterfly.",
+          "why": "Misrembers the sequence—the butterfly comes later when the kitten chases it.",
+          "next": "The butterfly does come into the story, but that happens a bit later. At the very start, what sound did Mila hear first?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't remember… she was doing something.",
+          "why": "The child has engaged but cannot recall a specific detail.",
+          "next": "That's okay. Do you remember hearing a little sound—a mew? That's a kitten's cry. That's what Mila heard first."
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Why did the kitten run up the tree?",
+      "purpose": "Identifying cause and character motivation",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The kitten was chasing the blue butterfly and got so excited it ran up the tree without thinking.",
+          "why": "Identifies both the object of the chase and the kitten's emotional state.",
+          "next": "Exactly! The butterfly made the kitten so curious that it just had to climb higher and higher."
+        },
+        {
+          "tier": "strong",
+          "quote": "Because there was a butterfly flying and the kitten wanted to catch it.",
+          "why": "Clear causal link between the butterfly and the climbing action.",
+          "next": "Yes! The kitten saw that beautiful blue butterfly and its hunting instinct took over. It climbed without thinking about coming back down."
+        },
+        {
+          "tier": "partial",
+          "quote": "It saw a butterfly and chased it.",
+          "why": "Names the cause but doesn't explain why chasing meant going up the tree.",
+          "next": "Right, it was chasing the butterfly—and the butterfly flew where? Up in the air, so the kitten had to climb the tree to follow it."
+        },
+        {
+          "tier": "partial",
+          "quote": "The kitten was playing.",
+          "why": "Vague—the child names play but doesn't identify the butterfly or the chase.",
+          "next": "The kitten was playing, yes, but what was it trying to do? Remember the beautiful blue thing in the sky?"
+        },
+        {
+          "tier": "needs",
+          "quote": "It wanted to go up high.",
+          "why": "The child identifies climbing but not the motivation or what triggered it.",
+          "next": "Kittens do like climbing, but in this story something made the kitten really excited to climb. Do you remember the butterfly?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Because it was scared.",
+          "why": "The child confuses the cause of the climb with the kitten's later fear of being stuck.",
+          "next": "The kitten was scared later, yes, when it got stuck. But at first, the kitten wasn't scared—it was excited! What was it excited about?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "How did the kitten feel when it was stuck high up in the tree?",
+      "purpose": "Inferring emotion from text cues and behavior",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "It felt really scared and sad because it was so high up and didn't know how to get down. That's why it kept crying 'Mew, mew, mew!'",
+          "why": "Names multiple emotions and supports inference with textual evidence (the mewing).",
+          "next": "Yes, it was frightened and lonely up there. And that loud mewing was the kitten calling for help, wasn't it?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The kitten was scared because it was stuck.",
+          "why": "Correctly identifies the emotion and its cause with a clear logical link.",
+          "next": "Exactly right. Once the butterfly flew away, the kitten realized how high it was. That must have felt so frightening for such a little kitten."
+        },
+        {
+          "tier": "partial",
+          "quote": "Sad and scared.",
+          "why": "Names two appropriate emotions but offers no reasoning or support.",
+          "next": "Yes, sad and scared—and do you know why? What happened that made it feel that way?"
+        },
+        {
+          "tier": "partial",
+          "quote": "It was scared of the tree.",
+          "why": "Identifies fear but slightly misdirects it—the fear is of the height, not the tree itself.",
+          "next": "It was scared—that's right! But really it wasn't scared of the tree itself. It was scared of being so high up where it couldn't safely climb down."
+        },
+        {
+          "tier": "needs",
+          "quote": "It was crying because it wanted Mila.",
+          "why": "Acknowledges distress but confuses the primary cause with longing for a specific person.",
+          "next": "The kitten did want help, yes. But first, what did the kitten realize when it looked down from the high branch?"
+        },
+        {
+          "tier": "needs",
+          "quote": "It was happy because it caught the butterfly.",
+          "why": "Misremembers the outcome—the butterfly flew away and the kitten got stuck.",
+          "next": "Let's think about what happened: the butterfly flew away, and then the kitten looked down. How high was the kitten? Was it feeling happy then?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "What did Mila do when she saw the kitten was stuck?",
+      "purpose": "Sequencing actions and identifying the turning point",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "She called for help from her neighbour Mrs. Novak because she didn't know how to get the kitten down by herself.",
+          "why": "Names Mila's action, the person she called, and her reasoning.",
+          "next": "Perfect! Mila was smart to ask for help. She called Mrs. Novak, and together they came up with a plan."
+        },
+        {
+          "tier": "strong",
+          "quote": "She shouted for Mrs. Novak to come help her get the kitten down.",
+          "why": "Clear sequence: recognized the problem, called for help, named the helper.",
+          "next": "Yes! She didn't try to fix it alone. She asked her neighbour—and that was the right choice."
+        },
+        {
+          "tier": "partial",
+          "quote": "She called for help.",
+          "why": "Correct action but no detail about whom she called or why.",
+          "next": "Good—she did call for help. Who did she call? Do you remember her neighbour's name?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She tried to climb the tree.",
+          "why": "Shows child is thinking about solutions but recalls the wrong action from the text.",
+          "next": "That would be one way to try, but that's not what Mila did. Let me ask—did Mila try climbing, or did she do something else? Who came to help?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She got a blanket.",
+          "why": "The child recalls an action from the rescue but attributes it to Mila instead of Mrs. Novak.",
+          "next": "A blanket was part of the rescue, yes! But who brought the blanket? Was it Mila, or did Mrs. Novak bring it? Let's think about what Mila did first."
+        },
+        {
+          "tier": "needs",
+          "quote": "She was sad about the kitten.",
+          "why": "Names an emotion rather than an action.",
+          "next": "She was probably sad and worried, yes. But what did she do about it? Did she do something to help the kitten?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "How did Mrs. Novak solve the problem of getting the kitten down?",
+      "purpose": "Understanding a problem-solving strategy",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "She held a big soft blanket underneath the tree so the kitten could jump down safely without getting hurt, and she called to the kitten in a calm voice to help it be brave.",
+          "why": "Recalls both the physical solution and the emotional/verbal support that made it work.",
+          "next": "Wonderful! Mrs. Novak used both her hands and her kind voice. She made the kitten feel safe enough to jump."
+        },
+        {
+          "tier": "strong",
+          "quote": "She got a blanket and held it under the tree so the kitten could jump down into it.",
+          "why": "Names the key tool and the mechanism clearly.",
+          "next": "Exactly right. That soft blanket was like a safe landing place. And do you remember what Mrs. Novak did with her voice?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She brought a blanket.",
+          "why": "Identifies the key object but omits how it was used.",
+          "next": "Yes, she brought a blanket! Now, what did she do with it? How did it help the kitten come down?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She called the kitten down.",
+          "why": "Names the verbal action but omits the blanket or the safety mechanism.",
+          "next": "She did call to the kitten in a kind, calm voice. But she did something else too to make it safe. Do you remember what she was holding?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She climbed the tree and got the kitten.",
+          "why": "The child misremembers the solution as a direct rescue rather than an indirect one.",
+          "next": "Mrs. Novak didn't climb the tree. She found a clever way to help without climbing. What did she hold open under the tree?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She made a loud noise to scare the kitten down.",
+          "why": "Invents an action that contradicts the text (Mrs. Novak's voice was calm, not loud).",
+          "next": "Actually, Mrs. Novak did the opposite—she used a gentle, calm voice. She didn't scare the kitten. She made it feel safe. What did she hold to catch it?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Why do you think Mrs. Novak's calm voice helped the kitten jump down?",
+      "purpose": "Reasoning about cause and effect in emotions and behavior",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Because the kitten was really scared, and when Mrs. Novak spoke in a calm, kind voice, it made the kitten feel less scared. The kitten knew someone was there to help it, so it was brave enough to jump.",
+          "why": "Traces the causal chain: fear → reassurance → courage, with clear reasoning.",
+          "next": "That's beautiful thinking. A scared kitten doesn't listen to loud or mean voices. But a gentle voice says 'I'm here, you're safe,' and that helps."
+        },
+        {
+          "tier": "strong",
+          "quote": "The kitten felt braver because someone kind was talking to it and saying it would be okay.",
+          "why": "Recognizes the emotional transfer from the speaker to the kitten.",
+          "next": "Yes! Mrs. Novak's calm voice was like a hug. It told the kitten that help was there and things would be okay."
+        },
+        {
+          "tier": "partial",
+          "quote": "Because the kitten liked her voice.",
+          "why": "Identifies the positive response but doesn't explain the causal mechanism.",
+          "next": "The kitten did respond to her voice. But why did a calm, gentle voice work better than a loud, scared voice would have?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Because Mrs. Novak was nice.",
+          "why": "Names a character trait but doesn't connect it to how tone affects behavior.",
+          "next": "Mrs. Novak was nice—and how did her niceness show in the way she talked to the kitten?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The kitten wanted to jump because it was tired of being stuck.",
+          "why": "The child identifies a reason but misses the role of the calm voice in enabling the jump.",
+          "next": "The kitten was tired and wanted down, yes. But it was also very scared. What did Mrs. Novak do with her voice to help it be brave enough?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Because loud voices are scary.",
+          "why": "Contrasts loud and calm but doesn't explain what calm does; inverse of explanation.",
+          "next": "Right—loud would be scary for a frightened kitten. So what does a calm, gentle voice do? How does that help?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Have you ever been scared like the kitten was stuck in the tree? What happened, and how did you feel better?",
+      "purpose": "Connecting story emotion to child's own experience and self-reflection",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I was scared when I fell off my bike, and I cried, but then my mum came and gave me a hug and said I was okay. The hug made me feel better.",
+          "why": "Recalls a parallel frightening moment and identifies a specific comfort action that parallels Mrs. Novak's calming approach.",
+          "next": "That's just like the kitten! Your mum's hug and kind words made you feel brave again, just like Mrs. Novak's calm voice made the kitten feel safe."
+        },
+        {
+          "tier": "strong",
+          "quote": "I was scared in the dark once, and my dad turned on a light and said 'I'm here.' Then I wasn't scared anymore.",
+          "why": "Names a fear, a concrete reassurance action, and the resulting comfort.",
+          "next": "Yes! Your dad's presence and his words told you that you weren't alone. That's exactly what Mrs. Novak did for the kitten."
+        },
+        {
+          "tier": "partial",
+          "quote": "I was scared once.",
+          "why": "Confirms the experience but provides minimal detail.",
+          "next": "You were scared. Can you tell me what happened? And what made you feel less scared?"
+        },
+        {
+          "tier": "partial",
+          "quote": "My little brother scared me sometimes, and I got over it.",
+          "why": "Names a fear context but doesn't explain the resolution or comfort mechanism.",
+          "next": "Your brother scared you. How did you feel better? Did someone help you, or did something else make it okay?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't get scared.",
+          "why": "Defensive response; the child may be reluctant to share vulnerability.",
+          "next": "Everyone feels scared sometimes—it's a normal feeling. Think of a time when something surprised you or made you unsure. What made you feel better?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I was scared of monsters, but they weren't real.",
+          "why": "Recalls a fear but misses the opportunity to reflect on a comfort strategy.",
+          "next": "That's a common fear! When you found out the monsters weren't real, that helped. But who or what helped you realize that? Was someone there with you?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "What do you think happens to the kitten after Mila hugs it? Will it chase butterflies again?",
+      "purpose": "Narrative inference and predicting character behavior beyond the text",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Yes, I think it will chase butterflies again because that's what kittens love to do, but this time it will probably be more careful and not climb so high, or Mila will watch it so it doesn't get stuck again.",
+          "why": "Predicts behaviour based on nature, acknowledges the kitten learned, and proposes a modified outcome.",
+          "next": "Wonderful! The kitten will still be a kitten and love chasing things, but now it knows what happens. Mila and Mrs. Novak will watch out too."
+        },
+        {
+          "tier": "strong",
+          "quote": "Yes, kittens like to play and chase, but maybe it will stay on the ground this time because it knows it's scary to be stuck.",
+          "why": "Predicts continued play but modified by learning from the experience.",
+          "next": "That's smart thinking. Once you've had a scary experience, you usually change what you do next time."
+        },
+        {
+          "tier": "partial",
+          "quote": "It will chase butterflies again because that's what cats do.",
+          "why": "Correct prediction of behavior but doesn't address the learning or safety aspect.",
+          "next": "Cats do love to chase, yes. But do you think this kitten will remember what happened? Will it be the same as before?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Maybe it will chase butterflies on the ground.",
+          "why": "Shows awareness that the behavior might change but doesn't fully explain the learning.",
+          "next": "That's a good idea! The kitten might be more careful. What do you think changed about the kitten after being stuck?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The kitten will be sad so it won't chase anything.",
+          "why": "Overgeneralizes the fear into a permanent dampening of behavior.",
+          "next": "The kitten will remember being scared, yes. But will it never play again, or will it just play more carefully? What do you think?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know what happens after the story ends.",
+          "why": "The child doesn't attempt inference and may not see the invitation to imagine.",
+          "next": "That's true—the story ends when Mila hugs it. But you can guess! Knowing what you know about kittens and about this one now, what do you imagine it will do next?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "What a brave little kitten—and what a good friend Mila was! And Mrs. Novak showed us something important too: when someone we care about is scared, our calm voice and a kind plan can help them feel brave. Next time you're scared or you see someone who is, remember that a gentle voice and a good plan are powerful helpers.",
+  "research": "This exercise operationalises dialogic reading through the PEER cycle: each question prompts the child to retrieve, infer, or reason; the model answers exemplify the Evaluate step (assessing completeness and accuracy); and the parent_move fields provide Expand scaffolds that extend thinking into the Zone of Proximal Development. Story grammar is realised through questions that trace Setting (garden, kitten, butterfly), Initiating Event (chase, climb), Problem (stuck, scared), Attempt (Mila's call, blanket, calm voice), and Resolution (safe landing, embrace), with later questions deepening inference about character emotion and motivation. Distancing Question 7 bridges narrative to lived experience.",
+  "stimulusKind": "read"
+}

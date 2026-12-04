@@ -1,0 +1,338 @@
+{
+  "slug": "cv-09",
+  "n": 9,
+  "lang": "en",
+  "area": "stories",
+  "title": "The Garden Mystery",
+  "format": "Inference picture",
+  "ageMin": 7,
+  "ageMax": 9,
+  "time": "10–15 min",
+  "frameworks": [
+    "Dialogic reading (CROWD/PEER)",
+    "Story grammar"
+  ],
+  "skills": [
+    "Inference from visual evidence",
+    "Cause-and-effect reasoning",
+    "Event sequencing",
+    "Supporting claims with details",
+    "Perspective-taking"
+  ],
+  "materials": "None",
+  "setup": "We're going to look at a garden, and I want you to be a detective. There's something that happened in this garden, and we'll use the clues in the picture to figure out what it was. Look carefully at everything you see.",
+  "stimulusLabel": "Picture scene (for the illustrator)",
+  "stimulus": "A sunny garden scene, early afternoon light. Centre-left: a garden bed with sunflowers, most standing tall and bright yellow, but three or four in the middle are bent and flattened against the dark earth, their stems clearly broken. Centre-right: a red metal watering can lying on its side in the grass, water still visible pooling beneath it. Bottom of frame: a clear trail of muddy dog paw prints leading from the flattened sunflowers toward an open wooden garden gate (right side of picture). The gate hangs ajar. Around the scene: a well-tended vegetable patch (tomatoes, beans), a wooden fence in good repair, a garden shed in the background, and blue sky. The overall mood is a sunny day, but the disorder—the bent flowers, spilled water, paw prints, open gate—suggests recent activity and movement.",
+  "questions": [
+    {
+      "type": "open",
+      "text": "What do you notice first when you look at this picture? Tell me what catches your eye.",
+      "purpose": "Activates visual attention and grounds observation before inference",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The sunflowers are all broken and knocked down in the middle, and they look really messed up compared to the others standing up.",
+          "why": "Precise, specific observation with comparison; shows sustained attention.",
+          "next": "Exactly! You can see the difference right away. Now look at everything else around those broken flowers. What else looks different or out of place?"
+        },
+        {
+          "tier": "strong",
+          "quote": "There's like a watering can on the ground and it's spilling water everywhere.",
+          "why": "Clear detail observation with functional understanding of the watering can's state.",
+          "next": "Good—it's lying on its side, isn't it? That's not where it should be. What do you think happened to make it fall over?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, the flowers are down. And there's like paw prints or something going away.",
+          "why": "Identifies two key elements but doesn't elaborate or describe them fully.",
+          "next": "Yes! Those are paw prints. What kind of animal do you think leaves paw prints like those? And where do the prints lead?"
+        },
+        {
+          "tier": "partial",
+          "quote": "It's messy. There's flowers broken.",
+          "why": "Accurate but minimal; notes disorder without detail or specificity.",
+          "next": "It is messy! And those broken flowers are a really important clue. What does 'messy' tell us—do you think this happened by accident or on purpose?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Everything looks normal except the gate is open.",
+          "why": "Misses the central clues (flowers, watering can, paw prints) and anchors to a less central detail.",
+          "next": "The gate is open—good spot. But look right here in the middle of the garden. Do you see those flowers? How do they look different from the tall ones?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I dunno, it's just a garden.",
+          "why": "No observable detail extracted; needs scaffolding to engage.",
+          "next": "Let's zoom in. See these tall yellow flowers? Now look at these ones in the middle. What's different about them?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Look at the sunflowers in the middle of the garden. What do you think happened to them?",
+      "purpose": "Encourages causal inference from a key visual detail",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Something knocked them down and broke their stems. Maybe an animal ran through and stepped on them.",
+          "why": "Generates plausible cause with mechanism; links to the idea of force and movement.",
+          "next": "That's a really good idea. What kind of animal could run fast enough and be heavy enough to break them like that? Look at those prints on the ground."
+        },
+        {
+          "tier": "strong",
+          "quote": "They got flattened. I think a dog ran through and trampled them or something.",
+          "why": "Connects flattening to animal movement; shows reasoning about weight and impact.",
+          "next": "A dog—that's smart thinking. What do you see on the ground that might support that idea?"
+        },
+        {
+          "tier": "partial",
+          "quote": "They're bent down. Maybe the wind was really strong and pushed them.",
+          "why": "Offers a plausible cause but doesn't explain the complete breakage; less supported by visual evidence.",
+          "next": "Wind can push plants, but look—these stems are snapped. That usually takes more force than wind. What else could be strong and heavy?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Something happened to them. They're not standing up anymore.",
+          "why": "Recognises change but offers no causal reasoning; stays descriptive.",
+          "next": "Right, they're not standing. What could make flowers fall like that? Think about what's strong or heavy."
+        },
+        {
+          "tier": "needs",
+          "quote": "Someone pulled them or cut them.",
+          "why": "Plausible but doesn't match visual evidence (no visible cuts, no hand marks); doesn't notice the bent, broken pattern.",
+          "next": "Hmm, you could pull a flower. But look at how many are down right next to each other. Would someone pull them that way? What does the pattern remind you of?"
+        },
+        {
+          "tier": "needs",
+          "quote": "They just fell down because they're old.",
+          "why": "Misses the evidence of force and the selective damage; attributes to plant age rather than external cause.",
+          "next": "But look—the ones next to them are still standing tall and strong. They're not old. What do you notice on the ground near the broken ones?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "See those marks on the ground? What are they, and what do they tell you about what happened?",
+      "purpose": "Connects visual evidence (paw prints) to the cause; builds inferential reasoning",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Those are paw prints from a dog. They go from where the flowers are knocked down, and they lead all the way to the open gate. So the dog probably ran through the garden and then escaped.",
+          "why": "Identifies the prints, sequences events, and links evidence to cause; shows story grammar thinking.",
+          "next": "Perfect! You've put the whole story together. The dog came in, ran through, and then what? Where do you think the dog went?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Those are pawprints. They mean a dog was running around in the garden.",
+          "why": "Accurate identification and functional conclusion; tracks the dog's movement.",
+          "next": "Yes, a dog was moving fast. Look where the prints go—do they have a direction? Where are they heading?"
+        },
+        {
+          "tier": "partial",
+          "quote": "They look like footprints from something. Maybe a dog.",
+          "why": "Tentative identification with correct guess; lacks confidence or detail about direction.",
+          "next": "Good guess! They are dog prints. Now follow them with your finger. Where do they lead?"
+        },
+        {
+          "tier": "partial",
+          "quote": "There's some marks in the dirt or mud. Something made them.",
+          "why": "Observes marks but doesn't identify them; stops short of naming or linking to cause.",
+          "next": "What kind of animal leaves marks like that in the garden? Have you seen prints like that before?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Those are just lines on the ground.",
+          "why": "Minimal observation; doesn't recognise or name the paw prints.",
+          "next": "Look more closely. Do you have a dog or know a dog? When a dog walks in the mud, what does it leave behind?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I think someone walked in the mud.",
+          "why": "Misidentifies the source of the marks; refers to human footprints rather than animal paw prints.",
+          "next": "Let's look at the shape. Those prints have four little toes and a pad, see? That's a paw print. What animal has paws like that?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "The watering can is lying on its side with water spilling out. Why do you think it fell over?",
+      "purpose": "Integrates another clue into cause-and-effect reasoning",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The dog probably ran into it or bumped it with its body. It was moving so fast it knocked the watering can over, and then it spilled everywhere.",
+          "why": "Connects the dog's movement to the watering can; builds a coherent cause.",
+          "next": "Excellent! So the dog crashing through the garden knocked things over as it went. What does that tell us about how fast or wild the dog was moving?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The dog knocked it over when it ran through. Or maybe stepped on it.",
+          "why": "Links cause (dog movement) to effect (watering can down); plausible mechanism.",
+          "next": "That makes sense. All these things—the flowers, the watering can—they all got knocked over at the same time, didn't they? What does that tell you?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Something bumped into it and it fell over. It was probably the dog.",
+          "why": "Identifies a plausible cause but doesn't elaborate on the dog's force or movement.",
+          "next": "Yes, the dog bumped it. Was the dog walking slowly or running fast, do you think? What's the evidence?"
+        },
+        {
+          "tier": "partial",
+          "quote": "It got knocked down. Maybe the wind or something.",
+          "why": "Names an event but offers a weak cause; doesn't integrate the evidence of the dog.",
+          "next": "Wind could blow a light can sometimes. But look at everything—the flowers, the paw prints. What's more likely: wind or an animal?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The person watering the plants dropped it.",
+          "why": "Plausible but misses the active evidence of the dog and the other damage.",
+          "next": "That could happen. But who do you think came into the garden? Look at the paw prints. Was it a person or an animal?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know. It just fell.",
+          "why": "Acknowledges the state but offers no reasoning or cause.",
+          "next": "When something falls over like that, something has to knock it or bump it. Look at the ground. What's moving through this garden?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "The gate is open. Do you think the gate was open before the dog came in, or after? Why?",
+      "purpose": "Develops story sequencing and temporal reasoning",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The gate was open before the dog came in because the paw prints lead right toward the open gate. The dog came in through the open gate and then ran through the flowers and knocked stuff over, and then it probably ran back out the same gate.",
+          "why": "Clear temporal sequence with reasoning; uses direction of prints and logic.",
+          "next": "That's a really smart way to think about it! So the dog had a way in. Do you think the gate was opened on purpose, or could the dog have opened it somehow?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The gate was already open. That's how the dog got in. Otherwise the dog couldn't have come into the garden.",
+          "why": "Sound logic about cause and entry; recognises the gate as functional barrier.",
+          "next": "Exactly! The gate is how the dog entered. Now, do you think someone left it open by accident, or could the dog have pushed it open?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The gate was open so the dog could come in.",
+          "why": "Correct conclusion but doesn't justify or explain the temporal reasoning.",
+          "next": "Yes, the dog came in through the open gate. But was it open first, or did the dog open it? What do you think?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I think the gate opened after the dog ran away, because the dog was fast.",
+          "why": "Acknowledges the temporal question but reverses the logic; doesn't fully grasp entry.",
+          "next": "Interesting idea. But if the dog couldn't get in, how would it have gotten into the garden to knock things over? The gate had to be open first, didn't it?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The dog opened the gate by pushing it.",
+          "why": "Imaginative but not grounded in likelihood; doesn't reason about probability.",
+          "next": "Dogs can push things sometimes! But look at the gate. It's quite big and heavy. What's more likely—that someone left it open by accident, or the dog pushed it open?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know. It's open now.",
+          "why": "States the current state; doesn't engage with the temporal or causal reasoning.",
+          "next": "That's true! It's open now. But we're trying to figure out what happened. Did the dog open it, or was it already open when the dog came in? What would help the dog get inside?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Tell me the whole story of what happened in this garden. Start at the beginning—what came first?",
+      "purpose": "Consolidates inference and event sequencing into narrative; assesses story grammar",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "First, the garden gate was left open. Then a dog came in through the gate. The dog was running really fast and excited, and it ran right through the flowers and knocked them all down. It also bumped into the watering can and knocked it over, and water spilled everywhere. Then the dog ran back out through the gate and left paw prints all over.",
+          "why": "Complete narrative with clear sequence, causality, and detail; demonstrates story grammar.",
+          "next": "Wow! You told that like you were there. You put all the clues together perfectly. How do you think the garden owner felt when they saw all that?"
+        },
+        {
+          "tier": "strong",
+          "quote": "A dog got into the garden because the gate was open. It ran around and broke the sunflowers and knocked over the watering can. Then it left through the gate.",
+          "why": "Solid sequence with key events and cause-effect; slightly less descriptive but coherent.",
+          "next": "Perfect! You've got the beginning, middle, and end. Now, the dog was probably running fast, wasn't it? What would make a dog run that fast in a garden?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, the dog came in and knocked over the flowers. And the watering can fell. And there's paw prints everywhere.",
+          "why": "Identifies events but lacks opening, clear sequence, or explicit causality.",
+          "next": "Good! Those are the things that happened. But what was first? Why did the dog come into the garden? What do you think happened before all that?"
+        },
+        {
+          "tier": "partial",
+          "quote": "A dog made a mess in the garden. It knocked stuff over.",
+          "why": "Grasps the main event but lacks sequencing, detail, or opening.",
+          "next": "Yes, the dog made a mess! Now let's add details. How did the dog get into the garden in the first place?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Something bad happened and the flowers died.",
+          "why": "Misinterprets 'knocked down' as 'died'; doesn't infer the cause.",
+          "next": "The flowers are bent down, but they're not dead—look, they're still bright yellow. Someone knocked them over. Who do you think that was?"
+        },
+        {
+          "tier": "needs",
+          "quote": "There's a mystery and we have to find out what it is.",
+          "why": "Restates the task framing; doesn't narrate the inferred events.",
+          "next": "Good—it is a mystery! And we found clues. Remember the paw prints and the open gate? Now, can you tell me what you think really happened? What did the dog do?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Have you ever seen a dog run wild or get excited like this? Tell me about a time when something unexpected happened because of an animal—or when you or someone you know made a mess.",
+      "purpose": "Connects inference to child's own experience; builds perspective-taking",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "My uncle has a dog and it got out of the yard once and it ran all through their garden and got mud everywhere and knocked over the trash. It was so funny but also annoying for my uncle.",
+          "why": "Clear personal connection with relevant detail; shows understanding of consequences.",
+          "next": "That sounds like exactly what happened here! Did your uncle's dog get into trouble? Do you think the garden owner in our picture was laughing or upset?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I have a dog and one time it got really excited and knocked over my water cup all over my homework. It made a big mess.",
+          "why": "Personal example that mirrors cause-and-effect; shows relatable consequence.",
+          "next": "Oh no! Your dog was excited and knocked things over. I bet you were frustrated. Do you think the garden owner felt the same way?"
+        },
+        {
+          "tier": "partial",
+          "quote": "My neighbour has a dog that gets really crazy and runs around sometimes.",
+          "why": "Relevant observation but doesn't extend to personal experience or consequence.",
+          "next": "Dogs can get crazy! Has that dog ever knocked anything over or made a mess in your yard or theirs?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I ran and knocked over some plants at my house once. It was an accident.",
+          "why": "Personal connection to the accident but doesn't develop or explain.",
+          "next": "You knocked over plants—that's like what the dog did! What made you run so fast? Did you get in trouble?"
+        },
+        {
+          "tier": "needs",
+          "quote": "One time I made a mess in the kitchen.",
+          "why": "Generic reference; doesn't link to animal behavior or the picture's scenario.",
+          "next": "Tell me more—how did you make a mess? Was it an accident? Did it remind you of the garden?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know. I've never seen that happen.",
+          "why": "Declines to engage or can't access a memory; doesn't connect.",
+          "next": "Think about dogs you know—at home, a friend's house, the park. Have you ever seen a dog get really excited or run very fast?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "You were excellent detectives today! You looked very carefully at the picture, used the clues—the broken flowers, the paw prints, the open gate, and the spilled watering can—to figure out exactly what happened. You even told the whole story in order. That's what real readers do: they notice details and put them together to understand what a story is about. Great thinking!",
+  "research": "This exercise operationalises dialogic reading through the CROWD and PEER cycles: parents Prompt with open and inferential questions (Wh-, Open-ended, Distancing), Evaluate and Expand child answers using the model moves (which supply scaffolding for partial/needs-support responses while elaborating strong ones), and Repeat by building toward narrative synthesis (Question 6). Story grammar is embedded in the stimulus (a single scene rich in causal clues) and reinforced through questions 2–6, which trace cause→effect (dog enters → knocks over flowers/can) and sequence (gate first → dog enters → damage occurs → dog leaves). Question 7 (Distancing) bridges inference to the child's lived world, strengthening memory encoding and perspective-taking.",
+  "stimulusKind": "pictures",
+  "pictures": [
+    {
+      "src": "/illustrations/cv/ex09-1.svg",
+      "alt": "A sunny garden: three sunflowers in the middle of the bed are broken and lie on the soil, a red watering can lies tipped over with water running into a puddle, and muddy dog paw prints lead from the sunflowers to the open gate."
+    }
+  ]
+}

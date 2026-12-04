@@ -1,0 +1,295 @@
+{
+  "slug": "cv-19",
+  "n": 19,
+  "lang": "sk",
+  "area": "logic",
+  "title": "Mapa k pokladu",
+  "format": "Hádanka na orientáciu v priestore",
+  "ageMin": 8,
+  "ageMax": 10,
+  "time": "10–15 min",
+  "frameworks": [
+    "Dialogické čítanie (CROWD/PEER)",
+    "Zóna najbližšieho vývinu a postupná opora"
+  ],
+  "skills": [
+    "Priestorové myslenie a orientácia v smeroch",
+    "Vyjadrovanie a presné udávanie pokynov",
+    "Určovanie poradia a uvažovanie krok za krokom",
+    "Počúvanie a plnenie pokynov",
+    "Metakognícia: premýšľanie o zrozumiteľnosti vlastných slov"
+  ],
+  "materials": "Papier a ceruzka. Mapu pokladu máte na obrazovke.",
+  "setup": "Pozri sa na túto mapu pokladu. Pirátka, kapitánka Koralka, ukryla na tomto ostrove poklad. Pomôžeme jej ho nájsť: mapu si pozorne prečítame a cestu budeme opisovať slovami ako vľavo, vpravo, popri a medzi. Ty budeš viesť výpravu!",
+  "stimulusLabel": "Obrázok",
+  "stimulus": "MAPA POKLADU\nRučne kreslená pirátska mapa s ošúchanými okrajmi a veternou ružicou v rohu. Na ostrove sú:\n- ŠTART: palma označená krížikom vľavo dole\n- krokodílie jazierko na ľavej strane uprostred (modrá voda a zelený krokodíl)\n- sopka v strede mapy (hnedooranžová, z vrcholu stúpa dym)\n- lebková skala vpravo od sopky (sivý kameň v tvare lebky)\n- vrak lode na pravej strane (naklonená drevená loď v plytkej vode)\n- piesočnatá pláž dole v strede\n- POKLAD: zlatá truhlica zakopaná v piesku vpravo dole\nNa mape je bodkovaná čiara, ktorá ukazuje cestu: palma → popri krokodílom jazierku → medzi sopkou a lebkovou skalou → popri vraku lode → k truhlici s pokladom. Pri každom mieste je jednoduchý nápis. Veterná ružica má označené svetové strany S, J, V, Z.",
+  "questions": [
+    {
+      "type": "recall",
+      "text": "Pozri sa na mapu. Kde výprava začína? Vieš opísať, čo vidíš na začiatku cesty?",
+      "purpose": "Zameranie pozornosti na obrázok a ukotvenie dieťaťa v rozložení mapy",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Výprava začína pri palme vľavo dole. Je tam nakreslený krížik.",
+          "why": "Správne určuje miesto a pridáva aj detail: krížik.",
+          "next": "Presne! Ten krížik ukazuje, kde cesta začína. To je dobrý postreh!"
+        },
+        {
+          "tier": "strong",
+          "quote": "Začíname pri palme dole.",
+          "why": "Presná a jasná odpoveď o mieste, no menej podrobná ako najlepšia odpoveď.",
+          "next": "Áno, palma je náš začiatok. A pozri, hneď pri nej je krížik, ktorý to označuje!"
+        },
+        {
+          "tier": "partial",
+          "quote": "Je tam strom.",
+          "why": "Správne pomenúva orientačný bod, no chýba mu určenie polohy (dole, vľavo, v rohu).",
+          "next": "Správne, je to palma. Povieš mi, kde na mape stojí: hore, dole, vľavo alebo vpravo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Strom s kokosmi.",
+          "why": "Rozpoznáva strom, len ho pomenúva inak (čo je v poriadku); chýba určenie polohy.",
+          "next": "Dobre, je to palma a stojí dole na mape. Práve tam začíname."
+        },
+        {
+          "tier": "needs",
+          "quote": "Je tam voda.",
+          "why": "Zameriava sa na vodu (možno si pletie modré miesta na mape) namiesto palmy.",
+          "next": "Voda je na mape tiež, ale pozri sa úplne vľavo dole. Aký strom tam vidíš?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem.",
+          "why": "Dieťa sa do obrázka zatiaľ nezapojilo.",
+          "next": "Pomôžem ti. Začíname pri veľkom strome s veľkými listami. Pozri do ľavého dolného rohu: vidíš ho?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Výprava vyráža od palmy k pokladu. Popri čom prejde najskôr? Ako to vieš?",
+      "purpose": "Rozvíjanie určovania poradia podľa obrázka a uvažovania o usporiadaní mapy",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Popri krokodílom jazierku. Viem to, lebo bodkovaná čiara vedie od palmy najprv k jazierku a až potom ďalej.",
+          "why": "Správne určuje miesto a ako dôkaz výslovne uvádza bodkovanú čiaru na mape.",
+          "next": "Presne! Pomohla ti bodkovaná čiara na mape. To je poriadna detektívna práca!"
+        },
+        {
+          "tier": "strong",
+          "quote": "Najprv je jazierko s krokodílom. Je to prvé miesto za palmou.",
+          "why": "Správna odpoveď s jasným radením, no menej výslovne vysvetľuje, ako na to dieťa prišlo.",
+          "next": "Áno! Bodkovaná čiara ukazuje cestu a vedie priamo popri jazierku. Poradie máš správne!"
+        },
+        {
+          "tier": "partial",
+          "quote": "Jazierko s krokodílom.",
+          "why": "Správna odpoveď, ale dieťa ju nevysvetľuje ani nezdôvodňuje.",
+          "next": "Správne! A podľa čoho to vieš? Je na mape nejaká čiara, ktorá ukazuje cestu?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Je tam krokodíl.",
+          "why": "Všíma si dôležitý detail, no nepomenúva ho ako prvé miesto na ceste ani nezdôvodňuje.",
+          "next": "Krokodíla vidíš. Je to prvé, čo výprava cestou stretne, alebo je pred ním ešte niečo iné?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Sopka.",
+          "why": "Pomenúva skutočné miesto na mape, ale nie prvé miesto na bodkovanej ceste.",
+          "next": "Áno, sopka na mape je! Ale pozri sa na cestu od palmy. Čo stretneme ešte pred sopkou?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Z mapy to neviem zistiť.",
+          "why": "Dieťa zatiaľ nevie z obrázka vyčítať poradie, hoci mu pomáha bodkovaná čiara.",
+          "next": "Prejdime si cestu spolu prstom. Začni pri palme. Kam vedie bodkovaná čiara najprv?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Predstav si, že výpravu vedieš ty. Z krokodílieho jazierka máš strach, a preto cezeň ísť nechceš. Ako kamarátovi opíšeš cestu okolo neho: vľavo, alebo vpravo?",
+      "purpose": "Precvičovanie slov na určenie smeru a pozeranie sa na cestu očami objaviteľa",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Treba ísť vpravo okolo jazierka, po pravej strane. Tak ťa krokodíl neuvidí.",
+          "why": "Jasný pokyn so smerom a logickým dôvodom výberu.",
+          "next": "Výborne! Rozmýšľaš o smere aj o bezpečí. Presne tak dáva pokyny dobrý objaviteľ."
+        },
+        {
+          "tier": "strong",
+          "quote": "Choď vpravo okolo jazierka, nech sa nedostaneš do vody.",
+          "why": "Správny smer a praktické vysvetlenie, o čosi menej podrobné.",
+          "next": "Skvelé, obísť ho sprava je bezpečné. Rozmýšľaš ako skutočný objaviteľ!"
+        },
+        {
+          "tier": "partial",
+          "quote": "Choď vpravo.",
+          "why": "Správny smer, ale bez rozvedenia a zdôvodnenia.",
+          "next": "Dobre, vpravo je bezpečná cesta. Prečo myslíš, že je lepšie ísť vpravo ako vľavo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bokom popri jazierku.",
+          "why": "Správna všeobecná predstava (okolo, nie cez), ale smer je neurčitý.",
+          "next": "Áno, okolo neho, nie cez vodu! Vieš to povedať presnejšie: ideš vľavo, alebo vpravo od jazierka?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Preskočím ho.",
+          "why": "Ponúka tvorivé riešenie, ktoré však nepoužíva slová vľavo a vpravo.",
+          "next": "To je odvážny nápad! Ale pozri sa na mapu: ak sa preskočiť nedá, pôjdeš okolo jazierka vľavo, alebo vpravo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Pletie sa mi ľavá a pravá.",
+          "why": "Dieťa si slová na určenie smeru zatiaľ neosvojilo.",
+          "next": "Pomôžem ti. Zdvihni ľavú ruku: tá strana je vľavo. Pravá ruka je vpravo. Teraz sa pozri na jazierko na mape. Ktorou stranou pôjdeš okolo neho?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Keď obídeš krokodílie jazierko, uvidíš sopku a hneď vedľa nej lebkovú skalu. Povedz mi: ako pôjdeš medzi nimi, aby ti nič nehrozilo a aby ťa cesta priviedla bližšie k pokladu?",
+      "purpose": "Používanie predložiek (medzi, popri) a priestorové uvažovanie pri hľadaní cesty pomedzi prekážky",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Prejdem presne medzi sopkou a lebkovou skalou a nedotknem sa ani jednej. Potom už uvidím pred sebou vrak lode.",
+          "why": "Jasne používa slovo medzi, myslí na opatrnosť a domýšľa, čo príde na ceste ďalej.",
+          "next": "Skvelé! Miesta na mape používaš ako orientačné body a ideš bezpečne. Takto rozmýšľa objaviteľ!"
+        },
+        {
+          "tier": "strong",
+          "quote": "Ideš medzi sopkou a lebkovou skalou. Tadiaľ vedie cesta ďalej.",
+          "why": "Správne používa predložku medzi s jasným zámerom, len menej rozvádza.",
+          "next": "Presne! Keď pôjdeš medzi nimi, neodbočíš z cesty. Čo uvidíš potom?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Medzi nimi.",
+          "why": "Správne, ale veľmi stručne, bez rozvedenia a zdôvodnenia.",
+          "next": "Dobre, medzi nimi je správne! Prečo je bezpečnejšie ísť medzi nimi ako okolo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Popri sopke.",
+          "why": "Používa priestorovú predložku, ale nie medzi; smer je správny, no nepresný.",
+          "next": "Si na dobrej ceste. Ale pozri, hneď vedľa je aj lebková skala. Ako sa dostaneš popri oboch?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Vyleziem na sopku.",
+          "why": "Navrhuje iné riešenie, ktoré nepracuje s priestorovým pojmom medzi.",
+          "next": "Zaujímavý nápad! Ale na sopku sa lezie ťažko. Pozrime sa na priestor medzi sopkou a lebkovou skalou: dalo by sa prejsť tadiaľ?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nevidím ich.",
+          "why": "Dieťa zatiaľ nesleduje miesta na mape.",
+          "next": "Ukážem ti ich. Veľká oranžová sopka je v strede. Sivá lebková skala je vpravo od nej. Kadiaľ pôjdeš?"
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Sopka a lebková skala sú za tebou! Teraz zbadáš vrak lode. Opíš posledné kroky svojej cesty k truhlici s pokladom. Čo je medzi tebou a pokladom?",
+      "purpose": "Spájanie orientačných bodov v správnom poradí a ukončenie príbehu jasnými slovami",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Vrak lode je medzi mnou a pokladom. Musím prejsť popri lodi a potom je truhlica v piesku na pláži vpravo dole. Takže prejdem popri lodi a vykopem poklad!",
+          "why": "Jasné poradie, správne použitie slova popri a dokončenie cesty s detailom aj činnosťou.",
+          "next": "Áno! Celú cestu máš zvládnutú: popri lodi až k pokladu. To bola úžasná výprava!"
+        },
+        {
+          "tier": "strong",
+          "quote": "Vrak lode je v ceste. Prejdem popri ňom a potom v piesku vykopem poklad.",
+          "why": "Presné poradie a správne použitie slova popri; zachytáva aj záverečnú činnosť.",
+          "next": "Skvelé! Celú cestu máš za sebou. Čo bolo na nej najťažšie?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Tam je loď a potom poklad.",
+          "why": "Správne všeobecné poradie, ale chýbajú priestorové predložky a opis činnosti.",
+          "next": "Presne! A ako sa dostaneš od lode k pokladu? Prejdeš popri nej, alebo ju obídeš?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Poklad je dole na pláži.",
+          "why": "Určuje miesto pokladu, no neopisuje posledný úsek cesty ani nepoužíva priestorové slová.",
+          "next": "Áno, na pláži! Stojí ti v ceste loď, alebo môžeš ísť rovno k pokladu?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Budem kopať pod loďou.",
+          "why": "Vymýšľa činnosť, ale správne nezaraďuje priblíženie sa k pokladu.",
+          "next": "Zaujímavé! Pozri sa na mapu: je poklad pod loďou, alebo až za ňou v piesku?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nepamätám si, kde je poklad.",
+          "why": "Dieťa si napriek predchádzajúcemu rozhovoru nezapamätalo, kde na mape leží poklad.",
+          "next": "Pozrime sa ešte raz. Prešli sme celú cestu od palmy až sem. Truhlica je v piesku vpravo dole. Vieš na ňu ukázať?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Teraz vysvetľuješ ty! Vieš kamarátovi krok za krokom opísať cestu k pokladu? Použi slová vľavo, vpravo, popri a medzi. Kde má začať a popri ktorých miestach má prejsť?",
+      "purpose": "Zhrnutie cesty do jasných pokynov a upevnenie orientácie v smeroch a v poradí krokov pre budúce použitie",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Začni pri palme. Choď vpravo okolo krokodílieho jazierka. Prejdi medzi sopkou a lebkovou skalou. Choď popri vraku lode. Potom vykopeš poklad v piesku. To je všetko!",
+          "why": "Úplná trasa so všetkými dôležitými miestami, správne slová na smer a priestor a jasné vyjadrovanie krok za krokom.",
+          "next": "Výborne, to bolo skvelé vysvetlenie! Vďaka slovám vpravo, medzi a popri je cesta úplne jasná. Kamarát by poklad určite našiel!"
+        },
+        {
+          "tier": "strong",
+          "quote": "Začni pri palme. Choď okolo jazierka. Choď medzi sopkou a skalou. Prejdi popri lodi. Poklad nájdeš dole.",
+          "why": "Presné poradie a miesta; používa viaceré cieľové slová, len je menej podrobná.",
+          "next": "Skvelé pokyny! Sú v nich všetky dôležité miesta. Ako presnejšie povieš, ktorou stranou obísť jazierko: vľavo, alebo vpravo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Začni pri palme a choď popri jazierku a popri sopke a popri lodi a potom kopaj.",
+          "why": "Správne všeobecné poradie a miesta, ale zjednodušuje slová na smer a stráca presnosť.",
+          "next": "Miesta máš správne! Vieš to povedať presnejšie? Keď povieš „popri jazierku“, ideš vľavo, alebo vpravo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Choď k palme, potom k jazierku, potom k sopke, potom k pokladu.",
+          "why": "Vymenúva miesta v poradí, ale nepoužíva slová na smer ani priestorové predložky; pripomína skôr zoznam.",
+          "next": "Všetky zastávky máš! A ako sa dostaneš z jedného miesta na druhé? Použi slová vľavo, vpravo alebo medzi."
+        },
+        {
+          "tier": "needs",
+          "quote": "Choď vľavo a tam niečo nájdeš.",
+          "why": "Používa slovo na smer, ale neuvádza miesta ani nevytvára súvislú trasu.",
+          "next": "Slová vľavo a vpravo sa na opis cesty výborne hodia! Pozri sa však ešte raz na mapu: ideš okolo krokodílieho jazierka vľavo, alebo vpravo? Ukážme si spolu miesta, popri ktorých cesta vedie."
+        },
+        {
+          "tier": "needs",
+          "quote": "Len choď po bodkovanej čiare.",
+          "why": "Vyhýba sa slovám na smer a spolieha sa na obrázok namiesto toho, aby si pokyny osvojilo.",
+          "next": "Bodkovaná čiara pomáha! Ale keby tam nebola, ako by sa to dalo vysvetliť slovami? Popri čom prejdeš najskôr?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Boli sme výborná výprava! Pri hľadaní pokladu sme používali slová vľavo, vpravo, popri a medzi. Vždy, keď niekomu vysvetľuješ cestu – do obchodu, ku kamarátovi alebo k skrýši –, používaš tie isté schopnosti ako objaviteľ. Najlepší objavitelia hovoria jasne a dobre premýšľajú o tom, kde sa čo nachádza. Výborne!",
+  "research": "Cvičenie využíva dialogické čítanie v cykle PEER: otázky vedú dieťa k vlastnému priestorovému uvažovaniu a vzorové odpovede ukazujú, ako ich môže rodič zhodnotiť a rozšíriť (napríklad „Dobre, vpravo je bezpečná cesta. Prečo myslíš, že je lepšie ísť vpravo?“). Zóna najbližšieho vývinu podľa Vygotského sa napĺňa postupnou oporou: 1. otázka ukotvuje zrakovú pozornosť na mape, 2. až 5. otázka budujú radenie a predložky a 6. otázka vedie dieťa k tomu, aby cestu vysvetlilo samo, teda od podporovaného k samostatnému používaniu slov na smer. Vzorové odpovede zachytávajú, ako 8- až 10-ročné deti naozaj hovoria: váhavo, niekedy sa točia dokola a niekedy sú aj nápadité.",
+  "stimulusKind": "pictures",
+  "pictures": [
+    {
+      "src": "/illustrations/cv/ex19-1.sk.svg",
+      "alt": "Mapa ostrova: bodkovaná cesta vedie od palmy s krížikom vľavo dole popri krokodílom jazierku, medzi sopkou a lebkovou skalou a popri vraku lode k truhlici s pokladom vpravo dole."
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "slug": "cv-05",
+  "n": 5,
+  "lang": "en",
+  "area": "thinking",
+  "title": "How Sure Are You? A Reflection",
+  "format": "Metacognitive reflection",
+  "ageMin": 8,
+  "ageMax": 12,
+  "time": "5–10 min",
+  "frameworks": [
+    "Metacognitive reflective questioning",
+    "Zone of Proximal Development & scaffolding"
+  ],
+  "skills": [
+    "Self-assessment and confidence calibration",
+    "Metacognitive awareness of learning processes",
+    "Strategic thinking and planning",
+    "Verbal justification of reasoning",
+    "Growth mindset and resilience"
+  ],
+  "materials": "None",
+  "setup": "We've just finished working together. Now I'd like to understand what you thought about how it went. I'm going to ask you some questions about how you felt, what was tricky, and what you'd try differently next time.",
+  "stimulusLabel": "For the parent",
+  "stimulus": "This exercise follows any Evolvea learning task (story comprehension, word game, puzzle, picture sequencing, or creative activity). The child has just completed work with the parent. The reflection invites the child to become an observer of their own thinking: to notice what felt easy or hard, to rate their confidence honestly, to name specific obstacles, and to imagine a concrete next-time strategy. The spirit is curiosity and self-knowledge, not judgment. The parent's tone is warm, patient, and genuinely interested in the child's inner experience.",
+  "questions": [
+    {
+      "type": "open",
+      "text": "On a scale where 1 means 'not sure at all' and 10 means 'really sure', how sure are you about what you did in that task? Tell me a number.",
+      "purpose": "To elicit an initial self-rating of confidence without judgment",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I'd say eight because I got most of it right and I only had to think hard about one part.",
+          "why": "Child gives a clear number, justifies it with specific reasoning (most correct, one difficult part), and shows metacognitive awareness of effort.",
+          "next": "Great—you're being honest about what you knew well and where you needed to think harder. That's really smart thinking about yourself."
+        },
+        {
+          "tier": "strong",
+          "quote": "Um, like a seven or eight? I think I did pretty okay.",
+          "why": "Child chooses a reasonable number with some hedging ('pretty okay'), showing calibrated confidence without overconfidence.",
+          "next": "Seven or eight—those are both solid. What makes you think you did okay? What part went smoothly?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Maybe… five?",
+          "why": "Child gives a number but offers no justification, leaving the confidence rating unanchored to specific evidence.",
+          "next": "Five—so you're somewhere in the middle. Can you think of one thing that made you feel less sure?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I don't know, like six.",
+          "why": "Child gives a number but shows uncertainty about why, suggesting they are guessing rather than reflecting.",
+          "next": "You picked six. Let me ask differently: was there a part that felt easy, and a part that felt tricky?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ten! I know I got everything right.",
+          "why": "Child shows overconfidence without evidence or calibration; may indicate they did not actually notice errors or difficulty.",
+          "next": "You feel great about it—that's wonderful! Let me ask: was there any part where you had to stop and think, or where you weren't sure?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'm bad at these things, so like a one.",
+          "why": "Child shows fixed mindset or significant anxiety; rating does not reflect the actual task performance and may mask growth.",
+          "next": "I hear you saying it was hard. But let's look together: what did you manage to do in this task? What part did you actually figure out?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Now tell me: why did you give yourself that number? What went well, and what was trickier?",
+      "purpose": "To deepen justification by naming specific strengths and obstacles",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Well, I understood the story and answered most of the questions, but the last question confused me because it asked about something that wasn't in the story.",
+          "why": "Child names what went well (story understanding, question-answering), identifies the specific obstacle (a question requiring inference beyond the text), and shows clear metacognitive reasoning.",
+          "next": "Exactly—you spotted something important: that question asked you to go beyond what was written. That's actually a hard skill. You're noticing your own thinking."
+        },
+        {
+          "tier": "strong",
+          "quote": "I got the words right, but I was confused about what some of them meant.",
+          "why": "Child identifies a specific difficulty (vocabulary comprehension) and distinguishes it from overall success, showing honest self-assessment.",
+          "next": "You were good at finding the words, and you noticed that understanding what they mean is a separate challenge. Which word tripped you up?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I think I did okay. I got some answers right.",
+          "why": "Child offers a vague answer ('okay', 'some answers') without naming specific strengths or obstacles.",
+          "next": "You got some right—that's true. But let's be more specific: what was one answer you felt confident about?"
+        },
+        {
+          "tier": "partial",
+          "quote": "It was kind of hard, but I finished it.",
+          "why": "Child acknowledges difficulty and completion but does not specify what was hard or what went well.",
+          "next": "You did finish—that's great persistence! But what part felt hard? Can you name one thing?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I dunno, I just tried.",
+          "why": "Child gives a minimal answer with no reflection on process, strength, or obstacle.",
+          "next": "You did try—and that matters. Let me ask this way: was there a moment when you felt like you knew the answer?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'm not smart enough for this stuff, so nothing went well.",
+          "why": "Child shows a fixed, negative self-concept that blocks honest reflection; may indicate anxiety or learned helplessness.",
+          "next": "I don't think that's true. Let's look: you sat with me and worked through the whole thing. That's smart. What's one thing you managed to do?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Think about the moment when you got stuck or felt unsure. What exactly was hard about it?",
+      "purpose": "To pinpoint the specific cognitive or procedural obstacle, building metacognitive language",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I didn't understand what the word 'curious' meant, so I couldn't answer the question about the character. Once you explained it, it made sense.",
+          "why": "Child names the exact obstacle (a specific unfamiliar word), links it to the failed step (could not answer the character question), and shows that the obstacle was removable.",
+          "next": "Perfect—you found the exact thing: the vocabulary word blocked your understanding. That's useful to know about yourself. Next time, what will you do if you meet a word like that?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I wasn't sure if I was supposed to use the picture or just the story. I got confused about what to look at.",
+          "why": "Child identifies a procedural confusion (which source to reference) as the core difficulty, showing strategic thinking about task structure.",
+          "next": "That's a really good thing to notice: you were unsure about which tool to use. Did asking me help you figure out which one mattered?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The third question was hard.",
+          "why": "Child names a location (question 3) but does not explain why it was hard.",
+          "next": "The third question was tricky for you. What was hard about that one? Was it the words, or not knowing what to say?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I forgot what happened at the beginning of the story.",
+          "why": "Child names a barrier (forgetting) but does not explain why forgetting happened or what would help.",
+          "next": "You forget the beginning—lots of kids do. Was it because it happened a long time ago in the story, or because it was hard to pay attention to the first time?"
+        },
+        {
+          "tier": "needs",
+          "quote": "It was confusing.",
+          "why": "Child names a feeling (confusion) rather than a cognitive source, with no specificity about what, when, or why.",
+          "next": "Confusing is a real feeling. Let me ask: was it the words that confused you, or the ideas, or the questions?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'm just not good at this.",
+          "why": "Child retreats to a global, fixed-ability statement rather than analyzing the actual obstacle; blocks further productive reflection.",
+          "next": "I don't think that's the whole story. Tell me: was there a specific moment when you felt stuck? What were you trying to do?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "What do you think would have helped you in that tricky moment? Did I ask you something, or did you need something else?",
+      "purpose": "To identify the child's preferred learning support and develop strategic thinking about help-seeking",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "When you asked me what the word meant, that helped because I could figure out the answer myself. If you'd just told me, it wouldn't have been as useful.",
+          "why": "Child reflects on the quality of help (guiding rather than telling), understands why that worked (it let them think), and shows metacognitive awareness of learning.",
+          "next": "You're really smart about this: you noticed that a hint helped you more than an answer. That's something to remember about yourself as a learner."
+        },
+        {
+          "tier": "strong",
+          "quote": "When you re-read it again, I could understand it better. It helped to hear it twice.",
+          "why": "Child identifies a concrete support (repetition) and describes its effect, showing awareness of personal learning need.",
+          "next": "So hearing things more than once helps your brain catch them. That's really useful information. Is that something you could ask for if you're stuck?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I think I needed a hint, not the whole answer.",
+          "why": "Child names a type of support (hint) without explaining what hint would have looked like or why it would work.",
+          "next": "A hint—yes. Can you picture what kind of hint would have worked? What would you want to know?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, maybe if you explained it more slowly?",
+          "why": "Child suggests a strategy (slower pace) but does not explain what slow would look like or whether they have tested it.",
+          "next": "Slower might help. What's one thing you'd want explained more slowly next time?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know, maybe nothing. I just needed to try harder.",
+          "why": "Child does not identify any helpful support and falls back on effort/willpower framing, missing an opportunity to name learning preferences.",
+          "next": "Trying hard is important, but so is knowing what kind of help works for you. When you asked me about that word, did that help?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I dunno. I just like it when you tell me the right answer.",
+          "why": "Child expresses a preference for direct answers, which may feel easier but does not build independence or metacognition.",
+          "next": "I know that feels quicker. But I'm wondering: when you figure something out yourself, even with help, does it stick better in your memory?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "If you did this exact same task again tomorrow, what would you do differently? What's one thing you'd try?",
+      "purpose": "To scaffold future strategy-building and bridge to the next learning opportunity",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I'd read the story more carefully the first time so I don't forget the beginning. And if I came to a word I didn't know, I'd try to guess what it means before asking.",
+          "why": "Child names two concrete strategies (closer reading, attempting inference before seeking help), both grounded in today's obstacle and realistic for independent application.",
+          "next": "That's a great plan: reading carefully and trying words first. Those are real strategies you can practice. Do you think that might help?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Next time I'd ask you to help me more slowly when I don't understand something.",
+          "why": "Child proposes a specific, collaborative adjustment (requesting slower help) based on today's learning, showing planning agency.",
+          "next": "Good—you know what helped today and you're planning to ask for it again. That's using what you learned about yourself."
+        },
+        {
+          "tier": "partial",
+          "quote": "I'd pay more attention.",
+          "why": "Child offers a vague strategy ('pay more attention') without specifics about what attention means or how to achieve it.",
+          "next": "Paying attention is important. But what does that look like? Would you slow down, or ask me to repeat, or something else?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, I don't know. Maybe I'd try again?",
+          "why": "Child suggests effort ('try again') but does not name a strategy or acknowledge what was learned from today.",
+          "next": "Trying again is good. But think about today: what one thing made it harder? What might you change about that?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'd just do it the same way because I did okay.",
+          "why": "Child does not see value in reflection or strategy change, or has not internalised today's specific learning.",
+          "next": "You did do okay! But I heard you say the third question was tricky. If you did meet a tricky question again, what might you do?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know. It's hard to change what I do.",
+          "why": "Child expresses doubt about their own agency or capacity to adjust strategy; may indicate low self-efficacy.",
+          "next": "I know changing things feels hard. But you already changed one thing today: you asked me for help with that word, and it worked. That was a change you made!"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Tell me: what do you think you're getting better at, even if it feels slow?",
+      "purpose": "To build growth mindset and metacognitive awareness of incremental progress",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I'm better at understanding stories now. A month ago I would've gotten more answers wrong, and today I only got stuck on one thing. I think my brain is remembering more details.",
+          "why": "Child names a skill (story comprehension), compares past to present (recognising incremental improvement), and offers a hypothesis about the mechanism (memory).",
+          "next": "That's wonderful thinking. You've noticed real progress—you're comparing yourself to a month ago, not to someone else. That's how growth really works."
+        },
+        {
+          "tier": "strong",
+          "quote": "I think I'm better at asking for help now instead of just giving up. I asked you questions today.",
+          "why": "Child identifies a metacognitive / social skill (help-seeking) and grounds it in today's behaviour, showing growth mindset.",
+          "next": "That's huge—asking for help when you need it is a sign you're getting smarter, not weaker. I love that you did that."
+        },
+        {
+          "tier": "partial",
+          "quote": "I'm getting better at reading probably.",
+          "why": "Child names a general skill area (reading) but provides no evidence or comparison to show improvement.",
+          "next": "You think reading is getting easier? Can you remember a time when reading felt harder than it does now?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I think I'm better at some things.",
+          "why": "Child acknowledges improvement without naming what or how, leaving the reflection vague and unhelpful for future motivation.",
+          "next": "Some things are improving. What's one thing that's getting easier for you?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know if I'm getting better.",
+          "why": "Child expresses uncertainty about their own progress, possibly due to anxiety or inability to track growth over time.",
+          "next": "Let's look: today you understood the story and answered most questions. A while ago, would that have felt as easy?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'm not really getting better. I'm just the same as always.",
+          "why": "Child shows a fixed mindset; does not recognise or credit incremental growth.",
+          "next": "I don't think that's true. You know, when we started today you were a little nervous, but you stuck with it. That shows growth right there."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Is there anything else about today that you want to remember—something you learned about yourself as a learner, or about what helps you think?",
+      "purpose": "To invite sustained metacognitive awareness and capture personally meaningful learning insights",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I learned that when I'm confused about a word, I don't have to give up—I can ask what it means and keep going. And that it's okay to take time to think.",
+          "why": "Child captures two metacognitive insights (help-seeking breaks stuck points; thinking time is valid), both grounded in today's experience and transferable.",
+          "next": "Those are golden insights: asking for help doesn't stop you, and thinking takes time—that's not weakness, it's being thorough. Hold onto those."
+        },
+        {
+          "tier": "strong",
+          "quote": "I learned that I'm better at understanding when you read it out loud than when I read it myself.",
+          "why": "Child names a personal learning preference (auditory > visual) based on today's observation, useful for future self-advocacy.",
+          "next": "That's really smart to notice about yourself. If you remember that in the future, you can ask for things to be read aloud. That's using what you learned."
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, I'm not really sure there's anything else.",
+          "why": "Child closes the reflection without pushing to extract deeper insight, missing an opportunity to consolidate learning.",
+          "next": "That's okay. But as you leave today, what's one word that sums up how you feel about what we did?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I guess I just want to try again and do better next time.",
+          "why": "Child expresses a growth intention (trying again, improving) but does not name specific insight or learning about self.",
+          "next": "That's a good feeling. And remember today's trick: you said asking for hints works better than answers. Bring that thought with you."
+        },
+        {
+          "tier": "needs",
+          "quote": "No, I think we're done.",
+          "why": "Child declines to reflect further; may be tired, reluctant, or not accustomed to metacognitive conversation.",
+          "next": "Okay, we can be done. But one last quick thought: today, what was the smartest thing you did?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know. I'm not good at thinking about thinking.",
+          "why": "Child expresses unfamiliarity or discomfort with metacognition itself; may be new to this reflective practice.",
+          "next": "That's a skill you're building right now—I'm proud you're trying. Next time it'll feel a bit easier. What felt the easiest today?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Before you go, I want to say: the fact that you thought about how you think today is something to feel proud of. Lots of learners never stop to ask themselves 'What was hard?' or 'What helped me?' You did. That's a real strength. Remember what you learned about yourself—about how you like to learn, what gets you unstuck, and where you're growing. Those things are worth keeping in your pocket. Next time we learn together, bring what you figured out today. I'll be curious to see how you use it.",
+  "research": "This exercise embodies metacognitive reflective questioning by structuring the child's self-observation into seven sequential prompts that move from confidence assessment → specific obstacle identification → help recognition → future strategy → growth awareness → personal insight. It honours Vygotsky's ZPD and scaffolding by positioning each parent move as an Expand that gently probes the child's own thinking without telling: questions reframe vague answers into specifics, acknowledge effort and progress, and model the language of learning (strategy, obstacle, effort, growth) so the child internalises it over time.",
+  "stimulusKind": "parent"
+}

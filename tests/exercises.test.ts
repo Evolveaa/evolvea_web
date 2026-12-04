@@ -5,6 +5,7 @@ import {
   tryParseExerciseContent,
   contentItemCount,
   asSupportLevel,
+  modalityForContent,
 } from "../lib/exercises/types";
 import type { Json } from "../lib/database.types";
 
@@ -212,5 +213,35 @@ test("parseExerciseContent: scene_directions enforces board geometry", () => {
       board: { rows: 3, cols: 3, anchors: [{ emoji: "🏠", label: "dom", row: 2, col: 0 }] },
       rounds: [{ instruction: "x", tokens: ["🍎", "⭐"], places: [{ token: "🍎", row: 0, col: 0 }] }],
     } as Json),
+  );
+});
+
+test("parseExerciseContent: conversation descriptor (cv-NN)", () => {
+  const c = parseExerciseContent({
+    type: "conversation",
+    slug: "cv-06",
+    area: "stories",
+    stimulusKind: "pictures",
+    questionCount: 6,
+    pictureCount: 5,
+    extra: "dropped",
+  } as Json);
+  assert.deepEqual(c, {
+    type: "conversation",
+    slug: "cv-06",
+    area: "stories",
+    stimulusKind: "pictures",
+    questionCount: 6,
+    pictureCount: 5,
+  });
+  assert.equal(contentItemCount(c), 6);
+  assert.equal(modalityForContent(c.type), "guided");
+  // a bad slug or a picture stimulus without pictures is rejected
+  assert.throws(() =>
+    parseExerciseContent({ type: "conversation", slug: "na-x-1", area: "stories", stimulusKind: "read", questionCount: 6, pictureCount: 0 } as Json),
+  );
+  assert.equal(
+    tryParseExerciseContent({ type: "conversation", slug: "cv-06", area: "stories", stimulusKind: "pictures", questionCount: 6, pictureCount: 0 } as Json),
+    null,
   );
 });

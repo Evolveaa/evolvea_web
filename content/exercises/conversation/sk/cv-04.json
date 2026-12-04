@@ -1,0 +1,333 @@
+{
+  "slug": "cv-04",
+  "n": 4,
+  "lang": "sk",
+  "area": "sounds",
+  "title": "Slovná hra: rýmy a slabiky",
+  "format": "Slovná hra",
+  "ageMin": 6,
+  "ageMax": 7,
+  "time": "8–12 min",
+  "frameworks": [
+    "Fonematické uvedomovanie (Eľkonin – Mikulajová)",
+    "Zóna najbližšieho vývinu a postupná opora"
+  ],
+  "skills": [
+    "Delenie slov na slabiky",
+    "Vyčlenenie prvej hlásky",
+    "Rozpoznávanie rýmov",
+    "Výmena prvej hlásky",
+    "Fonologické uvedomovanie",
+    "Premýšľanie o jazyku"
+  ],
+  "materials": "Žiadne",
+  "setup": "Dnes sa spolu zahráme hru so slovami a hláskami! Budeme vytlieskavať slová, hľadať rýmy a meniť hlásky ako ozajstní detektívi slov. Pozorne počúvaj a poďme sa spolu zabaviť.",
+  "stimulusLabel": "Hra",
+  "stimulus": "Fázy slovnej hry:\n\n1. FÁZA: VYTLIESKAVANIE SLABÍK\nKaždé slovo povedzte pomaly a spolu s dieťaťom pri tom tlieskajte po slabikách. Potom spočítajte tlesknutia.\nSlová: pes (1), zajac (2), zmrzlina (3), lyžička (3), dom (1), dáždnik (2), lopta (2)\n\n2. FÁZA: HĽADANIE RÝMOV\nPovedzte dve slová. Rýmujú sa? (Rýmujú sa, ak na konci znejú rovnako.)\nDvojice: pes/les (áno), dom/strom (áno), mak/rak (áno), ruka/muka (áno), voda/škoda (áno), ryba/stôl (nie)\n\n3. FÁZA: VÝMENA PRVEJ HLÁSKY\nPovedzte slovo a potom zmeňte prvú hlásku tak, aby vzniklo nové slovo.\nPríklad: „zub“ → hlásku z vymeníme za d → „dub“\nSlová na výmenu: mak (→ vak, tak), kosť (→ hosť, dosť), meno (→ seno)",
+  "questions": [
+    {
+      "type": "completion",
+      "text": "Začnime slovom „zmrzlina“. Povedz ho pomaly. Teraz zatlieskaj raz za každú časť slova, ktorú počuješ. Koľko tlesknutí to bolo?",
+      "purpose": "Rozvíja vedomé delenie slov na slabiky pomocou pohybu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Tri! Zmr-zli-na. Raz, dva, tri tlesknutia.",
+          "why": "Správne rozdelilo slovo na všetky tri slabiky, tlieskalo presne s nimi a správne ich spočítalo.",
+          "next": "Presne tak! Všetky tri časti máš. Každé tlesknutie je jedna časť slova. Takej časti hovoríme slabika."
+        },
+        {
+          "tier": "strong",
+          "quote": "Tri tlesknutia.",
+          "why": "Odpovedá stručne, ale správne. Slovo na slabiky delí spoľahlivo.",
+          "next": "Áno, tri! Povedz ho ešte raz pomaly. Čo počuješ pri každom tlesknutí?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, možno dve? Zmrz-lina.",
+          "why": "Časti, ktoré vytlieskalo, spočítalo správne, ale delenie nie je úplné: dve slabiky spojilo do jednej. V tomto veku je to bežné.",
+          "next": "Dve časti už máš. Počúvaj ešte raz: ZMR-ZLI-NA. Je v ňom ešte jedna časť. Tlieskaj so mnou: raz, dva, tri."
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm… tri alebo štyri?",
+          "why": "Váha a počíta nepresne. Možno stráca prehľad o tom, koľkokrát už tlieskalo.",
+          "next": "Skúsme to spolu. Povedz ho so mnou veľmi pomaly: ZMR… ZLI… NA. Môžeme? Tlieskame!"
+        },
+        {
+          "tier": "needs",
+          "quote": "Veľa?",
+          "why": "Slovo zatiaľ nedelí na slabiky a nepočíta ich. Ešte spoľahlivo nevníma, z akých častí sa skladá.",
+          "next": "Najprv zatlieskam ja: raz, dva, tri. Teraz to skús zopakovať po mne. Povedz so mnou: ZMR-ZLI-NA."
+        },
+        {
+          "tier": "needs",
+          "quote": "Jedno.",
+          "why": "Berie slovo ako jeden celok. Slabiky zatiaľ nevníma, počuje ho celé naraz.",
+          "next": "Aj mne znie „zmrzlina“ ako jedno dlhé slovo! Ale poďme ho spomaliť: ZMR… potom ZLI… a potom NA. Zatlieskaj pri každej časti."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Teraz poviem dve slová. Počúvaj: „pes“ a „les“. Rýmujú sa tie dve slová? Čo znie na konci rovnako?",
+      "purpose": "Učí rozpoznať rovnaký zvukový vzor a vysvetliť, prečo sa slová rýmujú",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Áno! Obe končia na „es“. Pes aj les majú na konci rovnaký zvuk.",
+          "why": "Správne určilo rým, vyčlenilo rovnako znejúci koniec slov a použilo vhodné pojmy.",
+          "next": "Výborne, presne „es“! Preto hovoríme, že sa rýmujú: na konci znejú rovnako."
+        },
+        {
+          "tier": "strong",
+          "quote": "Jasné, rýmujú sa. Obe končia na „es“.",
+          "why": "Správne rozpoznalo rým a vedelo pomenovať, čo znie rovnako. Rýmu spoľahlivo rozumie.",
+          "next": "Super! Vymyslíš ešte iné slovo, ktoré končí na „es“ ako pes a les?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Áno, rýmujú sa. Znejú rovnako.",
+          "why": "Odpoveď je správna, ale vysvetlenie je nejasné. Nevie pomenovať, ktorá časť slov znie rovnako.",
+          "next": "Rýmujú sa! Ktorá časť znie rovnako? Počúvaj: PES a LES. Aký zvuk je rovnaký?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm… obe majú „e“.",
+          "why": "Našlo spoločnú hlásku, ale nie celý rým. Všíma si samohlásku, no nie koncovú spoluhlásku.",
+          "next": "„E“ k tomu patrí! Ale počúvaj celý koniec: …ES. PES končí na „es“ a LES končí na „es“. Preto sa rýmujú."
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem.",
+          "why": "Neodpovedalo. Rým možno zatiaľ nevníma, alebo si nevie poradiť s vysvetlením.",
+          "next": "Počúvajme spolu. Povedz „pes“. Aký zvuk je na samom konci? A teraz povedz „les“. Je na konci rovnaký zvuk? Ak áno, rýmujú sa!"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nie, nerýmujú sa.",
+          "why": "Rým nerozpoznalo. Možno sa sústredí na význam slov alebo na ich začiatok.",
+          "next": "Počúvaj koniec slova: PES… LES… Obe končia na „es“, však? Preto sa rýmujú."
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Poviem ešte tri dvojice slov. Pri každej mi povedz, či sa rýmuje, alebo nie. Môžeme? Prvá dvojica: „dom“ a „strom“.",
+      "purpose": "Uplatňuje rozpoznávanie rýmov na nových dvojiciach s čoraz menšou oporou",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Áno, rýmujú sa! Dom aj strom končia na „om“.",
+          "why": "Správne určilo rým a pomenovalo spoločný koniec slov. Pravidlo používa systematicky.",
+          "next": "Výborne! Ide ti to ako ozajstnému detektívovi rýmov. Ďalšia dvojica: „mak“ a „rak“."
+        },
+        {
+          "tier": "strong",
+          "quote": "Rýmujú sa.",
+          "why": "Odpoveď je správna a stručná. Rým spoľahlivo rozpoznáva aj bez vysvetľovania.",
+          "next": "Áno! Ďalšia dvojica: „mak“ a „rak“."
+        },
+        {
+          "tier": "partial",
+          "quote": "Áno, lebo strom je pri dome… nie, počkaj, rýmujú sa.",
+          "why": "Odpoveď je správna, no spočiatku sa zamotalo do významu. Samo sa opravilo a prišlo na správny záver.",
+          "next": "Presne tak! Nezáleží na tom, čo tie slová znamenajú. Dôležité je, či na konci znejú rovnako."
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, myslím, že áno?",
+          "why": "Odpoveď je správna, ale neisto vyslovená. Princíp chápe, chýba mu istota.",
+          "next": "Máš pravdu! Dom a strom sa rýmujú. Počuješ v oboch „om“?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nie.",
+          "why": "Odpoveď je nesprávna. Možno si zamieňa rým s niečím iným alebo sleduje význam namiesto zvuku.",
+          "next": "Počúvaj pozorne: DOM končí na „om“… STROM končí na „om“. Znejú na konci rovnako? Potom sa rýmujú!"
+        },
+        {
+          "tier": "needs",
+          "quote": "Znejú inak.",
+          "why": "Rým nepostrehlo. Možno vníma len rozdielny začiatok slov a berie ich ako úplne odlišné.",
+          "next": "Začínajú sa inak, to je pravda: dom na D, strom na S. Ale ako končia? Dom… strom. Počúvaj koniec. Zhoduje sa?"
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Teraz budeme meniť hlásky a vytvárať nové slová. Poviem „mak“. Ak prvú hlásku m vymeníme za v, aké nové slovo vznikne?",
+      "purpose": "Učí vyčleniť prvú hlásku a vymeniť ju za inú ako samostatný krok",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Vak! Namiesto m som dal v.",
+          "why": "Odpoveď je správna a dieťa vie vysvetliť, ako výmenu urobilo. Hláskam rozumie a vie o nich aj hovoriť.",
+          "next": "Presne! Zmenila sa prvá hláska, zvyšok ostal rovnaký. Skúsme ešte jedno: ak v slove „mak“ vymeníme prvú hlásku za „t“, aké slovo vznikne?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Vak!",
+          "why": "Správna a okamžitá odpoveď. Výmenu prvej hlásky zvláda spoľahlivo.",
+          "next": "Áno! Čo sme zmenili? Povedz obe slová, „mak“ a „vak“. Čo je v nich iné?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, vak? Je to tak?",
+          "why": "Odpoveď je správna, ale neisto vyslovená. K správnemu slovu prišlo, no celému postupu ešte nedôveruje.",
+          "next": "Je to tak! Vak je nové slovo, napríklad vak na prezuvky. Prvá hláska sa zmenila z „m“ na „v“ a „ak“ ostalo rovnaké."
+        },
+        {
+          "tier": "partial",
+          "quote": "To bude… vmak?",
+          "why": "Pokúsilo sa o výmenu, no novú hlásku pridalo pred starú, namiesto toho, aby ju ňou nahradilo. Prvú hlásku zatiaľ neoddeľuje čisto.",
+          "next": "Ešte nie celkom. Poviem to pomaly: zoberiem MAK a M vymením za V… VVV-AK. Vieš to povedať? Vak."
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem.",
+          "why": "Neodpovedalo. Možno zatiaľ nerozumie vyčleneniu hlásky, alebo je úloha nad jeho súčasné možnosti.",
+          "next": "Urobme to spolu. Povedz so mnou „mak“. A teraz to povedz tak, že začneš hláskou v: vvv-ak. Vaaak. Aké je to slovo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Pak?",
+          "why": "Prvú hlásku vymenilo, ale za inú, než sme zadali: namiesto v povedalo p. Obe hlásky sa tvoria pri perách, preto si ich môže zamieňať.",
+          "next": "Skoro! Prvú hlásku už máš vymenenú, len za inú. My chceme v, nie p. Počúvaj: MAK sa začína hláskou m. Tú vymeníme za v: VVV… AK. Povedz: VAK."
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Skúsme ešte jedno. Ak povieme „kosť“ a prvú hlásku vymeníme za „h“, aké slovo vznikne?",
+      "purpose": "Upevňuje výmenu prvej hlásky na novom slove",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Hosť! To je ten, kto k nám príde na návštevu. Namiesto k je tam h.",
+          "why": "Odpoveď je správna, dieťa pridalo aj význam slova a pomenovalo, ktorá hláska sa vymenila.",
+          "next": "Výborne! Slová sú skoro rovnaké, len prvá hláska je iná. Skúsiš zmeniť „kosť“ tak, aby sa začínala hláskou „d“?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Hosť!",
+          "why": "Správna a okamžitá odpoveď. Výmenu hlások zvláda spoľahlivo.",
+          "next": "Áno! Vieš povedať, čo sme zmenili?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, hosť? To je návšteva.",
+          "why": "Odpoveď je správna a dieťa ju spája s významom slova. Ešte však nepomenuje, ako výmena hlásky prebehla.",
+          "next": "Super! Hosť je správne. Zmenili sme prvú hlásku. Kosť má na začiatku „k“ a hosť má na začiatku „h“."
+        },
+        {
+          "tier": "partial",
+          "quote": "Je to… kosť? Nie, hosť.",
+          "why": "Samo sa opravilo. K správnej odpovedi sa dopracovalo, ale výmena hlásky je ešte neistá.",
+          "next": "Áno, hosť! Keď v slove kosť vymeníme prvú hlásku „k“ za „h“, vznikne hosť."
+        },
+        {
+          "tier": "needs",
+          "quote": "Hm, chosť?",
+          "why": "Odpoveď je nesprávna. Dieťa zamenilo h za podobne znejúcu hlásku ch (h a ch tvoria v slovenčine dvojicu, líšia sa najmä znelosťou) alebo ešte nevie jasne vyčleniť prvú hlásku.",
+          "next": "Počúvaj: KOSŤ sa začína hláskou k. Ak k vymeníme za h… HHH… OSŤ. Hosť. To je niekto, kto k nám príde na návštevu!"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, možno kosť zostane kosť?",
+          "why": "Výmenu nevyskúšalo. Možno nerozumie úlohe alebo nevie, ako s hláskami narábať.",
+          "next": "Zmeníme hlásku na začiatku. KOSŤ. A teraz to povedz tak, že na začiatku bude „h“ namiesto „k“: HOSŤ. Vieš povedať hosť?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Teraz skús ty vymyslieť rým. Poviem slovo „vlak“ a ty vymysli slovo, ktoré sa s ním rýmuje. Čo sa rýmuje so slovom „vlak“?",
+      "purpose": "Samostatné vymýšľanie rýmov upevňuje poznatky o rýmoch",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Mak! A ešte vak! Všetky končia na „ak“.",
+          "why": "Vymyslelo viac správnych rýmov a výslovne pomenovalo spoločný zvukový vzor.",
+          "next": "Úžasné! Dve slová naraz! Vlak, mak, vak, všetky majú na konci „ak“. Vymyslíš ešte jedno?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Vlak a mak sa rýmujú.",
+          "why": "Správne našlo rým. Odpoveď je istá a presná.",
+          "next": "Áno! Mak a vlak sa rýmujú. Vymyslíš ešte iné slovo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, napríklad rak?",
+          "why": "Odpoveď je správna, ale neisto vyslovená. Rým vie nájsť, no svojmu sluchu ešte celkom neverí.",
+          "next": "Áno! Rak sa rýmuje s vlakom. Obe slová končia na „ak“. Čo ešte vymyslíš?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Možno… mak? Neviem.",
+          "why": "Odpoveď je správna, ale s pochybnosťou. Rým našlo, no nedôveruje vlastnému vnímaniu zvukov.",
+          "next": "Mak sa rýmuje! VLAK aj MAK končia na „ak“. Máš pravdu!"
+        },
+        {
+          "tier": "needs",
+          "quote": "Hm, vlk?",
+          "why": "Odpoveď je nesprávna. Dieťa si všíma podobne znejúce slovo s rovnakým začiatkom, nie rovnaký koniec.",
+          "next": "Vlk je pekné slovo, ale rýmuje sa? VLAK končí na „ak“ a VLK na „lk“. Na konci znejú inak. Pomôžem ti: ako sa volá červený kvet, ktorý rastie na poli? MAK!"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, nič ma nenapadá.",
+          "why": "Neodpovedalo. Možno mu chýbajú slová na rýmovanie alebo si nie je isté, ako vymyslieť vlastný príklad.",
+          "next": "To nevadí! Dám ti nápovedu. Je to taká taška, v ktorej nosíš prezuvky. Rýmuje sa so slovom vlak. Čo je to? Predsa VAK!"
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Zahrajme sa ešte raz na výmenu hlások. Povedz „meno“ a teraz zmeň prvú hlásku na „s“. Aké nové slovo vznikne?",
+      "purpose": "Precvičuje výmenu prvej hlásky na dvojslabičnom slove a upevňuje zručnosť",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Seno! M sme zmenili na s a vzniklo seno.",
+          "why": "Odpoveď je správna a dieťa jasne pomenovalo výmenu hlásky. S hláskami narába isto.",
+          "next": "Výborne! Menenie hlások ti ide skvele. Povedz mi, ktorú hlásku sme zmenili a ktoré ostali rovnaké?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Seno!",
+          "why": "Správna a okamžitá odpoveď. Výmenu hlások zvláda plynulo a automaticky.",
+          "next": "Áno! Akú hlásku sme zmenili?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Je to „seno“? Jasné, seno.",
+          "why": "Odpoveď je správna, len s krátkym zaváhaním. Slovo našlo, ale ešte si nie je celkom isté.",
+          "next": "Je to tak! Seno. Hlásku m sme nahradili hláskou s. Zvyšok, „eno“, ostal rovnaký."
+        },
+        {
+          "tier": "partial",
+          "quote": "Znie to ako… seno, myslím.",
+          "why": "Odpoveď je správna, ale váhavá. Slovo našlo, no výrazne váha.",
+          "next": "Máš to! Seno je správne. Z MENA je SENO. Čo sa zmenilo? Prvá hláska!"
+        },
+        {
+          "tier": "needs",
+          "quote": "Zeno?",
+          "why": "Odpoveď je nesprávna. Dieťa zamenilo s za podobne znejúcu hlásku z (líšia sa len tým, že z je znelé), alebo ešte jasne neoddeľuje prvú hlásku.",
+          "next": "Skoro. Počúvaj: M–ENO. Teraz namiesto M povedz S, tichučko ako had: SSS–ENO. Vieš to povedať? Seno."
+        },
+        {
+          "tier": "needs",
+          "quote": "Hm, neviem. Možno „meno“ zostane „meno“?",
+          "why": "Výmenu nevyskúšalo. Možno nerozumie úlohe alebo nevie, ako s hláskami narábať.",
+          "next": "Poviem to pomaly. MENO sa začína hláskou m. Ak namiesto nej dáme s: SSS–ENO. Povedz so mnou: seno. Seno je usušená tráva, ktorú jedia kone a kravy."
+        }
+      ]
+    }
+  ],
+  "wrapup": "Dnes ti tá hra išla skvele! Vytlieskavali sme slabiky, hľadali sme rýmy a menili sme hlásky, aby vznikli nové slová. Presne toto robia dobrí čitatelia a pisatelia: pozorne počúvajú zvuky v slovách. Čím viac sa so zvukmi hráme, tým ľahšie sa naučíš čítať a písať. Zahráme si túto hru aj nabudúce?",
+  "research": "Cvičenie vychádza z Eľkoninovej metódy: od konkrétneho pohybového vnímania slabík (tlieskanie) postupuje k vnímaniu jednotlivých hlások. Pracuje v zóne najbližšieho vývinu podľa Vygotského s postupne ubúdajúcou oporou: najprv slabiky ukazujete vy, potom spoločne hľadáte rýmy a nakoniec dieťa samostatne mení hlásky. Každá otázka sa začína vašou ukážkou alebo pomocou, ktorú s rastúcou istotou dieťaťa postupne uberáte. Práve to je typické pre dialogické čítanie aj pre prácu v zóne najbližšieho vývinu. Šesť vzorových odpovedí na troch úrovniach vám pomáha vyjsť dieťaťu v ústrety presne tam, kde je, bez toho, aby ste ho predbiehali alebo nechali bez pomoci.",
+  "stimulusKind": "parent"
+}

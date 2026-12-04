@@ -1,0 +1,332 @@
+{
+  "slug": "cv-14",
+  "n": 14,
+  "lang": "en",
+  "area": "logic",
+  "title": "The Weather Riddle",
+  "format": "Prediction & inference",
+  "ageMin": 8,
+  "ageMax": 10,
+  "time": "10–15 min",
+  "frameworks": [
+    "Dialogic reading (CROWD/PEER)",
+    "Metacognitive reflective questioning"
+  ],
+  "skills": [
+    "Evidence-based prediction",
+    "Causal reasoning",
+    "Confidence calibration",
+    "Observation of nature",
+    "Hypothesis formation and testing"
+  ],
+  "materials": "None",
+  "setup": "I'm going to give you some clues about what's happening in nature right now. Your job is to be a weather detective — listen carefully and figure out what weather might be coming. You can ask yourself: what do I know about animals and the sky that could help me?",
+  "stimulusLabel": "Read aloud",
+  "stimulus": "This morning, you notice the ants in your garden are in a real hurry — they're making long lines toward higher ground and working extra fast. The swallows that usually fly high in the sky are now swooping low, almost skimming the ground as they hunt for insects. The air feels heavy and damp on your skin. When you look up, the sky is not bright blue — it's turned grey and thick-looking, and the clouds are getting darker. A breeze has picked up, and you notice the wind is shifting direction. The dog next door keeps lying down restlessly, as if something is bothering it. The light outside feels a bit dim for the time of day.",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Looking at all these clues — the ants, the swallows, the grey sky, and the heavy air — what do you think the weather is going to do?",
+      "purpose": "Forming and articulating a hypothesis based on multiple observations",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I think it's going to rain soon. The sky is grey and the swallows are flying low, and I learned that means rain is coming.",
+          "why": "Clearly states the prediction and connects it to at least two pieces of evidence.",
+          "next": "Great! You picked up on two really important clues. Why do you think the swallows flying low might mean rain is coming?"
+        },
+        {
+          "tier": "strong",
+          "quote": "It's going to be a storm with rain because the ants are running away and the sky looks dark.",
+          "why": "Predicts and names two separate observations; shows reasoning about animal behaviour and visual cues.",
+          "next": "I like that you noticed the ants' behaviour. What do you think the ants are doing — where are they going?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Rain is coming.",
+          "why": "Correct prediction but not yet justified; minimal elaboration.",
+          "next": "You said rain — what made you think that? Is there something in the clues that told you?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The weather is going to change because it's cloudy.",
+          "why": "Correct observation and general direction, but 'change' is vague and only one clue is cited.",
+          "next": "You're right that clouds are a sign. When you say the weather will change, what kind of change do you mean?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The sky is dark so maybe it's going to be night time soon.",
+          "why": "Misinterprets the grey sky as time of day rather than weather; shows misunderstanding of the stimulus.",
+          "next": "The sky does look dark, doesn't it? But remember, it's still morning. Grey skies in the morning — what does that usually mean about weather, not time?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know, maybe it gets hot?",
+          "why": "Prediction is a guess without evidence; contradicts the heavy, damp air clue.",
+          "next": "Let's look back at the clues. How does the air feel on your skin? Is it light and hot, or something else?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Now tell me: which clue helped you the most in making your guess? Why did that clue matter?",
+      "purpose": "Reflecting on personal reasoning; identifying and justifying the evidence most meaningful to the child",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The grey sky helped me the most because I've seen it before when it rains. When the sky gets grey like that, it usually rains after.",
+          "why": "Names a specific clue, explains why it matters, and grounds it in personal experience.",
+          "next": "That's smart — you're using your own memory to help you think. Have you noticed this pattern other times?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The ants running away was the biggest clue because animals know when bad weather is coming.",
+          "why": "Selects a clue and gives a reason (animal instinct); shows causal thinking.",
+          "next": "You're right that animals pick up on things we don't. What do you think the ants are sensing that we can't feel yet?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The swallows because they fly low when it rains.",
+          "why": "Correctly identifies a clue and its general association; lacks elaboration on *why*.",
+          "next": "Why would swallows fly lower to the ground when rain is coming? What are they doing?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The dark clouds because clouds make rain.",
+          "why": "Correct clue and connection, but the explanation is circular and oversimplified.",
+          "next": "Clouds are definitely part of it. But what about the other clues, like how the ants and swallows are behaving? Do they tell you something the clouds don't?"
+        },
+        {
+          "tier": "needs",
+          "quote": "All of them helped me.",
+          "why": "Avoids committing to a preference; doesn't demonstrate selective reasoning.",
+          "next": "That's true that they all fit together. But if you had to pick just one to explain to a friend, which one would you pick first?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The dog being restless because my dog does that when it's thundering.",
+          "why": "Identifies a reasonable clue but conflates storm (thunder) with general rain, and relies heavily on one example.",
+          "next": "Your dog does know something! But does every rainy day have thunder? Let's think about what the dog is really sensing."
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "The book I read said that when insects fly low, it can be because the air pressure is changing. Can you explain what that might mean — why would low-flying insects be a sign of rain coming?",
+      "purpose": "Understanding causal mechanisms; connecting observable behaviour to invisible physical changes",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "When the air pressure changes, it gets heavier or lighter, and that affects how insects fly. When pressure drops before rain, the insects can't fly as high because the air is thinner or different, so they have to fly lower to catch food.",
+          "why": "Grasps the mechanism (air pressure change), explains the effect on insects, and connects it to their behaviour.",
+          "next": "Excellent — you've understood that the change in air itself is what's affecting them. Do you think the insects *know* it's going to rain, or are they just responding to the air changing?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The air gets different and harder to fly in when rain is coming, so the insects stay lower where it's easier.",
+          "why": "Shows understanding that air properties change and that insects adapt to it; causal chain is clear.",
+          "next": "Yes! The air is telling them something. Do you think the insects can feel this change the same way you can feel wind on your face?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The pressure changes and makes it harder for them to fly, so they go down lower.",
+          "why": "Correctly links pressure to flight difficulty; explanation is correct but terse.",
+          "next": "Right — you've got the idea. What is pressure? Can you describe what low pressure does?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Before rain comes the air is different and bugs can't fly high.",
+          "why": "Understands the basic cause-and-effect but doesn't articulate the mechanism (pressure) or why.",
+          "next": "The air is different — that's true. The book used the word 'pressure.' Have you heard of air pressure? It's like the weight of air pushing down."
+        },
+        {
+          "tier": "needs",
+          "quote": "The rain makes the insects fly low because they don't want to get wet.",
+          "why": "Reverses the causal direction (effect as cause); assumes insects can predict and avoid rain.",
+          "next": "That's one way to think about it, but the clue came *before* the rain. The insects are flying low right now, before any rain has started. What might they be sensing?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Um, I'm not sure. Maybe the air is heavy?",
+          "why": "Makes a guess ('heavy') that is intuitive but not connected to pressure or the mechanism.",
+          "next": "You said heavy — that's actually a good way to describe it! When air pressure drops, the air does feel different. How might that affect something as small and light as an insect?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Now I want you to think like a scientist. On a scale from 1 to 10, how sure are you that rain is really coming? Tell me why you picked that number.",
+      "purpose": "Metacognitive confidence calibration; reflecting on the strength of evidence",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I'd say 8 because the grey sky, the ants, and the swallows are all showing the same sign. The only reason I'm not at 10 is because I haven't seen real rain yet, so I can't be completely certain.",
+          "why": "Gives a justified confidence rating, explains convergent evidence, and acknowledges uncertainty appropriately.",
+          "next": "That's smart thinking. You're saying that because multiple clues point the same way, you're more confident. What would it take to move you from 8 to 9 or 10?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I'm at a 9 because almost all the clues are saying rain is coming — the animals, the sky, the air. But I can't be 100% sure until it actually happens.",
+          "why": "High confidence grounded in multiple pieces of evidence; acknowledges epistemological limits.",
+          "next": "You've really thought this through. When you say you can't be sure until it happens, what if it *doesn't* rain? Would that mean the clues were wrong?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'd say 7 because the sky is dark and the ants are running, but I'm not totally sure.",
+          "why": "Provides a reasonable rating and references evidence, but doesn't articulate *why* those clues warrant a 7 rather than other numbers.",
+          "next": "You picked 7, which is pretty confident. What would need to happen for you to be even more sure?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Like a 6 because clouds might just be clouds and not mean rain.",
+          "why": "Acknowledges uncertainty and names a clue, but confidence seems low given the cumulative evidence presented.",
+          "next": "Clouds can just be clouds, that's true. But do you remember the other clues — the ants, the swallows, the heavy air? Does that change how sure you are?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'd say 10 because the sky is grey.",
+          "why": "Extreme confidence based on a single clue; doesn't acknowledge uncertainty or weigh evidence.",
+          "next": "You're pretty confident! But remember, sometimes the sky can be grey and still not rain right away. Does that make you want to adjust your number?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Um, maybe a 5? I don't really know.",
+          "why": "Low confidence despite reasonable clues; suggests the child has not integrated the evidence or is uncertain about interpreting it.",
+          "next": "Let's think about it together. You said earlier that the ants and the swallows and the sky all seemed to point toward rain. Does that help you feel a bit more sure?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "What's one clue that *didn't* help you much, or that you're not sure about? Why didn't that one matter as much?",
+      "purpose": "Critical evaluation of evidence; distinguishing strong from weak or ambiguous clues",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The dog being restless didn't help as much because dogs can be restless for other reasons too — maybe they're just bored or want to play. The sky and ants are clearer signs.",
+          "why": "Identifies a clue and explains why it's less reliable than others; shows critical reasoning about alternative explanations.",
+          "next": "Exactly — you've spotted that one clue could mean many things. When you're a detective, which clues do you trust more: the ones that could mean lots of things, or the ones that point to one thing?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The wind changing didn't help much because wind changes a lot anyway, and you can't really tell if it means rain just from that.",
+          "why": "Correctly assesses that wind alone is equivocal; shows understanding that some clues require context.",
+          "next": "You're right — wind is less unique. But what if the wind *combined* with the grey sky — does that make it stronger?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The heavy air didn't help because I can't really see it or touch it very well.",
+          "why": "Identifies a clue and explains why it's harder to interpret, but misses that it's still observable (tactile).",
+          "next": "You can feel it though, can't you? You said it felt damp and heavy on your skin. How is that different from normal air?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The dim light didn't help me because I don't know if that's from clouds or just because it's morning still.",
+          "why": "Identifies ambiguity between two explanations; shows some critical thinking but doesn't resolve the ambiguity.",
+          "next": "That's a good point — you're asking how to tell the difference. If it's a grey morning with no rain coming, would the light still be dim?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't think any of them were unhelpful.",
+          "why": "Avoids engaging with the question; doesn't demonstrate comparative evaluation.",
+          "next": "Let me ask it differently: if you could only use one clue to tell a friend about the weather, which one would be the *best* clue to use?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The dog, because maybe the dog is just being weird and dogs are weird sometimes.",
+          "why": "Dismisses the clue based on stereotyping rather than the logic of prediction; doesn't use evidence to prioritize.",
+          "next": "Dogs can be funny, that's true. But think about it — when the air pressure changes, how do you think a dog's ears or nose might feel different?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "If it *doesn't* rain in the next few hours, what would you learn from that? Would the clues have been wrong?",
+      "purpose": "Understanding prediction vs. certainty; reflection on hypothesis falsification and limits of inference",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "If it doesn't rain, it wouldn't mean the clues were wrong — it might mean the weather was going a different direction, or the rain was further away. The clues were still real, they just didn't lead to rain this time.",
+          "why": "Sophisticated understanding that clues can be accurate but prediction can still fail; distinguishes between clue validity and outcome.",
+          "next": "That's really thoughtful. So you're saying the signs we read were true, but nature took a different path. How often do you think that happens to real weather forecasters?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The clues wouldn't be wrong exactly, but they might not mean rain is coming right now. Maybe rain is coming later in the day instead.",
+          "why": "Recognizes that clues can be valid but timing can be different; shows nuanced thinking about prediction.",
+          "next": "Good thinking — you're saying the clues might be right about *what* but wrong about *when*. Have you noticed that with weather before?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Maybe the clues were right but something changed, like the wind pushed the rain clouds away.",
+          "why": "Proposes a plausible alternative; shows flexibility in thinking, but explanation is speculative.",
+          "next": "That could happen! So you're saying the clues were real but the final outcome depends on other things too. What might those other things be?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The clues would be kind of wrong because I thought rain was coming but it didn't.",
+          "why": "Conflates clue accuracy with prediction accuracy; doesn't distinguish between observation and inference.",
+          "next": "The clues themselves — the ants, the sky, the swallows — those things really happened, right? Or did we make them up?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The clues would be wrong and I was wrong about the weather.",
+          "why": "Equates unsuccessful prediction with faulty clues; all-or-nothing thinking.",
+          "next": "Let me ask: the ants were really marching and the swallows really flew low. Those things happened. But maybe those signs don't *always* mean rain — maybe they mean other things sometimes too?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know, maybe we read the clues wrong.",
+          "why": "Assumes misinterpretation of clear observations; doesn't consider the possibility of genuine uncertainty in prediction.",
+          "next": "The clues were pretty clear, weren't they? The grey sky was grey, the ants were really busy. What if the clues were right, but rain just didn't come — could that happen?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Now that we've talked about all of this, has your confidence number changed? Are you more sure, less sure, or about the same as when you first answered?",
+      "purpose": "Metacognitive synthesis; observing how discussion and reasoning affect certainty",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I'm more sure now, maybe a 9, because talking about the pressure and why the insects fly low makes sense. I understand the clues better now.",
+          "why": "Confidence has increased for a clear reason; child articulates what new understanding contributed.",
+          "next": "That's wonderful — you built on what you knew. Do you think that's how real scientists work? They talk and test and learn more?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I stayed about the same, still around 7 or 8, because I already knew the clues pointed to rain. But now I understand *why* they do.",
+          "why": "Confidence stable; child distinguishes between prediction certainty and understanding depth.",
+          "next": "That makes sense. You were already pretty confident, but now you've got the deeper story. That's real learning."
+        },
+        {
+          "tier": "partial",
+          "quote": "I think I'm a bit more sure because the ants and swallows thing makes more sense now.",
+          "why": "Shows a shift toward confidence with some reasoning, but explanation is brief.",
+          "next": "What helped you understand it better — was it the idea about air pressure, or something else?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'm still not very sure, maybe like a 6, because there are a lot of things that could go wrong.",
+          "why": "Child remains cautious; reasoning is cautious but not elaborated.",
+          "next": "You're right to think about what could go wrong — that's smart. But does the evidence still point toward rain, even if something *could* change?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'm less sure now because I learned the clues don't always work.",
+          "why": "Discussion of uncertainty has undermined confidence inappropriately; child conflates possibility of failure with likely failure.",
+          "next": "That's a fair point — clues don't guarantee the outcome. But does that mean the clues are *bad*, or just that nature is complicated?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Same, still like a 5, because I still don't get it.",
+          "why": "Child has not engaged meaningfully with the discussion; remains uncertain and confused.",
+          "next": "Let's try once more: if you saw the sky turn grey and ants running and swallows flying low, would you pack an umbrella? Why or why not?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "You did a really excellent job thinking like a scientist and a detective today. You looked at clues, made a prediction, and then thought hard about *why* you believed it and how sure you really were. Weather is tricky — even grown-up forecasters get it wrong sometimes — because nature is full of surprises. But now you know that when you see the sky change and animals act differently, those are real signals. Next time you notice the ants marching or the swallows flying low, remember this conversation and see if rain does come. That's how we learn about the world — by watching, guessing, and then checking what actually happens.",
+  "research": "This exercise operationalises PEER-cycle dialogic reading through seven consecutive questions that model Prompt (Q1–2), Evaluate (Q4–5), and Expand (Q3, Q6–7). Each question is tagged with its CROWD type to scaffold systematic perspective-taking. Metacognitive reflection (Q4, Q7) explicitly invites confidence calibration and post-discussion reassessment, aligning with recent research on children's epistemological development (Sodian, Krips). Model answers span three tiers with realistic child-voice responses; parent moves operationalise sensitive scaffolding within the Zone of Proximal Development rather than direct correction.",
+  "stimulusKind": "read"
+}

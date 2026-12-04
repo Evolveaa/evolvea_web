@@ -4,10 +4,14 @@
  * (content/exercises/SPEC.md + lib/exercises/types.ts) including Slovak
  * phonemic segmentation for sound_boxes items.
  *
+ * Second pass: the 20 parent–child conversation exercises in
+ * content/exercises/conversation/ (catalog.json + sk/en bundles), see
+ * docs/REDESIGN.md §2.5 and the "conversation" section of SPEC.md.
+ *
  * Usage: node scripts/validate-exercises.mjs
  * Exit code 1 when any ERROR is found. Fix WARNs too before seeding.
  */
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -37,6 +41,7 @@ const TYPES = [
   "sentence_builder",
   "sorting",
   "scene_directions",
+  "conversation",
 ];
 
 /* ---------------- Slovak phoneme segmentation ---------------- */
@@ -417,8 +422,12 @@ function checkRecord(rec, at, expectedDomain) {
   if (expectedDomain && rec.domain !== expectedDomain)
     err(at, `domain ${rec.domain} but file is ${expectedDomain}`);
   if (!isStr(rec.slug)) err(at, "missing slug");
-  else if (prefix && !rec.slug.startsWith(`${prefix}-`))
+  else if (rec.content?.type === "conversation") {
+    // conversation exercises are exempt from the domain prefix (cv-NN, checked in checkConversation)
+    if (!/^cv-\d{2}$/.test(rec.slug)) err(at, `slug ${rec.slug} must match cv-NN`);
+  } else if (prefix && !rec.slug.startsWith(`${prefix}-`))
     err(at, `slug ${rec.slug} must start with "${prefix}-"`);
+  if (isStr(rec.title) && rec.title.length > 200) err(at, "title over 200 chars");
   if (!MODALITIES.includes(rec.modality)) err(at, `bad modality ${rec.modality}`);
   for (const f of ["title", "summary", "parent_guide"])
     if (!isStr(rec[f])) err(at, `missing ${f}`);
@@ -452,6 +461,7 @@ function checkRecord(rec, at, expectedDomain) {
     sentence_builder: "interactive",
     sorting: "interactive",
     scene_directions: "interactive",
+    conversation: "guided",
   };
   if (rec.modality !== modalityFor[c.type])
     err(at, `content.type ${c.type} implies modality ${modalityFor[c.type]}, got ${rec.modality}`);
@@ -470,6 +480,190 @@ function checkRecord(rec, at, expectedDomain) {
   if (c.type === "sentence_builder") checkSentenceBuilder(c, ctx, rec.difficulty);
   if (c.type === "sorting") checkSorting(c, ctx);
   if (c.type === "scene_directions") checkSceneDirections(c, ctx, rec.difficulty);
+}
+
+/* ---------------- conversation exercises (second pass) ---------------- */
+const CONV_DIR = join(DIR, "conversation");
+const PUBLIC_DIR = join(DIR, "..", "..", "public");
+const CONV_LANGS = ["sk", "en"];
+const ABOUT_LOCALES = ["sk", "en", "de"];
+const AREA_DOMAIN = {
+  stories: "narrative",
+  logic: "vocabulary",
+  sounds: "phonemic_awareness",
+  feelings: "guided",
+  thinking: "guided",
+};
+const QTYPES = ["completion", "recall", "open", "wh", "distancing"];
+const TIERS = ["strong", "partial", "needs"];
+const STIMULUS_KINDS = ["pictures", "read", "parent"];
+const DESCRIPTOR_KEYS = ["area", "pictureCount", "questionCount", "slug", "stimulusKind", "type"];
+const BUNDLE_TEXT = ["title", "format", "time", "setup", "stimulusLabel", "stimulus", "wrapup", "research"];
+
+/** "10–15 min" → ceil of the midpoint */
+function convDuration(time) {
+  const m = /(\d+)\s*[–-]\s*(\d+)/.exec(time ?? "");
+  return m ? Math.ceil((Number(m[1]) + Number(m[2])) / 2) : null;
+}
+const convDifficulty = (ageMin) => (ageMin <= 6 ? 1 : ageMin <= 8 ? 2 : 3);
+
+function readJsonOrErr(path, at) {
+  if (!existsSync(path)) {
+    err(at, "file missing");
+    return null;
+  }
+  try {
+    return JSON.parse(readFileSync(path, "utf8"));
+  } catch (e) {
+    err(at, `invalid JSON: ${e.message}`);
+    return null;
+  }
+}
+
+function strings(v) {
+  if (typeof v === "string") return [v];
+  if (Array.isArray(v)) return v.flatMap(strings);
+  if (isObj(v)) return Object.values(v).flatMap(strings);
+  return [];
+}
+
+/** sk/en must stay structurally identical (same as evolvea_app/scripts/build-content.mjs). */
+function convShape(ex) {
+  return JSON.stringify({
+    slug: ex.slug, n: ex.n, area: ex.area, ageMin: ex.ageMin, ageMax: ex.ageMax,
+    f: ex.frameworks?.length, s: ex.skills?.length, kind: ex.stimulusKind, pics: ex.pictures?.length ?? 0,
+    q: (ex.questions ?? []).map((q) => [q.type, (q.answers ?? []).map((a) => a.tier).join(",")]),
+  });
+}
+
+function checkBundle(ex, at, slug, n, lang) {
+  if (!isObj(ex)) return err(at, "bundle must be an object");
+  if (ex.slug !== slug) err(at, `slug ${ex.slug}, expected ${slug}`);
+  if (ex.n !== n) err(at, `n ${ex.n}, expected ${n}`);
+  if (ex.lang !== lang) err(at, `lang ${ex.lang}, expected ${lang}`);
+  if (!Object.hasOwn(AREA_DOMAIN, ex.area)) err(at, `bad area ${ex.area}`);
+  for (const f of BUNDLE_TEXT) if (!isStr(ex[f])) err(at, `missing ${f}`);
+  if (typeof ex.materials !== "string") err(at, "materials must be a string");
+  for (const f of ["frameworks", "skills"])
+    if (!Array.isArray(ex[f]) || ex[f].length === 0 || !ex[f].every(isStr)) err(at, `${f} must be non-empty strings`);
+  if (!Number.isInteger(ex.ageMin) || !Number.isInteger(ex.ageMax) || ex.ageMin > ex.ageMax || ex.ageMin < 3 || ex.ageMax > 15)
+    err(at, "bad age range");
+  if (!convDuration(ex.time)) err(at, `time "${ex.time}" is not a range like "10–15 min"`);
+  if (!Array.isArray(ex.questions)) return err(at, "questions must be an array");
+  if (ex.questions.length < 6 || ex.questions.length > 8) err(at, `${ex.questions.length} questions (expected 6–8)`);
+  ex.questions.forEach((q, i) => {
+    const w = `${at} Q${i + 1}`;
+    if (!isObj(q)) return err(w, "question must be an object");
+    if (!QTYPES.includes(q.type)) err(w, `bad type ${q.type}`);
+    if (!isStr(q.text)) err(w, "empty text");
+    if (!isStr(q.purpose)) err(w, "empty purpose");
+    if (!Array.isArray(q.answers) || q.answers.length !== 6) return err(w, "needs exactly 6 answers");
+    for (const t of TIERS) {
+      const k = q.answers.filter((a) => a?.tier === t).length;
+      if (k !== 2) err(w, `${k} answers of tier ${t} (expected 2)`);
+    }
+    q.answers.forEach((a, j) => {
+      if (!TIERS.includes(a?.tier)) err(`${w}A${j + 1}`, `bad tier ${a?.tier}`);
+      for (const f of ["quote", "why", "next"]) if (!isStr(a?.[f]?.trim?.())) err(`${w}A${j + 1}`, `empty ${f}`);
+    });
+  });
+  if (!STIMULUS_KINDS.includes(ex.stimulusKind)) err(at, `bad stimulusKind ${ex.stimulusKind}`);
+  const pics = ex.pictures;
+  if (ex.stimulusKind === "pictures") {
+    if (!Array.isArray(pics) || pics.length === 0) err(at, "stimulusKind pictures needs pictures[]");
+  } else if (pics !== undefined) err(at, `pictures[] present but stimulusKind is ${ex.stimulusKind}`);
+  (Array.isArray(pics) ? pics : []).forEach((p, i) => {
+    const w = `${at} picture ${i + 1}`;
+    if (!isStr(p?.src) || !p.src.startsWith("/illustrations/cv/")) return err(w, `src ${p?.src} must be under /illustrations/cv/`);
+    if (!existsSync(join(PUBLIC_DIR, p.src))) err(w, `${p.src} does not exist under public/`);
+    if (!isStr(p?.alt?.trim?.())) err(w, "empty alt");
+  });
+  if (strings(ex).some((x) => x.includes("**"))) err(at, "markdown ** left in text");
+}
+
+function checkConversation() {
+  if (!existsSync(CONV_DIR)) return err("conversation/", "directory missing");
+  const catalog = readJsonOrErr(join(CONV_DIR, "catalog.json"), "conversation/catalog.json");
+  if (!Array.isArray(catalog)) return err("conversation/catalog.json", "must contain an array of exercise records");
+  if (catalog.length !== 20) err("conversation/catalog.json", `${catalog.length} records (expected 20)`);
+
+  let questions = 0;
+  catalog.forEach((rec, i) => {
+    const at = `conversation/catalog.json[${i}]${rec?.slug ? ` (${rec.slug})` : ""}`;
+    const slug = `cv-${String(i + 1).padStart(2, "0")}`;
+    checkRecord(rec, at, null);
+    if (!isObj(rec)) return;
+    if (rec.slug !== slug) err(at, `slug ${rec.slug}, expected ${slug} (records are in exercise order)`);
+    if (rec.slug) {
+      if (slugs.has(rec.slug)) err(at, `duplicate slug (also in ${slugs.get(rec.slug)})`);
+      slugs.set(rec.slug, "conversation/catalog.json");
+    }
+    const c = rec.content;
+    if (!isObj(c) || c.type !== "conversation") return err(at, "content.type must be conversation");
+    const keys = Object.keys(c).sort().join(",");
+    if (keys !== DESCRIPTOR_KEYS.join(",")) err(at, `descriptor keys ${keys}, expected ${DESCRIPTOR_KEYS.join(",")}`);
+    if (c.slug !== rec.slug) err(at, `content.slug ${c.slug} differs from slug`);
+    if (!Object.hasOwn(AREA_DOMAIN, c.area)) err(at, `bad content.area ${c.area}`);
+    else if (rec.domain !== AREA_DOMAIN[c.area])
+      err(at, `domain ${rec.domain}, area ${c.area} maps to ${AREA_DOMAIN[c.area]}`);
+
+    const bundles = {};
+    for (const lang of CONV_LANGS) {
+      const bat = `conversation/${lang}/${slug}.json`;
+      const ex = readJsonOrErr(join(CONV_DIR, lang, `${slug}.json`), bat);
+      if (!ex) continue;
+      checkBundle(ex, bat, slug, i + 1, lang);
+      bundles[lang] = ex;
+    }
+    const { sk, en } = bundles;
+    if (sk && en && convShape(sk) !== convShape(en)) err(`conversation/{sk,en}/${slug}.json`, "sk and en differ in structure");
+    if (!sk) return;
+    questions += sk.questions?.length ?? 0;
+    // the descriptor and the DB columns must describe the bundle
+    if (c.area !== sk.area) err(at, `content.area ${c.area}, bundle ${sk.area}`);
+    if (c.stimulusKind !== sk.stimulusKind) err(at, `content.stimulusKind ${c.stimulusKind}, bundle ${sk.stimulusKind}`);
+    if (c.questionCount !== sk.questions?.length) err(at, `content.questionCount ${c.questionCount}, bundle ${sk.questions?.length}`);
+    if (c.pictureCount !== (sk.pictures?.length ?? 0)) err(at, `content.pictureCount ${c.pictureCount}, bundle ${sk.pictures?.length ?? 0}`);
+    if (rec.title !== sk.title) err(at, `title differs from the sk bundle`);
+    if (rec.age_min !== sk.ageMin || rec.age_max !== sk.ageMax) err(at, "ages differ from the sk bundle");
+    if (rec.difficulty !== convDifficulty(sk.ageMin)) err(at, `difficulty ${rec.difficulty}, expected ${convDifficulty(sk.ageMin)} for age ${sk.ageMin}`);
+    if (rec.duration_minutes !== convDuration(sk.time)) err(at, `duration_minutes ${rec.duration_minutes}, expected ${convDuration(sk.time)} for "${sk.time}"`);
+  });
+
+  // no stray bundles
+  const known = new Set(catalog.map((r) => `${r?.slug}.json`));
+  for (const lang of CONV_LANGS) {
+    const dir = join(CONV_DIR, lang);
+    if (!existsSync(dir)) {
+      err(`conversation/${lang}/`, "directory missing");
+      continue;
+    }
+    for (const f of readdirSync(dir)) if (!known.has(f)) err(`conversation/${lang}/${f}`, "not in catalog.json");
+  }
+
+  // "O metóde" content
+  let aboutShape = null;
+  for (const locale of ABOUT_LOCALES) {
+    const at = `conversation/about.${locale}.json`;
+    const a = readJsonOrErr(join(CONV_DIR, `about.${locale}.json`), at);
+    if (!isObj(a)) continue;
+    for (const f of ["intro", "privacy", "disclaimer"]) if (!isStr(a[f])) err(at, `missing ${f}`);
+    for (const f of ["howItWorks", "pillars", "principles", "references"])
+      if (!Array.isArray(a[f]) || a[f].length === 0) err(at, `${f} must be a non-empty array`);
+    const refs = Array.isArray(a.references) ? a.references.length : 0;
+    (a.howItWorks ?? []).forEach((x, i) => { if (!isStr(x?.title) || !isStr(x?.body)) err(at, `howItWorks[${i}] needs title and body`); });
+    (a.pillars ?? []).forEach((x, i) => {
+      if (!isStr(x?.title) || !isStr(x?.body)) err(at, `pillars[${i}] needs title and body`);
+      if (!Array.isArray(x?.refs) || !x.refs.every((r) => Number.isInteger(r) && r >= 1 && r <= refs))
+        err(at, `pillars[${i}].refs must point into references (1–${refs})`);
+    });
+    if (/zariadení|on your device|auf Ihrem Gerät/i.test(a.privacy ?? "")) err(at, "privacy text claims device-only storage (web wording required)");
+    const shape = JSON.stringify([Object.keys(a).sort(), a.howItWorks?.length, a.pillars?.map((p) => p.refs?.join(",")), a.principles?.length, refs]);
+    if (aboutShape === null) aboutShape = shape;
+    else if (shape !== aboutShape) err(at, "structure differs from about.sk.json");
+  }
+
+  return { exercises: catalog.length, questions };
 }
 
 /* ---------------- main ---------------- */
@@ -516,12 +710,17 @@ for (const [domain, s] of Object.entries(stats)) {
   if (s.total < 5) warn(domain, `only ${s.total} exercises (aim for 6–8)`);
 }
 
+const conv = checkConversation();
+
 console.log("── Library stats ──");
 for (const [domain, s] of Object.entries(stats))
   console.log(
     `${domain.padEnd(20)} ${String(s.total).padStart(2)} exercises  (d1:${s.byDiff[1]} d2:${s.byDiff[2]} d3:${s.byDiff[3]})`,
   );
-console.log(`${"TOTAL".padEnd(20)} ${Object.values(stats).reduce((a, s) => a + s.total, 0)} exercises\n`);
+console.log(`${"TOTAL".padEnd(20)} ${Object.values(stats).reduce((a, s) => a + s.total, 0)} exercises`);
+if (conv)
+  console.log(`${"conversation".padEnd(20)} ${String(conv.exercises).padStart(2)} exercises  (${conv.questions} questions, sk + en)`);
+console.log("");
 
 const errors = problems.filter((p) => p.level === "ERROR");
 const warns = problems.filter((p) => p.level === "WARN");

@@ -1,0 +1,375 @@
+{
+  "slug": "cv-07",
+  "n": 7,
+  "lang": "sk",
+  "area": "stories",
+  "title": "Pokazený bicykel",
+  "format": "Príbeh o riešení problému",
+  "ageMin": 7,
+  "ageMax": 9,
+  "time": "10–15 min",
+  "frameworks": [
+    "Gramatika príbehu",
+    "Metakognitívne reflexívne otázky"
+  ],
+  "skills": [
+    "Odvodzovanie motivácie postáv",
+    "Plánovanie a predvídanie následkov",
+    "Hodnotenie alternatívnych riešení",
+    "Radenie udalostí v príbehu",
+    "Príčinné uvažovanie"
+  ],
+  "materials": "Žiadne",
+  "setup": "Dnes si vypočujeme príbeh o chlapcovi Matejovi, ktorý má tesne pred cyklistickými pretekmi veľký problém. Kým budem čítať, premýšľaj, čo by Matej mohol urobiť, aby problém vyriešil.",
+  "stimulusLabel": "Príbeh na čítanie nahlas",
+  "stimulus": "Matej bol natešený. Dnes boli školské cyklistické preteky a on na ne trénoval už celé týždne. Do parku prišiel zavčasu, spravil na bicykli niekoľko kôl, aby sa rozohrial, a cítil sa sebaisto.\n\nVtom – cvak! – niečo nebolo v poriadku. Reťaz mu spadla z ozubených koliesok. Zastavil a pozrel sa dolu. Reťaz voľne visela a bola špinavá. Preteky sa mali začať o pätnásť minút.\n\nMatej si sadol do trávy a poriadne sa zamyslel. „Mohol by som skúsiť nasadiť reťaz naspäť palicou,“ povedal si. „Alebo by som mohol bežať pohľadať otca, je niekde v dave. Alebo by som mohol poprosiť o pomoc niekoho z ostatných detí. Alebo… možno jednoducho pôjdem aj tak a uvidím, čo sa stane.“\n\nPozrel sa na bicykel. Pozrel sa na tabuľu s nápisom ŠTART. Pozrel sa na ostatné deti, ktoré sa rozcvičovali a kontrolovali si bicykle. Matej vedel, že sa musí rozhodnúť rýchlo. Ktorý plán bol najlepší?",
+  "questions": [
+    {
+      "type": "recall",
+      "text": "Aký problém mal Matej?",
+      "purpose": "Zistiť, či dieťa pochopilo hlavný problém príbehu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Spadla mu reťaz z koliesok a visí dolu, takže nemôže jazdiť, a preteky už o chvíľu začínajú.",
+          "why": "Dieťa pomenovalo problém, jeho príčinu aj dôvod, prečo je naliehavý (nedostatok času).",
+          "next": "Áno! Reťaz mu spadla tesne pred pretekmi, to je ozaj nepríjemná chvíľa. Prečo si myslíš, že je tu čas taký dôležitý?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Spadla mu reťaz a o chvíľu má preteky.",
+          "why": "Presná a stručná odpoveď, zachytáva poruchu aj časový tlak.",
+          "next": "Presne tak. Reťaz spadla a čas beží. Skúsme sa zamyslieť, ako sa asi Matej cíti."
+        },
+        {
+          "tier": "partial",
+          "quote": "Pokazila sa mu reťaz.",
+          "why": "Dieťa našlo problém s reťazou, ale povedalo „pokazila sa“ namiesto „spadla z koliesok“. Je to blízko, ale nie presne.",
+          "next": "Dobrý začiatok. Reťaz sa nepokazila, len spadla z ozubených koliesok. Vieš si predstaviť, ako to vyzerá?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Pred pretekmi mu niečo nefunguje na bicykli.",
+          "why": "Dieťa vystihlo situáciu, ale konkrétny problém nepomenovalo.",
+          "next": "Áno, niečo nie je v poriadku. Vráťme sa presne k tomu miestu: reťaz spadla. Čo myslíš, čo to znamená pre jazdu?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nemôže jazdiť na bicykli.",
+          "why": "Dieťa uviedlo dôsledok, ale nie samotný problém (spadnutú reťaz).",
+          "next": "Áno, to sa stane – nemôže jazdiť. Ale čo sa stalo s bicyklom, že sa na ňom nedá jazdiť?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Reťaz je špinavá.",
+          "why": "Dieťa si všimlo detail (reťaz je v príbehu špinavá), ale uniká mu, prečo bicykel nefunguje.",
+          "next": "Máš pravdu, reťaz visí a je špinavá. Ale čo to robí s bicyklom? Prečo na ňom Matej nemôže jazdiť?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Matejovi napadli štyri rôzne spôsoby, ako vyriešiť problém s bicyklom. Vieš mi ich povedať?",
+      "purpose": "Udržať v pamäti viac udalostí deja a Matejove možnosti",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Mohol by palicou nasadiť reťaz naspäť, alebo nájsť otca, alebo poprosiť iné dieťa o pomoc, alebo jednoducho jazdiť aj tak.",
+          "why": "Dieťa správne a v logickom poradí uviedlo všetky štyri možnosti.",
+          "next": "Výborne, máš všetky štyri nápady. Teraz si každý z nich spolu prejdeme. Ktorý by podľa teba naozaj zabral?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Mohol by zohnať otca, poprosiť iné dieťa, použiť palicu alebo jazdiť tak, ako je.",
+          "why": "Všetky štyri možnosti sú tu, len v inom poradí.",
+          "next": "Skvelé, máš ich všetky. Vyberme jeden a premyslime si, čo by sa stalo."
+        },
+        {
+          "tier": "partial",
+          "quote": "Mohol by to opraviť sám palicou alebo poprosiť otca či iné dieťa.",
+          "why": "Dieťa uviedlo tri zo štyroch možností, chýba „jazdiť aj tak“.",
+          "next": "Dobre, tri nápady máš. Matejovi však napadol ešte jeden: že by jednoducho jazdil aj tak. Vieš si to predstaviť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Mohol by zohnať otca alebo iné dieťa, alebo to opraviť palicou.",
+          "why": "Tri možnosti sú správne, štvrtá („jazdiť aj tak“) chýba a spôsob pomoci je opísaný trochu nepresne.",
+          "next": "Tie hlavné máš. Matej si ale povedal aj: „Možno pôjdem aj tak a uvidím.“ To je jeho štvrtý nápad. Čo si o ňom myslíš?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mohol by poprosiť o pomoc alebo to skúsiť opraviť.",
+          "why": "Všeobecné zhrnutie, ktoré vystihuje zámer, ale neuvádza žiadnu zo štyroch konkrétnych možností.",
+          "next": "Správny smer. Poviem ti ich ešte raz: palica, otec, iné dieťa alebo jazdiť aj tak. Ktorý z nich sa ti zdá najľahší?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Pôjde po otca.",
+          "why": "Dieťa uviedlo iba jednu možnosť a nevníma, že Matej mal na výber viac ciest.",
+          "next": "To je jeden! Matejovi však napadli štyri. Jeden z nich je nájsť otca. Uhádneš, čo ešte mohol skúsiť?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Predstav si, že sa Matej pokúsi nasadiť reťaz naspäť palicou. Čo sa podľa teba môže stať?",
+      "purpose": "Predvídať dôsledky a posúdiť, či je nápad uskutočniteľný",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Možno si strašne zašpiní ruky a reťaz aj tak poriadne nenasadí, alebo si poraní prsty o ozubené kolieska. Mohlo by to vyjsť, ale bolo by to ťažké a špinavé.",
+          "why": "Dieťa zvážilo viac dôsledkov (špina, riziko poranenia, náročnosť) a priznalo, že výsledok je neistý.",
+          "next": "To je dobré uvažovanie, predstavuješ si skutočné problémy. Ozubené kolieska sú ostré a reťaz je mastná. Bol by to teda dobrý nápad?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Možno by to vyšlo, ale je to špinavé a mohlo by to trvať príliš dlho, lebo preteky sa o chvíľu začínajú.",
+          "why": "Dieťa uvažuje reálne a berie do úvahy aj čas.",
+          "next": "Presne! Myslíš aj na čas. Keby Matej strávil päť minút špinavou opravou, čo by sa stalo s pretekmi?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Mohol by reťaz nasadiť naspäť.",
+          "why": "Dieťa uviedlo možný výsledok, ale nezvážilo náročnosť, špinu ani čas.",
+          "next": "Mohlo by to vyjsť. Ale premysli si to: bolo by to ľahké? Reťaz visí, je špinavá a Matej má len pár minút."
+        },
+        {
+          "tier": "partial",
+          "quote": "Reťaz by mu mohla znova spadnúť, keď už bude jazdiť.",
+          "why": "Dieťa myslí dopredu a vidí riziko, no nezaoberá sa samotným nasadzovaním reťaze.",
+          "next": "Dobre, že na to myslíš! Aj keď ju nasadí, môže znova spadnúť. Ale najprv: myslíš, že by ju vôbec dokázal nasadiť iba palicou?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Môže sa to rozbiť.",
+          "why": "Neurčitá obava, dieťa sa nezaoberá postupom ani pravdepodobnosťou úspechu.",
+          "next": "Hm, mohlo by sa to poškodiť ešte viac. Ale poďme po krokoch: Matej má palicu a špinavú reťaz. Dokáže palicou naozaj nasadiť reťaz naspäť na ozubené kolieska?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem.",
+          "why": "Dieťa sa nechce pokúsiť o odhad, potrebuje postupnú oporu.",
+          "next": "Pomôžem ti. Reťaz na bicykli je mastná a je navlečená na kovových ozubených kolieskach. Keď ju Matej bude tlačiť palicou, čo myslíš, že sa stane?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Čo by sa stalo, keby Matej skúsil jazdiť so spadnutou reťazou?",
+      "purpose": "Príčinné uvažovanie o tom, ako bicykel funguje",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Pedále by sa len točili dokola, ale bicykel by nešiel dopredu, lebo reťaz spája pedále s kolesom. Asi by spadol, lebo by bicykel nevedel ovládať.",
+          "why": "Dieťa správne chápe, ako bicykel funguje, a zvažuje aj dôsledok (strata kontroly).",
+          "next": "Skvelé! Vieš, že reťaz roztáča koleso. Bez reťaze bicykel nepôjde. To by mohlo byť nebezpečné, však?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Šliapal by, ale koleso by sa netočilo, lebo ho poháňa reťaz.",
+          "why": "Dieťa jasne chápe úlohu reťaze a uvádza reálny výsledok.",
+          "next": "Presne. Reťaz to všetko spája. Bez nej sa bicykel nepohne. Jazda by teda nebola dobrý nápad. Prečo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bicykel by nešiel a prehral by preteky.",
+          "why": "Dieťa uviedlo správny výsledok, ale chýba vysvetlenie, prečo sa to stane.",
+          "next": "Áno, preteky by prehral. Ale prečo by bicykel nešiel? Čo vlastne robí reťaz?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Spadol by z bicykla alebo by nabúral.",
+          "why": "Dieťa uviedlo dôsledok, ale chýba mu dôvod, prečo.",
+          "next": "To sa môže stať! Ale zamyslime sa, prečo. Keď šliapeš do pedálov, čo roztáča koleso dopredu?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Bolo by to pokazené.",
+          "why": "Neurčitá odpoveď, nevysvetľuje, ako to funguje, ani čo by sa naozaj stalo.",
+          "next": "Bez reťaze bicykel nefunguje, ako má. Poďme na to spolu: keď šliapeš, nohy tlačia pedále – a čo sa hýbe potom?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nemohol by pretekať.",
+          "why": "Dieťa uviedlo výsledok, no nechápe dôvod.",
+          "next": "To je pravda. Chcem ti ale pomôcť pochopiť, prečo. Keď jazdíš na bicykli, točia tvoje nohy kolesom priamo, alebo im pri tom niečo pomáha?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Keby Matej na pretekoch poprosil o pomoc iné dieťa, čo by to dieťa mohlo urobiť?",
+      "purpose": "Uvažovať o spolupráci a praktickom riešení problémov",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Mohlo by mu pomôcť nasadiť reťaz, možno má aj kľúč, alebo by podržalo bicykel, kým ho Matej opravuje. Alebo to dieťa možno vie opravovať bicykle lepšie ako Matej.",
+          "why": "Dieťa si predstavilo viac spôsobov pomoci a uvedomuje si, že rovesník môže mať náradie alebo skúsenosti.",
+          "next": "Výborne! Rozmýšľaš, čím môže kamarát pomôcť: skúsenosťami, náradím alebo aspoň ďalším párom rúk. Je teda dobrý nápad poprosiť iné dieťa?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Mohlo by mu pomôcť reťaz nasadiť, alebo možno už niekedy takú opravu robilo.",
+          "why": "Dieťa uviedlo praktickú pomoc a uvedomuje si, že skúsenosť je dôležitá.",
+          "next": "Áno! A to dieťa to možno už niekedy robilo. Zmenilo by to niečo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Iné dieťa by mohlo opraviť reťaz.",
+          "why": "Základná myšlienka je správna, ale chýba, ako by to urobilo.",
+          "next": "Hm, mohlo by to skúsiť. Ako by to podľa teba spravilo? Čo presne by robilo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Mohlo by Matejovi pomôcť.",
+          "why": "Veľmi všeobecná odpoveď, bez konkrétnej predstavy o pomoci.",
+          "next": "Mohlo! Ale ako? Nasadilo by reťaz? Podržalo by bicykel? Myslíš, že by vedelo, ako ju nasadiť?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mohlo by zavolať jeho otca.",
+          "why": "Dieťa odpovedá mimo otázky: iné dieťa by len zavolalo niekoho ďalšieho a samo by nepomohlo.",
+          "next": "To je ďalší nápad, ale moja otázka bola iná: čo by mohlo iné dieťa urobiť priamo tam, aby Matejovi pomohlo? Napadá ti niečo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mohlo by sa s Matejom rozprávať.",
+          "why": "Príliš všeobecná odpoveď, nerieši praktický problém.",
+          "next": "Rozprávanie môže pomôcť. Ale Matej má pokazený bicykel a málo času. Čo by mu naozaj pomohlo nasadiť reťaz?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Prečo sa Matej musel rozhodnúť tak rýchlo? Čo by sa stalo, keby sa nerozhodol včas?",
+      "purpose": "Pochopiť napätie v príbehu a následok zdržania",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Lebo preteky sa začínali o pätnásť minút. Keby bicykel neopravil včas, nemohol by vôbec pretekať a celý tréning by bol zbytočný.",
+          "why": "Dieťa pomenovalo časový tlak, dôsledok aj emocionálnu váhu situácie.",
+          "next": "Presne! Prišiel by o celé preteky, hoci týždne trénoval. Preto sa tak ponáhľal. Myslíš, že mu to sťažilo rozhodovanie?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Lebo preteky sa o chvíľu začnú a keby bicykel rýchlo neopravil, zmeškal by svoj štart.",
+          "why": "Dieťa jasne spojilo časový tlak s dôsledkom.",
+          "next": "Áno, keď sa preteky začnú, pôjdu ďalej aj bez neho. Musel sa pohnúť rýchlo. Ako podľa teba taký zhon ovplyvňuje naše rozmýšľanie?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Lebo preteky sa už mali začať.",
+          "why": "Dieťa pomenovalo časové obmedzenie, ale nerozviedlo dôsledok.",
+          "next": "Áno, o chvíľu sa mali začať. Ale prečo je také dôležité, aby sa rozhodol hneď? Čo by sa stalo, keby čakal?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Lebo ostatné deti sa už rozcvičovali.",
+          "why": "Dieťa si všimlo detail z okolia, ale prehliadlo hlavný časový limit (začiatok pretekov).",
+          "next": "Áno, videl, že ostatní sa pripravujú. Z toho vie, že času je málo. Ale dokedy presne musí byť Matej pripravený?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Lebo chcel vyhrať.",
+          "why": "Dieťa zamieňa motiváciu s časovým tlakom, naliehavosť nevysvetľuje.",
+          "next": "Chcel pretekať čo najlepšie! To je ale iný dôvod. Vráťme sa k príbehu: preteky sa začínajú o pätnásť minút. Čo sa stane, ak bude čakať príliš dlho?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Bol by smutný.",
+          "why": "Dieťa rozpoznalo emóciu, ale nespojilo ju s časom ani so začiatkom pretekov.",
+          "next": "Určite by bol smutný! Poďme zistiť, prečo. Ak sa preteky začnú a on ešte opravuje bicykel, môže pretekať?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Ktorý z Matejových štyroch nápadov bol podľa teba najlepší? Povedz mi aj prečo.",
+      "purpose": "Posudzovať riešenia a zdôvodniť výber",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Myslím, že najlepšie je poprosiť otca, lebo ten asi vie opraviť bicykel a ako dospelý by to urobil rýchlo a bezpečne. Matej by sa nezranil a bicykel by mu včas fungoval.",
+          "why": "Výber je zdôvodnený viacerými dôležitými kritériami (skúsenosť, rýchlosť, bezpečnosť, výsledok).",
+          "next": "To je dobre premyslené! Zvažuješ rýchlosť, bezpečnosť aj zručnosť. A čo keby otca v dave nenašiel? Čo potom?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Ja by som poprosila iné dieťa, lebo už je na pretekoch a možno vie, ako to opraviť, a Matej nemusí čakať, kým nájde otca.",
+          "why": "Praktický výber s jasným dôvodom (blízkosť, dostupnosť, ohľad na čas).",
+          "next": "Dobre premyslené! Myslíš na to, kto je hneď po ruke. Ale vedelo by to iné dieťa naozaj opraviť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Otec je najlepší, lebo ockovia vedia všetko opraviť.",
+          "why": "Výber je rozumný, ale zdôvodnenie je všeobecné, dieťa nezvažuje čas ani dostupnosť.",
+          "next": "To je dobrý odhad, dospelí naozaj často vedia veci opraviť. Ale zamysli sa: videl by otec Mateja v dave? A bol by na to čas?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Je lepšie poprosiť o pomoc, ako to robiť sám.",
+          "why": "Dieťa uviedlo rozumný princíp, ale nezvolilo konkrétnu možnosť zo štyroch ani ju neobhájilo.",
+          "next": "Áno, s pomocou je to lepšie. Ale s akou? Otec, iné dieťa, palica alebo jazdiť aj tak? Ktorá možnosť sa ti zdá najmúdrejšia?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Myslím, že s palicou, lebo by to mohol opraviť sám.",
+          "why": "Dieťa zvolilo najmenej praktickú možnosť a nezvážilo náročnosť ani čas.",
+          "next": "Páči sa ti samostatnosť, to je dobré! Ale pamätaj, že reťaz je mastná, Matej sa zašpiní a má len pätnásť minút. Aká je šanca, že to s palicou vyjde?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Jazdiť aj tak.",
+          "why": "Dieťa zvolilo zjavne nefunkčnú možnosť, čo naznačuje, že nesledovalo príčinné uvažovanie z predchádzajúcich otázok.",
+          "next": "Hm, ale hovorili sme o tom, čo sa stane, keď jazdíš bez reťaze. Bicykel sa nepohne! Pamätáš si?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Stalo sa ti niekedy, že ti niečo zabránilo urobiť to, na čo si sa tešil, napríklad pokazený bicykel, rozbitá vec alebo niečo, čo ti práve chýbalo? Ako si to vyriešil?",
+      "purpose": "Prepojiť príbeh s vlastnou skúsenosťou dieťaťa pri riešení problémov",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Pred futbalom sa mi pretrhla šnúrka na topánke a nemohol som hrať. Mama mi na nej rýchlo urobila uzlík a mohol som bežať. Nebolo to dokonalé, ale stačilo to.",
+          "why": "Osobná skúsenosť s rovnakou štruktúrou ako Matejov príbeh (cieľ je zablokovaný, rýchle riešenie, tlak času).",
+          "next": "Presne ako Matej! Mal si problém, potreboval si rýchle riešenie a mama ti pomohla. Zdalo sa ti vtedy, že uzlík bol dobrý nápad?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Zaseklo sa mi koliesko na autíčku a chcel som sa s ním hrať. Poprosil som ocka a ten ho uvoľnil.",
+          "why": "Jasný príklad: problém, rozhodnutie poprosiť o pomoc a riešenie.",
+          "next": "Poprosil si o pomoc, presne ako mohol aj Matej. Mal si pocit, že to bolo správne rozhodnutie?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nemohol som nájsť peračník a potreboval som ho do školy.",
+          "why": "Dieťa pomenovalo problém, ale nepovedalo, ako ho vyriešilo.",
+          "next": "A čo bolo potom? Našiel si ho, alebo ti niekto pomohol? Ako si to nakoniec vyriešil?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Raz sa mi niečo pokazilo.",
+          "why": "Veľmi všeobecná odpoveď bez rozvedenia problému a riešenia.",
+          "next": "Pokaziť sa môže všeličo! Povieš mi, čo to bolo a čo si s tým urobil?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nespomínam si, že by sa mi stalo niečo také.",
+          "why": "Dieťa tvrdí, že nemá skúsenosť. Možno otázku nevzťahuje na vlastný život, alebo sa mu nechce rozprávať.",
+          "next": "Skús si spomenúť na nejakú chvíľu, keď niečo nevyšlo, ako si chcel. Možno ti nefungoval ovládač k hre, zranil si sa, alebo si niečo nemohol urobiť. Čo si vtedy urobil?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Rozbil som si hračku a rozplakal som sa.",
+          "why": "Dieťa pomenovalo problém aj pocit, ale nehovorí o riešení ani o vlastnej aktivite.",
+          "next": "To je smutné. A čo sa stalo, keď si prestal plakať? Pomohol ti niekto, alebo si to skúsil opraviť?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Matej mal ťažký problém a musel rýchlo rozmýšľať. Keď sa niečo pokazí, niekedy sa musíme zastaviť a rozhodnúť, čo urobíme ďalej – a presne to Matej urobil. Dobrá správa je, že to nemusel zvládnuť sám. Keď máš problém, môžeš poprosiť o pomoc, premyslieť si, čo sa môže stať, a vybrať si najmúdrejší plán. Povieš mi jednu vec, ktorú si sa z Matejovho príbehu naučil a ktorá ti môže pomôcť nabudúce, keď niečo nepôjde podľa plánu?",
+  "research": "Cvičenie uplatňuje gramatiku príbehu a postupne vedie dieťa cez problém (reťaz spadne), pokus (preskúmanie štyroch možností) a riešenie (dieťa hodnotí, ktorá je najlepšia). Metakognitívne reflexívne otázky sa objavujú v 3. až 5. otázke (predvídanie následkov), v 6. otázke (pochopenie napätia v príbehu) a v 7. otázke (zdôvodnenie výberu argumentmi z príbehu). Ôsma otázka (prepojenie so životom) viaže riešenie problému v príbehu na vlastnú skúsenosť dieťaťa, a tak spája porozumenie príbehu so samostatným učením.",
+  "stimulusKind": "read"
+}

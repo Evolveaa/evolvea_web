@@ -1,0 +1,295 @@
+{
+  "slug": "cv-19",
+  "n": 19,
+  "lang": "en",
+  "area": "logic",
+  "title": "The Map to the Treasure",
+  "format": "Spatial directions puzzle",
+  "ageMin": 8,
+  "ageMax": 10,
+  "time": "10–15 min",
+  "frameworks": [
+    "Dialogic reading (CROWD/PEER)",
+    "Zone of Proximal Development & scaffolding"
+  ],
+  "skills": [
+    "Spatial reasoning and directionality",
+    "Expressive language and precise instruction-giving",
+    "Sequencing and step-by-step thinking",
+    "Listening and following directions",
+    "Metacognition about language clarity"
+  ],
+  "materials": "Paper and a pencil. The treasure map is on screen.",
+  "setup": "Show your child the treasure map below and tell them: \"A pirate named Captain Coral hid treasure on this island. We're going to help her find it by reading the clues carefully and giving directions using words like left, right, past, and between. You'll be the explorer!\"",
+  "stimulusLabel": "Picture scene (for the illustrator)",
+  "stimulus": "TREASURE MAP DESCRIPTION FOR ILLUSTRATOR:\nA hand-drawn pirate map with worn edges and a compass rose in the corner. The island contains:\n- START: A palm tree marked with an X at the bottom left\n- A crocodile pond in the middle-left (blue water with a green crocodile)\n- A volcanic mountain in the centre (brown/orange with smoke)\n- A skull rock formation to the right of the mountain (grey stone)\n- A shipwreck on the right side (tilted wooden ship in shallow water)\n- A sandy beach at the bottom centre\n- THE TREASURE: A golden chest buried in the sand at the bottom right\nMap includes a dotted path showing the route: palm tree → past the crocodile pond → between the mountain and skull rock → past the shipwreck → to the treasure chest. Add simple labels for each landmark. Include a compass rose with N, S, E, W marked.",
+  "questions": [
+    {
+      "type": "recall",
+      "text": "Look at the map. Where does the explorer start? Can you describe what you see at the starting point?",
+      "purpose": "Activating visual attention and anchoring the child to the map's spatial layout",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The explorer starts at the palm tree in the bottom left corner. There's an X marked on it.",
+          "why": "Correctly identifies the location and adds the detail of the X marker.",
+          "next": "Exactly! That X tells us it's the starting place. Good noticing!"
+        },
+        {
+          "tier": "strong",
+          "quote": "We start at the palm tree at the bottom.",
+          "why": "Accurate and clear about location, though less detailed than the strongest answer.",
+          "next": "Yes, the palm tree is our beginning. And look—there's an X right there to mark it!"
+        },
+        {
+          "tier": "partial",
+          "quote": "There's a tree there.",
+          "why": "Identifies the landmark correctly but lacks spatial specificity (bottom, left, or corner).",
+          "next": "That's right, a palm tree. Can you tell me where on the map—is it at the top, bottom, left, or right?"
+        },
+        {
+          "tier": "partial",
+          "quote": "A coconut tree.",
+          "why": "Recognizes the tree feature but uses a slightly different (though reasonable) name; missing spatial anchoring.",
+          "next": "Good—it's a palm tree, and it's at the bottom of the map. That's where we start."
+        },
+        {
+          "tier": "needs",
+          "quote": "It's a place with water.",
+          "why": "Focuses on water (possibly confusing the map's blue areas) rather than the palm tree.",
+          "next": "I see water on the map too, but look at the very bottom left—what plant do you see there?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know.",
+          "why": "Child has not yet engaged with the visual stimulus.",
+          "next": "Let me help. The explorer starts at a big tree with big leaves. Look at the bottom left corner—do you see it?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "From the palm tree, what is the first landmark the explorer passes on the way to the treasure? How do you know?",
+      "purpose": "Developing visual sequencing and reasoning about map structure",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The crocodile pond. I know because the dotted line goes from the palm tree toward the pond first before it goes anywhere else.",
+          "why": "Identifies the landmark and uses the visual path (dotted line) as explicit evidence.",
+          "next": "Perfect! You used the map's path to figure it out. That's smart detective work!"
+        },
+        {
+          "tier": "strong",
+          "quote": "The crocodile pond is first. It's the next thing after the tree.",
+          "why": "Correct identification with clear sequential reasoning, though less explicit about how they knew.",
+          "next": "Yes! And notice the dotted line shows the explorer's path—it goes right past the pond. Good sequencing!"
+        },
+        {
+          "tier": "partial",
+          "quote": "The pond with the crocodile.",
+          "why": "Correct answer but does not explain or justify the choice.",
+          "next": "That's right! Now, how did you figure out it was the pond first? Look at the map—is there a line showing the path?"
+        },
+        {
+          "tier": "partial",
+          "quote": "There's a crocodile.",
+          "why": "Identifies an important feature but not framed as the sequenced landmark or reason.",
+          "next": "You see the crocodile. Is that the first thing the explorer meets on the journey, or is there something else before it?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The mountain.",
+          "why": "Names a real landmark but not the first one encountered along the dotted path.",
+          "next": "The mountain is on the map—good! But look at the path from the tree. What do we meet before the mountain?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I can't tell from the map.",
+          "why": "Child is struggling to decode the visual sequencing despite the dotted-line guide.",
+          "next": "Let's trace the path together with your finger, starting at the tree. Where does the dotted line go first?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Now imagine you're the explorer. The crocodile pond is scary, so you don't want to go through it. How would you describe to a friend the way around it—left or right?",
+      "purpose": "Practising directional language and perspective-taking from the explorer's viewpoint",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "You'd go to the right of the pond, or you could walk around it on the right side. That way the crocodile doesn't see you.",
+          "why": "Clear directional instruction with a logical reason for the choice.",
+          "next": "Excellent! You thought about both direction and safety. That's exactly how a good explorer gives directions."
+        },
+        {
+          "tier": "strong",
+          "quote": "Go right around the pond so you don't go in the water.",
+          "why": "Correct direction and a practical explanation, though slightly less detailed.",
+          "next": "Perfect—right around it is safe. I like how you're thinking like an explorer!"
+        },
+        {
+          "tier": "partial",
+          "quote": "You go right.",
+          "why": "Correct directional answer but no elaboration or reasoning.",
+          "next": "Good—right is the safe way. Why do you think right works better than left?"
+        },
+        {
+          "tier": "partial",
+          "quote": "To the side of the pond.",
+          "why": "Correct general idea (around, not through) but vague on specific direction.",
+          "next": "Yes, around it! Can you be more exact—do you go left or right of the pond?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Jump over it.",
+          "why": "Offers a creative but non-directional solution that doesn't use left/right language.",
+          "next": "That's brave thinking! But let's use the map—if you can't jump, would you go left or right around the pond?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know left and right.",
+          "why": "Child has not yet mastered directional vocabulary.",
+          "next": "Let me help. Hold up your left hand. That's left. Your right hand is right. Now, looking at the pond on the map, which way would you walk?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "After you pass the crocodile pond, you see the mountain and the skull rock next to it. Tell me: how would you walk between them to stay safe and get closer to the treasure?",
+      "purpose": "Using prepositions (between, past) and spatial reasoning to navigate constraints",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I'd walk right between the mountain and the skull rock, being careful not to touch either one. Then I can see ahead to find the shipwreck next.",
+          "why": "Clear use of 'between,' appropriate caution, and forward sequencing of the journey.",
+          "next": "Brilliant! You're using the landmarks as guides and staying safe. That's explorer thinking!"
+        },
+        {
+          "tier": "strong",
+          "quote": "You go between the mountain and the skull rock. That's the path forward.",
+          "why": "Correct spatial use of 'between' with clear intent, though less elaboration.",
+          "next": "Exactly! Walking between them keeps you on track. What do you see next once you're through?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Between them.",
+          "why": "Correct but very brief, lacks elaboration or justification.",
+          "next": "Good—between is right! Why is going between them safer than going around?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Go past the mountain.",
+          "why": "Uses a spatial preposition but not 'between'; the answer is directionally correct but imprecise.",
+          "next": "You're on the right track. But look—the skull rock is right there too. How do you go past both?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Climb the mountain.",
+          "why": "Offers an alternative solution that doesn't use the 'between' spatial concept.",
+          "next": "Interesting idea! But it's hard to climb. Let's look at the space between the mountain and skull rock—could you walk through there instead?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't see them.",
+          "why": "Child is not yet tracking the landmarks on the map.",
+          "next": "Let me point them out. The big orange mountain is in the middle. The grey skull rock is to the right of it. Now, where would you walk?"
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "You've made it past the mountain and skull rock! Now you spot the shipwreck. Describe the last steps of your journey to the treasure chest. What's between you and the treasure?",
+      "purpose": "Synthesising spatial landmarks in sequence and concluding the narrative with clear language",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The shipwreck is between me and the treasure. I have to walk past the ship, and then the treasure chest is in the sand on the beach right at the bottom right. So I walk past the ship and then I dig up the treasure!",
+          "why": "Clear sequencing, uses 'past' correctly, and completes the journey with detail and action.",
+          "next": "Yes! You navigated the whole journey—past the ship to the treasure. Amazing explorer!"
+        },
+        {
+          "tier": "strong",
+          "quote": "The shipwreck is in the way. I go past it and then dig up the treasure in the sand.",
+          "why": "Accurate sequence and correct use of 'past'; captures the final action.",
+          "next": "Perfect! You've traced the whole path. What was the hardest part of the journey?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The ship is there, then the treasure.",
+          "why": "Correct general sequence but lacks spatial prepositions and action detail.",
+          "next": "Right! And how do you get from the ship to the treasure? Do you walk past it or around it?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The treasure is at the bottom on the beach.",
+          "why": "Identifies the treasure's location but doesn't describe the final approach or use spatial language.",
+          "next": "Yes, it's on the beach! Is the ship in the way, or can you walk straight to it?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I dig under the ship.",
+          "why": "Imagines an action but doesn't correctly sequence the approach to the treasure.",
+          "next": "Interesting! But look at the map—is the treasure under the ship or past it in the sand?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't remember where the treasure is.",
+          "why": "Child has not retained or mapped the treasure's location despite prior discussion.",
+          "next": "Let's look again. We traced the path from the tree all the way here. The chest is in the sand at the bottom right. Can you point to it?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Now you're the teacher! Can you give a friend step-by-step directions to the treasure using the words left, right, past, and between? Where would you tell them to start and what landmarks should they pass?",
+      "purpose": "Synthesising the journey into clear instructions and internalising directionality and sequencing for future use",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Start at the palm tree. Go right around the crocodile pond. Walk between the mountain and the skull rock. Go past the shipwreck. Then dig up the treasure in the sand. That's it!",
+          "why": "Complete route with all key landmarks, correct directional and spatial prepositions, and clear step-by-step language.",
+          "next": "Wow! You're an excellent teacher. You used left, right, past, and between. Your friend would definitely find the treasure!"
+        },
+        {
+          "tier": "strong",
+          "quote": "Start at the tree. Go around the pond. Go between the mountain and rock. Pass the ship. Find the treasure at the bottom.",
+          "why": "Accurate sequence and landmarks; uses most target prepositions, though slightly less vivid.",
+          "next": "Great directions! You covered all the big landmarks. How would you describe 'around the pond' more clearly—left or right?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Start at the tree and go past the pond and the mountain and the ship, then dig.",
+          "why": "Correct general sequence and landmarks but oversimplifies directional language and loses spatial precision.",
+          "next": "Good landmarks! But can you be clearer? When you say 'past the pond,' do you go left or right?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Go to the tree, then the pond, then the mountain, then the treasure.",
+          "why": "Lists landmarks in order but doesn't use directional or spatial prepositions; reads more like a checklist.",
+          "next": "You have all the stops! Now, using left, right, or between—how do you get from one to the next?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Go left and find stuff.",
+          "why": "Uses a directional word but doesn't specify landmarks or create a coherent route.",
+          "next": "Left and right are great words for directions! But look at the map again: do you go left or right around the crocodile pond? Let's point to the landmarks together."
+        },
+        {
+          "tier": "needs",
+          "quote": "Just follow the dotted line.",
+          "why": "Avoids directional language and defers to the visual aid rather than internalising the directions.",
+          "next": "The dotted line helps! But if the dotted line wasn't there, how would you explain it in words? What do you pass first?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "You were amazing explorers! You used directions like left, right, past, and between to find the treasure. Every time you give someone directions—to the shops, to a friend's house, or to a hiding place—you're using the same explorer skills. The best explorers are clear talkers who think carefully about where things are. Well done!",
+  "research": "This exercise embeds dialogic reading through the PEER cycle: questions prompt the child's own spatial reasoning; model answers show how parents evaluate and expand (e.g., \"Good—right is the safe way. Why do you think right works better?\"). Vygotsky's ZPD is honoured through scaffolding: Q1 anchors visual attention; Q2–5 build sequencing and prepositions; Q6 asks the child to internalise and teach—moving from supported to independent use of directional language. Real child speech in model answers reflects the halting, sometimes circular, sometimes creative ways 8–10 year-olds actually talk.",
+  "stimulusKind": "pictures",
+  "pictures": [
+    {
+      "src": "/illustrations/cv/ex19-1.en.svg",
+      "alt": "Island map: a dotted path leads from the palm tree with an X at the bottom left past the crocodile pond, between the mountain and the skull rock and past the shipwreck to the treasure chest at the bottom right."
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "slug": "cv-05",
+  "n": 5,
+  "lang": "sk",
+  "area": "thinking",
+  "title": "Nakoľko si si istý? Spoločné zamyslenie",
+  "format": "Metakognitívna reflexia",
+  "ageMin": 8,
+  "ageMax": 12,
+  "time": "5–10 min",
+  "frameworks": [
+    "Metakognitívne reflexívne otázky",
+    "Zóna najbližšieho vývinu a postupná opora"
+  ],
+  "skills": [
+    "Sebahodnotenie a primeraný odhad vlastnej istoty",
+    "Uvedomovanie si vlastného učenia (metakognícia)",
+    "Strategické myslenie a plánovanie",
+    "Slovné zdôvodnenie vlastného uvažovania",
+    "Rastové nastavenie mysle a odolnosť"
+  ],
+  "materials": "Žiadne",
+  "setup": "Práve sme spolu dokončili úlohu. Teraz ma zaujíma, ako to vidíš ty. Opýtam sa ťa, ako ti pri nej bolo, čo bolo náročné a čo by si nabudúce skúsil inak.",
+  "stimulusLabel": "Pre rodiča",
+  "stimulus": "Toto cvičenie zaraďte hneď po ktorejkoľvek úlohe v aplikácii Evolvea (porozumenie príbehu, slovná hra, hádanka, zoraďovanie obrázkov alebo tvorivá aktivita). Dieťa práve s vami dokončilo prácu. Reflexia ho pozýva stať sa pozorovateľom vlastného myslenia: všimnúť si, čo bolo ľahké a čo ťažké, úprimne odhadnúť, nakoľko si je isté, pomenovať konkrétne prekážky a vymyslieť konkrétny postup, ktorý nabudúce skúsi.\nIde o zvedavosť a lepšie sebapoznanie, nie o posudzovanie. Hovorte pokojne, trpezlivo a s úprimným záujmom o to, ako dieťa úlohu prežívalo.",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Predstav si stupnicu od 1 do 10. Jednotka znamená „žiadna istota“ a desiatka „úplná istota“. Akú veľkú istotu máš, že ti tá úloha dobre vyšla? Povedz mi číslo.",
+      "purpose": "Získať prvé sebahodnotenie istoty bez posudzovania",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Dal by som osem, lebo väčšinu som mal dobre a len nad jednou časťou som musel poriadne porozmýšľať.",
+          "why": "Dieťa povie jasné číslo, zdôvodní ho konkrétne (väčšina správne, jedna ťažká časť) a ukazuje, že si všíma vlastné úsilie.",
+          "next": "Výborne, úprimne hovoríš, čo si vedel dobre a kde si musel viac premýšľať. Takto premýšľať o sebe je naozaj múdre."
+        },
+        {
+          "tier": "strong",
+          "quote": "Hmm, asi sedem alebo osem? Myslím, že to šlo celkom dobre.",
+          "why": "Dieťa zvolí primerané číslo a trochu zaváha („celkom dobre“). Jeho istota je vyvážená, nie prehnaná.",
+          "next": "Sedem alebo osem, obe sú to dobré čísla. Prečo si myslíš, že to šlo dobre? Ktorá časť ti išla hladko?"
+        },
+        {
+          "tier": "partial",
+          "quote": "No… možno päť?",
+          "why": "Dieťa povie číslo, ale nezdôvodní ho, takže istota nie je opretá o nič konkrétne.",
+          "next": "Päť, takže niekde uprostred. Napadne ti jedna vec, pre ktorú si si nebol až taký istý?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Neviem, tak asi šesť.",
+          "why": "Dieťa povie číslo, ale nevie vysvetliť prečo. Pravdepodobne len háda, namiesto toho, aby o úlohe premýšľalo.",
+          "next": "Vybral si šestku. Spýtam sa to inak: bola nejaká časť, ktorá išla ľahko, a nejaká, ktorá bola náročná?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Desať! Viem, že mám všetko dobre.",
+          "why": "Dieťa je prehnane sebaisté bez dôkazov. Možno si neuvedomilo chyby ani ťažké miesta.",
+          "next": "Máš z toho skvelý pocit, to je super! Spýtam sa ťa: bola nejaká chvíľa, keď si sa musel zastaviť a porozmýšľať, alebo keď si si nebol istý?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mne takéto veci nejdú, takže asi jednotka.",
+          "why": "Dieťa ukazuje pevné presvedčenie o vlastnej neschopnosti alebo silnú úzkosť. Číslo nezodpovedá skutočnému výkonu a zakrýva pokrok.",
+          "next": "Počujem, že to pre teba bolo ťažké. Pozrime sa na to spolu: čo sa ti v tej úlohe podarilo? Na čo si v nej nakoniec prišiel?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Teraz mi povedz: prečo si si dal práve toto číslo? Čo ti išlo dobre a čo bolo náročnejšie?",
+      "purpose": "Prehĺbiť zdôvodnenie tým, že dieťa pomenuje konkrétne silné stránky aj prekážky",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Príbehu som rozumel a na väčšinu otázok som odpovedal, ale posledná ma zmiatla, lebo sa pýtala na niečo, čo v príbehu nebolo.",
+          "why": "Dieťa pomenuje, čo sa mu darilo (porozumenie príbehu, odpovede), určí konkrétnu prekážku (otázka vyžadujúca úsudok nad rámec textu) a jasne uvažuje o vlastnom myslení.",
+          "next": "Presne tak, všimol si si niečo dôležité: tá otázka chcela, aby si išiel ďalej, než čo bolo napísané. To je naozaj ťažká zručnosť. Všímaš si vlastné myslenie."
+        },
+        {
+          "tier": "strong",
+          "quote": "Slová som našiel správne, ale pri niektorých som nevedel, čo znamenajú.",
+          "why": "Dieťa určí konkrétnu ťažkosť (porozumenie slovám) a odlíši ju od celkového úspechu. Hodnotí sa úprimne.",
+          "next": "Slová si našiel dobre a všimol si si, že rozumieť, čo znamenajú, je ďalšia vec. Ktoré slovo ťa zaskočilo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Myslím, že to bolo celkom dobré. Niektoré odpovede som mal dobre.",
+          "why": "Dieťa odpovie nejasne („celkom dobré“, „niektoré odpovede“) a nepomenuje konkrétnu silnú stránku ani prekážku.",
+          "next": "Niektoré si mal dobre, to je pravda. Skúsme to presnejšie: pri ktorej odpovedi si si bol istý?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bolo to dosť ťažké, ale dokončil som to.",
+          "why": "Dieťa uznáva, že úloha bola ťažká a že ju dokončilo, ale nepovie, čo bolo ťažké ani čo išlo dobre.",
+          "next": "Naozaj si to dokončil, to je skvelá vytrvalosť! Ale ktorá časť bola ťažká? Vieš pomenovať aspoň jednu vec?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, ja som sa len snažil.",
+          "why": "Dieťa odpovie minimálne, bez úvahy o postupe, silných stránkach alebo prekážkach.",
+          "next": "Snažil si sa, a to je dôležité. Spýtam sa to inak: bola chvíľa, keď si mal pocit, že odpoveď vieš?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Na takéto veci nemám hlavu, takže mi nič nešlo.",
+          "why": "Dieťa má pevné, negatívne zmýšľanie o sebe, ktoré bráni úprimnej reflexii. Môže ísť o úzkosť alebo naučenú bezmocnosť.",
+          "next": "To si nemyslím. Pozri: sedel si tu so mnou a prešiel si celou úlohou až do konca. To je šikovné. Povedz mi aspoň jednu vec, ktorá sa ti podarila."
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Spomeň si na chvíľu, keď si sa zasekol alebo ti niečo nebolo jasné. Čo presne na tom bolo ťažké?",
+      "purpose": "Určiť konkrétnu myšlienkovú alebo postupovú prekážku a rozvíjať slovník na rozprávanie o učení",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Nevedel som, čo znamená slovo „ostražitý“, takže som nevedel odpovedať na otázku o postave. Keď sme si ho vysvetlili, už to dávalo zmysel.",
+          "why": "Dieťa pomenuje presnú prekážku (nepoznané slovo), spojí ju s krokom, ktorý sa nepodaril (otázka o postave), a ukáže, že prekážku sa dalo odstrániť.",
+          "next": "Výborne, to je presne ono: to slovo ti bránilo porozumieť. Je užitočné vedieť to o sebe. Čo urobíš nabudúce, keď narazíš na takéto slovo?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Nevedel som, či mám použiť obrázok, alebo len príbeh. Zmiatlo ma, na čo sa mám pozerať.",
+          "why": "Dieťa vidí hlavnú ťažkosť v postupe (z akého zdroja vychádzať), čo ukazuje strategické myslenie o stavbe úlohy.",
+          "next": "To je dobrý postreh: nebolo ti jasné, čo máš použiť. Pomohlo ti, keď si sa ma spýtal, čo z toho je dôležité?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Tretia otázka bola ťažká.",
+          "why": "Dieťa určí miesto (tretia otázka), ale nepovie, prečo bola ťažká.",
+          "next": "Tretia otázka ťa potrápila. Čo na nej bolo ťažké? Boli to slová, alebo si nevedel, čo povedať?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Začiatok príbehu mi vypadol z hlavy.",
+          "why": "Dieťa pomenuje prekážku (zabudnutie), ale nevysvetlí, prečo k tomu došlo ani čo by pomohlo.",
+          "next": "Začiatok ti vypadol z hlavy, to sa stáva veľa deťom. Bolo to preto, že sa to v príbehu stalo už dávno, alebo preto, že sa ti pri prvom počúvaní ťažko sústredilo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Bolo to celé nejaké zmotané.",
+          "why": "Dieťa pomenuje pocit (zmätok), nie príčinu v myslení, a nepovie, čo, kedy ani prečo.",
+          "next": "Cítiť sa zmätene je úplne normálne. Spýtam sa: zmiatli ťa slová, myšlienky, alebo otázky?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ja na to jednoducho nemám.",
+          "why": "Dieťa sa uchýli k všeobecnému tvrdeniu o svojich schopnostiach namiesto rozboru skutočnej prekážky. Tým sa zastaví ďalšia užitočná reflexia.",
+          "next": "Myslím, že to nie je celá pravda. Bola nejaká konkrétna chvíľa, keď si sa zasekol? Čo si sa vtedy snažil urobiť?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Čo myslíš, čo by ti v tej ťažkej chvíli pomohlo? Pomohla ti nejaká moja otázka, alebo si potreboval niečo iné?",
+      "purpose": "Zistiť, aký druh opory dieťaťu vyhovuje, a rozvíjať strategické myslenie o tom, ako si pýtať pomoc",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Pomohla mi tvoja otázka, čo to slovo znamená, lebo potom som na odpoveď prišiel sám. Keby som hneď dostal odpoveď, až tak by mi to nepomohlo.",
+          "why": "Dieťa uvažuje o kvalite pomoci (usmerniť, nie prezradiť), chápe, prečo zabrala (nechala ho rozmýšľať), a uvedomuje si, ako sa učí.",
+          "next": "To si si všimol veľmi múdro: nápoveda ti pomohla viac než hotová odpoveď. Toto si o sebe zapamätaj, keď sa budeš učiť."
+        },
+        {
+          "tier": "strong",
+          "quote": "Keď sme to čítali ešte raz, rozumel som tomu lepšie. Pomohlo mi počuť to dvakrát.",
+          "why": "Dieťa pomenuje konkrétnu oporu (opakovanie) a opíše jej účinok. Vie, čo potrebuje pri učení.",
+          "next": "Takže keď niečo počuješ viackrát, tvoj mozog to lepšie zachytí. To je veľmi užitočné vedieť. Mohol by si o to poprosiť, keď sa nabudúce zasekneš?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Myslím, že by mi pomohla nápoveda, nie celá odpoveď.",
+          "why": "Dieťa pomenuje druh opory (nápoveda), ale nepovie, ako by vyzerala ani prečo by zabrala.",
+          "next": "Nápoveda, áno. Vieš si predstaviť, aká nápoveda by ti pomohla? Čo by si potreboval vedieť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, možno pomalšie vysvetlenie?",
+          "why": "Dieťa navrhne stratégiu (pomalšie tempo), ale nepovie, ako by to vyzeralo ani či to už skúšalo.",
+          "next": "Pomalšie to môže pomôcť. Čo by si chcel mať nabudúce vysvetlené pomalšie?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, asi nič. Len som sa mal viac snažiť.",
+          "why": "Dieťa nepomenuje žiadnu užitočnú oporu a vráti sa k tomu, že treba viac snahy. Nevyužije tak príležitosť pomenovať, čo mu vyhovuje.",
+          "next": "Snažiť sa je dôležité, ale rovnako dôležité je vedieť, aká pomoc ti zaberá. Keď si sa ma spýtal na to slovo, pomohlo ti to?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Mám radšej, keď mi rovno povieš správnu odpoveď.",
+          "why": "Dieťa uprednostňuje priame odpovede, čo môže byť pohodlnejšie, no nerozvíja samostatnosť ani metakogníciu.",
+          "next": "Viem, že tak je to rýchlejšie. Ale zaujíma ma: keď na niečo prídeš sám, hoci aj s pomocou, nezapamätáš si to lepšie?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Keby si zajtra robil presne tú istú úlohu, čo by si urobil inak? Povedz jednu vec, ktorú by si skúsil.",
+      "purpose": "Postupne viesť dieťa k plánovaniu stratégií do budúcnosti a prepojiť reflexiu s ďalším učením",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Pri prvom čítaní by som dával väčší pozor, aby som nezabudol začiatok. A keby som narazil na slovo, ktoré nepoznám, najprv by som skúsil uhádnuť, čo znamená, a až potom by som sa spýtal.",
+          "why": "Dieťa pomenuje dve konkrétne stratégie (pozornejšie čítanie, pokus o odvodenie pred žiadosťou o pomoc). Obe vychádzajú z dnešnej prekážky a dajú sa použiť aj samostatne.",
+          "next": "To je výborný plán: čítať pozorne a najprv skúsiť slovo odhadnúť. Sú to skutočné stratégie, ktoré si môžeš nacvičiť. Myslíš, že by ti pomohli?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Nabudúce poprosím, nech mi to vysvetľuješ pomalšie, keď niečomu nerozumiem.",
+          "why": "Dieťa navrhne konkrétnu úpravu spolupráce (pomalšia pomoc) podľa dnešnej skúsenosti a ukazuje, že vie plánovať.",
+          "next": "Dobre. Vieš, čo ti dnes pomohlo, a chceš si o to povedať aj nabudúce. Tak využívaš to, čo si sa o sebe dozvedel."
+        },
+        {
+          "tier": "partial",
+          "quote": "Budem dávať väčší pozor.",
+          "why": "Dieťa povie nejasnú stratégiu („dávať pozor“) bez toho, aby vedelo, čo to znamená a ako to dosiahnuť.",
+          "next": "Dávať pozor je dôležité. Ale ako by to vyzeralo? Spomalil by si, poprosil by si o zopakovanie, alebo niečo iné?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, neviem. Možno to skúsim znova?",
+          "why": "Dieťa navrhne snahu („skúsiť znova“), ale nepomenuje stratégiu ani to, čo sa dnes naučilo.",
+          "next": "Skúsiť znova je dobré. Ale spomeň si na dnešok: ktorá vec ti to sťažila? Čo by si na tom mohol zmeniť?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Urobil by som to rovnako, veď mi to išlo celkom dobre.",
+          "why": "Dieťa nevidí zmysel v reflexii ani v zmene stratégie, alebo si nezvnútornilo dnešné konkrétne poznanie.",
+          "next": "Išlo ti to celkom dobre! Ale povedal si, že tretia otázka bola ťažká. Keby si zase narazil na ťažkú otázku, čo by si urobil?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Je ťažké robiť to inak.",
+          "why": "Dieťa pochybuje o vlastnej schopnosti zmeniť postup. Môže to ukazovať nízku sebadôveru.",
+          "next": "Viem, že meniť veci sa zdá ťažké. Ale dnes si už jednu vec zmenil: spýtal si sa ma na to slovo a pomohlo to. Túto zmenu si urobil ty!"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Povedz mi: v čom sa podľa teba zlepšuješ, aj keď ti to možno pripadá pomalé?",
+      "purpose": "Posilniť rastové nastavenie mysle a uvedomenie si postupného pokroku",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Už lepšie rozumiem príbehom. Pred mesiacom by som mal viac chýb, dnes ma zastavila len jedna vec. Myslím, že si môj mozog pamätá viac podrobností.",
+          "why": "Dieťa pomenuje zručnosť (porozumenie príbehom), porovná minulosť so súčasnosťou (vidí postupné zlepšenie) a vysloví domnienku o príčine (pamäť).",
+          "next": "To je krásna úvaha. Všímaš si skutočný pokrok a porovnávaš sa s tým, ako ti to išlo pred mesiacom, nie s niekým iným. Presne takto sa naozaj rastie."
+        },
+        {
+          "tier": "strong",
+          "quote": "Myslím, že už viem lepšie poprosiť o pomoc, a nie hneď to vzdať. Dnes som sa ťa veľakrát pýtal.",
+          "why": "Dieťa pomenuje metakognitívnu a sociálnu zručnosť (pýtať si pomoc) a opiera ju o dnešné správanie. Ukazuje to rastové nastavenie mysle.",
+          "next": "To je veľká vec: keď si pýtaš pomoc, je to znak, že múdrieš, nie že si slabý. Veľmi ma teší, že si to dnes urobil."
+        },
+        {
+          "tier": "partial",
+          "quote": "Asi sa zlepšujem v čítaní.",
+          "why": "Dieťa pomenuje všeobecnú oblasť (čítanie), ale nemá dôkaz ani porovnanie, ktoré by zlepšenie ukázali.",
+          "next": "Myslíš, že čítanie ti ide ľahšie? Spomenieš si na chvíľu, keď bolo čítanie ťažšie než teraz?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Myslím, že niektoré veci mi idú lepšie.",
+          "why": "Dieťa uznáva zlepšenie, ale nepovie v čom ani ako. Reflexia zostane nejasná a pre budúcu motiváciu málo užitočná.",
+          "next": "Niektoré veci sa zlepšujú. Povedz aspoň jednu vec, ktorá ti už ide ľahšie."
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, či sa zlepšujem.",
+          "why": "Dieťa si nie je isté vlastným pokrokom, možno z úzkosti alebo preto, že nevie sledovať svoj rast v čase.",
+          "next": "Pozrime sa: dnes si príbehu rozumel a na väčšinu otázok si odpovedal. Bolo by to pred časom také ľahké?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ja sa nezlepšujem. Som stále taký istý.",
+          "why": "Dieťa má pevné presvedčenie o svojich schopnostiach a nevidí ani neuznáva postupný rast.",
+          "next": "Myslím si, že to tak nie je. Vieš, keď sme dnes začínali, bol si trochu nervózny, ale vydržal si až do konca. Práve to je rast."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Je ešte niečo z dnešného dňa, čo si chceš zapamätať? Napríklad niečo o tom, ako sa najlepšie učíš, alebo čo ti pomáha premýšľať?",
+      "purpose": "Podporiť trvalé uvedomovanie si vlastného učenia a zachytiť osobne dôležité poznatky",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Dnes mi došlo, že keď mi nejaké slovo nie je jasné, nemusím to vzdať. Môžem sa spýtať, čo znamená, a ísť ďalej. A že je v poriadku, keď mi premýšľanie chvíľu trvá.",
+          "why": "Dieťa zachytí dva metakognitívne poznatky (pýtať si pomoc pomáha prekonať zaseknutie; čas na premýšľanie je v poriadku). Oba vychádzajú z dnešnej skúsenosti a dajú sa preniesť inam.",
+          "next": "To sú zlaté poznatky: keď sa spýtaš, môžeš ísť ďalej, a premýšľanie chce čas. To nie je slabosť, to je dôkladnosť. Drž sa toho."
+        },
+        {
+          "tier": "strong",
+          "quote": "Dnes mi došlo, že lepšie rozumiem, keď mi to niekto číta nahlas, než keď si to čítam sám.",
+          "why": "Dieťa na základe dnešného pozorovania pomenuje osobnú preferenciu pri učení (sluchom lepšie ako zrakom), čo mu neskôr pomôže povedať si o to, čo potrebuje.",
+          "next": "To je veľmi múdry postreh o sebe. Ak si to zapamätáš, môžeš nabudúce poprosiť, aby ti niečo prečítali nahlas. Tak využívaš to, čo o sebe vieš."
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, neviem, či ešte niečo je.",
+          "why": "Dieťa reflexiu uzavrie bez hlbšieho poznatku, takže sa nevyužije príležitosť upevniť si naučené.",
+          "next": "To je v poriadku. Ale povedz mi na záver jedno slovo, ktoré vystihuje, ako sa cítiš po tom, čo sme dnes robili."
+        },
+        {
+          "tier": "partial",
+          "quote": "Asi len chcem skúsiť znova a nabudúce to urobiť lepšie.",
+          "why": "Dieťa vyjadrí zámer rásť (skúsiť znova, zlepšiť sa), ale nepomenuje konkrétny poznatok o sebe.",
+          "next": "To je dobrý pocit. A spomeň si na dnešný trik: povedal si, že nápoveda ti pomáha viac než hotová odpoveď. Zober si túto myšlienku so sebou."
+        },
+        {
+          "tier": "needs",
+          "quote": "Nie, myslím, že sme hotoví.",
+          "why": "Dieťa odmietne ďalšiu reflexiu. Môže byť unavené, neochotné, alebo na takýto rozhovor nie je zvyknuté.",
+          "next": "Dobre, môžeme skončiť. Ešte jedna rýchla otázka na záver: čo bolo dnes to najmúdrejšie, čo sa ti podarilo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Premýšľať o premýšľaní mi nejde.",
+          "why": "Dieťa nie je zvyknuté premýšľať o vlastnom myslení alebo sa pri tom necíti dobre. Takáto reflexia môže byť pre neho nová.",
+          "next": "To je zručnosť, ktorú si práve buduješ, a teší ma, že to skúšaš. Nabudúce to pôjde o niečo ľahšie. Čo ti dnes išlo najľahšie?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Na záver ti chcem povedať: dnes si premýšľal o tom, ako premýšľaš, a na to môžeš byť hrdý. Veľa ľudí sa nikdy nezastaví a nespýta sa: „Čo bolo ťažké?“ alebo „Čo mi pomohlo?“ Ty si to dnes urobil. To je skutočná silná stránka. Zapamätaj si, čo si sa o sebe dozvedel: ako sa ti najlepšie učí, čo ti pomôže, keď sa zasekneš, a v čom rastieš. Oplatí sa mať to stále po ruke. Keď sa budeme nabudúce učiť spolu, vezmi si to so sebou. Teším sa, ako to využiješ.",
+  "research": "Cvičenie využíva metakognitívne reflexívne otázky: sebapozorovanie dieťaťa vedie v siedmich po sebe idúcich krokoch od odhadu istoty cez pomenovanie konkrétnej prekážky a rozpoznanie užitočnej pomoci až po plán na budúcnosť, vnímanie rastu a osobný poznatok. Vychádza zo Vygotského zóny najbližšieho vývinu a z postupnej opory (scaffolding): každá vaša reakcia jemnou otázkou rozširuje myslenie dieťaťa, namiesto toho, aby mu dávala hotovú odpoveď. Otázky menia nejasné odpovede na konkrétne, oceňujú snahu a pokrok a modelujú slovník učenia (stratégia, prekážka, snaha, rast), aby si ho dieťa časom osvojilo.",
+  "stimulusKind": "parent"
+}

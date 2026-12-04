@@ -1,0 +1,289 @@
+{
+  "slug": "cv-08",
+  "n": 8,
+  "lang": "sk",
+  "area": "logic",
+  "title": "Čí je dáždnik?",
+  "format": "Logická hádanka",
+  "ageMin": 8,
+  "ageMax": 10,
+  "time": "15–20 min",
+  "frameworks": [
+    "Metakognitívne reflexívne otázky",
+    "Dialogické čítanie (CROWD/PEER)"
+  ],
+  "skills": [
+    "Logické uvažovanie",
+    "Pracovná pamäť",
+    "Vysvetľovanie úvahy nahlas",
+    "Vylučovanie nemožných riešení",
+    "Postupné odvodzovanie"
+  ],
+  "materials": "Papier a ceruzka. Nakreslite si na papier tabuľku s tromi riadkami (deti) a tromi stĺpcami (farby dáždnikov). Voliteľne červená, modrá a žltá pastelka.",
+  "setup": "Dnes budeme detektívi, ktorí lúštia hádanku. Traja kamaráti majú každý svoj dáždnik: červený, modrý alebo žltý. Dám ti tri nápovedy a ty zistíš, komu patrí ktorý dáždnik. Môžeš si nakresliť tabuľku alebo to premýšľať len v hlave. Počas riešenia mi nahlas hovor, ako na to prichádzaš.",
+  "stimulusLabel": "Hádanka",
+  "stimulus": "Traja kamaráti – Maja, Adam a Sofia – išli v daždi do školy. Každý mal dáždnik inej farby: červený, modrý alebo žltý. Tu sú nápovedy:\n1. Majin dáždnik nie je modrý.\n2. Adamov dáždnik je buď červený, alebo žltý.\n3. Sofiin dáždnik nie je žltý.\n\nPomocou nápovied zisti: Kto má červený dáždnik? Kto má modrý dáždnik? Kto má žltý dáždnik?",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Pozri sa na nápovedu 1: Majin dáždnik nie je modrý. Akej farby by mohol byť Majin dáždnik?",
+      "purpose": "Zisťuje, či dieťa vie určiť, čo zostane, keď sa jedna možnosť vylúči",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Majin dáždnik môže byť červený alebo žltý, lebo modrý nie je.",
+          "why": "Pomenúva obe zvyšné možnosti a výslovne ich zdôvodňuje.",
+          "next": "Presne tak. Modrá odpadla, zostali dve farby. Skvelý začiatok."
+        },
+        {
+          "tier": "strong",
+          "quote": "Červený alebo žltý, lebo v nápovede je, že nie modrý.",
+          "why": "Správne možnosti uvedené jasne, s krátkym zdôvodnením.",
+          "next": "Výborne. K tejto nápovede sa hodia len tieto dve farby."
+        },
+        {
+          "tier": "partial",
+          "quote": "Červený alebo žltý.",
+          "why": "Správna odpoveď, ale bez zdôvodnenia.",
+          "next": "Áno! Ako ti to došlo? Čo nápoveda 1 vylúčila?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Možno červený?",
+          "why": "Uvádza jednu správnu možnosť, druhú vynecháva a znie neisto.",
+          "next": "Červený je jedna možnosť. Pozri sa ešte raz na nápovedu 1: mohol by byť aj žltý?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Možno všetky?",
+          "why": "Dieťa ešte neuplatnilo zápor „nie je“.",
+          "next": "V nápovede je, že Majin dáždnik NIE JE modrý. Modrú si škrtni. Ktoré dve farby zostali?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Modrý, lebo ona má modrý.",
+          "why": "Priamo odporuje nápovede 1; dieťa sa nad ňou pravdepodobne ešte nezamyslelo.",
+          "next": "Prečítajme si nápovedu 1 ešte raz spolu: Majin dáždnik NIE JE modrý. Aký teda môže byť?"
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Teraz nápoveda 2: Adamov dáždnik je buď červený, alebo žltý. To pre Adama vylučuje jednu farbu. Ktorú farbu mať nemôže?",
+      "purpose": "Pomocou kladnej podmienky zisťuje, čo je vylúčené",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Adam nemôže mať modrý. V nápovede 2 je, že jeho dáždnik je červený alebo žltý, takže modrý nie.",
+          "why": "Určuje vylúčenú farbu a vysvetľuje to presne podľa znenia nápovede.",
+          "next": "Áno. Ak môže mať len červený alebo žltý, modrý to určite nie je."
+        },
+        {
+          "tier": "strong",
+          "quote": "Modrý mať nemôže, lebo tam je, že červený alebo žltý.",
+          "why": "Správny záver s krátkym zdôvodnením.",
+          "next": "Presne. Červená a žltá sú jeho jediné možnosti, takže modrá odpadá."
+        },
+        {
+          "tier": "partial",
+          "quote": "Modrý.",
+          "why": "Správna odpoveď bez zdôvodnenia.",
+          "next": "Dobre. A prečo nemôže mať modrý?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, červený?",
+          "why": "Uvádza farbu, ktorú Adam mať môže, nie tú, ktorú nemôže. Dieťa si pravdepodobne pomýlilo otázku.",
+          "next": "Červený mať môže. A čo modrý? Môže mať modrý, alebo nie?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem.",
+          "why": "Dieťa ešte nespracovalo podmienku „buď – alebo“.",
+          "next": "V nápovede je, že Adamov dáždnik je červený ALEBO žltý. Znamená to, že by mohol byť aj modrý?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Žltý.",
+          "why": "Uvádza farbu, ktorú Adam mať môže, nie tú, ktorú nemôže. Ide pravdepodobne o logický omyl.",
+          "next": "Podľa nápovede 2 žltý mať môže. Takže modrý je tá farba, ktorú mať nemôže. Vidíš prečo?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Teraz nápoveda 3: Sofiin dáždnik nie je žltý. Akej farby by mohol byť Sofiin dáždnik?",
+      "purpose": "Pomocou záporu zužuje Sofiine možnosti",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Sofiin môže byť červený alebo modrý, lebo žltý je vylúčený.",
+          "why": "Pomenúva obe možnosti a výslovne používa zápor.",
+          "next": "Výborne. Žltá odpadla, zostala červená a modrá."
+        },
+        {
+          "tier": "strong",
+          "quote": "Červený alebo modrý, žltý nie.",
+          "why": "Správne možnosti, stručne a aj s vylúčenou farbou.",
+          "next": "Presne tak. Pre Sofiu zostali dve farby."
+        },
+        {
+          "tier": "partial",
+          "quote": "Červený alebo modrý.",
+          "why": "Správne, ale bez zdôvodnenia.",
+          "next": "Áno. Čo jej nápoveda 3 vylúčila?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Možno červený?",
+          "why": "Jedna správna možnosť, ale neisto a neúplne.",
+          "next": "Červený je možný. Mohol by byť aj modrý?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Žltý.",
+          "why": "Uvádza práve tú farbu, ktorú nápoveda 3 výslovne vylučuje.",
+          "next": "V nápovede je, že jej dáždnik NIE JE žltý. Aké farby teda zostali?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Všetky tri farby.",
+          "why": "Dieťa ešte neuplatnilo vylúčenie.",
+          "next": "Nápoveda 3 hovorí, že Sofiin dáždnik nie je žltý. Žltú si škrtni. Ktoré dve farby zostali?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Zatiaľ vieme: Maja môže mať červený alebo žltý. Adam môže mať červený alebo žltý. Sofia môže mať červený alebo modrý. Pozri sa na tieto možnosti: jednu farbu môže mať len jeden z nich. Ktorá farba to je a kto ju musí mať?",
+      "purpose": "Učí rozpoznať možnosť, ktorá sedí len na jedného, ako kľúč k riešeniu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Modrá. Modrý môže mať len Sofia, lebo Maja ani Adam nie, tí môžu mať len červený alebo žltý.",
+          "why": "Správne určuje, že modrú môže mať len Sofia, a zdôvodňuje to všetkými tromi podmienkami.",
+          "next": "Skvelé! Došlo ti, že Sofia je jediná, ktorá môže mať modrý dáždnik."
+        },
+        {
+          "tier": "strong",
+          "quote": "Sofia má modrý, lebo len ona ho môže mať.",
+          "why": "Správne odvodenie vyslovené s istotou a so základným zdôvodnením.",
+          "next": "Áno, tak sa hádanky riešia. Keď sa hodí len jeden, musí to byť práve on."
+        },
+        {
+          "tier": "partial",
+          "quote": "Modrý je Sofiin.",
+          "why": "Správna odpoveď bez vysvetlenia úvahy.",
+          "next": "Presne! Ako ti to došlo? Kto iný by mohol mať modrý?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Modrá? Alebo možno červená?",
+          "why": "Modrú uvádza správne, ale neisto a nepovie, komu patrí.",
+          "next": "Modrá je dobrý tip. Pozri sa na možnosti: kto všetko môže mať modrý dáždnik?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem naisto. Možno má každý inú farbu?",
+          "why": "Dieťa vie, že farby sú rôzne, ale nápovedy ešte neuplatnilo.",
+          "next": "Áno, každý má inú farbu. Pozrime sa: môže mať Maja modrý?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Červená.",
+          "why": "Uvádza farbu, ale neurčuje osobu a nevidí, že treba hľadať farbu, ktorá sedí len na jedného.",
+          "next": "Červená je jedna z farieb, áno. Ale ktorú farbu môže mať len jeden z nich? Pozri sa na modrú: kto ju môže mať?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Výborne! Sofia má modrý dáždnik. Maja a Adam si teraz rozdelia červený a žltý. Obaja môžu mať červený alebo žltý. Je ešte niečo, čo by ti pomohlo zistiť, kto má ktorý?",
+      "purpose": "Vedie k úvahe, či treba ďalšiu informáciu, alebo už podmienky stačia",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Nie, lebo ďalšiu nápovedu nemáme. Ale to nevadí. Každý má jeden dáždnik, takže keď má jeden červený, druhý má žltý.",
+          "why": "Všíma si, že ďalšie podmienky chýbajú, a správne používa pravidlo, že každý má inú farbu.",
+          "next": "Presne. Stačí vedieť jedno a druhé už vyplynie samo."
+        },
+        {
+          "tier": "strong",
+          "quote": "Vieme len, že majú červený a žltý, takže to môže byť aj tak, aj tak.",
+          "why": "Správne vidí, že sú možné obe rozdelenia a že ďalšia podmienka neexistuje.",
+          "next": "Šikovne uvažuješ. Nápovedy nehovoria, kto má ktorý, takže je možné jedno aj druhé."
+        },
+        {
+          "tier": "partial",
+          "quote": "Nie, viac nápovied už nie je.",
+          "why": "Správne zistenie, ale bez úvahy o tom, čo z neho vyplýva.",
+          "next": "Správne, viac nápovied nie je. Čo to znamená? Vieme, kto má červený a kto žltý?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, možno môže mať každý z nich hociktorý?",
+          "why": "Správna myšlienka vyjadrená váhavo.",
+          "next": "Áno! Z nápovied sa to zistiť nedá, takže platí jedno aj druhé rozdelenie. Môžeš si jedno vybrať."
+        },
+        {
+          "tier": "needs",
+          "quote": "Potrebujeme vedieť viac.",
+          "why": "Dieťa si myslí, že treba hľadať ďalšie informácie, hoci viac nápovied nie je a pri Sofii je už všetko jasné.",
+          "next": "Všetky nápovedy už máme. Čo vieme o Majinom a Adamovom dáždniku naisto?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Jeden z nich musí mať červený.",
+          "why": "Pravdivé, ale neúplné; dieťa si nevšíma, že sa nedá určiť, kto má ktorý.",
+          "next": "Áno, jeden má červený a druhý žltý. Ale kto má ktorý? Dá sa to zistiť z nápovied?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Takže riešenie je: Sofia má modrý dáždnik. Maja a Adam majú červený a žltý, ale z týchto nápovied nezistíme, kto ktorý. S ktorou nápovedou bolo najmúdrejšie začať a prečo nám pomohla?",
+      "purpose": "Metakognitívna úvaha o postupe, ktorý viedol k riešeniu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "S nápovedou 2, lebo podľa nej Adam nemôže mať modrý, a potom modrý mohla mať už len Sofia. Tak sme to vyriešili.",
+          "why": "Uvažuje o tom, prečo bola nápoveda dôležitá a akú úlohu mala v reťazci úvah.",
+          "next": "Skvelé! Práve to bol kľúč, ktorý odomkol celú hádanku."
+        },
+        {
+          "tier": "strong",
+          "quote": "S nápovedou 1 a 3 naraz, lebo obe niečo vylúčili, a potom modrý ostal už len pre Sofiu.",
+          "why": "Opisuje postup vo viacerých krokoch a vysvetľuje, ako zúžil možnosti.",
+          "next": "Dobre premýšľaš. Keď sa nápovedy spoja, súvislosť je hneď lepšie vidieť."
+        },
+        {
+          "tier": "partial",
+          "quote": "Nápoveda 2, lebo vylúčila modrú pre Adama.",
+          "why": "Uvádza užitočnú nápovedu, ale nevysvetľuje celkom, prečo bola kľúčová.",
+          "next": "Áno. A čo z toho potom vyplynulo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Všetky, lebo každá niečo povie.",
+          "why": "Správne, že záležalo na všetkých, ale chýba úvaha o postupe.",
+          "next": "Pomohli všetky, áno. Ale ktorá ti pomohla najrýchlejšie?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Bol to len tip, ale vyšlo to.",
+          "why": "Popiera logickú prácu, ktorú urobilo; dieťa si pravdepodobne neuvedomuje vlastný postup.",
+          "next": "Nebol to tip. Pozri, vylučovali sme farbu po farbe, až vyšlo, kto musí mať modrý. To je riešenie, nie tipovanie."
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Bolo to ťažké.",
+          "why": "Hovorí o náročnosti, ale nepokúša sa určiť, ktorá nápoveda alebo postup pomohol.",
+          "next": "A predsa to máš vyriešené. Kedy ti prvýkrát došlo, že modrý má Sofia? Ktorá nápoveda ti to ukázala?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Hádanka je vyriešená! Prešli sme nápovedy, vylučovali sme jednu možnosť za druhou a zistili sme, čo musí platiť. Presne tak pracujú detektívi aj matematici: zužujú možnosti, kým nezostane jediná odpoveď. Keď budeš nabudúce riešiť hádanku alebo nejaký problém, skús ten istý trik: začni tým, čo určite NEMÔŽE byť, a pozri sa, čo zostane. Skvelo sa ti darilo.",
+  "research": "Cvičenie rozvíja metakognitívnu reflexiu najmä šiestou otázkou, v ktorej dieťa pomenúva krok, ktorým hádanku rozlúsklo. Nekončí pri „vyriešil som to“, ale smeruje k „táto nápoveda bola najdôležitejšia, lebo…“. Metóda PEER je zapracovaná v celom cvičení: každá vaša reakcia (rozšírenie alebo opora) je jedna krátka a vľúdna odpoveď, ktorá buď rozvinie správnu úvahu (silná a čiastočná odpoveď), alebo dieťa jemne privedie k logike podmienok, ktorú si ešte neosvojilo (potrebuje oporu). Hádanka je logická tabuľka vhodná pre 8- až 10-ročné deti: má presne toľko podmienok, aby sa dala s istotou určiť jedna odpoveď (Sofia má modrý dáždnik), a pritom jedna dvojica hodnôt zostáva neurčená. Je to primeraná kognitívna záťaž, ktorá precvičuje pracovnú pamäť a postupné overovanie podmienok bez toho, aby dieťa zahltila.",
+  "stimulusKind": "read"
+}

@@ -115,3 +115,56 @@ Jedna **hláska ≠ jedno písmeno**:
 
 Po napísaní súboru spusti `node scripts/validate-exercises.mjs` a oprav všetky
 ERROR aj WARN, kým výstup nie je čistý.
+
+## Rozhovory rodič – dieťa (`conversation`)
+
+Dvadsať riadených rozhovorov pre deti od 6 do 12 rokov (`cv-01` … `cv-20`).
+Na rozdiel od ostatných typov ich **nepíšeme tu**: zdrojom je repozitár
+`evolvea_app` a do webu ich prenáša skript. Plán: `docs/REDESIGN.md` §2.
+
+Kde čo leží:
+
+| Súbor | Obsah |
+|---|---|
+| `conversation/{sk,en}/cv-NN.json` | celý text cvičenia v jednom jazyku (typ `ConversationExercise` v `lib/conversation/types.ts`) |
+| `conversation/catalog.json` | 20 záznamov pre DB v tvare „Záznam cvičenia“ vyššie (vstup pre seed) |
+| `conversation/about.{sk,en,de}.json` | obsah obrazovky „O metóde“; `de` je ručný preklad |
+| `public/illustrations/cv/*.svg` | obrázky k cvičeniam 6, 9, 13, 15, 18, 19 (13, 18, 19 majú sk/en varianty) |
+
+Prenos a overenie:
+
+```sh
+node scripts/port-conversation-content.mjs --from ../evolvea_app   # prepíše sk/en, about.sk/en, catalog, obrázky
+node scripts/port-conversation-content.mjs --from ../evolvea_app --check   # iba porovná, nič nezapíše
+node scripts/validate-exercises.mjs                                 # 73 + 20, musí skončiť 0 errors
+node scripts/build-seed-sql.mjs                                     # supabase/seed/exercises.sql + conversation.sql
+```
+
+Texty cvičení sa **neupravujú ručne** v tomto repozitári: oprava patrí do
+`evolvea_app` a potom sa skript spustí znova. Výnimkou je `about.de.json`
+(nemecký preklad) a text o súkromí v `about.{sk,en}.json`, ktorý drží skript
+(webové znenie: údaje v EÚ, vidí ich rodič a prepojený logopéd, nikdy nie
+„údaje zostávajú v zariadení“).
+
+Pravidlá (kontroluje ich `validate-exercises.mjs`):
+
+- `slug` je `cv-NN` (bez prefixu domény), záznamy v `catalog.json` sú v poradí cvičení.
+- `domain` sa odvodzuje z oblasti: `stories → narrative`, `logic → vocabulary`,
+  `sounds → phonemic_awareness`, `feelings` a `thinking → guided`. Rodičovské
+  obrazovky vždy zoskupujú podľa oblasti (`content.area`), nie podľa domény.
+- `modality` je vždy `guided`; `difficulty` z najnižšieho veku (6 → 1, 7 – 8 → 2,
+  9+ → 3); `duration_minutes` je zaokrúhlený stred rozsahu `time` („10 – 15 min“ → 13).
+- `title`, `summary` a `parent_guide` sú po slovensky (`summary` ≤ 600 znakov,
+  `title` ≤ 200).
+- `content` je iba deskriptor, nie text:
+  `{ "type": "conversation", "slug", "area", "stimulusKind", "questionCount", "pictureCount" }`.
+  Celý text sa číta zo súboru podľa `slug` (`lib/conversation/content.ts`).
+- Každé cvičenie má 6 – 8 otázok; každá otázka má typ (`completion | recall |
+  open | wh | distancing`), text, účel a **presne 6 vzorových odpovedí, po 2 na
+  úroveň** (`strong`, `partial`, `needs`), každú s `quote`, `why` a `next`.
+- `sk` a `en` majú rovnakú štruktúru (rovnaké typy otázok aj poradie úrovní).
+- `stimulusKind`: `pictures` práve vtedy, keď cvičenie má obrázky; `parent` pre
+  cvičenia 4, 5 a 11 (pokyny a zoznamy slov iba pre rodiča); inak `read`.
+  Každý `pictures[].src` existuje v `public/` a má neprázdny `alt` v danom jazyku.
+- Úrovne odpovedí **nie sú skóre**: sedenie sa ukladá so `score_correct = null`,
+  `score_total = null` a úrovne idú len do `detail.conversation`.

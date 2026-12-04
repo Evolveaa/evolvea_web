@@ -1,0 +1,289 @@
+{
+  "slug": "cv-17",
+  "n": 17,
+  "lang": "en",
+  "area": "feelings",
+  "title": "The Honest Mistake",
+  "format": "Moral-reasoning story",
+  "ageMin": 9,
+  "ageMax": 11,
+  "time": "10–15 min",
+  "frameworks": [
+    "Metacognitive reflective questioning",
+    "Dialogic reading (CROWD/PEER)"
+  ],
+  "skills": [
+    "perspective-taking",
+    "moral reasoning",
+    "self-monitoring",
+    "consequential thinking",
+    "honesty and integrity"
+  ],
+  "materials": "None",
+  "setup": "Today we're reading a story about a tricky moment—when someone makes a mistake and has to decide what to do. Listen carefully, and then we'll talk about what you think and why.",
+  "stimulusLabel": "Story to read aloud",
+  "stimulus": "Maya was at her best friend Petra's house for the afternoon. They were playing video games in the living room when Maya jumped up to celebrate a win. Her elbow knocked Petra's mum's coffee cup off the side table. It fell onto the wooden floor and smashed into pieces. The drink spilled everywhere. Maya's heart raced. She looked at the broken cup, then at Petra, who was staring at it too. \"Oh no,\" Petra whispered. \"Mum loves that cup—it was a present from Grandma.\" Maya thought quickly. Petra's mum was upstairs in her home office. No one else had seen it happen. Maya could pick up the pieces quietly, say nothing, and leave before anyone knew. Or she could go upstairs right now, tell Petra's mum the truth, and face whatever came next. Her mouth felt dry. She looked at Petra again. \"What should we do?\" Petra asked nervously. Maya took a breath and thought about what really mattered.",
+  "questions": [
+    {
+      "type": "recall",
+      "text": "What was the accident that happened, and why did Maya's heart race?",
+      "purpose": "To recall and name the central event, grounding understanding of the situation",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "She knocked over Petra's mum's coffee cup with her elbow and it smashed on the floor, and her heart raced because it was a special cup and she was scared about what would happen.",
+          "why": "Recalls both action and emotional cause with accurate detail.",
+          "next": "Yes—and notice how Maya's body told her something important about the situation; fear is often a signal we care about something."
+        },
+        {
+          "tier": "strong",
+          "quote": "Maya broke the coffee cup by accident and it was Petra's mum's favourite cup from her grandma, and Maya got scared because it was broken.",
+          "why": "Grasps the accident, its significance, and the emotional response, though less explicit about why.",
+          "next": "Exactly; the cup mattered to Petra's mum, and Maya knew that, so she felt worried right away."
+        },
+        {
+          "tier": "partial",
+          "quote": "She knocked over a cup and it broke and she was scared because she might get in trouble.",
+          "why": "Identifies the event and a reason for fear, but doesn't mention the cup's special value or emotional weight.",
+          "next": "Right, she was worried about consequences—and also, do you remember why that cup was extra special to Petra's mum?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The cup fell down and broke and Maya didn't want to get in trouble.",
+          "why": "Captures the core event and basic motive, though minimal in detail.",
+          "next": "Yes, the cup broke; what else do you think made Maya nervous—what had Petra said about that cup?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She accidentally knocked something over and was scared.",
+          "why": "Vague about what broke and only names fear without anchoring it to consequence or value.",
+          "next": "Good start—it was a cup, and a special one; let me remind you: Petra's mum got it as a gift from her grandma."
+        },
+        {
+          "tier": "needs",
+          "quote": "Someone dropped a cup.",
+          "why": "Minimal agency or emotional awareness; doesn't specify who or connect to the situation.",
+          "next": "It was Maya who knocked it over—by accident; what do you think that felt like for her?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Maya had two choices she could make. What were they, and why do you think both ideas came into her head?",
+      "purpose": "To name the moral dilemma and begin metacognition about how we generate options when facing a choice",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "She could either tell Petra's mum the truth right away or pick up the pieces and not say anything so no one would know. Both came into her head because she was nervous and confused—one choice was honest but scary, and the other was easier but wasn't right.",
+          "why": "Identifies both options clearly and reflects on why both are tempting, showing metacognitive awareness.",
+          "next": "Brilliant—you see why both ideas made sense to Maya's brain at that moment, even though one was honest and one wasn't."
+        },
+        {
+          "tier": "strong",
+          "quote": "She could tell the truth or hide it and hope no one finds out. She thought of both because part of her was scared and part of her wanted to do the right thing.",
+          "why": "Clearly names both options and names the internal conflict driving their generation.",
+          "next": "Exactly—we often have competing voices in our heads when we mess up; what do you think the 'scared' part was afraid of?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She could pick up the pieces and say nothing or go tell Petra's mum. She thought of hiding it because she was scared.",
+          "why": "Names both options accurately but doesn't explain why both occurred to her.",
+          "next": "Good; and why do you think telling the truth was also an option she considered, even though it was scary?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She could tell or not tell. Both ideas came to her because she didn't know what to do.",
+          "why": "Correctly identifies the two-choice structure but doesn't elaborate on the motives or conflict.",
+          "next": "Right—she felt stuck; what do you think would happen if she hid it, and what would happen if she told?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She could clean it up or tell. She was thinking about what to do because the cup was broken.",
+          "why": "Identifies the action choice but misses the emotional/moral conflict underlying why both came to mind.",
+          "next": "Those are the two choices—now, which one would be scary, and which one would be easier? Why?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She could pick it up. She was thinking because she made a mistake.",
+          "why": "Only hints at one option and doesn't recognise the internal dilemma.",
+          "next": "She could pick it up without saying—that's one idea; what's the other choice she could make instead?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "If Maya hid what happened and didn't tell, what do you think would happen next—not just to the cup, but to Petra and to how Maya might feel?",
+      "purpose": "To reason through consequences beyond the immediate and consider impact on relationships and inner state",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Petra's mum would eventually find the cup pieces or notice it was gone, and she'd feel sad and confused about what happened. Petra would know the truth and might feel uncomfortable keeping the secret, and Maya would feel worried and guilty the whole time she was there and maybe after, because she'd know she did something dishonest.",
+          "why": "Traces multiple consequences: discovery, emotional impact on the friend, and self-conscience.",
+          "next": "Yes—hiding it doesn't make the broken cup disappear; it creates a hidden weight between friends."
+        },
+        {
+          "tier": "strong",
+          "quote": "Petra's mum would find out eventually and wonder why no one told her, and it might make her upset or disappointed. Maya would feel bad inside the whole time because she was lying, and Petra would be caught in the middle.",
+          "why": "Shows understanding of delayed discovery, betrayed trust, and emotional cost of deception.",
+          "next": "Exactly—lies don't stay buried, and even if they did, the person lying usually carries a lot of discomfort."
+        },
+        {
+          "tier": "partial",
+          "quote": "Petra's mum would find out and be disappointed, and Maya would feel guilty and maybe worried about what would happen when she found out.",
+          "why": "Grasps that discovery and guilt are likely, though doesn't elaborate on relational damage or Petra's position.",
+          "next": "Right; and what about Petra—what would she have to deal with if she had to keep the secret?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Petra's mum might find the pieces, and Maya would feel bad because she lied.",
+          "why": "Names the basic consequence and emotional cost, but skips the fuller picture of relationship impact.",
+          "next": "True; and how would that affect how Petra's mum felt about Maya after that?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Petra's mum would probably get angry when she found out, and Maya would be in trouble.",
+          "why": "Focuses narrowly on punishment/anger rather than emotional betrayal, guilt, or relational rupture.",
+          "next": "She might feel angry, yes—but what do you think she'd feel underneath that anger, if she found out Maya lied?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Someone would find the cup broken.",
+          "why": "Only names the eventual discovery; misses relational and emotional consequences.",
+          "next": "Yes, probably; and then what—how would Petra's mum feel, and how would Maya feel for keeping it secret?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Now imagine Maya told the truth right away. What would be hard about that choice, and what might be good about it?",
+      "purpose": "To weigh competing values and build nuance in moral reasoning by naming both costs and benefits",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The hard part is she'd have to face Petra's mum being disappointed or upset with her, and admit she messed up, which feels embarrassing. The good part is she wouldn't have to carry around guilt and worry, and Petra's mum would know she's honest and brave enough to own her mistakes, and that might actually make the mum respect her more even though she's sad about the cup.",
+          "why": "Balances immediate social discomfort against relief and trust-building, showing mature perspective-taking.",
+          "next": "You've spotted something important: sometimes doing the right thing is harder in the moment but actually builds stronger relationships."
+        },
+        {
+          "tier": "strong",
+          "quote": "It would be hard because Maya would feel scared and ashamed, and Petra's mum might be upset. But it would be good because Petra's mum would know the truth and wouldn't have to wonder or feel betrayed, and Maya could keep her friendship real and honest.",
+          "why": "Names both emotional cost and relational/integrity benefit, with clear reasoning.",
+          "next": "Right—you're seeing that honesty protects the friendship even when it's uncomfortable in the moment."
+        },
+        {
+          "tier": "partial",
+          "quote": "It would be hard because Petra's mum might be angry or upset with Maya. It would be good because everyone would know what really happened and Maya wouldn't feel guilty.",
+          "why": "Names both sides but doesn't elaborate on trust or respect aspects.",
+          "next": "Yes to both; and do you think Petra's mum would feel differently about Maya if she came forward on her own?"
+        },
+        {
+          "tier": "partial",
+          "quote": "It's hard because she's scared, and it's good because then it's not hidden anymore.",
+          "why": "Identifies fear and the relief of disclosure, but surface-level on relational or self-respect benefits.",
+          "next": "True; what else would be good about Petra's mum knowing that Maya is someone who tells the truth, even when it's hard?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The hard part is Petra's mum would be mad, and the good part is… um, no one would be mad at her for lying.",
+          "why": "Grasps the challenge but the 'benefit' is only relief from punishment, missing honesty/trust angle.",
+          "next": "That's true—but there's something else: when you tell the truth, people know they can trust you; that matters."
+        },
+        {
+          "tier": "needs",
+          "quote": "It would be hard because of getting in trouble.",
+          "why": "Only names the punishment risk; doesn't recognise any positive value to honesty.",
+          "next": "What about the feeling of knowing you did the brave and honest thing—wouldn't that feel different inside?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Put yourself in Petra's shoes for a moment. If she knew about the accident and had to keep it secret with Maya, how would that feel for her?",
+      "purpose": "To develop perspective-taking by imagining a peer's experience and recognising the shared burden of concealment",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "It would feel really uncomfortable because Petra would be stuck in the middle—she'd know the truth but have to act normal around her mum, and she'd be worried about when the truth would come out. It would put her in a bad position, like she's helping Maya lie even though lying makes her uncomfortable, and that's not fair to her.",
+          "why": "Recognises Petra's internal conflict, divided loyalty, and the ethical weight of being made complicit.",
+          "next": "You're understanding something important: secrets make friends feel split and trapped, and that's a kind of hurt."
+        },
+        {
+          "tier": "strong",
+          "quote": "She'd feel stuck and anxious because she'd know something her mum doesn't, and she'd probably feel like she's betraying her mum by keeping the secret. It might make her feel bad about herself and make it weird between her and Maya.",
+          "why": "Shows awareness of Petra's divided loyalty, guilt, and relational tension.",
+          "next": "Exactly—secrets don't protect friendship; they build distance and stress between people."
+        },
+        {
+          "tier": "partial",
+          "quote": "Petra would feel worried that her mum would find out and get angry, and she might feel bad about lying to her mum.",
+          "why": "Identifies worry and complicity-guilt, but less developed on the relational rupture or unfairness to Petra.",
+          "next": "Right; and do you think Petra might feel angry or uncomfortable that Maya put her in that position?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She'd feel scared and guilty because she's keeping a secret from her mum.",
+          "why": "Names two relevant emotions but doesn't elaborate on the unfairness to Petra or impact on friendship.",
+          "next": "Yes; now, is that fair to Petra—to make her carry that secret with you?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She'd feel bad because she has to keep the secret.",
+          "why": "Minimal elaboration; misses the relational asymmetry and depth of Petra's position.",
+          "next": "What about the fact that it's her mum—would keeping something from your own parent feel different?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She'd feel weird.",
+          "why": "Vague emotional label; no reasoning or relational understanding.",
+          "next": "Weird how? What part of keeping a secret from her own mum would make Petra uncomfortable?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "What do you think Maya should do, and why? What would make that choice the right one, even if it's the scariest one?",
+      "purpose": "To form a reasoned moral judgment, integrating honesty, consequences, relationship, and self-respect",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Maya should tell the truth because it's the honest thing to do, and even though it's scary and Petra's mum will be upset at first, Petra's mum will respect that Maya is brave enough to own her mistake. It protects Petra from having to keep a secret, it lets the mum fix or replace the cup, and most importantly, it lets Maya stay true to herself and not carry around the weight of lying. That's worth the hard moment.",
+          "why": "Integrates honesty, relational impact, self-respect, and consequences into a coherent moral choice.",
+          "next": "You've thought about everyone involved—that's real moral thinking."
+        },
+        {
+          "tier": "strong",
+          "quote": "She should tell because lying would hurt Petra and her mum more in the long run, and telling the truth now, even though it's hard, shows she's someone who does the right thing. Her mum will be sad about the cup, but she won't be sad about Maya—she'll be proud that Maya was brave and honest.",
+          "why": "Weighs short-term pain against long-term relational and character benefit.",
+          "next": "Yes—actions that seem hard often build stronger trust and respect than the easy choice would."
+        },
+        {
+          "tier": "partial",
+          "quote": "Maya should tell the truth because it's better than lying, and it makes things right again, even if Petra's mum is upset at first.",
+          "why": "Reaches the right conclusion with reasonable logic, but doesn't elaborate on the deeper relational or character benefits.",
+          "next": "Good; and what do you think happens to Maya's and Petra's friendship, and to how Petra's mum sees Maya, when she chooses honesty?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She should tell her because lying is wrong, and it's the right thing to do.",
+          "why": "Reaches the correct moral position but doesn't explain the reasoning or consequences.",
+          "next": "You're right it's the right thing; can you tell me why—what happens when she tells?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She should tell because she got caught… I mean, because hiding it doesn't help.",
+          "why": "Hints at the right choice but confuses inevitability with reason, and reasoning is incomplete.",
+          "next": "Telling isn't about getting caught—it's about what Maya chooses to do because she cares about honesty and Petra's mum; can you think about that?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She should tell or maybe hide it, I don't know.",
+          "why": "Hasn't formed a reasoned judgment; remains in indecision without engaging the moral dimensions.",
+          "next": "Let me ask: if you were Petra's mum, which would matter more to you—that the cup was broken, or that the girls were honest about it?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "When we make mistakes, we often feel scared and want to hide them. But the people we care about matter more than staying comfortable in the moment. Choosing honesty—even when it's hard and embarrassing—shows respect for them and for yourself. That's what real courage looks like, and it's what builds friendships that can survive anything.",
+  "research": "This exercise embeds dialogic reading's PEER cycle: questions prompt child speech (Q1–6), the parent evaluates against model answers (tier + evaluation), and parent_move fields operationalise the Expand move by building on the child's reasoning. Metacognitive reflective questioning is woven throughout: Q2 asks the child to name *how* alternative options came to mind; Q4 asks her to weigh costs and benefits of each; Q5 shifts perspective explicitly; Q6 integrates the foregoing into a reasoned moral judgment. The story itself is vivid, relatable, and age-appropriate, placing the child in Maya's epistemic position so that dialogue becomes genuine reasoning practice, not passive listening.",
+  "stimulusKind": "read"
+}

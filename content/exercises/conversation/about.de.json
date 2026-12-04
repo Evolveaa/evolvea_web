@@ -1,0 +1,88 @@
+{
+  "intro": "Evolvea führt Sie Schritt für Schritt durch kurze Gespräche mit Ihrem Kind im Alter von 6 bis 12 Jahren. Die Übungen beruhen auf gesicherter Forschung dazu, wie Kinder sprechen, verstehen und denken lernen.",
+  "howItWorks": [
+    {
+      "title": "Vorlesen",
+      "body": "Lesen Sie zuerst die Einleitung laut vor, dann die Geschichte, das Rätsel oder die Spielregeln. Bei Bildübungen zeigen Sie Ihrem Kind die Bilder."
+    },
+    {
+      "title": "Fragen",
+      "body": "Stellen Sie die Fragen nacheinander, eine nach der anderen. Bei jeder sehen Sie, um welche Art von Frage es sich handelt und was sie fördert."
+    },
+    {
+      "title": "Zuhören und antippen",
+      "body": "Lassen Sie Ihrem Kind Zeit. Wählen Sie dann die Beispielantwort, der seine Antwort am ehesten entspricht: stark, teilweise oder braucht Unterstützung."
+    },
+    {
+      "title": "Sagen Sie",
+      "body": "Die App schlägt Ihnen einen Satz vor, mit dem Sie anknüpfen. Nach einer starken Antwort führen Sie Ihr Kind damit ein Stück weiter, sonst geben Sie einen sanften Hinweis, ohne die Antwort zu verraten."
+    }
+  ],
+  "pillars": [
+    {
+      "title": "Dialogisches Lesen",
+      "body": "Der Elternteil wird zum Zuhörer und das Kind zum Erzähler. Die Forschung hat gezeigt: Wenn Eltern beim Vorlesen Fragen stellen und das Kind erzählen lassen, verbessert sich sein sprachlicher Ausdruck messbar. Deshalb ist jede Übung ein Gespräch: Sie stellen eine Frage, achten auf die Antwort, erweitern sie ein wenig, und Ihr Kind wiederholt sie.",
+      "refs": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "title": "Geschichtengrammatik",
+      "body": "Kinder verstehen und behalten Geschichten besser, wenn sie deren Aufbau kennen: wo die Handlung spielt, welches Problem entsteht, wie die Figuren es zu lösen versuchen und wie es ausgeht. Die Fragen folgen deshalb dieser Reihenfolge, von „Was passiert hier?“ bis „Wie wurde es gelöst, und wie haben sich alle gefühlt?“.",
+      "refs": [
+        4
+      ]
+    },
+    {
+      "title": "Zone der nächsten Entwicklung und schrittweise Unterstützung (Scaffolding)",
+      "body": "Zwischen dem, was ein Kind allein schafft, und dem, was es mit ein wenig Hilfe schafft, liegt der Bereich, in dem es am meisten lernt. Deshalb hat jede Frage mehrere Beispielantworten statt einer richtigen. Braucht Ihr Kind Unterstützung, geben Sie ihm einen kleineren Hinweis, nicht die fertige Antwort.",
+      "refs": [
+        5,
+        6
+      ]
+    },
+    {
+      "title": "Metakognition (Nachdenken über das eigene Denken)",
+      "body": "Metakognition bedeutet, über das eigene Denken nachzudenken, zum Beispiel einzuschätzen, wie sicher man sich ist. Die Forschung zeigt, dass Kinder das lernen können und dass es ihnen hilft, besser zu überlegen. Einige Übungen enden deshalb mit der Frage „Wie sicher bist du dir? Warum?“ oder mit dem Ablauf Planen, Tun, Überprüfen.",
+      "refs": [
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "title": "Phonologische Bewusstheit",
+      "body": "Die Spiele mit Wörtern und Lauten beruhen auf der Methode von D. B. Elkonin: Das Kind schiebt für jeden Laut eines Wortes einen Spielstein in ein Kästchen und „sieht“ so die Laute im Wort. M. Mikulajová hat die Methode für das Slowakische angepasst, deshalb verwenden die Spiele slowakische Beispielwörter.",
+      "refs": [
+        11,
+        12,
+        13
+      ]
+    }
+  ],
+  "principles": [
+    "Es gibt nicht die eine richtige Antwort. Die Stufen beschreiben, wie vollständig eine Antwort ist, nicht wie gut Ihr Kind ist.",
+    "„Braucht Unterstützung“ ist kein Misserfolg. Es ist eine Einladung, mit einem kleinen Hinweis zu helfen.",
+    "Lieber kürzer und öfter. Wenn Ihr Kind müde ist, hören Sie ruhig auf und kommen Sie ein anderes Mal auf die Übung zurück."
+  ],
+  "references": [
+    "Whitehurst, G. J., Falco, F. L., Lonigan, C. J., Fischel, J. E., DeBaryshe, B. D., Valdez-Menchaca, M. C., & Caulfield, M. (1988). Accelerating language development through picture book reading. Developmental Psychology, 24(4), 552–559.",
+    "Zevenbergen, A. A., & Whitehurst, G. J. (2003). Dialogic reading: A shared picture book reading intervention for preschoolers. In A. van Kleeck, S. A. Stahl, & E. B. Bauer (Eds.), On reading books to children: Parents and teachers (pp. 177–200). Lawrence Erlbaum Associates.",
+    "What Works Clearinghouse. (2007). Dialogic Reading: WWC Intervention Report. U.S. Department of Education, Institute of Education Sciences.",
+    "Stein, N. L., & Glenn, C. G. (1979). An analysis of story comprehension in elementary school children. In R. O. Freedle (Ed.), New directions in discourse processing (Vol. 2, pp. 53–120). Ablex.",
+    "Vygotsky, L. S. (1978). Mind in society: The development of higher psychological processes (M. Cole, V. John-Steiner, S. Scribner, & E. Souberman, Eds.). Harvard University Press.",
+    "Wood, D., Bruner, J. S., & Ross, G. (1976). The role of tutoring in problem solving. Journal of Child Psychology and Psychiatry, 17(2), 89–100.",
+    "van Loon, M. H., de Bruin, A. B. H., van Gog, T., van Merriënboer, J. J. G., & Dunlosky, J. (2017). Can students evaluate their understanding of cause-and-effect relations? The effects of diagram completion on monitoring accuracy. Acta Psychologica, 173, 128–136.",
+    "Roebers, C. M. (2017). Executive function and metacognition: Towards a unifying framework of cognitive self-regulation. Developmental Review, 45, 31–51.",
+    "Education Endowment Foundation. (2021). Metacognition and Self-Regulated Learning: Guidance Report (2nd ed.). London: EEF.",
+    "Flavell, J. H. (1979). Metacognition and cognitive monitoring: A new area of cognitive–developmental inquiry. American Psychologist, 34(10), 906–911.",
+    "Mikulajová, M., et al. (2012). Trénink jazykových schopností podle D. B. Eľkonina [Training of language abilities according to D. B. Elkonin: Slovak adaptation]. Bratislava: Dialóg.",
+    "Elkonin, D. B. (1973). U.S.S.R. In J. Downing (Ed.), Comparative reading: Cross-national studies of behavior and processes in reading and writing (pp. 551–579). Macmillan.",
+    "Adams, M. J., Foorman, B. R., Lundberg, I., & Beeler, T. (1998). Phonemic awareness in young children: A classroom curriculum. Baltimore: Paul H. Brookes."
+  ],
+  "privacy": "Von Ihrem Kind speichern wir nur den Vornamen, das Geburtsjahr und den Avatar. Die Daten liegen auf Servern in der Europäischen Union und sind nur für Sie und die Logopädin sichtbar, mit der Sie verbunden sind. Alle Daten Ihres Kindes können Sie jederzeit im Profil endgültig löschen. Die Stimme Ihres Kindes nehmen wir nur auf, wenn Sie dem im Profil ausdrücklich zustimmen.",
+  "disclaimer": "Evolvea unterstützt die Sprach- und Denkentwicklung zu Hause, ersetzt aber weder eine logopädische Therapie noch eine psychologische Beratung. Wenn Sie sich Sorgen um die Entwicklung Ihres Kindes machen, sprechen Sie bitte mit einer Fachperson."
+}

@@ -1,4 +1,9 @@
 import type { Database, Json } from "@/lib/database.types";
+// relative imports: `npm test` runs this file through tsx
+import type { ConversationContent } from "../conversation/types";
+import { conversationContentProblem, toConversationContent } from "../conversation/descriptor";
+
+export type { ConversationContent };
 
 /**
  * Data-driven exercise content.
@@ -358,7 +363,14 @@ export type ExerciseContent =
   | SoundHuntContent
   | SentenceBuilderContent
   | SortingContent
-  | SceneDirectionsContent;
+  | SceneDirectionsContent
+  /**
+   * Parent–child conversation (20 built-ins, `cv-NN`). Only a descriptor lives
+   * in the DB; the text is loaded by slug from the repo
+   * (lib/conversation/content.ts). Played by the conversation player, never by
+   * `ExercisePlayer`.
+   */
+  | ConversationContent;
 
 export type ExerciseContentType = ExerciseContent["type"];
 
@@ -734,6 +746,12 @@ export function parseExerciseContent(json: Json): ExerciseContent {
       return { type: "guided_steps", intro: optStr(json.intro), steps };
     }
 
+    case "conversation": {
+      const problem = conversationContentProblem(json);
+      if (problem) fail(problem);
+      return toConversationContent(json)!;
+    }
+
     default:
       fail(`unknown content type ${String(json.type)}`);
   }
@@ -800,6 +818,8 @@ export function contentItemCount(content: ExerciseContent): number {
       return content.rounds.length;
     case "guided_steps":
       return content.steps.length;
+    case "conversation":
+      return content.questionCount;
   }
 }
 
@@ -809,6 +829,7 @@ export function modalityForContent(type: ExerciseContentType): ExerciseModality 
     case "speech_items":
       return "speech";
     case "guided_steps":
+    case "conversation":
       return "guided";
     default:
       return "interactive";

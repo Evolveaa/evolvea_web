@@ -1,0 +1,311 @@
+{
+  "slug": "cv-06",
+  "n": 6,
+  "lang": "en",
+  "area": "stories",
+  "title": "The Lost Balloon",
+  "format": "Picture sequence",
+  "ageMin": 6,
+  "ageMax": 8,
+  "time": "10–15 min",
+  "frameworks": [
+    "Story grammar",
+    "Dialogic reading (CROWD/PEER)"
+  ],
+  "skills": [
+    "Narrative sequencing",
+    "Event causality",
+    "Perspective-taking",
+    "Temporal ordering",
+    "Vocabulary elaboration"
+  ],
+  "materials": "None",
+  "setup": "We're going to look at a picture story together, but there are no words—just pictures. You'll be the storyteller and tell me what happens. Look at each picture carefully, and I'll ask you questions to help you tell the whole story.",
+  "stimulusLabel": "Picture sequence (for the illustrator)",
+  "stimulus": "Panel 1: A girl of about 7 stands in a sunny park holding the string of a bright red balloon. She is smiling and looking up at it. Behind her: green grass, a few trees, and a playground with a swing in the distance. The balloon is perfectly still, tethered to her wrist. Panel 2: The girl has let go—or the string has slipped from her hand. The red balloon is now floating upward, smaller as it rises into a blue sky. The girl stands below with her arm outstretched, watching it drift away. Her mouth is open in surprise or dismay. The park scene is the same. Panel 3: The balloon drifts higher, now quite small in the sky. Below, the girl has started to run after it across the grass. A man—a stranger in a yellow shirt—has also noticed the balloon and is running toward it from the other side of the park, looking up. The sky is bright; there are clouds. Panel 4: Close action: the man in the yellow shirt is reaching high, jumping or stretching on his tiptoes, trying to catch the balloon. The girl is running closer to him. Other park visitors (blurred in background) are watching. The balloon is within reach. Panel 5: The man has caught the red balloon. He is standing, smiling, holding the string. The girl has reached him and is reaching out toward the balloon, her face showing relief and joy. The man is offering it to her. Sunshine, park setting, other people in the background clapping or waving.",
+  "questions": [
+    {
+      "type": "wh",
+      "text": "What do you see in the very first picture? Tell me about the girl and the balloon.",
+      "purpose": "Establish the initial scene and introduce story grammar (setting and character state)",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The girl is holding a red balloon and she's happy. She's standing in the park and looking up at it.",
+          "why": "Clearly identifies character, object, setting, and emotional tone with detail.",
+          "next": "Exactly! The girl is holding the balloon and she looks happy. What do you think she might do with it?"
+        },
+        {
+          "tier": "strong",
+          "quote": "A girl with a red balloon. She's in the park.",
+          "why": "Names the key elements (character, object, setting) with basic clarity.",
+          "next": "Yes, the girl and her balloon in the park—and look at her face, what do you notice?"
+        },
+        {
+          "tier": "partial",
+          "quote": "There's a girl and a balloon. It's red.",
+          "why": "Identifies the characters but provides minimal detail and lacks setting.",
+          "next": "Good, a red balloon—and where is the girl? What's around her?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The girl is playing. She's got a balloon.",
+          "why": "Captures the action and object but is vague about the context.",
+          "next": "She is playing—and what's the balloon like? Is she holding it tight?"
+        },
+        {
+          "tier": "needs",
+          "quote": "There's a balloon.",
+          "why": "Minimal response naming only the object, missing character, setting, and action.",
+          "next": "Yes, there is—and who has it? Where are they?"
+        },
+        {
+          "tier": "needs",
+          "quote": "A girl is outside with something red.",
+          "why": "Vague reference to setting and object; does not name the balloon or describe the relationship.",
+          "next": "Right, she's outside—that red thing is a balloon. What is she doing with it?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Now look at picture two. What happened to the balloon? How do you know?",
+      "purpose": "Infer change and causal chain from visual cues; develop observational reasoning",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The balloon floated away! It's way up in the sky now. The girl let go of it or the string came off and now she can't reach it.",
+          "why": "Describes the change, infers causality, and explains the consequence with elaboration.",
+          "next": "Wonderful—the string came off and away it went! How do you think the girl feels when she sees that?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The balloon is floating up into the air. The girl's hand is empty now.",
+          "why": "Clearly observes the key change and provides visual evidence.",
+          "next": "Exactly right—her hand is empty and the balloon is rising. What does her face tell you?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The balloon got away. It's going up.",
+          "why": "Correct observation of the event but lacks explanation of how or why.",
+          "next": "Good, it's going up—and why is it going up instead of down?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The balloon is in the sky now.",
+          "why": "Notes the change in location but doesn't explain the cause or infer the girl's reaction.",
+          "next": "It is—so what must have happened? Did she still have the string?"
+        },
+        {
+          "tier": "needs",
+          "quote": "It's different. The balloon is bigger.",
+          "why": "Notes a difference but misinterprets direction (balloon appears smaller as it recedes).",
+          "next": "I notice something is different. Look closely—is the balloon closer or farther away now?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The balloon moved.",
+          "why": "Minimal observation; does not indicate understanding of causality or consequence.",
+          "next": "It did move—where did it go? Look at where it is compared to picture one."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "In picture three, the girl starts running. Why do you think she's running? What is she trying to do?",
+      "purpose": "Infer motivation and goal; connect character action to prior events",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "She's running to catch the balloon because it's floating away and she wants to get it back.",
+          "why": "Clearly infers her motivation and goal with causal reasoning.",
+          "next": "Yes! She really wants that balloon back. And look—there's someone else running too. Who do you think that is?"
+        },
+        {
+          "tier": "strong",
+          "quote": "She's chasing the balloon. She's trying to catch it before it goes away.",
+          "why": "States the goal and reason with clear understanding of the narrative logic.",
+          "next": "Exactly—she's chasing it. But she's far away from it. Do you think she can reach it alone?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She's running after it because she wants it.",
+          "why": "Correct goal but stated simply without elaboration on the balloon's loss.",
+          "next": "She does want it—because what happened in the last picture?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She's running. The balloon is far.",
+          "why": "Observes the action and notes the distance but doesn't explicitly state the goal.",
+          "next": "She's running—and what does she want to do with the balloon?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She's playing a game and running fast.",
+          "why": "Misinterprets the motivation as play rather than problem-solving; misses the loss element.",
+          "next": "Hmm—is she playing, or did something go wrong in the last picture?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The girl is moving.",
+          "why": "Notes the action but shows no understanding of reason or goal.",
+          "next": "She is moving—but why? What happened to her balloon?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Picture four shows the man reaching up, trying to catch the balloon. The girl is watching. What do you think will happen next?",
+      "purpose": "Predict outcome based on story logic; connect to personal experience of helping or being helped",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The man is going to catch it! He's jumping really high and the balloon is right there. Then he can give it back to the girl and she'll be happy.",
+          "why": "Predicts a clear resolution and understands the positive consequence for both characters.",
+          "next": "I think so too! That would make her happy. Have you ever had someone help you when you lost something?"
+        },
+        {
+          "tier": "strong",
+          "quote": "He's going to catch the balloon and give it to her.",
+          "why": "Predicts the outcome and infers the intention of sharing/returning the object.",
+          "next": "He will—and then what will the girl do?"
+        },
+        {
+          "tier": "partial",
+          "quote": "He might catch it. Or it will float away more.",
+          "why": "Considers the possibility of success but doesn't commit to an answer or explain reasoning.",
+          "next": "He might—but look at how close his hand is. Do you think he'll get it?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The balloon is going to be caught.",
+          "why": "States a likely outcome passively; doesn't name the agent or consider what happens after.",
+          "next": "It will be caught—by whom? And then what?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The balloon will go really high and they won't get it.",
+          "why": "Predicts a negative outcome despite visual evidence that the balloon is within reach.",
+          "next": "It might go higher—but look at the man's hand. How far away is the balloon from him?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Something will happen with the balloon.",
+          "why": "Makes only a vague prediction; no reasoning about outcome or consequences.",
+          "next": "Something will—and will it be good or sad? Look at whether the man can reach it."
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Now we're at the last picture. Tell me what the man did, and how the girl is feeling now.",
+      "purpose": "Summarise a key action and infer emotional resolution",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The man caught the red balloon! And now the girl is really happy because he gave it back to her. She's smiling and reaching out for it.",
+          "why": "Reports the key action accurately and connects it to the girl's emotional state with evidence.",
+          "next": "She is happy! And the man helped her. Why do you think he did that?"
+        },
+        {
+          "tier": "strong",
+          "quote": "He caught the balloon and is giving it to the girl. She looks glad.",
+          "why": "Accurately reports the resolution and girl's emotional state concisely.",
+          "next": "Yes, she looks glad. And do you know what makes her glad?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The man got the balloon. The girl is happy now.",
+          "why": "Identifies the action and the emotion but lacks detail or explicit connection between them.",
+          "next": "She is happy—and why is she happy?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The balloon is caught. The girl is smiling.",
+          "why": "Notes both the action and the result but doesn't explicitly say who did it or why.",
+          "next": "Who caught it? And why is the girl smiling now?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The balloon is in the park and everyone is playing.",
+          "why": "Misses the reunion outcome; interprets the scene as ordinary play rather than rescue and reunion.",
+          "next": "What if the balloon had stayed lost? Would the girl be smiling?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The balloon is there and the girl is there.",
+          "why": "States facts about presence but shows no causal understanding of emotion or action.",
+          "next": "They are both there—and look at the girl's face and the man's hand. What is he doing with the balloon?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "From the beginning to the end, tell me the whole story. What was the problem, and how did it get fixed?",
+      "purpose": "Consolidate narrative arc; synthesise story grammar (setting → problem → resolution)",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The girl had a red balloon in the park and she was happy. But then it floated away and she couldn't catch it. She ran to get it but it was too high. A kind man ran and jumped and caught it, and then he gave it back to the girl, and she was happy again.",
+          "why": "Articulates the complete story arc with clear problem, attempts, and resolution; shows emotional understanding.",
+          "next": "That's the whole story perfectly! What do you think made the man want to help her?"
+        },
+        {
+          "tier": "strong",
+          "quote": "A girl's balloon floated away in the park. She tried to catch it but couldn't. A man caught it for her and gave it back. The end.",
+          "why": "Summarises the key events (loss, attempt, rescue) in clear sequence.",
+          "next": "Yes! And how did the girl feel at the start and at the end?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The girl lost the balloon. Then the man caught it and gave it to her.",
+          "why": "States the problem and resolution but omits the girl's attempts and emotional bookends.",
+          "next": "Right—and what did the girl do before the man caught it?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The balloon went up and the girl was sad. Then someone caught it.",
+          "why": "Captures the emotional arc and rescue but lacks detail about causality and the girl's actions.",
+          "next": "She was sad—and then what happened to make her happy?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The girl and the man and the balloon are in the park and they're all happy.",
+          "why": "Notes the final state but ignores the sequence and the problem that created the story.",
+          "next": "They are happy at the end—but what happened before that made it a story?"
+        },
+        {
+          "tier": "needs",
+          "quote": "There's a red balloon and a girl and a man.",
+          "why": "Lists characters and objects but shows no understanding of narrative sequence or causality.",
+          "next": "There are—and what happened with the balloon? Did the girl keep it the whole time?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "What a beautiful story! You told me the whole thing from start to finish. The girl had a problem—her balloon floated away—but a kind stranger saw it and helped her. And that's what makes people happy: when someone helps you and gives you back something you lost. Have you ever helped someone, or has someone helped you like the man helped the girl?",
+  "research": "This exercise operationalises story grammar by guiding the child through setting (Q1), rising action and causality (Q2–Q4), and resolution (Q5–Q6), mirroring the classic narrative arc. Each question follows the dialogic PEER cycle: the parent Prompts with explicit, open-ended questions that invite elaboration, Evaluates the child's answer by affirming what is sound and noting what is missing, Expands by modelling richer language or asking follow-up scaffolds, and Repeats the child's best phrasing back to reinforce it. The progression from concrete observation (Wh-) through inference (Open-ended) to synthesis (final Open-ended) builds metacognitive awareness of how stories work.",
+  "stimulusKind": "pictures",
+  "pictures": [
+    {
+      "src": "/illustrations/cv/ex06-1.svg",
+      "alt": "A girl stands in a park, smiling and holding the string of a red balloon."
+    },
+    {
+      "src": "/illustrations/cv/ex06-2.svg",
+      "alt": "The balloon floats up into the sky; the surprised girl stretches out her empty hand."
+    },
+    {
+      "src": "/illustrations/cv/ex06-3.svg",
+      "alt": "The girl runs after the balloon, and a man in a yellow shirt runs from the other side of the park."
+    },
+    {
+      "src": "/illustrations/cv/ex06-4.svg",
+      "alt": "The man in the yellow shirt jumps and reaches for the balloon while the girl runs towards him."
+    },
+    {
+      "src": "/illustrations/cv/ex06-5.svg",
+      "alt": "The man holds the caught balloon and hands it to the happy girl; people in the background clap and wave."
+    }
+  ]
+}

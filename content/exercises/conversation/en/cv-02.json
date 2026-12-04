@@ -1,0 +1,288 @@
+{
+  "slug": "cv-02",
+  "n": 2,
+  "lang": "en",
+  "area": "logic",
+  "title": "The Case of the Missing Cookies",
+  "format": "Logic puzzle (whodunit)",
+  "ageMin": 8,
+  "ageMax": 10,
+  "time": "15–20 min",
+  "frameworks": [
+    "Metacognitive reflective questioning",
+    "Dialogic reading (CROWD/PEER)"
+  ],
+  "skills": [
+    "Evidence-based reasoning",
+    "Elimination logic",
+    "Certainty judgment",
+    "Explanation of reasoning process"
+  ],
+  "materials": "Nothing needed: the clues and the suspects are on screen. Optional: small props (cookie crumbs, a paper paw print, a note card).",
+  "setup": "Tell your child: \"We have a mystery to solve together. Someone took the cookies from the kitchen counter, and we have clues. Let's look at the evidence and work out who did it.\"",
+  "stimulusLabel": "The puzzle",
+  "stimulus": "The Mystery: Who Took the Cookies?\n\nThis morning, Mum baked twelve chocolate-chip cookies and left them on the kitchen counter. By lunchtime, the plate was empty. Three family members were home: Dad, your sister Maya, and the family dog Barney.\n\nThe Clues:\n1. Crumbs and chocolate smudges are on the kitchen table.\n2. A small muddy paw print is on the white kitchen chair.\n3. A note next to the empty plate says: \"Sorry, I was hungry.\"\n4. Dad was in the garden the whole time—Mum saw him there.\n5. Maya has chocolate on her hands, and she says she made a snack.\n6. Barney's paws are muddy from playing outside just before lunch.\n\nThe Suspects:\n- Dad: Outside in the garden (Mum's witness).\n- Maya: Inside the house; chocolate on her hands.\n- Barney: Inside the house; muddy paws.",
+  "questions": [
+    {
+      "type": "wh",
+      "text": "Looking at the clues, what evidence tells us that someone—or someone's paw—was at the table?",
+      "purpose": "To identify concrete evidence and begin logical reasoning",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The muddy paw print on the chair and the crumbs on the table—that shows whoever ate the cookies was sitting there and made a mess.",
+          "why": "The child links multiple clues to infer location and behaviour, showing logical connection.",
+          "next": "Exactly—the evidence tells us where the cookie-eating happened."
+        },
+        {
+          "tier": "strong",
+          "quote": "The crumbs on the table show that the cookies were eaten there, and there's muddy paws.",
+          "why": "The child identifies two pieces of evidence and connects them to the same event, though slightly less elaborated.",
+          "next": "Good—you spotted both the crumbs and the paw print."
+        },
+        {
+          "tier": "partial",
+          "quote": "There's a paw print and crumbs.",
+          "why": "The child lists the clues but doesn't yet explain why they matter together.",
+          "next": "Yes—and what do those marks tell us about where the eating happened?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The muddy paw.",
+          "why": "The child identifies one clue but overlooks the crumbs as part of the evidence picture.",
+          "next": "Right, the paw print is a clue—and there's another mark on the table too. What is it?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Barney's paws are muddy.",
+          "why": "The child names a suspect's feature rather than examining the evidence at the scene.",
+          "next": "Barney's paws are muddy—now look at the clues: what muddy mark did we find in the kitchen?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I dunno—someone ate them?",
+          "why": "The child makes a reasonable general inference but hasn't engaged with the specific evidence.",
+          "next": "That's right—someone did eat them. Let's look at what they left behind. Do you see crumbs or paw prints?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Can Dad have taken the cookies? What does Mum's clue tell us?",
+      "purpose": "To apply an alibi as a reason to eliminate a suspect",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "No, because Mum saw Dad in the garden the whole time. He couldn't have been in the kitchen eating cookies if he was outside.",
+          "why": "The child uses the alibi logically to rule out the suspect with clear causal reasoning.",
+          "next": "Perfect—Mum's witness means Dad couldn't have been at the table with the crumbs."
+        },
+        {
+          "tier": "strong",
+          "quote": "No, Dad was in the garden, so he didn't take them.",
+          "why": "The child correctly eliminates Dad and gives his location as the reason, though slightly briefer.",
+          "next": "Yes—that's solid evidence that it wasn't Dad."
+        },
+        {
+          "tier": "partial",
+          "quote": "No, because he was outside.",
+          "why": "The child makes the correct inference but doesn't explain why being outside rules him out.",
+          "next": "Good—he was outside. So could he have been at the table eating cookies at the same time?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Mum saw him in the garden.",
+          "why": "The child names the clue but doesn't yet draw the logical conclusion that it eliminates Dad.",
+          "next": "Right, Mum saw him there—so what does that tell us about whether Dad could've eaten the cookies?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Maybe he did when Mum wasn't looking?",
+          "why": "The child hasn't fully integrated the 'whole time' aspect of Mum's observation; the alibi isn't yet airtight to them.",
+          "next": "Let me reread it: Mum saw him there *the whole time*—so there was no moment when he could sneak to the kitchen, was there?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I think maybe Dad did it.",
+          "why": "The child hasn't yet applied the alibi as a filtering tool for suspects.",
+          "next": "Let's check: if Mum watched Dad in the garden all morning, where was he? Could he be in the kitchen at the same time?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Now think about Maya and Barney. What do we know they each have that connects them to the clues?",
+      "purpose": "To match suspects' characteristics to evidence at the scene",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Maya has chocolate on her hands, which matches the chocolate smudges on the table. And Barney has muddy paws, which could have made the paw print on the chair.",
+          "why": "The child maps each suspect to the evidence that could have come from them, showing clear association logic.",
+          "next": "Excellent—you've connected each person and clue. So both could've left evidence at the scene."
+        },
+        {
+          "tier": "strong",
+          "quote": "Maya's got chocolate on her hands and Barney's muddy paws match the prints.",
+          "why": "The child correctly links both suspects to relevant clues, though expressed more concisely.",
+          "next": "Right—both of them have something that could match the clues."
+        },
+        {
+          "tier": "partial",
+          "quote": "Maya has chocolate and Barney has muddy paws.",
+          "why": "The child lists the suspects' features but doesn't yet explicitly connect them to the table evidence.",
+          "next": "Good—so what on the table could their hands or paws have left?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Barney's paws are muddy.",
+          "why": "The child identifies one suspect's relevant feature but doesn't mention Maya or compare the evidence.",
+          "next": "Yes, Barney's muddy—what about Maya? What's on her hands?"
+        },
+        {
+          "tier": "needs",
+          "quote": "They both could have done it?",
+          "why": "The child recognises both as suspects but hasn't articulated what specific evidence connects each to the scene.",
+          "next": "Maybe—let's check: what marks did we find at the table? And who could make those marks?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I dunno. Barney ate them?",
+          "why": "The child offers a guess rather than working through the link between suspect features and scene evidence.",
+          "next": "Let's think: Barney has muddy paws—could muddy paws make the paw print we found? And what about the chocolate smudges?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Here's something tricky: both Maya and Barney have chocolate on them or nearby. Does that mean both took the cookies? What else do we need to look at?",
+      "purpose": "To reason that one clue alone isn't enough; to synthesize multiple lines of evidence",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "No, not necessarily. Maya has chocolate on her hands from making a snack—she said so. But the note says whoever took the cookies left it. Did Maya write that note? And Barney couldn't write a note—dogs can't write.",
+          "why": "The child uses multiple clues (Maya's explanation, the note, and biological impossibility) to distinguish the suspects.",
+          "next": "Brilliant—the note is a human thing, and Maya's chocolate might be from her own snack, not the cookies."
+        },
+        {
+          "tier": "strong",
+          "quote": "The note says 'sorry, I was hungry.' Barney can't write, so it had to be someone who can use a pen. Maya could write it, but Barney couldn't.",
+          "why": "The child uses the note as a decisive clue and applies logical reasoning about capability, though could expand on Maya's snack explanation.",
+          "next": "Perfect—the note narrows it down because only humans write."
+        },
+        {
+          "tier": "partial",
+          "quote": "We need to look at the note because it says 'sorry I was hungry.'",
+          "why": "The child identifies the note as important but hasn't yet explained why it rules out Barney or confirms someone else.",
+          "next": "Good spot—the note is a big clue. Now, who could have written it?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Maybe both did it together?",
+          "why": "The child acknowledges the ambiguity but hasn't yet used the note or Maya's explanation to resolve it.",
+          "next": "Interesting thought—but let's look at the note again. Who could actually write words on a piece of paper?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Barney did it because he has muddy paws.",
+          "why": "The child focuses on one clue (muddy paws) and overlooks the written note, which contradicts a dog being the culprit.",
+          "next": "Barney's paws are muddy, yes—but there's a note that says 'sorry, I was hungry.' Can Barney write?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The chocolate means they both took some?",
+          "why": "The child hasn't yet considered that chocolate on hands could come from a snack, not just the cookies.",
+          "next": "Maya has chocolate from her own snack. But let's look at the clue no one but a person could leave—the note with writing. Who wrote that?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Put all the clues together: the note, the paw print, the crumbs, and what we know about Maya and Barney. Who do you think took the cookies, and why?",
+      "purpose": "To synthesize all evidence into a reasoned conclusion",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I think Maya took the cookies because the note says 'sorry I was hungry' and only a person can write that. Barney has muddy paws, but he couldn't write a note. Maya had chocolate on her hands, which could've come from the cookies.",
+          "why": "The child integrates the written note, human capability, and evidence of contact, building a coherent case.",
+          "next": "Excellent reasoning—you've woven all the clues together into a clear story."
+        },
+        {
+          "tier": "strong",
+          "quote": "It was Maya because she wrote the note. Dogs can't write, so even though Barney has muddy paws, he couldn't have left the note.",
+          "why": "The child uses the note as the deciding clue and correctly applies the logic that Barney is ruled out.",
+          "next": "Strong logic—the note is the key clue that points to Maya."
+        },
+        {
+          "tier": "partial",
+          "quote": "Maya did it because she has chocolate and left a note.",
+          "why": "The child identifies the culprit and names two pieces of evidence, but doesn't explain why Barney is ruled out.",
+          "next": "Good—you've picked Maya. Now why couldn't Barney have written that note?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I think it was Maya.",
+          "why": "The child arrives at the correct answer but hasn't explained the reasoning.",
+          "next": "You think Maya—tell me why. What clue makes you sure it wasn't Barney?"
+        },
+        {
+          "tier": "needs",
+          "quote": "It was Barney because his paws are muddy and he left a paw print.",
+          "why": "The child has identified real evidence but missed the decisive clue: dogs cannot write the note.",
+          "next": "Barney did leave a muddy paw—good observation. But here's the puzzle: Barney can't write. Could he have written that note?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I think both did it.",
+          "why": "The child hasn't yet used the note and human-writing clue to rule out Barney and settle on a single culprit.",
+          "next": "Maybe they both ate some—but who actually took the plate and left that note? Who can write?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Now, how sure are you that Maya took the cookies? Not sure, pretty sure, or very sure? Why do you feel that way?",
+      "purpose": "To develop metacognitive certainty judgment and self-awareness about reasoning strength",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Very sure, because the note is the biggest clue—it has writing on it, and only a person can write. Barney couldn't do that, so it must be Maya.",
+          "why": "The child explicitly rates their certainty and gives a strong logical reason tied to the decisive clue.",
+          "next": "That's good thinking—you've found the clue that clinches it."
+        },
+        {
+          "tier": "strong",
+          "quote": "Pretty sure, because she has chocolate on her hands and someone wrote a note. Dogs don't write notes.",
+          "why": "The child expresses a reasonable certainty level and justifies it with relevant clues, though slightly less emphatic.",
+          "next": "A solid case—you're right that the note points to a person, not a pet."
+        },
+        {
+          "tier": "partial",
+          "quote": "Pretty sure because of the note.",
+          "why": "The child expresses a confidence level and names the key clue but doesn't explain why the note matters.",
+          "next": "The note is important—what is it about the note that tells you it was Maya and not Barney?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Not sure. Maybe Barney? I don't know.",
+          "why": "The child expresses uncertainty but hasn't yet consolidated the evidence to feel confident.",
+          "next": "Let's go back: can Barney hold a pen and write 'sorry, I was hungry'? Can Maya?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Very sure because Barney ate the cookies.",
+          "why": "The child expresses high certainty but has reached the wrong conclusion; the reasoning is not sound.",
+          "next": "You're confident—but let me ask: could Barney have written that note with words on it?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't think we can know for sure.",
+          "why": "The child expresses uncertainty but hasn't engaged enough with the evidence to see the note as conclusive.",
+          "next": "It feels unsure, doesn't it? But we do have one clue nobody else could leave. Who can write—a dog or a person?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "You've done real detective work today. You took separate clues—a muddy print, crumbs, a note—and figured out that they all pointed to one answer: Maya. You noticed that some evidence (like the note) is the strongest because only a person could leave it. That's how real investigators think. Next time you see a puzzle, you can use the same steps: gather the clues, think about what each person could or couldn't do, and build your case piece by piece.",
+  "research": "This exercise embeds dialogic reading (CROWD) across six questions that move from evidence recall (Wh-) through open reasoning to final reflection. Each question supplies a model 'parent_move' that enacts the Expand phase of PEER: naming the reasoning step, highlighting the logic, or scaffolding the child back into the Zone of Proximal Development. Metacognitive reflection (Question 6) explicitly asks the child to judge certainty and articulate *why* a clue is strong, teaching self-awareness of reasoning quality—core to metacognitive development in 8–10 year-olds.",
+  "stimulusKind": "read"
+}

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+<rect width="800" height="600" fill="#f4f2ec"/>
+<!-- paper with worn edges -->
+<path d="M38 46 L120 38 L205 44 L300 36 L318 44 L332 36 L470 42 L600 36 L700 44 L764 40 L770 130 L762 220 L767 312 L764 430 L770 520 L762 566 L660 572 L560 564 L452 572 L440 562 L426 572 L300 566 L180 572 L90 564 L36 570 L30 470 L38 380 L30 300 L36 190 L30 110 Z" fill="#c9c2b4" opacity="0.45" transform="translate(5 7)"/>
+<path id="p" d="M38 46 L120 38 L205 44 L300 36 L318 44 L332 36 L470 42 L600 36 L700 44 L764 40 L770 130 L762 220 L767 312 L764 430 L770 520 L762 566 L660 572 L560 564 L452 572 L440 562 L426 572 L300 566 L180 572 L90 564 L36 570 L30 470 L38 380 L30 300 L36 190 L30 110 Z" fill="#fbfaf6"/>
+<!-- fold creases -->
+<rect x="398" y="40" width="3" height="528" fill="#c9c2b4" opacity="0.28"/>
+<rect x="34" y="303" width="732" height="3" fill="#c9c2b4" opacity="0.28"/>
+<!-- sea -->
+<path d="M70 300 C60 170 170 96 330 92 C470 80 640 100 716 190 C760 250 752 420 716 480 C670 548 520 552 400 548 C260 552 120 540 84 460 C68 420 72 350 70 300 Z" fill="#8cc0ea" opacity="0.42"/>
+<!-- island: sand -->
+<path d="M104 310 C96 200 190 132 330 128 C450 116 590 130 640 200 C672 250 676 330 690 400 C700 470 660 520 560 522 C460 528 330 526 230 522 C150 520 108 470 104 400 Z" fill="#e3b35b" opacity="0.5"/>
+<!-- island: green interior -->
+<path d="M124 300 C120 212 200 152 330 148 C440 138 570 150 612 210 C640 256 640 330 628 372 C600 420 500 432 400 430 C300 434 250 420 200 392 C150 372 126 350 124 300 Z" fill="#8fb59a" opacity="0.75"/>
+<!-- shallow water by wreck -->
+<path d="M664 262 C690 238 742 244 752 290 C760 330 748 372 716 384 C688 392 660 372 656 338 C652 306 650 280 664 262 Z" fill="#fbfaf6"/>
+<path d="M664 262 C690 238 742 244 752 290 C760 330 748 372 716 384 C688 392 660 372 656 338 C652 306 650 280 664 262 Z" fill="#8cc0ea" opacity="0.42"/>
+
+<!-- dotted route -->
+<path d="M168 462 C230 440 268 400 276 340 C282 300 300 318 340 328 C400 344 452 340 474 300 C492 262 480 214 504 186 C540 150 628 170 646 226 C662 280 640 330 640 380 C640 420 646 440 650 462" fill="none" stroke="#161f33" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 15"/>
+
+<!-- crocodile pond -->
+<ellipse cx="186" cy="282" rx="72" ry="48" fill="#5b9fd6"/>
+<ellipse cx="186" cy="282" rx="72" ry="48" fill="#8cc0ea" opacity="0.35"/>
+<g fill="#5e8f6e">
+<rect x="150" y="272" width="72" height="20" rx="10"/>
+<path d="M222 276 L248 282 L222 290 Z"/>
+<rect x="124" y="275" width="36" height="14" rx="7"/>
+<circle cx="158" cy="272" r="6.5"/>
+<path d="M172 274 l5 -8 l5 8 z M186 274 l5 -8 l5 8 z M200 274 l5 -8 l5 8 z"/>
+</g>
+<circle cx="158" cy="271" r="2.2" fill="#161f33"/>
+<circle cx="129" cy="280" r="1.5" fill="#161f33"/>
+<path d="M132 286 l3 4 l3 -4 z M141 286 l3 4 l3 -4 z" fill="#fbfaf6"/>
+
+<!-- volcano -->
+<ellipse cx="380" cy="300" rx="92" ry="9" fill="#161f33" opacity="0.1"/>
+<path d="M290 300 L352 178 Q380 164 408 178 L470 300 Z" fill="#d9825b"/>
+<path d="M352 178 Q380 164 408 178 L416 196 Q404 210 394 198 Q384 216 372 200 Q360 212 344 194 Z" fill="#e3b35b"/>
+<circle cx="386" cy="146" r="14" fill="#c9c2b4"/>
+<circle cx="404" cy="124" r="18" fill="#c9c2b4"/>
+<circle cx="428" cy="100" r="13" fill="#c9c2b4" opacity="0.8"/>
+
+<!-- skull rock -->
+<ellipse cx="566" cy="319" rx="66" ry="7" fill="#161f33" opacity="0.1"/>
+<path d="M506 318 C510 302 526 296 540 300 L592 300 C606 296 622 302 626 318 Z" fill="#a39e93"/>
+<path d="M506 318 C510 302 526 296 540 300 L592 300 C606 296 622 302 626 318 Z" fill="#161f33" opacity="0.12"/>
+<path d="M522 276 C522 240 544 222 566 222 C588 222 610 240 610 276 C610 290 602 296 596 300 L596 318 L536 318 L536 300 C530 296 522 290 522 276 Z" fill="#a39e93"/>
+<ellipse cx="549" cy="272" rx="10.5" ry="12" fill="#161f33" opacity="0.6"/>
+<ellipse cx="583" cy="272" rx="10.5" ry="12" fill="#161f33" opacity="0.6"/>
+<path d="M566 284 l6 11 h-12 z" fill="#161f33" opacity="0.6"/>
+<rect x="551" y="304" width="4" height="14" fill="#161f33" opacity="0.45"/>
+<rect x="564" y="304" width="4" height="14" fill="#161f33" opacity="0.45"/>
+<rect x="577" y="304" width="4" height="14" fill="#161f33" opacity="0.45"/>
+
+<!-- shipwreck (tilted, broken mast, hole in hull) -->
+<g transform="rotate(-22 704 316)">
+<rect x="700" y="256" width="7" height="52" fill="#a39e93"/>
+<path d="M707 260 L742 288 L728 290 L722 298 L707 298 Z" fill="#fbfaf6"/>
+<path d="M656 306 H752 L738 342 H672 Z" fill="#d9825b"/>
+<path d="M656 306 H752 L749 314 H659 Z" fill="#161f33" opacity="0.18"/>
+<path d="M690 322 l8 -3 l5 4 l9 -2 l-3 9 l-12 2 z" fill="#161f33" opacity="0.6"/>
+</g>
+<path d="M654 352 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 v10 q-9 8 -18 0 t-18 0 t-18 0 t-18 0 t-18 0 z" fill="#5b9fd6"/>
+
+<!-- palm (start) with X -->
+<ellipse cx="140" cy="470" rx="34" ry="6" fill="#161f33" opacity="0.1"/>
+<path d="M134 470 C136 440 140 420 148 398 L156 400 C150 424 146 444 146 470 Z" fill="#d9825b"/>
+<g fill="#5e8f6e">
+<path d="M152 398 C130 380 108 384 96 398 C116 392 134 396 152 404 Z"/>
+<path d="M152 398 C170 378 194 380 208 394 C188 390 170 394 152 404 Z"/>
+<path d="M152 400 C140 376 144 360 156 350 C154 368 158 384 158 400 Z"/>
+<path d="M150 400 C126 398 112 412 108 428 C122 414 136 408 152 406 Z"/>
+<path d="M154 400 C178 398 192 412 196 428 C182 414 168 408 152 406 Z"/>
+</g>
+<path d="M170 450 L194 474 M194 450 L170 474" stroke="#d0574b" stroke-width="7" stroke-linecap="round" fill="none"/>
+
+<!-- treasure chest, half buried -->
+<ellipse cx="652" cy="498" rx="46" ry="9" fill="#e3b35b"/>
+<rect x="626" y="466" width="52" height="30" fill="#d9825b"/>
+<path d="M626 468 C626 450 678 450 678 468 Z" fill="#e3b35b"/>
+<rect x="626" y="466" width="52" height="5" fill="#161f33" opacity="0.25"/>
+<rect x="647" y="462" width="10" height="13" rx="2" fill="#161f33"/>
+<path d="M610 500 C622 486 640 492 652 496 C666 490 684 486 696 500 C680 508 624 508 610 500 Z" fill="#e3b35b"/>
+
+<!-- compass rose -->
+<g transform="translate(118 122)">
+<circle r="34" fill="#f4f2ec"/>
+<path d="M0 -30 L7 0 L0 30 L-7 0 Z" fill="#c9c2b4"/>
+<path d="M-30 0 L0 -7 L30 0 L0 7 Z" fill="#c9c2b4"/>
+<path d="M0 -30 L7 0 L-7 0 Z" fill="#d0574b"/>
+<circle r="3.5" fill="#161f33"/>
+</g>
+<text x="118" y="80" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#161f33" stroke="#fbfaf6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">S</text><text x="118" y="181" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#161f33" stroke="#fbfaf6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">J</text><text x="166" y="129" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#161f33" stroke="#fbfaf6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">V</text><text x="70" y="129" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#161f33" stroke="#fbfaf6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Z</text>
+
+<!-- labels -->
+<text x="140" y="502" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#d0574b" stroke="#fbfaf6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Štart</text>
+<text x="140" y="524" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#161f33" stroke="#fbfaf6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Palma</text>
+<text x="190" y="236" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#161f33" stroke="#fbfaf6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Krokodílie jazierko</text>
+<text x="282" y="206" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#161f33" stroke="#fbfaf6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Sopka</text>
+<text x="566" y="342" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#161f33" stroke="#fbfaf6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Lebková skala</text>
+<text x="704" y="398" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#161f33" stroke="#fbfaf6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Vrak lode</text>
+<text x="400" y="496" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#161f33" stroke="#fbfaf6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Pláž</text>
+<text x="652" y="534" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#161f33" stroke="#fbfaf6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Poklad</text>
+</svg>

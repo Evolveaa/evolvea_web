@@ -1,0 +1,401 @@
+{
+  "slug": "cv-18",
+  "n": 18,
+  "lang": "sk",
+  "area": "sounds",
+  "title": "Stavitelia slov",
+  "format": "Slovná hra",
+  "ageMin": 7,
+  "ageMax": 9,
+  "time": "8–12 min",
+  "frameworks": [
+    "Fonematické uvedomovanie (Eľkonin – Mikulajová)",
+    "Gramatika príbehu"
+  ],
+  "skills": [
+    "Delenie slov na slabiky a ich spájanie",
+    "Morfologické uvedomovanie (zložené slová)",
+    "Práca s hláskami a slabikami",
+    "Rozširovanie slovnej zásoby",
+    "Štruktúra príbehu (chápanie, čo bolo predtým a čo potom)"
+  ],
+  "materials": "Obrázkové kartičky alebo vytlačené kartičky so slovami: voda, pád, zem, guľa, zver, lekár, hora, lezec, spolu, žiak, čierny, biely. Voliteľne farebné žetóny alebo kamienky na označenie slabík.",
+  "setup": "Dnes budeme stavitelia slov! Zoberieme dve malé slová a spojíme ich do úplne nového slova. Najprv ti ukážem, ako na to, a potom budeš staviteľom ty.",
+  "stimulusLabel": "Obrázkový príbeh",
+  "stimulus": "Obrázok 1: Voda padá z vysokej skaly do jazierka. Dole sú oddelene nápisy VODA a PÁD. Obrázok 2: Šípka smerujúca doprava, ktorá ukazuje, ako sa dve slová posúvajú k sebe. Obrázok 3: Usmiata postavička drží tabuľku s nápisom VODOPÁD. Bublina: „Jedno slovo! Z dvoch slov je jedno!“ Obrázok 4: Modrozelená planéta Zem v tmavom vesmíre. Dole sú oddelene nápisy ZEM a GUĽA. Obrázok 5: Šípka, ktorá ukazuje, ako sa slová spájajú. Obrázok 6: Hotové slovo ZEMEGUĽA a tá istá usmiata postavička na ňu ukazuje a hovorí: „Pozri, čo sme vyrobili!“",
+  "questions": [
+    {
+      "type": "completion",
+      "text": "Pozri sa na prvý obrázok. Vidím slovo VODA a slovo PÁD. Keď ich spojím dokopy, aké nové slovo dostanem?",
+      "purpose": "Rozpoznať zložené slovo spojením dvoch slov (fonologické skladanie). Pri spájaní sa koncové a prvého slova mení na spojovaciu hlásku o: voda + pád = vodopád",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Vodopád!",
+          "why": "Dieťa hneď a s istotou povie správne zložené slovo.",
+          "next": "Skvelé! Zo slov VODA a PÁD vzniklo slovo VODOPÁD. Povedz ho so mnou ešte raz pomaly: vodo-pád. Počuješ v ňom dve časti?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Vodopád. To je… ehm… tá voda, čo padá zo skaly.",
+          "why": "Dieťa povie správne zložené slovo a opisom ukáže, že rozumie jeho významu.",
+          "next": "Áno! VODA a PÁD spolu dávajú VODOPÁD. Teraz to spomalíme: VODO-PÁD. Zatlieskaš vždy, keď poviem jednu časť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Ehm… vodo… vodopád?",
+          "why": "Dieťa váha, ale nakoniec príde na správne slovo; skladanie hlások ešte nie je isté.",
+          "next": "Presne tak, vodopád. Pomôžem ti počuť dve časti: VODO (tlesk), PÁD (tlesk). Obe slová sú schované vo veľkom slove."
+        },
+        {
+          "tier": "partial",
+          "quote": "To je tá voda… voda-niečo?",
+          "why": "Dieťa chápe, že ide o zloženie dvoch slov, ale celé slovo si nevie vybaviť ani poskladať.",
+          "next": "Dobre rozmýšľaš, voda tam naozaj je. To slovo je VODOPÁD. Povedzme ho po častiach: VODO (pauza) PÁD. A teraz rýchlo: vodopád!"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem… možno vodník?",
+          "why": "Dieťa povie slovo, ktoré sa začína rovnako, no nie je správne; spájanie dvoch slov mu ešte nejde.",
+          "next": "Chápem, prečo si to myslíš, obe slová sa začínajú na VOD! Ale tu máme VODA a PÁD. Povedz so mnou: vo-do-pád. Čo si pod tým slovom predstavuješ?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Hm… pád?",
+          "why": "Dieťa zopakuje len jednu časť slova a nevšimne si, že sa majú spojiť dve slová; môže ísť o slabšiu pozornosť alebo fonologické spracovanie.",
+          "next": "PÁD je jedna časť. Je tam ešte jedno slovo: VODA. Spolu dávajú VODOPÁD. Ukážem ti to: ja poviem VODO, ty povieš PÁD a potom to povieme rýchlo spolu."
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Teraz sa pozri na druhý obrázok. Vidíš slová ZEM a GUĽA. Keď tieto dve slová spojím, aké zložené slovo vznikne?",
+      "purpose": "Použiť stratégiu spájania na nové zložené slovo a upevniť fonologickú tvorbu slova. Pri spájaní sa medzi slová vkladá spojovacia hláska e: zem + guľa = zemeguľa",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Zemeguľa! To je naša Zem, na ktorej bývame.",
+          "why": "Dieťa správne slová spojí a ukáže, že rozumie, čo slovo znamená.",
+          "next": "Výborne! ZEM a GUĽA spolu tvoria slovo ZEMEGUĽA. A máš pravdu, bývame na nej všetci. Vieš to slovo povedať v dvoch pomalých kúskoch?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Zemeguľa.",
+          "why": "Dieťa vysloví správne zložené slovo bez váhania.",
+          "next": "Áno! Vyrobili sme ZEMEGUĽU. Počúvaj: ZEME (ukážte prstom), GUĽA (ukážte prstom). Dve slová schované v jednom veľkom."
+        },
+        {
+          "tier": "partial",
+          "quote": "Ehm… zemeguľa, myslím?",
+          "why": "Dieťa príde na správne slovo, ale s neistotou.",
+          "next": "Správne, zemeguľa. Zastavme sa a počúvajme obe časti: ZEME-GUĽA. Vieš dvakrát zatlieskať, raz za každú časť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Ten… glóbus? Je to… guľa?",
+          "why": "Dieťa vie, o čo ide, ale celé zložené slovo nedokáže poskladať ani vysloviť.",
+          "next": "Vieš, čo to je, a to je super! Volá sa to ZEMEGUĽA. ZEME (ukážte na Zem) a GUĽA (obkreslite prstom okrúhly tvar). Zeme-guľa. Povedz to so mnou pomaly."
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Zem… zem niečo?",
+          "why": "Dieťa nájde jednu časť, ale druhé slovo si nevie vybaviť ani ich spojiť.",
+          "next": "ZEM už máš. Druhé slovo je GUĽA, taká okrúhla vec. Spojme ich: ZEME (pomaly), GUĽA (pomaly). A teraz rýchlo: zemeguľa."
+        },
+        {
+          "tier": "needs",
+          "quote": "Zemiak?",
+          "why": "Dieťa povie slovo, ktoré znie podobne a začína sa rovnako, čo svedčí o dobrom sluchu, no skladanie slov ešte nezvláda.",
+          "next": "Dobre počúvaš, obe slová sa začínajú na ZEM! Ale zemiak sa varí v kuchyni. Tu máme ZEM a GUĽA. Zemeguľa. Povedz: ZEME-GUĽA."
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Teraz poviem dve slová pomaly a ty ich spoj tak ako pri vodopáde a zemeguli. Ideme na to! ZVER a LEKÁR. Aké nové slovo vznikne?",
+      "purpose": "Rozšíriť skladanie na nové zložené slovo s menšou oporou. Medzi slová sa vkladá spojovacia hláska o: zver + lekár = zverolekár",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Zverolekár! To je doktor pre zvieratká, chodíme k nemu so psom.",
+          "why": "Dieťa slová správne spojí a ukáže pevné chápanie významu slova.",
+          "next": "Výborne! Zo slov ZVER a LEKÁR vzniklo slovo ZVEROLEKÁR. A naozaj, je to lekár, ktorý lieči zvieratá. Dve slová v jednom!"
+        },
+        {
+          "tier": "strong",
+          "quote": "Zverolekár.",
+          "why": "Dieťa povie správne zložené slovo sebavedome a bez váhania.",
+          "next": "Presne tak! Počuli sme ZVER, počuli sme LEKÁR a spojili sme ich: ZVEROLEKÁR. Vieš povedať len prvú časť? A teraz len druhú?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Ehm… zvero… zverolekár?",
+          "why": "Dieťa predvádza skladanie nahlas, s miernou váhavosťou pri vybavovaní slova.",
+          "next": "Skladáš ich, bolo počuť ZVER a potom LEKÁR! Vznikol ZVEROLEKÁR. Povedz ho ešte raz, hrdo a rýchlo."
+        },
+        {
+          "tier": "partial",
+          "quote": "Zverolekár… asi? Je to správne?",
+          "why": "Dieťa povie správne slovo, ale hľadá potvrdenie, čo naznačuje istú neistotu.",
+          "next": "Áno, presne tak! ZVER a LEKÁR spolu dávajú ZVEROLEKÁR. Nemusíš pochybovať, máš to správne!"
+        },
+        {
+          "tier": "needs",
+          "quote": "Hm… lekár?",
+          "why": "Dieťa zopakuje len druhú časť a nespojí ju s prvým slovom.",
+          "next": "LEKÁR je druhá časť. Pred ním je ešte slovo ZVER. Spolu: ZVERO (tlesk) LEKÁR (tlesk). A teraz rýchlo: zverolekár. Skús to povedať!"
+        },
+        {
+          "tier": "needs",
+          "quote": "Je to zverinec?",
+          "why": "Dieťa povie slovo, ktoré sa začína rovnako, ale druhú časť nahradí inou; slabé fonologické skladanie.",
+          "next": "Dobre počúvaš, obe slová sa začínajú na ZVER! Ale tu máme ZVER a LEKÁR. Nie zverinec, ale zverolekár. Je to lekár pre zvieratá. Povedz so mnou: ZVERO-LEKÁR."
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Ide ti to výborne! Teraz skús HORA a LEZEC. Dokážeš tie dve slová spojiť?",
+      "purpose": "Upevniť skladanie na známom zloženom slove a pripraviť dieťa na vymýšľanie vlastných zložených slov. Koncové a prvého slova sa mení na spojovaciu hlásku o: hora + lezec = horolezec",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Horolezec! To je ten, čo lezie po vysokých horách. Ocko mi ukazoval fotky.",
+          "why": "Dieťa slová správne spojí a opiera sa o osobnú spomienku a význam slova.",
+          "next": "Skvelé! HORA a LEZEC spolu tvoria slovo HOROLEZEC. A z ockových fotiek už vieš, kto to je! Dve slová v jednom: HORO-LEZEC."
+        },
+        {
+          "tier": "strong",
+          "quote": "Horolezec.",
+          "why": "Dieťa povie zložené slovo čisto a sebavedome.",
+          "next": "Áno! Vytvorili sme HOROLEZCA, to je človek, ktorý lezie po horách. Spýtam sa ťa: ktoré slovo bolo prvé a ktoré druhé?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Ehm… horolezec? Je to horo-lezec?",
+          "why": "Dieťa skladá nahlas, ale príde na správny výsledok.",
+          "next": "Presne! HO-RO-LE-ZEC. Hora je prvá časť, lezec druhá. Povedz obe časti ešte raz."
+        },
+        {
+          "tier": "partial",
+          "quote": "Hora… a ten, čo lezie… horolezec?",
+          "why": "Dieťa vysloví obe časti, ale váhavo; má morfologické uvedomovanie, no slabšiu automatizáciu.",
+          "next": "Dobre, myslíš na oba kúsky. Je to HOROLEZEC. Horo-lezec. Jedno slovo zložené z dvoch slov."
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Lezec?",
+          "why": "Dieťa nájde len druhú časť; slabé fonologické skladanie.",
+          "next": "Slovo LEZEC máš. Prvé slovo je HORA. Hora… lezec… Spojíme ich: HOROLEZEC. Je to človek, ktorý lezie po horách. Vieš to povedať?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Hora… horúci?",
+          "why": "Dieťa nájde prvú časť, ale potom povie podobne znejúce slovo, ktoré nie je správne.",
+          "next": "Rozumiem, HORA na začiatku je správne! Ale druhé slovo je LEZEC. Nie horúci, ale HO-RO-LE-ZEC. Povieme to spolu trikrát pomaly."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Teraz otázka, pri ktorej sa zamyslíš, ako tieto slová fungujú. Poviem dve slová: SPOLU a ŽIAK. Čo asi vznikne, keď ich spojíme?",
+      "purpose": "Zistiť, či dieťa chápe pravidlo tvorenia zložených slov, a vyzvať ho na predpoveď nového slova. Slová sa spájajú bez zmeny: spolu + žiak = spolužiak",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Spolužiak! To je kamarát z triedy, s ktorým sedím v škole.",
+          "why": "Dieťa správne predpovie slovo, použije pravidlo skladania a spojí ho s bohatou osobnou skúsenosťou.",
+          "next": "Výborne! Zo slov SPOLU a ŽIAK vzniklo slovo SPOLUŽIAK. Nielenže sa ti podarilo spojiť hlásky, ale hneď vieš aj to, čo slovo znamená! Počuješ, že obe slová sú schované v jednom veľkom slove?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Spolužiak. Mám ich v triede dvadsať.",
+          "why": "Dieťa slovo správne predpovie a spojí so svojou skúsenosťou.",
+          "next": "Perfektné! SPOLUŽIAK je správne. Ako ťa to napadlo? Pomohlo ti, čo tie slová znamenajú?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Spolu… žiak… spolužiak? Je to správne?",
+          "why": "Dieťa povie správne slovo, ale hľadá potvrdenie.",
+          "next": "Áno, spolužiak je správne! Slová sa ti podarilo spojiť. Povedz ho ešte raz rýchlo. Prečo sa asi tak volá?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Spolužiak? Možno? Je tam žiak…",
+          "why": "Dieťa slovo skúša s čiastočnou istotou; pravidlo vie, ale skladanie zatiaľ nie je automatické.",
+          "next": "Dobrý odhad, žiak tam naozaj je! A ešte SPOLU. SPOLU-ŽIAK. Je to niekto, kto chodí do školy spolu s tebou."
+        },
+        {
+          "tier": "needs",
+          "quote": "Spolu… niečo? Spolu-niečo?",
+          "why": "Dieťa nájde prvú časť, ale druhé slovo si nevie vybaviť ani istotne spojiť.",
+          "next": "SPOLU máš, to je skvelý začiatok. Druhé slovo je ŽIAK. Spolu-žiak. Je to dieťa, ktoré chodí do tej istej triedy ako ty. Vieš to povedať?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Je to spoluhráč? Lebo sa hráme spolu?",
+          "why": "Dieťa povie skutočné zložené slovo s rovnakou prvou časťou a podobným významom, ale druhé slovo nepočulo; slabé ukotvenie druhej časti.",
+          "next": "Spoluhráč je naozaj slovo, dobrý nápad! Ale tu máme SPOLU a ŽIAK. Spolužiak. Je to kamarát z triedy. Povedz: SPOLU-ŽIAK."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Skúsme spolu ešte jedno. Povedz ČIERNY a BIELY. Čo sa stane, keď tie dve slová spojíme?",
+      "purpose": "Upevniť pravidlo tvorenia zložených slov a overiť významové uvažovanie a fonologickú istotu. Koncové y prvého slova sa mení na spojovaciu hlásku o: čierny + biely = čiernobiely",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Čiernobiely! Ako starý film, čo nemá farby.",
+          "why": "Dieťa správne predpovie slovo, sebavedome ho spojí a bohato ho vysvetlí z vlastného pozorovania.",
+          "next": "Presne! ČIERNY a BIELY spolu tvoria slovo ČIERNOBIELY. A vieš aj, čo naozaj znamená. Počuješ tie dve slová schované v jednom?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Čiernobiely. Ako zebra.",
+          "why": "Dieťa slovo správne vytvorí a opiera sa o pevný význam.",
+          "next": "Perfektné! Vytvorili sme slovo ČIERNOBIELY. Dve slová: ČIERNY a BIELY. Povedz ich zvlášť a potom ako jedno veľké slovo."
+        },
+        {
+          "tier": "partial",
+          "quote": "Ehm… čiernobiely? Je to vôbec slovo?",
+          "why": "Dieťa povie správne slovo, ale hľadá potvrdenie; pravidlo používa, no váha.",
+          "next": "Áno, je to naozajstné slovo! ČIERNY a BIELY spolu dávajú ČIERNOBIELY. Taký je napríklad starý film alebo zebra."
+        },
+        {
+          "tier": "partial",
+          "quote": "Čierny… a… biely… čiernobiely?",
+          "why": "Dieťa spája nahlas, s váhaním, ale dospeje k správnemu slovu.",
+          "next": "Pomaly ich spájaš, a vyšlo to! Čiernobiely. Správne. Povedz ho teraz rýchlo, bez prestávok."
+        },
+        {
+          "tier": "needs",
+          "quote": "Čierny… a… sivý? Čiernosivý?",
+          "why": "Dieťa nájde prvú časť, ale druhú nahradí inou farbou; druhé slovo si presne nevybaví.",
+          "next": "ČIERNY je správne, super! Ale druhé slovo je BIELY, nie sivý. Čierno-biely. ČIERNOBIELY. Ako zebra."
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Čierny?",
+          "why": "Dieťa nájde len prvú časť; spájanie zatiaľ nezvláda.",
+          "next": "ČIERNY máš. Teraz druhé slovo: BIELY. Spojíme ich: ČIERNO (pauza) BIELY. A teraz rýchlo: ČIERNOBIELY. Taký je napríklad starý film!"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Teraz si vyrobíme vlastné zložené slová! Vymyslíš dve slová, ktoré by sa mohli spojiť do nového slova? Povedz mi tie dve slová a potom ich skús povedať ako jedno.",
+      "purpose": "Zistiť, či dieťa samostatne a tvorivo používa pravidlo skladania slov a či si poradí bez opory",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Ehm… RYBA a LOV! Rybolov! Ocko chytá ryby.",
+          "why": "Dieťa samo vymyslí správne zložené slovo, spojí ho a opiera sa o význam.",
+          "next": "Fantastické! RYBOLOV je úplne tvoj nápad! Ryba a lov, presne tie dve slová sú v ňom schované. Vieš, že je to skutočné slovo, ktoré používajú aj dospelí?"
+        },
+        {
+          "tier": "strong",
+          "quote": "KNIHA a MOĽ — knihomoľ! Taký, čo veľa číta.",
+          "why": "Dieťa vyberie dve slová, správne ich spojí a rozumie významu.",
+          "next": "Skvelé! KNIHA a MOĽ dali KNIHOMOĽA. To je skutočné slovo pre toho, kto rád číta. Našli sme naozajstné zložené slovo!"
+        },
+        {
+          "tier": "partial",
+          "quote": "Ehm… POL a… NOC? Polnoc?",
+          "why": "Dieťa vymyslí dve slová a vytvorí možné zložené slovo, ale s váhaním.",
+          "next": "Dobrý nápad! POL a NOC spolu tvoria slovo POLNOC. Je to stred noci, keď hodiny ukazujú dvanásť. Podarilo sa ti spojiť dve slová, výborne!"
+        },
+        {
+          "tier": "partial",
+          "quote": "MODRÝ… a… ZELENÝ? Modrozelený.",
+          "why": "Dieťa slová vyberie a spojí ich, no s váhaním; ukazuje tvorivý záujem.",
+          "next": "Áno! MODRÝ a ZELENÝ spolu tvoria slovo MODROZELENÝ. Taká je napríklad farba mora. Povedz obe časti ešte raz, počuješ ich?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ehm… OHEŇ a… niečo. OHEŇ a… neviem.",
+          "why": "Dieťa sa snaží vymyslieť, ale druhé slovo si nevie vybaviť; slabé samostatné hľadanie slov.",
+          "next": "Pomôžem ti. Máš slovo OHEŇ. Čo tak STROJ? Ohňo-stroj. Ohňostroj, ten, čo svieti na oblohe na Silvestra. Znie to ako skutočné slovo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, ktoré slová k sebe patria. Ehm… SNEH?",
+          "why": "Dieťa nie je isté, ako vznikajú zložené slová; nájde jedno slovo, ale nevie ho spojiť s druhým.",
+          "next": "SNEH je skvelé slovo! Nájdime mu partnera. Čo tak BIELY? Sneho-biely. Snehobiely je skutočné slovo, znamená biely ako sneh. Povedz ho so mnou."
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Zamyslime sa nad slovom z rozprávky. V rozprávke o Zlatovláske a troch medveďoch dievčatko vojde do medvedieho domčeka. Prečo sa asi volá Zlatovláska? Aké dve slová sú v tom mene schované?",
+      "purpose": "Prepojiť stavbu zloženého slova s príbehom a vlastnou skúsenosťou; spojiť fonologické a významové uvažovanie v kontexte rozprávky. Meno vzniklo zo slov zlaté vlasy: zlato-vláska",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Lebo má zlaté vlasy! ZLATÉ a VLASY, to dáva zmysel, lebo jej vlasy svietia ako zlato!",
+          "why": "Dieťa slovo správne rozloží, nájde obe časti a vysvetlí logiku z rozprávky aj zo skúsenosti.",
+          "next": "Presne tak! ZLATÉ a VLASY, obe slová sú schované v mene ZLATOVLÁSKA. Meno hovorí, aké má vlasy. A v rozprávke sa Zlatovláska poriadne zatúlala, až k trom medveďom!"
+        },
+        {
+          "tier": "strong",
+          "quote": "ZLATÉ a VLASY. Má také žlté vlasy.",
+          "why": "Dieťa slovo správne rozloží a opiera sa o význam.",
+          "next": "Správne! Zo slov ZLATÉ a VLASY vzniklo meno ZLATOVLÁSKA. Meno nám hneď prezradí, aké má vlasy."
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm… ZLATO? A… vlasy? Zlatovláska?",
+          "why": "Dieťa nájde obe časti s váhaním, ale rozloženie slova je správne.",
+          "next": "Áno! ZLATO a VLASY. Obe sú tam. Meno hovorí, že má zlaté vlásky, a v rozprávke ich naozaj mala."
+        },
+        {
+          "tier": "partial",
+          "quote": "Myslím, že tam je zlato… lebo je pekná?",
+          "why": "Dieťa nájde jednu časť a vysvetlí len čiastočne; celú skladbu slova nevysloví.",
+          "next": "Dobrý nápad, ZLATO tam naozaj je! A druhé slovo je VLASY. Zlato-vláska, dievča so zlatými vlasmi. Aké vlasy máš ty?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Hm… neviem. Možno preto, že má rada medvede?",
+          "why": "Dieťa uvažuje o deji rozprávky, ale skladbu slova ešte nevidí.",
+          "next": "Zaujímavý nápad, medvede v rozprávke naozaj boli! Ale pozrime sa na samotné meno. Počúvaj: ZLATO (tlesk) VLÁSKA (tlesk). Sú v ňom schované slová ZLATÉ a VLASY. Povedz to so mnou. A aké vlasy máš ty?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Lebo prišla do domčeka? A jedla tam kašu?",
+          "why": "Dieťa hovorí o dianí v príbehu a otázku o stavbe slova nepostrehlo; skladbu slova nevidí.",
+          "next": "Áno, kašu tam naozaj jedla! Ale pozrime sa na samotné meno. Počúvaj: ZLATO (tlesk) VLÁSKA (tlesk). Počuješ v ňom slová ZLATÉ a VLASY? Povedz ich so mnou."
+        }
+      ]
+    }
+  ],
+  "wrapup": "Teraz už si staviteľ slov! Vieš vziať dve malé slová a spojiť ich do nového veľkého slova. Keď uvidíš dlhé slovo, počúvaj, či sa v ňom neskrývajú dve (alebo aj viac!) menšie slová. Zajtra, keď budeš čítať alebo sa hrať vonku, hľadaj zložené slová, napríklad zemetrasenie, veľkomesto alebo svetlomodrý, a zisti, ktoré dve slová v nich bývajú spolu. Takto sa učíme lepšie čítať aj písať!",
+  "research": "Cvičenie vychádza z rámca fonematického uvedomovania podľa Mikulajovej (Eľkoninova metóda): dieťa tlieska, vyčleňuje a spája slabiky a morfémy, pričom postupuje od modelovania dospelým k vlastnému tvoreniu zložených slov. Gramatika príbehu je zapojená najmä v otázke 8, ktorá viaže zložené slovo na rozprávku a na skúsenosť dieťaťa, a podporuje chápanie, že stavba slova nesie význam spojený so svetom aj s dejom príbehu.",
+  "stimulusKind": "pictures",
+  "pictures": [
+    {
+      "src": "/illustrations/cv/ex18-1.sk.svg",
+      "alt": "Vodopád padá z vysokej skaly do jazierka; dole sú dve oddelené kartičky VODA a PÁD."
+    },
+    {
+      "src": "/illustrations/cv/ex18-2.sk.svg",
+      "alt": "Kartičky VODA a PÁD a šípka doprava ukazujú, ako sa dve slová spoja do jednej kartičky."
+    },
+    {
+      "src": "/illustrations/cv/ex18-3.sk.svg",
+      "alt": "Usmiata postavička drží tabuľku s nápisom VODOPÁD a hovorí: „Jedno slovo! Z dvoch slov je jedno!“"
+    },
+    {
+      "src": "/illustrations/cv/ex18-4.sk.svg",
+      "alt": "Modrozelená planéta Zem v tmavom vesmíre; dole sú dve oddelené kartičky ZEM a GUĽA."
+    },
+    {
+      "src": "/illustrations/cv/ex18-5.sk.svg",
+      "alt": "Kartičky ZEM a GUĽA a šípka doprava ukazujú, ako sa dve slová spoja do jednej kartičky."
+    },
+    {
+      "src": "/illustrations/cv/ex18-6.sk.svg",
+      "alt": "Usmiata postavička ukazuje na obrázok Zeme s hotovým slovom ZEMEGUĽA a hovorí: „Pozri, čo sme vyrobili!“"
+    }
+  ]
+}

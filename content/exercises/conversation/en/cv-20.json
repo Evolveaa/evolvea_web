@@ -1,0 +1,289 @@
+{
+  "slug": "cv-20",
+  "n": 20,
+  "lang": "en",
+  "area": "thinking",
+  "title": "Plan, Do, Review: My Own Mini-Project",
+  "format": "Metacognitive planning",
+  "ageMin": 10,
+  "ageMax": 12,
+  "time": "15–20 min",
+  "frameworks": [
+    "Metacognitive reflective questioning",
+    "Zone of Proximal Development & scaffolding"
+  ],
+  "skills": [
+    "Self-regulation",
+    "Planning and sequencing",
+    "Obstacle prediction",
+    "Metacognitive reflection",
+    "Goal-directed action"
+  ],
+  "materials": "Paper and pencil (optional: planning sheet with headings: Project, Steps, Possible Problems, What Happened, What I Learned)",
+  "setup": "Tell your child: \"Today you get to pick a small project you want to do at home—something you can finish in 20 minutes or so. It might be organising a shelf, building something with LEGO, decorating a corner, or fixing something that's broken. Once you pick it, we'll plan it together, you'll do it, and then we'll talk about what happened.\"",
+  "stimulusLabel": "Read aloud",
+  "stimulus": "A 10-year-old named Maya decides to tidy her bookshelf—books are all mixed up, some are upside down, and there's a small pile on the floor. She thinks: \"I want it to look nice and be organised so I can find my books easily.\" She plans: line them up by size, stand them upright, maybe put my favourites at eye level. She predicts: \"I might drop some books, and I need to figure out where they all go.\" She starts sorting. Halfway through, she finds a book she'd forgotten about, and it takes longer than she thought. But she keeps going, and at the end her shelf is neat and she feels proud. When she looks back, she realises: \"Planning helped, but real life took longer. Next time I'll give myself more time.\"",
+  "questions": [
+    {
+      "type": "open",
+      "text": "What project do you want to do? Tell me what it looks like right now and what you want it to look like when you're finished.",
+      "purpose": "Making the goal concrete and imageable",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I want to organise my desk. Right now there's papers everywhere and pens all over the place, and I want everything in its proper spot so I can find things.",
+          "why": "Clear, specific current state and desired end state with personal reasoning.",
+          "next": "That's a great goal—you've really thought about why organising matters. What do you think you'll need to do first?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I'm going to build a fort out of blankets and chairs. It's just going to be really good and cool when it's done.",
+          "why": "Clear choice with enthusiasm; desired outcome is imaginable even if less detail on current state.",
+          "next": "Nice! A fort sounds fun. What materials are you thinking of using, and how will you know when it's finished?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I want to tidy my toy box. It's messy and I want it clean.",
+          "why": "Correct general idea but thin on detail; doesn't specify what 'clean' looks like.",
+          "next": "Good start. When you look in right now, what's in there that shouldn't be, or how would you arrange things?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, maybe clean my room? Or like, make my bookshelf better.",
+          "why": "Offers choices but hasn't committed to one or clarified the current/desired state.",
+          "next": "You've got two good ideas there. Which one excites you more, and why?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know… make stuff tidy?",
+          "why": "Very vague; no clear project or image of what the change would be.",
+          "next": "Let's think together. Is there a small corner of your room, or a shelf, or a box that you'd like to sort out?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Fix my bike… or paint something… I'm not sure.",
+          "why": "Uncertain and hasn't visualised either option; needs scaffolding to choose and commit.",
+          "next": "Both are good ideas. Let's pick the one that feels easier and faster. Which one?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Now, break down what you'll do into steps. What's the first thing you'll do, then the next, and the next? Try to list at least three steps.",
+      "purpose": "Practising sequential planning and task decomposition",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "First, I'll take everything off the shelf. Then I'll sort books into piles—big ones, medium ones, small ones. Then I'll put them back standing up, tallest at the end.",
+          "why": "Logical sequence, three clear steps with concrete actions.",
+          "next": "Excellent—you've got a real plan. Now let's think: what could go wrong when you're doing this?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I'm going to gather all my blankets and pillows. Then I'll arrange the chairs to make the walls. Then I'll put the blankets over it.",
+          "why": "Clear, sequential, and specific enough to visualise and execute.",
+          "next": "That sounds like a solid plan. Before you start, what do you think might be tricky?"
+        },
+        {
+          "tier": "partial",
+          "quote": "First, I'll empty the toy box. Then put the toys back in an organised way. Um, then I guess I'm done?",
+          "why": "Two steps are clear, but 'organised way' lacks detail and sequence feels incomplete.",
+          "next": "Good start. When you put toys back, how will you decide which go where or which ones you keep?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'll start cleaning, and then keep going until it's finished.",
+          "why": "Acknowledges beginning and end but no intermediate steps or specifics.",
+          "next": "I like the determination! But let's get more specific. When you clean, what do you do first—throw things away, sort things, or arrange them?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Um… I'll just pick things up and put them in piles?",
+          "why": "Vague; doesn't establish a clear sequence or criteria for action.",
+          "next": "That's a start. Let's make it clearer: first you gather everything, yes? Then what's the next thing after you gather?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know the steps. You tell me what to do.",
+          "why": "Abdicates the planning task; no attempt to sequence.",
+          "next": "I know it's tricky, but I want to hear your ideas. Let's start super simple: if you were tidying, what would you physically do first?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "What problems do you think might happen while you're doing this? What could slow you down or get in the way?",
+      "purpose": "Developing obstacle prediction and metacognitive foresight",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Books might be too heavy and hard to carry, and I might drop some or hurt my back. Also, I might find stuff I forgot about and get distracted. And I'm not sure how to arrange them so they look nice.",
+          "why": "Multiple realistic obstacles identified with concrete reasoning.",
+          "next": "You've really thought this through! For the ones you can control, what could you do to help yourself?"
+        },
+        {
+          "tier": "strong",
+          "quote": "It might take longer than I think because I'll have to move stuff around. And my little brother might come in and mess it up or distract me.",
+          "why": "Two plausible problems with personal awareness of timing and environment.",
+          "next": "Smart thinking. What could you do beforehand to handle the brother problem?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Some of the blankets might not stay up, and maybe I won't have enough chairs.",
+          "why": "Identifies genuine obstacles but no deeper reasoning about timing or complexity.",
+          "next": "Good. If the blankets won't stay up, what could you use to help hold them?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, maybe things will be hard to move? And I could get tired?",
+          "why": "Acknowledges difficulty but vague; shows some foresight but limited detail.",
+          "next": "You might get tired—that's smart to think about. What could you do to keep your energy up, like taking breaks?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know… probably nothing bad will happen.",
+          "why": "Lacks obstacle prediction; assumes smooth execution.",
+          "next": "Let's think back to when you've done similar things. Has anything ever taken longer than you planned, or gotten messy?"
+        },
+        {
+          "tier": "needs",
+          "quote": "It's going to be hard, I guess.",
+          "why": "Vague worry without specific obstacles or reasoning.",
+          "next": "Hard is a good word. What part of this project do you think will be the hardest?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Now go ahead and do your project. I'll be here if you need me. Take your time, and I'll check on you in a few minutes.",
+      "purpose": "Giving autonomy to carry out the plan and building self-efficacy",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Okay, I'm ready! I'm going to start with sorting the books like I said. [Child begins, shows independence and focus, checks own progress.]",
+          "why": "Child demonstrates ownership and follows through on stated plan with self-monitoring.",
+          "next": "Great effort—I can see you're sticking to your plan. You're doing it!"
+        },
+        {
+          "tier": "strong",
+          "quote": "[Child works steadily, encounters the forgotten book, pauses to think, then decides where to put it, and continues.]",
+          "why": "Child handles an unexpected element adaptively and self-corrects.",
+          "next": "Nice—you found a surprise and figured out where it goes. You're problem-solving!"
+        },
+        {
+          "tier": "partial",
+          "quote": "[Child works for a bit, then asks for help moving a heavy box or getting something started.]",
+          "why": "Shows engagement and appropriate help-seeking at a genuine bottleneck.",
+          "next": "Let's do this part together so you can keep going. Then you finish the rest yourself."
+        },
+        {
+          "tier": "partial",
+          "quote": "[Child starts but gets distracted, returns to task when reminded, continues with less focus.]",
+          "why": "Completes the task but with less independence and more redirection needed.",
+          "next": "You're still going—that's good. Let's look at your list and see what's left."
+        },
+        {
+          "tier": "needs",
+          "quote": "[Child abandons the project after a few minutes and wants to do something else.]",
+          "why": "Demonstrates low persistence or difficulty sustaining effort.",
+          "next": "I see you've paused. What's getting in the way right now? Can we break it into one smaller step?"
+        },
+        {
+          "tier": "needs",
+          "quote": "[Child sits down and doesn't start, looking uncertain about how to begin despite the plan.]",
+          "why": "Cannot or will not initiate action; plan remains abstract.",
+          "next": "Let's do the very first step together, and then I'll step back. Okay?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Tell me: what actually happened? Did you do the steps the way you planned them, or did things change? What was easy, and what was hard?",
+      "purpose": "Reflecting on plan vs. reality and developing metacognitive realism",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "It took longer than I thought because I kept finding books I'd forgotten and deciding where they should go. The hard part was reaching the top shelf. But I did do the steps I planned—first gather, then sort, then arrange. It actually worked out!",
+          "why": "Clear comparison of plan to reality with honest reflection on difficulty and accomplishment.",
+          "next": "You noticed the time difference—that's real learning. What would you do differently next time?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I did most of it how I planned. The fort was actually easier than I thought because the chairs worked better than I expected. But one blanket kept falling down, so I used clips instead.",
+          "why": "Acknowledges both planned and adaptive elements; shows flexibility and success.",
+          "next": "That's excellent—you adjusted when something didn't work. That's real problem-solving!"
+        },
+        {
+          "tier": "partial",
+          "quote": "It was okay. I did some of it but then I got a bit tired, so I sat down for a bit. But I finished it.",
+          "why": "Describes basic reality but lacks detail on how the plan held up or what was easy vs. hard.",
+          "next": "Good that you finished. When you were tired, was that something you'd thought might happen?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I just did it. I don't really remember what the steps were, but I finished.",
+          "why": "Completed the task but shows little reflection on the process or plan fidelity.",
+          "next": "Let's look back. You said you'd do X first, then Y. Did you actually do them in that order?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Um, I did something different. I kind of just cleaned up without really thinking about the steps.",
+          "why": "Abandoned the plan without reflecting on why or what the difference meant.",
+          "next": "That's okay—sometimes plans change. But what made you decide to do it differently?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I didn't finish because it was too hard.",
+          "why": "Did not complete the task; attribution to difficulty is vague.",
+          "next": "What was the hardest part? Can you tell me what you did finish?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "What did you learn from doing this? What would you do the same way next time, and what would you do differently?",
+      "purpose": "Consolidating metacognitive insight and building adaptive strategy",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I learned that planning really helps because I knew what to do first and didn't have to think about it while I was working. But I learned I need to give myself more time than I think. Next time, I'd set a timer so I don't rush, and I'd pick smaller steps so I don't get lost.",
+          "why": "Articulates concrete learning, acknowledges plan utility, and proposes specific adjustments.",
+          "next": "That's mature thinking. You're learning how to plan better each time. I'm proud of you."
+        },
+        {
+          "tier": "strong",
+          "quote": "I learned that it's good to predict problems because when the blanket fell, I already had an idea of what to do. I'd do the planning the same way, but maybe I'd set up the whole thing before asking my friends to help, so it's cleaner.",
+          "why": "Identifies value of foresight and proposes a meaningful procedural change.",
+          "next": "You thought ahead, and it paid off! That's the mark of a good planner."
+        },
+        {
+          "tier": "partial",
+          "quote": "I learned that I can do hard things. It was tiring but I didn't give up. Next time I'd maybe ask for help earlier if I need it.",
+          "why": "Reflects on persistence and help-seeking but less specific about the process itself.",
+          "next": "That's a great takeaway. And asking for help is actually smart, not a failure."
+        },
+        {
+          "tier": "partial",
+          "quote": "I learned… um… it was harder than I thought? And next time I'd just try the same thing again?",
+          "why": "Recognises difficulty but offers minimal learning or adaptive strategy.",
+          "next": "It was harder—okay. What part was the hardest, and how might you handle that better?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know. I just did it.",
+          "why": "Shows minimal metacognitive reflection; treats the experience as unreflective action.",
+          "next": "Let's think about one thing: Did your plan help you, or did it not matter?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I learned that I'm not good at this kind of thing.",
+          "why": "Internalizes difficulty as fixed trait rather than extracting process lessons.",
+          "next": "I don't think that's true. You finished, even when it was hard. What's one thing you'd do better next time?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "You've done something really important today: you picked a goal, made a plan, carried it out, and then thought about what happened. That's exactly how grown-ups solve problems too. Every time you do this, you'll get better at predicting time, spotting obstacles, and knowing how to adjust. The fact that your plan changed or took longer isn't a failure—it's real life, and learning from it is what makes you a better planner. I'm really proud of how you stuck with it.",
+  "research": "This exercise operationalises metacognitive reflective questioning through the full Plan-Do-Review cycle, asking the child to externalise thinking at each stage (goal clarity, sequential planning, obstacle prediction, reality comparison, adaptive learning). It honours Vygotsky's ZPD by moving from parent-scaffolded planning to child-directed execution with minimal intervention, then parent-guided reflection that names the child's own learning—treating the child as the expert on their experience and gently pushing interpretation toward deeper insight rather than surface reporting.",
+  "stimulusKind": "read"
+}

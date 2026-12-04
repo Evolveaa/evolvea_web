@@ -1,0 +1,376 @@
+{
+  "slug": "cv-01",
+  "n": 1,
+  "lang": "sk",
+  "area": "stories",
+  "title": "Mačiatko na strome",
+  "format": "Príbeh",
+  "ageMin": 6,
+  "ageMax": 8,
+  "time": "10–15 min",
+  "frameworks": [
+    "Dialogické čítanie (CROWD/PEER)",
+    "Gramatika príbehu"
+  ],
+  "skills": [
+    "Porozumenie príbehu",
+    "Príčinné uvažovanie",
+    "Vyjadrovanie pri riešení problémov",
+    "Motivácia postáv",
+    "Radenie udalostí",
+    "Premýšľanie o vlastných zážitkoch"
+  ],
+  "materials": "Žiadne",
+  "setup": "Dnes si spolu prečítame príbeh o malom mačiatku, ktoré sa dostane do nesnází. Počúvaj pozorne, lebo sa ťa potom budem pýtať, čo sa v príbehu stalo.",
+  "stimulusLabel": "Príbeh na čítanie nahlas",
+  "stimulus": "Mila sa hrala v záhrade, keď zrazu začula tenučké mňau. Obzrela sa a pri plote uvidela malé ryšavé mačiatko. Oči mu žiarili zvedavosťou.\n\n„Ahoj, mačiatko!“ zavolala Mila. Mačiatko prišlo rovno k nej a hlasno priadlo. Mila si k nemu sadla a kotúľali si loptičku sem a tam. Mačiatko tá hra veľmi bavila.\n\nVtom okolo nich preletel krásny modrý motýľ. Mačiatko nastražilo uši. Skočilo po motýľovi raz, potom druhý raz – a zrazu sa rozbehlo k veľkému dubu na kraji záhrady. Šplhalo vyššie a vyššie, skákalo z konára na konár a stále naháňalo motýľa.\n\n„Vráť sa!“ zvolala Mila. Ale mačiatko bolo také nadšené, že ju vôbec nepočúvalo.\n\nMotýľ napokon odletel a mačiatko sa pozrelo dolu. Strom bol veľmi vysoký. Mačiatko sa rozplakalo: „Mňau! Mňau! Mňau!“ Uviazlo na vysokom konári a bálo sa zliezť dolu.\n\nMila nevedela, čo robiť. Potom zbadala susedu, pani Novákovú, ako polieva kvety vo vedľajšej záhrade.\n\n„Pani Nováková! Pani Nováková! Mačiatko uviazlo na strome!“ volala Mila.\n\nPani Nováková hneď prišla. Pozrela sa hore na vystrašené mačiatko. „Neboj sa,“ povedala láskavo. „Porozmýšľajme spolu.“ Rozprávali sa a rozprávali. Nakoniec pani Novákovú napadlo, čo urobiť. Priniesla veľkú mäkkú deku a držala ju roztiahnutú pod stromom. Potom zavolala na mačiatko jemným, pokojným hlasom: „Poď, mačiatko! Skoč dolu, nič sa ti nestane!“\n\nMačiatko sa stále bálo, ale pokojný hlas pani Novákovej mu pomohol. Dodalo si odvahy a skočilo. Dopadlo rovno do mäkkej deky. Mila k nemu pribehla a jemne ho objala.\n\n„Už si v bezpečí,“ zašepkala Mila. Mačiatko priadlo a priadlo, akoby chcelo poďakovať.",
+  "questions": [
+    {
+      "type": "recall",
+      "text": "Čo robila Mila na začiatku príbehu v záhrade?",
+      "purpose": "Vybavenie konkrétneho detailu z úvodu príbehu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Hrala sa a potom začula, že plače mačiatko, a uvidela ho pri plote.",
+          "why": "Dieťa si pamätá činnosť aj to, čo ju pri hre vyrušilo, a udalosti povie v správnom poradí.",
+          "next": "Áno! Začula tenučké mňau a našla mačiatko. Takto príbeh začína."
+        },
+        {
+          "tier": "strong",
+          "quote": "Hrala sa s mačiatkom.",
+          "why": "Zachytáva hlavnú činnosť a pomenúva dôležitú postavu, s ktorou sa Mila stretne.",
+          "next": "Presne tak. A kde to mačiatko Mila prvýkrát uvidela? Pamätáš si?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bola vonku v záhrade.",
+          "why": "Miesto je správne, chýba však to, čo Mila robila.",
+          "next": "Dobre, v záhrade. A čo sa tam stalo? Čo Mila začula?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hrala sa s loptičkou.",
+          "why": "Dieťa uvádza jednu činnosť (hru s loptičkou), ale vynecháva, že Mila najprv našla mačiatko.",
+          "next": "Áno, s loptičkou sa naozaj hrala! Ale ešte predtým niečo začula a obzrela sa. Čo to bolo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Bola v záhrade s motýľom.",
+          "why": "Dieťa si pomýlilo poradie udalostí. Motýľ sa v príbehu objaví až neskôr, keď ho mačiatko začne naháňať.",
+          "next": "Motýľ v príbehu naozaj je, ale objaví sa až neskôr. A úplne na začiatku – aký zvuk Mila začula ako prvý?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nepamätám si… niečo robila.",
+          "why": "Dieťa sa do príbehu zapojilo, ale konkrétny detail si nevie vybaviť.",
+          "next": "To je v poriadku. Pamätáš si na tichý zvuk, také mňau? Tak mňaukajú mačiatka. To Mila začula ako prvé."
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Prečo mačiatko vybehlo na strom?",
+      "purpose": "Určenie príčiny a motivácie postavy",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Naháňalo modrého motýľa a bolo také nadšené, že vyšplhalo na strom a ani nerozmýšľalo.",
+          "why": "Pomenúva, čo mačiatko naháňalo, aj to, ako sa pritom cítilo.",
+          "next": "Presne tak! Motýľ mačiatko tak zaujal, že muselo šplhať stále vyššie a vyššie."
+        },
+        {
+          "tier": "strong",
+          "quote": "Lebo tam lietal motýľ a mačiatko ho chcelo chytiť.",
+          "why": "Jasne spája motýľa s tým, že mačiatko šplhalo.",
+          "next": "Áno! Mačiatko uvidelo krásneho modrého motýľa a prebudil sa v ňom malý lovec. Šplhalo a vôbec nemyslelo na to, ako sa dostane späť dolu."
+        },
+        {
+          "tier": "partial",
+          "quote": "Uvidelo motýľa a bežalo za ním.",
+          "why": "Pomenúva príčinu, ale nevysvetľuje, prečo kvôli tomu muselo šplhať na strom.",
+          "next": "Správne, bežalo za motýľom. A kam motýľ letel? Hore, vysoko do vzduchu. Preto mačiatko muselo vyšplhať na strom, aby ho dostihlo."
+        },
+        {
+          "tier": "partial",
+          "quote": "Hralo sa.",
+          "why": "Odpoveď je veľmi všeobecná. Dieťa spomína hru, ale nespomína motýľa ani naháňanie.",
+          "next": "Hralo sa, áno. A čo chcelo práve vtedy urobiť? Pamätáš si na to krásne modré, čo letelo okolo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Chcelo ísť vysoko hore.",
+          "why": "Dieťa vidí, že mačiatko šplhalo, ale nevie, čo to spôsobilo.",
+          "next": "Mačiatka naozaj rady šplhajú, ale v tomto príbehu mačiatko na strom vylákalo niečo, čo ho veľmi nadchlo. Pamätáš si na motýľa?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Lebo sa bálo.",
+          "why": "Dieťa si pomýlilo dôvod šplhania s neskorším strachom, keď mačiatko uviazlo.",
+          "next": "Áno, mačiatko sa bálo, ale až neskôr, keď uviazlo. Na začiatku sa nebálo, bolo nadšené! Čo ho tak nadchlo?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Ako sa cítilo mačiatko, keď uviazlo vysoko na strome?",
+      "purpose": "Odvodzovanie pocitov z textu a zo správania postavy",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Bolo mu strašne smutno a bálo sa, lebo bolo vysoko a nevedelo sa dostať dolu. Preto stále plakalo: „Mňau, mňau, mňau!“",
+          "why": "Dieťa pomenúva viac pocitov a svoju úvahu podopiera dôkazom z textu (mňaukanie).",
+          "next": "Áno, bolo vystrašené a hore celkom samo. A to hlasné mňaukanie bolo volanie o pomoc, však?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Bálo sa, lebo uviazlo.",
+          "why": "Správne určuje pocit aj jeho príčinu a oboje logicky spája.",
+          "next": "Presne. Keď motýľ odletel, mačiatko si všimlo, ako vysoko je. Také malé mačiatko sa muselo veľmi báť."
+        },
+        {
+          "tier": "partial",
+          "quote": "Smutné a vystrašené.",
+          "why": "Pomenúva dva vhodné pocity, ale bez vysvetlenia.",
+          "next": "Áno, smutné a vystrašené. A vieš prečo? Čo sa stalo, že sa tak cítilo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bálo sa stromu.",
+          "why": "Strach je správny, ale mierne mimo. Mačiatko sa nebálo samotného stromu, ale výšky.",
+          "next": "Bálo sa, to je správne! Ale v skutočnosti sa nebálo samotného stromu. Bálo sa, že je tak vysoko a nevie bezpečne zliezť dolu."
+        },
+        {
+          "tier": "needs",
+          "quote": "Plakalo, lebo chcelo ísť k Mile.",
+          "why": "Dieťa vidí, že mačiatko trpí, ale hlavnú príčinu zamieňa s túžbou po konkrétnej osobe.",
+          "next": "Pomoc mačiatko naozaj chcelo. Ale čo si najprv uvedomilo, keď sa pozrelo dolu z vysokého konára?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Bolo šťastné, lebo chytilo motýľa.",
+          "why": "Dieťa si zle pamätá, ako to dopadlo. Motýľ odletel a mačiatko uviazlo.",
+          "next": "Poďme si spolu spomenúť: motýľ odletel a mačiatko sa pozrelo dolu. Ako vysoko bolo? Bolo vtedy šťastné?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Čo urobila Mila, keď videla, že mačiatko uviazlo?",
+      "purpose": "Radenie činností a určenie zlomového bodu príbehu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Zavolala susedu, pani Novákovú, lebo nevedela, ako mačiatko dostať dolu sama.",
+          "why": "Dieťa pomenúva Milin čin, osobu, ktorú zavolala, aj dôvod.",
+          "next": "Výborne! Bolo múdre, že Mila poprosila o pomoc. Zavolala pani Novákovú a spolu vymysleli plán."
+        },
+        {
+          "tier": "strong",
+          "quote": "Volala na pani Novákovú, nech príde a pomôže jej dostať mačiatko dolu.",
+          "why": "Jasné poradie: Mila si všimla problém a zavolala pomoc. Dieťa vie aj to, koho zavolala.",
+          "next": "Áno! Nesnažila sa to vyriešiť sama. Poprosila susedu o pomoc, a to bolo správne rozhodnutie."
+        },
+        {
+          "tier": "partial",
+          "quote": "Volala o pomoc.",
+          "why": "Čin je správny, chýba však, koho zavolala a prečo.",
+          "next": "Áno, volala o pomoc. A koho zavolala? Pamätáš si, ako sa volala jej suseda?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Snažila sa vyliezť na strom.",
+          "why": "Dieťa uvažuje o možnom riešení, ale vybavuje si z textu nesprávny čin.",
+          "next": "To by sa dalo skúsiť, ale Mila to tak neurobila. Poďme si spomenúť: liezla Mila na strom, alebo spravila niečo iné? Kto prišiel pomôcť?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Doniesla deku.",
+          "why": "Dieťa si pamätá čin zo záchrany, ale pripisuje ho Mile namiesto pani Novákovej.",
+          "next": "Deka bola naozaj súčasťou záchrany! Ale kto ju doniesol? Mila, alebo pani Nováková? Spomeňme si, čo spravila Mila ako prvé."
+        },
+        {
+          "tier": "needs",
+          "quote": "Bola smutná kvôli mačiatku.",
+          "why": "Dieťa pomenúva pocit namiesto činu.",
+          "next": "Určite bola smutná a mala o mačiatko strach. Ale čo s tým spravila? Skúsila mu nejako pomôcť?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Ako pani Nováková pomohla mačiatku dostať sa zo stromu dolu?",
+      "purpose": "Porozumenie postupu pri riešení problému",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Podržala veľkú mäkkú deku pod stromom, aby mačiatko mohlo skočiť a nič sa mu nestalo, a pokojným hlasom na neho volala, aby sa nebálo.",
+          "why": "Dieťa si pamätá praktické riešenie aj podporu hlasom, vďaka ktorej to fungovalo.",
+          "next": "Skvelé! Pani Nováková pomohla rukami aj milým hlasom. Mačiatko sa vďaka tomu cítilo tak bezpečne, že sa odvážilo skočiť."
+        },
+        {
+          "tier": "strong",
+          "quote": "Priniesla deku a podržala ju pod stromom, aby do nej mačiatko mohlo skočiť.",
+          "why": "Jasne pomenúva kľúčovú pomôcku aj to, ako fungovala.",
+          "next": "Presne tak. Mäkká deka bola ako bezpečné miesto na pristátie. A pamätáš si, čo pani Nováková robila hlasom?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Priniesla deku.",
+          "why": "Pomenúva dôležitý predmet, ale nehovorí, ako sa použil.",
+          "next": "Áno, priniesla deku! A čo s ňou urobila? Ako pomohla mačiatku dostať sa dolu?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Volala mačiatko dolu.",
+          "why": "Spomína hlas, ale vynecháva deku a to, čo urobilo skok bezpečným.",
+          "next": "Volala naň milým, pokojným hlasom, to je pravda. Ale spravila ešte niečo, aby bol skok bezpečný. Pamätáš si, čo držala v rukách?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Vyliezla na strom a zobrala mačiatko.",
+          "why": "Dieťa si riešenie pamätá ako priamu záchranu, hoci pani Nováková pomohla nepriamo a na strom nešplhala.",
+          "next": "Pani Nováková na strom nešplhala. Vymyslela šikovný spôsob, ako pomôcť bez šplhania. Čo roztiahla pod stromom?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Hlasno zakričala, aby sa mačiatko zľaklo a zliezlo.",
+          "why": "Dieťa si vymyslelo čin, ktorý odporuje textu (hlas pani Novákovej bol pokojný, nie hlasný).",
+          "next": "Pani Nováková urobila presný opak. Hovorila pokojným, jemným hlasom. Mačiatko nestrašila, chcela, aby sa cítilo bezpečne. Čo držala, aby ho zachytila?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Prečo si myslíš, že pokojný hlas pani Novákovej pomohol mačiatku skočiť dolu?",
+      "purpose": "Uvažovanie o príčinách a následkoch v pocitoch a správaní",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Lebo sa mačiatko veľmi bálo, a keď pani Nováková hovorila pokojne a milo, bálo sa menej. Vedelo, že tam niekto je a pomôže mu, tak sa odvážilo skočiť.",
+          "why": "Dieťa sleduje celý reťazec: strach, upokojenie, odvaha. Zdôvodňuje ho jasne.",
+          "next": "To je krásne zdôvodnenie. Vystrašené zviera nepočúva hlasný ani nahnevaný hlas. Ale pokojný hlas hovorí: „Som tu, si v bezpečí.“ A to pomáha."
+        },
+        {
+          "tier": "strong",
+          "quote": "Mačiatko bolo odvážnejšie, lebo sa s ním niekto milo rozprával a povedal mu, že všetko bude dobré.",
+          "why": "Dieťa vidí, že pokoj sa z pani Novákovej prenáša na mačiatko.",
+          "next": "Áno! Pokojný hlas pani Novákovej bol ako objatie. Povedal mačiatku, že pomoc je blízko a všetko dobre dopadne."
+        },
+        {
+          "tier": "partial",
+          "quote": "Lebo sa mačiatku páčil jej hlas.",
+          "why": "Dieťa vidí kladnú reakciu, ale nevysvetľuje, prečo hlas zabral.",
+          "next": "Mačiatko na jej hlas naozaj reagovalo. Ale prečo zabral pokojný, milý hlas lepšie ako hlasný a vystrašený?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Lebo pani Nováková bola milá.",
+          "why": "Dieťa pomenúva vlastnosť postavy, ale nespája ju s tým, ako tón hlasu ovplyvňuje správanie.",
+          "next": "Pani Nováková bola naozaj milá. A ako bolo počuť, že je milá, keď na mačiatko hovorila?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mačiatko chcelo skočiť, lebo ho už omrzelo tam sedieť.",
+          "why": "Dieťa uvádza dôvod, ale prehliada, akú úlohu zohral pokojný hlas.",
+          "next": "Mačiatko už určite chcelo byť dolu. Ale veľmi sa aj bálo. Čo spravila pani Nováková hlasom, aby sa odvážilo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Lebo hlasné hlasy sú strašidelné.",
+          "why": "Dieťa porovnáva hlasný a pokojný hlas, ale nevysvetľuje, čo pokojný hlas urobí. Pomenúva len opak toho, čo treba vysvetliť.",
+          "next": "Máš pravdu, hlasný hlas by vystrašené mačiatko vyľakal ešte viac. A čo urobí pokojný, milý hlas? Ako pomáha?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Stalo sa ti už niekedy, že ti bolo tak úzko ako mačiatku na strome? Čo sa stalo a čo ti pomohlo, aby ti bolo lepšie?",
+      "purpose": "Prepojenie citov z príbehu s vlastným zážitkom dieťaťa a zamyslenie sa nad ním",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Raz som spadla z bicykla a veľmi som sa zľakla a plakala som. Potom prišla mama, objala ma a povedala, že je všetko v poriadku. Od toho objatia mi bolo lepšie.",
+          "why": "Dieťa si vybavuje podobnú strašidelnú chvíľu a pomenúva konkrétny spôsob útechy, ktorý zodpovedá upokojeniu pani Novákovej.",
+          "next": "To je presne ako s mačiatkom! Mamino objatie a milé slová ti vrátili odvahu, rovnako ako pokojný hlas pani Novákovej mačiatku."
+        },
+        {
+          "tier": "strong",
+          "quote": "Raz som sa zľakol v tme a ocko rozsvietil svetlo a povedal: „Som tu.“ A potom som sa už nebál.",
+          "why": "Dieťa pomenúva strach, konkrétny upokojujúci krok aj výsledok, teda úľavu.",
+          "next": "Áno! Ocko bol pri tebe a jeho slová ti ukázali, že nie si sám. Presne to urobila pani Nováková pre mačiatko."
+        },
+        {
+          "tier": "partial",
+          "quote": "Raz som sa bál.",
+          "why": "Dieťa potvrdzuje, že taký zážitok má, ale uvádza minimum podrobností.",
+          "next": "Raz si sa bál. Môžeš mi povedať, čo sa stalo? A čo ti pomohlo, aby si sa už toľko nebál?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Mladší brat ma niekedy vystraší, ale potom to prejde.",
+          "why": "Dieťa pomenúva situáciu so strachom, ale nehovorí, ako sa upokojilo.",
+          "next": "Brat ťa niekedy vystraší. A ako sa ti potom uľaví? Pomôže ti niekto, alebo to prejde samo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ja sa nebojím.",
+          "why": "Obranná odpoveď. Dieťa možno nechce hovoriť o tom, čo je mu nepríjemné.",
+          "next": "Každý sa niekedy bojí, to je úplne normálne. Spomeň si na chvíľu, keď ťa niečo zaskočilo alebo ti bolo neisto. Čo ti pomohlo cítiť sa lepšie?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Bála som sa príšer, ale tie nie sú naozajstné.",
+          "why": "Dieťa spomína strach, ale nehovorí o tom, čo mu pomohlo.",
+          "next": "To je častý strach! Keď si zistila, že príšery nie sú naozajstné, pomohlo ti to. A kto alebo čo ti to pomohlo zistiť? Bol pri tebe niekto?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Čo sa podľa teba stane s mačiatkom potom, ako ho Mila objala? Bude ešte naháňať motýle?",
+      "purpose": "Odvodzovanie z deja a predpovedanie správania postavy mimo textu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Áno, myslím, že motýle bude naháňať ďalej, lebo to mačiatka milujú, ale teraz bude asi opatrnejšie a nevyšplhá tak vysoko, alebo ho Mila bude strážiť, aby znova neuviazlo.",
+          "why": "Dieťa predpovedá správanie podľa povahy mačiatka, všíma si, že sa mačiatko poučilo, a navrhuje, ako by to mohlo byť inak.",
+          "next": "Skvelé! Mačiatko bude aj naďalej mačiatkom a bude rado naháňať všetko možné, ale už vie, čo sa môže stať. A Mila s pani Novákovou ho budú tiež strážiť."
+        },
+        {
+          "tier": "strong",
+          "quote": "Áno, mačiatka sa rady hrajú a naháňajú, ale možno tentoraz ostane na zemi, lebo vie, aké je strašidelné uviaznuť.",
+          "why": "Predpovedá, že hra bude pokračovať, ale zmenená tým, čo sa mačiatko naučilo.",
+          "next": "To je múdra úvaha. Keď zažiješ niečo strašidelné, zvyčajne si nabudúce dáš pozor."
+        },
+        {
+          "tier": "partial",
+          "quote": "Bude naháňať motýle, lebo to mačky robia.",
+          "why": "Predpoveď správania je správna, ale nehovorí o poučení ani o bezpečnosti.",
+          "next": "Mačky naozaj rady naháňajú. Ale myslíš, že si toto mačiatko bude pamätať, čo sa stalo? Bude to ako predtým?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Možno bude naháňať motýle na zemi.",
+          "why": "Dieťa vidí, že sa správanie môže zmeniť, ale nevysvetľuje, čo sa mačiatko naučilo.",
+          "next": "To je dobrý nápad! Mačiatko možno bude opatrnejšie. Čo sa podľa teba na mačiatku zmenilo po tom, ako uviazlo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mačiatko bude smutné, takže už nebude naháňať nič.",
+          "why": "Dieťa strach zveličuje: myslí si, že mačiatko sa už nikdy nebude hrať.",
+          "next": "Mačiatko si bude pamätať, že sa bálo, to je pravda. Ale prestane sa úplne hrať, alebo sa bude hrať len opatrnejšie? Čo myslíš?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, čo bude potom, príbeh už skončil.",
+          "why": "Dieťa sa nepokúša odvodzovať a možno nevie, že sa môže domýšľať.",
+          "next": "Máš pravdu, príbeh končí tým, že Mila mačiatko objíme. Ale môžeš hádať! Čo už vieš o mačiatkach a o tomto mačiatku? Čo myslíš, čo bude robiť ďalej?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Aké odvážne mačiatko! A aká dobrá kamarátka bola Mila! A pani Nováková nám ukázala niečo dôležité: keď sa niekto, koho máme radi, bojí, pomôže mu náš pokojný hlas a dobrý plán. Keď sa nabudúce budeš báť ty alebo uvidíš niekoho, kto sa bojí, spomeň si, že milý hlas a dobrý plán vedia veľmi pomôcť.",
+  "research": "Cvičenie využíva dialogické čítanie v cykle PEER: každá otázka vedie dieťa k tomu, aby si niečo vybavilo, odvodilo alebo zdôvodnilo. Vzorové odpovede ukazujú krok Hodnotenie (ako úplná a presná je odpoveď) a vety „Povedzte“ ponúkajú krok Rozšírenie, ktorý posúva myslenie dieťaťa do zóny najbližšieho vývinu. Gramatika príbehu sa prejavuje v otázkach, ktoré sledujú prostredie (záhrada, mačiatko, motýľ), spúšťaciu udalosť (naháňanie, šplhanie), problém (uviaznutie, strach), pokus o riešenie (Milino volanie, deka, pokojný hlas) a vyriešenie (bezpečné pristátie, objatie). Neskoršie otázky prehlbujú úvahy o pocitoch a motiváciách postáv. Otázka 7 (prepojenie so životom) spája príbeh s vlastným zážitkom dieťaťa.",
+  "stimulusKind": "read"
+}

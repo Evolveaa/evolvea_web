@@ -1,0 +1,289 @@
+{
+  "slug": "cv-17",
+  "n": 17,
+  "lang": "sk",
+  "area": "feelings",
+  "title": "Rozbitý hrnček",
+  "format": "Príbeh o morálnom uvažovaní",
+  "ageMin": 9,
+  "ageMax": 11,
+  "time": "10–15 min",
+  "frameworks": [
+    "Metakognitívne reflexívne otázky",
+    "Dialogické čítanie (CROWD/PEER)"
+  ],
+  "skills": [
+    "chápanie pohľadu druhého",
+    "morálne uvažovanie",
+    "sledovanie vlastného konania",
+    "uvažovanie o dôsledkoch",
+    "úprimnosť a čestnosť"
+  ],
+  "materials": "Žiadne",
+  "setup": "Dnes si prečítame príbeh o ťažkej chvíli, keď niekto urobí chybu a musí sa rozhodnúť, čo ďalej. Dobre počúvaj a potom sa pozhovárame o tom, čo si myslíš a prečo.",
+  "stimulusLabel": "Príbeh na čítanie nahlas",
+  "stimulus": "Maja bola poobede u svojej najlepšej kamarátky Petry. Hrali v obývačke videohru a Maja od radosti vyskočila, lebo vyhrala. Pritom lakťom zhodila z príručného stolíka hrnček s kávou, ktorý patril Petrinej mame. Dopadol na drevenú podlahu a rozbil sa na kúsky. Káva sa rozliala všade naokolo. Maji divoko búšilo srdce. Pozrela sa na rozbitý hrnček a potom na Petru, ktorá naň tiež len zízala. „Ach nie,“ zašepkala Petra. „Mama ten hrnček miluje, dostala ho od babky.“ Maja rýchlo premýšľala. Petrina mama bola hore vo svojej pracovni. Nikto iný nevidel, čo sa stalo. Maja mohla potichu pozbierať črepy, nič nepovedať a odísť skôr, než by sa ktokoľvek niečo dozvedel. Alebo mohla hneď teraz ísť hore, povedať Petrinej mame pravdu a čeliť tomu, čo príde. V ústach mala sucho. Znova sa pozrela na Petru. „Čo teraz urobíme?“ spýtala sa Petra nervózne. Maja sa zhlboka nadýchla a premýšľala o tom, na čom naozaj záleží.",
+  "questions": [
+    {
+      "type": "recall",
+      "text": "Aká nehoda sa stala a prečo Maji tak divoko búšilo srdce?",
+      "purpose": "Dieťa si vybaví a pomenuje hlavnú udalosť, čím si upevní porozumenie situácii",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Zhodila lakťom hrnček Petrinej mamy a ten sa rozbil na podlahe. A srdce jej búšilo, lebo to bol vzácny hrnček a bála sa, čo bude.",
+          "why": "Presne si vybavuje, čo sa stalo, aj prečo sa Maja bála.",
+          "next": "Áno. A všimni si, že Maji niečo dôležité povedalo aj jej telo. Strach nám často ukazuje, že nám na niečom záleží."
+        },
+        {
+          "tier": "strong",
+          "quote": "Maja omylom rozbila hrnček. Bol to obľúbený hrnček Petrinej mamy od babky a Maja sa zľakla, že sa rozbil.",
+          "why": "Chápe nehodu, jej význam aj Majin pocit, len nevysvetľuje celkom výslovne, prečo sa zľakla.",
+          "next": "Presne tak. Hrnček bol pre Petrinu mamu dôležitý a Maja to vedela, preto sa hneď zľakla."
+        },
+        {
+          "tier": "partial",
+          "quote": "Zhodila hrnček a ten sa rozbil. Bála sa, že bude mať problémy.",
+          "why": "Uvádza udalosť aj dôvod strachu, no nespomína, že hrnček bol pre mamu vzácny.",
+          "next": "Správne, bála sa následkov. A pamätáš si, prečo bol ten hrnček pre Petrinu mamu taký vzácny?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hrnček spadol a rozbil sa a Maja nechcela mať problémy.",
+          "why": "Vystihuje hlavnú udalosť a základný dôvod, ale stručne a bez podrobností.",
+          "next": "Áno, hrnček sa rozbil. A čo ešte Maju znervóznilo? Čo povedala Petra o tom hrnčeku?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Omylom niečo zhodila a bála sa.",
+          "why": "Nepresne uvádza, čo sa rozbilo, a spomína len strach bez väzby na následky alebo hodnotu veci.",
+          "next": "Dobrý začiatok. Bol to hrnček a nie hocijaký. Pripomeniem ti, že ho Petrina mama dostala od babky."
+        },
+        {
+          "tier": "needs",
+          "quote": "Niekomu spadol hrnček.",
+          "why": "Nepovie, kto to urobil, a nespája udalosť s pocitmi ani so situáciou.",
+          "next": "Bola to Maja a stalo sa to omylom. Ako sa podľa teba v tej chvíli cítila?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Maja mala na výber z dvoch možností. Aké to boli a prečo jej podľa teba napadli obe?",
+      "purpose": "Dieťa pomenuje morálnu dilemu a začne premýšľať o tom, ako pri rozhodovaní vznikajú možnosti",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Mohla hneď povedať pravdu Petrinej mame, alebo pozbierať črepy a nepovedať nič, aby nikto nevedel. Napadli jej obe, lebo bola nervózna a zmätená. Jedna možnosť bola čestná, ale bála sa jej, druhá bola ľahšia, ale nebola správna.",
+          "why": "Jasne pomenúva obe možnosti a vysvetľuje, prečo Maju lákali obe, čo svedčí o premýšľaní o vlastnom myslení.",
+          "next": "Skvelé. Vidíš, prečo Maji v tej chvíli dávali zmysel obe možnosti, hoci jedna bola čestná a druhá nie."
+        },
+        {
+          "tier": "strong",
+          "quote": "Mohla povedať pravdu, alebo to skryť a dúfať, že na to nikto nepríde. Napadli jej obe, lebo jedna jej časť sa bála a druhá chcela urobiť, čo je správne.",
+          "why": "Pomenúva obe možnosti aj vnútorný rozpor, z ktorého vznikajú.",
+          "next": "Presne tak. Keď niečo pokazíme, často sa v nás ozývajú protichodné hlasy. Čoho sa podľa teba bála tá vystrašená časť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Mohla pozbierať črepy a nič nepovedať, alebo to povedať Petrinej mame. Napadlo jej skryť to, lebo sa bála.",
+          "why": "Správne uvádza obe možnosti, ale nevysvetľuje, prečo jej napadli obe.",
+          "next": "Dobre. A prečo jej podľa teba napadlo aj to, že povie pravdu, hoci sa toho bála?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Mohla to povedať alebo nepovedať. Napadli jej obe, lebo nevedela, čo robiť.",
+          "why": "Chápe, že ide o dve možnosti, ale nerozvádza motívy ani vnútorný rozpor.",
+          "next": "Správne, nevedela si rady. Čo by sa podľa teba stalo, keby to skryla, a čo, keby to povedala?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mohla to upratať alebo povedať. Rozmýšľala, lebo sa hrnček rozbil.",
+          "why": "Pomenúva možnosti konania, no nevidí emočný a morálny rozpor, ktorý za nimi stojí.",
+          "next": "To sú tie dve možnosti. Z ktorej by mala Maja strach a ktorá by bola ľahšia? Prečo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mohla to pozbierať. Rozmýšľala, lebo urobila chybu.",
+          "why": "Naznačuje len jednu možnosť a nevníma vnútornú dilemu.",
+          "next": "Mohla to potichu pozbierať a nič nepovedať, to je jeden nápad. Akú inú možnosť mala?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Keby Maja zatajila, čo sa stalo, a nikomu nič nepovedala, čo by podľa teba nasledovalo? Nielen s hrnčekom, ale aj s Petrou a s tým, ako by sa Maja cítila.",
+      "purpose": "Dieťa uvažuje o dôsledkoch nad rámec okamihu a všíma si vplyv na vzťahy a vnútorné pocity",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Petrina mama by časom našla črepy alebo by si všimla, že hrnček chýba, a bola by smutná a nechápala by, čo sa stalo. Petra by vedela pravdu a mohlo by jej byť nepríjemné tajiť to. A Maja by sa trápila a mala výčitky celý ten čas, čo tam bola, a možno aj potom, lebo by vedela, že urobila nečestnú vec.",
+          "why": "Sleduje viac dôsledkov: odhalenie, vplyv na kamarátku aj vlastné svedomie.",
+          "next": "Áno. Keď niečo skryješ, rozbitý hrnček tým nezmizne. Medzi kamarátkami však vznikne niečo ťaživé, o čom sa nehovorí."
+        },
+        {
+          "tier": "strong",
+          "quote": "Petrina mama by na to raz prišla a čudovala by sa, prečo jej to nikto nepovedal. Mohla by byť smutná alebo sklamaná. Maja by sa vo vnútri cítila zle, lebo by klamala, a Petra by bola uprostred.",
+          "why": "Rozumie neskoršiemu odhaleniu, strate dôvery aj citovej cene klamstva.",
+          "next": "Presne. Klamstvo má krátke nohy. A aj keby nevyšlo najavo, ten, kto klame, v sebe zvyčajne nosí veľa nepokoja."
+        },
+        {
+          "tier": "partial",
+          "quote": "Petrina mama by na to prišla a bola by sklamaná a Maja by mala výčitky a bála by sa, čo bude, keď to zistí.",
+          "why": "Chápe, že odhalenie a výčitky sú pravdepodobné, ale nerozoberá, ako to poškodí vzťah, ani Petrinu pozíciu.",
+          "next": "Správne. A čo Petra? S čím by sa musela vyrovnať, keby to mala tajiť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Petrina mama by mohla nájsť črepy a Maja by sa cítila zle, lebo klamala.",
+          "why": "Uvádza základný dôsledok aj citovú cenu, ale vynecháva širší vplyv na vzťahy.",
+          "next": "Pravda. A ako by sa potom Petrina mama na Maju pozerala?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Petrina mama by sa asi nahnevala, keď by na to prišla, a Maja by mala problémy.",
+          "why": "Sústredí sa len na trest a hnev, nie na sklamanie, výčitky či narušený vzťah.",
+          "next": "Mohla by sa nahnevať, to áno. Ale čo by pod tým hnevom cítila, keby zistila, že Maja klamala?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Niekto by našiel rozbitý hrnček.",
+          "why": "Spomína len neskoršie nájdenie a vynecháva dôsledky pre vzťahy a pocity.",
+          "next": "Áno, asi by ho našli. A čo potom? Ako by sa cítila Petrina mama a ako Maja, že to zatajila?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Teraz si predstav, že Maja hneď povedala pravdu. Čo by na takom rozhodnutí bolo ťažké a čo by mohlo byť dobré?",
+      "purpose": "Dieťa porovnáva protichodné hodnoty a prehlbuje morálne uvažovanie tým, že pomenuje náklady aj prínosy",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Ťažké je, že by musela čeliť tomu, že Petrina mama bude sklamaná alebo smutná, a priznať, že to pokazila, a to je trápne. Dobré je, že by už nemala výčitky ani strach a Petrina mama by vedela, že je čestná a dosť odvážna na to, aby sa k chybe priznala. Možno by si ju kvôli tomu ešte viac vážila, hoci by jej bolo ľúto hrnčeka.",
+          "why": "Vyvažuje okamžitú nepríjemnosť s úľavou a budovaním dôvery, čo ukazuje zrelý pohľad.",
+          "next": "To je dôležitý postreh: urobiť správnu vec je v tej chvíli niekedy ťažšie, ale vzťahy z toho vyjdú pevnejšie."
+        },
+        {
+          "tier": "strong",
+          "quote": "Bolo by to ťažké, lebo by sa Maja bála a hanbila a Petrina mama by mohla byť smutná. Ale bolo by dobré, že by Petrina mama vedela pravdu a nemusela by sa čudovať ani sa cítiť oklamaná. A ich priateľstvo by zostalo skutočné a úprimné.",
+          "why": "Pomenúva citové náklady aj prínos pre vzťah a vlastnú čestnosť a vie to zdôvodniť.",
+          "next": "Presne. Vidíš, že úprimnosť chráni priateľstvo, aj keď je v tej chvíli nepríjemná."
+        },
+        {
+          "tier": "partial",
+          "quote": "Ťažké by bolo, že by sa Petrina mama mohla nahnevať alebo byť smutná. Dobré by bolo, že by všetci vedeli, čo sa naozaj stalo, a Maja by nemala výčitky.",
+          "why": "Uvádza obe stránky, ale nerozvádza dôveru ani úctu.",
+          "next": "Áno, oboje je pravda. A myslíš, že by sa Petrina mama na Maju pozerala inak, keby sa jej priznala sama od seba?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Je to ťažké, lebo sa bojí, a dobré je, že potom už nič nie je skryté.",
+          "why": "Vidí strach aj úľavu z priznania, ale povrchne, bez dôvery a úcty k sebe.",
+          "next": "Pravda. A čo dobré by bolo na tom, keby Petrina mama vedela, že Maja hovorí pravdu, aj keď je to ťažké?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ťažké je, že by sa Petrina mama hnevala. A dobré je… no, že by sa na ňu nikto nehneval za klamstvo.",
+          "why": "Vidí ťažkosť, ale „prínos“ je len úľava od trestu, čestnosť a dôveru nevidí.",
+          "next": "To je pravda. Ale je tu ešte niečo: keď hovoríš pravdu, ľudia vedia, že sa na teba môžu spoľahnúť. A to je dôležité."
+        },
+        {
+          "tier": "needs",
+          "quote": "Bolo by to ťažké, lebo by mala problémy.",
+          "why": "Uvádza len riziko trestu a nevidí žiadnu pozitívnu hodnotu čestnosti.",
+          "next": "A aký je to pocit, keď človek vie, že urobil odvážnu a čestnú vec? Necíti sa potom vo vnútri inak?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Vcíť sa na chvíľu do Petry. Keby vedela o nehode a musela by to s Majou tajiť, aké by to pre ňu bolo?",
+      "purpose": "Dieťa rozvíja schopnosť chápať pohľad druhého, keď si predstaví zážitok rovesníčky a uvedomí si, že tajomstvo zaťažuje obe kamarátky",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Bolo by jej to veľmi nepríjemné, lebo by bola uprostred. Vedela by pravdu, ale pred mamou by sa musela tváriť normálne, a bála by sa, kedy to vyjde najavo. Bola by v zlej situácii, akoby pomáhala Maji klamať, hoci sama klamať nechce. A to nie je voči nej fér.",
+          "why": "Vidí Petrin vnútorný rozpor, rozdelenú lojalitu aj morálnu záťaž z toho, že sa stala spoluúčastníčkou.",
+          "next": "Chápeš dôležitú vec: pre tajomstvá sa kamaráti cítia rozpoltení a ako v pasci. Aj to je druh ublíženia."
+        },
+        {
+          "tier": "strong",
+          "quote": "Bolo by jej úzko a nevedela by, čo robiť, lebo by vedela niečo, čo mama nevie. Asi by mala pocit, že mamu zrádza, keď to tají. Mohla by mať zo seba zlý pocit a medzi ňou a Majou by to bolo divné.",
+          "why": "Uvedomuje si Petrinu rozdelenú lojalitu, vinu aj napätie vo vzťahu.",
+          "next": "Presne. Tajomstvá priateľstvo nechránia, len medzi ľuďmi vytvárajú odstup a napätie."
+        },
+        {
+          "tier": "partial",
+          "quote": "Petra by sa bála, že to mama zistí a nahnevá sa, a asi by jej bolo zle, že mame klame.",
+          "why": "Pomenúva obavu a vinu zo spoluúčasti, ale menej rozvádza narušený vzťah a nespravodlivosť voči Petre.",
+          "next": "Správne. A myslíš, že by sa Petra mohla aj hnevať alebo by jej bolo nepríjemné, že ju Maja do toho zatiahla?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bála by sa a mala by výčitky, lebo tají niečo pred mamou.",
+          "why": "Uvádza dva relevantné pocity, no nerozvádza nespravodlivosť voči Petre ani dosah na priateľstvo.",
+          "next": "Áno. A je voči Petre fér, aby to tajomstvo musela nosiť spolu s Majou?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Cítila by sa zle, lebo to musí tajiť.",
+          "why": "Je stručné, nevidí nerovnosť vo vzťahu ani hĺbku Petrinej pozície.",
+          "next": "A čo to, že ide o jej vlastnú mamu? Je tajiť niečo pred vlastným rodičom iné?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Bolo by jej divne.",
+          "why": "Vágne pomenovanie pocitu, bez dôvodu a bez pochopenia vzťahu.",
+          "next": "Divne ako? Čo by Petre na tom, že tají niečo pred vlastnou mamou, bolo nepríjemné?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Čo by podľa teba mala Maja urobiť a prečo? Prečo by to bola správna voľba, aj keď sa jej Maja bojí najviac?",
+      "purpose": "Dieťa si utvorí odôvodnený morálny úsudok, v ktorom spojí čestnosť, dôsledky, vzťahy a úctu k sebe",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Maja by mala povedať pravdu, lebo je to čestné. Aj keď sa bojí a Petrina mama bude spočiatku smutná, bude si vážiť, že Maja bola dosť odvážna na to, aby sa k chybe priznala. Petra nebude musieť nosiť tajomstvo a mama môže dať hrnček opraviť alebo si kúpiť nový. A hlavne Maja zostane k sebe úprimná a nebude v sebe nosiť ťarchu klamstva. Tá ťažká chvíľa za to stojí.",
+          "why": "Spája čestnosť, vplyv na vzťahy, úctu k sebe aj dôsledky do jedného uceleného morálneho rozhodnutia.",
+          "next": "Myslíš na všetkých, ktorých sa to týka, a to je naozajstné morálne uvažovanie."
+        },
+        {
+          "tier": "strong",
+          "quote": "Mala by to povedať, lebo klamstvo by Petre aj jej mame časom ublížilo viac. A keď povie pravdu hneď, aj keď je to ťažké, ukáže, že robí, čo je správne. Petrina mama bude smutná pre hrnček, ale nie pre Maju. Bude na ňu hrdá, že bola odvážna a čestná.",
+          "why": "Zvažuje krátkodobú bolesť proti dlhodobému prínosu pre vzťah a charakter.",
+          "next": "Áno. To, čo je ťažké, často buduje väčšiu dôveru a úctu než ľahká voľba."
+        },
+        {
+          "tier": "partial",
+          "quote": "Maja by mala povedať pravdu, lebo je to lepšie než klamať a napraví to, aj keď sa Petrina mama spočiatku nahnevá.",
+          "why": "Dochádza k správnemu záveru s rozumným zdôvodnením, ale nerozvádza hlbší prínos pre vzťah a charakter.",
+          "next": "Dobre. A čo sa podľa teba stane s priateľstvom Maje a Petry a s tým, ako Petrina mama vníma Maju, keď si vyberie úprimnosť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Mala by jej to povedať, lebo klamať sa nemá a je to správne.",
+          "why": "Dochádza k správnemu morálnemu postoju, no nevysvetľuje dôvody ani dôsledky.",
+          "next": "Máš pravdu, že je to správne. Vieš mi povedať prečo? Čo sa stane, keď to povie?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mala by to povedať, lebo ju aj tak prichytia… teda, lebo skrývanie nepomôže.",
+          "why": "Naznačuje správnu voľbu, ale zamieňa nevyhnutnosť s dôvodom a zdôvodnenie je neúplné.",
+          "next": "Povedať pravdu nie je o tom, že ju prichytia. Ide o to, čo sa Maja sama rozhodne urobiť, lebo jej záleží na pravde aj na Petrinej mame. Skúsiš sa nad tým zamyslieť?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mala by to povedať, alebo možno skryť, neviem.",
+          "why": "Ešte si neutvorilo odôvodnený úsudok a ostáva v nerozhodnosti bez zapojenia morálnych hľadísk.",
+          "next": "Predstav si, že si na mieste Petrinej mamy. Čo by ti bolo dôležitejšie: že sa hrnček rozbil, alebo že ti dievčatá povedali pravdu?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Keď urobíme chybu, často sa bojíme a chceme ju skryť. Ale ľudia, na ktorých nám záleží, sú dôležitejší než to, aby nám bolo v tej chvíli pohodlne. Keď si vyberieme úprimnosť, aj keď je to ťažké a hanbíme sa, prejavujeme úctu k nim aj k sebe. To je naozajstná odvaha a práve na nej stoja priateľstvá, ktoré všetko vydržia.",
+  "research": "Cvičenie využíva cyklus PEER z dialogického čítania: otázky vyvolávajú reč dieťaťa (otázky 1 až 6), rodič ju porovná so vzorovými odpoveďami (úroveň odpovede a vyhodnotenie) a vetou „Povedzte“ nadviaže na dieťaťom vyslovenú myšlienku a rozšírite ju. Metakognitívne reflexívne otázky sa prelínajú celým cvičením: otázka 2 vedie dieťa k tomu, aby pomenovalo, ako mu napadli alternatívy, otázka 4 k zvažovaniu nákladov a prínosov, otázka 5 vedome mení uhol pohľadu a otázka 6 spája všetko predošlé do odôvodneného morálneho úsudku. Príbeh je živý, blízky životu a primeraný veku. Dieťa sa v ňom ocitne v Majinej pozícii, takže rozhovor sa mení z pasívneho počúvania na skutočné cvičenie uvažovania.",
+  "stimulusKind": "read"
+}

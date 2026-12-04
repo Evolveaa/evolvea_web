@@ -1,0 +1,397 @@
+{
+  "app": {
+    "name": "Evolvea",
+    "tagline": "Krátke rozhovory, ktoré rozvíjajú reč a myslenie.",
+    "subtitle": "Cvičenia pre rodiča a dieťa od 6 do 12 rokov"
+  },
+  "tabs": {
+    "exercises": "Cvičenia",
+    "progress": "Pokrok",
+    "about": "O metóde",
+    "messages": "Správy",
+    "profile": "Profil"
+  },
+  "common": {
+    "next": "Ďalej",
+    "back": "Späť",
+    "close": "Zavrieť",
+    "cancel": "Zrušiť",
+    "ok": "Rozumiem",
+    "loading": "Načítava sa…",
+    "skipToContent": "Preskočiť na obsah",
+    "minutes": "{n} min",
+    "separator": " · ",
+    "nOfTotal": "{n} z {total}",
+    "doneOfTotal": "Hotové {n} z {total}",
+    "textSizeNow": "Veľkosť textu: {size}",
+    "optional": "(nepovinné)",
+    "signOut": "Odhlásiť sa"
+  },
+  "count": {
+    "questions": "{n, plural, one {# otázka} few {# otázky} other {# otázok}}",
+    "exercises": "{n, plural, one {# cvičenie} few {# cvičenia} other {# cvičení}}",
+    "years": "{n, plural, one {# rok} few {# roky} other {# rokov}}",
+    "answers": "{n, plural, one {# odpoveď} few {# odpovede} other {# odpovedí}}",
+    "sessions": "{n, plural, one {# dokončené cvičenie} few {# dokončené cvičenia} other {# dokončených cvičení}}"
+  },
+  "home": {
+    "greeting": {
+      "morning": "Dobré ráno",
+      "day": "Dobrý deň",
+      "evening": "Dobrý večer"
+    },
+    "intro": "Vyberte si cvičenie. Stačí pokojné miesto a asi 10 minút.",
+    "recommended": {
+      "label": "Odporúčame ďalej",
+      "first": "Začnite týmto",
+      "action": "Začať",
+      "openExercise": "Otvoriť cvičenie",
+      "materials": "Pomôcky: {materials}"
+    },
+    "continue": {
+      "label": "Rozpracované cvičenie",
+      "progress": "Ste pri otázke {n} z {total}",
+      "action": "Pokračovať",
+      "restart": "Začať odznova"
+    },
+    "allDone": {
+      "title": "Všetky cvičenia pre tento vek máte za sebou",
+      "body": "Pokojne sa k nim vráťte. Pri opakovaní dieťa často odpovie úplnejšie."
+    },
+    "filter": {
+      "label": "Zobraziť cvičenia",
+      "ageLabel": "Pre vek {n} rokov",
+      "all": "Všetky",
+      "sheetTitle": "Zobraziť cvičenia",
+      "note": "Zobrazené sú cvičenia pre {n}-ročné deti.",
+      "showAll": "Zobraziť všetky",
+      "age": {
+        "option": "{n} rokov"
+      }
+    },
+    "list": {
+      "title": "Všetky cvičenia",
+      "label": "Cvičenia podľa oblastí"
+    },
+    "empty": "Pre tento vek tu zatiaľ nie sú žiadne cvičenia.",
+    "agePillLabel": "{n} rokov",
+    "agePill": {
+      "label": "Vek dieťaťa: {value}. Zmeniť"
+    },
+    "restart": {
+      "title": "Začať odznova?",
+      "body": "Odpovede, ktoré ste už zaznamenali, sa zahodia.",
+      "confirm": "Začať odznova"
+    }
+  },
+  "exercise": {
+    "number": "Cvičenie {n}",
+    "ages": "{min}–{max} rokov",
+    "done": "Hotové",
+    "doneOn": "Hotové {date}",
+    "doneTimes": "Hotové {n}×",
+    "inProgress": "Rozpracované",
+    "notStarted": "Zatiaľ neskúšané",
+    "agesValue": "{min}–{max} rokov"
+  },
+  "area": {
+    "label": "Oblasť",
+    "stories": {
+      "name": "Príbehy a porozumenie",
+      "desc": "Dieťa prerozpráva príbeh a hľadá príčiny a súvislosti."
+    },
+    "logic": {
+      "name": "Logika a uvažovanie",
+      "desc": "Hádanky, poradie a triedenie. Dieťa vysvetľuje, prečo si to myslí."
+    },
+    "sounds": {
+      "name": "Slová a hlásky",
+      "desc": "Hry so slovami a hláskami, ktoré pripravujú na čítanie a písanie."
+    },
+    "feelings": {
+      "name": "Emócie a vzťahy",
+      "desc": "Rozhovory o pocitoch, priateľstve a o tom, čo je správne."
+    },
+    "thinking": {
+      "name": "Premýšľanie o vlastnom myslení",
+      "desc": "Dieťa plánuje, odhaduje, ako si je isté, a hodnotí, čo sa mu podarilo."
+    }
+  },
+  "qtype": {
+    "label": "Typ otázky",
+    "completion": {
+      "name": "Doplnenie",
+      "desc": "Dieťa dokončí vetu. Precvičuje slovnú zásobu a pamäť."
+    },
+    "recall": {
+      "name": "Vybavenie",
+      "desc": "Dieťa si spomenie, čo sa stalo. Precvičuje pamäť a poradie udalostí."
+    },
+    "open": {
+      "name": "Otvorená",
+      "desc": "Dieťa rozpráva vlastnými slovami. Rozvíja súvislé vyjadrovanie."
+    },
+    "wh": {
+      "name": "Otázka čo–prečo",
+      "desc": "Kto, čo, kde, prečo, ako. Rozvíja slovnú zásobu a uvažovanie o príčinách."
+    },
+    "distancing": {
+      "name": "Prepojenie so životom",
+      "desc": "Dieťa spojí príbeh s vlastnou skúsenosťou."
+    }
+  },
+  "tier": {
+    "label": "Odpoveď dieťaťa",
+    "strong": {
+      "name": "Silná odpoveď",
+      "hint": "Úplná a jasná",
+      "helper": "Odpoveď je úplná. Teraz môžete dieťa posunúť o kúsok ďalej.",
+      "short": "Silná"
+    },
+    "partial": {
+      "name": "Čiastočná",
+      "hint": "Časť tam je, niečo chýba",
+      "helper": "Časť odpovede už zaznela. Malá nápoveda pomôže doplniť zvyšok.",
+      "short": "Čiastočná"
+    },
+    "needs": {
+      "name": "Potrebuje oporu",
+      "hint": "Ticho, „neviem“ alebo mimo témy",
+      "helper": "Nie je to neúspech, ale pozvánka pomôcť. Ponúknite menšiu nápovedu, nie hotovú odpoveď.",
+      "short": "Potrebuje oporu"
+    },
+    "none": {
+      "name": "Bez záznamu"
+    }
+  },
+  "detail": {
+    "format": "Formát",
+    "ages": "Vek",
+    "duration": "Trvanie",
+    "area": "Oblasť",
+    "questions": "Otázky",
+    "skills": "Čo rozvíja",
+    "materials": "Pomôcky",
+    "materialsNone": "Nič netreba",
+    "frameworks": "Metódy",
+    "beforeStart": "Pred začiatkom",
+    "beforeStartBody": "Sadnite si vedľa dieťaťa na pokojné miesto. Telefón držte vy a čítajte nahlas. Ak sa dieťa unaví, pokojne skončite a vráťte sa k cvičeniu inokedy.",
+    "slovakNote": "Poznámka k slovenčine",
+    "research": "Z čoho cvičenie vychádza",
+    "start": "Začať",
+    "continue": "Pokračovať",
+    "restart": "Začať odznova",
+    "lastDone": "Naposledy {date}",
+    "back": "Cvičenia",
+    "summary": {
+      "read": "Spolu si prečítate krátky text a porozprávate sa o ňom ({questions}).",
+      "pictures": "Ukážete dieťaťu obrázky a porozprávate sa o nich ({questions}).",
+      "parent": "Spolu sa zahráte a potom sa o tom porozprávate ({questions}).",
+      "reflection": "Krátke spoločné zamyslenie hneď po inom cvičení ({questions})."
+    },
+    "researchFrameworks": "Metódy: {list}",
+    "activeOther": "Máte rozpracované „{title}“.",
+    "beforeStartPictures": "Sadnite si vedľa dieťaťa na pokojné miesto. Telefón podržte tak, aby dieťa dobre videlo obrázok, a otázky čítajte nahlas.",
+    "beforeStartReflection": "Toto cvičenie zaraďte hneď po ktorejkoľvek inej úlohe, keď ju máte s dieťaťom v čerstvej pamäti."
+  },
+  "stimulus": {
+    "story": "Príbeh",
+    "puzzle": "Hádanka",
+    "game": "Hra",
+    "picture": "Obrázok",
+    "reflection": "Úvaha"
+  },
+  "player": {
+    "progress": "Postup cvičenia",
+    "close": "Zavrieť cvičenie",
+    "intro": "Úvod",
+    "sayToChild": "Povedzte dieťaťu",
+    "readAloud": "Prečítajte nahlas",
+    "showPicture": "Ukážte dieťaťu obrázok",
+    "pictureDescription": "Opis obrázka",
+    "pictureOf": "Obrázok {n} z {total}",
+    "picturePrev": "Predchádzajúci obrázok",
+    "pictureNext": "Ďalší obrázok",
+    "questionOf": "Otázka {n} z {total}",
+    "purpose": "Čo rozvíja",
+    "ask": "Spýtajte sa",
+    "listenTip": "Nechajte dieťaťu čas na premyslenie.",
+    "howAnswered": "Ako dieťa odpovedalo?",
+    "chooseHint": "Vyberte najbližšiu možnosť. Žiadna nie je chyba.",
+    "sayNext": "Povedzte",
+    "examples": "Príklady odpovedí",
+    "childSaid": "Dieťa povedalo",
+    "why": "Prečo",
+    "showAll": "Všetky príklady odpovedí",
+    "hideAll": "Skryť príklady odpovedí",
+    "changeTier": "Zmeniť odpoveď",
+    "next": "Ďalej",
+    "back": "Späť",
+    "toWrapUp": "Na záver",
+    "wrapUp": "Na záver spolu",
+    "done": "Hotovo",
+    "textSize": "Veľkosť textu",
+    "textSmaller": "Zmenšiť text",
+    "textLarger": "Zväčšiť text",
+    "exit": {
+      "title": "Ukončiť cvičenie?",
+      "body": "Uložíme, kde ste skončili. Pokračovať môžete neskôr.",
+      "confirm": "Ukončiť",
+      "cancel": "Pokračovať v cvičení",
+      "discard": "Zahodiť rozpracované"
+    },
+    "toQuestions": "Ďalej k otázkam",
+    "forParent": "Pre vás, nečítajte nahlas",
+    "skipQuestion": "Preskočiť otázku",
+    "whichExample": "Čomu sa odpoveď dieťaťa najviac podobala?",
+    "showAllShort": "Všetky",
+    "allAnswers": "Príklady odpovedí",
+    "useAnswer": "Vybrať",
+    "useAnswerLabel": "Vybrať túto odpoveď",
+    "summaryTitle": "Dnešné cvičenie",
+    "summaryNote": "Nie sú to body ani známka. Otázky, pri ktorých dieťa potrebovalo oporu, vám napovedia, čo skúsiť nabudúce.",
+    "skipped": "Bez záznamu: {n}",
+    "pictures": "Obrázky",
+    "openPicture": "Zväčšiť obrázok",
+    "pictureViewer": "Obrázok na celú obrazovku",
+    "other": {
+      "title": "Máte rozpracované iné cvičenie",
+      "body": "Cvičenie „{title}“ ste nedokončili. Ak začnete „{next}“, rozpracované sa zahodí.",
+      "keep": "Pokračovať v rozpracovanom",
+      "discard": "Zahodiť a začať nové"
+    },
+    "showStory": "Zobraziť príbeh",
+    "showInstructions": "Zobraziť zadanie",
+    "showPictures": "Ukázať obrázky",
+    "prepare": "Pripravte si: {materials}",
+    "reflectNext": "Pokračovať krátkym zamyslením (5 min)"
+  },
+  "summary": {
+    "title": "Cvičenie je hotové",
+    "thanks": "Ďakujeme za spoločný čas.",
+    "answered": "Spolu ste prešli {questions}.",
+    "tiers": "Silná odpoveď: {strong} · Čiastočná: {partial} · Potrebuje oporu: {needs}",
+    "note": "Otázky, pri ktorých dieťa potrebovalo oporu, vám napovedia, čo skúsiť nabudúce.",
+    "saved": "Uložené do Pokroku.",
+    "done": "Hotovo",
+    "toList": "Späť na cvičenia"
+  },
+  "progress": {
+    "title": "Pokrok",
+    "intro": "Prehľad cvičení, ktoré ste spolu urobili. Nejde o body ani o skóre.",
+    "tried": "{n} z {total} cvičení vyskúšaných",
+    "history": "História",
+    "item": "{date} · {title}",
+    "itemTiers": "Silná odpoveď: {strong}, čiastočná: {partial}, potrebuje oporu: {needs}",
+    "unfinished": "Nedokončené",
+    "today": "Dnes",
+    "yesterday": "Včera",
+    "empty": {
+      "title": "Zatiaľ tu nič nie je",
+      "body": "Keď dokončíte prvé cvičenie, nájdete ho tu.",
+      "action": "Vybrať cvičenie"
+    },
+    "stat": {
+      "sessionsLabel": "dokončených cvičení",
+      "tried": "vyskúšaných cvičení",
+      "questions": "zodpovedané otázky",
+      "of": "z {total}",
+      "sessions": "{n, plural, one {dokončené cvičenie} few {dokončené cvičenia} other {dokončených cvičení}}"
+    },
+    "open": "Zobraziť záznam: {title}",
+    "detail": {
+      "answers": "Odpovede dieťaťa",
+      "unanswered": "Bez záznamu"
+    },
+    "repeat": "Zopakovať cvičenie",
+    "resume": "Pokračovať v cvičení: {title}",
+    "legend": {
+      "strong": "Silná",
+      "partial": "Čiastočná",
+      "needs": "Potrebuje oporu"
+    }
+  },
+  "about": {
+    "title": "O metóde",
+    "howItWorks": "Ako to funguje",
+    "research": "Výskum, na ktorom cvičenia stoja",
+    "principles": "Dôležité vedieť",
+    "references": "Zdroje",
+    "refsLabel": "Zdroje: {refs}",
+    "privacy": "Súkromie",
+    "disclaimer": "Upozornenie",
+    "settingsLabel": "Nastavenia",
+    "version": "Verzia {version}",
+    "refsClose": "Zdroje",
+    "tiersLabel": "Tri úrovne odpovede",
+    "tiers": {
+      "intro": "Po každej otázke vyberiete príklad, ktorému sa odpoveď dieťaťa najviac podobá. Nie je to známka, len pomôcka, čo povedať ďalej."
+    },
+    "qtypes": "Päť typov otázok",
+    "settings": {
+      "preview": "Takto bude vyzerať text, ktorý čítate nahlas."
+    },
+    "refsOpen": "Zobraziť zdroj {n}"
+  },
+  "settings": {
+    "title": "Nastavenia",
+    "childAgeLabel": "Vek dieťaťa",
+    "childAge": {
+      "help": "Podľa veku odporúčame cvičenia.",
+      "notSet": "Nevybraný"
+    },
+    "languageLabel": "Jazyk",
+    "language": {
+      "sk": "Slovenčina",
+      "en": "English",
+      "de": "Deutsch",
+      "deHint": "Obsah cvičení zostane v slovenčine."
+    },
+    "themeLabel": "Vzhľad",
+    "theme": {
+      "system": "Podľa systému",
+      "light": "Svetlý",
+      "dark": "Tmavý"
+    },
+    "textSizeLabel": "Veľkosť textu",
+    "textSize": {
+      "small": "Menší",
+      "normal": "Bežný",
+      "large": "Väčší",
+      "xlarge": "Najväčší",
+      "preview": "Takto bude vyzerať text, ktorý čítate nahlas."
+    }
+  },
+  "toast": {
+    "dismiss": "Zavrieť"
+  },
+  "notFound": {
+    "title": "Stránka sa nenašla",
+    "body": "Táto stránka neexistuje alebo bola presunutá.",
+    "action": "Späť na cvičenia"
+  },
+  "error": {
+    "title": "Niečo sa nepodarilo",
+    "body": "Skúste to prosím znova. Ak problém pretrváva, obnovte stránku.",
+    "retry": "Skúsiť znova"
+  },
+  "nav": {
+    "main": "Hlavná navigácia",
+    "unread": "{n, plural, one {# nová správa} few {# nové správy} other {# nových správ}}"
+  },
+  "format": {
+    "story": "Príbeh",
+    "pictureStory": "Obrázkový príbeh",
+    "picture": "Obrázok",
+    "riddle": "Hádanka",
+    "wordGame": "Slovná hra",
+    "dilemma": "Dilema",
+    "reflection": "Úvaha",
+    "task": "Úloha"
+  },
+  "stepper": {
+    "decrease": "Menej",
+    "increase": "Viac",
+    "value": "Hodnota: {n}"
+  }
+}

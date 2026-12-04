@@ -1,0 +1,290 @@
+{
+  "slug": "cv-10",
+  "n": 10,
+  "lang": "sk",
+  "area": "feelings",
+  "title": "Problém so spravodlivým delením",
+  "format": "Sociálno-emočná dilema",
+  "ageMin": 8,
+  "ageMax": 10,
+  "time": "10–15 min",
+  "frameworks": [
+    "Dialogické čítanie (CROWD/PEER)",
+    "Zóna najbližšieho vývinu a postupná opora",
+    "Zaujatie pohľadu druhého"
+  ],
+  "skills": [
+    "Zaujatie pohľadu druhého",
+    "Úsudok o spravodlivosti",
+    "Riešenie konfliktov",
+    "Vyjednávanie",
+    "Empatické počúvanie"
+  ],
+  "materials": "Žiadne",
+  "setup": "Dnes budeme premýšľať o zapeklitom probléme, ktorý mali dvaja súrodenci. Dobre počúvaj a potom sa spolu porozprávame o tom, čo by mohli urobiť.",
+  "stimulusLabel": "Príbeh na čítanie nahlas",
+  "stimulus": "Matej a Petra prišli zo školy hladní. Mama im v chladničke nechala jeden kúsok pizze, len jeden. Obaja ho veľmi chceli. „Som úplne vyhladovaný,“ povedal Matej. „Z futbalu som prišiel neskoro a celý deň som nič nejedol.“ Petra pokrútila hlavou. „Ja som vynechala obed, lebo sme boli na školskom výlete, takže som aj ja strašne hladná!“ Pozerali sa na ten kúsok pizze. Matej ho chcel rozrezať napoly, ale Petra povedala: „Z polovice sa ani jeden z nás nenaje.“ Petra si chcela hodiť mincou, ale Matej namietol: „To nie je spravodlivé. Prečo by mala rozhodnúť náhoda?“ Mali aj jeden spoločný tablet, ktorý im rodičia dovolili používať. Matej ho potreboval na domácu úlohu. Petra si chcela pozrieť svoj obľúbený seriál. Obaja mali do večere ešte čas. Pozreli sa na seba. Ako to vyriešiť, aby boli spokojní obaja?",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Prečo si myslíš, že Matej a Petra nemohli pizzu jednoducho rozrezať napoly a byť spokojní?",
+      "purpose": "Rozvíja chápanie toho, v čom je skutočný problém: samotné rozdelenie na rovnaké časti hlad nezaženie",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Lebo sú obaja strašne hladní a z polovice kúska by sa ani jeden nenajedol, ostali by hladní aj potom.",
+          "why": "Dieťa chápe, že problém nie je v samotnom delení, ale v tom, či porcia stačí na zasýtenie.",
+          "next": "Presne tak. Spravodlivé niekedy neznamená rovnako veľké, ale to, že každý dostane, čo potrebuje."
+        },
+        {
+          "tier": "strong",
+          "quote": "Lebo polovica kúska je primalá. Obaja chcú celý kúsok.",
+          "why": "Dieťa vystihlo jadro sporu: každý potrebuje viac ako polovicu, aby sa cítil spokojný.",
+          "next": "Správne, a práve v tom je háčik. Je tam len jeden celý kúsok, ale dvaja hladní súrodenci."
+        },
+        {
+          "tier": "partial",
+          "quote": "Lebo sú obaja hladní a pizza nestačí.",
+          "why": "Dieťa pomenovalo nedostatok, ale nevysvetlilo, prečo delenie nepomôže.",
+          "next": "Áno. A čo by sa stalo s každým z nich, keby zjedol len polovicu namiesto celého kúska?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Petra povedala, že by sa z toho nenajedli. Nechcela to rozrezať.",
+          "why": "Dieťa prerozpráva detail z príbehu, ale nevysvetlí dôvod.",
+          "next": "Dobre. A čo si asi Petra myslela? Prečo by sa z polovice nenajedli?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, možno len nechceli.",
+          "why": "Dieťa sa zatiaľ nezapojilo do úvahy z príbehu.",
+          "next": "Spýtam sa inak: keď si naozaj veľmi hladný a zješ len polovicu kúska, budeš ešte stále hladný?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Lebo by to bolo čudné.",
+          "why": "Dieťa neuvádza dôvod spojený s hladom, nasýtením ani spravodlivosťou.",
+          "next": "Rozumiem. Zamyslime sa nad tým, akí boli hladní. Matej povedal, že celý deň nejedol. Stačila by mu polovica kúska?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Petra si chcela hodiť mincou, aby rozhodla, kto dostane pizzu. Čo si myslíš o tomto nápade?",
+      "purpose": "Vedie k hodnoteniu spravodlivosti: je náhoda spravodlivá, keď vieme, že potreby sú rozdielne?",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Podľa mňa to nie je spravodlivé, lebo to rozhodne len náhoda, a pritom vieme, že Matej je veľmi hladný, lebo celý deň nejedol. Pizzu by mal dostať ten, kto ju potrebuje viac.",
+          "why": "Dieťa odmieta hod mincou, lebo neberie do úvahy známy a podstatný rozdiel v potrebách.",
+          "next": "To je dobre premyslené. Hovoríš, že spravodlivé môže byť pozrieť sa, kto to potrebuje viac, a nenechať to na náhode."
+        },
+        {
+          "tier": "strong",
+          "quote": "Hod mincou je len náhoda, takže o tom nerozhodne ani jeden z nich. Ale Matej je hladnejší, tak by to mal možno dostať on.",
+          "why": "Dieťa chápe, že rozhoduje náhoda, a posúva sa k riešeniu podľa toho, kto čo potrebuje.",
+          "next": "Dobre si to premyslel. Všimol si si, že minca vôbec neberie do úvahy, čo naozaj potrebujú."
+        },
+        {
+          "tier": "partial",
+          "quote": "Je to tak trochu spravodlivé, lebo obaja majú rovnakú šancu vyhrať.",
+          "why": "Dieťa vidí formálnu rovnosť (rovnaká šanca), ale neporovná ju s tým, že potreby sú rozdielne.",
+          "next": "Aj to je jeden pohľad. Ale záleží na tom, že už vieme, že jeden z nich je hladnejší?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hod mincou je spravodlivý. Každý má šancu päťdesiat na päťdesiat.",
+          "why": "Dieťa chápe spravodlivosť ako rovnakú pravdepodobnosť a nezohľadňuje situáciu.",
+          "next": "O šanci je to pravda. Pamätáš si, prečo Matej s hodom mincou nesúhlasil?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Možno by to išlo? Že panna alebo orol?",
+          "why": "Dieťa uvažuje len minimálne: opíše postup, ale neposúdi ho.",
+          "next": "Fungovať by to mohlo. Ale keby si vedel, že tvoj súrodenec je hladnejší ako ty, bolo by ti v poriadku, keby o jedle rozhodol hod mincou?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nie, lebo… hm… možno nemá rád mince?",
+          "why": "Dieťa míňa podstatu sporu a vymyslí si nepodstatnú námietku.",
+          "next": "Myslím, že o to nešlo. Premýšľajme: Matej celý deň nejedol. Zdalo by sa mu spravodlivé, keby o jedle rozhodla náhoda, a nie to, ako veľmi ho potrebuje?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Matej potreboval tablet na domácu úlohu, ale Petra si na ňom chcela pozrieť svoj seriál. Čo by tu bolo spravodlivé? Ako by mohli byť spokojní obaja?",
+      "purpose": "Uplatňuje úvahy o spravodlivosti na inú vec, pri ktorej rozhoduje najmä čas",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Mohli by sa striedať. Matej by si najprv spravil domácu úlohu, povedzme pätnásť minút, a potom by si Petra pozrela seriál. Takto by ho mohli používať obaja.",
+          "why": "Dieťa navrhuje praktické riešenie, pri ktorom sa súrodenci striedajú jeden po druhom, delia si čas a rešpektujú potreby oboch.",
+          "next": "Dobrý plán: nerozdeliť tablet, ale čas. A ako by vedeli, kedy sa majú vymeniť?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Mohli by ho používať každý inokedy. Matej by si najprv spravil domácu úlohu a Petra by si potom mohla pozrieť seriál, ešte pred večerou.",
+          "why": "Dieťa vidí, že konflikt rieši načasovanie, a navrhuje logické poradie.",
+          "next": "Áno. A všimol si si aj to, že „pred večerou“ im dáva časovú hranicu, takže obaja vedia, dokedy majú čas."
+        },
+        {
+          "tier": "partial",
+          "quote": "Možno by sa striedali? Alebo by ho mal každý polovicu času.",
+          "why": "Dieťa má správny nápad (striedanie), ale nevie ho presnejšie opísať.",
+          "next": "Dobrý nápad. A čo by si im poradil, aby každý vedel, ako dlho môže tablet používať?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Mohli by ho používať obaja? Naraz?",
+          "why": "Dieťa si ešte neuvedomuje, že tablet môže naraz používať len jeden, a navrhuje spoločné používanie.",
+          "next": "Hm, dá sa na jednom tablete naraz pozerať seriál a robiť domácu úlohu?"
+        },
+        {
+          "tier": "needs",
+          "quote": "No… tablet by mohol dostať Matej, asi.",
+          "why": "Dieťa dá tablet jednému z nich a dilemu spravodlivosti nerieši.",
+          "next": "To je jedna možnosť. A čo Petra? Bola by spokojná, keby musela celý ten čas čakať?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Možno by sa pohádali?",
+          "why": "Dieťa nenavrhuje žiadne konštruktívne riešenie, predpovedá len spor.",
+          "next": "To sa môže stať, ak sa nedohodnú na pláne. Napadá ti, ako by mohli obaja dostať, čo potrebujú?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "A teraz si spomeň na chvíľu, keď si ty chcel niečo v tom istom čase ako brat, sestra alebo kamarát. Čo to bolo a ako ste to vyriešili, alebo prečo ste to nevyriešili?",
+      "purpose": "Spája príbeh s vlastnou skúsenosťou dieťaťa a rozvíja uvedomovanie si toho, ako samo uvažuje o spravodlivosti",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "S bratom sme sa obaja chceli hrať s tým istým legom. Dohodli sme sa, že každý postaví niečo iné, ale o kocky sa podelíme, a nakoniec sme z toho spolu postavili jeden veľký hrad. Obaja sme boli spokojní.",
+          "why": "Dieťa si vybavilo konkrétnu situáciu a opisuje tvorivé spoločné riešenie.",
+          "next": "To je skvelé. Namiesto striedania ste z toho spravili niečo, čo sa dalo robiť spolu. Šikovné!"
+        },
+        {
+          "tier": "strong",
+          "quote": "S kamarátkou sme naraz chceli tú istú hojdačku. Merali sme si čas: ona mala päť minút, potom ja päť minút, a to bolo spravodlivé.",
+          "why": "Dieťa si vybavilo skutočnú situáciu a spravodlivé riešenie s jasne určeným časom.",
+          "next": "Pekné, merali ste si čas, takže bolo jasné, že je to spravodlivé. Fungovalo to?"
+        },
+        {
+          "tier": "partial",
+          "quote": "So sestrou sme chceli pozerať každá iný seriál. Najprv sme pozerali ten jej a potom môj.",
+          "why": "Dieťa uvádza podobné riešenie, ale nevysvetľuje, ako sa dohodli ani ako určili poradie.",
+          "next": "Dobre, takže ste sa striedali. Ako ste sa rozhodli, kto bude prvý?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Chceli sme tú istú hračku a mama nám prikázala, aby sme sa o ňu podelili.",
+          "why": "Dieťa opisuje výsledok, ale nie dôvody ani to, ako sa určilo, čo je spravodlivé.",
+          "next": "Takže za vás rozhodol dospelý. Bolo to podľa teba spravodlivé, alebo by ste to so súrodencom vedeli vyriešiť aj sami?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Hm, myslím, že som chcel nejakú maškrtu a brat tiež.",
+          "why": "Dieťa si vybavuje nejasnú situáciu a neopisuje riešenie ani žiadnu úvahu.",
+          "next": "Akú maškrtu? A čo sa stalo? Dostali ste obaja, alebo niekto zostal bez nej?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nepamätám si.",
+          "why": "Dieťa si nič nevybavilo alebo sa do rozhovoru nezapája.",
+          "next": "To je v poriadku. Skús teraz: je niečo, čo tento týždeň chceš ty aj tvoj kamarát alebo súrodenec?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Predstav si, že radíš Matejovi a Petre s pizzou aj s tabletom. Čo by pomohlo, aby obaja mali pocit, že riešenie je naozaj spravodlivé? Povedz jednu vec.",
+      "purpose": "Zhŕňa princípy spravodlivosti a vedie dieťa k tomu, aby povedalo, kedy riešenie spravodlivo aj pôsobí, nielen navonok vyzerá",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Mali by sa na pláne dohodnúť ešte predtým, ako niečo urobia. Porozprávajú sa spolu a povedia: „Dobre, obaja si myslíme, že je to spravodlivé,“ aby sa nikto necítil oklamaný alebo odstrčený.",
+          "why": "Dieťa vidí vzájomnú dohodu ako kľúčovú podmienku toho, aby obaja riešenie aj vnútorne prijali.",
+          "next": "Presne. Spravodlivosť nie je len to, čo sa stane, ale aj to, ako sa pri tom spolu cítia."
+        },
+        {
+          "tier": "strong",
+          "quote": "Obaja by mali dostať niečo z toho, čo chceli, aj keď nie všetko. Matej dostane pizzu aj trochu času na tablete a Petra čas na tablete a neskôr možno nejakú maškrtu.",
+          "why": "Dieťa uplatňuje zásadu čiastočného uspokojenia v oboch sporoch a dbá na dôstojnosť oboch.",
+          "next": "To je naozaj múdre. Hovoríš, že nikto by nemal mať pocit, že úplne prehral."
+        },
+        {
+          "tier": "partial",
+          "quote": "Mohli by sa jeden druhému ospravedlniť a sľúbiť, že sa nabudúce budú deliť lepšie.",
+          "why": "Dieťa vníma potrebu zmierenia, ale nevysvetlí, čo robí súčasné riešenie spravodlivým.",
+          "next": "To je milé. A myslíš, že by im ospravedlnenie pomohlo aj k tomu, aby riešenie považovali za spravodlivé?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Pizzu by mal najprv dostať ten, kto je hladnejší.",
+          "why": "Dieťa uplatňuje zásadu spravodlivosti, ale nerieši tablet ani celkový obraz situácie.",
+          "next": "To je dobré pravidlo pre pizzu. A čo by pri tablete pomohlo, aby to obaja považovali za spravodlivé?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Aby sa im to páčilo? Alebo… aby sa prestali hádať?",
+          "why": "Dieťa naznačuje potrebu emočnej zhody, ale chýbajú mu slová o spravodlivosti.",
+          "next": "Áno. A čo by im pomohlo prestať sa hádať a byť spokojní? Čo by ich oboch priviedlo k tomu, aby povedali: „To je spravodlivé“?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mali by sa striedať.",
+          "why": "Dieťa zopakuje spôsob riešenia, ale nehovorí o pocite ani o vzťahu medzi súrodencami.",
+          "next": "Striedanie je súčasť riešenia. Ale zamysli sa: keby si bol ten, kto musí na pizzu čakať, čo by ti pomohlo, aby ti čakanie nevadilo?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Predstav si, že si Matej alebo Petra. Čo chceš, aby ten druhý pochopil o tom, ako to vidíš ty, skôr ako sa spolu dohodnete na pláne?",
+      "purpose": "Prehlbuje schopnosť zaujať pohľad druhého a ukazuje, či dieťa chápe empatiu ako predpoklad spravodlivosti",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Keby som bol Matej, chcel by som, aby Petra vedela, že som od rána naozaj nič nejedol, takže nie som len pažravý, moje telo to jedlo naozaj potrebuje. A keby som bola Petra, chcela by som, aby vedel, že sa na svoj seriál teším celý deň a robí mi radosť, takže aj to je pre mňa dôležité.",
+          "why": "Dieťa vie vyjadriť oba pohľady, uznáva každý ako oprávnený a rozlišuje potrebu od nároku.",
+          "next": "To je krásne. Hovoríš, že obe potreby sú skutočné, hoci sú to potreby iného druhu."
+        },
+        {
+          "tier": "strong",
+          "quote": "Keby som bol Matej, chcel by som, aby vedela, že som naozaj hladný. A keby som bola Petra, chcela by som, aby vedel, že som dlho čakala na chvíľu, keď si môžem oddýchnuť a pozrieť si svoj seriál.",
+          "why": "Dieťa jasne vysvetlí obe pozície a uznáva rôzne, ale rovnako oprávnené dôvody.",
+          "next": "Dobre. Takže hovoríš, že každý z nich by mal pochopiť dôvod toho druhého, nielen to, čo chce."
+        },
+        {
+          "tier": "partial",
+          "quote": "Chcel by som, aby pochopili, že sú obaja hladní alebo že obaja niečo chcú, takže ani jeden nie je zlý.",
+          "why": "Dieťa uznáva, že potreby oboch sú oprávnené, ale nerozvíja, prečo je potreba každého z nich dôležitá.",
+          "next": "Správne, ani jeden z nich nie je sebecký naschvál. Čo konkrétne by im pomohlo, aby každý lepšie pochopil, ako to vidí ten druhý?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Chcel by som, aby vedeli, že som to naozaj chcel.",
+          "why": "Dieťa vyjadrí túžbu, ale nerozvíja súvislosti ani hlbšie porozumenie.",
+          "next": "To je dôležité. A vieš mi povedať, prečo si to chcel tak veľmi? Čo by to pomohlo pochopiť tomu druhému?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Hm, že by mali počkať.",
+          "why": "Dieťa otázke nerozumelo a zamieňa pochopenie s prijatím nespravodlivosti.",
+          "next": "Skúsim to povedať inak: keď sa so súrodencom o niečo delíte, čo chceš, aby pochopil o tom, ako sa cítiš ty?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Že to nie je fér.",
+          "why": "Dieťa pomenuje problém, ale nie empatické poznanie, ktoré je potrebné na jeho vyriešenie.",
+          "next": "Nie je to fér, súhlasím. Ale čo je na tom pre teba ťažké? Tvoj hlad, alebo to, ako veľmi sa tešíš na seriál?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Dnes si veľmi dobre premýšľal. Spravodlivosť nie je vždy ľahká, hlavne keď dvaja chcú niečo iné a nie je dosť pre oboch. Najlepšie riešenia vznikajú vtedy, keď každý pochopí, prečo na tom druhému záleží, a keď plán vymyslia spolu, aby mali obaja pocit, že ich ten druhý vypočul. Keď sa nabudúce budeš s kamarátom alebo súrodencom o niečo deliť, spomeň si na Mateja a Petru a polož si otázku: Rozumiem tomu, ako to vidí ten druhý? A rozumie on tomu, ako to vidím ja? To je často prvý krok k plánu, ktorý naozaj funguje.",
+  "research": "Cvičenie uplatňuje cyklus PEER (podnet, hodnotenie, rozšírenie, zopakovanie) v šiestich postupne vedených otázkach: od porozumenia príbehu (otázky 1 – 2) cez riešenie problému (otázka 3) a vlastnú skúsenosť (otázka 4) po syntézu (otázky 5 – 6). Každá úroveň vzorovej odpovede dáva rodičovi konkrétny krok: rozšírenie odpovede (pri silnej a čiastočnej) alebo postupnú oporu v zóne najbližšieho vývinu (pri odpovedi Potrebuje oporu), aby dieťa zostalo v produktívnej výzve. Otázka Prepojenie so životom (otázka 4) prepája príbeh s vlastnými zážitkami dieťaťa so spravodlivosťou a prehlbuje metakognitívne uvedomovanie. Otázky 5 – 6 posúvajú dieťa od toho, čo je spravodlivé, k tomu, čo robí spravodlivosť skutočnou (dohoda, dôstojnosť, empatia), v duchu Vygotského myšlienky, že porozumenie sa prehlbuje spoločným dialógom.",
+  "stimulusKind": "read"
+}

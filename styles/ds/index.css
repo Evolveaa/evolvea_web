@@ -1,0 +1,7 @@
+/* Evolvea design system for the web — imported once by components/ds/DsRoot.tsx.
+   Everything is scoped to the `.ev` root (docs/REDESIGN.md §4.2). Screen CSS
+   (styles/ds/screens/*.css) is imported by the page or component that uses it. */
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+@import "./legacy-bridge.css";

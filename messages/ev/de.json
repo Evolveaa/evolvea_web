@@ -1,0 +1,397 @@
+{
+  "app": {
+    "name": "Evolvea",
+    "tagline": "Kurze Gespräche, die Sprache und Denken fördern.",
+    "subtitle": "Übungen für Eltern und Kinder von 6 bis 12 Jahren"
+  },
+  "tabs": {
+    "exercises": "Übungen",
+    "progress": "Fortschritt",
+    "about": "Über die Methode",
+    "messages": "Nachrichten",
+    "profile": "Profil"
+  },
+  "common": {
+    "next": "Weiter",
+    "back": "Zurück",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "ok": "Verstanden",
+    "loading": "Wird geladen…",
+    "skipToContent": "Zum Inhalt springen",
+    "minutes": "{n} Min.",
+    "separator": " · ",
+    "nOfTotal": "{n} von {total}",
+    "doneOfTotal": "{n} von {total} erledigt",
+    "textSizeNow": "Textgröße: {size}",
+    "optional": "(optional)",
+    "signOut": "Abmelden"
+  },
+  "count": {
+    "questions": "{n, plural, one {# Frage} other {# Fragen}}",
+    "exercises": "{n, plural, one {# Übung} other {# Übungen}}",
+    "years": "{n, plural, one {# Jahr} other {# Jahre}}",
+    "answers": "{n, plural, one {# Antwort} other {# Antworten}}",
+    "sessions": "{n, plural, one {# abgeschlossene Übung} other {# abgeschlossene Übungen}}"
+  },
+  "home": {
+    "greeting": {
+      "morning": "Guten Morgen",
+      "day": "Guten Tag",
+      "evening": "Guten Abend"
+    },
+    "intro": "Wählen Sie eine Übung. Sie brauchen nur einen ruhigen Ort und etwa 10 Minuten.",
+    "recommended": {
+      "label": "Als Nächstes empfohlen",
+      "first": "Beginnen Sie hiermit",
+      "action": "Starten",
+      "openExercise": "Übung öffnen",
+      "materials": "Material: {materials}"
+    },
+    "continue": {
+      "label": "Begonnene Übung",
+      "progress": "Sie sind bei Frage {n} von {total}",
+      "action": "Fortsetzen",
+      "restart": "Neu beginnen"
+    },
+    "allDone": {
+      "title": "Sie haben alle Übungen für dieses Alter gemacht",
+      "body": "Kommen Sie ruhig darauf zurück. Beim zweiten Mal antworten Kinder oft ausführlicher."
+    },
+    "filter": {
+      "label": "Übungen anzeigen",
+      "ageLabel": "Für {n} Jahre",
+      "all": "Alle",
+      "sheetTitle": "Übungen anzeigen",
+      "note": "Angezeigt werden Übungen für {n}-jährige Kinder.",
+      "showAll": "Alle anzeigen",
+      "age": {
+        "option": "{n} Jahre"
+      }
+    },
+    "list": {
+      "title": "Alle Übungen",
+      "label": "Übungen nach Bereichen"
+    },
+    "empty": "Für dieses Alter gibt es hier noch keine Übungen.",
+    "agePillLabel": "{n} Jahre",
+    "agePill": {
+      "label": "Alter des Kindes: {value}. Ändern"
+    },
+    "restart": {
+      "title": "Neu beginnen?",
+      "body": "Die bisher erfassten Antworten werden verworfen.",
+      "confirm": "Neu beginnen"
+    }
+  },
+  "exercise": {
+    "number": "Übung {n}",
+    "ages": "{min}–{max} Jahre",
+    "done": "Erledigt",
+    "doneOn": "Erledigt am {date}",
+    "doneTimes": "{n}× erledigt",
+    "inProgress": "Begonnen",
+    "notStarted": "Noch nicht ausprobiert",
+    "agesValue": "{min}–{max} Jahre"
+  },
+  "area": {
+    "label": "Bereich",
+    "stories": {
+      "name": "Geschichten und Verstehen",
+      "desc": "Ihr Kind erzählt eine Geschichte nach und sucht nach Ursachen und Zusammenhängen."
+    },
+    "logic": {
+      "name": "Logik und Denken",
+      "desc": "Rätsel, Reihenfolgen und Sortieren. Ihr Kind erklärt, warum es so denkt."
+    },
+    "sounds": {
+      "name": "Wörter und Laute",
+      "desc": "Spiele mit Wörtern und Lauten, die auf Lesen und Schreiben vorbereiten."
+    },
+    "feelings": {
+      "name": "Gefühle und Beziehungen",
+      "desc": "Gespräche über Gefühle, Freundschaft und darüber, was richtig ist."
+    },
+    "thinking": {
+      "name": "Über das eigene Denken nachdenken",
+      "desc": "Ihr Kind plant, schätzt ein, wie sicher es ist, und bewertet, was ihm gelungen ist."
+    }
+  },
+  "qtype": {
+    "label": "Fragetyp",
+    "completion": {
+      "name": "Ergänzen",
+      "desc": "Ihr Kind beendet einen Satz. Übt Wortschatz und Gedächtnis."
+    },
+    "recall": {
+      "name": "Erinnern",
+      "desc": "Ihr Kind erinnert sich, was passiert ist. Übt Gedächtnis und die Reihenfolge von Ereignissen."
+    },
+    "open": {
+      "name": "Offene Frage",
+      "desc": "Ihr Kind erzählt in eigenen Worten. Fördert zusammenhängendes Sprechen."
+    },
+    "wh": {
+      "name": "W-Frage",
+      "desc": "Wer, was, wo, warum, wie. Fördert Wortschatz und das Nachdenken über Ursachen."
+    },
+    "distancing": {
+      "name": "Bezug zum eigenen Leben",
+      "desc": "Ihr Kind verbindet die Geschichte mit eigenen Erfahrungen."
+    }
+  },
+  "tier": {
+    "label": "Antwort Ihres Kindes",
+    "strong": {
+      "name": "Starke Antwort",
+      "hint": "Vollständig und klar",
+      "helper": "Die Antwort ist vollständig. Jetzt können Sie Ihr Kind ein kleines Stück weiterführen.",
+      "short": "Stark"
+    },
+    "partial": {
+      "name": "Teilweise",
+      "hint": "Ein Teil ist da, etwas fehlt",
+      "helper": "Ein Teil der Antwort ist schon da. Ein kleiner Hinweis hilft, den Rest zu ergänzen.",
+      "short": "Teilweise"
+    },
+    "needs": {
+      "name": "Braucht Unterstützung",
+      "hint": "Stille, „weiß nicht“ oder am Thema vorbei",
+      "helper": "Das ist kein Misserfolg, sondern eine Einladung zu helfen. Geben Sie einen kleineren Hinweis, nicht die fertige Antwort.",
+      "short": "Braucht Unterstützung"
+    },
+    "none": {
+      "name": "Nicht erfasst"
+    }
+  },
+  "detail": {
+    "format": "Format",
+    "ages": "Alter",
+    "duration": "Dauer",
+    "area": "Bereich",
+    "questions": "Fragen",
+    "skills": "Was es fördert",
+    "materials": "Material",
+    "materialsNone": "Nichts nötig",
+    "frameworks": "Methoden",
+    "beforeStart": "Bevor Sie beginnen",
+    "beforeStartBody": "Setzen Sie sich an einem ruhigen Ort neben Ihr Kind. Sie halten das Gerät und lesen laut vor. Wenn Ihr Kind müde wird, hören Sie ruhig auf und machen ein anderes Mal weiter.",
+    "slovakNote": "Hinweis zur Sprache",
+    "research": "Forschung hinter der Übung",
+    "start": "Starten",
+    "continue": "Fortsetzen",
+    "restart": "Neu beginnen",
+    "lastDone": "Zuletzt am {date}",
+    "back": "Übungen",
+    "summary": {
+      "read": "Sie lesen gemeinsam einen kurzen Text und sprechen darüber ({questions}).",
+      "pictures": "Sie zeigen Ihrem Kind Bilder und sprechen darüber ({questions}).",
+      "parent": "Sie spielen gemeinsam und sprechen danach darüber ({questions}).",
+      "reflection": "Ein kurzes gemeinsames Nachdenken direkt nach einer anderen Übung ({questions})."
+    },
+    "researchFrameworks": "Methoden: {list}",
+    "activeOther": "Sie haben „{title}“ begonnen.",
+    "beforeStartPictures": "Setzen Sie sich an einem ruhigen Ort neben Ihr Kind. Halten Sie das Gerät so, dass Ihr Kind das Bild gut sieht, und lesen Sie die Fragen laut vor.",
+    "beforeStartReflection": "Machen Sie diese Übung direkt nach einer anderen, solange sie Ihnen und Ihrem Kind noch frisch im Gedächtnis ist."
+  },
+  "stimulus": {
+    "story": "Geschichte",
+    "puzzle": "Rätsel",
+    "game": "Spiel",
+    "picture": "Bild",
+    "reflection": "Nachdenken"
+  },
+  "player": {
+    "progress": "Fortschritt der Übung",
+    "close": "Übung schließen",
+    "intro": "Einführung",
+    "sayToChild": "Sagen Sie Ihrem Kind",
+    "readAloud": "Lesen Sie laut vor",
+    "showPicture": "Zeigen Sie Ihrem Kind das Bild",
+    "pictureDescription": "Bildbeschreibung",
+    "pictureOf": "Bild {n} von {total}",
+    "picturePrev": "Vorheriges Bild",
+    "pictureNext": "Nächstes Bild",
+    "questionOf": "Frage {n} von {total}",
+    "purpose": "Was es fördert",
+    "ask": "Fragen Sie",
+    "listenTip": "Lassen Sie Ihrem Kind Zeit zum Nachdenken.",
+    "howAnswered": "Wie hat Ihr Kind geantwortet?",
+    "chooseHint": "Wählen Sie die passendste Möglichkeit. Keine davon ist falsch.",
+    "sayNext": "Sagen Sie",
+    "examples": "Beispielantworten",
+    "childSaid": "Ihr Kind sagte",
+    "why": "Warum",
+    "showAll": "Alle Beispielantworten",
+    "hideAll": "Beispielantworten ausblenden",
+    "changeTier": "Antwort ändern",
+    "next": "Weiter",
+    "back": "Zurück",
+    "toWrapUp": "Zum Abschluss",
+    "wrapUp": "Gemeinsamer Abschluss",
+    "done": "Fertig",
+    "textSize": "Textgröße",
+    "textSmaller": "Text verkleinern",
+    "textLarger": "Text vergrößern",
+    "exit": {
+      "title": "Übung beenden?",
+      "body": "Wir merken uns, wo Sie aufgehört haben. Sie können später weitermachen.",
+      "confirm": "Beenden",
+      "cancel": "Mit der Übung weitermachen",
+      "discard": "Begonnene Übung verwerfen"
+    },
+    "toQuestions": "Weiter zu den Fragen",
+    "forParent": "Für Sie, nicht vorlesen",
+    "skipQuestion": "Frage überspringen",
+    "whichExample": "Welcher Antwort ähnelte die Antwort Ihres Kindes am meisten?",
+    "showAllShort": "Alle",
+    "allAnswers": "Beispielantworten",
+    "useAnswer": "Auswählen",
+    "useAnswerLabel": "Diese Antwort auswählen",
+    "summaryTitle": "Die heutige Übung",
+    "summaryNote": "Das sind keine Punkte und keine Noten. Die Fragen, bei denen Ihr Kind Unterstützung brauchte, zeigen Ihnen, was Sie nächstes Mal versuchen können.",
+    "skipped": "Nicht erfasst: {n}",
+    "pictures": "Bilder",
+    "openPicture": "Bild vergrößern",
+    "pictureViewer": "Bild im Vollbild",
+    "other": {
+      "title": "Eine andere Übung ist noch offen",
+      "body": "Sie haben „{title}“ nicht beendet. Wenn Sie „{next}“ beginnen, geht der bisherige Stand verloren.",
+      "keep": "Mit der offenen Übung weitermachen",
+      "discard": "Verwerfen und neu beginnen"
+    },
+    "showStory": "Geschichte anzeigen",
+    "showInstructions": "Aufgabe anzeigen",
+    "showPictures": "Bilder zeigen",
+    "prepare": "Legen Sie bereit: {materials}",
+    "reflectNext": "Mit kurzem Nachdenken weitermachen (5 Min.)"
+  },
+  "summary": {
+    "title": "Die Übung ist fertig",
+    "thanks": "Danke für die gemeinsame Zeit.",
+    "answered": "Gemeinsam haben Sie {questions} besprochen.",
+    "tiers": "Starke Antwort: {strong} · Teilweise: {partial} · Braucht Unterstützung: {needs}",
+    "note": "Die Fragen, bei denen Ihr Kind Unterstützung brauchte, zeigen Ihnen, was Sie nächstes Mal versuchen können.",
+    "saved": "Im Fortschritt gespeichert.",
+    "done": "Fertig",
+    "toList": "Zurück zu den Übungen"
+  },
+  "progress": {
+    "title": "Fortschritt",
+    "intro": "Ein Überblick über die Übungen, die Sie gemeinsam gemacht haben. Es geht nicht um Punkte oder Noten.",
+    "tried": "{n} von {total} Übungen ausprobiert",
+    "history": "Verlauf",
+    "item": "{date} · {title}",
+    "itemTiers": "Starke Antwort: {strong}, teilweise: {partial}, braucht Unterstützung: {needs}",
+    "unfinished": "Nicht beendet",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "empty": {
+      "title": "Hier ist noch nichts",
+      "body": "Wenn Sie die erste Übung abschließen, finden Sie sie hier.",
+      "action": "Übung auswählen"
+    },
+    "stat": {
+      "sessionsLabel": "abgeschlossene Übungen",
+      "tried": "ausprobierte Übungen",
+      "questions": "beantwortete Fragen",
+      "of": "von {total}",
+      "sessions": "{n, plural, one {abgeschlossene Übung} other {abgeschlossene Übungen}}"
+    },
+    "open": "Eintrag öffnen: {title}",
+    "detail": {
+      "answers": "Antworten Ihres Kindes",
+      "unanswered": "Nicht erfasst"
+    },
+    "repeat": "Übung wiederholen",
+    "resume": "Übung fortsetzen: {title}",
+    "legend": {
+      "strong": "Stark",
+      "partial": "Teilweise",
+      "needs": "Braucht Unterstützung"
+    }
+  },
+  "about": {
+    "title": "Über die Methode",
+    "howItWorks": "So funktioniert es",
+    "research": "Die Forschung hinter den Übungen",
+    "principles": "Gut zu wissen",
+    "references": "Quellen",
+    "refsLabel": "Quellen: {refs}",
+    "privacy": "Datenschutz",
+    "disclaimer": "Hinweis",
+    "settingsLabel": "Einstellungen",
+    "version": "Version {version}",
+    "refsClose": "Quellen",
+    "tiersLabel": "Drei Antwortstufen",
+    "tiers": {
+      "intro": "Nach jeder Frage wählen Sie das Beispiel, dem die Antwort Ihres Kindes am meisten ähnelt. Das ist keine Note, sondern eine Hilfe für das, was Sie als Nächstes sagen."
+    },
+    "qtypes": "Fünf Fragetypen",
+    "settings": {
+      "preview": "So sieht der Text aus, den Sie vorlesen."
+    },
+    "refsOpen": "Quelle {n} anzeigen"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "childAgeLabel": "Alter des Kindes",
+    "childAge": {
+      "help": "Je nach Alter empfehlen wir passende Übungen.",
+      "notSet": "Nicht gewählt"
+    },
+    "languageLabel": "Sprache",
+    "language": {
+      "sk": "Slovenčina",
+      "en": "English",
+      "de": "Deutsch",
+      "deHint": "Die Übungen selbst bleiben auf Slowakisch."
+    },
+    "themeLabel": "Darstellung",
+    "theme": {
+      "system": "Wie im System",
+      "light": "Hell",
+      "dark": "Dunkel"
+    },
+    "textSizeLabel": "Textgröße",
+    "textSize": {
+      "small": "Kleiner",
+      "normal": "Normal",
+      "large": "Größer",
+      "xlarge": "Am größten",
+      "preview": "So sieht der Text aus, den Sie vorlesen."
+    }
+  },
+  "toast": {
+    "dismiss": "Schließen"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "body": "Diese Seite existiert nicht oder wurde verschoben.",
+    "action": "Zurück zu den Übungen"
+  },
+  "error": {
+    "title": "Etwas ist schiefgelaufen",
+    "body": "Bitte versuchen Sie es erneut. Wenn das Problem bleibt, laden Sie die Seite neu.",
+    "retry": "Erneut versuchen"
+  },
+  "nav": {
+    "main": "Hauptnavigation",
+    "unread": "{n, plural, one {# neue Nachricht} other {# neue Nachrichten}}"
+  },
+  "format": {
+    "story": "Geschichte",
+    "pictureStory": "Bildergeschichte",
+    "picture": "Bild",
+    "riddle": "Rätsel",
+    "wordGame": "Wortspiel",
+    "dilemma": "Dilemma",
+    "reflection": "Nachdenken",
+    "task": "Aufgabe"
+  },
+  "stepper": {
+    "decrease": "Weniger",
+    "increase": "Mehr",
+    "value": "Wert: {n}"
+  }
+}

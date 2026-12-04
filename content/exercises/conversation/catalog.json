@@ -1,0 +1,402 @@
+[
+  {
+    "slug": "cv-01",
+    "domain": "narrative",
+    "modality": "guided",
+    "title": "Mačiatko na strome",
+    "summary": "Príbeh. Rozvíja: porozumenie príbehu, príčinné uvažovanie a vyjadrovanie pri riešení problémov.",
+    "parent_guide": "Pomôcky: žiadne. Sadnite si vedľa dieťaťa na pokojné miesto. Telefón držte vy a čítajte nahlas. Ak sa dieťa unaví, pokojne skončite a vráťte sa k cvičeniu inokedy.",
+    "difficulty": 1,
+    "age_min": 6,
+    "age_max": 8,
+    "duration_minutes": 13,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-01",
+      "area": "stories",
+      "stimulusKind": "read",
+      "questionCount": 8,
+      "pictureCount": 0
+    }
+  },
+  {
+    "slug": "cv-02",
+    "domain": "vocabulary",
+    "modality": "guided",
+    "title": "Záhada zmiznutých keksíkov",
+    "summary": "Logická hádanka (detektívka). Rozvíja: uvažovanie podložené dôkazmi, logika vylučovania a posúdenie istoty.",
+    "parent_guide": "Pomôcky: nič netreba, stopy aj podozrivých máte na obrazovke. Voliteľne malé rekvizity (omrvinky z keksíka, papierová stopa labky, lístok s odkazom). Sadnite si vedľa dieťaťa na pokojné miesto. Telefón držte vy a čítajte nahlas. Ak sa dieťa unaví, pokojne skončite a vráťte sa k cvičeniu inokedy.",
+    "difficulty": 2,
+    "age_min": 8,
+    "age_max": 10,
+    "duration_minutes": 18,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-02",
+      "area": "logic",
+      "stimulusKind": "read",
+      "questionCount": 6,
+      "pictureCount": 0
+    }
+  },
+  {
+    "slug": "cv-03",
+    "domain": "guided",
+    "modality": "guided",
+    "title": "Nové dievča v škole",
+    "summary": "Príbeh o emóciách a vzťahoch. Rozvíja: chápanie pohľadu druhých a empatia; riešenie sociálnych situácií; rozpoznávanie a pomenovanie emócií.",
+    "parent_guide": "Pomôcky: žiadne. Sadnite si vedľa dieťaťa na pokojné miesto. Telefón držte vy a čítajte nahlas. Ak sa dieťa unaví, pokojne skončite a vráťte sa k cvičeniu inokedy.",
+    "difficulty": 2,
+    "age_min": 7,
+    "age_max": 9,
+    "duration_minutes": 13,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-03",
+      "area": "feelings",
+      "stimulusKind": "read",
+      "questionCount": 6,
+      "pictureCount": 0
+    }
+  },
+  {
+    "slug": "cv-04",
+    "domain": "phonemic_awareness",
+    "modality": "guided",
+    "title": "Slovná hra: rýmy a slabiky",
+    "summary": "Slovná hra. Rozvíja: delenie slov na slabiky, vyčlenenie prvej hlásky a rozpoznávanie rýmov.",
+    "parent_guide": "Pomôcky: žiadne. Sadnite si vedľa dieťaťa na pokojné miesto. Telefón držte vy a čítajte nahlas. Ak sa dieťa unaví, pokojne skončite a vráťte sa k cvičeniu inokedy.",
+    "difficulty": 1,
+    "age_min": 6,
+    "age_max": 7,
+    "duration_minutes": 10,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-04",
+      "area": "sounds",
+      "stimulusKind": "parent",
+      "questionCount": 7,
+      "pictureCount": 0
+    }
+  },
+  {
+    "slug": "cv-05",
+    "domain": "guided",
+    "modality": "guided",
+    "title": "Nakoľko si si istý? Spoločné zamyslenie",
+    "summary": "Metakognitívna reflexia. Rozvíja: sebahodnotenie a primeraný odhad vlastnej istoty; uvedomovanie si vlastného učenia (metakognícia); strategické myslenie a plánovanie.",
+    "parent_guide": "Pomôcky: žiadne. Toto cvičenie zaraďte hneď po ktorejkoľvek inej úlohe, keď ju máte s dieťaťom v čerstvej pamäti.",
+    "difficulty": 2,
+    "age_min": 8,
+    "age_max": 12,
+    "duration_minutes": 8,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-05",
+      "area": "thinking",
+      "stimulusKind": "parent",
+      "questionCount": 7,
+      "pictureCount": 0
+    }
+  },
+  {
+    "slug": "cv-06",
+    "domain": "narrative",
+    "modality": "guided",
+    "title": "Stratený balón",
+    "summary": "Obrázkový príbeh. Rozvíja: radenie udalostí v príbehu; príčiny a následky; zaujatie pohľadu druhého.",
+    "parent_guide": "Pomôcky: žiadne. Sadnite si vedľa dieťaťa na pokojné miesto. Telefón podržte tak, aby dieťa dobre videlo obrázok, a otázky čítajte nahlas.",
+    "difficulty": 1,
+    "age_min": 6,
+    "age_max": 8,
+    "duration_minutes": 13,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-06",
+      "area": "stories",
+      "stimulusKind": "pictures",
+      "questionCount": 6,
+      "pictureCount": 5
+    }
+  },
+  {
+    "slug": "cv-07",
+    "domain": "narrative",
+    "modality": "guided",
+    "title": "Pokazený bicykel",
+    "summary": "Príbeh o riešení problému. Rozvíja: odvodzovanie motivácie postáv; plánovanie a predvídanie následkov; hodnotenie alternatívnych riešení.",
+    "parent_guide": "Pomôcky: žiadne. Sadnite si vedľa dieťaťa na pokojné miesto. Telefón držte vy a čítajte nahlas. Ak sa dieťa unaví, pokojne skončite a vráťte sa k cvičeniu inokedy.",
+    "difficulty": 2,
+    "age_min": 7,
+    "age_max": 9,
+    "duration_minutes": 13,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-07",
+      "area": "stories",
+      "stimulusKind": "read",
+      "questionCount": 8,
+      "pictureCount": 0
+    }
+  },
+  {
+    "slug": "cv-08",
+    "domain": "vocabulary",
+    "modality": "guided",
+    "title": "Čí je dáždnik?",
+    "summary": "Logická hádanka. Rozvíja: logické uvažovanie, pracovná pamäť a vysvetľovanie úvahy nahlas.",
+    "parent_guide": "Pomôcky: papier a ceruzka. Nakreslite si na papier tabuľku s tromi riadkami (deti) a tromi stĺpcami (farby dáždnikov). Voliteľne červená, modrá a žltá pastelka. Sadnite si vedľa dieťaťa na pokojné miesto. Telefón držte vy a čítajte nahlas. Ak sa dieťa unaví, pokojne skončite a vráťte sa k cvičeniu inokedy.",
+    "difficulty": 2,
+    "age_min": 8,
+    "age_max": 10,
+    "duration_minutes": 18,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-08",
+      "area": "logic",
+      "stimulusKind": "read",
+      "questionCount": 6,
+      "pictureCount": 0
+    }
+  },
+  {
+    "slug": "cv-09",
+    "domain": "narrative",
+    "modality": "guided",
+    "title": "Záhada v záhrade",
+    "summary": "Obrázok na odvodzovanie. Rozvíja: odvodzovanie z vizuálnych dôkazov; uvažovanie o príčine a následku; radenie udalostí.",
+    "parent_guide": "Pomôcky: žiadne. Sadnite si vedľa dieťaťa na pokojné miesto. Telefón podržte tak, aby dieťa dobre videlo obrázok, a otázky čítajte nahlas.",
+    "difficulty": 2,
+    "age_min": 7,
+    "age_max": 9,
+    "duration_minutes": 13,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-09",
+      "area": "stories",
+      "stimulusKind": "pictures",
+      "questionCount": 7,
+      "pictureCount": 1
+    }
+  },
+  {
+    "slug": "cv-10",
+    "domain": "guided",
+    "modality": "guided",
+    "title": "Problém so spravodlivým delením",
+    "summary": "Sociálno-emočná dilema. Rozvíja: zaujatie pohľadu druhého, úsudok o spravodlivosti a riešenie konfliktov.",
+    "parent_guide": "Pomôcky: žiadne. Sadnite si vedľa dieťaťa na pokojné miesto. Telefón držte vy a čítajte nahlas. Ak sa dieťa unaví, pokojne skončite a vráťte sa k cvičeniu inokedy.",
+    "difficulty": 2,
+    "age_min": 8,
+    "age_max": 10,
+    "duration_minutes": 13,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-10",
+      "area": "feelings",
+      "stimulusKind": "read",
+      "questionCount": 6,
+      "pictureCount": 0
+    }
+  },
+  {
+    "slug": "cv-11",
+    "domain": "phonemic_awareness",
+    "modality": "guided",
+    "title": "Hláskoví detektívi: prvá a posledná hláska",
+    "summary": "Slovná hra. Rozvíja: vyčleňovanie prvej a poslednej hlásky; delenie slova na hlásky (hlásková analýza); spájanie hlások do slova (hlásková syntéza).",
+    "parent_guide": "Pomôcky: malé žetóny, kamienky alebo gombíky (jeden na každú hlásku v slove); papier s 3 – 4 políčkami nakreslenými vedľa seba (Eľkoninove políčka); podľa chuti ceruzka alebo pastelka. Sadnite si vedľa dieťaťa na pokojné miesto. Telefón držte vy a čítajte nahlas. Ak sa dieťa unaví, pokojne skončite a vráťte sa k cvičeniu inokedy.",
+    "difficulty": 1,
+    "age_min": 6,
+    "age_max": 7,
+    "duration_minutes": 10,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-11",
+      "area": "sounds",
+      "stimulusKind": "parent",
+      "questionCount": 8,
+      "pictureCount": 0
+    }
+  },
+  {
+    "slug": "cv-12",
+    "domain": "guided",
+    "modality": "guided",
+    "title": "Dve kamarátky, ktoré sa nezhodli",
+    "summary": "Príbeh o emóciách a vzťahoch. Rozvíja: zaujatie pohľadu druhého, slovná zásoba na vyjadrenie pocitov a uvažovanie o riešení konfliktu.",
+    "parent_guide": "Pomôcky: žiadne. Sadnite si vedľa dieťaťa na pokojné miesto. Telefón držte vy a čítajte nahlas. Ak sa dieťa unaví, pokojne skončite a vráťte sa k cvičeniu inokedy.",
+    "difficulty": 3,
+    "age_min": 9,
+    "age_max": 11,
+    "duration_minutes": 13,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-12",
+      "area": "feelings",
+      "stimulusKind": "read",
+      "questionCount": 6,
+      "pictureCount": 0
+    }
+  },
+  {
+    "slug": "cv-13",
+    "domain": "vocabulary",
+    "modality": "guided",
+    "title": "Sušienky, ktoré sa nepodarili",
+    "summary": "Hádanka: postupnosť a predpoveď. Rozvíja: určovanie postupnosti a uvažovanie o príčinách a následkoch; hľadanie chyby a jej oprava; predvídanie.",
+    "parent_guide": "Pomôcky: nič netreba, šesť obrázkov s receptom na sušienky máte na obrazovke. Sadnite si vedľa dieťaťa na pokojné miesto. Telefón podržte tak, aby dieťa dobre videlo obrázok, a otázky čítajte nahlas.",
+    "difficulty": 2,
+    "age_min": 7,
+    "age_max": 9,
+    "duration_minutes": 13,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-13",
+      "area": "logic",
+      "stimulusKind": "pictures",
+      "questionCount": 7,
+      "pictureCount": 6
+    }
+  },
+  {
+    "slug": "cv-14",
+    "domain": "vocabulary",
+    "modality": "guided",
+    "title": "Hádanka o počasí",
+    "summary": "Predpoveď a vyvodzovanie. Rozvíja: predpoveď podložená dôkazmi, príčinné myslenie a posudzovanie vlastnej istoty.",
+    "parent_guide": "Pomôcky: žiadne. Sadnite si vedľa dieťaťa na pokojné miesto. Telefón držte vy a čítajte nahlas. Ak sa dieťa unaví, pokojne skončite a vráťte sa k cvičeniu inokedy.",
+    "difficulty": 2,
+    "age_min": 8,
+    "age_max": 10,
+    "duration_minutes": 13,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-14",
+      "area": "logic",
+      "stimulusKind": "read",
+      "questionCount": 7,
+      "pictureCount": 0
+    }
+  },
+  {
+    "slug": "cv-15",
+    "domain": "vocabulary",
+    "modality": "guided",
+    "title": "Čo sem nepatrí?",
+    "summary": "Hádanka na triedenie. Rozvíja: logické uvažovanie a triedenie; zdôvodňovanie a premýšľanie o vlastnom myslení; pružné myslenie a zmena pohľadu.",
+    "parent_guide": "Pomôcky: nič netreba, šesť obrázkov po štyroch predmetoch máte na obrazovke. Sadnite si vedľa dieťaťa na pokojné miesto. Telefón podržte tak, aby dieťa dobre videlo obrázok, a otázky čítajte nahlas.",
+    "difficulty": 1,
+    "age_min": 6,
+    "age_max": 8,
+    "duration_minutes": 10,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-15",
+      "area": "logic",
+      "stimulusKind": "pictures",
+      "questionCount": 8,
+      "pictureCount": 6
+    }
+  },
+  {
+    "slug": "cv-16",
+    "domain": "narrative",
+    "modality": "guided",
+    "title": "Časová schránka",
+    "summary": "Otvorená úloha na predstavivosť. Rozvíja: zdôvodňovanie a argumentácia; zaujatie pohľadu druhého; rozhodovanie v obmedzených podmienkach.",
+    "parent_guide": "Pomôcky: škatuľa alebo nádoba (skutočná alebo len v predstavách); voliteľne papier a ceruzka na načrtnutie vecí. Sadnite si vedľa dieťaťa na pokojné miesto. Telefón držte vy a čítajte nahlas. Ak sa dieťa unaví, pokojne skončite a vráťte sa k cvičeniu inokedy.",
+    "difficulty": 3,
+    "age_min": 9,
+    "age_max": 12,
+    "duration_minutes": 13,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-16",
+      "area": "stories",
+      "stimulusKind": "read",
+      "questionCount": 6,
+      "pictureCount": 0
+    }
+  },
+  {
+    "slug": "cv-17",
+    "domain": "guided",
+    "modality": "guided",
+    "title": "Rozbitý hrnček",
+    "summary": "Príbeh o morálnom uvažovaní. Rozvíja: chápanie pohľadu druhého, morálne uvažovanie a sledovanie vlastného konania.",
+    "parent_guide": "Pomôcky: žiadne. Sadnite si vedľa dieťaťa na pokojné miesto. Telefón držte vy a čítajte nahlas. Ak sa dieťa unaví, pokojne skončite a vráťte sa k cvičeniu inokedy.",
+    "difficulty": 3,
+    "age_min": 9,
+    "age_max": 11,
+    "duration_minutes": 13,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-17",
+      "area": "feelings",
+      "stimulusKind": "read",
+      "questionCount": 6,
+      "pictureCount": 0
+    }
+  },
+  {
+    "slug": "cv-18",
+    "domain": "phonemic_awareness",
+    "modality": "guided",
+    "title": "Stavitelia slov",
+    "summary": "Slovná hra. Rozvíja: delenie slov na slabiky a ich spájanie; morfologické uvedomovanie (zložené slová); práca s hláskami a slabikami.",
+    "parent_guide": "Pomôcky: obrázkové kartičky alebo vytlačené kartičky so slovami: voda, pád, zem, guľa, zver, lekár, hora, lezec, spolu, žiak, čierny, biely. Voliteľne farebné žetóny alebo kamienky na označenie slabík. Sadnite si vedľa dieťaťa na pokojné miesto. Telefón podržte tak, aby dieťa dobre videlo obrázok, a otázky čítajte nahlas.",
+    "difficulty": 2,
+    "age_min": 7,
+    "age_max": 9,
+    "duration_minutes": 10,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-18",
+      "area": "sounds",
+      "stimulusKind": "pictures",
+      "questionCount": 8,
+      "pictureCount": 6
+    }
+  },
+  {
+    "slug": "cv-19",
+    "domain": "vocabulary",
+    "modality": "guided",
+    "title": "Mapa k pokladu",
+    "summary": "Hádanka na orientáciu v priestore. Rozvíja: priestorové myslenie a orientácia v smeroch; vyjadrovanie a presné udávanie pokynov; určovanie poradia a uvažovanie krok za krokom.",
+    "parent_guide": "Pomôcky: papier a ceruzka. Mapu pokladu máte na obrazovke. Sadnite si vedľa dieťaťa na pokojné miesto. Telefón podržte tak, aby dieťa dobre videlo obrázok, a otázky čítajte nahlas.",
+    "difficulty": 2,
+    "age_min": 8,
+    "age_max": 10,
+    "duration_minutes": 13,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-19",
+      "area": "logic",
+      "stimulusKind": "pictures",
+      "questionCount": 6,
+      "pictureCount": 1
+    }
+  },
+  {
+    "slug": "cv-20",
+    "domain": "guided",
+    "modality": "guided",
+    "title": "Naplánuj, urob, zhodnoť: môj malý projekt",
+    "summary": "Metakognitívne plánovanie. Rozvíja: sebaregulácia; plánovanie a radenie krokov; predvídanie prekážok.",
+    "parent_guide": "Pomôcky: papier a ceruzka (voliteľne plánovací list s nadpismi: Projekt, Kroky, Možné problémy, Čo sa stalo, Čo som sa naučil). Sadnite si vedľa dieťaťa na pokojné miesto. Telefón držte vy a čítajte nahlas. Ak sa dieťa unaví, pokojne skončite a vráťte sa k cvičeniu inokedy.",
+    "difficulty": 3,
+    "age_min": 10,
+    "age_max": 12,
+    "duration_minutes": 18,
+    "content": {
+      "type": "conversation",
+      "slug": "cv-20",
+      "area": "thinking",
+      "stimulusKind": "read",
+      "questionCount": 6,
+      "pictureCount": 0
+    }
+  }
+]

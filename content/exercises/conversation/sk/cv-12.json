@@ -1,0 +1,289 @@
+{
+  "slug": "cv-12",
+  "n": 12,
+  "lang": "sk",
+  "area": "feelings",
+  "title": "Dve kamarátky, ktoré sa nezhodli",
+  "format": "Príbeh o emóciách a vzťahoch",
+  "ageMin": 9,
+  "ageMax": 11,
+  "time": "10–15 min",
+  "frameworks": [
+    "Dialogické čítanie (CROWD/PEER)",
+    "Metakognitívne reflexívne otázky"
+  ],
+  "skills": [
+    "Zaujatie pohľadu druhého",
+    "Slovná zásoba na vyjadrenie pocitov",
+    "Uvažovanie o riešení konfliktu",
+    "Metakognitívna reflexia",
+    "Usudzovanie o úmysloch postáv"
+  ],
+  "materials": "Žiadne",
+  "setup": "Dnes si prečítame príbeh o dvoch kamarátkach, ktoré sa pohádali. Keď budeš počúvať, premýšľaj, ako sa každá z nich cíti a čo sa stane s ich priateľstvom. Po príbehu ti položím zopár otázok aj o tom, čo by mohli urobiť, aby to medzi sebou napravili.",
+  "stimulusLabel": "Príbeh na čítanie nahlas",
+  "stimulus": "Marta a Zuzana boli najlepšie kamarátky od druhej triedy. Raz popoludní sa Marta Zuzany spýtala, či si môže cez víkend požičať jej novú spoločenskú hru, tú s lesklou škatuľou a kopou figúrok. „Jasné!“ povedala Zuzana. Rada sa s kamarátkou podelila. V pondelok Marta hru vrátila. Zuzana otvorila škatuľu a zalapala po dychu. Chýbali tri figúrky. „Stratila si mi figúrky!“ povedala nahnevane. „Vôbec ti nezáležalo na mojej hre!“ Marte zahoreli líca. „Dávala som pozor! Možno vypadli, keď som ju niesla domov,“ povedala. Zuzana ju však nepočúvala. Nacpala hru späť do tašky. „Ak si takáto nedbalá, už sa s tebou nechcem kamarátiť,“ povedala a odišla. Marta zostala sama na chodbe, zmätená a zranená. Nechcela tie figúrky stratiť. Večer Marta premýšľala o tom, čo jej Zuzana povedala. Uvedomila si, že Zuzana asi nebola zlá, ale smutná a nahnevaná. A Zuzana sa ani nespýtala, čo sa naozaj stalo, rovno ju obvinila. Možno sa o tom obe potrebovali poriadne porozprávať.",
+  "questions": [
+    {
+      "type": "recall",
+      "text": "Čo cítila Zuzana na začiatku príbehu, keď sa jej Marta spýtala, či si môže hru požičať?",
+      "purpose": "Vybavenie výslovne uvedenej informácie o emócii ako východiska na neskoršie porovnanie",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Bola šťastná, lebo sa chcela s Martou podeliť o svoju hru.",
+          "why": "Správne pomenúva emóciu a uvádza dôvod z textu.",
+          "next": "Áno, Zuzana sa rada podelila so svojou najlepšou kamarátkou. Ako sa to podľa teba zmenilo do pondelka?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Bola rada a hneď povedala, že áno.",
+          "why": "Rozpoznáva radosť a z konania postavy (rýchle „áno“) chápe, že Zuzana hru požičala ochotne.",
+          "next": "Presne tak, tešila sa, že môže kamarátke hru požičať. Čo jej potom zmenilo náladu?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Šťastná.",
+          "why": "Emócia je správna, ale chýba rozvedenie aj dôvod.",
+          "next": "Dobre, bola šťastná. Pamätáš si, prečo ju tešilo, že sa môže podeliť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Chcela Marte pomôcť.",
+          "why": "Vystihuje motív, ale hovorí o pomoci, hoci príbeh hovorí, že sa Zuzana rada podelila.",
+          "next": "To je milé, naozaj jej chcela pomôcť. Príbeh hovorí aj o tom, ako sa cítila. Pamätáš si to?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Bola smutná, lebo Marta chcela jej hru.",
+          "why": "Nesprávne číta emóciu a zamieňa príčinu s následkom.",
+          "next": "Zuzana bola na začiatku šťastná. Spomeň si, čo povedala: „Jasné!“ A v príbehu sa píše, že sa rada podelila. Čo sa stalo po víkende?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem.",
+          "why": "Dieťa neodpovedalo a potrebuje oporu pri návrate k textu.",
+          "next": "Zuzana veselo povedala „Jasné!“. Z toho vidno, že bola šťastná, však?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Čo všetko Zuzana NEVEDELA, keď sa na Martu nahnevala?",
+      "purpose": "Usudzovanie o neúplných informáciách a o tom, ako ovplyvňujú emócie a úsudok",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Nevedela, že Marta dávala pozor a že figúrky možno vypadli, keď niesla hru domov. Myslela si, že ich stratila naschvál.",
+          "why": "Uvádza viac chýbajúcich informácií a ukazuje, ako ovplyvnili Zuzanin výklad situácie.",
+          "next": "Presne tak, Zuzana nepočula Martino vysvetlenie. Vymyslela si vlastný príbeh o tom, čo sa stalo."
+        },
+        {
+          "tier": "strong",
+          "quote": "Nevedela, či figúrky naozaj vypadli, alebo sa stratili, ani kam sa podeli.",
+          "why": "Rozpoznáva, že Zuzana nepoznala príčinu, a spája to s jej hnevom.",
+          "next": "Správne, nevedela, AKO sa figúrky stratili, a Martu hneď obvinila, bez toho, aby sa spýtala."
+        },
+        {
+          "tier": "partial",
+          "quote": "Nevedela, že sa Marta snažila dávať pozor.",
+          "why": "Pomenúva jednu dôležitú chýbajúcu informáciu, ale nevysvetľuje, prečo je podstatná.",
+          "next": "Áno, Zuzana nevedela, že Marta dávala pozor. Čo si teda namiesto toho pomyslela?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nevedela, čo sa stalo s figúrkami.",
+          "why": "V zásade správne, ale nepresné: nehovorí, čo si Zuzana mylne domyslela.",
+          "next": "Dobrý začiatok. Keď to nevedela, čo si teda MYSLELA? Aký príbeh si sama vymyslela?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nevedela, že ich Marta rozbila.",
+          "why": "Zamieňa chýbajúce figúrky s rozbitými; text asi pochopilo nepresne.",
+          "next": "Figúrky sa nerozbili, stratili sa. Ale máš pravdu, že si Zuzana zle domyslela, čo sa stalo. Čo si domyslela?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Marte mama nepovedala, aby dávala pozor.",
+          "why": "Pridáva informáciu, ktorá v príbehu nie je, a míňa podstatu toho, čo Zuzana nevedela.",
+          "next": "Zamerajme sa na to, čo Zuzana vedela v pondelok. Otvorila škatuľu a videla, že chýbajú figúrky. Čo si hneď pomyslela?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Ako sa podľa teba cítila Marta, keď Zuzana povedala „už sa s tebou nechcem kamarátiť“? Pomenuj ten pocit a povedz, prečo sa tak cítila.",
+      "purpose": "Pomenovanie emócie inej postavy a uvažovanie o jej príčine",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Marta bola veľmi zranená a zmätená, lebo ju Zuzana ani nevypočula, keď vysvetľovala, že figúrky vypadli. A myslela si, že sú najlepšie kamarátky.",
+          "why": "Pomenúva dve emócie, obe zdôvodňuje podrobnosťami z textu a ukazuje, že chápe stratu dôvery.",
+          "next": "Výborne, to je dobrý postreh: Marta sa snažila vysvetliť, ale Zuzana ju nepočúvala. To by zranilo každého."
+        },
+        {
+          "tier": "strong",
+          "quote": "Bola smutná a bála sa, lebo Zuzana povedala, že sa s ňou už nechce kamarátiť. Marta tie figúrky nechcela stratiť.",
+          "why": "Uvádza viac emócií a spája ich s konkrétnymi udalosťami a s Martiným úmyslom.",
+          "next": "Áno, stratiť kamarátku je smutné a človek sa môže aj báť, hlavne keď to nebolo naschvál."
+        },
+        {
+          "tier": "partial",
+          "quote": "Marta sa cítila zle, lebo sa na ňu Zuzana hnevala.",
+          "why": "Pomenúva pocit a všíma si situáciu, ale vyjadruje sa nepresne.",
+          "next": "To je pravda. Vieš nájsť presnejšie slovo? Cítila sa zranená, vystrašená, zahanbená, alebo ešte inak?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bola smutná.",
+          "why": "Všeobecný pocit je správny, ale chýba vysvetlenie.",
+          "next": "Áno, bola smutná. Čo v príbehu spôsobilo, že sa tak cítila? Čo Zuzana povedala alebo urobila?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Bola nahnevaná, lebo to bola Zuzanina chyba, že sa jej poriadne nespýtala.",
+          "why": "Nesprávne priraďuje emóciu aj vinu: podľa dieťaťa je Marta nahnevaná na Zuzanu, hoci príbeh hovorí, že bola zranená.",
+          "next": "Marta bola skôr zranená, nie nahnevaná. Prečo sa mohla cítiť skôr zranená ako nahnevaná?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Myslím, že jej to bolo jedno, lebo má iné kamarátky.",
+          "why": "Zľahčuje to, čo Marta prežíva, a nepracuje s textom.",
+          "next": "Ale Zuzana bola jej NAJLEPŠIA kamarátka od druhej triedy. Keď človek stratí najlepšiu kamarátku, zabolí ho to, však?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Prečo podľa teba Marta večer začala chápať, ako sa Zuzana cíti, hoci sa na ňu Zuzana hnevala?",
+      "purpose": "Usudzovanie o zmene v premýšľaní postavy a ochote vidieť veci z pohľadu druhého",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Marta rozmýšľala o tom, čo jej Zuzana povedala, a došlo jej, že Zuzana je smutná a nahnevaná kvôli hre, a nie že je zlá. Vžila sa do jej situácie a pochopila, že Zuzana nevedela, že to nebolo naschvál.",
+          "why": "Ukazuje metakognitívne uvažovanie („rozmýšľala o tom“), emočný náhľad aj výslovné zaujatie pohľadu druhého.",
+          "next": "Krásne, Marta si dala čas na premýšľanie a nezostala len nahnevaná. To je veľká schopnosť."
+        },
+        {
+          "tier": "strong",
+          "quote": "Lebo Marte na Zuzane záležalo a chcela, aby boli zase kamarátky. Vedela, že Zuzana to tak zle nemyslela.",
+          "why": "Rozpoznáva, čo Martu poháňalo (záležalo jej na kamarátke), aj to, že Zuzanino správanie empaticky prehodnotila.",
+          "next": "Presne tak, Marta pochopila, že Zuzana nie je zlá, len ju mrzelo, že prišla o časť hry."
+        },
+        {
+          "tier": "partial",
+          "quote": "Marta rozmýšľala o tom, čo sa stalo, a bolo jej Zuzany ľúto.",
+          "why": "Vystihuje súcit a zamyslenie, ale nevysvetľuje, ako Marta k pochopeniu došla.",
+          "next": "Áno, bolo jej Zuzany ľúto. Čo si Marta uvedomila, že namiesto hnevu cítila ľútosť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Lebo Zuzana bola jej najlepšia kamarátka.",
+          "why": "Pravdivé, ale povrchné, nevysvetľuje, ako Marta premýšľala.",
+          "next": "To je pravda a je to dôležité. Ale čo si Marta UVEDOMILA o tom, prečo sa Zuzana hnevala?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Marte bolo ľúto, že stratila figúrky, tak sa jej chcela ospravedlniť.",
+          "why": "Ukazuje pocit viny, no zamieňa ho s pochopením Zuzaninho citového stavu.",
+          "next": "Marte to naozaj bolo ľúto, ale príbeh hovorí, že si UVEDOMILA niečo o Zuzane. Čo si o nej uvedomila?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, len o tom rozmýšľala.",
+          "why": "Opakuje text bez usudzovania a zdôvodnenia.",
+          "next": "Príbeh hovorí, že si uvedomila, že Zuzana asi nebola zlá, ale smutná a nahnevaná kvôli strateným figúrkam. Prečo by z toho bola kamarátka smutná?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Čo mohla Zuzana v pondelok urobiť inak, keď zistila, že figúrky chýbajú?",
+      "purpose": "Vymýšľanie iných možností konania a uvažovanie o tom, ako môže rozhovor konfliktu predísť alebo ho urovnať",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Mohla sa Marty najprv spýtať, namiesto toho, aby sa hneď hnevala. Mohla povedať: „Ojoj, chýbajú figúrky, čo sa stalo?“ Potom by počula, že vypadli nechtiac, a neobvinila by Martu tak rýchlo.",
+          "why": "Ponúka konkrétnu, reálnu alternatívu a jasne vysvetľuje, ako by zmenila priebeh konfliktu.",
+          "next": "Presne tak, keby sa najprv spýtala, a nie hneď obviňovala, všetko by sa vyvinulo inak."
+        },
+        {
+          "tier": "strong",
+          "quote": "Mohla Martu vypočuť, keď sa snažila vysvetliť, že figúrky vypadli. Tak by vedela, že to bola nehoda.",
+          "why": "Určuje kľúčový moment a vysvetľuje, ako by počúvanie predišlo nedorozumeniu.",
+          "next": "Áno, Marta sa snažila vysvetliť, ale Zuzana nepočúvala. Počúvať je ťažké, keď je človek rozrušený."
+        },
+        {
+          "tier": "partial",
+          "quote": "Mohla sa Marty spýtať, čo sa stalo, namiesto toho, aby sa hnevala.",
+          "why": "Určuje správnu alternatívu, ale vyjadruje ju stroho a bez dôsledkov.",
+          "next": "Dobre, spýtať sa, a nie si to domýšľať. Čo by podľa teba Marta odpovedala, keby sa jej Zuzana spýtala?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Mohla byť milšia.",
+          "why": "Nejasne tuší, že záležalo na tóne, ale chýba konkrétny krok aj zdôvodnenie.",
+          "next": "Ako by to znelo, keby bola milšia? Ako by to mohla povedať inak?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mohla na ňu menej kričať.",
+          "why": "Zameriava sa na hlasitosť, nie na spôsob komunikácie, a míňa hlbší problém.",
+          "next": "Máš pravdu, že bola rozrušená, ale väčší problém bol, že sa nič nespýtala. Akú otázku mohla Marte položiť?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mohla si hru nechať a už Marte nič nepožičiavať.",
+          "why": "Navrhuje vyhýbanie sa a trest namiesto nápravy a porozumenia.",
+          "next": "Tak by sa problému vyhla, ale priateľstvo by to nenapravilo a nič by sa tým nevyriešilo. Na čo sa mohla Marty radšej opýtať?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Spomeň si, kedy si sa na niekoho nahneval a neskôr si zistil, že si to celé zle pochopil. Čo si sa z toho naučil o sebe?",
+      "purpose": "Prepojenie príbehu s vlastným zážitkom a upevnenie metakognitívneho náhľadu o úsudku, emóciách a náprave",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Brat si bez opýtania zobral moju hračku a veľmi ma to nahnevalo. Potom som zistil, že ju chcel len ukázať kamarátovi, lebo je super. Došlo mi, že sa ho mám najprv spýtať, čo robí, a až potom sa hnevať, lebo možno neviem, ako to celé bolo.",
+          "why": "Ponúka reálnu paralelu, ukazuje posun a formuluje všeobecné poučenie, že sa treba spýtať skôr, než človek obviní.",
+          "next": "To je výborný príklad. A je v ňom dôležité poučenie, ktoré ti s kamarátmi pomôže celý život."
+        },
+        {
+          "tier": "strong",
+          "quote": "Kamarátka neprišla na moju oslavu narodenín a myslela som si, že ma nemá rada. Ale bola chorá. Došlo mi, že ľudia majú niekedy dôvody, o ktorých nevieme, takže sa treba najprv spýtať a až potom sa hnevať.",
+          "why": "Jasne nadväzuje na hlavnú myšlienku príbehu a ukazuje, že dieťa chápe, čo znamená nemať všetky informácie.",
+          "next": "To je presne ako u Marty a Zuzany. Naučilo ťa to počúvať a pýtať sa."
+        },
+        {
+          "tier": "partial",
+          "quote": "Raz ma kamarát nahneval, ale už si nepamätám prečo. Ale potom sme sa zase kamarátili.",
+          "why": "Potvrdzuje, že takú skúsenosť má, ale takmer nepremýšľa o tom, čo sa z nej naučilo.",
+          "next": "Je fajn, že ste sa udobrili. Keď sa niečo také stane nabudúce, čo môžeš urobiť hneď, aby ste si to vyjasnili?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Naučil som sa, že sa človek niekedy v ľuďoch pomýli.",
+          "why": "Správne vyjadruje poučenie, ale chýba konkrétny príklad a rozvinutie.",
+          "next": "To je pravda. Vieš si spomenúť na situáciu, keď sa ti to stalo? V čom si sa pomýlil?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ja sa na ľudí nehnevám. Väčšinou mám pravdu.",
+          "why": "Otázku odmieta a ukazuje málo sebareflexie.",
+          "next": "Každý niekedy niečo zle pochopí, to je normálne a ľudské. Vieš si spomenúť aspoň na JEDNU situáciu, keď si si niečo unáhlene domyslel?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nepamätám si.",
+          "why": "Nezapája sa do reflexívnej otázky.",
+          "next": "To nevadí. Čo keby kamarát prešiel okolo teba a nepozdravil ťa? Čo by ti napadlo ako prvé? A čo sa v skutočnosti mohlo diať?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Dnes sme spolu poriadne premýšľali o tom, ako sa kamaráti môžu navzájom zle pochopiť a ako pomáha zastaviť sa a najprv sa spýtať. Keď sa na niekoho nahneváš, spomeň si, na čo Marta prišla v ten večer: niekedy to ten druhý nemyslel zle a niekedy ešte nevieš, ako to celé bolo. Byť dobrý kamarát znamená zaujímať sa o druhých a dať im šancu všetko vysvetliť.",
+  "research": "Cvičenie uplatňuje dialogické čítanie v šiestich na seba nadväzujúcich otázkach cyklu PEER: od vybavenia informácie (otázka 1) cez otvorené otázky a otázky čo/prečo na usudzovanie (otázky 2 až 5) až po prepojenie so životom (otázka 6). Každá vzorová odpoveď ukazuje, ako ju zhodnotiť (Evaluate) a rozšíriť (Expand) pomocou vašej reakcie. Metakognitívne otázky sú zahrnuté v otázke 4 (obrat v uvažovaní Marty) a v otázke 6 (dieťa premýšľa o vlastnom zážitku), takže dieťa pozoruje a vyjadruje vlastné premýšľanie o emóciách, obviňovaní a zaujatí pohľadu druhého.",
+  "stimulusKind": "read"
+}

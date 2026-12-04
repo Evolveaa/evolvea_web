@@ -1,0 +1,289 @@
+{
+  "slug": "cv-20",
+  "n": 20,
+  "lang": "sk",
+  "area": "thinking",
+  "title": "Naplánuj, urob, zhodnoť: môj malý projekt",
+  "format": "Metakognitívne plánovanie",
+  "ageMin": 10,
+  "ageMax": 12,
+  "time": "15–20 min",
+  "frameworks": [
+    "Metakognitívne reflexívne otázky",
+    "Zóna najbližšieho vývinu a postupná opora"
+  ],
+  "skills": [
+    "Sebaregulácia",
+    "Plánovanie a radenie krokov",
+    "Predvídanie prekážok",
+    "Metakognitívna reflexia",
+    "Cieľavedomé konanie"
+  ],
+  "materials": "Papier a ceruzka (voliteľne plánovací list s nadpismi: Projekt, Kroky, Možné problémy, Čo sa stalo, Čo som sa naučil)",
+  "setup": "Povedzte dieťaťu: „Dnes si môžeš vybrať malý projekt, ktorý chceš urobiť doma, niečo, čo zvládneš asi za dvadsať minút. Môže to byť upratanie police, stavba z lega, vyzdobenie kútika alebo oprava niečoho pokazeného. Keď si vyberieš, spolu si to naplánujeme, ty to urobíš a potom sa porozprávame o tom, ako to dopadlo.“",
+  "stimulusLabel": "Text na čítanie nahlas",
+  "stimulus": "Desaťročná Maja sa rozhodne upratať si policu s knihami. Knihy sú pomiešané, niektoré stoja hore nohami a na zemi leží malá kôpka. Maja si povie: „Chcem, aby to vyzeralo pekne a bolo to usporiadané, aby som svoje knihy ľahko našla.“ Naplánuje si: zoradím ich podľa veľkosti, postavím ich zvislo a svoje obľúbené možno dám do výšky očí. Predvída: „Možno mi niektoré knihy spadnú a budem musieť vymyslieť, kam ktorá patrí.“ Začne ich triediť. V polovici nájde knihu, na ktorú úplne zabudla, a všetko trvá dlhšie, než čakala. Ale pokračuje a nakoniec je polica uprataná a Maja je na seba hrdá. Keď sa nad tým potom zamyslí, uvedomí si: „Plánovanie pomohlo, ale v skutočnosti to trvalo dlhšie. Nabudúce si vyhradím viac času.“",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Aký projekt chceš urobiť? Povedz mi, ako to vyzerá teraz a ako chceš, aby to vyzeralo, keď to dokončíš.",
+      "purpose": "Spresnenie cieľa tak, aby si ho dieťa vedelo predstaviť",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Chcem si upratať písací stôl. Teraz tam mám všade papiere a perá sú porozhadzované. Chcem, aby všetko malo svoje miesto a aby som veci vedel nájsť.",
+          "why": "Jasný, konkrétny popis súčasného aj cieľového stavu s osobným dôvodom.",
+          "next": "To je výborný cieľ, naozaj máš premyslené, prečo je poriadok dôležitý. Čo myslíš, čo treba urobiť ako prvé?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Postavím si bunker z diek a stoličiek. Bude to naozaj super, keď to bude hotové.",
+          "why": "Jasný výber s nadšením; želaný výsledok si vie dieťa predstaviť, aj keď o súčasnom stave nehovorí podrobne.",
+          "next": "Fajn! Bunker znie zábavne. Aké veci na to chceš použiť a podľa čoho spoznáš, že je hotový?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Chcem upratať debnu na hračky. Je tam neporiadok a ja chcem, aby tam bol poriadok.",
+          "why": "Základná myšlienka je správna, ale chýbajú podrobnosti; dieťa nepovedalo, ako vyzerá „poriadok“.",
+          "next": "Dobrý začiatok. Keď sa teraz pozrieš do debny, čo je v nej, čo tam nepatrí? Alebo ako by si veci poukladal?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm… možno upratať izbu? Alebo skôr spraviť poriadok v knižnici.",
+          "why": "Ponúka možnosti, ale nevybralo si žiadnu ani nepopísalo súčasný a želaný stav.",
+          "next": "Máš dva dobré nápady. Ktorý ťa láka viac a prečo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem… upratať veci?",
+          "why": "Veľmi nejasné; chýba konkrétny projekt aj predstava, čo sa má zmeniť.",
+          "next": "Vymyslime to spolu. Je v tvojej izbe nejaký malý kútik, polica alebo škatuľa, v ktorej by si chcel mať poriadok?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Opraviť bicykel… alebo niečo namaľovať… neviem.",
+          "why": "Dieťa váha a ani jednu možnosť si nepredstavilo; potrebuje oporu pri výbere a rozhodnutí.",
+          "next": "Obe možnosti sú dobré. Vyberme tú, ktorá je ľahšia a rýchlejšia. Ktorá to bude?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Teraz si rozdeľ projekt na kroky. Čo urobíš ako prvé, čo potom a čo potom? Skús vymyslieť aspoň tri kroky.",
+      "purpose": "Nácvik plánovania v poradí krokov a rozkladania úlohy na menšie časti",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Najprv dám všetky knihy z police dolu. Potom ich roztriedim na kôpky: veľké, stredné a malé. A potom ich postavím späť nastojato, tie najvyššie až na kraj.",
+          "why": "Logické poradie, tri jasné kroky s konkrétnymi činnosťami.",
+          "next": "Výborne, to je naozajstný plán. Teraz sa zamyslime: čo by sa pri tom mohlo pokaziť?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Najprv zoberiem všetky deky a vankúše. Potom zo stoličiek postavím steny. A potom cez to prehodím deky.",
+          "why": "Jasné, na seba nadväzujúce kroky, dosť konkrétne na to, aby sa dali predstaviť a urobiť.",
+          "next": "Znie to ako dobrý plán. Skôr než začneš: čo by mohlo byť náročné?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Najprv vysypem debnu s hračkami. Potom hračky poukladám späť nejako pekne. No a potom som asi hotový?",
+          "why": "Dva kroky sú jasné, ale „nejako pekne“ je nepresné a plán pôsobí nedokončene.",
+          "next": "Dobrý začiatok. Keď budeš hračky ukladať späť, ako sa rozhodneš, ktorá kam patrí alebo ktoré si necháš?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Začnem upratovať a budem pokračovať, kým to nebude hotové.",
+          "why": "Vie, kde sa začína a končí, ale chýbajú kroky medzi tým a konkrétne činnosti.",
+          "next": "Páči sa mi, že to chceš dotiahnuť! Skúsme to ale spresniť. Keď upratuješ, čo robíš ako prvé: vyhadzuješ, triediš alebo ukladáš?"
+        },
+        {
+          "tier": "needs",
+          "quote": "No… veci proste pozbieram a dám ich na kôpky?",
+          "why": "Nejasné; chýba jasné poradie krokov aj pravidlo, podľa ktorého sa koná.",
+          "next": "To je začiatok. Spravme to jasnejšie: najprv všetko pozbieraš, však? A čo urobíš, keď už budeš mať všetko pozbierané?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, aké sú tie kroky. Povedz mi, čo mám robiť.",
+          "why": "Dieťa plánovanie odovzdáva ďalej a nepokúša sa kroky zoradiť.",
+          "next": "Viem, že je to ťažké, ale chcem počuť tvoje nápady. Začnime úplne jednoducho: keby si upratoval, čo by si urobil rukami ako prvé?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Aké problémy by sa podľa teba mohli objaviť, kým to budeš robiť? Čo by ťa mohlo spomaliť alebo zastaviť?",
+      "purpose": "Rozvíjanie predvídania prekážok a metakognitívneho nadhľadu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Knihy môžu byť ťažké na nosenie, môžu mi vypadnúť z rúk alebo ma môže rozbolieť chrbát. A môžem nájsť veci, na ktoré som zabudol, a zdržať sa pri nich. A ešte neviem, ako ich poukladať, aby to vyzeralo pekne.",
+          "why": "Viacero reálnych prekážok s konkrétnym zdôvodnením.",
+          "next": "Máš to naozaj dobre premyslené! A čo z toho môžeš ovplyvniť ty? Čo by si mohol urobiť, aby ti to išlo ľahšie?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Môže to trvať dlhšie, než si myslím, lebo budem musieť veci presúvať. A môj malý brat môže prísť a pokaziť mi to alebo ma vyrušovať.",
+          "why": "Dva pravdepodobné problémy; dieťa vníma čas aj okolie, v ktorom pracuje.",
+          "next": "To je múdra úvaha. Čo by si mohol urobiť vopred, aby ťa brat nevyrušoval?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Deky možno nebudú držať a možno nebudem mať dosť stoličiek.",
+          "why": "Uvádza skutočné prekážky, ale bez hlbšej úvahy o čase alebo zložitosti.",
+          "next": "Dobre. Keby deky nedržali, čím by si ich mohol upevniť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "No, možno sa veci budú ťažko presúvať? A možno sa unavím?",
+          "why": "Vníma, že to bude náročné, ale nehovorí konkrétne; predvídanie je len v základoch.",
+          "next": "Že sa môžeš unaviť, je dobrý postreh. Čo by si mohol urobiť, aby ti vydržali sily? Napríklad si dať prestávku?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem… asi sa nič zlé nestane.",
+          "why": "Nepredvída prekážky; očakáva, že všetko pôjde hladko.",
+          "next": "Spomeňme si na niečo podobné, čo si už robil. Stalo sa niekedy, že to trvalo dlhšie, než si plánoval, alebo že z toho bol neporiadok?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Bude to asi ťažké.",
+          "why": "Nejasná obava bez konkrétnych prekážok alebo zdôvodnenia.",
+          "next": "„Ťažké“ je dobré slovo. Ktorá časť projektu bude podľa teba najťažšia?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Teraz sa do projektu pusti. Som tu, keby si ma potreboval. Nemusíš sa ponáhľať, o pár minút sa prídem pozrieť.",
+      "purpose": "Umožniť dieťaťu samostatne uskutočniť plán a posilniť dôveru vo vlastné schopnosti",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Dobre, som pripravený! Začnem tým, že roztriedim knihy, tak ako som povedal. [Dieťa začne, pracuje samostatne a sústredene, sleduje svoj postup.]",
+          "why": "Dieťa preberá zodpovednosť a drží sa svojho plánu, pritom sleduje, ako mu ide.",
+          "next": "Výborne sa snažíš, vidím, že sa držíš svojho plánu. Ide ti to!"
+        },
+        {
+          "tier": "strong",
+          "quote": "[Dieťa pracuje vytrvalo, nájde zabudnutú knihu, na chvíľu sa zamyslí, rozhodne, kam ju dať, a pokračuje.]",
+          "why": "Dieťa sa vie prispôsobiť nečakanej situácii a samo si ju vyrieši.",
+          "next": "Super, narazil si na prekvapenie a vymyslel si, kam patrí. Tomu sa hovorí riešiť problémy!"
+        },
+        {
+          "tier": "partial",
+          "quote": "[Dieťa chvíľu pracuje, potom poprosí o pomoc s ťažkou škatuľou alebo so začatím niektorého kroku.]",
+          "why": "Je zapojené do úlohy a vie si primerane povedať o pomoc tam, kde je skutočná prekážka.",
+          "next": "Túto časť urobme spolu, aby si mohol pokračovať. Zvyšok už dokončíš sám."
+        },
+        {
+          "tier": "partial",
+          "quote": "[Dieťa začne, rozptýli sa, po pripomenutí sa vráti k úlohe a pokračuje s menším sústredením.]",
+          "why": "Úlohu dokončí, ale je menej samostatné a treba ho viac usmerňovať.",
+          "next": "Stále pokračuješ, to je dobré. Pozrime sa na tvoj zoznam, čo ešte zostáva."
+        },
+        {
+          "tier": "needs",
+          "quote": "[Dieťa po niekoľkých minútach projekt opustí a chce robiť niečo iné.]",
+          "why": "Zatiaľ mu chýba vytrvalosť alebo ťažko udrží úsilie.",
+          "next": "Vidím, že si prestal. Čo ti práve prekáža? Môžeme to rozdeliť na menší krok?"
+        },
+        {
+          "tier": "needs",
+          "quote": "[Dieťa si sadne a nezačne; hoci plán má, vyzerá, že nevie, ako začať.]",
+          "why": "Nevie alebo nechce začať konať; plán zostáva len v hlave.",
+          "next": "Spravme spolu úplne prvý krok a potom ustúpim. Dobre?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Povedz mi, čo sa naozaj stalo. Držal si sa krokov tak, ako si ich plánoval, alebo sa niečo zmenilo? Čo bolo ľahké a čo ťažké?",
+      "purpose": "Porovnanie plánu so skutočnosťou a rozvoj realistického pohľadu na vlastné konanie",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Trvalo to dlhšie, než som čakal, lebo som stále nachádzal zabudnuté knihy a rozmýšľal, kam ich dať. Najťažšie bolo dosiahnuť na hornú policu. Ale kroky som robil tak, ako som plánoval: najprv všetko zložiť, potom roztriediť, potom usporiadať. A naozaj to vyšlo!",
+          "why": "Jasne porovnáva plán so skutočnosťou, úprimne hodnotí ťažkosti aj úspech.",
+          "next": "Všimol si si, že to trvalo dlhšie, než si čakal. Presne z toho sa človek učí. Čo by si nabudúce urobil inak?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Väčšinu som urobil tak, ako som plánoval. S bunkrom to bolo vlastne ľahšie, než som myslel, lebo stoličky držali lepšie, ako som čakal. Ale jedna deka stále padala, tak som ju pripol štipcami.",
+          "why": "Vníma, čo sa držalo plánu a čo bolo treba upraviť; je flexibilné a úspešné.",
+          "next": "Výborne, keď niečo nefungovalo, vedel si si poradiť. Tomu sa hovorí naozajstné riešenie problémov!"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bolo to v poriadku. Časť som urobil, potom som bol trochu unavený, tak som si na chvíľu sadol. Ale dokončil som to.",
+          "why": "Opisuje len základ; chýba, ako sa plán osvedčil a čo bolo ľahké alebo ťažké.",
+          "next": "Dobre, že si to dokončil. Čakal si vopred, že sa môžeš unaviť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Proste som to urobil. Nepamätám si presne, aké boli kroky, ale dokončil som to.",
+          "why": "Úlohu dokončilo, ale o postupe a o tom, či sa držalo plánu, skoro nepremýšľalo.",
+          "next": "Pozrime sa späť. Povedal si, že najprv urobíš toto a potom tamto. Robil si to naozaj v tomto poradí?"
+        },
+        {
+          "tier": "needs",
+          "quote": "No, urobil som niečo iné. Len som tak upratoval a nepremýšľal som o krokoch.",
+          "why": "Od plánu upustilo bez toho, aby zvážilo prečo a čo ten rozdiel znamená.",
+          "next": "To je v poriadku, plány sa niekedy menia. Ale čo ťa viedlo k tomu, že si to urobil inak?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nedokončil som to, lebo to bolo príliš ťažké.",
+          "why": "Úlohu nedokončilo; dôvod „bolo to ťažké“ je nejasný.",
+          "next": "Čo bolo najťažšie? Čo sa ti podarilo urobiť?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Čo si sa z toho naučil? Čo by si nabudúce urobil rovnako a čo inak?",
+      "purpose": "Upevnenie metakognitívneho poznania a budovanie schopnosti prispôsobiť stratégiu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Naučil som sa, že plánovanie naozaj pomáha, lebo som vedel, čo robiť ako prvé, a nemusel som nad tým pri práci rozmýšľať. Ale aj to, že si musím nechať viac času, než si myslím. Nabudúce si nastavím časovač, aby som sa nemusel ponáhľať, a rozdelím si to na menšie kroky, aby som sa v tom nestratil.",
+          "why": "Vie pomenovať konkrétne poznanie, uznáva užitočnosť plánu a navrhuje presné úpravy.",
+          "next": "To je zrelé premýšľanie. Plánovať sa učíš stále lepšie. Mám z teba veľkú radosť."
+        },
+        {
+          "tier": "strong",
+          "quote": "Zistil som, že predvídať problémy je dobré, lebo keď deka spadla, už som mal nápad, čo s tým. Plánoval by som rovnako, ale možno by som najprv celé postavil sám a až potom zavolal kamarátov, aby v tom nebol zmätok.",
+          "why": "Vidí hodnotu predvídania a navrhuje zmysluplnú zmenu postupu.",
+          "next": "Myslel si dopredu a vyplatilo sa to! Presne tak to robí dobrý plánovač."
+        },
+        {
+          "tier": "partial",
+          "quote": "Že dokážem aj ťažké veci. Bolo to náročné, ale nevzdal som sa. Nabudúce by som možno skôr poprosil o pomoc, keby som ju potreboval.",
+          "why": "Zamýšľa sa nad vytrvalosťou a nad žiadosťou o pomoc, ale menej nad samotným postupom.",
+          "next": "To je skvelé poznanie. A poprosiť o pomoc je múdre, nie je to žiadne zlyhanie."
+        },
+        {
+          "tier": "partial",
+          "quote": "Že… no… bolo to ťažšie, než som myslel? A nabudúce by som to asi skúsil znova rovnako?",
+          "why": "Vníma, že to bolo náročné, ale poznanie a plán zmeny sú minimálne.",
+          "next": "Dobre, bolo to ťažšie. Ktorá časť bola najťažšia a ako by sa to dalo zvládnuť lepšie?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Proste som to urobil.",
+          "why": "Minimálne premýšľanie o vlastnom konaní; zážitok berie len ako konanie bez zamyslenia.",
+          "next": "Zamyslime sa nad jednou vecou: pomohol ti plán, alebo na ňom nezáležalo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Že v takýchto veciach nie som dobrý.",
+          "why": "Ťažkosť pripisuje nemennej vlastnosti namiesto toho, aby z postupu vyvodilo poučenie.",
+          "next": "Nemyslím si, že je to pravda. Zvládol si to, aj keď to bolo ťažké. Povedz mi jednu vec, ktorú by si nabudúce urobil lepšie."
+        }
+      ]
+    }
+  ],
+  "wrapup": "Dnes si zvládol niečo naozaj dôležité: zvolil si cieľ, vytvoril plán, uskutočnil ho a potom premýšľal o tom, čo sa stalo. Presne takto riešia problémy aj dospelí. Zakaždým, keď to urobíš, budeš lepšie odhadovať čas, skôr si všimneš prekážky a budeš vedieť, ako plán upraviť. To, že sa plán zmenil alebo že to trvalo dlhšie, nie je zlyhanie. Taký je skutočný život a práve vďaka tomu, že sa z neho učíš, budeš plánovať čoraz lepšie. Mám veľkú radosť, že si to nevzdal.",
+  "research": "Cvičenie uplatňuje metakognitívne reflexívne otázky v celom cykle Naplánuj, urob, zhodnoť. Dieťa vyslovuje svoje myslenie v každej fáze: jasnosť cieľa, plánovanie krokov, predvídanie prekážok, porovnanie so skutočnosťou a prispôsobenie sa. Vychádza z Vygotského zóny najbližšieho vývinu: od plánovania s oporou rodiča prechádza k samostatnému vykonaniu s minimálnym zásahom a potom k reflexii, v ktorej rodič pomenúva, čo sa dieťa naučilo. Dieťa je odborníkom na vlastnú skúsenosť a rodič ho jemne vedie od povrchného opisu k hlbšiemu poznaniu.",
+  "stimulusKind": "read"
+}

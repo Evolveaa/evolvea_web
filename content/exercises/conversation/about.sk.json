@@ -1,0 +1,88 @@
+{
+  "intro": "Evolvea vás krok za krokom prevedie krátkymi rozhovormi s dieťaťom od 6 do 12 rokov. Cvičenia vychádzajú z overeného výskumu o tom, ako sa deti učia rozprávať, rozumieť a premýšľať.",
+  "howItWorks": [
+    {
+      "title": "Prečítajte",
+      "body": "Najprv nahlas prečítajte úvod a potom príbeh, hádanku alebo pravidlá hry. Pri obrázkových cvičeniach ukážte dieťaťu obrázky."
+    },
+    {
+      "title": "Spýtajte sa",
+      "body": "Otázky kladte postupne, jednu po druhej. Pri každej vidíte, aký je to typ otázky a čo rozvíja."
+    },
+    {
+      "title": "Počúvajte a ťuknite",
+      "body": "Nechajte dieťaťu čas. Potom vyberte príklad odpovede, ktorému sa jeho odpoveď najviac podobá: silná, čiastočná alebo potrebuje oporu."
+    },
+    {
+      "title": "Povedzte",
+      "body": "Aplikácia vám ponúkne vetu, ktorou nadviažete. Po silnej odpovedi ňou dieťa posuniete o kúsok ďalej, inak mu jemne napoviete, no odpoveď neprezradíte."
+    }
+  ],
+  "pillars": [
+    {
+      "title": "Dialogické čítanie",
+      "body": "Rodič sa stáva poslucháčom a dieťa rozprávačom. Výskum ukázal, že keď sa rodič pri čítaní dieťaťa pýta a nechá ho hovoriť, dieťa sa merateľne zlepšuje vo vyjadrovaní. Preto je každé cvičenie rozhovor: položíte otázku, všimnete si odpoveď, trochu ju rozšírite a dieťa ju zopakuje.",
+      "refs": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "title": "Gramatika príbehu",
+      "body": "Deti príbehom lepšie rozumejú a pamätajú si ich, keď poznajú ich stavbu: kde sa dej odohráva, aký vznikol problém, ako ho postavy riešili a ako to dopadlo. Otázky preto idú v tomto poradí, od „Čo sa deje?“ až po „Ako sa to vyriešilo a ako sa všetci cítili?“.",
+      "refs": [
+        4
+      ]
+    },
+    {
+      "title": "Zóna najbližšieho vývinu a postupná opora (scaffolding)",
+      "body": "Medzi tým, čo dieťa zvládne samo, a tým, čo zvládne s malou pomocou, je priestor, v ktorom sa učí najviac. Preto má každá otázka niekoľko príkladov odpovedí, nie jednu správnu. Keď dieťa potrebuje oporu, ponúknete mu menšiu nápovedu, nie hotovú odpoveď.",
+      "refs": [
+        5,
+        6
+      ]
+    },
+    {
+      "title": "Metakognícia (premýšľanie o vlastnom myslení)",
+      "body": "Metakognícia znamená premýšľať o tom, ako premýšľam: napríklad odhadnúť, nakoľko som si istý. Výskum ukazuje, že deti sa to môžu naučiť a pomáha im to lepšie uvažovať. Niektoré cvičenia preto končia otázkou „Nakoľko si si istý/istá? Prečo?“ alebo postupom Naplánuj, urob, zhodnoť.",
+      "refs": [
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "title": "Fonematické uvedomovanie",
+      "body": "Hry so slovami a hláskami vychádzajú z metódy D. B. Eľkonina: dieťa za každú hlásku v slove posunie žetón do políčka, a tak hlásky v slove „vidí“. Pre slovenčinu metódu upravila M. Mikulajová, preto sú príklady v hrách slovenské slová.",
+      "refs": [
+        11,
+        12,
+        13
+      ]
+    }
+  ],
+  "principles": [
+    "Neexistuje jediná správna odpoveď. Úrovne opisujú, aká úplná je odpoveď, nie aké je dieťa.",
+    "„Potrebuje oporu“ nie je neúspech. Je to pozvánka pomôcť malou nápovedou.",
+    "Radšej kratšie a častejšie. Keď je dieťa unavené, pokojne skončite a vráťte sa k cvičeniu inokedy."
+  ],
+  "references": [
+    "Whitehurst, G. J., Falco, F. L., Lonigan, C. J., Fischel, J. E., DeBaryshe, B. D., Valdez-Menchaca, M. C., & Caulfield, M. (1988). Accelerating language development through picture book reading. Developmental Psychology, 24(4), 552–559.",
+    "Zevenbergen, A. A., & Whitehurst, G. J. (2003). Dialogic reading: A shared picture book reading intervention for preschoolers. In A. van Kleeck, S. A. Stahl, & E. B. Bauer (Eds.), On reading books to children: Parents and teachers (pp. 177–200). Lawrence Erlbaum Associates.",
+    "What Works Clearinghouse. (2007). Dialogic Reading: WWC Intervention Report. U.S. Department of Education, Institute of Education Sciences.",
+    "Stein, N. L., & Glenn, C. G. (1979). An analysis of story comprehension in elementary school children. In R. O. Freedle (Ed.), New directions in discourse processing (Vol. 2, pp. 53–120). Ablex.",
+    "Vygotsky, L. S. (1978). Mind in society: The development of higher psychological processes (M. Cole, V. John-Steiner, S. Scribner, & E. Souberman, Eds.). Harvard University Press.",
+    "Wood, D., Bruner, J. S., & Ross, G. (1976). The role of tutoring in problem solving. Journal of Child Psychology and Psychiatry, 17(2), 89–100.",
+    "van Loon, M. H., de Bruin, A. B. H., van Gog, T., van Merriënboer, J. J. G., & Dunlosky, J. (2017). Can students evaluate their understanding of cause-and-effect relations? The effects of diagram completion on monitoring accuracy. Acta Psychologica, 173, 128–136.",
+    "Roebers, C. M. (2017). Executive function and metacognition: Towards a unifying framework of cognitive self-regulation. Developmental Review, 45, 31–51.",
+    "Education Endowment Foundation. (2021). Metacognition and Self-Regulated Learning: Guidance Report (2nd ed.). London: EEF.",
+    "Flavell, J. H. (1979). Metacognition and cognitive monitoring: A new area of cognitive–developmental inquiry. American Psychologist, 34(10), 906–911.",
+    "Mikulajová, M., et al. (2012). Trénink jazykových schopností podle D. B. Eľkonina [Training of language abilities according to D. B. Elkonin: Slovak adaptation]. Bratislava: Dialóg.",
+    "Elkonin, D. B. (1973). U.S.S.R. In J. Downing (Ed.), Comparative reading: Cross-national studies of behavior and processes in reading and writing (pp. 551–579). Macmillan.",
+    "Adams, M. J., Foorman, B. R., Lundberg, I., & Beeler, T. (1998). Phonemic awareness in young children: A classroom curriculum. Baltimore: Paul H. Brookes."
+  ],
+  "privacy": "O dieťati ukladáme len krstné meno, rok narodenia a avatar. Údaje sú uložené na serveroch v Európskej únii a vidíte ich len vy a logopéd, s ktorým ste prepojení. Všetky údaje dieťaťa môžete kedykoľvek natrvalo vymazať v Profile. Hlas dieťaťa nenahrávame, kým na to v Profile výslovne nedáte súhlas.",
+  "disclaimer": "Evolvea podporuje rozvoj reči a myslenia doma, no nenahrádza logopéda ani psychológa. Ak máte o vývin svojho dieťaťa obavy, poraďte sa s odborníkom."
+}

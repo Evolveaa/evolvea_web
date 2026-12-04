@@ -1,4 +1,4 @@
-import { PlayerSkeleton } from "@/components/app/Skeleton";
+import { PlayerSkeleton } from "@/components/ds";
 
 export default function Loading() {
   return <PlayerSkeleton />;

@@ -1,0 +1,333 @@
+{
+  "slug": "cv-04",
+  "n": 4,
+  "lang": "en",
+  "area": "sounds",
+  "title": "Rhymes and Syllables Word Game",
+  "format": "Word game",
+  "ageMin": 6,
+  "ageMax": 7,
+  "time": "8–12 min",
+  "frameworks": [
+    "Phonemic awareness (Eľkonin / Mikulajová)",
+    "Zone of Proximal Development & scaffolding"
+  ],
+  "skills": [
+    "Syllable segmentation",
+    "Phoneme isolation",
+    "Rhyme recognition",
+    "Initial sound substitution",
+    "Phonological awareness",
+    "Metalinguistic reflection"
+  ],
+  "materials": "None",
+  "setup": "Today we're playing a sound game together! We'll clap words, find rhymes, and mix up sounds like we're word detectives. Listen carefully and have fun with me.",
+  "stimulusLabel": "The game",
+  "stimulus": "Word Game Stages:\n\nSTAGE 1: SYLLABLE CLAPPING\nSay each word slowly, then clap together as you say it. Count the claps.\nWords: cat (1), rabbit (2), elephant (3), butterfly (3), sun (1), umbrella (3), dog (1)\n\nSTAGE 2: RHYME FINDING\nListen to two words. Do they rhyme? (They rhyme if they sound the same at the end.)\nPairs: cat/bat (yes), dog/fog (yes), sun/fun (yes), tree/three (yes), book/look (yes), chair/car (no)\n\nSTAGE 3: FIRST SOUND SWAP\nSay the word, then change the first sound to make a new word.\nExample: \"cat\" → change /k/ to /b/ → \"bat\"\nWords to swap: sat (→ mat, hat, fat), cup (→ pup, but), run (→ sun, bun)",
+  "questions": [
+    {
+      "type": "completion",
+      "text": "Let's start by saying the word 'elephant' slowly. Now clap once for each part of the word you hear. How many claps did you make?",
+      "purpose": "Developing explicit awareness of syllable segmentation through motor feedback",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Three! El-e-phant. One, two, three claps.",
+          "why": "Correctly segments all three syllables and synchronizes clapping with accurate enumeration.",
+          "next": "Perfect! You found all three parts. Each clap is one part of the word—we call that a syllable."
+        },
+        {
+          "tier": "strong",
+          "quote": "Three claps.",
+          "why": "Gives correct count with minimal elaboration but demonstrates secure phonological segmentation.",
+          "next": "Yes, three! Can you say it again slowly and tell me what each clap sounds like?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, maybe two? El-phant.",
+          "why": "Correct enumeration but incomplete segmentation; misses the middle schwa syllable—common at this age.",
+          "next": "You've got two there. Listen again: EL-e-PHANT. There's a little part in the middle too. Clap with me: one, two, three."
+        },
+        {
+          "tier": "partial",
+          "quote": "It's like… three or four?",
+          "why": "Shows uncertainty and imprecise counting; may be losing track of which claps have been made.",
+          "next": "Let's try together. Say it very slowly with me: EL… e… PHANT. Ready? Clap!"
+        },
+        {
+          "tier": "needs",
+          "quote": "A lot?",
+          "why": "No clear segmentation; child is not yet reliably parsing syllables or counting them.",
+          "next": "Let me clap it first: one, two, three. Now you try and copy my claps. Say it with me: EL-e-PHANT."
+        },
+        {
+          "tier": "needs",
+          "quote": "One.",
+          "why": "Treats the word as a single unit; no syllable awareness yet—likely heard it as whole-word speech.",
+          "next": "I hear 'elephant' as one long word too! But let's slow it down: EL… then e… then PHANT. Clap each part."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Now let me say two words. Listen: 'cat' and 'bat'. Do those two words rhyme? What do you hear at the end that's the same?",
+      "purpose": "Identifying shared phonological patterns and articulating what makes words rhyme",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Yes! They both go 'at' at the end. Cat and bat both have that sound.",
+          "why": "Correctly identifies rhyme, isolates the rhyming pattern, and uses appropriate metalanguage.",
+          "next": "Excellent! You found the 'at' sound. That's why we say they rhyme—they end the same way."
+        },
+        {
+          "tier": "strong",
+          "quote": "Yeah, they rhyme. They both end with 'at'.",
+          "why": "Correct identification and explicit articulation of the rhyming ending; secure understanding.",
+          "next": "Great! Can you think of another word that ends with 'at' like cat and bat?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Yes, they rhyme. They sound the same.",
+          "why": "Correct answer but explanation is vague; doesn't pinpoint the specific rhyming element.",
+          "next": "They do rhyme! Which part sounds the same? Listen: CAT and BAT. What's the same sound?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Um… they both have 'a' in them.",
+          "why": "Identifies a shared phoneme but misses the rhyming pattern; focuses on the vowel without the final consonant.",
+          "next": "The 'a' is part of it! But listen to the end: …AT. CAT ends with 'at' and BAT ends with 'at.' That's why they rhyme."
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know.",
+          "why": "No response; may not yet have rhyme awareness or is uncertain how to explain.",
+          "next": "Let's listen together. Say 'cat'—what's the sound at the very end? Now say 'bat'—same sound at the end? If they match, they rhyme!"
+        },
+        {
+          "tier": "needs",
+          "quote": "No, they don't rhyme.",
+          "why": "Incorrect response; child does not recognize the rhyming pair, possibly focusing on semantic difference or initial sounds.",
+          "next": "Listen to the end sound: CAT… BAT… Both end with the 'at' sound, right? That makes them rhyme."
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "I'll say three more pairs of words. Tell me if each pair rhymes or not. Ready? First pair: 'dog' and 'fog'.",
+      "purpose": "Applying rhyme recognition to new word pairs with increasing independence",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Yes, they rhyme! Dog and fog both end with 'og'.",
+          "why": "Correctly identifies rhyme and articulates the shared pattern; shows systematic application of the rule.",
+          "next": "Perfect! You're a rhyme detective. Next pair: 'sun' and 'fun'."
+        },
+        {
+          "tier": "strong",
+          "quote": "They rhyme.",
+          "why": "Correct answer with minimal elaboration; secure recognition without needing to explain.",
+          "next": "Yes! Next pair: 'sun' and 'fun'."
+        },
+        {
+          "tier": "partial",
+          "quote": "Yes, because they're both animals… no wait, they rhyme.",
+          "why": "Correct answer but initial confusion about why; self-corrects and arrives at right conclusion.",
+          "next": "You got it! Being an animal doesn't matter—it's the sound that matches at the end."
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, I think yes?",
+          "why": "Correct identification but expressed with uncertainty; child grasps the concept but lacks confidence.",
+          "next": "You're right! Dog and fog rhyme. Can you hear the 'og' sound in both?"
+        },
+        {
+          "tier": "needs",
+          "quote": "No.",
+          "why": "Incorrect response; child may be misidentifying the rhyme or focusing on non-phonological features.",
+          "next": "Listen closely: DOG ends with 'og'… FOG ends with 'og.' Same sound? Then they rhyme!"
+        },
+        {
+          "tier": "needs",
+          "quote": "They sound different.",
+          "why": "Misses the rhyming pattern; may be attending to initial sounds or treating them as completely distinct words.",
+          "next": "They do start differently—D and F. But the end? Dog… fog. Listen to the ending. Does it match?"
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Now we're going to change sounds and make new words. I'll say 'sat'. If we change the first sound from 's' to 'm', what new word do we get?",
+      "purpose": "Demonstrating initial phoneme isolation and substitution as a discrete operation",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Mat! You took off the 's' and put 'm' instead.",
+          "why": "Correct answer with explicit explanation of the substitution process; demonstrates phoneme awareness and metalinguistic understanding.",
+          "next": "Exactly! You changed the first sound. The rest stayed the same. Let's try another: if we change 'sat' to start with 'h', what do we get?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Mat!",
+          "why": "Correct and immediate response; shows secure understanding of initial sound substitution.",
+          "next": "Yes! What did we change? Say both words: 'sat' and 'mat.' What's different?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, mat? Is that right?",
+          "why": "Correct answer but expressed with hesitation; child arrives at the right word but lacks full confidence in the mechanism.",
+          "next": "That's right! Mat is the new word. The first sound changed from 's' to 'm,' and the 'at' stayed the same."
+        },
+        {
+          "tier": "partial",
+          "quote": "That would be… nmat?",
+          "why": "Attempted substitution but blended sounds incorrectly; may not yet be isolating the phoneme cleanly.",
+          "next": "Not quite. Let me say it slowly: if I take SAT and change the S to M… MMMM-AT. Can you say it? Mat."
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know.",
+          "why": "No response; child may not yet understand phoneme isolation or the task is beyond current phonological level.",
+          "next": "Let's do it together. Say 'sat' with me. Now say it but start with 'm' instead: mmmm-at. Maaaat. What word is that?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Cat?",
+          "why": "Incorrect response; child may be guessing or conflating the task with previous rhyming pairs.",
+          "next": "Not quite. SAT starts with the S sound. Now change that S to an M sound: MMMM… AT. Say it: MAT."
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Let's try another one. If we say 'cup' and change the first sound to 'p', what word do we make?",
+      "purpose": "Consolidating initial sound substitution with a new consonant cluster onset",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Pup! Like a baby dog. You changed the 'c' sound to 'p'.",
+          "why": "Correct answer with semantic enrichment and explicit acknowledgment of the phoneme substitution.",
+          "next": "Perfect! And they're almost the same word but the first sound is different. Can you try changing 'cup' to start with 'b'?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Pup!",
+          "why": "Correct and immediate; shows secure grasp of the substitution operation.",
+          "next": "Yes! Can you tell me what we changed?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Uh, pup? That's a puppy.",
+          "why": "Correct answer with semantic association; demonstrates the answer works but doesn't explicitly articulate the phonological process.",
+          "next": "Great! Pup is right. We changed the first sound. Cup has the 'c' sound at the start, and pup has the 'p' sound."
+        },
+        {
+          "tier": "partial",
+          "quote": "It's like… pud? No, pup.",
+          "why": "Self-correction; child works toward the answer but shows some instability in phoneme substitution.",
+          "next": "Yes, pup! When we change the first sound from 'c' to 'p', we get pup."
+        },
+        {
+          "tier": "needs",
+          "quote": "Um, dup?",
+          "why": "Incorrect response; child may be confusing the consonant sound or not yet isolating the initial phoneme clearly.",
+          "next": "Listen: CUP starts with a 'c' sound. If we change that 'c' to a 'p'… PPPP… UUP. Pup. A baby dog!"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know, maybe 'cup' stays the same?",
+          "why": "No substitution attempted; child may not understand the task or be unsure how to manipulate sounds.",
+          "next": "We're going to change the sound at the start. CUP. Now say it with 'p' at the start instead of 'c': PUP. Can you say pup?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Now you try to make a rhyme. I'll say a word—'run'—and you think of a word that rhymes with it. What rhymes with 'run'?",
+      "purpose": "Generating original rhyming words and consolidating rhyme knowledge through productive use",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Sun! And also fun! They all go 'un' at the end.",
+          "why": "Produces multiple correct rhyming examples and identifies the shared phonological pattern explicitly.",
+          "next": "Wonderful! You found two! Sun, fun, run—they all have that 'un' sound. Can you think of one more?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Fun rhymes with run.",
+          "why": "Correct identification of a rhyming pair; secure and accurate.",
+          "next": "Yes! Fun and run rhyme. Can you think of another word?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Um, like 'bun'?",
+          "why": "Correct answer but expressed hesitantly; child produces a valid rhyme but lacks confidence in the pattern.",
+          "next": "Yes! Bun rhymes with run. They both end with the 'un' sound. What else can you think of?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Maybe… sun? I'm not sure.",
+          "why": "Correct answer but with self-doubt; child finds the rhyme but doesn't trust their phonological intuition.",
+          "next": "Sun does rhyme! RUN and SUN both end with 'un.' You're right!"
+        },
+        {
+          "tier": "needs",
+          "quote": "Uh, like 'rub'?",
+          "why": "Incorrect; child may be focusing on semantic relatedness or sound similarity without true rhyme awareness.",
+          "next": "Rub is a good word, but does it rhyme? RUN ends with 'un,' and RUB ends with 'ub.' Different sounds at the end. Let me help: what about SUN?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know any.",
+          "why": "No response; child may lack productive rhyme vocabulary or feel uncertain generating original examples.",
+          "next": "That's okay! Let me give you a hint. Think of the yellow thing in the sky. It rhymes with run. What is it? Right—SUN!"
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Let's play one more sound-swap game. Say 'sat' and now change the first sound to 'f'. What new word do you make?",
+      "purpose": "Practicing initial sound substitution with a fricative onset to consolidate the skill",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Fat! We changed the 's' sound to 'f'. S to F and we got fat.",
+          "why": "Correct answer with explicit statement of the substitution; demonstrates secure phoneme-level manipulation.",
+          "next": "Excellent! You're really good at changing sounds now. What about if we change 'sat' to start with 'h'?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Fat!",
+          "why": "Correct and immediate; shows fluent, automatic sound substitution.",
+          "next": "Yes! What sound did we change?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Is it 'fat'? Yeah, fat.",
+          "why": "Correct answer but with brief hesitation; child arrives at the right word but shows minor uncertainty.",
+          "next": "That's right! Fat. We took the 's' and replaced it with 'f.' The 'at' stayed the same."
+        },
+        {
+          "tier": "partial",
+          "quote": "It sounds like… fat, I think.",
+          "why": "Correct but tentative; child generates the answer but hedges significantly.",
+          "next": "You've got it! Fat is right. SAT to FAT—what changed? The first sound!"
+        },
+        {
+          "tier": "needs",
+          "quote": "Vat?",
+          "why": "Incorrect; child may be confusing the fricative /f/ with /v/ or misidentifying the sound.",
+          "next": "Not quite. Listen: SSSSAT. Now change that S to FFFF. FFFAT. Can you say it? Fat."
+        },
+        {
+          "tier": "needs",
+          "quote": "Um, I'm not sure. Maybe 'that'?",
+          "why": "Incorrect; child may be overgeneralizing or not yet isolating the initial fricative phoneme.",
+          "next": "Let me say it slowly. SAT has an S at the start. If we use F instead: FFFAT. Say it with me: Fat. Like when something weighs a lot or you eat too much it."
+        }
+      ]
+    }
+  ],
+  "wrapup": "You were brilliant at this game today! You clapped syllables, you found rhymes, and you swapped sounds to make new words. Those are all things that good readers and spellers do—they listen really carefully to sounds. The more you play with sounds, the easier reading and writing become. Shall we play this game again next time?",
+  "research": "The exercise operationalizes Eľkonin's method (concrete motor-sensory segmentation via clapping, moving toward phoneme-level awareness) within Vygotsky's ZPD through graduated scaffolding: explicit modeling of syllable clapping, guided rhyme detection, then increasingly independent sound substitution. Each question opens with parent demonstration or support, then withdraws it as competence grows—the hallmark of dialogic reading and ZPD-sensitive instruction. The 6-tiered model answers ensure parents can meet each child's level without jumping ahead or abandoning them.",
+  "stimulusKind": "parent"
+}

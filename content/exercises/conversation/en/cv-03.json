@@ -1,0 +1,289 @@
+{
+  "slug": "cv-03",
+  "n": 3,
+  "lang": "en",
+  "area": "feelings",
+  "title": "The New Kid at School",
+  "format": "Social-emotional story",
+  "ageMin": 7,
+  "ageMax": 9,
+  "time": "10–15 min",
+  "frameworks": [
+    "Dialogic reading (CROWD/PEER)",
+    "Zone of Proximal Development & scaffolding"
+  ],
+  "skills": [
+    "Perspective-taking and empathy",
+    "Social problem-solving",
+    "Emotional recognition and naming",
+    "Narrative inference",
+    "Self-reflection and distancing"
+  ],
+  "materials": "None",
+  "setup": "We're going to read a story about a girl named Maya who sees something happening at school. As we read, think about what you might do in her place. After the story, we'll talk about it together.",
+  "stimulusLabel": "Story to read aloud",
+  "stimulus": "The bell rang for break time, and all the children ran out to the playground. Maya was playing tag with her friends when she noticed a girl standing by the fence, all alone. The girl had a backpack with a butterfly on it, and she was looking at the other children, but no one was talking to her.\n\nMaya stopped running. She knew that girl—her name was Petra, and she had started at the school just last week. Maya remembered the first week at her old school, before she moved here. She had stood alone too, watching everyone play, feeling like nobody wanted her there.\n\nMaya looked at her friends playing tag. Then she looked back at Petra, still standing by the fence. Petra saw Maya looking and looked away quickly. Maya felt something tight in her chest. She could run back to tag, or she could do something else. What should she do?",
+  "questions": [
+    {
+      "type": "recall",
+      "text": "What do you notice about Petra when Maya first sees her?",
+      "purpose": "Anchor observation of the other child's physical state and isolation",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "She's standing by herself by the fence and she's not playing with anyone like the other kids are.",
+          "why": "Identifies isolation and contrasts Petra with the group.",
+          "next": "Yes, and you noticed she's separate from the others—what else did you see about her?"
+        },
+        {
+          "tier": "strong",
+          "quote": "She's alone and she has a butterfly backpack and she's watching the other kids play.",
+          "why": "Picks up concrete details and interprets her watching behavior.",
+          "next": "That's right—so she's watching but not playing yet; how do you think she might be feeling about that?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She's standing there and nobody's talking to her.",
+          "why": "Captures the core isolation but with minimal elaboration.",
+          "next": "Good—she's alone; do you think that's where she chose to stand, or did something else happen?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She's new and she's by the fence.",
+          "why": "Names her newness and location but misses the emotional or relational detail.",
+          "next": "Right, she's new—and what do you notice about what she's doing while she's there?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She looks sad.",
+          "why": "Infers emotion but doesn't ground it in observable detail from the story.",
+          "next": "You think she might be sad—what did the story tell us that made you say that?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She has a backpack.",
+          "why": "Recalls a detail but misses the significance of her isolation.",
+          "next": "Yes, she does—and what's happening while she has that backpack on?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Why does Maya remember her first week at her old school?",
+      "purpose": "Encourage inference about how past experience shapes empathy",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Because she felt the same way as Petra—she stood alone and nobody wanted to talk to her either.",
+          "why": "Makes the connection between her own memory and Petra's current experience.",
+          "next": "Exactly—so her own memory helps her understand what Petra might be feeling; why do you think that matters?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Because she was new too and she stood alone like Petra is doing now.",
+          "why": "Directly links Maya's past to Petra's present situation.",
+          "next": "Yes, and because she remembers that feeling, what do you think she wants to do next?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Because she moved schools and was new at the beginning.",
+          "why": "Mentions the relevant fact but doesn't explain why it mattered emotionally.",
+          "next": "Right, she moved schools—and how did that feel when she was the new one?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She just thought of it.",
+          "why": "Acknowledges the memory but provides no reason for why it came to her mind.",
+          "next": "Something made her think of it—what do you see in the story that's the same now?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Because it's about school.",
+          "why": "Vague connection that doesn't address the emotional or social parallel.",
+          "next": "School, yes—and what was the hard part about being new then?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know.",
+          "why": "No attempt; needs prompting to generate a reason.",
+          "next": "Let me ask differently—when Maya was new, was she playing with friends right away?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "What does the story tell us about how Maya's body feels when she looks at Petra?",
+      "purpose": "Tune attention to the body's role in emotional response",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "It says she felt something tight in her chest, like her body knew something wasn't right.",
+          "why": "Recalls the exact detail and interprets what it signals about her emotional state.",
+          "next": "That's it—and do you know that feeling in your own body when something bothers you?"
+        },
+        {
+          "tier": "strong",
+          "quote": "She felt tight in her chest because she knew Petra wasn't happy.",
+          "why": "Cites the specific sensation and correctly links it to her recognition of Petra's unhappiness.",
+          "next": "Good—so her body tells her something before her mind decides; have you felt that too?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Something tight in her chest.",
+          "why": "States the fact but doesn't explain or interpret what it means.",
+          "next": "Right—tight in her chest; what do you think that tight feeling was telling her?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She felt worried or nervous.",
+          "why": "Infers an emotion but doesn't cite the exact text or explain the source.",
+          "next": "That's close—what did the story actually say about her body?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She felt sad.",
+          "why": "Infers an emotion but doesn't reference the specific bodily signal the story mentions.",
+          "next": "The story tells us something happened in her chest—do you remember what?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She felt her heart beating fast.",
+          "why": "Reasonable inference but doesn't match the text's description of tightness.",
+          "next": "Maybe, but the story used a different word about her chest—do you remember it?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "If you were Maya, what choice would you make at that moment: go back to tag, or do something else?",
+      "purpose": "Invite the child's own judgment and reasoning about social action",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I would ask Petra to come play tag with us, because she's alone and I know what that feels like, and I wouldn't want her to feel that way.",
+          "why": "Offers a prosocial choice with clear reasoning rooted in empathy and memory.",
+          "next": "That shows real kindness—and you're using what you've learned about Petra; what do you think would happen then?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I would go talk to her first and ask her to be my friend, and maybe then she could play with us.",
+          "why": "Proposes including Petra and shows awareness that connection might come first.",
+          "next": "Good thinking—you'd start by talking to her; what would you say?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'd go ask her to come play.",
+          "why": "The right direction but stated briefly without elaboration on feeling or reasoning.",
+          "next": "You'd invite her—and why do you think that would matter to Petra?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I think I'd go back to tag but maybe look at her again.",
+          "why": "Shows hesitation; recognizes Petra's situation but doesn't commit to including her.",
+          "next": "You're not sure—what's making that hard to decide?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'd keep playing tag because that's more fun.",
+          "why": "Chooses personal enjoyment without acknowledging Petra's isolation or Maya's remembered empathy.",
+          "next": "I hear that tag is fun—but what do you remember about how Maya felt when she saw Petra alone?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know what I'd do.",
+          "why": "Expresses uncertainty without attempt to reason; needs scaffolding.",
+          "next": "That's okay to feel unsure—let me ask: would you want to be left standing alone at school?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Have you ever felt alone or left out like Petra, even for a little while?",
+      "purpose": "Connect the story to the child's own lived experience and name it",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Yes, when I started at my new school and nobody knew me yet, and I didn't have anyone to sit with at lunch, and I felt really nervous.",
+          "why": "Offers a specific, relatable memory with emotional detail that parallels the story.",
+          "next": "That took courage to share—how long did that feeling last, and what helped?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Yeah, once when I was new and all my friends were playing together and I didn't know what they were doing.",
+          "why": "Recalls a concrete moment of exclusion with relevant detail.",
+          "next": "So you were there but not part of it yet—did anyone notice you like Maya noticed Petra?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Sometimes when I'm not picked for a team.",
+          "why": "Names a relatable moment of exclusion but offers minimal elaboration.",
+          "next": "Mm—how did your body feel when that happened, like Maya's chest felt tight?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I think when I was younger, maybe.",
+          "why": "Hesitantly acknowledges a possible past experience but without specificity.",
+          "next": "You're not quite sure—that's okay; can you think of any time recently?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Not really.",
+          "why": "Denies or minimizes, which may reflect resilience but closes the empathy bridge.",
+          "next": "Even a small moment counts—what about the time when nobody played with you?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't remember.",
+          "why": "Cannot or will not retrieve a memory; needs gentle prompting.",
+          "next": "No worries—Petra is new, like Maya was; how do you think that first week at a new place might feel?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "What's one thing Maya could say or do right now that might help Petra feel less alone?",
+      "purpose": "Scaffold concrete social action and rehearse inclusion language",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "She could walk over and say 'Hi, I'm Maya, would you like to come play tag with me and my friends?' and then Petra wouldn't feel so lonely.",
+          "why": "Offers specific, kind language and connects the action to Petra's emotional relief.",
+          "next": "That's wonderful—you gave her actual words to say; do you think Petra would feel brave enough to say yes?"
+        },
+        {
+          "tier": "strong",
+          "quote": "She could smile at her and ask her to sit with her, or maybe ask about her backpack with the butterfly on it.",
+          "why": "Suggests both nonverbal warmth and genuine interest; shows attention to Petra as a person.",
+          "next": "I like that—you'd notice something special about her; why does that matter?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She could ask her to play.",
+          "why": "The core idea is there but lacks the specificity or warmth of elaboration.",
+          "next": "Yes—and how might she ask her in a kind way?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She could just go stand next to her and be nice.",
+          "why": "Captures the spirit of presence but is vague about what 'be nice' looks like.",
+          "next": "Beside her, good—and what might she say or do to show she's being nice?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She could give her a hug.",
+          "why": "Kind impulse but overlooks personal boundaries and social convention for a new peer.",
+          "next": "That comes from a warm heart, but Petra just met Maya—what feels safer when you're new?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She could play tag.",
+          "why": "Vague; doesn't specify any action to actually address Petra's isolation or initiate connection.",
+          "next": "Right, but how does Maya invite her into the game?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "You've done really thoughtful thinking about how Maya might help Petra—and about what it feels like to be the new one. Remember, noticing when someone is alone, and remembering how you felt then, is the first step. Even a smile or an invitation makes a big difference. If you ever see someone standing alone at school or somewhere, you can be a Maya.",
+  "research": "This exercise embeds dialogic reading (PEER) by positioning six open and inference-heavy questions that require the child to Prompt themselves internally, while parent Evaluates and Expands each answer without correcting. Scaffolding is explicit: Distancing Question 5 bridges the story to the child's own body and past, lowering the abstraction; Questions 4 and 6 sit in the child's ZPD by inviting action-planning before the story ends, allowing rehearsal of prosocial choice without prescribing the answer. The tight emotional moment (Maya's chest feeling) anchors metacognitive attention to body-as-signal, developing emotional literacy alongside narrative comprehension.",
+  "stimulusKind": "read"
+}

@@ -1,0 +1,375 @@
+{
+  "slug": "cv-11",
+  "n": 11,
+  "lang": "sk",
+  "area": "sounds",
+  "title": "Hláskoví detektívi: prvá a posledná hláska",
+  "format": "Slovná hra",
+  "ageMin": 6,
+  "ageMax": 7,
+  "time": "8–12 min",
+  "frameworks": [
+    "Fonematické uvedomovanie (Eľkonin – Mikulajová)",
+    "Zóna najbližšieho vývinu a postupná opora"
+  ],
+  "skills": [
+    "Vyčleňovanie prvej a poslednej hlásky",
+    "Delenie slova na hlásky (hlásková analýza)",
+    "Spájanie hlások do slova (hlásková syntéza)",
+    "Sluchové rozlišovanie",
+    "Metakognitívne uvedomovanie hláskovej stavby slova"
+  ],
+  "materials": "Malé žetóny, kamienky alebo gombíky (jeden na každú hlásku v slove); papier s 3 – 4 políčkami nakreslenými vedľa seba (Eľkoninove políčka); podľa chuti ceruzka alebo pastelka",
+  "setup": "Dnes budeme hláskoví detektívi! Poviem ti slovo a ty mi pomôžeš nájsť hlásku, ktorou sa začína, hlásku, ktorou sa končí, a spočítať všetky hlásky, ktoré sa v ňom skrývajú. Každú hlásku, ktorú začujeme, označíme jedným žetónom.",
+  "stimulusLabel": "Hra",
+  "stimulus": "Zoznam slov pre hláskových detektívov (krátke slová s tromi alebo štyrmi hláskami, vhodné pre 6- až 7-ročné deti):\n\n1. pes — /p/ /e/ /s/ (3 hlásky)\n2. nos — /n/ /o/ /s/ (3 hlásky)\n3. dom — /d/ /o/ /m/ (3 hlásky)\n4. most — /m/ /o/ /s/ /t/ (4 hlásky)\n5. mak — /m/ /a/ /k/ (3 hlásky)\n6. vlak — /v/ /l/ /a/ /k/ (4 hlásky)\n\nAko hrať:\nSlovo povedzte zreteľne dva- až trikrát. Dieťa posúva do políčok zľava doprava po jednom žetóne za každú hlásku, ktorú začuje. Keď položí všetky žetóny, pomenuje prvú hlásku, potom poslednú a nakoniec všetky hlásky spojí a slovo znova vysloví. Každý objav dieťaťa pochváľte!",
+  "questions": [
+    {
+      "type": "completion",
+      "text": "Počúvaj pozorne: pes. Teraz posuň do políčok po jednom žetóne za každú hlásku, ktorú v slove pes počuješ. Koľko políčok máš zaplnených?",
+      "purpose": "Začiatok delenia slova na hlásky a počítania hlások v známom slove s tromi hláskami",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Tri! P, e, s. Tri žetóny.",
+          "why": "Dieťa správne rozdelilo slovo na všetky tri hlásky, presne ich spočítalo a postup nahlas predviedlo.",
+          "next": "Výborne! Počuješ každú hlásku zvlášť. Ukáž na prvé políčko. Akou hláskou sa slovo pes začína?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Tri políčka, lebo pes má tri hlásky.",
+          "why": "Správny počet aj zdôvodnenie, dieťa však jednotlivé hlásky nahlas nepomenovalo.",
+          "next": "Super, tri je správne! Teraz povedz prvú hlásku: p. Vieš ju povedať celkom samostatne?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, tri?",
+          "why": "Správny počet, ale bez vysvetlenia; dieťa nepopísalo, ako slovo delilo.",
+          "next": "Áno, tri! Počúvaj ešte raz: p… e… s – tri časti. Ktorá z nich je prvá?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Žetóny sú v políčkach. Sú tam tri.",
+          "why": "Správny počet a popis činnosti, ale dieťa výslovne nespojilo žetóny s jednotlivými hláskami.",
+          "next": "Presne, tri žetóny pre tri hlásky. Teraz povedz slovo pes celkom pomaly a pri každej hláske ťukni na jeden žetón: p… e… s."
+        },
+        {
+          "tier": "needs",
+          "quote": "Päť?",
+          "why": "Nesprávny počet; dieťa zatiaľ asi nerozlišuje jednotlivé hlásky, prípadne len háda alebo myslí na názvy písmen.",
+          "next": "Skúsime to ešte raz. Počúvaj: p – to je prvá hláska. Potom e – to je druhá. A s – to je tretia. Povieš ich so mnou?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem.",
+          "why": "Dieťa sa nepokúsilo odpovedať; možno nevie, čo má robiť, alebo nevie, ako slovo rozdeliť.",
+          "next": "Nevadí, spravíme to spolu. Poviem slovo pes pomaly: p… e… s. Teraz ty posuň jeden žetón za každú hlásku, ktorú počuješ. Môžeme?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Pozri sa na svoje prvé políčko. Akou hláskou sa začína slovo pes?",
+      "purpose": "Vyčlenenie a pomenovanie prvej hlásky; uvedomenie si polohy hlásky v slove",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Hláska p, ako pero alebo pes.",
+          "why": "Dieťa správne vyčlenilo prvú hlásku, pomenovalo ju a samo ju našlo aj v ďalšom slove.",
+          "next": "Skvelé! Prvú hlásku máš správne. Teraz sa pozri na posledné políčko. Akou hláskou sa slovo pes končí?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Hláska p.",
+          "why": "Správne určená prvá hláska, vyslovená zreteľne.",
+          "next": "Áno! Slovo pes sa začína hláskou p. Teraz preskoč až na posledné políčko. Aká hláska je posledná?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Pe.",
+          "why": "Dieťa spojilo prvú hlásku so samohláskou namiesto toho, aby ju vyčlenilo; stavbu slova už vníma, ale jednotlivú hlásku ešte presne neoddelí.",
+          "next": "Počujem „pe“ – to sú prvé dve hlásky zlepené dokopy. Počúvajme len úplný začiatok: p. Povedz ju celkom samu."
+        },
+        {
+          "tier": "partial",
+          "quote": "Je to taká, ako keď niečo pukne.",
+          "why": "Dieťa hlásku opisuje, ale nepresne; vníma jej vlastnosť (krátka, „výbuchová“ hláska), no nevie ju pomenovať.",
+          "next": "Dobre počúvaš! Tá hláska je p. Povedz ju samu. Poznáš ešte nejaké slovo, ktoré sa začína na p?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Pé.",
+          "why": "Dieťa zamieňa názov písmena s hláskou; v tomto veku je to bežné.",
+          "next": "Rozumiem, myslíš na písmeno. My však počúvame hlásku, nie písmeno. Počúvaj: p. Túto hlásku počujeme na začiatku slova pes."
+        },
+        {
+          "tier": "needs",
+          "quote": "Tá prvá.",
+          "why": "Dieťa rozumie pojmu polohy, ale samotnú hlásku nevie vyčleniť ani povedať.",
+          "next": "Myslíš na to, kde hláska je – to je dobrý postreh! Teraz si tú prvú hlásku vypočujeme: p. Povedz ju so mnou: p."
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Teraz nájdi poslednú hlásku v slove pes. Ukáž na posledné políčko. Aká hláska sa tam skrýva?",
+      "purpose": "Vyčlenenie a pomenovanie poslednej hlásky; upevnenie vnímania polohy hlásky na konci slova",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Hláska s. Je na konci slova pes.",
+          "why": "Dieťa správne vyčlenilo poslednú hlásku, zreteľne ju pomenovalo a vysvetlilo jej polohu.",
+          "next": "Výborne! Slovo pes má na začiatku hlásku p a na konci hlásku s. A čo je uprostred?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Hláska s. Aj les sa končí na s.",
+          "why": "Správne určenie a samostatné prenesenie na ďalšie slovo; silné vyčleňovanie hlások.",
+          "next": "Skvelé! Dve hlásky už máš. Počúvaj: p… e… s. Aká hláska je v strede?"
+        },
+        {
+          "tier": "partial",
+          "quote": "S.",
+          "why": "Správna odpoveď, ale bez rozvinutia; dieťa nevysvetlilo polohu ani neporovnalo s inými slovami.",
+          "next": "Áno, s! Tá je na konci. Napadne ti aj iné slovo, ktoré sa končí na s?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Se.",
+          "why": "Dieťa k spoluhláske pridalo samohlásku; vyčleniť ju čisto mu ešte robí ťažkosti.",
+          "next": "Skoro! V „se“ počuť na konci ešte samohlásku. Hláska je iba s – ako keď syčí had: sss. Povedz len s."
+        },
+        {
+          "tier": "needs",
+          "quote": "E.",
+          "why": "Dieťa pomenovalo samohlásku namiesto poslednej spoluhlásky; môže si pliesť, čo je „posledné“, alebo ešte nevie vyčleniť hlásku na konci.",
+          "next": "Hláska e je v strede slova. Teraz počúvaj úplný koniec: s. Počuješ, ako slovo končí? Sss. To je posledná hláska."
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem naisto.",
+          "why": "Dieťa nemá istotu; pojem poslednej hlásky si možno ešte neosvojilo.",
+          "next": "Pomôžem ti. Povedz so mnou slovo pes celkom pomaly: p… e… s. Ktorá hláska je úplne na konci?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Aká hláska je v strede, medzi prvou a poslednou? Povedz tú prostrednú hlásku samostatne.",
+      "purpose": "Vyčlenenie strednej samohlásky; dokončenie delenia slova na tri hlásky",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Hláska e. Je medzi p a s.",
+          "why": "Dieťa správne určilo strednú samohlásku, vyčlenilo ju a výslovne pomenovalo jej polohu voči ostatným hláskam.",
+          "next": "Úžasné! Máš všetky tri: p… e… s. Keď ich teraz poviem rýchlo za sebou, aké slovo vznikne?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Hláska e.",
+          "why": "Správne určenie, zreteľná výslovnosť; polohu nevysvetlilo, ale odpoveď je istá.",
+          "next": "Áno! Hláska e je presne uprostred. Teraz spoj všetky tri hlásky: p… e… s. Aké slovo vznikne?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Eeee.",
+          "why": "Dieťa správne určilo samohlásku, ale pretiahlo ju; samohlásku vníma, no ešte ju čisto nevyčlení.",
+          "next": "To je tá hláska! Skúsme ju povedať krátko: e. Dobre. Teraz spoj všetky tri: p… e… s. Čo vznikne?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Tá v strede.",
+          "why": "Dieťa vie, kde hláska je, ale nevie ju pomenovať; možno mu chýbajú slová na opis hlások alebo istota.",
+          "next": "Presne, prostredná hláska! Počúvaj ma: e. Teraz ty: e. Skvelé, to je samohláska v slove pes."
+        },
+        {
+          "tier": "needs",
+          "quote": "O.",
+          "why": "Dieťa si pletie samohlásky alebo zamieňa názov písmena s hláskou.",
+          "next": "Skoro – je to samohláska. Ale v slove pes je e, nie o. Povedz e. Počuješ ten rozdiel?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Hm, neviem, ktorá to je.",
+          "why": "Dieťa nevie vyčleniť strednú hlásku, možno ho delenie na tri časti zahlcuje.",
+          "next": "Nevadí, počúvajme spolu. Natiahnem slovo: peeees. Tá dlhá hláska v strede je e. Vieš ju povedať?"
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Teraz všetky hlásky znova spoj. Povedz prvú, strednú a poslednú hlásku hneď za sebou, aby z nich bolo jedno slovo. Aké slovo ti vyšlo?",
+      "purpose": "Spájanie hlások; zloženie rozdelených hlások späť do celého slova",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Pes! P, e, s – pes.",
+          "why": "Dieťa správne spojilo všetky tri hlásky do slova a ukázalo aj pomalé spájanie.",
+          "next": "Fantastické! Slovo sa ti podarilo rozobrať na hlásky a znova poskladať. Presne to robia hláskoví detektívi. Ideme na ďalšie slovo?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Pes.",
+          "why": "Správne spojenie a rozpoznanie slova; čisté a sebaisté.",
+          "next": "Výborne! Z hlások ti znova vzniklo slovo. Skúsime nové. Počúvaj: nos."
+        },
+        {
+          "tier": "partial",
+          "quote": "Pé, e, es… pes.",
+          "why": "Konečná odpoveď je správna, ale dieťa hovorí názvy písmen namiesto hlások; spojenie sa mu napriek tomu podarilo.",
+          "next": "Šikovné! Hlásky sa ti podarilo spojiť a vzniklo slovo pes. Len si zapamätaj: počúvame hlásky, nie názvy písmen. Ideme na ďalšie slovo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Pes? Je to pes?",
+          "why": "Dieťa došlo k správnemu slovu, ale váha; chýba mu istota pri spájaní hlások.",
+          "next": "Áno, je to pes! Spojiť hlásky sa ti podarilo, môžeš si veriť. Dobrá práca!"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ehm… pas?",
+          "why": "Dieťa pri spájaní nahradilo strednú samohlásku alebo ju zle počulo; delenie či spájanie ešte nie je presné.",
+          "next": "Dobrý pokus! Skúsme to pomalšie: p… e (nie a)… s. Počúvaj strednú hlásku: e, ako v slove pero. Teraz spoj: p… e… s."
+        },
+        {
+          "tier": "needs",
+          "quote": "Nejde mi to.",
+          "why": "Dieťa nemá istotu alebo ho úloha spájania zahlcuje.",
+          "next": "Pôjde to! Pomôžem ti. Ja poviem hlásky a ty povieš celé slovo: p… e… s. Teraz ty – aké je to slovo?"
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Teraz skús slovo nos. Koľko hlások je v slove nos? Za každú hlásku daj do políčka jeden žetón.",
+      "purpose": "Použitie postupu delenia na nové slovo s tromi hláskami; upevňovanie automatizácie a prenosu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Tri hlásky: n, o, s. Tri žetóny.",
+          "why": "Dieťa správne rozdelilo nové slovo, presne spočítalo hlásky a každú vyslovilo zvlášť.",
+          "next": "Výborne! Pri novom slove postupuješ ako správny detektív. Ktorá hláska je v slove nos prvá?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Tri políčka. Každá hláska má svoje.",
+          "why": "Správny počet a jasné prepojenie hlások s políčkami; dobrý prenos postupu.",
+          "next": "Skvelé! Tri je správne. Teraz mi povedz, aká je prvá hláska v slove nos?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Asi tri.",
+          "why": "Správna odpoveď, ale neistá; dieťa hlásky nepovedalo nahlas ani ich celkom nerozdelilo.",
+          "next": "Dobre rozmýšľaš! Overme si to: n… o… s. Áno, tri hlásky. Povedz prvú hlásku celkom samu: n."
+        },
+        {
+          "tier": "partial",
+          "quote": "Tri alebo štyri, neviem presne.",
+          "why": "Dieťa chápe úlohu čiastočne, ale váha medzi tromi a štyrmi; strednú samohlásku asi ešte nerozlišuje spoľahlivo.",
+          "next": "Spočítajme ich spolu: n – jedna, o – dve, s – tri. Počuješ tie tri? Dobre."
+        },
+        {
+          "tier": "needs",
+          "quote": "Štyri hlásky.",
+          "why": "Nesprávny počet; dieťa si môže zamieňať hlásky s písmenami alebo prenáša počet zo slov so štyrmi hláskami.",
+          "next": "Počujem, že počítaš štyri. Spomaľme: n… o… s. Raz, dva, tri – tri hlásky. Počítaj so mnou na prstoch: pri každej hláske jeden prst."
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, koľko ich je.",
+          "why": "Dieťa si ešte neosvojilo postup delenia alebo ho prenos na nové slovo zahlcuje.",
+          "next": "Nevadí. Počúvaj: nos. Teraz ho poviem s prestávkami: n… o… s. Vieš posunúť jeden žetón za každú hlásku, ktorú začuješ?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Aká je prvá a aká posledná hláska v slove nos? Povedz každú z nich samostatne.",
+      "purpose": "Upevnenie vyčlenenia prvej a poslednej hlásky a rozvíjanie rozprávania o polohe hlások v slove",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Prvá hláska je n a posledná s. Sú rôzne.",
+          "why": "Dieťa správne vyčlenilo obe hlásky, zreteľne ich pomenovalo a porovnalo ich medzi sebou.",
+          "next": "Úžasné! Počuješ obe hlásky a všímaš si, že sú rôzne. Vieš teraz povedať aj tú strednú?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Na začiatku n, na konci s.",
+          "why": "Správne určenie oboch hlások s presnými výrazmi pre polohu; stručné a jasné.",
+          "next": "Výborne! To sú krajné hlásky. Teraz spoj všetky tri: n… o… s. Aké je to slovo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Začína sa na nnn a končí na se.",
+          "why": "Dieťa hlásky určilo správne, ale k poslednej pridalo samohlásku a opisuje ich nepresne namiesto zreteľného pomenovania.",
+          "next": "Dobre! Tvoje „nnn“ je hláska n a na konci je hláska s. Skús ich povedať obe krátko a rýchlo: n, s."
+        },
+        {
+          "tier": "partial",
+          "quote": "N. Tú poslednú neviem.",
+          "why": "Dieťa správne pomenovalo prvú hlásku, ale poslednú nevie vyčleniť ani si ju vybaviť; odpoveď je neúplná.",
+          "next": "Dobre, n je prvá! Teraz si vypočuj koniec: s. Povedz ju: s. Takže nos sa začína na n a končí na s."
+        },
+        {
+          "tier": "needs",
+          "quote": "Nos sa začína na en a končí na es.",
+          "why": "Dieťa zamieňa názvy písmen s hláskami a namiesto hlások hovorí písmená.",
+          "next": "Hovoríš názvy písmen. Hláskoví detektívi však počúvajú hlásky, nie písmená. Hlásky sú n a s. Povedz n. Povedz s. Počuješ ten rozdiel?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Hm… asi n, ale tú poslednú si nepamätám.",
+          "why": "Dieťa čiastočne uspelo (prvá hláska), ale poslednú nevie vyčleniť ani si ju vybaviť; ide o ťažkosti s pamäťou alebo so sluchovým rozlišovaním.",
+          "next": "Počúvajme ešte raz: nos. Nos… nos. Na konci slova je hláska s. Povedz ju so mnou: s. Vieš teraz povedať obe – n aj s?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Povedz slovo dom. Ako zisťuješ, aké hlásky sa v ňom skrývajú?",
+      "purpose": "Premýšľanie o tom, ako dieťa hlásky našlo, a o prenose postupu na nové slovo; prepojenie úlohy s vlastným učením",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Hovorím ho pomaly a počúvam každú hlásku. Ako pri slovách pes a nos. Počujem d, o, m.",
+          "why": "Dieťa vie opísať postup (pomalé hovorenie a pozorné počúvanie), pomenovalo všetky tri hlásky a výslovne nadviazalo na predchádzajúce slová.",
+          "next": "Úžasné! Už presne vieš, ako pracuje hláskový detektív – a to bez pomoci. Presne takéto pomalé počúvanie nám pomáha nájsť hlásky ukryté v slovách."
+        },
+        {
+          "tier": "strong",
+          "quote": "Dávam žetóny do políčok a počúvam každú hlásku, ako predtým.",
+          "why": "Dieťa opisuje postup a vníma ho ako metódu, ktorú vie použiť znova; ukazuje metakognitívne uvedomenie.",
+          "next": "Presne tak! Postupuješ rovnako ako pri slovách pes a nos. Takto pracujú detektívi: pri každom prípade hľadajú stopy rovnakým spôsobom. Skvelá úvaha!"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hovorím pomaly a dávam žetóny.",
+          "why": "Dieťa opísalo dve dôležité časti postupu, ale nespomenulo počúvanie ani zameranie na hlásky; úvaha je neúplná.",
+          "next": "Áno, pomaly – to je ono! A keď hovoríme pomaly, čo pritom počúvame? Hlásky, však? Tie malé hlásky, ktoré sa skrývajú v slove."
+        },
+        {
+          "tier": "partial",
+          "quote": "Hm, vlastne neviem. Proste ich počujem.",
+          "why": "Dieťa postup nevie pomenovať, hoci úlohu zvládlo; úspech je skôr nevedomý a chýbajú mu slová na opis vlastného myslenia.",
+          "next": "Máš dobré ucho! Ale poďme o tom spolu porozmýšľať: keď sme tie hlásky hľadali, hovorili sme slovo rýchlo, alebo pomaly? Pomaly, však? Keď hovoríme pomaly, hlásky lepšie počujeme."
+        },
+        {
+          "tier": "needs",
+          "quote": "Lebo počúvam písmená.",
+          "why": "Dieťa si pletie hlásky s písmenami; ide o bežný mylný predpoklad pri fonematickom uvedomovaní.",
+          "next": "Chápem, čo myslíš. Ale hláskoví detektívi počúvajú hlásky, nie písmená. Počúvaj: dom. Aké hlásky počuješ? D… o… m. To sú hlásky."
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem.",
+          "why": "Dieťa zatiaľ nevie opísať postup ani sa zamyslieť nad vlastným myslením; môžu mu chýbať slová alebo istota.",
+          "next": "Nevadí. Porozmýšľajme spolu: povedali sme to slovo rýchlo, alebo pomaly? Pomaly. Dobre. Keď slová hovoríme pomaly, hlásky sa od seba oddelia a každú počujeme. Ide ti to čoraz lepšie!"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Dnes sme boli šikovní hláskoví detektívi! Počúvali sme slová, rozdelili sme ich na hlásky, našli sme prvú, poslednú aj prostrednú hlásku a potom sme ich znova poskladali do slova. Presne takto sa tvoj mozog učí čítať a písať. Maj uši stále nastražené – hlásky sa skrývajú v každom slove a ty už vieš, ako ich nájsť!",
+  "research": "Cvičenie vychádza z Eľkoninovej metódy rozvoja fonematického uvedomovania v spracovaní M. Mikulajovej: fyzické žetóny a nakreslené políčka robia abstraktné hlásky konkrétnymi a spočítateľnými. Dieťa posúva jeden žetón za každú hlásku, a tak musí každú počutú hlásku presne priradiť k jednej značke. Vygotského postupnú oporu (scaffolding) cvičenie uplatňuje cez cyklus PEER: osem otázok postupuje od delenia a počítania hlások (otázky 1 – 2) cez vyčleňovanie (3 – 4) k spájaniu (5) a prenosu na nové slovo (6 – 7). Modelové odpovede pre úroveň „Potrebuje oporu“ ponúkajú rodičovi konkrétne kroky prispôsobené zóne najbližšieho vývinu (napr. „povedz to so mnou pomaly“, „pomôžem ti počítať“); keď dieťa uspeje, rodič oporu uberie, a dieťa nikdy nenechá v zmätku. Posledná otázka (8) vedie dieťa k tomu, aby pomenovalo vlastný postup učenia, čo je znak Vygotského internalizácie.",
+  "stimulusKind": "parent"
+}
