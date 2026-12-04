@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Evolvea · Web · nové obrazovky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Fonts: the same self-hosted files the app ships (no network). */
+@font-face{font-family:"Inter Variable";font-style:normal;font-weight:100 900;font-display:block;
+  src:url("../../../../../evolvea_app/node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter Variable";font-style:normal;font-weight:100 900;font-display:block;
+  src:url("../../../../../evolvea_app/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Fraunces Variable";font-style:normal;font-weight:100 900;font-display:block;
+  src:url("../../../../../evolvea_app/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-ext-opsz-normal.woff2") format("woff2-variations");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Fraunces Variable";font-style:normal;font-weight:100 900;font-display:block;
+  src:url("../../../../../evolvea_app/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2") format("woff2-variations");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ---------- tokens (identical to DESIGN.md) ---------- */
+.phone,.desk{
+  --bg:#f4f2ec; --surface:#fbfaf6; --raised:#ffffff; --fill:#eae7df;
+  --text:#161f33; --soft:#5a6475; --line:#e2ddd2; --line-strong:#cfc9bb; --control:#8a8473;
+  --accent:#23649f; --accent-tint:#e4edf5; --on-accent:#ffffff;
+  --strong-tint:#e2ebe2; --strong-ink:#38634a; --strong-mark:#4b8a70;
+  --partial-tint:#f2e9d3; --partial-ink:#73551a; --partial-mark:#a07224;
+  --needs-tint:#e8e5f2; --needs-ink:#544c8a; --needs-mark:#7b78b6;
+  --shadow-card:0 1px 2px rgba(22,31,51,.04),0 6px 20px rgba(22,31,51,.05);
+  --shadow-thumb:0 1px 2px rgba(22,31,51,.10);
+  --font-ui:"Inter Variable",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-read:"Fraunces Variable",Fraunces,Georgia,"Times New Roman",serif;
+}
+.phone.dark,.desk.dark{
+  --bg:#0c1322; --surface:#151d30; --raised:#1b2439; --fill:#1f2940;
+  --text:#e7ecf6; --soft:#97a4bc; --line:#293450; --line-strong:#3a4768; --control:#6b7896;
+  --accent:#8cc0ea; --accent-tint:#18293f; --on-accent:#0c1322;
+  --strong-tint:#182a25; --strong-ink:#a3cbae; --strong-mark:#6fb597;
+  --partial-tint:#2b2516; --partial-ink:#dcc184; --partial-mark:#c99a4a;
+  --needs-tint:#22213b; --needs-ink:#bbb5e6; --needs-mark:#928fd6;
+  --shadow-card:none; --shadow-thumb:none;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#e6e5e1}
+body{font-family:"Inter Variable",system-ui,sans-serif;color:#161f33;padding:52px 56px 72px;-webkit-font-smoothing:antialiased}
+.sheet-head{margin:0 0 40px 4px}
+.sheet-head h1{font-size:22px;font-weight:650;letter-spacing:-.015em}
+.sheet-head p{font-size:14px;color:#5a6475;margin-top:6px;max-width:900px;line-height:20px}
+.board{display:grid;grid-template-columns:repeat(5,390px);gap:56px 64px;align-items:start}
+.cell>h2{font-size:13px;font-weight:600;margin:0 0 14px 6px;color:#161f33}
+.cell>h2 b{font-weight:500;color:#8b93a1;margin-right:8px}
+.cell>h2 span{font-weight:400;color:#5a6475}
+body.single{padding:0;background:transparent}
+body.single .sheet-head,body.single .cell>h2{display:none}
+body.single .board{display:block}
+body.single .cell{display:none}
+body.single .cell.on{display:block}
+
+/* ---------- phone frame ---------- */
+.phone{width:390px;height:844px;background:var(--bg);color:var(--text);border-radius:44px;overflow:hidden;position:relative;
+  display:flex;flex-direction:column;font-family:var(--font-ui);font-size:15px;line-height:22px;
+  box-shadow:0 0 0 1px rgba(22,31,51,.08),0 24px 48px -16px rgba(22,31,51,.22);font-feature-settings:"cv11","calt"}
+.phone.tall{height:auto}
+.status{flex:none;height:47px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 32px 7px;font-size:15px;font-weight:600}
+.status i{width:25px;height:12px;border-radius:4px;border:1.2px solid var(--text);opacity:.9;position:relative;margin-bottom:4px}
+.status i::after{content:"";position:absolute;inset:1.5px;right:4px;background:var(--text);border-radius:2px}
+.home-ind{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--text);z-index:5}
+.body{flex:1;min-height:0;overflow:hidden;padding:0 20px;position:relative}
+svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- type roles ---------- */
+.t-large{font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.022em}
+.t-title{font-size:22px;line-height:28px;font-weight:650;letter-spacing:-.015em}
+.t-head{font-size:17px;line-height:22px;font-weight:600;letter-spacing:-.01em}
+.t-body{font-size:15px;line-height:22px}
+.t-foot{font-size:13px;line-height:18px}
+.soft{color:var(--soft)}
+.over{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.over.acc{color:var(--accent)}
+.num{font-variant-numeric:tabular-nums}
+.r-ask{font-family:var(--font-read);font-size:28px;line-height:35px;font-weight:500;letter-spacing:-.014em;font-variation-settings:"opsz" 40;text-wrap:balance}
+.r-ask.compact{font-size:20px;line-height:26px;letter-spacing:-.01em;font-variation-settings:"opsz" 28}
+.r-read{font-family:var(--font-read);font-size:21px;line-height:33px;font-weight:400;letter-spacing:-.003em;font-variation-settings:"opsz" 24;text-wrap:pretty}
+.r-read p+p{margin-top:15px}
+.r-say{font-family:var(--font-read);font-size:20px;line-height:29px;font-weight:400;letter-spacing:-.005em;font-variation-settings:"opsz" 24;text-wrap:pretty}
+.r-quote{font-family:var(--font-read);font-size:17px;line-height:24px;font-weight:400;font-variation-settings:"opsz" 18}
+.r-title{font-family:var(--font-read);font-size:24px;line-height:30px;font-weight:500;letter-spacing:-.012em;font-variation-settings:"opsz" 36}
+
+/* ---------- buttons ---------- */
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:52px;border-radius:14px;background:var(--accent);color:var(--on-accent);
+  font-size:17px;font-weight:600;letter-spacing:-.01em}
+.btn.sm{height:48px}
+.btn.sec{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--control)}
+.link{color:var(--accent);font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;min-height:44px}
+.dock{flex:none;padding:12px 20px 34px;background:var(--bg);position:relative}
+.dock::before{content:"";position:absolute;left:0;right:0;top:-28px;height:28px;background:linear-gradient(to bottom,transparent,var(--bg))}
+.dock.rule{border-top:1px solid var(--line)}
+.dock.rule::before{display:none}
+
+/* ---------- tab bar ---------- */
+.tabbar{flex:none;height:84px;padding-bottom:34px;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--soft);font-size:11px;line-height:13px;font-weight:500;letter-spacing:.005em}
+.tab.on{color:var(--accent);font-weight:600}
+
+/* ---------- groups & rows ---------- */
+.group{background:var(--surface);border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.sect{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 10px}
+.sect h3{font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.008em}
+.sect span{font-size:13px;color:var(--soft)}
+.row{display:grid;grid-template-columns:28px 1fr 24px;align-items:center;gap:0 10px;min-height:64px;padding:10px 14px 10px 16px;position:relative}
+.row+.row::before{content:"";position:absolute;top:0;left:54px;right:0;height:1px;background:var(--line)}
+.row .n{font-size:13px;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
+.row .ti{font-size:16px;line-height:22px;font-weight:500;letter-spacing:-.008em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .me{font-size:13px;line-height:18px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row svg.ic{width:20px;height:20px;color:var(--line-strong);justify-self:end}
+.row.done svg.ic{color:var(--soft);width:22px;height:22px}
+.card{background:var(--raised);border-radius:20px;padding:18px;box-shadow:var(--shadow-card),inset 0 0 0 1px var(--line)}
+.pill{height:36px;padding:0 10px 0 14px;border-radius:18px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:500}
+.pill svg.ic{width:16px;height:16px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:32px;padding:0 12px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:inline-flex;align-items:center;font-size:14px;font-weight:500}
+.tag{height:24px;padding:0 8px;border-radius:7px;background:var(--fill);display:inline-flex;align-items:center;font-size:12px;font-weight:600;color:var(--soft)}
+.facts{display:grid;grid-template-columns:1fr 1fr 1fr}
+.facts>div{padding:12px 14px}
+.facts>div+div{box-shadow:inset 1px 0 0 var(--line)}
+.facts dt{font-size:12px;line-height:16px;color:var(--soft)}
+.facts dd{font-size:15px;line-height:20px;font-weight:600;margin-top:2px}
+.kv{display:grid;grid-template-columns:96px 1fr;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:22px}
+.kv dt{color:var(--soft)}
+.note{background:var(--surface);border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);padding:14px 16px;font-size:15px;line-height:22px}
+
+/* ---------- player ---------- */
+.pbar{flex:none;height:48px;display:grid;grid-template-columns:44px 1fr 88px;align-items:center;padding:0 12px 0 8px}
+.pbar .x{width:44px;height:44px;display:grid;place-items:center}
+.pbar .step{text-align:center;font-size:13px;font-weight:500;color:var(--soft)}
+.tsize{height:36px;width:88px;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:grid;grid-template-columns:1fr 1fr}
+.tsize b{display:grid;place-items:center;font-weight:600;font-size:13px}
+.tsize b+b{font-size:17px;box-shadow:inset 1px 0 0 var(--line)}
+.track{flex:none;height:3px;margin:2px 20px 0;background:var(--line);border-radius:2px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--accent);border-radius:2px}
+.glyph{width:18px;height:18px;border-radius:50%;flex:none;box-sizing:border-box}
+.glyph.s{background:var(--strong-mark)}
+.glyph.p{border:2px solid var(--partial-mark);background:linear-gradient(90deg,var(--partial-mark) 50%,transparent 50%)}
+.glyph.n{border:2px solid var(--needs-mark)}
+.glyph.sm{width:12px;height:12px}
+.glyph.sm.p,.glyph.sm.n{border-width:1.75px}
+.choices{display:grid;gap:10px}
+.choice{display:flex;align-items:center;gap:14px;min-height:68px;padding:10px 16px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.choice b{display:block;font-size:17px;line-height:22px;font-weight:600;letter-spacing:-.01em}
+.choice span{display:block;font-size:13px;line-height:18px;color:var(--soft);margin-top:1px}
+.seg{display:grid;grid-template-columns:1fr 1.25fr 1.75fr;gap:0;height:44px;padding:3px;border-radius:12px;background:var(--fill)}
+.seg>div{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;border-radius:9px;font-size:13px;font-weight:500;color:var(--soft);white-space:nowrap}
+.seg>div.on{font-weight:600;box-shadow:var(--shadow-thumb)}
+.seg>div.on.s{background:var(--strong-tint);color:var(--strong-ink)}
+.seg>div.on.p{background:var(--partial-tint);color:var(--partial-ink)}
+.seg>div.on.n{background:var(--needs-tint);color:var(--needs-ink)}
+.say{background:var(--accent-tint);border-radius:18px;padding:14px 18px 18px}
+.say .over{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.say .over svg.ic{width:18px;height:18px}
+.ex{display:grid;grid-template-columns:22px 1fr;gap:0 12px;padding:13px 16px 14px;position:relative}
+.ex+.ex::before{content:"";position:absolute;top:0;left:50px;right:0;height:1px;background:var(--line)}
+.radio{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--control);margin-top:1px}
+.radio.on{box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 0 5px var(--surface);background:var(--accent)}
+.ex p{font-size:13px;line-height:18px;color:var(--soft);margin-top:4px}
+.ex p b{color:var(--text);font-weight:600}
+.bar{display:flex;gap:2px;height:8px}
+.bar i{display:block;height:100%;border-radius:3px}
+.bar i.s{background:var(--strong-mark)}.bar i.p{background:var(--partial-mark)}.bar i.n{background:var(--needs-mark)}
+.bar.sm{height:6px;width:64px}
+.legend{display:flex;gap:14px;font-size:12px;line-height:16px;color:var(--soft)}
+.legend span{display:flex;align-items:center;gap:5px}
+.count{display:grid;grid-template-columns:18px 1fr auto;gap:0 12px;align-items:center;min-height:44px;padding:0 16px;font-size:16px;position:relative}
+.count+.count::before{content:"";position:absolute;top:0;left:46px;right:0;height:1px;background:var(--line)}
+.count b{font-weight:600;font-variant-numeric:tabular-nums}
+.hrow{display:grid;grid-template-columns:1fr 64px;gap:0 12px;align-items:center;min-height:62px;padding:10px 16px;position:relative}
+.hrow+.hrow::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--line)}
+.stats{display:grid;grid-template-columns:1fr 1fr}
+.stats>div{padding:14px 16px}
+.stats>div+div{box-shadow:inset 1px 0 0 var(--line)}
+.stats b{font-size:26px;line-height:32px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stats b small{font-size:15px;font-weight:500;color:var(--soft);letter-spacing:0}
+.stats span{display:block;font-size:13px;line-height:18px;color:var(--soft)}
+.panel{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--raised);box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.panel img{width:100%;height:100%;object-fit:cover;display:block}
+.panel::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(22,31,51,.08)}
+.pager{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin-top:8px}
+.pager .ib{width:44px;height:44px;display:grid;place-items:center}
+.pager .ib span{width:36px;height:36px;border-radius:50%;background:var(--fill);display:grid;place-items:center}
+.pager .ib svg.ic{width:18px;height:18px}
+.pager .ib.off{opacity:.4}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:4px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line-strong)}
+.dots i.on{background:var(--accent);width:18px;border-radius:3px}
+.disc{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 14px 0 16px;font-size:15px;font-weight:500}
+.disc svg.ic{width:20px;height:20px;color:var(--soft)}
+.steps{counter-reset:s}
+.stepr{display:grid;grid-template-columns:28px 1fr;gap:0 12px;padding:12px 16px;position:relative}
+.stepr+.stepr::before{content:"";position:absolute;top:0;left:56px;right:0;height:1px;background:var(--line)}
+.stepr i{width:28px;height:28px;border-radius:50%;background:var(--fill);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600;color:var(--soft)}
+.stepr b{display:block;font-size:16px;line-height:22px;font-weight:600;letter-spacing:-.008em;margin-top:3px}
+.stepr span{display:block;font-size:14px;line-height:20px;color:var(--soft);margin-top:2px}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 12px 0 16px;font-size:16px;position:relative}
+.srow+.srow::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--line)}
+.srow em{font-style:normal;color:var(--soft);display:flex;align-items:center;gap:4px;font-size:15px}
+.srow em svg.ic{width:18px;height:18px;color:var(--line-strong)}
+.srow.danger{color:var(--accent);font-weight:500}
+.trust{display:grid;gap:14px}
+.trust div{display:grid;grid-template-columns:24px 1fr;gap:14px;align-items:center;font-size:15px;line-height:21px}
+.trust svg.ic{color:var(--accent)}
+.ob-dots{display:flex;gap:6px;justify-content:center;margin-bottom:18px}
+.ob-dots i{width:6px;height:6px;border-radius:50%;background:var(--line-strong)}
+.ob-dots i.on{width:18px;border-radius:3px;background:var(--accent)}
+.privacy{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:18px;color:var(--soft)}
+.privacy svg.ic{width:16px;height:16px;margin-top:1px}
+
+/* ================= web additions (DESIGN-WEB.md) ================= */
+.sheet-head p{max-width:1100px}
+.band{font-size:15px;font-weight:650;letter-spacing:-.01em;margin:72px 0 28px 4px;padding-top:28px;border-top:1px solid #cfcdc6}
+.band span{font-weight:400;color:#5a6475;margin-left:10px;font-size:14px}
+.board.wide{grid-template-columns:repeat(2,1280px);gap:56px 64px}
+body.single .band{display:none}
+.t-row{font-size:16px;line-height:22px;font-weight:500;letter-spacing:-.008em}
+.t-sect{font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.008em}
+.t-call{font-size:14px;line-height:21px}
+.wm{font-family:var(--font-read);font-size:22px;font-weight:600;letter-spacing:-.01em;font-variation-settings:"opsz" 36;color:var(--accent)}
+svg.ic.s20{width:20px;height:20px}svg.ic.s18{width:18px;height:18px}svg.ic.s16{width:16px;height:16px}
+.a,.sect span.a{color:var(--accent);font-weight:500}
+.pill{white-space:nowrap}
+.el{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.kv2.nb::before{display:none}
+/* tab bar badge */
+.tab{position:relative}
+.tab .dot{position:absolute;top:13px;left:50%;margin-left:7px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface)}
+/* avatar disc */
+.av{font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--fill);display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--soft);flex:none}
+.av.sm{width:24px;height:24px;font-size:12px}.av.md{width:32px;height:32px;font-size:13px}.av.lg{width:56px;height:56px;font-size:20px}
+.pill.child{padding:0 10px 0 6px;gap:6px}
+/* plain rows (no lead number) */
+.row.pl{grid-template-columns:1fr 24px;padding-left:16px}
+.row.pl+.row::before,.row+.row.pl::before{left:16px}
+.row.id{grid-template-columns:40px 1fr 24px;gap:0 12px}
+.row.id+.row.id::before{left:68px}
+.srow b{font-weight:500}
+/* subscription note */
+.subnote{display:grid;grid-template-columns:20px 1fr auto;gap:0 10px;align-items:center;padding:12px 6px 12px 14px}
+.subnote svg.ic{width:20px;height:20px;color:var(--soft)}
+.subnote b{display:block;font-size:15px;line-height:20px;font-weight:600}
+.subnote div span{display:block;font-size:13px;line-height:18px;color:var(--soft)}
+.subnote .link{padding:0 10px}
+/* goal status tag row */
+.grow{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;min-height:62px;padding:10px 16px;position:relative}
+.grow+.grow::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--line)}
+.day{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:16px 0 8px 2px}
+/* forms */
+.field label,.lbl{display:block;font-size:13px;line-height:18px;font-weight:500;margin-bottom:6px}
+.field+.field{margin-top:16px}
+.input{min-height:52px;border-radius:14px;background:var(--raised);box-shadow:inset 0 0 0 1px var(--control);padding:0 16px;display:flex;align-items:center;font-size:16px;line-height:22px}
+.input.ph{color:var(--soft)}
+.input.focus{box-shadow:inset 0 0 0 2px var(--accent)}
+.input.err{box-shadow:inset 0 0 0 2px var(--text)}
+.input.area{align-items:flex-start;padding:14px 16px;min-height:96px}
+.input.code{font-size:22px;font-weight:600;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.input.sm{min-height:40px;border-radius:12px;font-size:15px;padding:0 12px;gap:8px}
+.hint{font-size:13px;line-height:18px;color:var(--soft);margin-top:6px}
+.ferr{display:flex;gap:6px;align-items:flex-start;font-size:13px;line-height:18px;font-weight:500;margin-top:6px}
+.ferr svg.ic{width:16px;height:16px;margin-top:1px}
+.check{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:13px;line-height:18px;color:var(--soft)}
+.check i{width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--control);display:grid;place-items:center}
+.check i.on{background:var(--accent);box-shadow:none;color:var(--on-accent)}
+.check i svg{width:16px;height:16px;stroke-width:2.25}
+.switch{width:51px;height:31px;border-radius:16px;background:var(--control);position:relative;flex:none}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:var(--shadow-thumb)}
+.switch.on{background:var(--accent)}.switch.on::after{left:22px}
+.choice .radio{flex:none}
+.choice.on{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-tint)}
+/* messages */
+.thread{display:flex;flex-direction:column;gap:6px}
+.msg{max-width:80%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:22px}
+.msg.in{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.out{background:var(--fill);border-bottom-right-radius:6px;align-self:flex-end}
+.mt{font-size:12px;line-height:16px;color:var(--soft);margin:0 4px 8px}
+.mt.r{align-self:flex-end}
+.sys{align-self:center;display:flex;align-items:center;gap:6px;font-size:13px;line-height:18px;color:var(--soft);margin:10px 0;text-align:center}
+.sys svg.ic{width:16px;height:16px}
+.composer{flex:none;display:grid;grid-template-columns:1fr 44px;gap:8px;align-items:end;padding:8px 12px 8px 20px;background:var(--bg);border-top:1px solid var(--line)}
+.composer .input{min-height:44px;font-size:16px}
+.send{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center}
+.send.off{background:var(--fill);color:var(--soft)}
+/* sheet */
+.scrim{position:absolute;inset:0;background:rgba(22,31,51,.38);z-index:6}
+.dark .scrim{background:rgba(3,6,14,.6)}
+.bsheet{position:absolute;left:0;right:0;bottom:0;z-index:7;background:var(--raised);border-radius:20px 20px 0 0;box-shadow:0 -8px 32px rgba(22,31,51,.14);padding:0 20px 42px}
+.bsheet .grab{width:36px;height:4px;border-radius:2px;background:var(--line-strong);margin:8px auto 0}
+.bsheet .sh{height:52px;display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:600}
+.opt{display:grid;grid-template-columns:40px 1fr 24px;gap:0 12px;align-items:center;min-height:60px;position:relative}
+.opt+.opt::before{content:"";position:absolute;top:0;left:52px;right:0;height:1px;background:var(--line)}
+.opt svg.ic{color:var(--accent);width:20px;height:20px}
+/* legacy player */
+.stage{background:var(--raised);border-radius:20px;box-shadow:inset 0 0 0 1px var(--line);padding:20px 16px 16px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.tile{aspect-ratio:1/1;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;font-size:34px;font-weight:650}
+.tile.on{background:var(--accent-tint);box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
+.kv2{display:grid;grid-template-columns:1fr auto;gap:12px;min-height:48px;align-items:center;padding:0 16px;font-size:15px;position:relative}
+.kv2+.kv2::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--line)}
+.kv2 span{color:var(--soft)}
+/* ---------- desktop ---------- */
+.desk{width:1280px;min-height:800px;background:var(--bg);color:var(--text);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:232px 1fr;font-family:var(--font-ui);font-size:15px;line-height:22px;
+  box-shadow:0 0 0 1px rgba(22,31,51,.08),0 24px 48px -16px rgba(22,31,51,.22);font-feature-settings:"cv11","calt";align-items:stretch}
+.desk.plain{grid-template-columns:1fr}
+.rail{background:var(--surface);box-shadow:inset -1px 0 0 var(--line);padding:24px 12px 16px;display:flex;flex-direction:column;gap:2px}
+.rail .wm{padding:0 12px 22px}
+.rail .wm small{display:block;font-family:var(--font-ui);font-size:12px;line-height:16px;font-weight:500;color:var(--soft);letter-spacing:0;margin-top:2px}
+.rl{height:44px;border-radius:10px;display:flex;align-items:center;gap:12px;padding:0 12px;font-size:15px;font-weight:500;color:var(--soft)}
+.rl svg.ic{width:20px;height:20px}
+.rl.on{background:var(--accent-tint);color:var(--accent)}
+.rl em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent)}
+.rail .rf{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+.rail .who{display:flex;gap:10px;align-items:center;padding:6px 12px 10px;font-size:14px;line-height:18px;font-weight:500}
+.rail .who small{display:block;font-size:12px;line-height:16px;font-weight:400;color:var(--soft)}
+.main{padding:40px 40px 48px;min-width:0}
+.phd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.btn.auto{width:auto;display:inline-flex;height:44px;padding:0 18px;border-radius:12px;font-size:15px;gap:8px}
+.btn.auto svg.ic{width:18px;height:18px}
+.btn.xs{height:36px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500}
+.crumb{display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-size:15px;font-weight:500;margin:-8px 0 14px -6px}
+.crumb svg.ic{width:20px;height:20px}
+.stats.four{grid-template-columns:repeat(4,1fr)}
+.tr{display:grid;grid-template-columns:var(--cols);align-items:center;gap:0 16px;min-height:56px;padding:8px 16px;position:relative;font-size:15px}
+.tr+.tr::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--line)}
+.tr.th{min-height:36px;padding-top:0;padding-bottom:0;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);background:var(--bg);box-shadow:inset 0 -1px 0 var(--line)}
+.tr.th+.tr::before{display:none}
+.tr .ti{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr .me{font-size:13px;line-height:18px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr .r{text-align:right;font-variant-numeric:tabular-nums}
+.tr svg.ic.chev{width:20px;height:20px;color:var(--line-strong);justify-self:end}
+.who2{display:flex;gap:12px;align-items:center;min-width:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag.lead{background:var(--text);color:var(--bg)}
+.adh{display:grid;gap:5px;font-variant-numeric:tabular-nums}
+.meter{height:4px;width:72px;border-radius:2px;background:var(--line);overflow:hidden;position:relative}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:2px}
+.meter.goal{width:100%;height:6px;border-radius:3px;overflow:visible;margin-top:8px}
+.meter.goal i{border-radius:3px}
+.meter.goal u{position:absolute;top:-3px;width:2px;height:12px;background:var(--text);border-radius:1px}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.seg.eq{grid-template-columns:repeat(var(--n,3),1fr);height:36px;border-radius:10px;padding:2px}
+.seg.eq>div{border-radius:8px;font-size:13px}
+.seg.eq>div.on{background:var(--raised);color:var(--text)}
+.stepper{display:inline-grid;grid-template-columns:32px 34px 32px;height:36px;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);align-items:center;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;font-size:14px}
+.stepper span{color:var(--soft);font-size:17px;font-weight:500}
+.stepper b{box-shadow:inset 1px 0 0 var(--line),inset -1px 0 0 var(--line);height:100%;display:grid;place-items:center;font-weight:600}
+.ib{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--soft)}
+.ib.f{background:var(--fill)}
+.ib svg.ic{width:18px;height:18px}
+.pitem{padding:12px 12px 12px 8px;display:grid;grid-template-columns:28px 1fr 36px;gap:0 8px;position:relative}
+.pitem+.pitem::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--line)}
+.pitem .mv{display:grid;gap:0;color:var(--line-strong);align-content:start}
+.pitem .mv svg{width:18px;height:18px}
+.pitem .ctl{display:flex;gap:10px;align-items:center;margin-top:10px}
+.spark{width:72px;height:22px;fill:none;stroke:var(--soft);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.qa{display:grid;grid-template-columns:18px 1fr;gap:4px 10px;padding:10px 0;font-size:14px;line-height:20px;position:relative}
+.qa+.qa{border-top:1px solid var(--line)}
+.qa .glyph{width:14px;height:14px;margin-top:3px}
+.qa .r-quote{font-size:15px;line-height:21px}
+.authp{background:var(--surface);box-shadow:inset -1px 0 0 var(--line);padding:56px 64px;display:flex;flex-direction:column}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10.3 5.2 8 4.5 4 4.5v13c4 0 6.3.7 8 2 1.7-1.3 4-2 8-2v-13c-4 0-6.3.7-8 2Z"/><path d="M12 6.500v13"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M6 19v-6M12 19V5M18 19v-9"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.600v.1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.500 5.500 16 12l-6.500 6.500"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M5.500 9.500 12 16l6.500-6.500"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></symbol>
+    <symbol id="i-speech" viewBox="0 0 24 24"><path d="M5 5.500h14a1.500 1.500 0 0 1 1.500 1.500v8a1.500 1.500 0 0 1-1.500 1.500h-7L8 20v-3.500H5A1.500 1.500 0 0 1 3.500 15V7A1.500 1.500 0 0 1 5 5.500Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.500" y="10.500" width="13" height="9.500" rx="2"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol>
+  
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5.500h14a1.500 1.500 0 0 1 1.500 1.500v8a1.500 1.500 0 0 1-1.500 1.500h-7L8 20v-3.500H5A1.500 1.500 0 0 1 3.500 15V7A1.500 1.500 0 0 1 5 5.500Z"/><path d="M8 9.700h8M8 12.800h5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.500"/><path d="M5 19.500c.6-3.400 3.400-5.500 7-5.500s6.400 2.100 7 5.500"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.500 19c.5-3 2.700-4.800 5.500-4.800s5 1.800 5.500 4.800"/><path d="M15.500 6.300a3 3 0 0 1 0 5.400M17.300 14.600c1.800.6 2.900 2.100 3.200 4.400"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M5 4.500v15M9.500 4.500v15M14 5.200l4.500 14"/><path d="M3.500 19.500h8"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M14.800 9.300c-.5-.9-1.500-1.400-2.700-1.400-1.600 0-2.800.8-2.800 2 0 2.900 5.700 1.300 5.700 4.200 0 1.200-1.200 2-2.900 2-1.300 0-2.400-.6-2.900-1.500M12 6.300v1.600M12 16.100v1.600"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="14" rx="2"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.500v13M5.500 12h13"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.500 12h13"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4.500H6.500A1.500 1.500 0 0 0 5 6v12a1.500 1.500 0 0 0 1.500 1.500H10"/><path d="M14.500 8 19 12l-4.500 4M19 12H9.500"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5.500M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="m5.500 12.500 4.300 4.300 8.700-9.300"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M5.500 14.500 12 8l6.500 6.500"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="2.800"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="11" height="11" rx="2"/><path d="M15.500 8.500v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8.500v-4h10v4"/><rect x="3.500" y="8.500" width="17" height="8" rx="2"/><path d="M7 14h10v5.500H7z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.500 2.300 3.800 5.100 3.800 8.500s-1.300 6.200-3.800 8.500c-2.500-2.300-3.800-5.100-3.800-8.500s1.300-6.200 3.800-8.500Z"/></symbol>
+  </defs>
+</svg>
+<header class="sheet-head">
+  <h1>Evolvea · Web · nové obrazovky</h1>
+  <p>Doplnok k design/final-mockup.html z evolvea_app: obrazovky, ktoré má web, ale nová aplikácia nie. Rovnaké tokeny, písma, komponenty a päť pravidiel. Špecifikácia: design/DESIGN-WEB.md. Rodič 390 × 844 (a … o), počítač 1280 (p … u); jedna obrazovka cez #a … #u.</p>
+</header>
+<main class="board">
+
+<section class="cell" id="a"><h2><b>a</b>Cvičenia <span>· domov s plánom od logopéda, skúšobné obdobie</span></h2>
+<div class="phone tall"><div class="status"><span>9:41</span><i></i></div>
+  <div class="body" style="overflow:visible;padding-bottom:24px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px">
+      <div><div class="t-foot soft">Dobrý večer</div><h1 class="t-large">Cvičenia</h1></div>
+      <span class="pill child" style="margin-bottom:1px"><i class="av sm">M</i>Miško<svg class="ic "><use href="#i-down"/></svg></span>
+    </div>
+    <div style="margin-top:16px"><div class="group subnote"><svg class="ic "><use href="#i-clock"/></svg><div><b>Skúšobné obdobie</b><span>Ešte 5 dní, potom 9,90 € mesačne.</span></div><span class="link">Aktivovať</span></div></div>
+    <div class="card" style="margin-top:12px">
+      <div class="over acc">Ďalšie z plánu od logopéda</div>
+      <div class="t-title" style="margin-top:6px">Prvá hláska v slove</div>
+      <div class="t-body soft" style="margin-top:2px">Hlásky a zvuky · asi 6 min · s pomocou</div>
+      <div class="btn sm" style="margin-top:16px">Začať</div>
+    </div>
+    <div class="sect" ><h3>Od logopéda dnes</h3><span class="num">1 z 3</span></div>
+    <div class="group">
+      <div class="row pl done"><div><div class="ti">Detektív slabík</div><div class="me">Hlásky a zvuky · Hotové dnes</div></div><svg class="ic "><use href="#i-check"/></svg></div>
+      <div class="row pl "><div><div class="ti">Prvá hláska v slove</div><div class="me">Hlásky a zvuky · asi 6 min</div></div><svg class="ic "><use href="#i-right"/></svg></div>
+      <div class="row pl "><div><div class="ti">Stratený balón</div><div class="me">Rozhovor · Príbehy a porozumenie · 10–15 min</div></div><svg class="ic "><use href="#i-right"/></svg></div>
+      <div class="srow"><span class="a">Celý plán</span><em>4 z 9 tento týždeň<svg class="ic "><use href="#i-right"/></svg></em></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:34px">
+      <h2 class="t-title">Rozhovory</h2><span class="pill">Vek 7 rokov<svg class="ic "><use href="#i-down"/></svg></span></div>
+    <p class="t-foot soft" style="margin-top:4px">Môžete ich robiť kedykoľvek, aj nad rámec plánu od logopéda.</p>
+    <div class="sect" style="margin-top:18px"><h3>Príbehy a porozumenie</h3><span class="num">1 z 4</span></div>
+    <div class="group">
+      <div class="row "><span class="n">1</span><div><div class="ti">Mačiatko na strome</div><div class="me">Príbeh · 6–8 rokov · 10–15 min</div></div><svg class="ic "><use href="#i-right"/></svg></div>
+      <div class="row done"><span class="n">6</span><div><div class="ti">Stratený balón</div><div class="me">Obrázkový príbeh · Hotové 28. 11.</div></div><svg class="ic "><use href="#i-check"/></svg></div>
+      <div class="row "><span class="n">7</span><div><div class="ti">Pokazený bicykel</div><div class="me">Príbeh · Rozpracované</div></div><svg class="ic "><use href="#i-right"/></svg></div>
+      <div class="row "><span class="n">9</span><div><div class="ti">Záhada v záhrade</div><div class="me">Obrázok · 7–9 rokov · 10–15 min</div></div><svg class="ic "><use href="#i-right"/></svg></div>
+    </div>
+    <div class="sect" ><h3>Logika a uvažovanie</h3><span class="num">0 z 2</span></div>
+    <div class="group">
+      <div class="row "><span class="n">13</span><div><div class="ti">Sušienky, ktoré sa nepodarili</div><div class="me">Hádanka · 7–9 rokov · 10–15 min</div></div><svg class="ic "><use href="#i-right"/></svg></div>
+      <div class="row "><span class="n">15</span><div><div class="ti">Čo sem nepatrí?</div><div class="me">Hádanka · 6–8 rokov · 8–12 min</div></div><svg class="ic "><use href="#i-right"/></svg></div>
+    </div>
+    <div class="sect" ><h3>Slová a hlásky</h3><span class="num">0 z 2</span></div>
+    <div class="group">
+      <div class="row "><span class="n">4</span><div><div class="ti">Slovná hra: rýmy a slabiky</div><div class="me">Slovná hra · 6–7 rokov · 8–12 min</div></div><svg class="ic "><use href="#i-right"/></svg></div>
+      <div class="row "><span class="n">18</span><div><div class="ti">Stavitelia slov</div><div class="me">Obrázok · 7–9 rokov · 8–12 min</div></div><svg class="ic "><use href="#i-right"/></svg></div>
+    </div>
+  </div><nav class="tabbar">
+    <div class="tab on"><svg class="ic "><use href="#i-book"/></svg>Cvičenia</div>
+    <div class="tab "><svg class="ic "><use href="#i-bars"/></svg>Pokrok</div>
+    <div class="tab "><svg class="ic "><use href="#i-chat"/></svg><i class="dot"></i>Správy</div>
+    <div class="tab "><svg class="ic "><use href="#i-user"/></svg>Profil</div>
+  </nav><div class="home-ind"></div></div></section>
+
+<section class="cell" id="c"><h2><b>c</b>Pokrok <span>· ciele logopéda bez percent</span></h2>
+<div class="phone tall"><div class="status"><span>9:41</span><i></i></div>
+  <div class="body" style="overflow:visible;padding-bottom:24px">
+    <h1 class="t-large" style="margin-top:32px">Pokrok</h1>
+    <p class="t-body soft" style="margin-top:6px">Prehľad toho, čo ste s Miškom spolu urobili. Nejde o body ani o skóre.</p>
+    <div class="group stats" style="margin-top:18px">
+      <div><b>23</b><span>dokončených cvičení za 90 dní</span></div>
+      <div><b>4 <small>z 20</small></b><span>vyskúšaných rozhovorov</span></div>
+    </div>
+    <div class="sect" ><h3>Plán od logopéda</h3><span class="num"></span></div>
+    <div class="group"><div class="srow"><span>Tento týždeň</span><em>4 z 9<svg class="ic "><use href="#i-right"/></svg></em></div></div>
+    <div class="sect" ><h3>Na čom pracujeme</h3><span class="num">3 ciele</span></div>
+    <div class="group">
+      <div class="grow"><div style="min-width:0"><div class="t-row">Samostatne určí prvú hlásku v slove</div><div class="t-foot soft">Hlásky a zvuky · do 31. 1.</div></div><span class="tag">Blízko cieľa</span></div>
+      <div class="grow"><div style="min-width:0"><div class="t-row">Prerozpráva krátky príbeh v troch krokoch</div><div class="t-foot soft">Rozprávanie</div></div><span class="tag">Na ceste</span></div>
+      <div class="grow"><div style="min-width:0"><div class="t-row">Zopakuje postupnosť 4 prvkov</div><div class="t-foot soft">Pamäť · Splnené 12. 11.</div></div><span style="color:var(--soft);display:flex"><svg class="ic "><use href="#i-check"/></svg></span></div>
+    </div>
+    <p class="t-foot soft" style="margin:8px 4px 0">Ciele nastavuje logopéd a priebežne ich s vami upraví.</p>
+    <div class="sect" ><h3>Oplatí sa zopakovať</h3><span class="num"></span></div>
+    <div class="group">
+      <div class="row pl "><div><div class="ti">Prvá hláska v slove</div><div class="me">mak · sova · lopta</div></div><svg class="ic "><use href="#i-right"/></svg></div>
+      <div class="row pl "><div><div class="ti">Poradie obrázkov</div><div class="me">štyri obrázky za sebou</div></div><svg class="ic "><use href="#i-right"/></svg></div>
+    </div>
+    <div class="sect"><h3>História</h3>
+      <div class="legend"><span><i class="glyph sm s"></i>Silná</span><span><i class="glyph sm p"></i>Čiastočná</span><span><i class="glyph sm n"></i>Opora</span></div>
+    </div>
+    <div class="day" style="margin-top:0">Dnes</div>
+    <div class="group">
+      <div class="hrow"><div style="min-width:0"><div class="t-row" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Detektív slabík</div><div class="t-foot soft">17:40 · Hlásky a zvuky · 6 min</div></div><div style="justify-self:end;color:var(--line-strong);display:flex"><svg class="ic s20"><use href="#i-right"/></svg></div></div>
+      <div class="hrow"><div style="min-width:0"><div class="t-row" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Mačiatko na strome</div><div class="t-foot soft">17:05 · Príbehy a porozumenie · 12 min</div></div><div class="bar sm"><i class="s" style="flex:4"></i><i class="p" style="flex:3"></i><i class="n" style="flex:1"></i></div></div>
+    </div>
+    <div class="day">Streda 2. decembra</div>
+    <div class="group">
+      <div class="hrow"><div style="min-width:0"><div class="t-row" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Čo sem nepatrí?</div><div class="t-foot soft">18:10 · Logika a uvažovanie · 9 min</div></div><div class="bar sm"><i class="s" style="flex:5"></i><i class="p" style="flex:2"></i><i class="n" style="flex:1"></i></div></div>
+      <div class="hrow"><div style="min-width:0"><div class="t-row" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Poradie obrázkov</div><div class="t-foot soft">17:55 · Pamäť · 5 min</div></div><div style="justify-self:end;color:var(--line-strong);display:flex"><svg class="ic s20"><use href="#i-right"/></svg></div></div>
+      <div class="hrow"><div style="min-width:0"><div class="t-row" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Prvá hláska v slove</div><div class="t-foot soft">17:48 · Hlásky a zvuky · 7 min</div></div><div style="justify-self:end;color:var(--line-strong);display:flex"><svg class="ic s20"><use href="#i-right"/></svg></div></div>
+    </div>
+    <div class="link" style="margin-top:4px">Staršie záznamy</div>
+    <div class="privacy" style="margin:6px 4px 0"><svg class="ic "><use href="#i-lock"/></svg><span>Záznamy vidíte vy a váš logopéd. Uložené sú v EÚ.</span></div>
+  </div><nav class="tabbar">
+    <div class="tab "><svg class="ic "><use href="#i-book"/></svg>Cvičenia</div>
+    <div class="tab on"><svg class="ic "><use href="#i-bars"/></svg>Pokrok</div>
+    <div class="tab "><svg class="ic "><use href="#i-chat"/></svg><i class="dot"></i>Správy</div>
+    <div class="tab "><svg class="ic "><use href="#i-user"/></svg>Profil</div>
+  </nav><div class="home-ind"></div></div></section>
+
+<section class="cell" id="e"><h2><b>e</b>Profil <span>· dieťa, logopéd, predplatné, nastavenia</span></h2>
+<div class="phone tall"><div class="status"><span>9:41</span><i></i></div>
+  <div class="body" style="overflow:visible;padding-bottom:24px">
+    <div style="display:flex;gap:14px;align-items:center;margin-top:28px">
+      <i class="av lg">M</i>
+      <div style="flex:1;min-width:0"><h1 class="t-large">Miško</h1><div class="t-foot soft">7 rokov</div></div>
+      <span class="pill">Prepnúť<svg class="ic "><use href="#i-down"/></svg></span>
+    </div>
+    <div class="sect" ><h3>Dieťa</h3><span class="num"></span></div>
+    <div class="group"><div class="srow"><span>Meno</span><em>Miško<svg class="ic "><use href="#i-right"/></svg></em></div><div class="srow"><span>Rok narodenia</span><em>2019<svg class="ic "><use href="#i-right"/></svg></em></div></div>
+    <div class="sect" ><h3>Logopéd</h3><span class="num"></span></div>
+    <div class="group">
+      <div class="row id" style="min-height:68px"><i class="av">K</i><div><div class="ti">Mgr. Katarína Novotná</div><div class="me">Plán „Hlásky a rytmus“ od 30. 11.</div></div><span></span></div>
+      <div class="srow"><span>Napísať správu</span><em><i style="width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:2px"></i>1 nová<svg class="ic "><use href="#i-right"/></svg></em></div>
+    </div>
+    <div class="sect" ><h3>Predplatné</h3><span class="num"></span></div>
+    <div class="group">
+      <div class="srow"><span>Rodinný plán</span><em>Skúšobné, ešte 5 dní<svg class="ic "><use href="#i-right"/></svg></em></div>
+      <div class="srow danger"><span>Aktivovať predplatné</span><em style="color:var(--soft);font-weight:400">9,90 € / mesiac</em></div>
+    </div>
+    <div class="sect" ><h3>Hlasové nahrávky</h3><span class="num"></span></div>
+    <div class="group"><div class="srow" style="min-height:60px"><span>Povoliť nahrávanie pri cvičeniach</span><i class="switch"></i></div></div>
+    <p class="t-foot soft" style="margin:8px 4px 0">Nahrávku vyhodnotíme a vidí ju len váš logopéd. Súhlas môžete kedykoľvek odvolať.</p>
+    <div class="sect" ><h3>Nastavenia</h3><span class="num"></span></div>
+    <div class="group">
+      <div class="srow"><span>Jazyk</span><em>Slovenčina<svg class="ic "><use href="#i-right"/></svg></em></div><div class="srow"><span>Vzhľad</span><em>Podľa systému<svg class="ic "><use href="#i-right"/></svg></em></div>
+      <div class="srow"><span>Veľkosť textu</span><div class="tsize"><b>A</b><b>A</b></div></div>
+    </div>
+    <p class="r-quote soft" style="margin:10px 4px 0">Takto bude vyzerať text, ktorý čítate nahlas.</p>
+    <div class="sect" ><h3>O aplikácii</h3><span class="num"></span></div>
+    <div class="group"><div class="srow"><span>O metóde</span><em><svg class="ic "><use href="#i-right"/></svg></em></div><div class="srow"><span>Súkromie a údaje</span><em><svg class="ic "><use href="#i-right"/></svg></em></div></div>
+    <div class="sect" ><h3>Účet</h3><span class="num"></span></div>
+    <div class="group"><div class="srow"><span>E-mail</span><em>jana.kovacova@example.sk</em></div><div class="srow danger"><span>Pridať ďalšie dieťa</span></div><div class="srow danger"><span>Odhlásiť sa</span></div></div>
+    <div class="group" style="margin-top:10px"><div class="srow danger"><span>Zrušiť predplatné</span></div><div class="srow danger"><span>Vymazať údaje dieťaťa</span></div></div>
+    <p class="t-foot soft" style="margin:16px 4px 0">Evolvea nenahrádza odbornú starostlivosť. Verzia 2.0.0</p></div><nav class="tabbar">
+    <div class="tab "><svg class="ic "><use href="#i-book"/></svg>Cvičenia</div>
+    <div class="tab "><svg class="ic "><use href="#i-bars"/></svg>Pokrok</div>
+    <div class="tab "><svg class="ic "><use href="#i-chat"/></svg><i class="dot"></i>Správy</div>
+    <div class="tab on"><svg class="ic "><use href="#i-user"/></svg>Profil</div>
+  </nav><div class="home-ind"></div></div></section>
+
+<section class="cell" id="b"><h2><b>b</b>Cvičenia <span>· po skúšobnom období, plán na týždeň splnený</span></h2>
+<div class="phone "><div class="status"><span>9:41</span><i></i></div>
+  <div class="body">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px">
+      <div><div class="t-foot soft">Dobrý večer</div><h1 class="t-large">Cvičenia</h1></div>
+      
+    </div>
+    <div class="card" style="margin-top:18px">
+      <div class="over acc">Skúšobné obdobie sa skončilo</div>
+      <div class="t-title" style="margin-top:6px">Pokračujte tam, kde ste skončili</div>
+      <div class="t-body soft" style="margin-top:2px">Plán aj história zostávajú uložené. 9,90 € mesačne, zrušíte kedykoľvek.</div>
+      <div class="btn sm" style="margin-top:16px">Aktivovať predplatné</div>
+    </div>
+    <div class="sect" ><h3>Od logopéda</h3><span class="num">9 z 9 tento týždeň</span></div>
+    <div class="note">Tento týždeň máte plán splnený.<div class="a" style="margin-top:8px">Celý plán</div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:34px">
+      <h2 class="t-title">Rozhovory</h2><span class="pill">Vek 7 rokov<svg class="ic "><use href="#i-down"/></svg></span></div>
+    <p class="t-foot soft" style="margin-top:4px">Môžete ich robiť kedykoľvek, aj nad rámec plánu od logopéda.</p>
+    <div class="sect" style="margin-top:18px"><h3>Príbehy a porozumenie</h3><span class="num">1 z 4</span></div>
+    <div class="group">
+      <div class="row "><span class="n">1</span><div><div class="ti">Mačiatko na strome</div><div class="me">Príbeh · 6–8 rokov · 10–15 min</div></div><svg class="ic "><use href="#i-right"/></svg></div>
+      <div class="row done"><span class="n">6</span><div><div class="ti">Stratený balón</div><div class="me">Obrázkový príbeh · Hotové 28. 11.</div></div><svg class="ic "><use href="#i-check"/></svg></div>
+      <div class="row "><span class="n">7</span><div><div class="ti">Pokazený bicykel</div><div class="me">Príbeh · 7–9 rokov · 10–15 min</div></div><svg class="ic "><use href="#i-right"/></svg></div>
+    </div>
+  </div><nav class="tabbar">
+    <div class="tab on"><svg class="ic "><use href="#i-book"/></svg>Cvičenia</div>
+    <div class="tab "><svg class="ic "><use href="#i-bars"/></svg>Pokrok</div>
+    <div class="tab "><svg class="ic "><use href="#i-chat"/></svg>Správy</div>
+    <div class="tab "><svg class="ic "><use href="#i-user"/></svg>Profil</div>
+  </nav><div class="home-ind"></div></div></section>
+
+<section class="cell" id="d"><h2><b>d</b>Správy <span>· vlákno s logopédom</span></h2>
+<div class="phone "><div class="status"><span>9:41</span><i></i></div>
+  <div class="body" style="display:flex;flex-direction:column">
+    <h1 class="t-large" style="margin-top:32px">Správy</h1>
+    <div style="display:flex;gap:12px;align-items:center;margin-top:12px;padding-bottom:14px;border-bottom:1px solid var(--line)">
+      <i class="av">K</i><div><div class="t-row">Mgr. Katarína Novotná</div><div class="t-foot soft">Váš logopéd · odpovedá zvyčajne do 24 hodín</div></div>
+    </div>
+    <div class="thread" style="flex:1;justify-content:flex-end;padding-bottom:12px">
+      <div class="sys"><svg class="ic "><use href="#i-users"/></svg>Rodina je prepojená s logopédom · 18. 11.</div>
+      <div class="msg in">Dobrý deň, pani Kováčová. Pripravila som Miškovi prvý plán. Začnite pokojne, stačia dve cvičenia denne.</div>
+      <div class="mt">Pondelok 16:02</div>
+      <div class="sys"><svg class="ic "><use href="#i-calendar"/></svg>Nový plán: Hlásky a rytmus<span class="a">Zobraziť</span></div>
+      <div class="msg out">Ďakujeme. Pri prvej hláske sa mu mýli M a N. Máme pokračovať, alebo sa vrátiť k slabikám?</div>
+      <div class="mt r">Včera 19:24 · Prečítané</div>
+      <div class="msg in">Pokračujte. Slovo povedzte pomaly a prvú hlásku natiahnite: mmmak. V stredu to preberieme spolu.</div>
+      <div class="mt" style="margin-bottom:0">Dnes 8:15</div>
+    </div>
+  </div>
+  <div class="composer"><div class="input ph">Napíšte správu…</div><div class="send off"><svg class="ic "><use href="#i-send"/></svg></div></div>
+  <nav class="tabbar">
+    <div class="tab "><svg class="ic "><use href="#i-book"/></svg>Cvičenia</div>
+    <div class="tab "><svg class="ic "><use href="#i-bars"/></svg>Pokrok</div>
+    <div class="tab on"><svg class="ic "><use href="#i-chat"/></svg>Správy</div>
+    <div class="tab "><svg class="ic "><use href="#i-user"/></svg>Profil</div>
+  </nav><div class="home-ind"></div></div></section>
+
+<section class="cell" id="f"><h2><b>f</b>Profil <span>· prepínač detí (sheet), tmavý režim</span></h2>
+<div class="phone dark"><div class="status"><span>9:41</span><i></i></div>
+  <div class="body">
+    <div style="display:flex;gap:14px;align-items:center;margin-top:28px">
+      <i class="av lg">M</i>
+      <div style="flex:1;min-width:0"><h1 class="t-large">Miško</h1><div class="t-foot soft">7 rokov</div></div>
+      <span class="pill">Prepnúť<svg class="ic "><use href="#i-down"/></svg></span>
+    </div>
+    <div class="sect" ><h3>Dieťa</h3><span class="num"></span></div>
+    <div class="group"><div class="srow"><span>Meno</span><em>Miško<svg class="ic "><use href="#i-right"/></svg></em></div><div class="srow"><span>Rok narodenia</span><em>2019<svg class="ic "><use href="#i-right"/></svg></em></div></div>
+    <div class="sect" ><h3>Logopéd</h3><span class="num"></span></div>
+    <div class="group">
+      <div class="row id" style="min-height:68px"><i class="av">K</i><div><div class="ti">Mgr. Katarína Novotná</div><div class="me">Plán „Hlásky a rytmus“ od 30. 11.</div></div><span></span></div>
+      <div class="srow"><span>Napísať správu</span><em><i style="width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:2px"></i>1 nová<svg class="ic "><use href="#i-right"/></svg></em></div>
+    </div>
+    <div class="sect" ><h3>Predplatné</h3><span class="num"></span></div>
+    <div class="group">
+      <div class="srow"><span>Rodinný plán</span><em>Skúšobné, ešte 5 dní<svg class="ic "><use href="#i-right"/></svg></em></div>
+      <div class="srow danger"><span>Aktivovať predplatné</span><em style="color:var(--soft);font-weight:400">9,90 € / mesiac</em></div>
+    </div>
+    <div class="sect" ><h3>Hlasové nahrávky</h3><span class="num"></span></div>
+    <div class="group"><div class="srow" style="min-height:60px"><span>Povoliť nahrávanie pri cvičeniach</span><i class="switch"></i></div></div>
+    <p class="t-foot soft" style="margin:8px 4px 0">Nahrávku vyhodnotíme a vidí ju len váš logopéd. Súhlas môžete kedykoľvek odvolať.</p>
+    <div class="sect" ><h3>Nastavenia</h3><span class="num"></span></div>
+    <div class="group">
+      <div class="srow"><span>Jazyk</span><em>Slovenčina<svg class="ic "><use href="#i-right"/></svg></em></div><div class="srow"><span>Vzhľad</span><em>Podľa systému<svg class="ic "><use href="#i-right"/></svg></em></div>
+      <div class="srow"><span>Veľkosť textu</span><div class="tsize"><b>A</b><b>A</b></div></div>
+    </div>
+    <p class="r-quote soft" style="margin:10px 4px 0">Takto bude vyzerať text, ktorý čítate nahlas.</p>
+    <div class="sect" ><h3>O aplikácii</h3><span class="num"></span></div>
+    <div class="group"><div class="srow"><span>O metóde</span><em><svg class="ic "><use href="#i-right"/></svg></em></div><div class="srow"><span>Súkromie a údaje</span><em><svg class="ic "><use href="#i-right"/></svg></em></div></div>
+    <div class="sect" ><h3>Účet</h3><span class="num"></span></div>
+    <div class="group"><div class="srow"><span>E-mail</span><em>jana.kovacova@example.sk</em></div><div class="srow danger"><span>Pridať ďalšie dieťa</span></div><div class="srow danger"><span>Odhlásiť sa</span></div></div>
+    <div class="group" style="margin-top:10px"><div class="srow danger"><span>Zrušiť predplatné</span></div><div class="srow danger"><span>Vymazať údaje dieťaťa</span></div></div>
+    <p class="t-foot soft" style="margin:16px 4px 0">Evolvea nenahrádza odbornú starostlivosť. Verzia 2.0.0</p></div><nav class="tabbar">
+    <div class="tab "><svg class="ic "><use href="#i-book"/></svg>Cvičenia</div>
+    <div class="tab "><svg class="ic "><use href="#i-bars"/></svg>Pokrok</div>
+    <div class="tab "><svg class="ic "><use href="#i-chat"/></svg><i class="dot"></i>Správy</div>
+    <div class="tab on"><svg class="ic "><use href="#i-user"/></svg>Profil</div>
+  </nav><div class="home-ind"></div>
+  <div class="scrim"></div>
+  <div class="bsheet"><div class="grab"></div>
+    <div class="sh"><span>Ktoré dieťa cvičí?</span><svg class="ic "><use href="#i-close"/></svg></div>
+    <div class="opt"><i class="av">M</i><div><div class="t-row">Miško</div><div class="t-foot soft">7 rokov · Mgr. Katarína Novotná</div></div><svg class="ic "><use href="#i-tick"/></svg></div>
+    <div class="opt"><i class="av">E</i><div><div class="t-row">Ela</div><div class="t-foot soft">5 rokov · Mgr. Katarína Novotná</div></div><span></span></div>
+    <div class="link" style="justify-content:flex-start;margin-top:6px;gap:8px"><svg class="ic s20"><use href="#i-plus"/></svg>Pridať ďalšie dieťa</div>
+  </div></div></section>
+
+<section class="cell" id="o"><h2><b>o</b>Správy <span>· prázdny stav, rozpísaná správa</span></h2>
+<div class="phone "><div class="status"><span>9:41</span><i></i></div>
+  <div class="body" style="display:flex;flex-direction:column">
+    <h1 class="t-large" style="margin-top:32px">Správy</h1>
+    <div style="display:flex;gap:12px;align-items:center;margin-top:12px;padding-bottom:14px;border-bottom:1px solid var(--line)">
+      <i class="av">K</i><div><div class="t-row">Mgr. Katarína Novotná</div><div class="t-foot soft">Váš logopéd · odpovedá zvyčajne do 24 hodín</div></div>
+    </div>
+    <div style="flex:1;display:grid;place-items:center"><div style="max-width:280px;text-align:center">
+      <div style="display:flex;justify-content:center;color:var(--soft)"><svg class="ic "><use href="#i-chat"/></svg></div>
+      <div class="t-head" style="margin-top:12px">Zatiaľ žiadne správy</div>
+      <p class="t-body soft" style="margin-top:6px">Napíšte, ako sa vám doma darí, alebo sa spýtajte na cvičenie.</p>
+    </div></div>
+  </div>
+  <div class="composer"><div class="input focus" style="padding:11px 16px;align-items:flex-start">Dobrý deň, chcem sa spýtať na cvičenie so slabikami.</div><div class="send"><svg class="ic "><use href="#i-send"/></svg></div></div>
+  <nav class="tabbar">
+    <div class="tab "><svg class="ic "><use href="#i-book"/></svg>Cvičenia</div>
+    <div class="tab "><svg class="ic "><use href="#i-bars"/></svg>Pokrok</div>
+    <div class="tab on"><svg class="ic "><use href="#i-chat"/></svg>Správy</div>
+    <div class="tab "><svg class="ic "><use href="#i-user"/></svg>Profil</div>
+  </nav><div class="home-ind"></div></div></section>
+
+<section class="cell" id="g"><h2><b>g</b>Prepojenie <span>· kód pozvánky po prvom prihlásení</span></h2>
+<div class="phone "><div class="status"><span>9:41</span><i></i></div>
+  <div style="flex:none;height:48px;display:flex;justify-content:flex-end;align-items:center;padding:0 8px"><span class="link" style="padding:0 12px">Odhlásiť sa</span></div>
+  <div class="body" style="padding:0 28px;display:flex;flex-direction:column;justify-content:center">
+    <div class="wm">Evolvea</div>
+    <h1 class="t-large" style="margin-top:20px;text-wrap:balance">Zadajte kód od logopéda</h1>
+    <p style="font-size:17px;line-height:26px;margin-top:14px" class="soft">Kód prepojí vaše dieťa s jeho logopédom. Dostali ste ho v pozvánke.</p>
+    <div style="margin-top:28px"><div class="field"><label>Kód pozvánky</label><div class="input code focus">ABCD23<span style="color:var(--line-strong)">··</span></div><div class="hint">8 znakov, napríklad ABCD2345.</div></div></div>
+    <div class="note" style="margin-top:20px"><b style="font-weight:600">Nemáte kód?</b> Požiadajte oň svojho logopéda. Vytvorí ho za pár sekúnd a pošle vám ho e-mailom.</div>
+    <div style="height:40px"></div>
+  </div>
+  <div class="dock"><div class="btn" style="background:var(--fill);color:var(--soft)">Prepojiť dieťa</div></div><div class="home-ind"></div></div></section>
+
+<section class="cell" id="h"><h2><b>h</b>Prihlásenie <span></span></h2>
+<div class="phone "><div class="status"><span>9:41</span><i></i></div><div style="flex:none;height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 20px 0 28px"><span class="wm">Evolvea</span><span class="pill" style="height:32px"><svg class="ic "><use href="#i-globe"/></svg>SK<svg class="ic "><use href="#i-down"/></svg></span></div>
+  <div class="body" style="padding:0 28px">
+    <h1 class="t-large" style="margin-top:40px">Prihlásenie</h1>
+    <p class="t-body soft" style="margin-top:8px">Pokračujte tam, kde ste skončili.</p>
+    <div style="margin-top:28px">
+      <div class="field"><label>E-mail</label><div class="input ">jana.kovacova@example.sk</div></div>
+      <div class="field"><label>Heslo</label><div class="input err">••••••••••</div><div class="ferr"><svg class="ic "><use href="#i-info"/></svg><span>Nesprávny e-mail alebo heslo.</span></div></div>
+    </div>
+    <div class="link" style="justify-content:flex-end;margin-top:2px">Zabudnuté heslo?</div>
+    <div class="btn" style="margin-top:10px">Prihlásiť sa</div>
+    <p class="t-body soft" style="text-align:center;margin-top:22px">Ešte nemáte účet? <span class="a">Zaregistrujte sa</span></p>
+  </div><div class="home-ind"></div></div></section>
+
+<section class="cell" id="j"><h2><b>j</b>Zabudnuté heslo <span>· po odoslaní</span></h2>
+<div class="phone "><div class="status"><span>9:41</span><i></i></div><div style="flex:none;height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 20px 0 28px"><span class="wm">Evolvea</span><span class="pill" style="height:32px"><svg class="ic "><use href="#i-globe"/></svg>SK<svg class="ic "><use href="#i-down"/></svg></span></div>
+  <div class="body" style="padding:0 28px">
+    <div class="link" style="justify-content:flex-start;margin:14px 0 0 -6px"><svg class="ic s20"><use href="#i-left"/></svg>Prihlásenie</div>
+    <h1 class="t-large" style="margin-top:14px">Zabudnuté heslo</h1>
+    <p class="t-body soft" style="margin-top:8px">Zadajte e-mail, s ktorým ste sa registrovali. Pošleme vám odkaz na nastavenie nového hesla.</p>
+    <div style="margin-top:28px"><div class="field"><label>E-mail</label><div class="input ">jana.kovacova@example.sk</div></div></div>
+    <div class="btn sec" style="margin-top:20px">Poslať odkaz znova</div>
+    <div class="note" style="margin-top:20px;display:grid;grid-template-columns:20px 1fr;gap:10px"><svg class="ic s20"><use href="#i-mail"/></svg><span>Ak účet existuje, poslali sme naň odkaz. Skontrolujte si schránku aj spam.</span></div>
+  </div><div class="home-ind"></div></div></section>
+
+<section class="cell" id="k"><h2><b>k</b>Predplatné <span>· testovacia brána</span></h2>
+<div class="phone "><div class="status"><span>9:41</span><i></i></div>
+  <div style="flex:none;height:44px;display:flex;align-items:center;padding:0 8px;color:var(--accent);font-size:17px"><svg class="ic "><use href="#i-left"/></svg>Profil</div>
+  <div class="body">
+    <h1 class="t-large" style="margin-top:8px">Predplatné</h1>
+    <p class="t-body soft" style="margin-top:8px">Skúšobné obdobie beží ešte 5 dní. Po aktivácii vás nič nezastaví.</p>
+    <div class="group" style="margin-top:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px">
+        <div><div class="t-row" style="font-weight:600">Rodinný plán</div><div class="t-foot soft">Miško · plný prístup</div></div>
+        <div style="text-align:right"><b style="font-size:26px;line-height:32px;font-weight:650;letter-spacing:-.02em" class="num">9,90 €</b><div class="t-foot soft">mesačne</div></div>
+      </div>
+      <div style="border-top:1px solid var(--line);padding:12px 16px;display:grid;gap:8px" class="t-call">
+        <div style="display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:center"><svg class="ic s18"><use href="#i-tick"/></svg><span>Denné cvičenia podľa plánu od logopéda</span></div><div style="display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:center"><svg class="ic s18"><use href="#i-tick"/></svg><span>20 rozhovorov pre vás a dieťa</span></div><div style="display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:center"><svg class="ic s18"><use href="#i-tick"/></svg><span>História pre vás aj pre logopéda</span></div><div style="display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:center"><svg class="ic s18"><use href="#i-tick"/></svg><span>Správy s logopédom</span></div>
+      </div>
+    </div>
+    <div class="note t-call" style="margin-top:12px;display:grid;grid-template-columns:20px 1fr;gap:10px"><svg class="ic s20"><use href="#i-info"/></svg><span>Toto je testovacia platobná brána. Nezadávajte skutočné údaje o karte, nič sa neúčtuje.</span></div>
+    <div style="margin-top:16px"><div class="field"><label>Číslo karty</label><div class="input ph">4242 4242 4242 4242</div></div></div>
+    <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label>Platnosť</label><div class="input ph">MM / RR</div></div></div>
+  </div>
+  <div class="dock"><div class="btn">Zaplatiť a aktivovať</div><p class="t-foot soft" style="text-align:center;margin-top:8px">Zrušíte kedykoľvek v Profile.</p></div><div class="home-ind"></div></div></section>
+
+<section class="cell" id="l"><h2><b>l</b>Cvičenie od logopéda <span>· úvod s mierou opory</span></h2>
+<div class="phone "><div class="status"><span>9:41</span><i></i></div><div class="pbar"><div class="x"><svg class="ic "><use href="#i-close"/></svg></div><div class="step">Úvod</div><div style="display:flex;justify-content:flex-end"></div></div><div class="track"><i style="width:6%"></i></div>
+  <div class="body">
+    <div class="over acc" style="margin-top:22px">Cvičenie od logopéda</div>
+    <h1 class="t-large" style="margin-top:6px">Prvá hláska v slove</h1>
+    <p class="t-body soft" style="margin-top:8px">Dieťa počúva slovo a určí, ktorou hláskou sa začína.</p>
+    <dl class="group facts" style="margin-top:18px">
+      <div><dt>Oblasť</dt><dd>Hlásky a zvuky</dd></div>
+      <div><dt>Trvanie</dt><dd>asi 6 min</dd></div>
+      <div><dt>Úroveň</dt><dd>1 z 3</dd></div>
+    </dl>
+    <div class="over" style="margin:24px 0 10px">Miera opory dnes</div>
+    <div class="note"><div class="t-head">S malou pomocou</div><div class="soft" style="margin-top:4px">Dieťa pracuje samo, vy ste nablízku. Pomôcku použite, len keď sa zasekne.</div></div>
+    <div class="group" style="margin-top:12px">
+      <div class="disc">Sprievodca pre rodiča<svg class="ic "><use href="#i-down"/></svg></div>
+      <div class="disc" style="border-top:1px solid var(--line)">Metodický základ<svg class="ic "><use href="#i-down"/></svg></div>
+    </div>
+    <div class="over" style="margin:24px 0 8px;color:var(--accent)">Povedzte dieťaťu</div>
+    <p class="r-say">„Poď sa hrať na detektíva hlások!“</p>
+  </div>
+  <div class="dock"><div class="btn">Začať</div></div><div class="home-ind"></div></div></section>
+
+<section class="cell" id="m"><h2><b>m</b>Cvičenie od logopéda <span>· rám úlohy</span></h2>
+<div class="phone "><div class="status"><span>9:41</span><i></i></div><div class="pbar"><div class="x"><svg class="ic "><use href="#i-close"/></svg></div><div class="step">Úloha 3 z 8</div><div style="display:flex;justify-content:flex-end"><span class="link" style="padding:0 8px">Pomôcka</span></div></div><div class="track"><i style="width:38%"></i></div>
+  <div class="body">
+    <div style="margin-top:16px"><span class="tag">Môj plán: poviem si slovo pomaly</span></div>
+    <div class="over acc" style="margin-top:16px">Spýtajte sa</div>
+    <p class="r-ask compact" style="margin-top:6px;font-size:22px;line-height:28px">Ktorou hláskou sa začína slovo „mak“?</p>
+    <div class="stage" style="margin-top:18px">
+      <div class="t-foot soft" style="text-align:center">Dieťa ťukne na odpoveď</div>
+      <div class="tiles"><div class="tile">K</div><div class="tile on">M</div><div class="tile">A</div></div>
+      <div class="t-head" style="text-align:center;margin-top:16px">Presne tak!</div>
+    </div>
+    <div class="group" style="margin-top:14px"><div class="disc">Sprievodca pre rodiča<svg class="ic "><use href="#i-down"/></svg></div></div>
+  </div>
+  <div class="dock"><div class="btn">Ďalej</div></div><div class="home-ind"></div></div></section>
+
+<section class="cell" id="n"><h2><b>n</b>Cvičenie od logopéda <span>· záver s poznámkou rodiča</span></h2>
+<div class="phone "><div class="status"><span>9:41</span><i></i></div><div class="pbar"><div class="x"><svg class="ic "><use href="#i-close"/></svg></div><div class="step">Na záver</div><div style="display:flex;justify-content:flex-end"></div></div><div class="track"><i style="width:100%"></i></div>
+  <div class="body">
+    <div class="over acc" style="margin-top:22px">Povedzte dieťaťu</div>
+    <p class="r-say" style="margin-top:8px">„Dnes si pozorne počúval každé slovo. Presne tak pracuje detektív.“</p>
+    <div class="sect"><h3>Dnešné cvičenie</h3><span class="num">8 úloh · 6 min</span></div>
+    <div class="group">
+      <div class="kv2"><span>Plán dieťaťa</span><b style="font-weight:500">Poviem si slovo pomaly</b></div>
+      <div class="kv2"><span>Ako to videlo dieťa</span><b style="font-weight:500">Celkom dobre</b></div>
+      <div class="kv2"><span>Pomôcky</span><b style="font-weight:500" class="num">2</b></div>
+    </div>
+    <p class="t-foot soft" style="margin:10px 4px 0">Podrobný záznam dostane logopéd. Vy sa nemusíte pozerať na čísla.</p>
+    <div style="margin-top:22px"><div class="field"><label>Poznámka pre logopéda <span class="soft" style="font-weight:400">(nepovinné)</span></label><div class="input area">Pri M a N si nebol istý, pomohlo natiahnuť hlásku.</div></div></div>
+  </div>
+  <div class="dock"><div class="btn">Uložiť a poslať</div></div><div class="home-ind"></div></div></section>
+
+<section class="cell" id="i"><h2><b>i</b>Registrácia <span>· výber roly</span></h2>
+<div class="phone tall"><div class="status"><span>9:41</span><i></i></div><div style="flex:none;height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 20px 0 28px"><span class="wm">Evolvea</span><span class="pill" style="height:32px"><svg class="ic "><use href="#i-globe"/></svg>SK<svg class="ic "><use href="#i-down"/></svg></span></div>
+  <div class="body" style="padding:0 28px 44px;overflow:visible">
+    <h1 class="t-large" style="margin-top:28px">Registrácia</h1>
+    <p class="t-body soft" style="margin-top:8px">Rodičia sa po registrácii prepoja s logopédom kódom z pozvánky.</p>
+    <div class="lbl" style="margin-top:24px">Kto ste?</div>
+    <div class="choices">
+      <div class="choice on"><i class="radio on" style="box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 0 5px var(--accent-tint)"></i><div><b>Rodič</b><span>Budem cvičiť s dieťaťom doma.</span></div></div>
+      <div class="choice"><i class="radio"></i><div><b>Logopéd</b><span>Vediem terapie a odporúčam cvičenia.</span></div></div>
+    </div>
+    <div style="margin-top:20px">
+      <div class="field"><label>Meno a priezvisko</label><div class="input ">Jana Kováčová</div></div>
+      <div class="field"><label>E-mail</label><div class="input ">jana.kovacova@example.sk</div></div>
+      <div class="field"><label>Heslo</label><div class="input "></div><div class="hint">Aspoň 8 znakov.</div></div>
+    </div>
+    <div class="check" style="margin-top:18px"><i class="on"><svg class="ic "><use href="#i-tick"/></svg></i><span>Súhlasím so spracúvaním údajov na účely poskytovania služby Evolvea. Údaje uchovávame v EÚ a neposkytujeme ich tretím stranám.</span></div>
+    <div class="btn" style="margin-top:22px">Vytvoriť účet</div>
+    <p class="t-body soft" style="text-align:center;margin-top:22px">Už máte účet? <span class="a">Prihláste sa</span></p>
+  </div><div class="home-ind"></div></div></section>
+</main>
+<h2 class="band">Počítač<span>logopéd: hustejšie rozloženie pre počítač · rodič: navigačná lišta, stredový stĺpec a bočný panel</span></h2>
+<main class="board wide">
+
+<section class="cell" id="p"><h2><b>p</b>Logopéd · Rodiny <span>· triáž</span></h2>
+<div class="desk "><aside class="rail">
+    <div class="wm">Evolvea<small>Portál logopéda</small></div>
+    <div class="rl on"><svg class="ic "><use href="#i-users"/></svg>Rodiny<em>2</em></div>
+    <div class="rl "><svg class="ic "><use href="#i-library"/></svg>Knižnica</div>
+    <div class="rl "><svg class="ic "><use href="#i-mail"/></svg>Pozvánky</div>
+    <div class="rl "><svg class="ic "><use href="#i-coin"/></svg>Provízie</div>
+    <div class="rf">
+      <div class="who"><i class="av md">K</i><div>Mgr. Katarína Novotná<small>Logopéd</small></div></div>
+      <div class="rl"><svg class="ic "><use href="#i-globe"/></svg>Slovenčina</div>
+      <div class="rl"><svg class="ic "><use href="#i-logout"/></svg>Odhlásiť sa</div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="phd"><div><h1 class="t-large">Vaše rodiny</h1><p class="t-body soft" style="margin-top:6px">Najprv rodiny, pri ktorých má zmysel ozvať sa. Ostatné cvičia podľa plánu.</p></div>
+      <div class="btn auto"><svg class="ic "><use href="#i-plus"/></svg>Nová pozvánka</div></div>
+    <div class="group stats four" style="margin-top:22px">
+      <div><b>12</b><span>rodín v starostlivosti</span></div><div><b>8</b><span>cvičilo tento týždeň</span></div>
+      <div><b>3</b><span>vyžadujú pozornosť</span></div><div><b>2</b><span>neprečítané správy</span></div>
+    </div>
+    <div class="sect" ><h3>Vyžadujú pozornosť</h3><span class="num">3 rodiny</span></div>
+    <div class="group"><div class="tr th" style="--cols:minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.7fr) 110px 150px 20px"><div>Dieťa</div><div>Rodič</div><div>Dôvod</div><div>Tento týždeň</div><div>Predplatné</div><div></div></div>
+      <div class="tr" style="--cols:minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.7fr) 110px 150px 20px">
+  <div class="who2"><i class="av md">M</i><div style="min-width:0"><div class="ti">Miško</div><div class="me">7 rokov</div></div></div>
+  <div class="soft">Jana Kováčová</div><div><div class="tags"><span class="tag lead">9 dní bez cvičenia</span><span class="tag">neprečítaná správa</span></div></div><div class="adh"><span>0 z 6</span><div class="meter"><i style="width:0%"></i></div></div><div class="soft">Skúšobné, 5 dní</div><svg class="ic chev"><use href="#i-right"/></svg></div>
+      <div class="tr" style="--cols:minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.7fr) 110px 150px 20px">
+  <div class="who2"><i class="av md">E</i><div style="min-width:0"><div class="ti">Ela</div><div class="me">6 rokov</div></div></div>
+  <div class="soft">Peter Hruška</div><div><div class="tags"><span class="tag lead">pod týždenným plánom</span><span class="tag">neprečítaná správa</span></div></div><div class="adh"><span>2 z 8</span><div class="meter"><i style="width:25%"></i></div></div><div class="soft">Platí</div><svg class="ic chev"><use href="#i-right"/></svg></div>
+      <div class="tr" style="--cols:minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.7fr) 110px 150px 20px">
+  <div class="who2"><i class="av md">T</i><div style="min-width:0"><div class="ti">Tobias</div><div class="me">9 rokov</div></div></div>
+  <div class="soft">Lucia Benková</div><div><div class="tags"><span class="tag">cvičenie sa spomalilo</span></div></div><div class="adh"><span>2 z 5</span><div class="meter"><i style="width:40%"></i></div></div><div class="soft">Platí</div><svg class="ic chev"><use href="#i-right"/></svg></div>
+    </div>
+    <div class="sect" ><h3>Ostatné rodiny</h3><span class="num">9 rodín</span></div>
+    <div class="group"><div class="tr th" style="--cols:minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.7fr) 110px 150px 20px"><div>Dieťa</div><div>Rodič</div><div>Posledná aktivita</div><div>Tento týždeň</div><div>Predplatné</div><div></div></div>
+      <div class="tr" style="--cols:minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.7fr) 110px 150px 20px">
+  <div class="who2"><i class="av md">N</i><div style="min-width:0"><div class="ti">Nina</div><div class="me">8 rokov</div></div></div>
+  <div class="soft">Zuzana Malá</div><div><span class="soft">dnes · Rozhovor „Čí je dáždnik?“</span></div><div class="adh"><span>5 z 6</span><div class="meter"><i style="width:83%"></i></div></div><div class="soft">Platí</div><svg class="ic chev"><use href="#i-right"/></svg></div>
+      <div class="tr" style="--cols:minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.7fr) 110px 150px 20px">
+  <div class="who2"><i class="av md">O</i><div style="min-width:0"><div class="ti">Oliver</div><div class="me">7 rokov</div></div></div>
+  <div class="soft">Martin Dudáš</div><div><span class="soft">včera · Detektív slabík</span></div><div class="adh"><span>6 z 6</span><div class="meter"><i style="width:100%"></i></div></div><div class="soft">Platí</div><svg class="ic chev"><use href="#i-right"/></svg></div>
+      <div class="tr" style="--cols:minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.7fr) 110px 150px 20px">
+  <div class="who2"><i class="av md">S</i><div style="min-width:0"><div class="ti">Sofia</div><div class="me">10 rokov</div></div></div>
+  <div class="soft">Eva Tóthová</div><div><span class="soft">včera · Poradie obrázkov</span></div><div class="adh"><span>3 z 5</span><div class="meter"><i style="width:60%"></i></div></div><div class="soft">Platí</div><svg class="ic chev"><use href="#i-right"/></svg></div>
+      <div class="tr" style="--cols:minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.7fr) 110px 150px 20px">
+  <div class="who2"><i class="av md">J</i><div style="min-width:0"><div class="ti">Jakub</div><div class="me">6 rokov</div></div></div>
+  <div class="soft">Ivana Šimková</div><div><span class="soft">zatiaľ necvičili · prepojení 2. 12.</span></div><div class="adh"><span>0 z 4</span><div class="meter"><i style="width:0%"></i></div></div><div class="soft">Skúšobné, 12 dní</div><svg class="ic chev"><use href="#i-right"/></svg></div>
+      <div class="tr" style="--cols:1fr;min-height:48px"><span class="a">Zobraziť všetkých 9</span></div>
+    </div>
+  </div></div></section>
+
+<section class="cell" id="q"><h2><b>q</b>Logopéd · Detail dieťaťa <span>· výsledky, plán, ciele</span></h2>
+<div class="desk "><aside class="rail">
+    <div class="wm">Evolvea<small>Portál logopéda</small></div>
+    <div class="rl on"><svg class="ic "><use href="#i-users"/></svg>Rodiny<em>2</em></div>
+    <div class="rl "><svg class="ic "><use href="#i-library"/></svg>Knižnica</div>
+    <div class="rl "><svg class="ic "><use href="#i-mail"/></svg>Pozvánky</div>
+    <div class="rl "><svg class="ic "><use href="#i-coin"/></svg>Provízie</div>
+    <div class="rf">
+      <div class="who"><i class="av md">K</i><div>Mgr. Katarína Novotná<small>Logopéd</small></div></div>
+      <div class="rl"><svg class="ic "><use href="#i-globe"/></svg>Slovenčina</div>
+      <div class="rl"><svg class="ic "><use href="#i-logout"/></svg>Odhlásiť sa</div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="crumb"><svg class="ic "><use href="#i-left"/></svg>Všetky rodiny</div>
+    <div class="phd"><div style="display:flex;gap:16px;align-items:center"><i class="av lg">M</i><div><h1 class="t-large">Miško</h1><p class="t-body soft" style="margin-top:2px">7 rokov · rodič Jana Kováčová · Skúšobné, ešte 5 dní</p></div></div>
+      <div style="display:flex;gap:10px"><div class="btn auto sec"><svg class="ic "><use href="#i-print"/></svg>Správa o priebehu</div><div class="btn auto">Upraviť plán</div></div></div>
+    <div class="cols2" style="margin-top:24px">
+     <div>
+      <div class="group stats four">
+        <div><b>42</b><span>cvičení za 90 dní</span></div><div><b>78 <small>%</small></b><span>priemerná úspešnosť</span></div>
+        <div><b>31</b><span>použitých pomôcok</span></div><div><b>6</b><span>rozhovorov</span></div>
+      </div>
+      <div class="sect" ><h3>Oblasti rozvoja</h3><span class="num">posledných 90 dní</span></div>
+      <div class="group">
+        <div class="tr th" style="--cols:minmax(0,1.4fr) 80px 70px 84px 90px"><div>Oblasť</div><div class="r">Cvičenia</div><div class="r">Priemer</div><div>Priebeh</div><div class="r">Zmena</div></div>
+        <div class="tr" style="--cols:minmax(0,1.4fr) 80px 70px 84px 90px;min-height:48px"><div class="ti">Hlásky a zvuky</div><div class="r">18</div><div class="r" style="font-weight:600">74 %</div><svg class="spark" viewBox="0 0 72 22"><polyline points="1,16 13,14 25,15 37,10 49,9 61,7 71,6"/></svg><div class="soft r">+12 b.</div></div>
+        <div class="tr" style="--cols:minmax(0,1.4fr) 80px 70px 84px 90px;min-height:48px"><div class="ti">Pamäť</div><div class="r">11</div><div class="r" style="font-weight:600">85 %</div><svg class="spark" viewBox="0 0 72 22"><polyline points="1,8 13,7 25,9 37,6 49,7 61,6 71,6"/></svg><div class="soft r">bez zmeny</div></div>
+        <div class="tr" style="--cols:minmax(0,1.4fr) 80px 70px 84px 90px;min-height:48px"><div class="ti">Pozornosť</div><div class="r">7</div><div class="r" style="font-weight:600">69 %</div><svg class="spark" viewBox="0 0 72 22"><polyline points="1,9 13,10 25,9 37,12 49,13 61,12 71,14"/></svg><div class="soft r">−6 b.</div></div>
+      </div>
+      <div class="sect" ><h3>Rozhovory rodič–dieťa</h3><span class="num">6 rozhovorov · 41 otázok</span></div>
+      <div class="group" style="padding:16px">
+        <div class="bar "><i class="s" style="flex:21"></i><i class="p" style="flex:14"></i><i class="n" style="flex:6"></i></div>
+        <div class="legend" style="margin-top:10px"><span><i class="glyph sm s"></i>Silná odpoveď 21</span><span><i class="glyph sm p"></i>Čiastočná 14</span><span><i class="glyph sm n"></i>Potrebuje oporu 6</span></div>
+      </div>
+      <div class="sect" ><h3>Posledné cvičenia</h3><span class="num"></span></div>
+      <div class="group">
+        <div class="tr" style="--cols:86px minmax(0,1fr) 130px 20px"><div class="soft num">Dnes 17:40</div><div style="min-width:0"><div class="ti">Detektív slabík</div><div class="me">Hlásky a zvuky · s pomocou · 6 min</div></div><div style="justify-self:end"><span class="num" style="font-weight:600">7 / 8</span> <span class="soft t-foot">· 1 pomôcka</span></div><svg class="ic chev"><use href="#i-down"/></svg></div>
+        <div class="tr" style="--cols:86px minmax(0,1fr) 130px 20px;background:var(--raised)"><div class="soft num">Dnes 17:05</div><div style="min-width:0"><div class="ti">Mačiatko na strome <span class="tag" style="margin-left:6px;vertical-align:1px">Rozhovor</span></div><div class="me">Príbehy a porozumenie · 8 otázok · 12 min</div></div><div style="justify-self:end"><div class="bar sm"><i class="s" style="flex:4"></i><i class="p" style="flex:3"></i><i class="n" style="flex:1"></i></div></div><svg class="ic chev"><use href="#i-up"/></svg></div>
+        <div style="padding:4px 16px 14px 118px;background:var(--raised)">
+          <div class="qa"><i class="glyph s"></i><div><div>Kde sa Mila hrala, keď začula mňaukanie?</div><div class="t-foot soft" style="margin-top:2px">Vybavenie · Silná odpoveď</div></div></div>
+          <div class="qa"><i class="glyph p"></i><div><div>Prečo mačiatko vybehlo na strom?</div><div class="t-foot soft" style="margin-top:2px">Otázka čo–prečo · Čiastočná · rodič vybral príklad</div><div class="r-quote" style="margin-top:4px">„Uvidelo motýľa a bežalo za ním.“</div></div></div>
+          <div class="qa"><i class="glyph n"></i><div><div>Stalo sa ti niekedy, že si sa bál a niekto ti pomohol?</div><div class="t-foot soft" style="margin-top:2px">Prepojenie so životom · Potrebuje oporu</div></div></div>
+          <div class="a t-call" style="margin-top:6px">Zobraziť všetkých 8 otázok</div>
+          <div class="note t-call" style="margin-top:12px;background:var(--surface)"><span class="soft">Poznámka rodiča:</span> Pri otázkach „prečo“ potrebuje čas, potom odpovie sám.</div>
+        </div>
+        <div class="tr" style="--cols:86px minmax(0,1fr) 130px 20px"><div class="soft num">St 2. 12.</div><div style="min-width:0"><div class="ti">Poradie obrázkov</div><div class="me">Pamäť · samostatne · 5 min</div></div><div style="justify-self:end"><span class="num" style="font-weight:600">5 / 6</span></div><svg class="ic chev"><use href="#i-down"/></svg></div>
+        <div class="tr" style="--cols:86px minmax(0,1fr) 130px 20px"><div class="soft num">St 2. 12.</div><div style="min-width:0"><div class="ti">Prvá hláska v slove</div><div class="me">Hlásky a zvuky · s pomocou · 7 min</div></div><div style="justify-self:end"><span class="num" style="font-weight:600">5 / 8</span> <span class="soft t-foot">· 3 pomôcky</span></div><svg class="ic chev"><use href="#i-down"/></svg></div>
+      </div>
+     </div>
+     <div>
+      <div class="sect" style="margin-top:0"><h3>Aktuálny plán</h3><span class="a">Upraviť</span></div>
+      <div class="group">
+        <div style="padding:12px 16px"><div class="t-row" style="font-weight:600">Hlásky a rytmus</div><div class="t-foot soft">aktívny od 30. 11. · 4 z 9 tento týždeň</div></div>
+        <div class="kv2 nb" style="border-top:1px solid var(--line);min-height:52px"><div style="min-width:0"><div style="font-weight:500">Prvá hláska v slove</div><div class="t-foot soft">3× · s pomocou</div></div><b class="num" style="font-weight:500">1 z 3</b></div><div class="kv2 nb" style="border-top:1px solid var(--line);min-height:52px"><div style="min-width:0"><div style="font-weight:500">Detektív slabík</div><div class="t-foot soft">2× · s pomocou</div></div><b class="num" style="font-weight:500">2 z 2</b></div><div class="kv2 nb" style="border-top:1px solid var(--line);min-height:52px"><div style="min-width:0"><div style="font-weight:500">Poradie obrázkov</div><div class="t-foot soft">2× · samostatne</div></div><b class="num" style="font-weight:500">1 z 2</b></div><div class="kv2 nb" style="border-top:1px solid var(--line);min-height:52px"><div style="min-width:0"><div style="font-weight:500">Stratený balón</div><div class="t-foot soft">2× · rozhovor</div></div><b class="num" style="font-weight:500">0 z 2</b></div>
+      </div>
+      <div class="sect"><h3>Ciele terapie</h3><span class="a">Pridať cieľ</span></div>
+      <div class="group">
+        <div style="margin-top:-1px"><div style="padding:12px 16px;border-top:1px solid var(--line)"><div class="t-row" style="font-size:15px">Samostatne určí prvú hlásku v slove</div><div class="t-foot soft num">74 % → cieľ 80 % · do 31. 1.</div><div class="meter goal"><i style="width:74%"></i><u style="left:80%"></u></div></div><div style="padding:12px 16px;border-top:1px solid var(--line)"><div class="t-row" style="font-size:15px">Prerozpráva krátky príbeh v troch krokoch</div><div class="t-foot soft num">zatiaľ bez dát (14 dní)</div><div class="meter goal"><i style="width:0%"></i><u style="left:70%"></u></div></div></div>
+      </div>
+      <div class="sect"><h3>Správy s rodičom</h3><span class="t-foot" style="color:var(--accent);font-weight:600">1 nová</span></div>
+      <div class="group" style="padding:14px 16px">
+        <div class="thread"><div class="msg in" style="max-width:100%;font-size:14px;line-height:20px">Pri prvej hláske sa mu mýli M a N. Máme pokračovať, alebo sa vrátiť k slabikám?</div><div class="mt" style="margin-bottom:10px">Jana Kováčová · včera 19:24</div></div>
+        <div style="display:grid;grid-template-columns:1fr 40px;gap:8px"><div class="input sm ph">Odpovedať…</div><div class="send off" style="width:40px;height:40px;border-radius:12px"><svg class="ic s20"><use href="#i-send"/></svg></div></div>
+      </div>
+      <div class="sect"><h3>Klinické poznámky</h3><span class="tag"><svg class="ic s16"><use href="#i-lock"/></svg>&nbsp;Súkromné</span></div>
+      <div class="group" style="padding:14px 16px"><div class="t-foot soft num">30. 11.</div><p class="t-call" style="margin-top:2px">Sykavky bez zmeny. Fonematické uvedomovanie: prvá hláska s oporou, M/N zamieňa. Plán: 3× týždenne prvá hláska, pridať rozhovor.</p><div class="a t-call" style="margin-top:8px">Nová poznámka</div></div>
+     </div>
+    </div>
+  </div></div></section>
+
+<section class="cell" id="r"><h2><b>r</b>Logopéd · Zostavenie plánu <span>· knižnica vľavo, plán vpravo</span></h2>
+<div class="desk "><aside class="rail">
+    <div class="wm">Evolvea<small>Portál logopéda</small></div>
+    <div class="rl on"><svg class="ic "><use href="#i-users"/></svg>Rodiny<em>2</em></div>
+    <div class="rl "><svg class="ic "><use href="#i-library"/></svg>Knižnica</div>
+    <div class="rl "><svg class="ic "><use href="#i-mail"/></svg>Pozvánky</div>
+    <div class="rl "><svg class="ic "><use href="#i-coin"/></svg>Provízie</div>
+    <div class="rf">
+      <div class="who"><i class="av md">K</i><div>Mgr. Katarína Novotná<small>Logopéd</small></div></div>
+      <div class="rl"><svg class="ic "><use href="#i-globe"/></svg>Slovenčina</div>
+      <div class="rl"><svg class="ic "><use href="#i-logout"/></svg>Odhlásiť sa</div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="crumb"><svg class="ic "><use href="#i-left"/></svg>Miško</div>
+    <div class="phd"><div><h1 class="t-large">Plán pre Miška</h1><p class="t-body soft" style="margin-top:6px">Vyberte cvičenia, nastavte frekvenciu a mieru opory. Po zverejnení plán rodina hneď uvidí.</p></div>
+      <div class="btn auto sec">Šablóny<svg class="ic "><use href="#i-down"/></svg></div></div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;margin-top:8px;align-items:start">
+      <div>
+        <div class="sect" ><h3>Knižnica cvičení</h3><span class="num">93 cvičení</span></div>
+        <div class="input sm ph"><svg class="ic s18"><use href="#i-search"/></svg>Hľadať cvičenie…</div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><span class="pill" style="box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent)">Všetky</span><span class="pill" style="padding-right:14px">Rozhovory</span><span class="pill" style="padding-right:14px">Hlásky</span><span class="pill" style="padding-right:14px">Pamäť</span><span class="pill">Ďalšie<svg class="ic "><use href="#i-down"/></svg></span></div>
+        <div class="day">Rozhovory rodič–dieťa · 20</div>
+        <div class="group">
+          <div class="tr" style="--cols:minmax(0,1fr) 36px;min-height:56px;padding-right:10px"><div style="min-width:0"><div class="ti">Mačiatko na strome <span class="tag" style="margin-left:6px;vertical-align:1px">Rozhovor</span></div><div class="me">Príbehy a porozumenie · 6–8 rokov · 8 otázok · 13 min</div></div><div class="ib f" style="color:var(--text)"><svg class="ic "><use href="#i-plus"/></svg></div></div>
+          <div class="tr" style="--cols:minmax(0,1fr) 36px;min-height:56px;padding-right:10px"><div style="min-width:0"><div class="ti">Stratený balón <span class="tag" style="margin-left:6px;vertical-align:1px">Rozhovor</span></div><div class="me">Príbehy a porozumenie · 6–8 rokov · 6 otázok · 13 min</div></div><div class="ib " style="color:var(--soft)"><svg class="ic "><use href="#i-tick"/></svg></div></div>
+          <div class="tr" style="--cols:minmax(0,1fr) 36px;min-height:56px;padding-right:10px"><div style="min-width:0"><div class="ti">Slovná hra: rýmy a slabiky <span class="tag" style="margin-left:6px;vertical-align:1px">Rozhovor</span></div><div class="me">Slová a hlásky · 6–7 rokov · 7 otázok · 10 min</div></div><div class="ib f" style="color:var(--text)"><svg class="ic "><use href="#i-plus"/></svg></div></div>
+        </div>
+        <div class="day">Hlásky a zvuky · 14</div>
+        <div class="group">
+          <div class="tr" style="--cols:minmax(0,1fr) 36px;min-height:56px;padding-right:10px"><div style="min-width:0"><div class="ti">Prvá hláska v slove</div><div class="me">5–8 rokov · úroveň 1 · 8 úloh · 6 min</div></div><div class="ib " style="color:var(--soft)"><svg class="ic "><use href="#i-tick"/></svg></div></div>
+          <div class="tr" style="--cols:minmax(0,1fr) 36px;min-height:56px;padding-right:10px"><div style="min-width:0"><div class="ti">Detektív slabík</div><div class="me">5–7 rokov · úroveň 1 · 8 úloh · 6 min</div></div><div class="ib " style="color:var(--soft)"><svg class="ic "><use href="#i-tick"/></svg></div></div>
+          <div class="tr" style="--cols:minmax(0,1fr) 36px;min-height:56px;padding-right:10px"><div style="min-width:0"><div class="ti">Okienka na hlásky</div><div class="me">6–8 rokov · úroveň 2 · 6 úloh · 8 min</div></div><div class="ib f" style="color:var(--text)"><svg class="ic "><use href="#i-plus"/></svg></div></div>
+          <div class="tr" style="--cols:minmax(0,1fr) 36px;min-height:56px;padding-right:10px"><div style="min-width:0"><div class="ti">Rýmované dvojice <span class="tag" style="margin-left:6px;vertical-align:1px">vlastné</span></div><div class="me">5–7 rokov · úroveň 1 · 8 úloh · 5 min</div></div><div class="ib f" style="color:var(--text)"><svg class="ic "><use href="#i-plus"/></svg></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="sect" ><h3>Plán</h3><span class="num">4 cvičenia</span></div>
+        <div class="group" style="padding:16px;background:var(--raised)">
+          <div class="field"><label>Názov plánu</label><div class="input sm">Hlásky a rytmus</div></div>
+          <div class="field"><label>Odkaz pre rodiča</label><div class="input area">Tento týždeň sa zameriavame na prvú hlásku. Slovo vždy povedzte pomaly.</div></div>
+        </div>
+        <div class="group" style="margin-top:12px">
+          <div class="pitem"><div class="mv"><svg class="ic "><use href="#i-up"/></svg><svg class="ic "><use href="#i-down"/></svg></div><div style="min-width:0"><div class="t-row" style="font-size:15px">Prvá hláska v slove</div><div class="t-foot soft">Hlásky a zvuky · 6 min</div>
+  <div class="ctl"><div class="stepper"><span>−</span><b>3</b><span>+</span></div><span class="t-foot soft" style="white-space:nowrap">× týž.</span><div class="seg eq" style="margin-left:auto;width:236px;flex:none"><div class="">Samostatne</div><div class="on">S pomocou</div><div class="">S oporou</div></div></div></div><div class="ib"><svg class="ic "><use href="#i-close"/></svg></div></div>
+          <div class="pitem"><div class="mv"><svg class="ic "><use href="#i-up"/></svg><svg class="ic "><use href="#i-down"/></svg></div><div style="min-width:0"><div class="t-row" style="font-size:15px">Detektív slabík</div><div class="t-foot soft">Hlásky a zvuky · 6 min</div>
+  <div class="ctl"><div class="stepper"><span>−</span><b>2</b><span>+</span></div><span class="t-foot soft" style="white-space:nowrap">× týž.</span><div class="seg eq" style="margin-left:auto;width:236px;flex:none"><div class="">Samostatne</div><div class="on">S pomocou</div><div class="">S oporou</div></div></div></div><div class="ib"><svg class="ic "><use href="#i-close"/></svg></div></div>
+          <div class="pitem"><div class="mv"><svg class="ic "><use href="#i-up"/></svg><svg class="ic "><use href="#i-down"/></svg></div><div style="min-width:0"><div class="t-row" style="font-size:15px">Poradie obrázkov</div><div class="t-foot soft">Pamäť · 5 min</div>
+  <div class="ctl"><div class="stepper"><span>−</span><b>2</b><span>+</span></div><span class="t-foot soft" style="white-space:nowrap">× týž.</span><div class="seg eq" style="margin-left:auto;width:236px;flex:none"><div class="on">Samostatne</div><div class="">S pomocou</div><div class="">S oporou</div></div></div></div><div class="ib"><svg class="ic "><use href="#i-close"/></svg></div></div>
+          <div class="pitem"><div class="mv"><svg class="ic "><use href="#i-up"/></svg><svg class="ic "><use href="#i-down"/></svg></div><div style="min-width:0"><div class="t-row" style="font-size:15px">Stratený balón</div><div class="t-foot soft">Rozhovor · Príbehy a porozumenie · 13 min</div>
+  <div class="ctl"><div class="stepper"><span>−</span><b>2</b><span>+</span></div><span class="t-foot soft" style="white-space:nowrap">× týž.</span><span class="t-foot soft" style="margin-left:auto">Rozhovor · opora sa nenastavuje</span></div></div><div class="ib"><svg class="ic "><use href="#i-close"/></svg></div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:16px">
+          <p class="t-foot soft">Týždenne spolu 9 cvičení, asi 66 minút. Odporúčame 5 až 10.<br>Predchádzajúci plán sa archivuje, história zostáva.</p>
+          <div class="btn auto" style="flex:none">Zverejniť plán</div>
+        </div>
+      </div>
+    </div>
+  </div></div></section>
+
+<section class="cell" id="s"><h2><b>s</b>Logopéd · Knižnica <span>· zoznam, rozhovory ako samostatná skupina</span></h2>
+<div class="desk "><aside class="rail">
+    <div class="wm">Evolvea<small>Portál logopéda</small></div>
+    <div class="rl "><svg class="ic "><use href="#i-users"/></svg>Rodiny<em>2</em></div>
+    <div class="rl on"><svg class="ic "><use href="#i-library"/></svg>Knižnica</div>
+    <div class="rl "><svg class="ic "><use href="#i-mail"/></svg>Pozvánky</div>
+    <div class="rl "><svg class="ic "><use href="#i-coin"/></svg>Provízie</div>
+    <div class="rf">
+      <div class="who"><i class="av md">K</i><div>Mgr. Katarína Novotná<small>Logopéd</small></div></div>
+      <div class="rl"><svg class="ic "><use href="#i-globe"/></svg>Slovenčina</div>
+      <div class="rl"><svg class="ic "><use href="#i-logout"/></svg>Odhlásiť sa</div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="phd"><div><h1 class="t-large">Knižnica cvičení</h1><p class="t-body soft" style="margin-top:6px">73 overených cvičení, 20 rozhovorov rodič–dieťa a vaše vlastné.</p></div>
+      <div class="btn auto"><svg class="ic "><use href="#i-plus"/></svg>Vytvoriť cvičenie</div></div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:22px">
+      <div class="input sm ph" style="width:280px"><svg class="ic s18"><use href="#i-search"/></svg>Hľadať…</div>
+      <span class="pill">Oblasť: všetky<svg class="ic "><use href="#i-down"/></svg></span><span class="pill">Vek: 7 rokov<svg class="ic "><use href="#i-down"/></svg></span><span class="pill">Každá úroveň<svg class="ic "><use href="#i-down"/></svg></span>
+      <span style="display:flex;align-items:center;gap:8px;font-size:14px;margin-left:6px;white-space:nowrap"><i class="switch" style="transform:scale(.8)"></i>len moje</span>
+      <div class="seg eq" style="--n:2;width:160px;margin-left:auto"><div class="on">Zoznam</div><div>Mriežka</div></div>
+    </div>
+    <div class="sect" ><h3>Rozhovory rodič–dieťa</h3><span class="num">11 z 20 pre vek 7 rokov</span></div>
+    <div class="group"><div class="tr th" style="--cols:minmax(0,1.6fr) minmax(0,1fr) 70px 70px 70px 50px 140px"><div>Cvičenie</div><div>Oblasť</div><div>Vek</div><div>Úroveň</div><div>Otázky</div><div class="r">Min</div><div></div></div>
+      <div class="tr" style="--cols:minmax(0,1.6fr) minmax(0,1fr) 70px 70px 70px 50px 140px"><div style="min-width:0"><div class="ti">Mačiatko na strome <span class="tag" style="margin-left:6px;vertical-align:1px">Rozhovor</span></div><div class="me">Príbeh. Rozvíja: porozumenie príbehu, príčinné uvažovanie.</div></div><div class="soft el">Príbehy a porozumenie</div><div class="num">6–8</div><div class="num">1</div><div class="num">8</div><div class="num r">13</div><div style="display:flex;gap:4px;justify-content:flex-end"><span class="btn auto xs sec">Náhľad</span></div></div>
+      <div class="tr" style="--cols:minmax(0,1.6fr) minmax(0,1fr) 70px 70px 70px 50px 140px"><div style="min-width:0"><div class="ti">Stratený balón <span class="tag" style="margin-left:6px;vertical-align:1px">Rozhovor</span></div><div class="me">Obrázkový príbeh. Rozvíja: rozprávanie podľa obrázkov.</div></div><div class="soft el">Príbehy a porozumenie</div><div class="num">6–8</div><div class="num">1</div><div class="num">6</div><div class="num r">13</div><div style="display:flex;gap:4px;justify-content:flex-end"><span class="btn auto xs sec">Náhľad</span></div></div>
+      <div class="tr" style="--cols:minmax(0,1.6fr) minmax(0,1fr) 70px 70px 70px 50px 140px"><div style="min-width:0"><div class="ti">Slovná hra: rýmy a slabiky <span class="tag" style="margin-left:6px;vertical-align:1px">Rozhovor</span></div><div class="me">Slovná hra. Rozvíja: rým, delenie na slabiky.</div></div><div class="soft el">Slová a hlásky</div><div class="num">6–7</div><div class="num">1</div><div class="num">7</div><div class="num r">10</div><div style="display:flex;gap:4px;justify-content:flex-end"><span class="btn auto xs sec">Náhľad</span></div></div>
+      <div class="tr" style="--cols:1fr;min-height:48px"><span class="a">Zobraziť všetkých 11</span></div>
+    </div>
+    <div class="sect" ><h3>Hlásky a zvuky</h3><span class="num">14 cvičení</span></div>
+    <div class="group"><div class="tr th" style="--cols:minmax(0,1.6fr) minmax(0,1fr) 70px 70px 70px 50px 140px"><div>Cvičenie</div><div>Oblasť</div><div>Vek</div><div>Úroveň</div><div>Úlohy</div><div class="r">Min</div><div></div></div>
+      <div class="tr" style="--cols:minmax(0,1.6fr) minmax(0,1fr) 70px 70px 70px 50px 140px"><div style="min-width:0"><div class="ti">Prvá hláska v slove</div><div class="me">Dieťa počúva slovo a určí prvú hlásku.</div></div><div class="soft el">Hlásky a zvuky</div><div class="num">5–8</div><div class="num">1</div><div class="num">8</div><div class="num r">6</div><div style="display:flex;gap:4px;justify-content:flex-end"><span class="btn auto xs sec">Náhľad</span><span class="ib"><svg class="ic "><use href="#i-copy"/></svg></span></div></div>
+      <div class="tr" style="--cols:minmax(0,1.6fr) minmax(0,1fr) 70px 70px 70px 50px 140px"><div style="min-width:0"><div class="ti">Detektív slabík</div><div class="me">Delenie slov na slabiky vytlieskavaním.</div></div><div class="soft el">Hlásky a zvuky</div><div class="num">5–7</div><div class="num">1</div><div class="num">8</div><div class="num r">6</div><div style="display:flex;gap:4px;justify-content:flex-end"><span class="btn auto xs sec">Náhľad</span><span class="ib"><svg class="ic "><use href="#i-copy"/></svg></span></div></div>
+      <div class="tr" style="--cols:minmax(0,1.6fr) minmax(0,1fr) 70px 70px 70px 50px 140px"><div style="min-width:0"><div class="ti">Okienka na hlásky</div><div class="me">Eľkoninove okienka: jeden žetón za každú hlásku.</div></div><div class="soft el">Hlásky a zvuky</div><div class="num">6–8</div><div class="num">2</div><div class="num">6</div><div class="num r">8</div><div style="display:flex;gap:4px;justify-content:flex-end"><span class="btn auto xs sec">Náhľad</span><span class="ib"><svg class="ic "><use href="#i-copy"/></svg></span></div></div>
+      <div class="tr" style="--cols:minmax(0,1.6fr) minmax(0,1fr) 70px 70px 70px 50px 140px"><div style="min-width:0"><div class="ti">Rýmované dvojice <span class="tag" style="margin-left:6px;vertical-align:1px">vlastné</span></div><div class="me">Vlastné cvičenie na rým.</div></div><div class="soft el">Hlásky a zvuky</div><div class="num">5–7</div><div class="num">1</div><div class="num">8</div><div class="num r">5</div><div style="display:flex;gap:4px;justify-content:flex-end"><span class="btn auto xs sec">Náhľad</span><span class="ib"><svg class="ic "><use href="#i-copy"/></svg></span></div></div>
+    </div>
+  </div></div></section>
+
+<section class="cell" id="t"><h2><b>t</b>Rodič · Cvičenia na počítači <span>· navigačná lišta, stĺpec 640, bočný panel</span></h2>
+<div class="desk "><aside class="rail">
+    <div class="wm">Evolvea</div>
+    <div class="rl on"><svg class="ic "><use href="#i-book"/></svg>Cvičenia</div>
+    <div class="rl "><svg class="ic "><use href="#i-bars"/></svg>Pokrok</div>
+    <div class="rl "><svg class="ic "><use href="#i-chat"/></svg>Správy<em>1</em></div>
+    <div class="rl "><svg class="ic "><use href="#i-user"/></svg>Profil</div>
+  </aside>
+  <div class="main" style="display:grid;grid-template-columns:minmax(0,640px) 300px;gap:48px;justify-content:center;align-items:start">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end">
+        <div><div class="t-foot soft">Dobrý večer</div><h1 class="t-large">Cvičenia</h1></div>
+        <span class="pill child"><i class="av sm">M</i>Miško<svg class="ic "><use href="#i-down"/></svg></span>
+      </div>
+      <div class="card" style="margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center">
+        <div><div class="over acc">Ďalšie z plánu od logopéda</div><div class="t-title" style="margin-top:6px">Prvá hláska v slove</div><div class="t-body soft" style="margin-top:2px">Hlásky a zvuky · asi 6 min · s pomocou</div></div>
+        <div class="btn sm" style="width:168px">Začať</div>
+      </div>
+      <div class="sect" ><h3>Od logopéda dnes</h3><span class="num">1 z 3</span></div>
+      <div class="group">
+        <div class="row pl done"><div><div class="ti">Detektív slabík</div><div class="me">Hlásky a zvuky · Hotové dnes</div></div><svg class="ic "><use href="#i-check"/></svg></div>
+        <div class="row pl "><div><div class="ti">Prvá hláska v slove</div><div class="me">Hlásky a zvuky · asi 6 min</div></div><svg class="ic "><use href="#i-right"/></svg></div>
+        <div class="row pl "><div><div class="ti">Stratený balón</div><div class="me">Rozhovor · Príbehy a porozumenie · 10–15 min</div></div><svg class="ic "><use href="#i-right"/></svg></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:34px"><h2 class="t-title">Rozhovory</h2><span class="pill">Vek 7 rokov<svg class="ic "><use href="#i-down"/></svg></span></div>
+      <p class="t-foot soft" style="margin-top:4px">Môžete ich robiť kedykoľvek, aj nad rámec plánu od logopéda.</p>
+      <div class="sect" style="margin-top:18px"><h3>Príbehy a porozumenie</h3><span class="num">1 z 4</span></div>
+      <div class="group">
+        <div class="row "><span class="n">1</span><div><div class="ti">Mačiatko na strome</div><div class="me">Príbeh · 6–8 rokov · 10–15 min</div></div><svg class="ic "><use href="#i-right"/></svg></div>
+        <div class="row done"><span class="n">6</span><div><div class="ti">Stratený balón</div><div class="me">Obrázkový príbeh · Hotové 28. 11.</div></div><svg class="ic "><use href="#i-check"/></svg></div>
+        <div class="row "><span class="n">7</span><div><div class="ti">Pokazený bicykel</div><div class="me">Príbeh · Rozpracované</div></div><svg class="ic "><use href="#i-right"/></svg></div>
+      </div>
+    </div>
+    <div style="padding-top:62px">
+      <div class="group subnote"><svg class="ic "><use href="#i-clock"/></svg><div><b>Skúšobné obdobie</b><span>Ešte 5 dní, potom 9,90 € mesačne.</span></div><span class="link">Aktivovať</span></div>
+      <div class="sect" style="margin-top:22px"><h3>Tento týždeň</h3><span class="num">4 z 9</span></div>
+      <div class="group">
+        <div style="padding:14px 16px"><div class="over">Odkaz od logopéda</div><p class="t-call" style="margin-top:6px">Tento týždeň sa zameriavame na prvú hlásku. Slovo vždy povedzte pomaly.</p></div>
+        <div class="srow" style="border-top:1px solid var(--line)"><span class="a">Celý plán</span><em><svg class="ic "><use href="#i-right"/></svg></em></div>
+      </div>
+      <div class="sect" style="margin-top:22px"><h3>Váš logopéd</h3><span></span></div>
+      <div class="group">
+        <div class="row id" style="min-height:64px;grid-template-columns:40px 1fr"><i class="av">K</i><div><div class="ti">Mgr. Katarína Novotná</div><div class="me">odpovedá zvyčajne do 24 hodín</div></div></div>
+        <div class="srow"><span class="a">Napísať správu</span><em><i style="width:8px;height:8px;border-radius:50%;background:var(--accent)"></i>1 nová</em></div>
+      </div>
+    </div>
+  </div></div></section>
+
+<section class="cell" id="u"><h2><b>u</b>Prihlásenie na počítači <span>· dvojstĺpcový rám bez obrázkov</span></h2>
+<div class="desk plain">
+  <div style="display:grid;grid-template-columns:520px 1fr;min-height:720px">
+    <div class="authp">
+      <span class="wm">Evolvea</span>
+      <div style="margin:auto 0">
+        <h2 class="t-large" style="text-wrap:balance;max-width:360px">Logopedická terapia, ktorá pokračuje aj doma</h2>
+        <div class="trust" style="margin-top:28px;max-width:360px">
+          <div><svg class="ic "><use href="#i-calendar"/></svg><span>Cvičenia na mieru od vášho logopéda.</span></div>
+          <div><svg class="ic "><use href="#i-speech"/></svg><span>20 rozhovorov, ktoré rozvíjajú reč a myslenie.</span></div>
+          <div><svg class="ic "><use href="#i-lock"/></svg><span>Súkromne a bezpečne. Údaje sú uložené v EÚ.</span></div>
+        </div>
+      </div>
+      <span class="t-foot soft">Evolvea nenahrádza odbornú starostlivosť.</span>
+    </div>
+    <div style="padding:20px 28px;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:flex-end;gap:8px"><span class="pill" style="height:32px"><svg class="ic "><use href="#i-globe"/></svg>SK<svg class="ic "><use href="#i-down"/></svg></span></div>
+      <div style="width:400px;margin:auto">
+        <h1 class="t-large">Prihlásenie</h1>
+        <p class="t-body soft" style="margin-top:8px">Pokračujte tam, kde ste skončili.</p>
+        <div style="margin-top:28px"><div class="field"><label>E-mail</label><div class="input focus">jana.kovacova@example.sk</div></div><div class="field"><label>Heslo</label><div class="input "></div></div></div>
+        <div class="link" style="justify-content:flex-end;margin-top:2px">Zabudnuté heslo?</div>
+        <div class="btn" style="margin-top:10px">Prihlásiť sa</div>
+        <p class="t-body soft" style="text-align:center;margin-top:22px">Ešte nemáte účet? <span class="a">Zaregistrujte sa</span></p>
+      </div>
+    </div>
+  </div></div></section>
+</main>
+<script>
+(function(){var h=location.hash.replace('#','');if(!h)return;var el=document.getElementById(h);if(!el)return;document.body.classList.add('single');el.classList.add('on');})();
+</script>
+</body>
+</html>
