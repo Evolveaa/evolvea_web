@@ -126,7 +126,7 @@ export default function ChoiceTask({
               setHintOpen((v) => !v);
             }}
           >
-            💡 {t("hint")}
+            {t("hint")}
           </button>
         </div>
       )}

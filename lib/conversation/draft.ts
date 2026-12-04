@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { isTier, type ExampleIndex, type ExamplePicks } from "./session";
 import { isConversationSlug, type Tier } from "./types";
+import { isUuid } from "./uuid";
 
 /**
  * Local draft of an unfinished conversation (REDESIGN D11).
@@ -15,10 +16,19 @@ import { isConversationSlug, type Tier } from "./types";
  * depends on a draft upgrades after mount without a hydration mismatch.
  */
 
+/** One gap between two interactions counts at most this much as active time. */
+export const ACTIVE_GAP_CAP_MS = 10 * 60 * 1000;
+
 export interface ConversationDraft {
   slug: string;
+  /** Id of this attempt, sent with the save so saving twice stores one session. */
+  sessionId: string;
   /** ISO time the exercise was started (sent to the save action). */
   startedAt: string;
+  /** Active time so far (ms). Absent in drafts made before it existed: the server then falls back to `startedAt`. */
+  activeMs?: number;
+  /** ISO time of the last step change / resume, the base of the next `activeMs` increment. */
+  lastActiveAt?: string;
   /** Player step: 0 intro, 1 stimulus, 2… questions, last = wrap-up. */
   step: number;
   /** One entry per question; null = not answered yet / skipped. */
@@ -38,7 +48,7 @@ const isRecord = (v: unknown): v is Record<string, unknown> =>
 /** A stored draft is used only if the player can render it; anything else is dropped. */
 function validDraft(v: unknown): ConversationDraft | null {
   if (!isRecord(v)) return null;
-  const { slug, startedAt, step, answers, examples } = v;
+  const { slug, startedAt, step, answers, examples, sessionId, activeMs, lastActiveAt } = v;
   if (!isConversationSlug(slug)) return null;
   if (typeof startedAt !== "string" || !Number.isFinite(Date.parse(startedAt))) return null;
   if (typeof step !== "number" || !Number.isInteger(step) || step < 0 || step > 100) return null;
@@ -52,7 +62,20 @@ function validDraft(v: unknown): ConversationDraft | null {
         picks[i] = x;
     }
   }
-  return { slug, startedAt, step, answers: answers as (Tier | null)[], examples: picks };
+  const timing =
+    typeof activeMs === "number" && Number.isFinite(activeMs) && activeMs >= 0 && typeof lastActiveAt === "string" && Number.isFinite(Date.parse(lastActiveAt))
+      ? { activeMs, lastActiveAt }
+      : {};
+  return {
+    slug,
+    // old drafts have no id: made up here and persisted by `read`
+    sessionId: isUuid(sessionId) ? sessionId : crypto.randomUUID(),
+    startedAt,
+    ...timing,
+    step,
+    answers: answers as (Tier | null)[],
+    examples: picks,
+  };
 }
 
 /* ---------------------------------------------------------------- store */
@@ -67,7 +90,11 @@ function read(scope: string): ConversationDraft | null {
   if (persisted(scope) && typeof window !== "undefined") {
     try {
       const raw = window.localStorage.getItem(storageKey(scope));
-      value = raw ? validDraft(JSON.parse(raw)) : null;
+      const parsed: unknown = raw ? JSON.parse(raw) : null;
+      value = validDraft(parsed);
+      // lazily give an old draft its id, so a retry after a lost response reuses it
+      if (value && !(isRecord(parsed) && isUuid(parsed.sessionId)))
+        window.localStorage.setItem(storageKey(scope), JSON.stringify(value));
     } catch {
       value = null; // blocked storage or corrupted JSON
     }
@@ -148,6 +175,8 @@ export interface DraftActions {
   /** Start (or restart) `slug`, replacing any draft of the scope. */
   start(slug: string, questionCount: number, startedAt?: string): ConversationDraft;
   setStep(step: number): void;
+  /** The parent is back (resume): count the time since the last activity, capped. */
+  resume(): void;
   /** Record (or clear with null) the tier of question `i`. Clears that question's example pick. */
   answer(i: number, tier: Tier | null): void;
   /** The parent actively picked example 0/1 of the chosen tier (null clears the pick). */
@@ -162,12 +191,22 @@ export function draftActions(scope: string): DraftActions {
     const cur = read(scope);
     if (cur) write(scope, fn(cur));
   };
+  /** Adds the capped gap since `lastActiveAt` (only for drafts that track active time). */
+  const tick = (d: ConversationDraft): ConversationDraft => {
+    if (d.activeMs === undefined || d.lastActiveAt === undefined) return d;
+    const now = Date.now();
+    const gap = Math.max(0, Math.min(now - Date.parse(d.lastActiveAt), ACTIVE_GAP_CAP_MS));
+    return { ...d, activeMs: d.activeMs + gap, lastActiveAt: new Date(now).toISOString() };
+  };
   return {
     start(slug, questionCount, startedAt = new Date().toISOString()) {
       const n = Math.max(0, Math.min(50, Math.floor(questionCount)));
       const d: ConversationDraft = {
         slug,
+        sessionId: crypto.randomUUID(),
         startedAt,
+        activeMs: 0,
+        lastActiveAt: new Date().toISOString(),
         step: 0,
         answers: Array.from({ length: n }, () => null),
         examples: {},
@@ -177,7 +216,10 @@ export function draftActions(scope: string): DraftActions {
     },
     setStep(step) {
       if (!Number.isInteger(step) || step < 0) return;
-      update((d) => (d.step === step ? d : { ...d, step }));
+      update((d) => (d.step === step ? d : { ...tick(d), step }));
+    },
+    resume() {
+      update(tick);
     },
     answer(i, tier) {
       update((d) => {

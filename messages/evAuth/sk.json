@@ -3,6 +3,7 @@
     "headline": "Logopedická terapia, ktorá pokračuje aj doma",
     "point1": "Cvičenia na mieru od vášho logopéda.",
     "point2": "20 rozhovorov, ktoré rozvíjajú reč a myslenie.",
+    "point2NoConversations": "Cvičenia, ktoré rozvíjajú reč a myslenie.",
     "point3": "Súkromne a bezpečne. Údaje sú uložené v EÚ.",
     "disclaimer": "Evolvea nenahrádza odbornú starostlivosť."
   },
@@ -16,7 +17,7 @@
     "unconfirmed": "Účet ešte nie je potvrdený. Skontrolujte si e-mail alebo si nechajte poslať potvrdenie znova.",
     "exists": "Účet s týmto e-mailom už existuje. Skúste sa prihlásiť.",
     "weak_password": "Heslo musí mať aspoň 8 znakov.",
-    "rate_limit": "Priveľa pokusov. Skúste to o chvíľu.",
+    "rate_limit": "Príliš veľa pokusov. Skúste to, prosím, o chvíľu.",
     "unknown": "Niečo sa pokazilo. Skúste to znova.",
     "callback": "Odkaz už nie je platný. Prihláste sa alebo si nechajte poslať nový."
   },
@@ -69,7 +70,7 @@
     "sentNotice": "Ak účet existuje, poslali sme naň odkaz. Skontrolujte si schránku aj spam.",
     "errors": {
       "fields": "Zadajte platný e-mail.",
-      "rate_limit": "Priveľa pokusov. Skúste to prosím o chvíľu.",
+      "rate_limit": "Príliš veľa pokusov. Skúste to, prosím, o chvíľu.",
       "unknown": "Niečo sa pokazilo. Skúste to prosím znova."
     }
   },

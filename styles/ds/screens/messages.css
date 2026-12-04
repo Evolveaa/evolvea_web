@@ -7,7 +7,9 @@
   .msgs {
     display: flex;
     flex-direction: column;
-    min-height: calc(100dvh - var(--tabbar-h) - var(--safe-bottom) - var(--safe-top) - 24px);
+    min-height: calc(100dvh - var(--tabbar-h) - var(--safe-bottom) - var(--safe-top));
+    /* cancel the shell's 24px bottom padding: the composer sits flush on the tab bar */
+    margin-bottom: -24px;
   }
   /* therapist header: avatar 40, name, foot line; bottom hairline; stays while the thread scrolls */
   .msgs-who {

@@ -11,6 +11,7 @@ import { duplicateExerciseAction, toggleExerciseActiveAction } from "@/lib/thera
 import { DOMAINS, type ExerciseDomain, type ExerciseModality } from "@/lib/exercises/types";
 import { focusOf } from "@/lib/exercises/categories";
 import { fitsAge } from "@/lib/therapist/conversation";
+import { byConversationNumber } from "@/lib/therapist/library";
 
 /** Submit with a pending state — a double click would otherwise run the server action twice. */
 function DuplicateButton({ label }: { label: string }) {
@@ -34,6 +35,7 @@ export interface LibraryRow {
   /** "conversation" for the 20 parent–child conversation exercises */
   kind: "conversation" | "exercise";
   area: Area | null;
+  slug: string | null;
   /** questions (conversation) or tasks (other types); 0 = unknown */
   count: number;
 }
@@ -73,7 +75,7 @@ export default function LibraryBrowser({ exercises }: { exercises: LibraryRow[] 
   }, [exercises, focus, age, difficulty, search, onlyMine, td, te]);
 
   const conversationAll = exercises.filter((e) => e.kind === "conversation");
-  const conversation = filtered.filter((e) => e.kind === "conversation");
+  const conversation = useMemo(() => filtered.filter((e) => e.kind === "conversation").sort(byConversationNumber), [filtered]);
   const filtersOn = focus !== "all" || age !== "all" || difficulty !== 0 || onlyMine || search.trim() !== "";
 
   function clearFilters() {
@@ -88,10 +90,10 @@ export default function LibraryBrowser({ exercises }: { exercises: LibraryRow[] 
     { key: "title", label: tt("library.colExercise"), width: "minmax(0, 2.6fr)" },
     { key: "area", label: tt("library.colArea"), width: "minmax(0, 1.5fr)", narrow: "meta" },
     { key: "age", label: tt("library.colAge"), width: "64px", narrow: "meta" },
-    { key: "level", label: tt("library.colLevel"), width: "64px", narrow: "hide" },
-    { key: "count", label: countLabel, width: "72px", narrow: "hide" },
+    { key: "level", label: tt("library.colLevel"), width: "64px", narrow: "meta" },
+    { key: "count", label: countLabel, width: "72px", narrow: "meta" },
     { key: "min", label: tt("library.colMin"), width: "52px", align: "end", narrow: "meta" },
-    { key: "actions", label: <span className="visually-hidden">{tt("library.colActions")}</span>, width: "minmax(210px, 1.3fr)", narrow: "hide" },
+    { key: "actions", label: <span className="visually-hidden">{tt("library.colActions")}</span>, width: "minmax(210px, 1.3fr)", narrow: "actions" },
   ];
 
   function actions(e: LibraryRow) {
@@ -129,12 +131,12 @@ export default function LibraryBrowser({ exercises }: { exercises: LibraryRow[] 
   const titleCell = (e: LibraryRow) => (
     <CellTitle
       title={
-        <>
-          {e.title}
+        <span className="tp-title-row">
+          <span className="tp-title-row__text">{e.title}</span>
           {e.kind === "conversation" && <Tag className="tp-tag">{tt("library.tagConversation")}</Tag>}
           {e.mine && <Tag className="tp-tag">{t("mine")}</Tag>}
           {!e.is_active && <Tag className="tp-tag">{t("inactive")}</Tag>}
-        </>
+        </span>
       }
       meta={e.summary}
     />
@@ -145,10 +147,33 @@ export default function LibraryBrowser({ exercises }: { exercises: LibraryRow[] 
     cells: {
       title: titleCell(e),
       area: <span className="tp-soft">{areaOf(e)}</span>,
-      age: <span className="ds-num">{e.age_min}–{e.age_max}</span>,
-      level: <span className="ds-num">{e.difficulty}</span>,
-      count: <span className="ds-num">{e.count > 0 ? e.count : "—"}</span>,
-      min: <span className="ds-num">{e.duration_minutes}</span>,
+      // wide: bare numbers under their column heading; collapsed: labelled units like the plan builder
+      age: (
+        <>
+          <span className="ds-num tp-wide">{e.age_min}–{e.age_max}</span>
+          <span className="tp-narrow-only">{tt("library.ageLabelled", { min: e.age_min, max: e.age_max })}</span>
+        </>
+      ),
+      level: (
+        <>
+          <span className="ds-num tp-wide">{e.difficulty}</span>
+          <span className="tp-narrow-only">{tt("library.levelN", { n: e.difficulty })}</span>
+        </>
+      ),
+      count: (
+        <>
+          <span className="ds-num tp-wide">{e.count > 0 ? e.count : "—"}</span>
+          {e.count > 0 && (
+            <span className="tp-narrow-only">{e.kind === "conversation" ? te("count.questions", { n: e.count }) : tt("builder.tasksN", { n: e.count })}</span>
+          )}
+        </>
+      ),
+      min: (
+        <>
+          <span className="ds-num tp-wide">{e.duration_minutes}</span>
+          <span className="tp-narrow-only">{te("common.minutes", { n: e.duration_minutes })}</span>
+        </>
+      ),
       actions: actions(e),
     },
   });

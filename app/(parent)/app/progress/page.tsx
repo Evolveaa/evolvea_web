@@ -150,6 +150,8 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
   };
 
   const triedTotal = catalog.list.length;
+  /* /app has something to start only with a plan or published conversations; otherwise no action (it would loop to an empty home) */
+  const canStart = catalog.list.length > 0 || (!!plan && week.all.length > 0);
   const planSection = plan ? (
     <section aria-labelledby="progress-plan">
       <SectionHeader id="progress-plan" title={tp("progress.plan")} />
@@ -266,7 +268,12 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
 
       {sessions.length === 0 ? (
         <div className="progress-empty">
-          <EmptyState icon="bars" title={t("progress.empty.title")} body={t("progress.empty.body")} action={{ label: t("progress.empty.action"), href: "/app" }} />
+          <EmptyState
+            icon="bars"
+            title={t("progress.empty.title")}
+            body={t("progress.empty.body")}
+            action={canStart ? { label: t("progress.empty.action"), href: "/app" } : undefined}
+          />
         </div>
       ) : (
         <>

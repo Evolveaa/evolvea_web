@@ -19,6 +19,8 @@ export interface ToastOptions {
   action?: ToastAction;
   /** ms before auto-dismiss (default 5000); 0 = stays until closed */
   duration?: number;
+  /** error toast: stays until closed unless a duration is given */
+  error?: boolean;
 }
 interface ToastItem extends ToastOptions {
   id: number;
@@ -78,8 +80,15 @@ const subscribeHosts = (l: () => void) => {
 /* --------------------------------------------------------------------------- */
 
 function ToastView({ item, onClose, closeLabel }: { item: ToastItem; onClose: () => void; closeLabel: string }) {
-  const duration = item.duration ?? 5000;
+  // errors and toasts with an action must stay until closed; only plain info auto-dismisses
+  const duration = item.duration ?? (item.action || item.error ? 0 : 5000);
   const paused = useRef(false);
+  const hovered = useRef(false);
+  const focused = useRef(false);
+  const hidden = useRef(false);
+  const sync = () => {
+    paused.current = hovered.current || focused.current || hidden.current;
+  };
   const close = useEffectEvent(() => onClose());
   useEffect(() => {
     if (!duration || item.leaving) return;
@@ -93,15 +102,28 @@ function ToastView({ item, onClose, closeLabel }: { item: ToastItem; onClose: ()
         close();
       }
     }, step);
-    return () => window.clearInterval(iv);
+    const onVis = () => {
+      hidden.current = document.visibilityState === "hidden" || !document.hasFocus();
+      sync();
+    };
+    window.addEventListener("blur", onVis);
+    window.addEventListener("focus", onVis);
+    document.addEventListener("visibilitychange", onVis);
+    onVis();
+    return () => {
+      window.clearInterval(iv);
+      window.removeEventListener("blur", onVis);
+      window.removeEventListener("focus", onVis);
+      document.removeEventListener("visibilitychange", onVis);
+    };
   }, [duration, item.leaving]);
   return (
     <div
       className={item.leaving ? "toast is-leaving" : "toast"}
-      onPointerEnter={() => (paused.current = true)}
-      onPointerLeave={() => (paused.current = false)}
-      onFocus={() => (paused.current = true)}
-      onBlur={() => (paused.current = false)}
+      onPointerEnter={() => { hovered.current = true; sync(); }}
+      onPointerLeave={() => { hovered.current = false; sync(); }}
+      onFocus={() => { focused.current = true; sync(); }}
+      onBlur={() => { focused.current = false; sync(); }}
     >
       <span className="toast__text">{item.text}</span>
       {item.action && (

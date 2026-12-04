@@ -98,7 +98,9 @@
     "empty": {
       "title": "Ihr Logopäde hat noch keinen Plan erstellt",
       "body": "Sobald er fertig ist, finden Sie ihn hier. Bis dahin können Sie Gespräche führen oder Ihrem Logopäden schreiben.",
-      "action": "Zurück zu den Übungen"
+      "action": "Zurück zu den Übungen",
+      "bodyNoConversations": "Sobald er fertig ist, finden Sie ihn hier. Bis dahin können Sie Ihrem Logopäden schreiben.",
+      "bodyBare": "Sobald er fertig ist, finden Sie ihn hier."
     }
   },
   "progress": {
@@ -225,6 +227,8 @@
     "successBody": "Vielen Dank. Sie können jetzt ohne Einschränkungen üben.",
     "activeTitle": "Ihr Abo läuft bereits",
     "activeBody": "Sie haben vollen Zugriff auf alle Übungen.",
-    "toExercises": "Zurück zu den Übungen"
+    "toExercises": "Zurück zu den Übungen",
+    "benefit2Alt": "Übungen vom Logopäden für jeden Tag",
+    "cardExpiryPlaceholder": "MM / JJ"
   }
 }

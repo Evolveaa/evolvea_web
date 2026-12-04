@@ -243,7 +243,7 @@ export default function SoundHuntTask({
                   setHintOpen((v) => !v);
                 }}
               >
-                💡 {t("hint")}
+                {t("hint")}
               </button>
             </div>
           )}

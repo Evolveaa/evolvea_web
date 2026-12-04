@@ -163,6 +163,7 @@ for (const width of WIDTHS) {
           await p.keyboard.press("Enter");
           await p.waitForTimeout(200);
         }
+        await p.locator(".cvp-choices [role=radio]").first().focus(); // digits need focus in the tier group
         await p.keyboard.press("3");
       });
       await audit(page, "cv-exit-dialog", null, tag, async (p) => {

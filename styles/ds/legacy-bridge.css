@@ -16,3 +16,230 @@
   --font-fraunces: var(--font-read);
   --accent-ink: var(--accent);
 }
+
+/* ==========================================================================
+   Task stage (DESIGN-WEB §2.11): the 13 legacy task components keep their
+   app.css classes; their buttons, hint and tips are mapped to the DS here.
+   Selectors start with `.lp-stage` and repeat classes so they also beat the
+   `[data-theme="dark"] .btn-primary` gradient rules in app.css.
+   ========================================================================== */
+
+/* ---- buttons: primary = --accent, no shadow; secondary = hairline control ---- */
+.lp-stage .btn {
+  min-height: var(--btn-h, 52px);
+  padding: 0 20px;
+  border-radius: var(--r-group, 14px);
+  font-size: var(--fs-headline);
+  line-height: var(--lh-headline);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: normal;
+  box-shadow: none;
+  filter: none;
+}
+.lp-stage .btn.btn-sm {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: var(--fs-body);
+  line-height: 20px;
+}
+.lp-stage .btn.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 0;
+  box-shadow: none;
+}
+.lp-stage .btn.btn-primary:hover:not(:disabled) {
+  background: var(--accent-press);
+  transform: none;
+  box-shadow: none;
+}
+.lp-stage .btn.btn-primary:active:not(:disabled) {
+  background: var(--accent-press);
+}
+.lp-stage .btn.btn-primary:disabled {
+  background: var(--fill);
+  color: var(--soft);
+  opacity: 1;
+  box-shadow: none;
+}
+.lp-stage .btn.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--control);
+}
+.lp-stage .btn.btn-outline:hover:not(:disabled) {
+  background: var(--hover);
+  box-shadow: inset 0 0 0 1px var(--control);
+}
+.lp-stage .btn.btn-outline:disabled {
+  color: var(--soft);
+  opacity: 0.55;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+/* the sound-box token chips share a row with the buttons: same height */
+.lp-stage .sbx-chips .btn {
+  min-height: 64px;
+}
+/* neutral token chip ("Pridaj žetón") is a secondary control, not a second filled one */
+.lp-stage .sbx-chip.sbx-chip[data-kind="neutral"] {
+  background: transparent;
+  color: var(--text);
+  border-color: transparent;
+  border-radius: var(--r-group, 14px);
+  box-shadow: inset 0 0 0 1px var(--control);
+  padding: 6px 14px;
+  min-width: 96px;
+  font-size: var(--fs-callout);
+  font-weight: 600;
+}
+.lp-stage .sbx-chip.sbx-chip[data-kind="neutral"]:hover {
+  background: var(--hover);
+  transform: none;
+}
+
+/* ---- hint: DS plain/secondary xs with the DS info icon ---- */
+.lp-stage .hint-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--btn-h-xs, 36px);
+  padding: 0 12px;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--control);
+  color: var(--text);
+  font-size: var(--fs-callout);
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+  filter: none;
+  transform: none;
+}
+.lp-stage .hint-btn:hover {
+  background: var(--hover);
+  filter: none;
+  transform: none;
+}
+.lp-stage .hint-btn:active {
+  background: var(--fill);
+}
+.lp-stage .hint-btn::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: var(--hint-icon) center / contain no-repeat;
+  mask: var(--hint-icon) center / contain no-repeat;
+  --hint-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 11v5.5M12 7.6v.1'/%3E%3C/svg%3E");
+}
+/* 44px hit area around the 36px control */
+.lp-stage .hint-btn::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+.lp-stage .hint-bubble {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line);
+  border-radius: var(--r-group, 14px);
+  padding: 14px 16px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+/* ---- speech rating tiles: DS tier glyph above an equal-width, centred label ---- */
+.lp-stage .sp-score {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.lp-stage .sp-score-btn {
+  justify-content: center;
+  gap: 8px;
+  min-height: 76px;
+  padding: 12px 6px;
+  border-radius: var(--r-choice, 16px);
+  border: 0;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-size: var(--fs-callout);
+  line-height: 18px;
+  font-weight: 500;
+  text-align: center;
+}
+.lp-stage .sp-score-btn:hover,
+.lp-stage .sp-score-btn[data-tone]:hover {
+  background: var(--hover);
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--control);
+}
+.lp-stage .sp-score-label {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* ---- guided activity: mood chips as text, DS note for the tip, DS nav buttons ---- */
+.lp-stage .gd-choice {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-size: var(--fs-body);
+  line-height: 20px;
+  font-weight: 500;
+}
+.lp-stage .gd-choice[aria-pressed="true"] {
+  background: var(--accent-tint);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  color: var(--text);
+}
+.lp-stage .gd-tip {
+  margin-top: 16px;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--r-group, 14px);
+  box-shadow: inset 0 0 0 1px var(--line);
+  padding: 14px 16px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.lp-stage .player-foot .btn {
+  min-width: 112px;
+}
+
+/* ---- scene directions: tighter vertical rhythm so the 3x3 board and tray stay in view ---- */
+.lp-stage .scd-parent {
+  margin-bottom: 14px;
+}
+.lp-stage .scd-board {
+  margin-bottom: 14px;
+}
+.lp-stage .scd-tray {
+  margin-bottom: 10px;
+}
+.lp-stage .scd-actions {
+  min-height: 48px;
+}
+/* ---- scene directions: parent strip eyebrow ---- */
+.lp-stage .scd-parent-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---- dark mode: near-black glyph outlines get a light halo so they read on the dark stage ---- */
+[data-theme="dark"] .lp-stage svg[viewBox="0 0 64 64"] {
+  filter: drop-shadow(0 0 1px #faf5ea) drop-shadow(0 0 1.5px #faf5ea);
+}

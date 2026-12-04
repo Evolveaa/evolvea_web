@@ -175,7 +175,7 @@ export default function MemorySequenceTask({
               setHintOpen((v) => !v);
             }}
           >
-            💡 {t("hint")}
+            {t("hint")}
           </button>
         </div>
       )}

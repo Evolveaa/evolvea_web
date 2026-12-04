@@ -12,7 +12,7 @@
     "closing": "Zum Abschluss"
   },
   "intro": {
-    "over": "Übung von der Logopädin",
+    "over": "Übung vom Logopäden",
     "overPreview": "Vorschau der Übung",
     "area": "Bereich",
     "duration": "Dauer",
@@ -49,7 +49,7 @@
     "kvPlan": "Plan des Kindes",
     "kvSelf": "Wie das Kind es erlebt hat",
     "kvHints": "Hilfen",
-    "detailNote": "Die Logopädin erhält das ausführliche Protokoll. Sie müssen sich die Zahlen nicht ansehen.",
+    "detailNote": "Der Logopäde erhält das ausführliche Protokoll. Sie müssen sich die Zahlen nicht ansehen.",
     "save": "Speichern und senden",
     "savedTitle": "Gespeichert und gesendet",
     "previewNote": "Das war eine Vorschau der Übung, es wird nichts gespeichert.",
@@ -58,6 +58,6 @@
     "closePreview": "Vorschau schließen",
     "dayDoneTitle": "Der heutige Plan ist erledigt",
     "dayDoneLead": "Kurz und regelmäßig, so wächst man. Bis morgen.",
-    "noteLabel": "Notiz für die Logopädin"
+    "noteLabel": "Notiz für den Logopäden"
   }
 }

@@ -5,7 +5,7 @@ import type { FamilyOverview } from "../lib/data/therapist";
 import { buildConversationDetail } from "../lib/conversation/session";
 import type { ConversationExercise, Tier } from "../lib/conversation/types";
 import { conversationInfo, conversationOf, fitsAge, summarizeConversations, weeklyLoad } from "../lib/therapist/conversation";
-import { FILTER_AGES, contentFacts } from "../lib/therapist/library";
+import { FILTER_AGES, byConversationNumber, contentFacts } from "../lib/therapist/library";
 import { isBehindPlan, needsAttention, splitFamilies, triageReasons } from "../lib/therapist/triage";
 import { hasSessionDetail } from "../lib/therapist/session-detail";
 import { readFileSync } from "node:fs";
@@ -127,12 +127,19 @@ test("summarizeConversations caps the needs-support list", () => {
 
 test("contentFacts recognises conversation rows and counts other types", () => {
   const conv = { type: "conversation", slug: "cv-06", area: "stories", stimulusKind: "pictures", questionCount: 6, pictureCount: 5 } as Json;
-  assert.deepEqual(contentFacts(conv), { kind: "conversation", area: "stories", count: 6 });
+  assert.deepEqual(contentFacts(conv, true), { kind: "conversation", area: "stories", slug: "cv-06", count: 6 });
+  // a therapist-owned copy is never classified as a conversation
+  assert.equal(contentFacts(conv, false).kind, "exercise");
   assert.equal(conversationInfo(conv)?.slug, "cv-06");
   const choice = { type: "choice", items: [{ prompt: "p", options: [{ label: "a", correct: true }, { label: "b" }] }] } as Json;
-  assert.deepEqual(contentFacts(choice), { kind: "exercise", area: null, count: 1 });
-  assert.deepEqual(contentFacts({ type: "nope" } as Json), { kind: "exercise", area: null, count: 0 });
-  assert.deepEqual(contentFacts(null as unknown as Json), { kind: "exercise", area: null, count: 0 });
+  assert.deepEqual(contentFacts(choice, true), { kind: "exercise", area: null, slug: null, count: 1 });
+  assert.deepEqual(contentFacts({ type: "nope" } as Json, true), { kind: "exercise", area: null, slug: null, count: 0 });
+  assert.deepEqual(contentFacts(null as unknown as Json, true), { kind: "exercise", area: null, slug: null, count: 0 });
+});
+
+test("conversation exercises sort by their number", () => {
+  const rows = [{ slug: "cv-10", title: "b" }, { slug: "cv-02", title: "z" }, { slug: null, title: "a" }, { slug: "cv-01", title: "y" }];
+  assert.deepEqual([...rows].sort(byConversationNumber).map((r) => r.slug), ["cv-01", "cv-02", "cv-10", null]);
 });
 
 test("age filter helpers", () => {

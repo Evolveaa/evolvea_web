@@ -187,7 +187,10 @@ function PlayerFor({
         return;
       }
     }
-    if (cur && cur.slug === ex.slug) return; // resume where it was left
+    if (cur && cur.slug === ex.slug) {
+      actions.resume(); // resume where it was left (counts the capped time since the last activity)
+      return;
+    }
     if (live && cur && hasDraftProgress(cur)) return; // conflict: the dialog asks
     actions.start(ex.slug, qCount);
   });
@@ -296,7 +299,9 @@ function PlayerFor({
       result = await completeConversationSessionAction({
         childId,
         slug: ex.slug,
+        sessionId: session.sessionId,
         startedAt: session.startedAt,
+        activeMs: session.activeMs,
         answers,
         examples,
         parentNote: hasTherapist && note.trim() ? note.trim() : undefined,
@@ -394,7 +399,11 @@ function PlayerFor({
       if (el?.closest('[role="radiogroup"], .cvp-pics')) return;
       e.preventDefault();
       goBack();
-    } else if (kind === "question" && (e.key === "1" || e.key === "2" || e.key === "3")) {
+    } else if (
+      kind === "question" &&
+      (e.key === "1" || e.key === "2" || e.key === "3") &&
+      el?.closest(".cvp-choices, .cvp-switch") // WCAG 2.1.4: digits act only while focus is in the tier group
+    ) {
       e.preventDefault();
       choose(TIERS[Number(e.key) - 1]);
     } else if (e.key === "Enter" && primary) {
@@ -511,7 +520,8 @@ function PlayerFor({
   const counts = countTiers(answers);
   const skipped = counts.skipped;
   const started = session ? Date.parse(session.startedAt) : NaN;
-  const minutes = Number.isFinite(started) ? Math.max(1, Math.round(((wrapAt ?? openedAt) - started) / 60000)) : 0;
+  const spentMs = session?.activeMs ?? (wrapAt ?? openedAt) - started;
+  const minutes = Number.isFinite(spentMs) ? Math.max(1, Math.round(Math.min(spentMs, 90 * 60000) / 60000)) : 0;
   const stepKey = `${step}-${kind === "question" ? (tier == null ? "b" : "a") : ""}`;
   const offerReflection = kind === "wrapup" && live && !!reflectionHref;
 

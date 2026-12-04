@@ -382,6 +382,17 @@
     outline-offset: 2px;
   }
 
+  /* nothing to do yet (no plan, no conversations): calm empty state, therapist row below on phones */
+  .home-empty {
+    margin: 40px auto 8px;
+  }
+  .home-empty-therapist {
+    margin-top: 24px;
+  }
+  .home-empty-therapist .section-header {
+    margin-top: 0;
+  }
+
   .home-dose .note {
     margin: 0;
   }
@@ -448,6 +459,12 @@
     }
     .home-card {
       grid-row: 2;
+    }
+    .home-empty {
+      grid-row: 2;
+    }
+    .home-empty-therapist {
+      display: none;
     }
     .home-dose {
       grid-row: 3;

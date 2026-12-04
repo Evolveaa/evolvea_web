@@ -98,7 +98,9 @@
     "empty": {
       "title": "Your therapist has not prepared a plan yet",
       "body": "Once they do, you will find it here. Until then you can do the conversations or write to your therapist.",
-      "action": "Back to exercises"
+      "action": "Back to exercises",
+      "bodyNoConversations": "Once they do, you will find it here. Until then you can write to your therapist.",
+      "bodyBare": "Once they do, you will find it here."
     }
   },
   "progress": {
@@ -225,6 +227,8 @@
     "successBody": "Thank you. You can now practise without limits.",
     "activeTitle": "Your subscription is already active",
     "activeBody": "You have full access to all exercises.",
-    "toExercises": "Back to exercises"
+    "toExercises": "Back to exercises",
+    "benefit2Alt": "Exercises from your therapist for every day",
+    "cardExpiryPlaceholder": "MM / YY"
   }
 }

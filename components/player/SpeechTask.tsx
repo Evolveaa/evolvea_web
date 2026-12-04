@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/browser";
 import { createSpeechAttemptAction } from "@/lib/parent/actions";
 import type { SpeechItemsContent } from "@/lib/exercises/types";
+import { TierGlyph } from "@/components/ds";
 import Glyph from "./Glyph";
 import { useFeedbackLines, type TaskProps } from "./shared";
 
@@ -262,7 +263,7 @@ export default function SpeechTask({
             {t("speech.expected")}: <b>{item.text}</b>
           </p>
         )}
-        {item.tip && <p className="sp-tip">💡 {item.tip}</p>}
+        {item.tip && <p className="sp-tip">{item.tip}</p>}
       </div>
 
       {recordMode ? (
@@ -337,17 +338,17 @@ export default function SpeechTask({
           )}
           <div className="sp-score" role="group" aria-label={t("speech.scoreLabel")}>
             <button type="button" className="sp-score-btn" data-tone="good" onClick={() => score("great")}>
-              <i aria-hidden="true">🌟</i>
-              {t("speech.great")}
+              <TierGlyph tier="strong" />
+              <span className="sp-score-label">{t("speech.great")}</span>
             </button>
-          <button type="button" className="sp-score-btn" data-tone="mid" onClick={() => score("almost")}>
-            <i aria-hidden="true">🙂</i>
-            {t("speech.almost")}
-          </button>
-          <button type="button" className="sp-score-btn" data-tone="tricky" onClick={() => score("practice")}>
-            <i aria-hidden="true">🌱</i>
-            {t("speech.practice")}
-          </button>
+            <button type="button" className="sp-score-btn" data-tone="mid" onClick={() => score("almost")}>
+              <TierGlyph tier="partial" />
+              <span className="sp-score-label">{t("speech.almost")}</span>
+            </button>
+            <button type="button" className="sp-score-btn" data-tone="tricky" onClick={() => score("practice")}>
+              <TierGlyph tier="needs" />
+              <span className="sp-score-label">{t("speech.practice")}</span>
+            </button>
           </div>
         </>
       )}

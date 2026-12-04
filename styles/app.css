@@ -1568,7 +1568,7 @@ button.mem-tile:active {
   color: var(--hue-navy-ink);
   line-height: 1.5;
 }
-.scd-parent .scd-board {
+.scd-board {
   display: grid;
   gap: 8px;
   width: 100%;

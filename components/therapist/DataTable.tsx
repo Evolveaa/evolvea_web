@@ -7,7 +7,7 @@ import { Icon } from "@/components/ds";
  * Real <table> markup (with explicit roles, because the rows are laid out as a
  * CSS grid), `<th scope="col">`, the row link in the first cell stretched over
  * the whole row. Below 900 px the table collapses to identity rows: the
- * primary cell, then the cells marked `narrow: "meta"` joined with " · ".
+ * primary cell, an optional reason line, then the cells marked `narrow: "meta"` joined with " · ", then an optional actions line.
  * Server-compatible (no hooks).
  */
 export interface TableColumn {
@@ -17,8 +17,12 @@ export interface TableColumn {
   align?: "end";
   /** width in the grid (default minmax(0, 1fr)) */
   width?: string;
-  /** collapsed layout: "meta" (default) joins the cell into the second line, "hide" drops it */
-  narrow?: "meta" | "hide";
+  /**
+   * collapsed layout: "meta" (default) joins the cell into the meta run,
+   * "hide" drops it, "reason" puts it on its own full-width line under the
+   * name (before the meta), "actions" puts it on a last full-width line.
+   */
+  narrow?: "meta" | "hide" | "reason" | "actions";
 }
 
 export interface TableRow {
@@ -50,14 +54,17 @@ export function DataTable({
 }) {
   const linked = rows.some((r) => r.href);
   const widths = [...columns.map((c) => c.width ?? "minmax(0, 1fr)"), ...(linked ? ["20px"] : [])];
-  const firstMeta = columns.findIndex((c, i) => i > 0 && c.narrow !== "hide");
+  const isMeta = (c: TableColumn, i: number) => i > 0 && (c.narrow === undefined || c.narrow === "meta");
+  const firstMeta = columns.findIndex(isMeta);
+  const lastMeta = columns.reduce((acc, c, i) => (isMeta(c, i) ? i : acc), -1);
+  const narrowOf = (c: TableColumn, i: number) => (i === 0 ? "primary" : (c.narrow ?? "meta"));
   return (
     <div className={["group tp-table", className].filter(Boolean).join(" ")} style={{ "--tp-cols": widths.join(" ") } as CSSProperties}>
       <table className="tp-table__table" role="table" aria-label={label} aria-labelledby={labelledBy}>
         <thead role="rowgroup" className="tp-table__head">
           <tr role="row">
             {columns.map((c) => (
-              <th key={c.key} role="columnheader" scope="col" data-align={c.align} data-narrow={c.narrow === "hide" ? "hide" : undefined}>
+              <th key={c.key} role="columnheader" scope="col" data-align={c.align} data-narrow={c.narrow && c.narrow !== "meta" ? c.narrow : undefined}>
                 {c.label}
               </th>
             ))}
@@ -72,8 +79,9 @@ export function DataTable({
                   key={c.key}
                   role="cell"
                   data-align={c.align}
-                  data-narrow={i === 0 ? "primary" : c.narrow === "hide" ? "hide" : "meta"}
+                  data-narrow={narrowOf(c, i)}
                   data-first-meta={i === firstMeta ? "" : undefined}
+                  data-last-meta={i === lastMeta ? "" : undefined}
                 >
                   {i === 0 ? (
                     r.href ? (

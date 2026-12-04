@@ -30,6 +30,12 @@ import type { ExerciseDomain } from "@/lib/exercises/types";
 import { conversationOf, summarizeConversations } from "@/lib/therapist/conversation";
 import { contentFacts } from "@/lib/therapist/library";
 
+/** UTC timestamp of a YYYY-MM-DD day key — free of the server's time zone. */
+function dayStamp(key: string): number {
+  const [y, m, d] = key.split("-").map(Number);
+  return Date.UTC(y, m - 1, d);
+}
+
 const cap = (s: string) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
 
 export default async function FamilyDetailPage({
@@ -88,7 +94,7 @@ export default async function FamilyDetailPage({
     sinceLastNote = {
       sessions: after.length,
       avgPct: pct,
-      days: Math.max(0, Math.floor((now.getTime() - new Date(`${lastNotedOn}T00:00:00`).getTime()) / 86_400_000)),
+      days: Math.max(0, Math.round((dayStamp(todayKey) - dayStamp(lastNotedOn)) / 86_400_000)),
     };
   }
 
@@ -168,7 +174,7 @@ export default async function FamilyDetailPage({
               { value: sessions.length, label: t("statSessions90") },
               { value: avgPct ?? "—", of: avgPct !== null ? "%" : undefined, label: t("statAvg") },
               { value: sessions.reduce((n, s) => n + s.hints_used, 0), label: t("statHints") },
-              { value: conv.sessions, label: tt("statConversations") },
+              { value: conv.sessions, label: tt("statConversations", { n: conv.sessions }) },
             ]}
           />
 
@@ -255,7 +261,7 @@ export default async function FamilyDetailPage({
                   {visible.map((s) => {
                     const ex = exercises.get(s.exercise_id);
                     const detail = conversationOf(s);
-                    const facts = ex ? contentFacts(ex.content) : null;
+                    const facts = ex ? contentFacts(ex.content, ex.is_builtin) : null;
                     const isConv = detail !== null || facts?.kind === "conversation";
                     const expandable = hasSessionDetail(s.detail) || !!s.parent_note;
                     const minutes = s.duration_seconds && s.duration_seconds > 0 ? Math.max(1, Math.round(s.duration_seconds / 60)) : null;
@@ -282,12 +288,17 @@ export default async function FamilyDetailPage({
                           {detail ? (
                             <TierBar counts={detail.counts} size="sm" />
                           ) : scoredRow ? (
-                            <>
+                            <span>
                               <span className="ds-num">
                                 {s.score_correct} / {s.score_total}
                               </span>
-                              {s.hints_used > 0 && <span className="tp-soft"> · {tt("hints", { n: s.hints_used })}</span>}
-                            </>
+                              {s.hints_used > 0 && (
+                                <span className="tp-soft">
+                                  {" · "}
+                                  {tt("hints", { n: s.hints_used })}
+                                </span>
+                              )}
+                            </span>
                           ) : (
                             <span className="tp-soft">{te("exercise.done")}</span>
                           )}
@@ -355,7 +366,7 @@ export default async function FamilyDetailPage({
                 </li>
                 {plan.plan_items.map((item) => {
                   const entry = weekByItem.get(item.id);
-                  const itemIsConv = contentFacts(item.exercises.content).kind === "conversation";
+                  const itemIsConv = contentFacts(item.exercises.content, item.exercises.is_builtin).kind === "conversation";
                   return (
                     <li key={item.id} className="tp-plan__row">
                       <span className="tp-plan__text">

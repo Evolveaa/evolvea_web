@@ -165,7 +165,7 @@ export default function SortingTask({
               setHintOpen((v) => !v);
             }}
           >
-            💡 {t("hint")}
+            {t("hint")}
           </button>
         </div>
       )}

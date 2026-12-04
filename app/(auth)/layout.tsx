@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import AuthLanguage from "@/components/auth/AuthLanguage";
 import { Icon, dsViewport, type IconName } from "@/components/ds";
 import DsRoot from "@/components/ds/DsRoot";
+import { getConversationRows } from "@/lib/data/conversation";
 
 export const viewport = dsViewport;
 
@@ -25,6 +26,7 @@ export default async function AuthLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const t = await getTranslations("evAuth");
   const te = await getTranslations("ev");
+  const conversationsAvailable = (await getConversationRows()).size > 0;
 
   return (
     <DsRoot>
@@ -43,7 +45,7 @@ export default async function AuthLayout({
               {POINTS.map(({ key, icon }) => (
                 <li key={key}>
                   <Icon name={icon} size={24} />
-                  <span>{t(`panel.${key}`)}</span>
+                  <span>{t(key === "point2" && !conversationsAvailable ? "panel.point2NoConversations" : `panel.${key}`)}</span>
                 </li>
               ))}
             </ul>

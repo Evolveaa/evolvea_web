@@ -59,7 +59,7 @@ export default function CheckoutForm({
             inputMode="numeric"
             autoComplete="off"
             readOnly
-            defaultValue="4242 4242 4242 4242"
+            placeholder="4242 4242 4242 4242"
             aria-describedby="pay-test-note"
             className="pay-input"
           />
@@ -68,7 +68,7 @@ export default function CheckoutForm({
             id="cc-exp"
             autoComplete="off"
             readOnly
-            defaultValue="12 / 29"
+            placeholder={t("cardExpiryPlaceholder")}
             aria-describedby="pay-test-note"
             className="pay-input"
             fieldClassName="pay-half"
@@ -76,7 +76,7 @@ export default function CheckoutForm({
         </div>
         {state?.error && <FieldError className="pay-error">{t("payError")}</FieldError>}
       </div>
-      <BottomDock>
+      <BottomDock inlineOnDesktop className="pay-dock">
         <Button type="submit" busy={pending}>
           {pending ? t("paying") : t("pay")}
         </Button>

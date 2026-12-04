@@ -161,7 +161,7 @@ export default function StorySequenceTask({
               setHintOpen((v) => !v);
             }}
           >
-            💡 {t("hint")}
+            {t("hint")}
           </button>
         </div>
       )}

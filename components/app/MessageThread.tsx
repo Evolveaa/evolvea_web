@@ -108,7 +108,11 @@ export default function MessageThread({
       const title = isObj(m.meta) && typeof m.meta.plan_title === "string" ? m.meta.plan_title : "";
       return { icon: "calendar" as const, text: t("planAssigned", { title }), link: planHref };
     }
-    if (event === "welcome") return { icon: "users" as const, text: t("welcome"), link: undefined };
+    if (event === "welcome") {
+      // parent: "Rodina je prepojená s logopédom · 18. 11." (mockup d)
+      const date = format.dateTime(new Date(m.created_at), { day: "numeric", month: "numeric" });
+      return { icon: "users" as const, text: viewer === "parent" ? `${t("welcome")} · ${date}` : t("welcome"), link: undefined };
+    }
     return { icon: "info" as const, text: t("systemGeneric"), link: undefined };
   };
 
@@ -185,7 +189,7 @@ export default function MessageThread({
                   <p className="thread__time">
                     {mine
                       ? `${stamp(m.created_at)}${m.read_at ? ` · ${t("read")}` : ""}`
-                      : `${otherName ? `${otherName} · ` : ""}${stamp(m.created_at)}`}
+                      : `${viewer === "therapist" && otherName ? `${otherName} · ` : ""}${stamp(m.created_at)}`}
                   </p>
                 )}
               </div>

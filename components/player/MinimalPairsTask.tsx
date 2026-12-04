@@ -246,7 +246,7 @@ export default function MinimalPairsTask({
               setHintOpen((v) => !v);
             }}
           >
-            💡 {t("hint")}
+            {t("hint")}
           </button>
         </div>
       )}

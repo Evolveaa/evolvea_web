@@ -960,17 +960,18 @@ section win.
 
 ### Open (needs the owner or the lead)
 
-- **Gate G1 is not passed.** `supabase/seed/conversation.sql` (20 `cv-*` rows) is
-  not applied. Until it is, the web leaves conversations out: no "Rozhovory"
-  section on Cvičenia, no "N z 20" stat in Pokrok, no library group; the detail,
-  play and plan-item routes of a cv exercise return 404. Only the therapist
-  preview by slug (`/therapist/preview/cv-06`) works without the rows.
-- **No package could reach the shared Supabase project** (`*.supabase.co` did not
-  resolve from the build sandbox). Every screen and flow was verified against a
-  local in-memory stand-in for the auth and REST endpoints instead. Still to run
-  against the real project after seeding, with `+test` only:
-  `E2E_SAVE=1 node scripts/e2e-smoke.mjs`, the P3 live save (§6.2 P3), the two
+- **Live saves are not tested yet.** At the final QA (2026-12-04) the shared Supabase
+  project was reachable and the 20 `cv-*` rows were present: Cvičenia shows the
+  "Rozhovory" section, the detail and play routes open, the library has the group.
+  Every flow was run up to the save with the real project. Still to run with `+test`
+  only: `E2E_SAVE=1 node scripts/e2e-smoke.mjs`, the P3 live save (§6.2 P3), the two
   legacy live saves (P4), and the assign-cv-03 flow (P6, restore the plan after).
+  Without the rows the web leaves conversations out (no section, stat or library
+  group; the cv routes return 404; only `/therapist/preview/cv-06` works).
+- **The demo data is older than 90 days** (June 2026), so Pokrok, the therapist
+  dashboard, the child detail and the report show their empty states for every demo
+  family. The filled states (history rows, tier bars, session sheets, sparklines)
+  were last checked against the local stand-in, not against real rows.
 - `intl-messageformat` (used by `tests/ds.test.ts`) is a transitive dependency of
   next-intl and is not listed in `package.json` (frozen).
 
@@ -996,6 +997,15 @@ section win.
 - `saveExerciseAction` rejects `content.type = "conversation"` (built-in only).
 - The legacy player sends the parent to `/app/checkout` when the save is refused
   for missing access (`completeSessionAction` → `error: "access"`).
+- Therapist portal (fix group): the library and plan-builder **area filter stays a
+  native select pill** ("Oblasť: Všetky"), not the mockup's row of pills; it keeps
+  the 20 areas reachable on phones with the platform picker. Pills size to the
+  chosen option (`field-sizing: content`, Chrome/Edge; other browsers keep the
+  longest-option width). The plan builder shows the Knižnica / Plán tabs up to
+  899 px and the two panes from 900 px. The plan title is "Plán: {name}" (no
+  genitive form is available). Conversation rows are recognised only when
+  `is_builtin` (`contentFacts(content, isBuiltin)`), and `duplicateExerciseAction`
+  refuses conversation content.
 - Package deviations are listed in each package's merge note; the notable ones:
   goals in Pokrok show status words instead of numbers (DESIGN-WEB §9), the
   legacy player's top-bar link is "Sprievodca", the conversation player keeps the

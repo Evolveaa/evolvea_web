@@ -100,7 +100,8 @@
     "conversationOf": "{shown} of {total}",
     "conversationCount": "{n, plural, one {# exercise} other {# exercises}}",
     "showFewer": "Show fewer",
-    "showAllConversations": "Show all {n}"
+    "showAllConversations": "Show all {n}",
+    "ageLabelled": "ages {min}–{max}"
   },
   "builder": {
     "templateSaved": "The template is saved.",
@@ -117,7 +118,9 @@
     "perWeekShort": "× a week",
     "noSupport": "Conversation · support is not set",
     "load": "{count, plural, one {# exercise} other {# exercises}} a week in total, about {minutes} minutes. We recommend 5 to 10.",
-    "loadNone": "Add exercises from the library. We recommend 5 to 10 exercises a week."
+    "loadNone": "Add exercises from the library. We recommend 5 to 10 exercises a week.",
+    "title": "Plan for {name}",
+    "emptyBody": "Add exercises from the library on the left."
   },
   "invites": {
     "copied": "Copied"
@@ -130,7 +133,7 @@
   "detail": {
     "subTrial": "Trial, {n, plural, =0 {ends today} one {# day left} other {# days left}}",
     "parentLine": "parent {name}",
-    "statConversations": "conversations",
+    "statConversations": "{n, plural, one {conversation} other {conversations}}",
     "report": "Progress report",
     "last90": "last 90 days",
     "colDomain": "Area",
@@ -158,6 +161,7 @@
     "thDate": "Date",
     "thExercise": "Exercise",
     "thAnswers": "Answers",
-    "needsTitle": "Questions where the child needed support"
+    "needsTitle": "Questions where the child needed support",
+    "statSessions": "{n, plural, one {exercise completed} other {exercises completed}}"
   }
 }

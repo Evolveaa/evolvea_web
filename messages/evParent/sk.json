@@ -98,7 +98,9 @@
     "empty": {
       "title": "Logopéd zatiaľ nepripravil plán",
       "body": "Keď ho pripraví, nájdete ho tu. Dovtedy môžete robiť rozhovory alebo napísať logopédovi.",
-      "action": "Späť na cvičenia"
+      "action": "Späť na cvičenia",
+      "bodyNoConversations": "Keď ho pripraví, nájdete ho tu. Dovtedy mu môžete napísať.",
+      "bodyBare": "Keď ho pripraví, nájdete ho tu."
     }
   },
   "progress": {
@@ -225,6 +227,8 @@
     "successBody": "Ďakujeme. Môžete cvičiť bez obmedzení.",
     "activeTitle": "Predplatné už beží",
     "activeBody": "Máte plný prístup ku všetkým cvičeniam.",
-    "toExercises": "Späť na cvičenia"
+    "toExercises": "Späť na cvičenia",
+    "benefit2Alt": "Cvičenia od logopéda na každý deň",
+    "cardExpiryPlaceholder": "MM / RR"
   }
 }

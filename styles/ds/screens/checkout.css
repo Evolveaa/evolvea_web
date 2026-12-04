@@ -44,10 +44,21 @@
   }
   .pay-plan__benefits .icon {
     margin-top: 1.5px;
-    color: var(--soft);
+    color: var(--text);
   }
   .pay-test {
     margin-top: 12px;
+  }
+  /* info icon: 18px in the text colour (mockup k), not the 24px accent default */
+  .pay-test.note--icon {
+    grid-template-columns: 18px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+  .pay-test .note__icon {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    color: var(--text);
   }
   .pay-fields {
     display: grid;
@@ -76,7 +87,31 @@
     margin: auto;
     padding: 48px 0;
   }
+  /* from tablet the dock is not pinned: it sits right under the fields, in the content column */
+  @media (min-width: 768px) {
+    .pay .pay-dock {
+      position: static;
+      width: 100%;
+      max-width: calc(var(--col-tablet) + 64px);
+      margin: 0 auto;
+      padding: 4px 32px 48px;
+      background: none;
+    }
+    .pay .pay-dock::before {
+      display: none;
+    }
+    .pay .pay-dock .dock__inner {
+      max-width: 320px;
+      margin-inline: 0;
+    }
+    .pay .pay__main {
+      padding-bottom: 16px;
+    }
+  }
   @media (min-width: 1100px) {
+    .pay .pay-dock {
+      max-width: calc(var(--col-desktop) + 64px);
+    }
     .pay__main {
       padding-top: 16px;
     }

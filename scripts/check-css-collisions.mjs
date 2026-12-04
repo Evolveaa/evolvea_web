@@ -4,6 +4,8 @@
  * defined by the legacy stylesheets (app/globals.css, styles/app.css,
  * styles/report.css). The DS is scoped under `.ev` with `:where()`, so a shared
  * class name would let legacy rules style DS markup (and the other way round).
+ * Exempt: styles/ds/legacy-bridge.css (it restyles the legacy task classes on
+ * purpose) and the short INTENDED list below.
  *
  * usage: node scripts/check-css-collisions.mjs [--list]
  */
@@ -73,13 +75,19 @@ try {
   process.exit(0);
 }
 
+// deliberate overrides of a legacy class from a DS screen file (two-class selectors there)
+const INTENDED = new Set(["report-stats"]);
+
 const hits = [];
 let total = 0;
 const all = new Set();
 for (const f of dsFiles) {
   const set = selectorClasses(readFileSync(f, "utf8"));
+  // the bridge exists to restyle the legacy task classes inside the DS player: sharing names is its job
+  const bridge = relative(ROOT, f) === "styles/ds/legacy-bridge.css";
   for (const c of set) {
     all.add(c);
+    if (bridge || INTENDED.has(c)) continue;
     if (legacy.has(c)) hits.push(`  .${c}  (${relative(ROOT, f)} ↔ ${legacy.get(c).join(", ")})`);
   }
 }

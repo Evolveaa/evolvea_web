@@ -9,9 +9,9 @@
     "invalid": "Die Übung lässt sich gerade nicht speichern. Die Antworten bleiben auf diesem Gerät, versuchen Sie es später noch einmal."
   },
   "note": {
-    "title": "Notiz für die Logopädin (optional)",
-    "label": "Notiz für die Logopädin",
-    "hint": "Zum Beispiel, was Ihr Kind interessiert hat oder was ihm schwerfiel. Die Logopädin sieht die Notiz bei dieser Übung."
+    "title": "Notiz für den Logopäden (optional)",
+    "label": "Notiz für den Logopäden",
+    "hint": "Zum Beispiel, was Ihr Kind interessiert hat oder was ihm schwerfiel. Der Logopäde sieht die Notiz bei dieser Übung."
   },
   "preview": {
     "note": "Vorschau: So sehen Eltern die Übung. Antworten werden nicht gespeichert.",
@@ -21,7 +21,7 @@
   },
   "broken": {
     "title": "Die Übung lässt sich nicht öffnen",
-    "lead": "Der Inhalt der Übung konnte nicht geladen werden. Bitte informieren Sie Ihre Logopädin.",
+    "lead": "Der Inhalt der Übung konnte nicht geladen werden. Bitte informieren Sie Ihren Logopäden.",
     "back": "Zurück zu den Übungen",
     "closePreview": "Vorschau schließen"
   }

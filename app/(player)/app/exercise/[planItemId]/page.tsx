@@ -66,7 +66,9 @@ export default async function ExercisePage({
   if (!content) return <PlayerUnavailable href="/app" />;
 
   // Parent–child conversation assigned by the therapist: the conversation player.
+  // (only the built-in: a therapist's copy of it must not reach the conversation player)
   if (content.type === "conversation") {
+    if (!exercise.is_builtin) return <PlayerUnavailable href="/app" />;
     const [locale, rows, sp] = await Promise.all([getLocale(), getConversationRows(), searchParams]);
     const lang = contentLangFor(locale);
     const [bundle, titles] = await Promise.all([loadConversation(content.slug, lang), conversationTitles(lang)]);

@@ -32,7 +32,7 @@ export default async function PlanBuilderPage({ params }: { params: Promise<{ ch
       age_max: e.age_max,
       summary: e.summary,
       is_builtin: e.is_builtin,
-      ...contentFacts(e.content),
+      ...contentFacts(e.content, e.is_builtin),
     }));
 
   const templates = templateRows.map((row) => ({

@@ -12,6 +12,7 @@ import { DOMAINS, type ExerciseDomain } from "@/lib/exercises/types";
 import { focusOf } from "@/lib/exercises/categories";
 import { publishPlanAction, type PlanItemInput } from "@/lib/therapist/actions";
 import { fitsAge, weeklyLoad } from "@/lib/therapist/conversation";
+import { byConversationNumber } from "@/lib/therapist/library";
 
 /** Trimmed exercise row — the builder never needs the content payload. */
 export interface LibraryItem {
@@ -27,6 +28,8 @@ export interface LibraryItem {
   /** conversation exercises have no support level (the player does not vary by it) */
   kind: "conversation" | "exercise";
   area: Area | null;
+  /** "cv-06" for conversation exercises (sort key); optional so older callers still type-check */
+  slug?: string | null;
   /** questions (conversation) or tasks (other types); 0 = unknown */
   count: number;
 }
@@ -89,7 +92,7 @@ export default function PlanBuilder({
     );
   }, [library, focus, age, search]);
 
-  const conversation = filtered.filter((e) => e.kind === "conversation");
+  const conversation = useMemo(() => filtered.filter((e) => e.kind === "conversation").sort(byConversationNumber), [filtered]);
   const inPlan = (id: string) => items.some((i) => i.exerciseId === id);
 
   function toggle(id: string) {
@@ -175,7 +178,7 @@ export default function PlanBuilder({
     <div className="tp-builder" data-pane={pane}>
       <PageHeader
         back={{ href: `/therapist/families/${childId}`, label: childName }}
-        title={t("pageTitle", { name: childName })}
+        title={tt("title", { name: childName })}
         lede={t("pageLead")}
         actions={
           <TemplatesMenu
@@ -278,7 +281,7 @@ export default function PlanBuilder({
 
           {items.length === 0 ? (
             <div className="group tp-plan-empty">
-              <EmptyState icon="calendar" title={tt("emptyTitle")} body={t("emptyPlan")} />
+              <EmptyState icon="calendar" title={tt("emptyTitle")} body={tt("emptyBody")} />
             </div>
           ) : (
             <ul className="group group--dividers tp-plan-items" aria-label={tt("planPane")}>

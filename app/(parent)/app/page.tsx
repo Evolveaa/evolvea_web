@@ -4,7 +4,6 @@ import { Avatar, EmptyState, Group, Note, Row, SectionHeader, SettingsRow } from
 import { AgeFilter } from "@/components/parent/AgeFilter";
 import { ChildSheet } from "@/components/parent/ChildSheet";
 import { ConversationAreas, type AreaGroup } from "@/components/parent/ConversationAreas";
-import { MetaParts } from "@/components/parent/MetaParts";
 import { RecommendedCard, type CardData, type DraftTitle } from "@/components/parent/RecommendedCard";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
 import { SubscriptionNote } from "@/components/parent/SubscriptionNote";
@@ -62,10 +61,14 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const week = buildWeekOverview(plan, sessions, now);
   const dose = doseEntries(week);
   const doneToday = dose.filter((e) => e.doneToday).length;
+  /* the card, the header count and the list all read this one ordered array */
+  const nextEntry = dose.find((e) => !e.doneToday);
   const weekDone = week.targetTotal > 0 && week.doneTotal >= week.targetTotal;
   const contentLang = catalog.list[0]?.lang;
   const langAttr = contentLang && contentLang !== catalog.locale ? contentLang : undefined;
   const sep = t("common.separator");
+  /* a "·" never starts or ends a wrapped line: it is glued to both neighbours */
+  const joinMeta = (parts: string[]) => parts.join(`\u00a0${sep.trim()}\u00a0`);
   const therapistName = child.therapist_id ? therapists.get(child.therapist_id) : undefined;
   const checkoutHref = "/app/checkout?from=home";
 
@@ -133,14 +136,14 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       action: tp("home.card.locked.action"),
       href: checkoutHref,
     };
-  } else if (week.today[0]) {
-    const next = week.today[0];
+  } else if (nextEntry) {
+    const next = nextEntry;
     const conv = conversationRef(next.item.exercises);
     card = {
       kind: "start",
       overline: tp("home.card.fromPlan"),
       title: entryTitle(next),
-      meta: [entryMeta(next, true)],
+      meta: [joinMeta(entryMeta(next, true))],
       action: tp("home.card.start"),
       href: `/app/exercise/${next.item.id}`,
       detailHref: conv ? `/app/conversation/${conv.slug}` : undefined,
@@ -154,7 +157,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         kind: "start",
         overline: firstRun ? t("home.recommended.first") : t("home.recommended.label"),
         title: rec.title,
-        meta: [conversationMeta(rec), ...(materials ? [t("home.recommended.materials", { materials })] : [])],
+        meta: [joinMeta(conversationMeta(rec)), ...(materials ? [t("home.recommended.materials", { materials })] : [])],
         action: t("home.recommended.action"),
         href: `/app/play/${rec.slug}`,
         detailHref: `/app/conversation/${rec.slug}`,
@@ -181,6 +184,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const greeting = t(`home.greeting.${greetingFor(now)}`);
   const weekCount = tp("home.dose.weekCount", { n: week.doneTotal, total: week.targetTotal });
   const showDose = !!plan && week.all.length > 0;
+  /* production state today: no plan and no conversation rows yet -> nothing to show, say so */
+  const nothingYet = !card && !showDose && catalog.list.length === 0;
 
   return (
     <div className="home">
@@ -225,6 +230,24 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         )}
       </div>
 
+      {nothingYet && (
+        <EmptyState
+          className="home-empty"
+          icon="book-open"
+          title={tp("plan.empty.title")}
+          body={therapistName ? tp("plan.empty.bodyNoConversations") : tp("plan.empty.bodyBare")}
+          action={therapistName ? { label: tp("profile.writeMessage"), href: "/app/messages" } : undefined}
+        />
+      )}
+      {nothingYet && therapistName && (
+        <section className="home-empty-therapist" aria-labelledby="home-empty-therapist">
+          <SectionHeader id="home-empty-therapist" title={tp("home.therapist.title")} />
+          <Group list labelledBy="home-empty-therapist">
+            <Row avatar={<Avatar name={therapistName} />} title={therapistName} meta={tp("home.therapist.meta")} trailing="none" />
+          </Group>
+        </section>
+      )}
+
       <RecommendedCard card={card} childId={child.id} drafts={drafts} locked={locked} />
 
       {showDose && (
@@ -250,7 +273,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                       key={e.item.id}
                       href={entryHref(e)}
                       title={<span lang={conv ? langAttr : undefined}>{entryTitle(e)}</span>}
-                      meta={<MetaParts parts={entryMeta(e, false)} sep={sep} />}
+                      meta={joinMeta(entryMeta(e, false))}
                       wrap
                       trailing={e.doneToday ? "check" : "chevron"}
                       trailingLabel={e.doneToday ? t("exercise.done") : undefined}

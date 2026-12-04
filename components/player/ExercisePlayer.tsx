@@ -348,7 +348,7 @@ export default function ExercisePlayer({
     const level = Math.min(3, Math.max(1, exercise.difficulty));
     return frame(
       <>
-        <p className="t-over lp-over">{mode === "preview" ? t("intro.overPreview") : t("intro.over")}</p>
+        <p className="t-over lp-over t-accent">{mode === "preview" ? t("intro.overPreview") : t("intro.over")}</p>
         <h1 ref={headingRef} tabIndex={-1} className="t-large lp-title">
           {exercise.title}
         </h1>

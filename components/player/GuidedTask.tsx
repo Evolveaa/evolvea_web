@@ -2,8 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { Note } from "@/components/ds";
 import type { GuidedStepsContent } from "@/lib/exercises/types";
 import type { TaskProps } from "./shared";
+
+/** Mood emoji in authored chip labels are shown as plain text chips (DS: no emoji). */
+const EMOJI_RE = /\s*[\p{Extended_Pictographic}\u{FE0F}\u{200D}]+/gu;
+const chipLabel = (choice: string) => choice.replace(EMOJI_RE, "").trim() || choice;
 
 interface StepAnswer {
   choices: string[];
@@ -92,7 +97,7 @@ export default function GuidedTask({ content, onProgress, onFinish }: TaskProps<
                 aria-pressed={answer.choices.includes(choice)}
                 onClick={() => toggleChoice(choice)}
               >
-                {choice}
+                {chipLabel(choice)}
               </button>
             ))}
           </div>
@@ -120,9 +125,9 @@ export default function GuidedTask({ content, onProgress, onFinish }: TaskProps<
         )}
 
         {step.tip && (
-          <p className="gd-tip">
-            <b>{t("guided.tipLabel")}:</b> {step.tip}
-          </p>
+          <Note className="gd-tip" title={t("guided.tipLabel")}>
+            {step.tip}
+          </Note>
         )}
       </div>
 

@@ -7,6 +7,7 @@ import { BackLink } from "@/components/parent/BackLink";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
 import { accessState, trialDaysLeft } from "@/lib/billing";
 import { getActiveChild, getSubscription } from "@/lib/data/parent";
+import { getConversationRows } from "@/lib/data/conversation";
 import { monthlyPrice } from "@/lib/parent/data";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,12 +26,15 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
   const { child } = await getActiveChild();
   if (!child) return <RedeemScreen />;
 
-  const [sp, tp, sub, price] = await Promise.all([
+  const [sp, tp, sub, price, conversationRows] = await Promise.all([
     searchParams,
     getTranslations("evParent"),
     getSubscription(child.id),
     monthlyPrice(),
+    getConversationRows(),
   ]);
+  /* the "20 rozhovorov" benefit is promised only once the conversation rows exist */
+  const conversationsAvailable = conversationRows.size > 0;
   const state = accessState(sub);
   const back = sp.from === "home" ? { href: "/app", label: tp("back.exercises") } : { href: "/app/profile", label: tp("back.profile") };
 
@@ -56,7 +60,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
           {BENEFITS.map((k) => (
             <li key={k}>
               <Icon name="tick" size={18} />
-              <span>{tp(`checkout.${k}`)}</span>
+              <span>{tp(k === "benefit2" && !conversationsAvailable ? "checkout.benefit2Alt" : `checkout.${k}`)}</span>
             </li>
           ))}
         </ul>

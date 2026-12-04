@@ -239,7 +239,7 @@ export default async function ReportPage({
           <div className="report-stats">
             <div className="report-stat">
               <b>{sessions.length}</b>
-              <span>{t("statSessions")}</span>
+              <span>{tr("statSessions", { n: sessions.length })}</span>
             </div>
             <div className="report-stat">
               <b>{totalMinutes}</b>

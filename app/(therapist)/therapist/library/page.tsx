@@ -29,7 +29,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     is_builtin: e.is_builtin,
     is_active: e.is_active,
     mine: e.created_by === session.profile.id,
-    ...contentFacts(e.content),
+    ...contentFacts(e.content, e.is_builtin),
   }));
   const conversations = rows.filter((r) => r.kind === "conversation").length;
   const builtIn = rows.filter((r) => r.is_builtin && r.kind !== "conversation").length;

@@ -100,7 +100,8 @@
     "conversationOf": "{shown} z {total}",
     "conversationCount": "{n, plural, one {# cvičenie} few {# cvičenia} other {# cvičení}}",
     "showFewer": "Zobraziť menej",
-    "showAllConversations": "Zobraziť všetkých {n}"
+    "showAllConversations": "Zobraziť všetkých {n}",
+    "ageLabelled": "vek {min}–{max} rokov"
   },
   "builder": {
     "templateSaved": "Šablóna je uložená.",
@@ -117,7 +118,9 @@
     "perWeekShort": "× týž.",
     "noSupport": "Rozhovor · opora sa nenastavuje",
     "load": "Týždenne spolu {count, plural, one {# cvičenie} few {# cvičenia} other {# cvičení}}, asi {minutes} minút. Odporúčame 5 až 10.",
-    "loadNone": "Pridajte cvičenia z knižnice. Odporúčame 5 až 10 cvičení týždenne."
+    "loadNone": "Pridajte cvičenia z knižnice. Odporúčame 5 až 10 cvičení týždenne.",
+    "title": "Plán: {name}",
+    "emptyBody": "Pridajte cvičenia z knižnice vľavo."
   },
   "invites": {
     "copied": "Skopírované"
@@ -130,7 +133,7 @@
   "detail": {
     "subTrial": "Skúšobné, {n, plural, =0 {končí dnes} one {ešte # deň} few {ešte # dni} other {ešte # dní}}",
     "parentLine": "rodič {name}",
-    "statConversations": "rozhovory",
+    "statConversations": "{n, plural, one {rozhovor} few {rozhovory} other {rozhovorov}}",
     "report": "Správa o priebehu",
     "last90": "posledných 90 dní",
     "colDomain": "Oblasť",
@@ -158,6 +161,7 @@
     "thDate": "Dátum",
     "thExercise": "Cvičenie",
     "thAnswers": "Odpovede",
-    "needsTitle": "Otázky, pri ktorých dieťa potrebovalo oporu"
+    "needsTitle": "Otázky, pri ktorých dieťa potrebovalo oporu",
+    "statSessions": "{n, plural, one {dokončené cvičenie} few {dokončené cvičenia} other {dokončených cvičení}}"
   }
 }

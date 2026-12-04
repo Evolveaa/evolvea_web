@@ -229,7 +229,7 @@ export default function SoundBoxesTask({
               setHintOpen((v) => !v);
             }}
           >
-            💡 {t("hint")}
+            {t("hint")}
           </button>
         </div>
       )}

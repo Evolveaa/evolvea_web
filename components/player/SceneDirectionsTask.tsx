@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { SceneAnchor, SceneDirectionsContent } from "@/lib/exercises/types";
+import { Icon } from "@/components/ds";
 import Glyph from "./Glyph";
 import { useFeedbackLines, type TaskProps } from "./shared";
 
@@ -166,7 +167,10 @@ export default function SceneDirectionsTask({
 
       {/* parent strip — the instruction is read aloud, not shown as child content */}
       <div className="scd-parent">
-        <span className="scd-parent-kicker">🗣️ {t("sceneDirections.parentReads")}</span>
+        <span className="scd-parent-kicker">
+          <Icon name="speech" size={16} />
+          {t("sceneDirections.parentReads")}
+        </span>
         <p className="scd-parent-text">{round.instruction}</p>
       </div>
 
@@ -284,7 +288,7 @@ export default function SceneDirectionsTask({
               setHintOpen((v) => !v);
             }}
           >
-            💡 {t("hint")}
+            {t("hint")}
           </button>
         </div>
       )}

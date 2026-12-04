@@ -246,7 +246,7 @@ export default function SentenceBuilderTask({
               setHintOpen((v) => !v);
             }}
           >
-            💡 {t("hint")}
+            {t("hint")}
           </button>
         </div>
       )}

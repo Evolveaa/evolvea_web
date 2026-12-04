@@ -163,6 +163,17 @@
       width: 100%;
     }
   }
+  /* phones and tablets: the shell gives no top inset (parent screens bring their own) */
+  @media screen and (max-width: 767px) {
+    .shell-content.shell-content--wide {
+      padding-top: calc(var(--safe-top) + 28px);
+    }
+  }
+  @media screen and (min-width: 768px) and (max-width: 1099px) {
+    .shell-content.shell-content--wide {
+      padding-top: 28px;
+    }
+  }
 
   /* -------------------------------------------------------------- data table (§2.15) */
   .tp-table__table {
@@ -283,8 +294,37 @@
       background: var(--hover);
     }
   }
+  /* labelled units for the collapsed library rows are drawn only when collapsed */
+  .tp-narrow-only {
+    display: none;
+  }
+  /* wide table: the actions cell hugs the right edge */
+  .tp-table__row td[data-narrow="actions"] {
+    text-align: right;
+  }
+  .tp-table__row td[data-narrow="actions"] .tp-actions {
+    justify-content: flex-end;
+  }
+  /* a long title truncates; its tags stay visible */
+  .tp-title-row {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .tp-title-row__text {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tp-title-row .tp-tag {
+    flex: 0 0 auto;
+  }
   @media (max-width: 899px) {
-    /* identity rows: primary cell, then the other cells joined with " · " */
+    /* identity rows: name, an optional reason line, the meta cells as one
+       inline run joined with " · " (a separator after every cell but the
+       last), then an optional actions line */
     .tp-table__head {
       position: absolute !important;
       width: 1px;
@@ -296,26 +336,50 @@
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
+      column-gap: 0;
       min-height: 64px;
       padding: 10px 44px 10px 16px;
     }
+    .tp-table__row td {
+      padding: 0;
+    }
     .tp-table__row td[data-narrow="primary"] {
       flex: 1 0 100%;
+      order: 0;
       margin-bottom: 2px;
     }
     .tp-table__row td[data-narrow="hide"] {
       display: none;
     }
+    .tp-table__row td[data-narrow="reason"] {
+      flex: 1 0 100%;
+      order: 1;
+      margin: 2px 0 4px;
+    }
     .tp-table__row td[data-narrow="meta"] {
       flex: 0 0 auto;
-      min-width: 0;
+      order: 2;
+      max-width: 100%;
       font-size: var(--fs-foot);
       line-height: var(--lh-foot);
       color: var(--soft);
+      text-align: left;
     }
-    .tp-table__row td[data-narrow="meta"]:not([data-first-meta])::before {
+    .tp-table__row td[data-narrow="meta"]:not([data-last-meta])::after {
       content: "·";
-      margin: 0 6px;
+      padding: 0 6px;
+    }
+    .tp-table__row td[data-narrow="actions"] {
+      flex: 1 0 100%;
+      order: 3;
+      margin-top: 10px;
+      text-align: left;
+      /* above the stretched row link, so buttons stay clickable */
+      position: relative;
+      z-index: 1;
+    }
+    .tp-table__row td[data-narrow="actions"] .tp-actions {
+      justify-content: flex-start;
     }
     .tp-table__row td[data-narrow="chev"] {
       position: absolute;
@@ -323,8 +387,14 @@
       right: 12px;
       transform: translateY(-50%);
     }
+    .tp-table__row .tp-wide {
+      display: none;
+    }
+    .tp-table__row .tp-narrow-only {
+      display: inline;
+    }
     .tp-table__row .tp-tags {
-      display: inline-flex;
+      display: flex;
     }
     .tp-table__row .tp-meter {
       display: inline-flex;
@@ -332,6 +402,10 @@
     }
     .tp-table__row .tp-meter__track {
       display: none;
+    }
+    .tp-table__row .tp-meter__n {
+      font-size: inherit;
+      line-height: inherit;
     }
   }
 
@@ -399,6 +473,8 @@
     content: ":";
   }
   .tp-pill__select {
+    /* size to the chosen option, not to the longest one (Chrome/Edge; others keep the intrinsic width) */
+    field-sizing: content;
     min-width: 0;
     max-width: 150px;
     padding: 8px 0;
@@ -709,7 +785,7 @@
     gap: 24px 32px;
     align-items: start;
   }
-  @media (max-width: 767px) {
+  @media (max-width: 899px) {
     .tp-builder__switch {
       display: grid;
       margin-bottom: 16px;
@@ -808,6 +884,25 @@
   }
   .tp-plan-meta .ds-field + .ds-field {
     margin-top: 0;
+  }
+  @media (min-width: 900px) {
+    /* compact 40 px fields (mockup r): search, plan title and note */
+    .tp-pane--library .ds-input,
+    .tp-plan-meta .ds-input {
+      min-height: var(--field-h-sm);
+      padding-block: 0;
+      padding-inline: 12px;
+      border-radius: 12px;
+      font-size: var(--fs-body);
+      line-height: 20px;
+    }
+    .tp-pane--library .ds-input--with-icon {
+      padding-left: 38px;
+    }
+    .tp-plan-meta .ds-input--area {
+      min-height: 72px;
+      padding-block: 9px;
+    }
   }
   .tp-plan-empty {
     background: var(--raised);
@@ -1205,6 +1300,21 @@
     overflow-wrap: anywhere;
   }
 
+  /* report summary: five cards in a row on desktop, 3 + 2 on tablet (two classes beat report.css) */
+  .report-stats.report-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (min-width: 1100px) {
+    .report-stats.report-stats {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 599px) {
+    .report-stats.report-stats {
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+  }
+
   /* skeleton */
   .tp-skel {
     padding-top: 6px;
@@ -1217,6 +1327,9 @@
    dark theme never prints white on white. `.ev.ev` outranks the dark tokens.
    -------------------------------------------------------------------------- */
 @media print {
+  .ev .report-stats.report-stats {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
   body:has([data-report]) {
     background: #fff !important;
   }

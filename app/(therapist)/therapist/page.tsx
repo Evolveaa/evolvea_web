@@ -126,7 +126,7 @@ export default async function TherapistDashboard({ searchParams }: { searchParam
   const cols = (third: { key: string; label: string }) => [
     { key: "child", label: tt("dash.colChild"), width: "minmax(0, 1.1fr)" },
     { key: "parent", label: t("parentLabel"), width: "minmax(0, 1.1fr)", narrow: "meta" as const },
-    { key: third.key, label: third.label, width: "minmax(0, 1.7fr)", narrow: third.key === "reason" ? ("hide" as const) : ("meta" as const) },
+    { key: third.key, label: third.label, width: "minmax(0, 1.7fr)", narrow: third.key === "reason" ? ("reason" as const) : ("meta" as const) },
     { key: "week", label: tt("dash.colWeek"), width: "108px", narrow: "meta" as const },
     { key: "sub", label: tt("dash.colSub"), width: "minmax(0, 1fr)", narrow: "meta" as const },
   ];

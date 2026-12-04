@@ -100,7 +100,8 @@
     "conversationOf": "{shown} von {total}",
     "conversationCount": "{n, plural, one {# Übung} other {# Übungen}}",
     "showFewer": "Weniger anzeigen",
-    "showAllConversations": "Alle {n} anzeigen"
+    "showAllConversations": "Alle {n} anzeigen",
+    "ageLabelled": "Alter {min}–{max}"
   },
   "builder": {
     "templateSaved": "Die Vorlage ist gespeichert.",
@@ -117,7 +118,9 @@
     "perWeekShort": "× pro Woche",
     "noSupport": "Gespräch · Unterstützung wird nicht eingestellt",
     "load": "Pro Woche insgesamt {count, plural, one {# Übung} other {# Übungen}}, etwa {minutes} Minuten. Wir empfehlen 5 bis 10.",
-    "loadNone": "Fügen Sie Übungen aus der Bibliothek hinzu. Wir empfehlen 5 bis 10 Übungen pro Woche."
+    "loadNone": "Fügen Sie Übungen aus der Bibliothek hinzu. Wir empfehlen 5 bis 10 Übungen pro Woche.",
+    "title": "Plan für {name}",
+    "emptyBody": "Fügen Sie links Übungen aus der Bibliothek hinzu."
   },
   "invites": {
     "copied": "Kopiert"
@@ -130,7 +133,7 @@
   "detail": {
     "subTrial": "Testphase, {n, plural, =0 {endet heute} one {noch # Tag} other {noch # Tage}}",
     "parentLine": "Elternteil {name}",
-    "statConversations": "Gespräche",
+    "statConversations": "{n, plural, one {Gespräch} other {Gespräche}}",
     "report": "Verlaufsbericht",
     "last90": "letzte 90 Tage",
     "colDomain": "Bereich",
@@ -158,6 +161,7 @@
     "thDate": "Datum",
     "thExercise": "Übung",
     "thAnswers": "Antworten",
-    "needsTitle": "Fragen, bei denen das Kind Unterstützung brauchte"
+    "needsTitle": "Fragen, bei denen das Kind Unterstützung brauchte",
+    "statSessions": "{n, plural, one {abgeschlossene Übung} other {abgeschlossene Übungen}}"
   }
 }

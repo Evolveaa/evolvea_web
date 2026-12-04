@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button, ConfirmDialog } from "@/components/ds";
-import { MetaParts } from "./MetaParts";
 import { hasDraftProgress, useConversationDraft } from "@/lib/conversation/draft";
 
 /** What the server picked for the card (REDESIGN §1.2 priority 2–4, DESIGN-WEB §3.1). */
@@ -14,8 +13,8 @@ export type CardData =
       kind: "start";
       overline: string;
       title: string;
-      /** meta lines under the title (body --soft); an array = values joined by " · " (wraps between values) */
-      meta: (string | string[])[];
+      /** meta lines under the title (body --soft); join values with a non-breaking " · " so it never starts or ends a line */
+      meta: string[];
       action: string;
       /** the button: player or checkout */
       href: string;
@@ -118,7 +117,7 @@ export function RecommendedCard({
         </h2>
         {card.meta.map((m, i) => (
           <p key={i} className="t-body t-soft home-card__meta">
-            {Array.isArray(m) ? <MetaParts parts={m} sep={t("common.separator")} /> : m}
+            {m}
           </p>
         ))}
       </div>

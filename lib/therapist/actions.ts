@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import {
   modalityForContent,
   parseExerciseContent,
+  tryParseExerciseContent,
   type ExerciseDomain,
 } from "@/lib/exercises/types";
 import type { Json } from "@/lib/database.types";
@@ -233,6 +234,9 @@ export async function duplicateExerciseAction(formData: FormData): Promise<void>
 
   const { data: src } = await supabase.from("exercises").select("*").eq("id", id).maybeSingle();
   if (!src) return;
+  // conversation exercises are built-in only: a copy could be neither edited nor offered properly
+  const rawType = (src.content as { type?: unknown } | null)?.type;
+  if (rawType === "conversation" || tryParseExerciseContent(src.content)?.type === "conversation") return;
 
   const t = await getTranslations("therapist.library");
   const { data: created } = await supabase

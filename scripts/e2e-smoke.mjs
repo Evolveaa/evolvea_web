@@ -245,6 +245,8 @@ let cvSeeded = true;
     const total = Number(m[1]);
     for (let q = 1; q <= total; q++) {
       expect((await stepName(page)) === `Otázka ${q} z ${total}`, `expected question ${q}, got ${await stepName(page)}`);
+      // digits act only while focus is in the tier group (WCAG 2.1.4)
+      await page.locator(".cvp-choices [role=radio], .cvp-switch [role=radio]").first().focus();
       await page.keyboard.press(String(((q - 1) % 3) + 1)); // 1 strong · 2 partial · 3 needs
       await page.waitForTimeout(200);
       if (q === 3) {

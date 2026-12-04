@@ -25,8 +25,12 @@ function flat(obj, prefix = "", out = new Map()) {
 
 // Real ICU arguments only: `{name}` or `{name, plural…}` — not branch bodies
 // like `{Začnite dnes}` where the word is followed by more text.
+// A one-word branch body (`one {rozhovor}`) is not an argument either: it follows a
+// plural/select category, and the categories differ between languages (sk has `few`).
 const placeholders = (s) =>
-  [...new Set([...s.matchAll(/\{(\w+)\s*[,}]/g)].map((m) => m[1]))].sort().join(",");
+  [...new Set([...s.matchAll(/(?<!\b(?:zero|one|two|few|many|other|=\d+)\s*)\{(\w+)\s*[,}]/g)].map((m) => m[1]))]
+    .sort()
+    .join(",");
 
 let failed = false;
 
