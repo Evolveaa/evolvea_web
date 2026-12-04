@@ -9,7 +9,7 @@ import { RedeemScreen } from "@/components/parent/RedeemScreen";
 import { hasAccess } from "@/lib/billing";
 import { contentLangFor, loadConversation, loadConversationCatalog } from "@/lib/conversation/content";
 import { formatKind, isReflection, materialsOf, minutesOf } from "@/lib/conversation/meta";
-import { getConversationProgress } from "@/lib/data/conversation";
+import { getConversationProgress, getConversationRows } from "@/lib/data/conversation";
 import { getActiveChild, getSubscription } from "@/lib/data/parent";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -32,8 +32,9 @@ export default async function ConversationDetailPage({ params }: Params) {
 
   const locale = await getLocale();
   const lang = contentLangFor(locale);
-  const ex = await loadConversation(slug, lang);
-  if (!ex) notFound();
+  const [ex, rows] = await Promise.all([loadConversation(slug, lang), getConversationRows()]);
+  // only exercises with an active DB row can be played (the play route 404s otherwise)
+  if (!ex || !rows.get(ex.slug)?.is_active) notFound();
 
   const [t, tp, format, progress, sub, catalog] = await Promise.all([
     getTranslations("ev"),

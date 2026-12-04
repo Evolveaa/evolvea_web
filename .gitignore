@@ -37,6 +37,7 @@ next-env.d.ts
 *.tsbuildinfo
 .vercel
 /e2e-shots/
+/audit-shots/
 
 # parallel dev servers (NEXT_DIST_DIR)
 /.next-*

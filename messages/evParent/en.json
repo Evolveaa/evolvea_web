@@ -39,8 +39,7 @@
     "conversations": {
       "title": "Conversations",
       "lead": "You can do them any time, also beyond your therapist’s plan.",
-      "agePill": "Age {n}",
-      "empty": "The conversations could not be loaded. Try reloading the page."
+      "agePill": "Age {n}"
     },
     "therapist": {
       "title": "Your therapist",

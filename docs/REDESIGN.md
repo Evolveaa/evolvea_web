@@ -1,7 +1,8 @@
 # Evolvea web — redesign plan (novy-dizajn)
 
-Status: implementation-ready plan for a parallel agent team. Written against
-`novy-dizajn` @ `c2e279c` and `evolvea_app` (Vite SPA) as of 2026-12-04.
+Status: **implemented on `novy-dizajn`** (P1–P8, 2026-12-04). Written as an
+implementation plan against `novy-dizajn` @ `c2e279c` and `evolvea_app` (Vite SPA);
+§8 records what the implementation changed and what is still open.
 
 - **Old platform (this repo):** Next.js 16 App Router, React 19, Supabase + RLS,
   next-intl (sk/en/de, cookie `NEXT_LOCALE`, no URL prefix), 73 built-in exercises
@@ -948,3 +949,63 @@ A package that needs a change in a file it does not own files a short change req
 - `app.css` is imported by `AppShell`, `(player)/layout`, `(auth)/layout` and `StateView`.
 - The collision sets (§4.3) and the lint findings (§3.1) were computed from the current sources.
 - `evolvea_app`: 20 exercises, 135 questions, 6 answers per question, sk/en parity (`build-content.mjs`), pictures for exercises 6, 9, 13, 15, 18, 19, parent-only stimulus for 4, 5, 11.
+
+---
+
+## 8. Implementation status (after P8)
+
+All packages P1–P8 are in the working tree. The plan above stays the reference;
+where the implementation differs, `design/DESIGN-WEB.md` §9 (visuals) and this
+section win.
+
+### Open (needs the owner or the lead)
+
+- **Gate G1 is not passed.** `supabase/seed/conversation.sql` (20 `cv-*` rows) is
+  not applied. Until it is, the web leaves conversations out: no "Rozhovory"
+  section on Cvičenia, no "N z 20" stat in Pokrok, no library group; the detail,
+  play and plan-item routes of a cv exercise return 404. Only the therapist
+  preview by slug (`/therapist/preview/cv-06`) works without the rows.
+- **No package could reach the shared Supabase project** (`*.supabase.co` did not
+  resolve from the build sandbox). Every screen and flow was verified against a
+  local in-memory stand-in for the auth and REST endpoints instead. Still to run
+  against the real project after seeding, with `+test` only:
+  `E2E_SAVE=1 node scripts/e2e-smoke.mjs`, the P3 live save (§6.2 P3), the two
+  legacy live saves (P4), and the assign-cv-03 flow (P6, restore the plan after).
+- `intl-messageformat` (used by `tests/ds.test.ts`) is a transitive dependency of
+  next-intl and is not listed in `package.json` (frozen).
+
+### Changes against the plan
+
+- **Fonts** are self-hosted variable files via `next/font/local` (`styles/ds/fonts/`),
+  not a second `next/font/google` instance: two Google instances share the family
+  names "Inter"/"Fraunces" and the browser picked the static faces (no `opsz`, no 650).
+- **`styles/app.css`** was pruned by a class-usage scan from 5 677 to ~1 700 lines;
+  it now holds only the 13 task components' styles and is imported by
+  `ExercisePlayer` itself (no layout imports it). Rules that could match landing
+  markup (`.btn…`) are scoped with `:where(.ev)`, so a client navigation from the
+  app back to `/` no longer restyles the landing (the old `.info-card` leak is gone).
+- **Base `messages/{sk,en,de}.json`** were pruned of unused keys (909 → 653 leaves;
+  the old `auth`, `billing`, `messagesUi`, `metodika` and most `parent` keys).
+  Still used: `common`, `domains`, `player` (task components + legacy player),
+  `therapist.*`, `parent.redeem.errors`, the landing namespaces.
+- **Deleted:** `components/icons.tsx`, `components/app/{AppShell,AppSidebar,AppTabs,
+  SignOutButton,Skeleton}.tsx` and the 8 parent-only legacy components (P5),
+  the `/ds-gallery` route. `TherapistSkeleton` lives in `components/therapist/`.
+- Conversation answers in the parent's Pokrok sheet say "vybrali ste príklad"
+  (`SessionDetail viewer="parent"`); the therapist keeps "rodič vybral príklad".
+- `saveExerciseAction` rejects `content.type = "conversation"` (built-in only).
+- The legacy player sends the parent to `/app/checkout` when the save is refused
+  for missing access (`completeSessionAction` → `error: "access"`).
+- Package deviations are listed in each package's merge note; the notable ones:
+  goals in Pokrok show status words instead of numbers (DESIGN-WEB §9), the
+  legacy player's top-bar link is "Sprievodca", the conversation player keeps the
+  app's thumbnail strip, `/app/play/cv-05` offers the short-reflection follow-up.
+
+### Verification scripts
+
+`scripts/e2e-smoke.mjs` (read-only unless `E2E_SAVE=1`; reports unseeded
+conversation rows as SKIPPED), `scripts/visual-audit.mjs` (390/768/1280, light and
+dark, console/hydration/overflow/missing-message checks) and
+`scripts/overflow-sweep.mjs` (320/390). Defaults: `BASE_URL=http://localhost:3100`,
+the README demo accounts.
+

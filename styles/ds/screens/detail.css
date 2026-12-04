@@ -30,11 +30,6 @@
   .detail-over {
     margin-bottom: 10px;
   }
-  /* long one-word formats (de "Bildergeschichte") must not overflow their fact cell */
-  .detail .fact-strip__value {
-    hyphens: auto;
-    overflow-wrap: break-word;
-  }
   .detail-materials {
     display: grid;
     grid-template-columns: 96px minmax(0, 1fr);

@@ -1,47 +1,94 @@
+#!/usr/bin/env node
+/**
+ * Horizontal-overflow sweep at narrow widths (320 and 390 px), parent and therapist.
+ *
+ *   BASE_URL=http://localhost:3100 node scripts/overflow-sweep.mjs
+ *
+ * Env: BASE_URL, E2E_PARENT, E2E_THERAPIST, E2E_PASSWORD (as in e2e-smoke.mjs),
+ *      SWEEP_WIDTHS (default "320,390"). Read-only. Exit code 1 on any overflow.
+ */
 import { chromium } from "playwright";
-const BASE = "http://localhost:3001";
-const PARENT = { email: "stuodstrelovaci+rodic1@gmail.com", password: "EvolveaDemo2026" };
-const THERAPIST = { email: "stuodstrelovaci+logoped@gmail.com", password: "EvolveaDemo2026" };
 
-const browser = await chromium.launch();
+const BASE = (process.env.BASE_URL ?? "http://localhost:3100").replace(/\/$/, "");
+const PASSWORD = process.env.E2E_PASSWORD ?? "EvolveaDemo2026";
+const PARENT = process.env.E2E_PARENT ?? "stuodstrelovaci+test@gmail.com";
+const THERAPIST = process.env.E2E_THERAPIST ?? "stuodstrelovaci+logoped@gmail.com";
+const WIDTHS = (process.env.SWEEP_WIDTHS ?? "320,390").split(",").map(Number);
 
-async function sweep(who, routes) {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+let bad = 0;
+async function launch() {
+  try {
+    return await chromium.launch({ channel: "chrome" });
+  } catch {
+    return chromium.launch();
+  }
+}
+const browser = await launch();
+
+async function sweep(width, email, routes, discover) {
+  const ctx = await browser.newContext({ viewport: { width, height: 760 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  await ctx.addCookies([{ name: "NEXT_LOCALE", value: "sk", url: BASE }]);
   const page = await ctx.newPage();
-  await page.goto(`${BASE}/login`);
-  await page.fill("#email", who.email);
-  await page.fill("#password", who.password);
-  await page.click('button[type="submit"]');
-  await page.waitForURL(/\/(app|therapist)/, { timeout: 20000 });
-  for (const path of routes) {
+  if (email) {
+    await page.goto(`${BASE}/login`);
+    await page.fill("#email", email);
+    await page.fill("#password", PASSWORD);
+    await Promise.all([page.waitForURL((u) => /^\/(app|therapist)(\/|$)/.test(u.pathname), { timeout: 60_000 }), page.press("#password", "Enter")]);
+  }
+  const all = [...routes];
+  if (discover) all.push(...(await discover(page)));
+  for (const path of all) {
     try {
-      await page.goto(`${BASE}${path}`);
-      await page.waitForLoadState("networkidle");
+      await page.goto(`${BASE}${path}`, { waitUntil: "networkidle", timeout: 120_000 });
       const r = await page.evaluate(() => {
         const d = document.documentElement;
         const over = [];
         if (d.scrollWidth > d.clientWidth + 1) {
-          const vw = d.clientWidth;
-          for (const el of document.querySelectorAll("*")) {
+          for (const el of document.querySelectorAll("body *")) {
             const b = el.getBoundingClientRect();
-            if (b.right > vw + 1 && b.width > 40)
-              over.push(`${el.tagName.toLowerCase()}.${(el.className?.toString?.()||"").split(" ")[0]} (right=${Math.round(b.right)})`);
+            if (b.right > d.clientWidth + 1 && b.width > 0) over.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} (right=${Math.round(b.right)})`);
           }
         }
         return { scrollW: d.scrollWidth, clientW: d.clientWidth, over: [...new Set(over)].slice(0, 4) };
       });
-      const bad = r.scrollW > r.clientW + 1;
-      console.log(`${bad ? "✗ OVERFLOW" : "✓ ok      "} ${path}  (scrollW=${r.scrollW})${bad ? "  -> " + r.over.join(", ") : ""}`);
+      const o = r.scrollW > r.clientW + 1;
+      if (o) bad += 1;
+      console.log(`${o ? "✗ OVERFLOW" : "✓ ok      "} ${width}px ${path}${o ? `  (scrollW=${r.scrollW}) -> ${r.over.join(", ")}` : ""}`);
     } catch (e) {
-      console.log(`! error ${path}: ${e.message.split("\n")[0]}`);
+      bad += 1;
+      console.log(`! error ${width}px ${path}: ${String(e.message).split("\n")[0]}`);
     }
   }
   await ctx.close();
 }
 
-console.log("=== PARENT (390px) ===");
-await sweep(PARENT, ["/app", "/app/plan", "/app/progress", "/app/messages", "/app/checkout", "/app/child"]);
-console.log("\n=== THERAPIST (390px) ===");
-await sweep(THERAPIST, ["/therapist", "/therapist/library", "/therapist/library/new", "/therapist/invites", "/therapist/referrals"]);
+const hrefs = (page, path, prefix) =>
+  page.goto(`${BASE}${path}`, { waitUntil: "networkidle" }).then(() =>
+    page.locator(`a[href^="${prefix}"]`).evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href")))]),
+  );
+
+for (const w of WIDTHS) {
+  console.log(`\n=== public ${w}px ===`);
+  await sweep(w, null, ["/", "/login", "/register", "/forgot-password", "/reset-password"]);
+  console.log(`\n=== parent ${w}px ===`);
+  await sweep(
+    w,
+    PARENT,
+    ["/app", "/app/plan", "/app/progress", "/app/messages", "/app/profile", "/app/profile/about", "/app/checkout", "/app/conversation/cv-13", "/app/play/cv-13"],
+    async (page) => (await hrefs(page, "/app/plan", "/app/exercise/")).slice(0, 4),
+  );
+  console.log(`\n=== therapist ${w}px ===`);
+  await sweep(
+    w,
+    THERAPIST,
+    ["/therapist", "/therapist/library", "/therapist/library/new", "/therapist/invites", "/therapist/referrals"],
+    async (page) => {
+      const fam = (await hrefs(page, "/therapist", "/therapist/families/")).filter((h) => /^\/therapist\/families\/[^/]+$/.test(h)).slice(0, 2);
+      return fam.flatMap((f) => [f, `${f}/plan`, `${f}/report`]);
+    },
+  );
+}
 
 await browser.close();
+console.log(bad ? `\n${bad} PROBLEMS` : "\nno overflow");
+process.exit(bad ? 1 : 0);

@@ -61,6 +61,9 @@ for (const f of LEGACY) {
   }
   for (const c of selectorClasses(css)) legacy.set(c, [...(legacy.get(c) ?? []), f]);
 }
+// `.ev` is the DS root itself: legacy rules may scope themselves to it with `:where(.ev)`
+// (styles/app.css does, so it can never restyle the landing), which is not a collision.
+legacy.delete("ev");
 
 let dsFiles = [];
 try {

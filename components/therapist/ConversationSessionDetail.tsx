@@ -6,11 +6,17 @@ import type { ConversationDetail } from "@/lib/conversation/types";
 /**
  * DESIGN-WEB §2.19 conversation answer list: rows `18px 1fr` — a 14px tier
  * glyph, the question (14/20), a `foot` line "{question type} · {tier}" plus
- * "· rodič vybral príklad" when an example was picked, and the picked example in
+ * "· rodič vybral príklad" ("· vybrali ste príklad" for the parent) when an example was picked, and the picked example in
  * `quote` (Fraunces). Unanswered questions carry no glyph and read "Bez záznamu".
  * Used by the therapist's family detail and by the parent's Pokrok sheet.
  */
-export default function ConversationSessionDetail({ detail }: { detail: ConversationDetail }) {
+export default function ConversationSessionDetail({
+  detail,
+  viewer = "therapist",
+}: {
+  detail: ConversationDetail;
+  viewer?: "parent" | "therapist";
+}) {
   const t = useTranslations("ev");
   const tt = useTranslations("evTherapist.conv");
   const locale = useLocale();
@@ -30,7 +36,7 @@ export default function ConversationSessionDetail({ detail }: { detail: Conversa
               {t(`qtype.${a.type}.name`)}
               {" · "}
               {a.tier ? t(`tier.${a.tier}.name`) : t("tier.none.name")}
-              {a.ex !== undefined && a.quote ? ` · ${tt("pickedExample")}` : ""}
+              {a.ex !== undefined && a.quote ? ` · ${tt(viewer === "parent" ? "pickedExampleParent" : "pickedExample")}` : ""}
             </span>
             {a.ex !== undefined && a.quote && (
               <span className="tp-answers__quote t-quote" lang={contentLang}>

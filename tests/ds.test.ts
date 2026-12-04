@@ -78,8 +78,15 @@ const MSG = join(__dirname, "..", "messages");
 const namespaceDirs = readdirSync(MSG).filter((d) => statSync(join(MSG, d)).isDirectory());
 
 test("every namespace message is valid ICU and formats in its locale", () => {
-  const sample = { n: 3, total: 8, min: 6, max: 8, date: "28. 11.", title: "T", next: "N", size: "Väčší", questions: "6 otázok",
-    strong: 3, partial: 2, needs: 1, refs: "1, 2", version: "2.0.0", list: "x", value: "7 rokov", materials: "M", count: 2 };
+  const base: Record<string, string | number> = { n: 3, total: 8, min: 6, max: 8, date: "28. 11.", title: "T", next: "N", size: "Väčší",
+    questions: "6 otázok", strong: 3, partial: 2, needs: 1, refs: "1, 2", version: "2.0.0", list: "x", value: "7 rokov", materials: "M", count: 2 };
+  // Every argument a message names gets a value: known names a realistic one, any other name a number
+  // (numbers satisfy plain, plural and select arguments alike), so a new placeholder never needs a test edit.
+  const sampleFor = (msg: string) => {
+    const out: Record<string, string | number> = { ...base };
+    for (const m of msg.matchAll(/\{\s*([A-Za-z_]\w*)\s*[,}]/g)) if (!(m[1] in out)) out[m[1]] = 4;
+    return out;
+  };
   for (const ns of namespaceDirs) {
     for (const locale of ["sk", "en", "de"]) {
       let tree: Tree;
@@ -91,7 +98,7 @@ test("every namespace message is valid ICU and formats in its locale", () => {
       for (const [key, msg] of flat(tree)) {
         let out = "";
         assert.doesNotThrow(() => {
-          out = String(new IntlMessageFormat(msg, locale).format(sample));
+          out = String(new IntlMessageFormat(msg, locale).format(sampleFor(msg)));
         }, `${ns}/${locale}: ${key}`);
         assert.ok(!/\{\s*\w+\s*\}/.test(out), `${ns}/${locale}: ${key} left a placeholder: ${out}`);
       }

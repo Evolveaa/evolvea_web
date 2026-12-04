@@ -72,5 +72,5 @@ export function TextSizeControl({ tone = "surface", labelledBy, className }: Tex
 /** One-line Fraunces preview under the settings group ("Takto bude vyzerať text, ktorý čítate nahlas."). */
 export function TextSizePreview({ className }: { className?: string }) {
   const t = useTranslations("ev");
-  return <p className={["t-say text-size-preview", className].filter(Boolean).join(" ")}>{t("settings.textSize.preview")}</p>;
+  return <p className={["t-quote text-size-preview", className].filter(Boolean).join(" ")}>{t("settings.textSize.preview")}</p>;
 }

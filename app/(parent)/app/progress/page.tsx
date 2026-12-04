@@ -134,7 +134,7 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
           )}
           {detailed ? (
             <div className="progress-sheet__detail">
-              <SessionDetail detail={s.detail} scoreCorrect={null} scoreTotal={null} />
+              <SessionDetail detail={s.detail} scoreCorrect={null} scoreTotal={null} viewer="parent" />
             </div>
           ) : (
             !s.parent_note && <p className="t-callout t-soft progress-sheet__empty">{tp("progress.sheet.noDetail")}</p>
@@ -149,7 +149,7 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
     );
   };
 
-  const triedTotal = catalog.list.length || 20;
+  const triedTotal = catalog.list.length;
   const planSection = plan ? (
     <section aria-labelledby="progress-plan">
       <SectionHeader id="progress-plan" title={tp("progress.plan")} />
@@ -250,7 +250,9 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
           label={tp("progress.statsLabel")}
           items={[
             { value: sessions.length, label: tp("progress.statSessions", { n: sessions.length }) },
-            { value: progress.size, of: tp("progress.statOf", { total: triedTotal }), label: tp("progress.statTried") },
+            ...(catalog.list.length > 0
+              ? [{ value: progress.size, of: tp("progress.statOf", { total: triedTotal }), label: tp("progress.statTried") }]
+              : []),
           ]}
         />
       )}

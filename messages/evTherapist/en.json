@@ -68,7 +68,8 @@
   },
   "conv": {
     "answersLabel": "The child's answers to the questions",
-    "pickedExample": "parent picked an example"
+    "pickedExample": "parent picked an example",
+    "pickedExampleParent": "you picked an example"
   },
   "filters": {
     "label": "Filters",

@@ -68,7 +68,8 @@
   },
   "conv": {
     "answersLabel": "Odpovede dieťaťa na otázky",
-    "pickedExample": "rodič vybral príklad"
+    "pickedExample": "rodič vybral príklad",
+    "pickedExampleParent": "vybrali ste príklad"
   },
   "filters": {
     "label": "Filtre",

@@ -73,17 +73,20 @@ export default function SessionDetail({
   detail,
   scoreCorrect = null,
   scoreTotal = null,
+  viewer = "therapist",
 }: {
   detail: Json | null;
   scoreCorrect?: number | null;
   scoreTotal?: number | null;
+  /** Wording of the conversation snapshot: the parent reads "you picked", the therapist "the parent picked". */
+  viewer?: "parent" | "therapist";
 }) {
   const t = useTranslations("therapist.session");
   const tt = useTranslations("evTherapist.session");
   if (!isObj(detail)) return null;
 
   const conversation = parseConversationDetail(detail);
-  if (conversation) return <ConversationSessionDetail detail={conversation} />;
+  if (conversation) return <ConversationSessionDetail detail={conversation} viewer={viewer} />;
 
   const metaBlock = isObj(detail.metacognition) ? (
     <Metacognition meta={detail.metacognition} scoreCorrect={scoreCorrect} scoreTotal={scoreTotal} />

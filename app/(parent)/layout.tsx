@@ -1,5 +1,3 @@
-// legacy classes are still used by the shared MessageThread / SessionDetail until they are restyled (REDESIGN §4.2)
-import "@/styles/app.css";
 import "@/styles/ds/screens/home.css";
 import DsRoot from "@/components/ds/DsRoot";
 import { dsViewport } from "@/components/ds";

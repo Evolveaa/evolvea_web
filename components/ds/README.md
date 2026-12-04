@@ -2,7 +2,7 @@
 
 Port of `evolvea_app/src/components` — the APIs follow `evolvea_app/docs/COMPONENTS.md` —
 plus the web additions of `design/DESIGN-WEB.md`. Specs: `evolvea_app/design/DESIGN.md`,
-`design/DESIGN-WEB.md`. Plan: `docs/REDESIGN.md` §4. Gallery: `/ds-gallery` (temporary).
+`design/DESIGN-WEB.md`. Plan: `docs/REDESIGN.md` §4.
 
 ## Using it
 

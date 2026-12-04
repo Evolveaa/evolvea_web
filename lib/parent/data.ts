@@ -5,6 +5,7 @@ import { MONTHLY_PRICE_EUR } from "@/lib/billing";
 import { childAge } from "@/lib/conversation/age";
 import { contentLangFor, loadConversationCatalog } from "@/lib/conversation/content";
 import type { ConversationSummary } from "@/lib/conversation/types";
+import { getConversationRows } from "@/lib/data/conversation";
 import type { Child } from "@/lib/data/parent";
 import type { KidOption } from "@/components/parent/ChildSheet";
 
@@ -47,13 +48,19 @@ export async function monthlyPrice(): Promise<string> {
   return format.number(MONTHLY_PRICE_EUR, { style: "currency", currency: "EUR" });
 }
 
-/** The 20 conversation summaries in the content language of the UI locale (de → sk), by slug. */
+/**
+ * The conversation summaries in the content language of the UI locale (de → sk).
+ * `list` holds only the exercises that have an active DB row, because only those can be
+ * played (until supabase/seed/conversation.sql is applied it is empty and the parent
+ * screens simply leave conversations out). `bySlug` covers all 20, for titles.
+ */
 export async function conversationCatalog(): Promise<{
   list: ConversationSummary[];
   bySlug: Map<string, ConversationSummary>;
   locale: string;
 }> {
   const locale = await getLocale();
-  const list = await loadConversationCatalog(contentLangFor(locale));
-  return { list, bySlug: new Map(list.map((c) => [c.slug, c])), locale };
+  const [all, rows] = await Promise.all([loadConversationCatalog(contentLangFor(locale)), getConversationRows()]);
+  const list = all.filter((c) => rows.get(c.slug)?.is_active);
+  return { list, bySlug: new Map(all.map((c) => [c.slug, c])), locale };
 }

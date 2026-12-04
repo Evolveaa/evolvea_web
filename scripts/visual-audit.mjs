@@ -1,129 +1,224 @@
 #!/usr/bin/env node
 /**
- * Visual audit: screenshot every screen at desktop + mobile widths.
- * Usage: BASE_URL=http://localhost:3001 SHOTS=/tmp/shots node scripts/visual-audit.mjs
- * Never throws on a single screen — logs and moves on, so one broken page
- * doesn't abort the whole sweep.
+ * Visual audit: screenshot every screen of the redesigned web in light and dark
+ * at phone (390), tablet (768) and desktop (1280) widths.
+ *
+ *   BASE_URL=http://localhost:3100 SHOTS=./audit-shots node scripts/visual-audit.mjs
+ *
+ * Env: BASE_URL, SHOTS, E2E_PARENT, E2E_THERAPIST, E2E_PASSWORD (as in e2e-smoke.mjs),
+ *      AUDIT_WIDTHS (default "390,768,1280"), AUDIT_THEMES (default "light,dark").
+ *
+ * Read-only: nothing is saved. Never throws on a single screen; every problem is
+ * collected and printed at the end:
+ *   - console errors, page errors and hydration warnings,
+ *   - horizontal overflow (the document wider than the viewport),
+ *   - next-intl missing-message placeholders in the rendered text.
+ * Exit code 1 when any problem was found.
  */
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 
-const BASE = process.env.BASE_URL ?? "http://localhost:3001";
+const BASE = (process.env.BASE_URL ?? "http://localhost:3100").replace(/\/$/, "");
 const SHOTS = process.env.SHOTS ?? "./audit-shots";
+const PASSWORD = process.env.E2E_PASSWORD ?? "EvolveaDemo2026";
+const PARENT = process.env.E2E_PARENT ?? "stuodstrelovaci+test@gmail.com";
+const THERAPIST = process.env.E2E_THERAPIST ?? "stuodstrelovaci+logoped@gmail.com";
+const WIDTHS = (process.env.AUDIT_WIDTHS ?? "390,768,1280").split(",").map(Number);
+const THEMES = (process.env.AUDIT_THEMES ?? "light,dark").split(",");
 mkdirSync(SHOTS, { recursive: true });
 
-const PARENT = { email: "stuodstrelovaci+rodic1@gmail.com", password: "EvolveaDemo2026" };
-const THERAPIST = { email: "stuodstrelovaci+logoped@gmail.com", password: "EvolveaDemo2026" };
-
-const VIEWPORTS = [
-  { tag: "desktop", width: 1280, height: 900 },
-  { tag: "mobile", width: 390, height: 844 },
-];
-
+const problems = [];
 let n = 0;
-const log = (m) => console.log(m);
 
-async function shot(page, name, vpTag) {
-  n += 1;
-  const file = `${SHOTS}/${String(n).padStart(2, "0")}-${name}__${vpTag}.png`;
+async function launch() {
   try {
+    return await chromium.launch({ channel: "chrome" });
+  } catch {
+    return chromium.launch();
+  }
+}
+const browser = await launch();
+
+async function context(width, theme) {
+  const phone = width < 700;
+  const ctx = await browser.newContext({
+    viewport: { width, height: phone ? 844 : 900 },
+    deviceScaleFactor: phone ? 2 : 1,
+    isMobile: phone,
+    hasTouch: phone,
+    colorScheme: theme,
+    reducedMotion: "reduce",
+    locale: "sk-SK",
+  });
+  await ctx.addInitScript((t) => {
+    try {
+      localStorage.setItem("theme", t);
+    } catch {}
+  }, theme);
+  await ctx.addCookies([{ name: "NEXT_LOCALE", value: "sk", url: BASE }]);
+  return ctx;
+}
+
+async function login(ctx, email) {
+  const page = await ctx.newPage();
+  await page.goto(`${BASE}/login`, { waitUntil: "networkidle" });
+  await page.fill("#email", email);
+  await page.fill("#password", PASSWORD);
+  await Promise.all([
+    page.waitForURL((u) => /^\/(app|therapist)(\/|$)/.test(u.pathname), { timeout: 60_000 }),
+    page.press("#password", "Enter"),
+  ]);
+  return page;
+}
+
+/** Open a path (optionally run `act`), check it and take a full-page screenshot. */
+async function audit(page, name, path, tag, act) {
+  n += 1;
+  const issues = [];
+  const onErr = (e) => issues.push(`pageerror ${e.message}`);
+  const onConsole = (m) => {
+    const text = m.text();
+    if (/Failed to load resource/.test(text)) return;
+    if (m.type() === "error" || /hydrat/i.test(text)) issues.push(`${m.type()} ${text.slice(0, 160)}`);
+  };
+  page.on("pageerror", onErr);
+  page.on("console", onConsole);
+  try {
+    if (path) await page.goto(`${BASE}${path}`, { waitUntil: "networkidle", timeout: 120_000 });
+    if (act) await act(page);
+    await page.waitForTimeout(300);
+    const r = await page.evaluate(() => {
+      const d = document.documentElement;
+      const over = [];
+      if (d.scrollWidth > d.clientWidth + 1) {
+        for (const el of document.querySelectorAll("body *")) {
+          const b = el.getBoundingClientRect();
+          if (b.right > d.clientWidth + 1 && b.width > 0) over.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]}`);
+        }
+      }
+      const text = document.body.innerText;
+      const missing = text.match(/\b(?:ev|evParent|evPlayer|evLegacy|evTherapist|evAuth|therapist|player|parent|common|domains)\.[a-zA-Z]+\.[\w.]+/g) ?? [];
+      return { overflow: d.scrollWidth - d.clientWidth, over: [...new Set(over)].slice(0, 4), missing: [...new Set(missing)].slice(0, 4) };
+    });
+    if (r.overflow > 1) issues.push(`overflow ${r.overflow}px: ${r.over.join(", ")}`);
+    if (r.missing.length) issues.push(`missing messages: ${r.missing.join(", ")}`);
+    const file = `${SHOTS}/${String(n).padStart(3, "0")}-${name}__${tag}.png`;
     await page.screenshot({ path: file, fullPage: true });
-    log(`  ✓ ${name} [${vpTag}]`);
   } catch (e) {
-    log(`  ✗ shot ${name} [${vpTag}]: ${e.message.split("\n")[0]}`);
+    issues.push(`failed: ${String(e.message).split("\n")[0]}`);
+  } finally {
+    page.off("pageerror", onErr);
+    page.off("console", onConsole);
   }
+  for (const i of issues) problems.push(`${name} [${tag}] ${i}`);
+  console.log(`${issues.length ? "✗" : "✓"} ${name} [${tag}]${issues.length ? `  ${issues.join(" | ")}` : ""}`);
 }
 
-async function login(page, who) {
-  await page.goto(`${BASE}/login`);
-  await page.fill("#email", who.email);
-  await page.fill("#password", who.password);
-  await page.click('button[type="submit"]');
-  await page.waitForURL(/\/(app|therapist)/, { timeout: 20000 });
-}
+const firstHref = (page, prefix, exact) =>
+  page
+    .locator(`a[href^="${prefix}"]`)
+    .evaluateAll((as, re) => as.map((a) => a.getAttribute("href")).find((h) => (re ? new RegExp(re).test(h) : true)) ?? null, exact ?? null);
 
-const soft = async (name, fn) => {
-  try { await fn(); } catch (e) { log(`  ! ${name}: ${e.message.split("\n")[0]}`); }
-};
+for (const width of WIDTHS) {
+  for (const theme of THEMES) {
+    const tag = `${width}-${theme}`;
+    console.log(`\n=== ${tag} ===`);
 
-const browser = await chromium.launch();
+    /* public */
+    {
+      const ctx = await context(width, theme);
+      const page = await ctx.newPage();
+      await audit(page, "landing", "/", tag);
+      for (const p of ["login", "register", "forgot-password", "reset-password"]) await audit(page, p, `/${p}`, tag);
+      await audit(page, "not-found", "/stranka-ktora-neexistuje", tag);
+      await ctx.close();
+    }
 
-for (const vp of VIEWPORTS) {
-  log(`\n=== ${vp.tag} (${vp.width}px) ===`);
-
-  /* ---- public ---- */
-  {
-    const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
-    const page = await ctx.newPage();
-    await soft("landing", async () => { await page.goto(BASE); await page.waitForLoadState("networkidle"); await shot(page, "landing", vp.tag); });
-    await soft("login", async () => { await page.goto(`${BASE}/login`); await page.waitForLoadState("networkidle"); await shot(page, "login", vp.tag); });
-    await soft("register", async () => { await page.goto(`${BASE}/register`); await page.waitForLoadState("networkidle"); await shot(page, "register", vp.tag); });
-    await ctx.close();
-  }
-
-  /* ---- parent ---- */
-  {
-    const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
-    const page = await ctx.newPage();
-    page.on("dialog", (d) => d.accept());
-    await soft("parent-login", async () => { await login(page, PARENT); await page.waitForLoadState("networkidle"); });
-    await soft("today", async () => { await page.goto(`${BASE}/app`); await page.waitForLoadState("networkidle"); await shot(page, "parent-today", vp.tag); });
-    await soft("plan", async () => { await page.goto(`${BASE}/app/plan`); await page.waitForLoadState("networkidle");
-      await soft("expand-area", async () => { await page.locator(".area-card .area-head").first().click({ timeout: 3000 }); });
-      await shot(page, "parent-plan", vp.tag); });
-    await soft("progress", async () => { await page.goto(`${BASE}/app/progress`); await page.waitForLoadState("networkidle"); await shot(page, "parent-progress", vp.tag); });
-    await soft("messages", async () => { await page.goto(`${BASE}/app/messages`); await page.waitForLoadState("networkidle"); await shot(page, "parent-messages", vp.tag); });
-    await soft("checkout", async () => { await page.goto(`${BASE}/app/checkout`); await page.waitForLoadState("networkidle"); await shot(page, "parent-checkout", vp.tag); });
-    await soft("child", async () => { await page.goto(`${BASE}/app/child`); await page.waitForLoadState("networkidle"); await shot(page, "parent-child", vp.tag); });
-    // player: intro → strategy → play
-    await soft("player", async () => {
-      await page.goto(`${BASE}/app`); await page.waitForLoadState("networkidle");
-      await page.click('a.path-row[data-state="next"]', { timeout: 5000 });
-      await page.waitForLoadState("networkidle");
-      await shot(page, "player-intro", vp.tag);
-      await soft("start", async () => { await page.click("text=Začať", { timeout: 4000 }); await page.waitForLoadState("networkidle"); });
-      await soft("strategy", async () => {
-        const strategy = page.locator(".strategy-grid .opt-card").first();
-        await strategy.click({ timeout: 4000 });
-        await shot(page, "player-strategy", vp.tag);
+    /* parent */
+    {
+      const ctx = await context(width, theme);
+      const page = await login(ctx, PARENT);
+      await audit(page, "parent-home", "/app", tag);
+      await audit(page, "parent-age-sheet", null, tag, async (p) => {
+        await p.getByRole("button", { name: /^Vek/ }).first().click();
+        await p.getByRole("dialog").waitFor();
       });
-      await soft("play", async () => { await page.waitForSelector(".player-prompt, .gd-step", { timeout: 4000 }); await shot(page, "player-play", vp.tag); });
-    });
-    await ctx.close();
-  }
+      await audit(page, "parent-plan", "/app/plan", tag);
+      await audit(page, "parent-progress", "/app/progress", tag);
+      await audit(page, "parent-progress-sheet", null, tag, async (p) => {
+        await p.locator("main button:has(.tier-bar), main a:has(.tier-bar)").first().click({ timeout: 4000 });
+        await p.getByRole("dialog").waitFor();
+      });
+      await audit(page, "parent-messages", "/app/messages", tag);
+      await audit(page, "parent-profile", "/app/profile", tag);
+      await audit(page, "parent-about", "/app/profile/about", tag);
+      await audit(page, "parent-checkout", "/app/checkout", tag);
+      await audit(page, "cv-detail", "/app/conversation/cv-06", tag);
+      await audit(page, "cv-intro", "/app/play/cv-06?restart=1", tag);
+      await audit(page, "cv-pictures", null, tag, async (p) => {
+        await p.keyboard.press("Enter");
+      });
+      await audit(page, "cv-question", null, tag, async (p) => {
+        for (let i = 0; i < 8 && !(await p.locator(".player-bar__step").innerText()).startsWith("Otázka"); i++) {
+          await p.keyboard.press("Enter");
+          await p.waitForTimeout(200);
+        }
+        await p.keyboard.press("3");
+      });
+      await audit(page, "cv-exit-dialog", null, tag, async (p) => {
+        await p.getByRole("button", { name: "Zavrieť cvičenie" }).click();
+        await p.getByRole("alertdialog").waitFor();
+      });
+      // leave the draft behind cleanly (Zahodiť rozpracované)
+      await page.getByRole("button", { name: /Zahodiť/ }).click().catch(() => {});
+      await page.goto(`${BASE}/app/plan`, { waitUntil: "networkidle" });
+      for (const href of await page.locator('a[href^="/app/exercise/"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href")))])) {
+        await page.goto(`${BASE}${href}`, { waitUntil: "networkidle" });
+        if (await page.locator(".cvp").count()) continue;
+        await audit(page, "legacy-intro", null, tag);
+        await audit(page, "legacy-strategy", null, tag, async (p) => {
+          await p.getByRole("button", { name: "Začať", exact: true }).click();
+        });
+        await audit(page, "legacy-play", null, tag, async (p) => {
+          if (await p.locator(".lp-choices button").count()) await p.locator(".lp-choices button").first().click();
+          await p.locator(".lp-stage").waitFor({ timeout: 5000 });
+        });
+        await audit(page, "legacy-quit-dialog", null, tag, async (p) => {
+          await p.getByRole("button", { name: "Zavrieť cvičenie" }).click();
+          await p.getByRole("alertdialog").waitFor();
+        });
+        break;
+      }
+      await ctx.close();
+    }
 
-  /* ---- therapist ---- */
-  {
-    const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
-    const page = await ctx.newPage();
-    page.on("dialog", (d) => d.accept());
-    await soft("therapist-login", async () => { await login(page, THERAPIST); await page.waitForLoadState("networkidle"); });
-    await soft("dashboard", async () => { await page.goto(`${BASE}/therapist`); await page.waitForLoadState("networkidle"); await shot(page, "therapist-dash", vp.tag); });
-    await soft("family-detail", async () => {
-      await page.goto(`${BASE}/therapist`); await page.waitForLoadState("networkidle");
-      await page.click("text=Emka", { timeout: 5000 });
-      await page.waitForSelector("text=Aktuálny plán", { timeout: 8000 });
-      await soft("expand-session", async () => { await page.click("text=Zaseknutá skladačka >> nth=1", { timeout: 3000 }); });
-      await shot(page, "therapist-family", vp.tag);
-    });
-    await soft("plan-builder", async () => {
-      await page.click("text=Upraviť plán", { timeout: 5000 });
-      await page.waitForSelector("text=Knižnica cvičení", { timeout: 8000 });
-      await shot(page, "therapist-plan-builder", vp.tag);
-    });
-    await soft("library", async () => { await page.goto(`${BASE}/therapist/library`); await page.waitForLoadState("networkidle"); await shot(page, "therapist-library", vp.tag); });
-    await soft("preview", async () => {
-      await page.goto(`${BASE}/therapist/library`); await page.waitForLoadState("networkidle");
-      await page.click(".row-list >> text=Náhľad >> nth=0", { timeout: 5000 });
-      await page.waitForLoadState("networkidle");
-      await shot(page, "therapist-preview", vp.tag);
-    });
-    await soft("exercise-new", async () => { await page.goto(`${BASE}/therapist/library/new`); await page.waitForLoadState("networkidle"); await shot(page, "therapist-exercise-new", vp.tag); });
-    await soft("invites", async () => { await page.goto(`${BASE}/therapist/invites`); await page.waitForLoadState("networkidle"); await shot(page, "therapist-invites", vp.tag); });
-    await soft("referrals", async () => { await page.goto(`${BASE}/therapist/referrals`); await page.waitForLoadState("networkidle"); await shot(page, "therapist-referrals", vp.tag); });
-    await ctx.close();
+    /* therapist */
+    {
+      const ctx = await context(width, theme);
+      const page = await login(ctx, THERAPIST);
+      await audit(page, "therapist-dashboard", "/therapist", tag);
+      const family = await firstHref(page, "/therapist/families/", "^/therapist/families/[^/]+$");
+      if (family) {
+        await audit(page, "therapist-family", family, tag, async (p) => {
+          const conv = p.locator("details.tp-sess:has(.tier-bar) summary").first();
+          if (await conv.count()) await conv.click();
+        });
+        await audit(page, "therapist-plan-builder", `${family}/plan`, tag);
+        await audit(page, "therapist-report", `${family}/report`, tag);
+      }
+      await audit(page, "therapist-library", "/therapist/library", tag);
+      const preview = await firstHref(page, "/therapist/preview/");
+      if (preview) await audit(page, "therapist-preview", preview, tag);
+      for (const p of ["library/new", "invites", "referrals"]) await audit(page, `therapist-${p.replace("/", "-")}`, `/therapist/${p}`, tag);
+      await ctx.close();
+    }
   }
 }
 
 await browser.close();
-log(`\nDONE — ${n} screenshots in ${SHOTS}`);
+console.log(`\nDONE — ${n} screenshots in ${SHOTS}`);
+if (problems.length) {
+  console.log(`\n${problems.length} PROBLEMS:\n  ${problems.join("\n  ")}`);
+  process.exit(1);
+}
+console.log("no problems");

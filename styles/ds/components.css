@@ -906,8 +906,9 @@
     color: var(--soft);
   }
   .fact-strip__value {
-    overflow-wrap: normal;
-    hyphens: none;
+    /* a single long word (de "Bildergeschichte") breaks inside its cell instead of overflowing it */
+    overflow-wrap: break-word;
+    hyphens: auto;
     margin-top: 2px;
     font-size: var(--fs-body);
     line-height: 20px;

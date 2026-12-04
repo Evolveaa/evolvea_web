@@ -39,8 +39,7 @@
     "conversations": {
       "title": "Rozhovory",
       "lead": "Môžete ich robiť kedykoľvek, aj nad rámec plánu od logopéda.",
-      "agePill": "Vek {n} rokov",
-      "empty": "Rozhovory sa nepodarilo načítať. Skúste obnoviť stránku."
+      "agePill": "Vek {n} rokov"
     },
     "therapist": {
       "title": "Váš logopéd",

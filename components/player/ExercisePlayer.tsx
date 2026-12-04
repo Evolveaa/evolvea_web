@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+// the 13 task components keep their legacy classes (docs/REDESIGN.md D9)
+import "@/styles/app.css";
 import "@/styles/ds/screens/legacy-player.css";
 import {
   BottomDock,
@@ -253,7 +255,7 @@ export default function ExercisePlayer({
           },
         };
     try {
-      const { ok } = await completeSessionAction({
+      const { ok, error } = await completeSessionAction({
         childId,
         exerciseId: exercise.id,
         planItemId: planItemId ?? null,
@@ -267,6 +269,8 @@ export default function ExercisePlayer({
         speechAttemptIds: summary.speechAttemptIds,
       });
       if (ok) setPhase("saved");
+      // trial ended mid-exercise: the server refuses the save, so send the parent to activation
+      else if (error === "access") router.replace("/app/checkout");
       else setSaveError(true);
     } catch {
       // výpadok siete: bez catchu by tlačidlo ostalo navždy na „Ukladám…“

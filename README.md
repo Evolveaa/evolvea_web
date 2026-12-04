@@ -16,10 +16,14 @@ podľa Mikulajovej — pozri `zamer_projektu.md`.
 - **Next.js 16** (App Router, `proxy.ts`) + **React 19** + **TypeScript strict**
 - **Supabase** — Postgres + Auth + RLS (EU región); klient `@supabase/ssr`,
   v prehliadači len publishable key, žiadne tajné kľúče
-- **next-intl** — SK-first, plné EN/DE preklady (cvičebný obsah je zámerne
-  slovenský — trénuje sa slovenský jazyk)
-- Ručne písaný CSS design systém (`app/globals.css` landing, `styles/app.css` aplikácia),
-  WCAG 2.1 AA: kontrasty, focus ringy, 44px+ ciele, reduced motion
+- **next-intl** — SK-first, plné EN/DE preklady (cookie `NEXT_LOCALE`, bez prefixu v URL).
+  73 cvičení od logopéda je zámerne slovenských; 20 rozhovorov má slovenský
+  a anglický obsah (nemecké rozhranie ukazuje slovenský obsah)
+- **Dizajnový systém** prenesený z novej verzie Evolvea (`styles/ds/`, `components/ds/`,
+  `design/DESIGN-WEB.md`): tokeny, Inter + Fraunces, svetlý aj tmavý režim, všetko
+  pod koreňom `.ev` (`:where(.ev)`), takže landing (`app/globals.css`) ostáva nedotknutý.
+  `styles/app.css` už drží len štýly 13 typov úloh. WCAG 2.1 AA: kontrasty, focus
+  ringy, 44px+ ciele, reduced motion
 - **Playwright** — e2e smoke preklik oboch rolí
 
 ## Spustenie
@@ -45,29 +49,63 @@ Všetky demo účty sú vopred potvrdené (prihlásenie funguje okamžite, bez e
 
 ```
 app/
-  (auth)/         /login, /register — e-mail + heslo, potvrdenie e-mailom
-  (parent)/app    Dnes (denná dávka + séria) · Plán · Pokrok · Správy ·
-                  Profil dieťaťa · /app/checkout (mock platobná brána)
-  (player)/       full-screen prehrávač cvičení (/app/exercise/[planItemId],
-                  /therapist/preview/[exerciseId])
-  (therapist)/    Rodiny (triáž „potrebujú pozornosť“) · detail dieťaťa
-                  (výsledky, reflexie, správy, ciele terapie, klinické
-                  poznámky) · tlačiteľná správa o pokroku · plán builder
-                  (+ šablóny plánov) · knižnica + builder vlastných cvičení
-                  + duplikovanie · pozvánky · provízie
-components/       auth/ app/ player/ therapist/ + landing komponenty
+  (auth)/         /login, /register, /forgot-password, /reset-password
+  (parent)/app    4 záložky: Cvičenia (/app: odporúčané, „Od logopéda dnes“,
+                  rozhovory podľa oblastí a veku) · Pokrok · Správy · Profil
+                  (+ /app/profile/about „O metóde“ s #metodika) · podobrazovky
+                  /app/plan (Celý plán), /app/conversation/[slug] (detail
+                  rozhovoru), /app/checkout (mock platobná brána).
+                  /app/child a /app/metodika len presmerúvajú.
+  (player)/       prehrávače na celú obrazovku: /app/play/[slug] (rozhovor),
+                  /app/exercise/[planItemId] (položka plánu, rozhovor alebo
+                  cvičenie od logopéda), /therapist/preview/[exerciseId] (náhľad,
+                  nič neukladá)
+  (therapist)/    Rodiny (triáž) · detail dieťaťa (výsledky, rozhovory, správy,
+                  ciele, klinické poznámky) · tlačiteľná správa · plán builder
+                  (+ šablóny) · knižnica + vlastné cvičenia · pozvánky · provízie
+components/
+  ds/             dizajnový systém (Button, Group, Sheet, TierBar, AppNav, …)
+  conversation/   prehrávač rozhovorov
+  player/         prehrávač 73 cvičení od logopéda (13 typov úloh)
+  parent/ therapist/ auth/ app/   obrazovky rolí + zdieľané (MessageThread, …)
 lib/
   supabase/       browser/server klienti (SSR cookies)
   exercises/      typový model obsahu + runtime validácia
-  data/           dotazy + čisté odvodené funkcie (odporúčania, séria, štatistiky)
+  conversation/   typy, načítanie obsahu, vek, lokálny koncept, uloženie sedenia
+  data/           dotazy + čisté odvodené funkcie (odporúčania, štatistiky)
   auth|parent|therapist/actions.ts   server actions (mutácie len na serveri)
-content/exercises/  zdrojové JSON knižnice (73 cvičení, 7 domén) + SPEC.md
+content/exercises/  73 cvičení (7 domén) + conversation/ (20 rozhovorov sk/en) + SPEC.md
+messages/         sk/en/de.json + menné priestory ev, evPlayer, evLegacy, evParent,
+                  evTherapist, evAuth (každý vo vlastnom priečinku)
+styles/           ds/ (dizajnový systém + obrazovky) · app.css (úlohy) · report.css (tlač)
 supabase/
   migrations/     schéma + RLS (aplikované cez Supabase MCP)
-  seed/           generovaný SQL seed knižnice
-scripts/          validate-exercises · build-seed-sql · check-messages · e2e-smoke
+  seed/           exercises.sql (73) · conversation.sql (20 rozhovorov)
+scripts/          pozri „Skripty“
 proxy.ts          session refresh + gating /app a /therapist (Next 16 proxy)
 ```
+
+Plán redizajnu a jeho rozhodnutia sú v [docs/REDESIGN.md](./docs/REDESIGN.md),
+vzhľad obrazoviek v `design/DESIGN-WEB.md` a `design/web-mockup.html`.
+
+### Rozhovory rodič–dieťa
+
+20 vedených rozhovorov (135 otázok, ku každej 6 vzorových odpovedí v troch
+úrovniach: silná, čiastočná, potrebuje oporu). V databáze sú to bežné riadky
+`exercises` (`slug cv-01 … cv-20`, `modality = guided`, `content.type =
+"conversation"`) s krátkym popisom; celý text je v repozitári
+(`content/exercises/conversation/{sk,en}/cv-NN.json`) a načíta sa na serveri.
+Obsah sa preberá z aplikácie skriptom `scripts/port-conversation-content.mjs`.
+
+- Rodič môže rozhovor začať kedykoľvek (filtrovaný podľa veku), logopéd ho
+  môže dať do plánu. Rozpracovaný rozhovor sa drží len lokálne v prehliadači;
+  do Supabase sa zapíše až dokončené sedenie.
+- Sedenie má `score_correct = score_total = null` a úrovne odpovedí v
+  `detail.conversation`, takže nikdy neovplyvní percentá v prehľadoch logopéda.
+- Rodič nevidí body, percentá ani série; logopéd vidí všetko (detail rodiny,
+  správa o priebehu).
+- Kým nie sú v databáze riadky `cv-*` (`supabase/seed/conversation.sql`),
+  web ich jednoducho nezobrazuje.
 
 ### Dátovo riadené cvičenia
 
@@ -99,7 +137,8 @@ výkonu (`sessions.detail.metacognition`).
   `redeem_invite`. Triggery chránia nemenné polia (rola, väzby rodiny,
   read-receipty, prechody predplatného).
 - Dátová minimalizácia: o dieťati len krstné meno, rok narodenia, avatar;
-  žiadne nahrávky reči; právo na výmaz jedným tlačidlom (kaskáda).
+  nahrávky reči len s výslovným súhlasom (pozri nižšie); právo na výmaz
+  jedným tlačidlom v Profile (kaskáda).
 - Negatívne RLS testy (eskalácia roly, cross-tenant čítanie/zápis) prešli;
   Supabase advisors čisté okrem zámerných helperov pre RLS.
 - Odporúčanie pre produkciu (nastavenie v Supabase dashboarde): zapnúť
@@ -115,12 +154,22 @@ sa počítajú z aktívnych predplatných.
 ## Skripty
 
 ```bash
-npm run build / lint
-node scripts/validate-exercises.mjs   # kontrakt knižnice + slovenská fonematika
-node scripts/build-seed-sql.mjs       # content/exercises → supabase/seed/exercises.sql
-node scripts/check-messages.mjs       # parita kľúčov a ICU premenných SK/EN/DE
-BASE_URL=http://localhost:3000 node scripts/e2e-smoke.mjs   # 15-krokový preklik
+npm run build / lint / test
+npx tsc --noEmit
+node scripts/validate-exercises.mjs   # 73 cvičení + 20 rozhovorov, slovenská fonematika
+node scripts/build-seed-sql.mjs       # → supabase/seed/exercises.sql + conversation.sql
+node scripts/check-messages.mjs       # parita kľúčov a ICU premenných SK/EN/DE (aj menné priestory)
+node scripts/check-css-collisions.mjs # triedy dizajnového systému nekolidujú so starým CSS
+node scripts/port-conversation-content.mjs --from ../evolvea_app   # obsah rozhovorov z aplikácie
+
+# proti bežiacemu serveru (len čítanie; E2E_SAVE=1 a +test účet uloží jedno sedenie)
+BASE_URL=http://localhost:3000 node scripts/e2e-smoke.mjs      # preklik oboch rolí
+BASE_URL=http://localhost:3000 node scripts/visual-audit.mjs   # 390/768/1280, svetlý aj tmavý
+BASE_URL=http://localhost:3000 node scripts/overflow-sweep.mjs # 320/390 bez vodorovného pretečenia
 ```
+
+Viac dev serverov naraz v jednom checkoute: `NEXT_DIST_DIR=.next-x npx next dev -p 3100`.
+`next dev` pri tom pridá `.next-x` riadky do `tsconfig.json`; pred commitom ich vráťte.
 
 ## Landing
 
@@ -184,7 +233,7 @@ supabase functions deploy assess-speech # nasadí Edge Function
 ### Súkromie a GDPR (deti = citlivé údaje)
 
 - **Explicitný súhlas per dieťa — vynútený aj v dátovej vrstve.** Nahrávanie sa
-  zapne až po zaškrtnutí súhlasu v *Profil dieťaťa → Hlasové nahrávky*
+  zapne až po zapnutí súhlasu v *Profil → Hlasové nahrávky*
   (`children.speech_consent_at`). Bez súhlasu sa nahrávacie UI nezobrazí, a
   navyše **RLS** (insert policy `speech_attempts_insert` + storage upload policy)
   odmietne akýkoľvek zápis pre dieťa bez živého súhlasu — nie len UI.
@@ -209,11 +258,13 @@ npm test        # tests/*.test.ts
 Pokrývajú validáciu obsahu cvičení (`parseExerciseContent` vrátane nového
 režimu „opíš obrázok" s `expect`) a dátové agregácie, ktorým rodič verí —
 `computeStreak`, `domainStats` (vrátane trendu a delty pre sparkline grafy),
-`trickyByExercise`, `groupSessionsByDay`. `node scripts/e2e-smoke.mjs` a
-`scripts/visual-audit.mjs` pokrývajú preklik a vizuálnu reguláciu.
+`trickyByExercise`, `groupSessionsByDay`, rozhovory (`buildConversationDetail`,
+vek, jazyk obsahu), triáž logopéda a správy (ICU vo všetkých jazykoch).
+`scripts/e2e-smoke.mjs`, `scripts/visual-audit.mjs` a `scripts/overflow-sweep.mjs`
+pokrývajú preklik, vizuálnu kontrolu a pretečenie.
 
 **Chybové stavy.** `app/error.tsx` (v skupinách segmentov), `app/not-found.tsx`
-a `app/global-error.tsx` renderujú milý stav so `StateView`. `error.tsx` má
+a `app/global-error.tsx` renderujú pokojný stav so `StateView` (prázdny stav dizajnového systému). `error.tsx` má
 `console.error(error)` ako **napojovací bod pre reporting** — sem stačí pridať
 Sentry (`Sentry.captureException(error)`) a `instrumentation.ts` s DSN v env.
 

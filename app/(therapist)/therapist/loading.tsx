@@ -1,4 +1,4 @@
-import { TherapistSkeleton } from "@/components/app/Skeleton";
+import { TherapistSkeleton } from "@/components/therapist/TherapistSkeleton";
 
 export default function Loading() {
   return <TherapistSkeleton />;

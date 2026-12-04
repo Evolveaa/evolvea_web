@@ -264,22 +264,23 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         </section>
       )}
 
-      <section className="home-convs" aria-labelledby="home-convs">
-        <div className="home-convs__head">
-          <h2 id="home-convs" className="t-title">
-            {tp("home.conversations.title")}
-          </h2>
-          <AgeFilter value={filter} />
-        </div>
-        <p className="t-foot t-soft home-convs__lead">{tp("home.conversations.lead")}</p>
-        {catalog.list.length === 0 ? (
-          <EmptyState icon="book-open" title={tp("home.conversations.empty")} />
-        ) : groups.length === 0 ? (
-          <EmptyState icon="book-open" title={t("home.empty")} action={{ label: t("home.filter.all"), href: "/app?age=all" }} />
-        ) : (
-          <ConversationAreas groups={groups} childId={child.id} />
-        )}
-      </section>
+      {/* conversations appear once their DB rows exist (supabase/seed/conversation.sql) */}
+      {catalog.list.length > 0 && (
+        <section className="home-convs" aria-labelledby="home-convs">
+          <div className="home-convs__head">
+            <h2 id="home-convs" className="t-title">
+              {tp("home.conversations.title")}
+            </h2>
+            <AgeFilter value={filter} />
+          </div>
+          <p className="t-foot t-soft home-convs__lead">{tp("home.conversations.lead")}</p>
+          {groups.length === 0 ? (
+            <EmptyState icon="book-open" title={t("home.empty")} action={{ label: t("home.filter.all"), href: "/app?age=all" }} />
+          ) : (
+            <ConversationAreas groups={groups} childId={child.id} />
+          )}
+        </section>
+      )}
     </div>
   );
 }

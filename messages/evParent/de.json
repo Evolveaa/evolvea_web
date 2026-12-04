@@ -39,8 +39,7 @@
     "conversations": {
       "title": "Gespräche",
       "lead": "Sie können sie jederzeit führen, auch zusätzlich zum Plan Ihres Logopäden.",
-      "agePill": "Alter {n}",
-      "empty": "Die Gespräche konnten nicht geladen werden. Laden Sie die Seite bitte neu."
+      "agePill": "Alter {n}"
     },
     "therapist": {
       "title": "Ihr Logopäde",

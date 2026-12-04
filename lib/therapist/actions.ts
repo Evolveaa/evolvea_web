@@ -183,6 +183,9 @@ export async function saveExerciseAction(
   }
 
   const parsed = parseExerciseContent(content);
+  // conversation exercises are built-in (text lives in the repo, docs/REDESIGN.md D3):
+  // a therapist-made row with that descriptor would have no content to play
+  if (parsed.type === "conversation") return { error: "content", contentError: "type: conversation (built-in only)" };
   const modality = modalityForContent(parsed.type);
 
   const supabase = await createClient();

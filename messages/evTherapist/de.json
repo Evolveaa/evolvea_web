@@ -68,7 +68,8 @@
   },
   "conv": {
     "answersLabel": "Antworten des Kindes auf die Fragen",
-    "pickedExample": "Eltern wählten ein Beispiel"
+    "pickedExample": "Eltern wählten ein Beispiel",
+    "pickedExampleParent": "Sie haben ein Beispiel gewählt"
   },
   "filters": {
     "label": "Filter",
