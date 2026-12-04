@@ -343,7 +343,7 @@ function PlayerFor({
   const firstStep = useRef(true);
   const onStepChange = useEffectEvent(() => {
     if (!ready) return;
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });
     headingRef.current?.focus({ preventScroll: true });
     if (firstStep.current) {
       firstStep.current = false;
@@ -364,7 +364,7 @@ function PlayerFor({
     const checked = () => document.querySelector<HTMLElement>('.cvp-switch [aria-checked="true"]');
     if (prev.tier == null && tier != null) {
       // before → after: the choice buttons are gone; keep keyboard focus in the tier switch
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: "instant" });
       checked()?.focus({ preventScroll: true });
     } else if (prev.tier != null && tier == null) {
       headingRef.current?.focus({ preventScroll: true });

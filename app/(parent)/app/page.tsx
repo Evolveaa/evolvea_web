@@ -1,4 +1,6 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Avatar, EmptyState, Group, Note, Row, SectionHeader, SettingsRow } from "@/components/ds";
 import { AgeFilter } from "@/components/parent/AgeFilter";
@@ -11,6 +13,7 @@ import { accessState, hasAccess, trialDaysLeft } from "@/lib/billing";
 import { childAge, defaultAgeFilter, fitsAge, parseAgeFilter, recommendedNext } from "@/lib/conversation/age";
 import { formatKind, materialsOf, minutesOf } from "@/lib/conversation/meta";
 import { AREAS, type ConversationSummary } from "@/lib/conversation/types";
+import { draftHintCookie, parseDraftHint } from "@/lib/conversation/draftHint";
 import { getConversationProgress } from "@/lib/data/conversation";
 import { getUnreadCount } from "@/lib/data/unread";
 import { getSessionProfile } from "@/lib/data/user";
@@ -24,6 +27,11 @@ import {
 } from "@/lib/data/parent";
 import { conversationCatalog, kidOptions, monthlyPrice, therapistNamesFor } from "@/lib/parent/data";
 import { conversationRef, doseEntries, greetingFor, trialEndsToday } from "@/lib/parent/view";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("ev");
+  return { title: `${t("tabs.exercises")} · Evolvea` };
+}
 
 /**
  * Cvičenia (REDESIGN §1.2, DESIGN-WEB §3.1 / §5.1, mockups a, b, t): greeting +
@@ -167,6 +175,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       card = { kind: "info", title: t("home.allDone.title"), body: t("home.allDone.body") };
     }
   }
+  const draftHint = parseDraftHint((await cookies()).get(draftHintCookie(child.id))?.value);
   const drafts: Record<string, DraftTitle> = Object.fromEntries(
     catalog.list.map((c) => [c.slug, { title: c.title, questions: c.questionCount, lang: langAttr }]),
   );
@@ -248,7 +257,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         </section>
       )}
 
-      <RecommendedCard card={card} childId={child.id} drafts={drafts} locked={locked} />
+      <RecommendedCard card={card} childId={child.id} drafts={drafts} locked={locked} hint={draftHint} />
 
       {showDose && (
         <section className="home-dose" aria-labelledby="home-dose">

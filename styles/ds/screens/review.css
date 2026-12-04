@@ -91,6 +91,9 @@
     color: var(--accent);
     font-weight: 500;
   }
+  .thread__system-link:active {
+    opacity: 0.6;
+  }
   .thread__empty {
     display: grid;
     justify-items: center;

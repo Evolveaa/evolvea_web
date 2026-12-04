@@ -36,9 +36,20 @@ export default async function InvitesPage() {
                       <span className="row__meta-item">
                         {inv.child_first_name}
                         {inv.child_birth_year ? ` (${inv.child_birth_year})` : ""}
+                        <span aria-hidden="true">{" ·"}</span>
+                        <span className="visually-hidden">,</span>
+                      </span>{" "}
+                      <span className="row__meta-item">
+                        {format.dateTime(new Date(inv.created_at), { day: "numeric", month: "numeric" })}
+                        {inv.note && <span aria-hidden="true">{" ·"}</span>}
+                        {inv.note && <span className="visually-hidden">,</span>}
                       </span>
-                      <span className="row__meta-item">{format.dateTime(new Date(inv.created_at), { day: "numeric", month: "numeric" })}</span>
-                      {inv.note && <span className="row__meta-item">{inv.note}</span>}
+                      {inv.note && (
+                        <>
+                          {" "}
+                          <span className="row__meta-item tp-meta-wrap">{inv.note}</span>
+                        </>
+                      )}
                     </>
                   }
                   trailing={

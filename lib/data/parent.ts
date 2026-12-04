@@ -114,7 +114,7 @@ export function localDayKey(date: string | Date): string {
 }
 
 /** ISO weekday index 0 (Mon) … 6 (Sun) in the app timezone. */
-function localWeekdayIndex(date: Date): number {
+export function localWeekdayIndex(date: Date): number {
   const name = date.toLocaleDateString("en-US", { timeZone: APP_TZ, weekday: "short" });
   return ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(name);
 }

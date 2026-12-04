@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import RedeemInviteForm from "@/components/app/RedeemInviteForm";
-import { Avatar, Icon, Sheet } from "@/components/ds";
+import { Avatar, Icon, Sheet, showToast } from "@/components/ds";
 import { setActiveChildAction } from "@/lib/parent/actions";
 
 export interface KidOption {
@@ -22,6 +22,7 @@ export interface KidOption {
  */
 export function ChildSheet({ kids, activeId, variant }: { kids: KidOption[]; activeId: string; variant: "pill" | "switch" }) {
   const t = useTranslations("evParent.child");
+  const tp = useTranslations("evParent.profile");
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [adding, setAdding] = useState(false);
@@ -38,9 +39,14 @@ export function ChildSheet({ kids, activeId, variant }: { kids: KidOption[]; act
       return;
     }
     startTransition(async () => {
-      await setActiveChildAction(id);
-      close();
-      router.refresh();
+      try {
+        await setActiveChildAction(id);
+        close();
+        router.refresh();
+      } catch {
+        close();
+        showToast(tp("saveError"));
+      }
     });
   };
 

@@ -87,13 +87,13 @@ export default function LibraryBrowser({ exercises }: { exercises: LibraryRow[] 
   }
 
   const columns = (countLabel: string): TableColumn[] => [
-    { key: "title", label: tt("library.colExercise"), width: "minmax(0, 2.6fr)" },
-    { key: "area", label: tt("library.colArea"), width: "minmax(0, 1.5fr)", narrow: "meta" },
+    { key: "title", label: tt("library.colExercise"), width: "minmax(0, 4fr)" },
+    { key: "area", label: tt("library.colArea"), width: "minmax(0, 1.6fr)", narrow: "meta" },
     { key: "age", label: tt("library.colAge"), width: "64px", narrow: "meta" },
     { key: "level", label: tt("library.colLevel"), width: "64px", narrow: "meta" },
     { key: "count", label: countLabel, width: "72px", narrow: "meta" },
     { key: "min", label: tt("library.colMin"), width: "52px", align: "end", narrow: "meta" },
-    { key: "actions", label: <span className="visually-hidden">{tt("library.colActions")}</span>, width: "minmax(210px, 1.3fr)", narrow: "actions" },
+    { key: "actions", label: <span className="visually-hidden">{tt("library.colActions")}</span>, width: "190px", narrow: "actions" },
   ];
 
   function actions(e: LibraryRow) {

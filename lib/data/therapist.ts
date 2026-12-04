@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/database.types";
 import type { ExerciseRow } from "@/lib/exercises/types";
 import type { SubscriptionRow } from "@/lib/billing";
-import type { Child, SessionRow } from "@/lib/data/parent";
+import { localDayKey, localWeekdayIndex, type Child, type SessionRow } from "@/lib/data/parent";
 
 export type InviteRow = Database["public"]["Tables"]["invites"]["Row"];
 
@@ -17,6 +17,11 @@ export interface FamilyOverview {
   lastSessionAt: string | null;
   /** Title of the exercise done in the last session (null = none in the window). */
   lastExerciseTitle: string | null;
+  /**
+   * Progress this calendar week (Mon–Sun). With an active plan: per plan item
+   * min(done, times_per_week) summed — the same number the child detail shows,
+   * so it never exceeds weeklyTarget. Without a plan: plain session count.
+   */
   sessionsWeek: number;
   sessions30: number;
   unread: number;
@@ -27,14 +32,31 @@ export interface FamilyOverview {
   daysSinceLast: number | null;
 }
 
+function weekProgress(
+  weekSessions: { exercise_id: string }[],
+  items: { exercise_id: string; times_per_week: number | null }[],
+): number {
+  if (items.length === 0) return weekSessions.length;
+  return items.reduce(
+    (n, i) => n + Math.min(weekSessions.filter((s) => s.exercise_id === i.exercise_id).length, i.times_per_week ?? 0),
+    0,
+  );
+}
+
 /** Everything the dashboard table needs, aggregated client-side from 4 queries. */
 export const getFamilies = cache(async (therapistId: string): Promise<FamilyOverview[]> => {
   const supabase = await createClient();
 
   const since = new Date();
   since.setDate(since.getDate() - 30);
-  const weekAgo = new Date();
-  weekAgo.setDate(weekAgo.getDate() - 7);
+  const nowDate = new Date();
+  const weekKeys = new Set(
+    Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(nowDate);
+      d.setDate(d.getDate() + i - localWeekdayIndex(nowDate));
+      return localDayKey(d);
+    }),
+  );
 
   const [childrenRes, subsRes, sessionsRes, unreadRes, plansRes] = await Promise.all([
     supabase
@@ -56,13 +78,16 @@ export const getFamilies = cache(async (therapistId: string): Promise<FamilyOver
       .eq("kind", "message"),
     supabase
       .from("plans")
-      .select("child_id, plan_items(times_per_week)")
+      .select("child_id, plan_items(exercise_id, times_per_week)")
       .eq("status", "active"),
   ]);
 
   const subs = new Map((subsRes.data ?? []).map((s) => [s.child_id, s]));
   const sessions = sessionsRes.data ?? [];
   const unread = unreadRes.data ?? [];
+  const planItems = new Map(
+    (plansRes.data ?? []).map((p) => [p.child_id, p.plan_items ?? []]),
+  );
   const targets = new Map(
     (plansRes.data ?? []).map((p) => [
       p.child_id,
@@ -111,7 +136,7 @@ export const getFamilies = cache(async (therapistId: string): Promise<FamilyOver
       subscription: subs.get(child.id) ?? null,
       lastSessionAt: last,
       lastExerciseTitle: titleById.get(lastExerciseByChild.get(child.id)?.exerciseId ?? "") ?? null,
-      sessionsWeek: mine.filter((s) => new Date(s.started_at) >= weekAgo).length,
+      sessionsWeek: weekProgress(mine.filter((s) => weekKeys.has(localDayKey(s.started_at))), planItems.get(child.id) ?? []),
       sessions30: mine.length,
       unread: unread.filter((m) => m.child_id === child.id).length,
       weeklyTarget: targets.get(child.id) ?? 0,

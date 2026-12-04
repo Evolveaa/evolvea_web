@@ -57,10 +57,14 @@ export default function GoalsPanel({
   function runRowAction(build: (fd: FormData) => void, act: typeof deleteGoalAction) {
     setRowError(false);
     startTransition(async () => {
-      const fd = new FormData();
-      build(fd);
-      const res = await act(fd);
-      if (res?.error) setRowError(true);
+      try {
+        const fd = new FormData();
+        build(fd);
+        const res = await act(fd);
+        if (res?.error) setRowError(true);
+      } catch {
+        setRowError(true);
+      }
     });
   }
 

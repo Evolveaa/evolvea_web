@@ -1,5 +1,6 @@
 import "@/styles/ds/screens/progress.css";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import {
   Button,
@@ -43,6 +44,11 @@ import {
   sessionMinutes,
   visibleGoals,
 } from "@/lib/parent/view";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("ev");
+  return { title: `${t("tabs.progress")} · Evolvea` };
+}
 
 /**
  * Pokrok (REDESIGN §1.5, DESIGN-WEB §3.2, mockup c): stat strip, the therapist's

@@ -131,8 +131,9 @@
     outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
-  [tabindex="-1"]:focus-visible {
-    /* programmatic focus targets (step headings) don't need a ring */
+  :is(h1, h2, h3, main, .cvp-dialog-title, [role="dialog"], [role="alertdialog"])[tabindex="-1"]:focus-visible {
+    /* programmatic focus targets (step headings, dialog panels) don't need a ring;
+       roving items (options, tier choices) keep tabindex=-1 and DO need one */
     outline: none;
   }
 

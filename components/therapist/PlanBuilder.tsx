@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
+import { unstable_rethrow } from "next/navigation";
 import { Button, DayHeader, EmptyState, FieldError, Group, Icon, Segmented, Stepper, Tag, TextArea, TextField } from "@/components/ds";
 import CategoryFilter, { type AgeFilter, type FocusFilter } from "@/components/exercises/CategoryFilter";
 import PageHeader from "@/components/therapist/PageHeader";
@@ -121,13 +122,19 @@ export default function PlanBuilder({
   function publish() {
     setError(false);
     startTransition(async () => {
-      const result = await publishPlanAction(
-        childId,
-        title,
-        note,
-        items.map(({ exerciseId, timesPerWeek, supportLevel }) => ({ exerciseId, timesPerWeek, supportLevel })),
-      );
-      if (result?.error) setError(true);
+      try {
+        const result = await publishPlanAction(
+          childId,
+          title,
+          note,
+          items.map(({ exerciseId, timesPerWeek, supportLevel }) => ({ exerciseId, timesPerWeek, supportLevel })),
+        );
+        if (result?.error) setError(true);
+      } catch (e) {
+        // The action ends in redirect(); let Next handle that navigation.
+        unstable_rethrow(e);
+        setError(true);
+      }
     });
   }
 

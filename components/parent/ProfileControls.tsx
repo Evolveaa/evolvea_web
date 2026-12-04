@@ -44,14 +44,18 @@ export function ChildRows({ child, years }: { child: ProfileChild; years: number
 
   const save = (patch: { name?: string; birthYear?: number | null }) =>
     startTransition(async () => {
-      const res = await updateChildAction(null, childForm(child, patch));
-      if (res?.ok) {
-        setSheet(null);
-        setError(null);
-        showToast(t("saved"));
-        router.refresh();
-      } else {
-        setError(res?.error === "fields" && patch.name !== undefined ? t("nameError") : t("saveError"));
+      try {
+        const res = await updateChildAction(null, childForm(child, patch));
+        if (res?.ok) {
+          setSheet(null);
+          setError(null);
+          showToast(t("saved"));
+          router.refresh();
+        } else {
+          setError(res?.error === "fields" && patch.name !== undefined ? t("nameError") : t("saveError"));
+        }
+      } catch {
+        setError(t("saveError"));
       }
     });
   const onName = (e: FormEvent<HTMLFormElement>) => {
@@ -188,9 +192,14 @@ export function DangerRows({ childId, childName, canCancel }: { childId: string;
         onCancel={() => setDialog(null)}
         onConfirm={() =>
           startTransition(async () => {
-            await cancelSubscriptionAction(form());
-            setDialog(null);
-            router.refresh();
+            try {
+              await cancelSubscriptionAction(form());
+              setDialog(null);
+              router.refresh();
+            } catch {
+              setDialog(null);
+              showToast(t("saveError"));
+            }
           })
         }
       />

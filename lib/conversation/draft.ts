@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { isTier, type ExampleIndex, type ExamplePicks } from "./session";
 import { isConversationSlug, type Tier } from "./types";
 import { isUuid } from "./uuid";
+import { draftHintCookie, encodeDraftHint } from "./draftHint";
 
 /**
  * Local draft of an unfinished conversation (REDESIGN D11).
@@ -100,7 +101,21 @@ function read(scope: string): ConversationDraft | null {
     }
   }
   snapshots.set(scope, value);
+  syncHint(scope, value);
   return value;
+}
+
+/** Mirror slug + step into a cookie so the server renders the right home card (draftHint.ts). */
+function syncHint(scope: string, value: ConversationDraft | null) {
+  if (!persisted(scope) || typeof document === "undefined") return;
+  try {
+    const name = draftHintCookie(scope);
+    document.cookie = hasDraftProgress(value)
+      ? `${name}=${encodeDraftHint({ slug: value!.slug, step: value!.step })}; Path=/app; Max-Age=2592000; SameSite=Lax`
+      : `${name}=; Path=/app; Max-Age=0; SameSite=Lax`;
+  } catch {
+    /* cookies blocked: the card then upgrades after mount, as before */
+  }
 }
 
 function emit(scope: string) {
@@ -109,6 +124,7 @@ function emit(scope: string) {
 
 function write(scope: string, next: ConversationDraft | null) {
   snapshots.set(scope, next);
+  syncHint(scope, next);
   if (persisted(scope) && typeof window !== "undefined") {
     try {
       if (next) window.localStorage.setItem(storageKey(scope), JSON.stringify(next));

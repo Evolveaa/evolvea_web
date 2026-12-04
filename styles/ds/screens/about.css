@@ -46,6 +46,9 @@
       text-decoration: underline;
     }
   }
+  .about-ref:active {
+    opacity: 0.6;
+  }
   .about-ref:focus-visible {
     text-decoration: underline;
   }

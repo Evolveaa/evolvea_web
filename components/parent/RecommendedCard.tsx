@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Button, ConfirmDialog } from "@/components/ds";
 import { hasDraftProgress, useConversationDraft } from "@/lib/conversation/draft";
+import type { DraftHint } from "@/lib/conversation/draftHint";
 
 /** What the server picked for the card (REDESIGN §1.2 priority 2–4, DESIGN-WEB §3.1). */
 export type CardData =
@@ -33,26 +34,36 @@ export interface DraftTitle {
 
 /**
  * DS §6.8 recommended card. A local draft of an unfinished conversation
- * (priority 1) is read after mount and replaces the server's choice
- * (null server snapshot, no hydration mismatch). `locked` (no access) keeps
- * the activation card even when a draft exists.
+ * (priority 1) replaces the server's choice. The server and the first client
+ * render use `hint` (the draft's cookie mirror, draftHint.ts), so the right card
+ * is there from the first paint with no hydration mismatch; after mount the
+ * live localStorage draft takes over. `locked` (no access) keeps the
+ * activation card even when a draft exists.
  */
 export function RecommendedCard({
   card,
   childId,
   drafts,
   locked,
+  hint,
 }: {
   card: CardData | null;
   childId: string;
   drafts: Record<string, DraftTitle>;
   locked: boolean;
+  hint: DraftHint | null;
 }) {
   const t = useTranslations("ev");
   const router = useRouter();
-  const draft = useConversationDraft(childId);
+  const live = useConversationDraft(childId);
+  const hydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const [restartOpen, setRestartOpen] = useState(false);
-  const resume = !locked && hasDraftProgress(draft) && draft && drafts[draft.slug] ? { slug: draft.slug, step: draft.step, ...drafts[draft.slug] } : null;
+  const source: DraftHint | null = hydrated ? (live && hasDraftProgress(live) ? { slug: live.slug, step: live.step } : null) : hint;
+  const resume = !locked && source && drafts[source.slug] ? { slug: source.slug, step: source.step, ...drafts[source.slug] } : null;
 
   if (resume) {
     const n = Math.min(Math.max(resume.step - 1, 1), resume.questions);

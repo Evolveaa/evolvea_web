@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useId, useRef, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
+import { useCallback, useId, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { getPortalRoot } from "@/lib/ui/portal";
 import { IconButton } from "./Button";
@@ -39,6 +39,17 @@ export function Sheet({ open, onClose, title, children, footer, size = "auto", p
   const { mounted } = usePresence(open, EXIT_MS);
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
+  /* an overflowing body must be reachable by keyboard (Tab → arrows / PageDown / Space scroll it) */
+  const [scrollable, setScrollable] = useState(false);
+  const bodyRef = useCallback((el: HTMLDivElement | null) => {
+    if (!el) return;
+    const check = () => setScrollable(el.scrollHeight > el.clientHeight + 1);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    for (const c of Array.from(el.children)) ro.observe(c);
+    return () => ro.disconnect();
+  }, []);
   useModal({ open: open && mounted && client, onClose, panelRef, initialFocusRef: initialFocusRef ?? panelRef });
 
   /* swipe down on the grabber / header to dismiss (touch only) */
@@ -88,7 +99,13 @@ export function Sheet({ open, onClose, title, children, footer, size = "auto", p
             <IconButton icon="close" label={t("common.close")} onClick={onClose} className="sheet__close" />
           </div>
         </div>
-        <div className={padding === "flush" ? "sheet__body sheet__body--flush" : "sheet__body"}>{children}</div>
+        <div
+          ref={bodyRef}
+          className={padding === "flush" ? "sheet__body sheet__body--flush" : "sheet__body"}
+          {...(scrollable ? { tabIndex: 0, role: "region", "aria-labelledby": titleId } : {})}
+        >
+          {children}
+        </div>
         {footer != null && <div className="sheet__footer">{footer}</div>}
       </div>
     </div>,

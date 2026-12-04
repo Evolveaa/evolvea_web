@@ -77,7 +77,7 @@ export default function MessageThread({
       const el = listRef.current;
       if (el) el.scrollTop = el.scrollHeight;
     } else if (messages.length > 0) {
-      endRef.current?.scrollIntoView({ block: "end" });
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
     }
   }, [messages.length, layout]);
 
@@ -124,12 +124,16 @@ export default function MessageThread({
       const fd = new FormData();
       fd.set("child_id", childId);
       fd.set("body", text);
-      const res = await sendMessageAction(null, fd);
-      if (res?.error) {
+      try {
+        const res = await sendMessageAction(null, fd);
+        if (res?.error) {
+          setFailed(true);
+        } else {
+          setBody("");
+          if (fieldRef.current) fieldRef.current.style.height = "";
+        }
+      } catch {
         setFailed(true);
-      } else {
-        setBody("");
-        if (fieldRef.current) fieldRef.current.style.height = "";
       }
     });
   }

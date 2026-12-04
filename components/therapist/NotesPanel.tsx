@@ -73,10 +73,14 @@ export default function NotesPanel({
   function remove(noteId: string) {
     setRowError(false);
     startTransition(async () => {
-      const fd = new FormData();
-      fd.set("note_id", noteId);
-      const res = await deleteNoteAction(fd);
-      if (res?.error) setRowError(true);
+      try {
+        const fd = new FormData();
+        fd.set("note_id", noteId);
+        const res = await deleteNoteAction(fd);
+        if (res?.error) setRowError(true);
+      } catch {
+        setRowError(true);
+      }
     });
   }
 
@@ -159,7 +163,7 @@ export default function NotesPanel({
             placeholder={t("composer.placeholder")}
           />
           <TextField label={t("composer.date")} name="noted_on" type="date" defaultValue={today} max={today} />
-          <Button type="submit" size="compact" block busy={pending}>
+          <Button type="submit" variant="secondary" size="compact" block busy={pending}>
             {pending ? t("composer.saving") : t("composer.submit")}
           </Button>
         </form>

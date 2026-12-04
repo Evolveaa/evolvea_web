@@ -1,4 +1,5 @@
 import "@/styles/ds/screens/plan.css";
+import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { DayHeader, Disclosure, EmptyState, Group, Note, Row, SectionHeader, Tag } from "@/components/ds";
 import { BackLink } from "@/components/parent/BackLink";
@@ -18,6 +19,11 @@ import { conversationCatalog, therapistNamesFor } from "@/lib/parent/data";
 import { conversationRef, planGroups } from "@/lib/parent/view";
 
 const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("evParent");
+  return { title: `${t("plan.title")} · Evolvea` };
+}
 
 /**
  * Celý plán (REDESIGN §1.4): the therapist's plan as a sub-screen of Cvičenia.

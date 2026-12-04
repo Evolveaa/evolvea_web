@@ -106,16 +106,22 @@ export function PictureCarousel({
     if (i >= 0 && i !== index) onIndex(i);
   };
 
+  const keyGo = (i: number) => {
+    const next = Math.max(0, Math.min(n - 1, i));
+    go(next);
+    /* roving tabindex: keyboard focus follows the visible panel, so Enter opens the one shown */
+    (scroller.current?.children[next] as HTMLElement | undefined)?.focus({ preventScroll: true });
+  };
   const onKey = (e: ReactKeyboardEvent) => {
     if (!many) return;
     if (e.key === "ArrowRight") {
       e.preventDefault();
       e.stopPropagation();
-      go(index + 1);
+      keyGo(index + 1);
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
       e.stopPropagation();
-      go(index - 1);
+      keyGo(index - 1);
     }
   };
 

@@ -266,7 +266,7 @@ export default async function ReportPage({
           {stats.length === 0 ? (
             <p className="report-empty">{t("noData")}</p>
           ) : (
-            <table className="report-table">
+            <div className="tp-report-scroll"><table className="report-table">
               <thead>
                 <tr>
                   <th>{t("thDomain")}</th>
@@ -287,7 +287,7 @@ export default async function ReportPage({
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         </section>
 
@@ -314,7 +314,7 @@ export default async function ReportPage({
                 </li>
               )}
             </ul>
-            <table className="report-table">
+            <div className="tp-report-scroll"><table className="report-table">
               <thead>
                 <tr>
                   <th>{tr("thDate")}</th>
@@ -338,7 +338,7 @@ export default async function ReportPage({
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
             {conv.needsSupport.length > 0 && (
               <>
                 <h3 className="report-h3 report-h3--gap">{tr("needsTitle")}</h3>
@@ -361,7 +361,7 @@ export default async function ReportPage({
           {goals.length === 0 ? (
             <p className="report-empty">{t("goalsEmpty")}</p>
           ) : (
-            <table className="report-table">
+            <div className="tp-report-scroll"><table className="report-table">
               <thead>
                 <tr>
                   <th>{t("thGoal")}</th>
@@ -392,7 +392,7 @@ export default async function ReportPage({
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         </section>
 
@@ -455,7 +455,7 @@ export default async function ReportPage({
           {tricky.length === 0 ? (
             <p className="report-empty">{t("trickyEmpty")}</p>
           ) : (
-            <table className="report-table">
+            <div className="tp-report-scroll"><table className="report-table">
               <thead>
                 <tr>
                   <th>{t("thItem")}</th>
@@ -474,7 +474,7 @@ export default async function ReportPage({
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         </section>
 

@@ -65,10 +65,14 @@ export default function TemplatesMenu({
   function remove(templateId: string) {
     setRowError(false);
     startTransition(async () => {
-      const fd = new FormData();
-      fd.set("template_id", templateId);
-      const res = await deleteTemplateAction(fd);
-      if (res?.error) setRowError(true);
+      try {
+        const fd = new FormData();
+        fd.set("template_id", templateId);
+        const res = await deleteTemplateAction(fd);
+        if (res?.error) setRowError(true);
+      } catch {
+        setRowError(true);
+      }
     });
   }
 

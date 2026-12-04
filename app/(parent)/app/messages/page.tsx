@@ -1,4 +1,5 @@
 import "@/styles/ds/screens/messages.css";
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Avatar, EmptyState } from "@/components/ds";
 import MessageThread from "@/components/app/MessageThread";
@@ -7,6 +8,11 @@ import { getThread } from "@/lib/data/messages";
 import { getActiveChild } from "@/lib/data/parent";
 import { getSessionProfile } from "@/lib/data/user";
 import { therapistNamesFor } from "@/lib/parent/data";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("evParent");
+  return { title: `${t("messages.title")} · Evolvea` };
+}
 
 /**
  * Správy (REDESIGN §1.6, DESIGN-WEB §3.3, mockups d, o): title, the therapist

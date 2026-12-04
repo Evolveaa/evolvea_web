@@ -61,6 +61,14 @@
   .tp-actions form {
     display: contents;
   }
+  .tp-meta-wrap {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .tp-report-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+  }
   .tp-actions--center {
     justify-content: center;
   }
@@ -1342,6 +1350,10 @@
     --soft: #333;
     --line: #bbb;
     --line-strong: #999;
+    --accent: #23649f;
+    --strong-tint: #e2ebe2;  --strong-ink: #38634a;  --strong-mark: #4b8a70;
+    --partial-tint: #f2e9d3; --partial-ink: #73551a; --partial-mark: #a07224;
+    --needs-tint: #e8e5f2;   --needs-ink: #544c8a;   --needs-mark: #7b78b6;
     background: #fff;
     color: #000;
   }
