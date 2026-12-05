@@ -10,6 +10,18 @@ export const COMMISSION_PER_FAMILY_EUR =
   Math.round(MONTHLY_PRICE_EUR * COMMISSION_RATE * 100) / 100;
 export const TRIAL_DAYS = 14;
 
+/**
+ * Billing is paused: no trial, price, lock, checkout or commission is shown
+ * anywhere and every family may practise. Server-side only; set
+ * EVOLVEA_BILLING=on (and redeploy) to turn the subscription model back on.
+ */
+export const BILLING_ENABLED = billingEnabledFrom(process.env.EVOLVEA_BILLING);
+
+/** Strict parse of the flag: only the exact value "on" enables billing. */
+export function billingEnabledFrom(value: string | undefined): boolean {
+  return value === "on";
+}
+
 export type AccessState = "active" | "trial" | "expired" | "canceled" | "none";
 
 export function accessState(sub: SubscriptionRow | null | undefined, now = new Date()): AccessState {
@@ -23,6 +35,20 @@ export function accessState(sub: SubscriptionRow | null | undefined, now = new D
 export function hasAccess(sub: SubscriptionRow | null | undefined, now = new Date()): boolean {
   const state = accessState(sub, now);
   return state === "active" || state === "trial";
+}
+
+/** Pure core of canPractise: the flag is a parameter so it can be tested. */
+export function canPractiseWith(
+  billingEnabled: boolean,
+  sub: SubscriptionRow | null | undefined,
+  now = new Date(),
+): boolean {
+  return !billingEnabled || hasAccess(sub, now);
+}
+
+/** May the family practise right now? Everyone may while billing is paused. */
+export function canPractise(sub: SubscriptionRow | null | undefined, now = new Date()): boolean {
+  return canPractiseWith(BILLING_ENABLED, sub, now);
 }
 
 export function trialDaysLeft(sub: SubscriptionRow, now = new Date()): number {

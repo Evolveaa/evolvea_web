@@ -6,7 +6,7 @@ import { BottomDock, ChipList, Disclosure, FactStrip, Group, Note } from "@/comp
 import { BackLink } from "@/components/parent/BackLink";
 import { DetailActions, DetailOtherDraft } from "@/components/parent/DetailActions";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
-import { hasAccess } from "@/lib/billing";
+import { canPractise } from "@/lib/billing";
 import { contentLangFor, loadConversation, loadConversationCatalog } from "@/lib/conversation/content";
 import { formatKind, isReflection, materialsOf, minutesOf } from "@/lib/conversation/meta";
 import { getConversationProgress, getConversationRows } from "@/lib/data/conversation";
@@ -128,7 +128,7 @@ export default async function ConversationDetailPage({ params }: Params) {
         <DetailOtherDraft slug={ex.slug} childId={child.id} titles={titles} />
       </div>
       <BottomDock inlineOnDesktop>
-        <DetailActions slug={ex.slug} childId={child.id} locked={!hasAccess(sub)} />
+        <DetailActions slug={ex.slug} childId={child.id} locked={!canPractise(sub)} />
       </BottomDock>
     </div>
   );

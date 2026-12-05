@@ -4,7 +4,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { DayHeader, Disclosure, EmptyState, Group, Note, Row, SectionHeader, Tag } from "@/components/ds";
 import { BackLink } from "@/components/parent/BackLink";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
-import { hasAccess } from "@/lib/billing";
+import { canPractise } from "@/lib/billing";
 import {
   appWeekdayIndex,
   buildWeekOverview,
@@ -64,7 +64,7 @@ export default async function PlanPage() {
     );
   }
 
-  const locked = !hasAccess(sub);
+  const locked = !canPractise(sub);
   const week = buildWeekOverview(plan, sessions);
   const groups = planGroups(week.all);
   const rhythm = buildWeeklyRhythm(week.all);

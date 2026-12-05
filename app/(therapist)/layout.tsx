@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { AppNav, dsViewport } from "@/components/ds";
 import DsRoot from "@/components/ds/DsRoot";
 import TherapistAside from "@/components/therapist/TherapistAside";
+import { BILLING_ENABLED } from "@/lib/billing";
 import { getUnreadCount } from "@/lib/data/unread";
 import { requireRole } from "@/lib/data/user";
 import "@/styles/ds/screens/therapist.css";
@@ -41,7 +42,7 @@ export default async function TherapistLayout({ children }: Readonly<{ children:
           },
           { href: "/therapist/library", label: t("tabs.library"), icon: "library" },
           { href: "/therapist/invites", label: t("tabs.invites"), icon: "mail" },
-          { href: "/therapist/referrals", label: t("tabs.referrals"), icon: "coin" },
+          ...(BILLING_ENABLED ? [{ href: "/therapist/referrals", label: t("tabs.referrals"), icon: "coin" as const }] : []),
         ]}
         aside={<TherapistAside name={profile.full_name} role={tt("nav.role")} />}
       >

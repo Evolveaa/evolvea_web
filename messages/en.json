@@ -418,6 +418,7 @@
     "invites": {
       "pageTitle": "Invites",
       "pageLead": "Every child joins Evolvea through your code — it links the family to you and counts toward your commissions.",
+      "pageLeadNeutral": "Every child joins Evolvea through your code — it links the family to you.",
       "formTitle": "Invite a family",
       "formLead": "Create a code for a specific child and send it to the parent.",
       "childName": "Child's first name",

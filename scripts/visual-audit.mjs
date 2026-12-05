@@ -23,6 +23,9 @@ const SHOTS = process.env.SHOTS ?? "./audit-shots";
 const PASSWORD = process.env.E2E_PASSWORD ?? "EvolveaDemo2026";
 const PARENT = process.env.E2E_PARENT ?? "stuodstrelovaci+test@gmail.com";
 const THERAPIST = process.env.E2E_THERAPIST ?? "stuodstrelovaci+logoped@gmail.com";
+// Set EVOLVEA_BILLING=on here only when the server under test runs with billing on;
+// otherwise the checkout and referrals pages redirect and are skipped.
+const BILLING_ON = process.env.EVOLVEA_BILLING === "on";
 const WIDTHS = (process.env.AUDIT_WIDTHS ?? "390,768,1280").split(",").map(Number);
 const THEMES = (process.env.AUDIT_THEMES ?? "light,dark").split(",");
 mkdirSync(SHOTS, { recursive: true });
@@ -152,7 +155,7 @@ for (const width of WIDTHS) {
       await audit(page, "parent-messages", "/app/messages", tag);
       await audit(page, "parent-profile", "/app/profile", tag);
       await audit(page, "parent-about", "/app/profile/about", tag);
-      await audit(page, "parent-checkout", "/app/checkout", tag);
+      if (BILLING_ON) await audit(page, "parent-checkout", "/app/checkout", tag);
       await audit(page, "cv-detail", "/app/conversation/cv-06", tag);
       await audit(page, "cv-intro", "/app/play/cv-06?restart=1", tag);
       await audit(page, "cv-pictures", null, tag, async (p) => {
@@ -210,7 +213,7 @@ for (const width of WIDTHS) {
       await audit(page, "therapist-library", "/therapist/library", tag);
       const preview = await firstHref(page, "/therapist/preview/");
       if (preview) await audit(page, "therapist-preview", preview, tag);
-      for (const p of ["library/new", "invites", "referrals"]) await audit(page, `therapist-${p.replace("/", "-")}`, `/therapist/${p}`, tag);
+      for (const p of BILLING_ON ? ["library/new", "invites", "referrals"] : ["library/new", "invites"]) await audit(page, `therapist-${p.replace("/", "-")}`, `/therapist/${p}`, tag);
       await ctx.close();
     }
   }

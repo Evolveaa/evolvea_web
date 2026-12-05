@@ -418,6 +418,7 @@
     "invites": {
       "pageTitle": "Pozvánky",
       "pageLead": "Každé dieťa vstupuje do Evolvey cez váš kód — tým sa rodina prepojí s vami a počíta sa do vašich provízií.",
+      "pageLeadNeutral": "Každé dieťa vstupuje do Evolvey cez váš kód — tým sa rodina prepojí s vami.",
       "formTitle": "Pozvať rodinu",
       "formLead": "Vytvorte kód pre konkrétne dieťa a pošlite ho rodičovi.",
       "childName": "Krstné meno dieťaťa",

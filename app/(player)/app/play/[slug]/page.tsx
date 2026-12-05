@@ -4,7 +4,7 @@ import { getLocale } from "next-intl/server";
 import ConversationPlayer from "@/components/conversation/ConversationPlayer";
 import { parseReviewQuery, reviewAllowed, wantsRestart } from "@/components/conversation/review";
 import { conversationTitles, reflectionHrefFor } from "@/components/conversation/server";
-import { hasAccess } from "@/lib/billing";
+import { canPractise } from "@/lib/billing";
 import { contentLangFor, loadConversation } from "@/lib/conversation/content";
 import { isConversationSlug } from "@/lib/conversation/types";
 import { getConversationRows } from "@/lib/data/conversation";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 /**
  * Free conversation play (REDESIGN §1.3, §3.1): any of the 20 conversation
  * exercises, for the active child. Gated like every player route: parent →
- * child → living trial or subscription (§2.8). The exercise must exist as an
+ * child → living trial or subscription when billing is enabled (§2.8). The exercise must exist as an
  * active DB row (the session references it); until the 20 rows are seeded the
  * route is a 404.
  */
@@ -41,7 +41,7 @@ export default async function PlayConversationPage({ params, searchParams }: { p
     getLocale(),
     searchParams,
   ]);
-  if (!hasAccess(sub)) redirect("/app/checkout");
+  if (!canPractise(sub)) redirect("/app/checkout");
 
   const row = rows.get(slug);
   if (!row || !row.is_active) notFound();

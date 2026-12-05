@@ -9,7 +9,7 @@ import { hasDraftProgress, useConversationDraft } from "@/lib/conversation/draft
 /**
  * Detail dock (DS §8.3, REDESIGN §1.3): "Začať", or — with a local draft of this
  * exercise — "Pokračovať" with the plain link "Začať odznova" above it. Without
- * access the one primary action is the activation. Reads the draft after mount.
+ * access (only possible when billing is enabled) the one primary action is the activation. Reads the draft after mount.
  */
 export function DetailActions({ slug, childId, locked }: { slug: string; childId: string; locked: boolean }) {
   const t = useTranslations("ev");

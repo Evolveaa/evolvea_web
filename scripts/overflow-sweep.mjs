@@ -11,6 +11,9 @@ import { chromium } from "playwright";
 
 const BASE = (process.env.BASE_URL ?? "http://localhost:3100").replace(/\/$/, "");
 const PASSWORD = process.env.E2E_PASSWORD ?? "EvolveaDemo2026";
+// Set EVOLVEA_BILLING=on here only when the server under test runs with billing on;
+// otherwise the checkout and referrals pages redirect and are skipped.
+const BILLING_ON = process.env.EVOLVEA_BILLING === "on";
 const PARENT = process.env.E2E_PARENT ?? "stuodstrelovaci+test@gmail.com";
 const THERAPIST = process.env.E2E_THERAPIST ?? "stuodstrelovaci+logoped@gmail.com";
 const WIDTHS = (process.env.SWEEP_WIDTHS ?? "320,390").split(",").map(Number);
@@ -74,14 +77,14 @@ for (const w of WIDTHS) {
   await sweep(
     w,
     PARENT,
-    ["/app", "/app/plan", "/app/progress", "/app/messages", "/app/profile", "/app/profile/about", "/app/checkout", "/app/conversation/cv-13", "/app/play/cv-13"],
+    ["/app", "/app/plan", "/app/progress", "/app/messages", "/app/profile", "/app/profile/about", ...(BILLING_ON ? ["/app/checkout"] : []), "/app/conversation/cv-13", "/app/play/cv-13"],
     async (page) => (await hrefs(page, "/app/plan", "/app/exercise/")).slice(0, 4),
   );
   console.log(`\n=== therapist ${w}px ===`);
   await sweep(
     w,
     THERAPIST,
-    ["/therapist", "/therapist/library", "/therapist/library/new", "/therapist/invites", "/therapist/referrals"],
+    ["/therapist", "/therapist/library", "/therapist/library/new", "/therapist/invites", ...(BILLING_ON ? ["/therapist/referrals"] : [])],
     async (page) => {
       const fam = (await hrefs(page, "/therapist", "/therapist/families/")).filter((h) => /^\/therapist\/families\/[^/]+$/.test(h)).slice(0, 2);
       return fam.flatMap((f) => [f, `${f}/plan`, `${f}/report`]);

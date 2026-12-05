@@ -3,6 +3,7 @@ import { Group, Row, SectionHeader, Tag, EmptyState } from "@/components/ds";
 import ConfirmSubmit from "@/components/app/ConfirmSubmit";
 import InviteForm, { CopyButton } from "@/components/therapist/InviteForm";
 import PageHeader from "@/components/therapist/PageHeader";
+import { BILLING_ENABLED } from "@/lib/billing";
 import { getInvites } from "@/lib/data/therapist";
 import { deleteInviteAction } from "@/lib/therapist/actions";
 
@@ -16,7 +17,7 @@ export default async function InvitesPage() {
 
   return (
     <>
-      <PageHeader title={t("pageTitle")} lede={t("pageLead")} />
+      <PageHeader title={t("pageTitle")} lede={BILLING_ENABLED ? t("pageLead") : t("pageLeadNeutral")} />
 
       <div className="tp-split">
         <InviteForm />

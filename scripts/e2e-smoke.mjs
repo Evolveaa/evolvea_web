@@ -33,6 +33,9 @@ const PASSWORD = process.env.E2E_PASSWORD ?? "EvolveaDemo2026";
 const PARENT = process.env.E2E_PARENT ?? "stuodstrelovaci+test@gmail.com";
 const THERAPIST = process.env.E2E_THERAPIST ?? "stuodstrelovaci+logoped@gmail.com";
 const SAVE = process.env.E2E_SAVE === "1";
+// Set EVOLVEA_BILLING=on here only when the server under test runs with billing on;
+// otherwise the checkout and referrals pages redirect and are skipped.
+const BILLING_ON = process.env.EVOLVEA_BILLING === "on";
 const CV = "cv-15";
 mkdirSync(SHOTS, { recursive: true });
 
@@ -209,10 +212,14 @@ let cvSeeded = true;
     assertClean(page, "profile/about");
   });
 
-  await step("checkout (mock gateway)", async () => {
+  await step(BILLING_ON ? "checkout (mock gateway)" : "checkout redirects to /app (billing off)", async () => {
     await go(page, "/app/checkout");
-    await seen(page.locator("main h1").first(), "checkout heading");
-    await shot(page, "16-parent-checkout", false);
+    if (BILLING_ON) {
+      await seen(page.locator("main h1").first(), "checkout heading");
+      await shot(page, "16-parent-checkout", false);
+    } else {
+      expect(new URL(page.url()).pathname === "/app", `checkout should redirect to /app, got ${page.url()}`);
+    }
     assertClean(page, "checkout");
   });
 
@@ -324,7 +331,7 @@ let cvSeeded = true;
     await login(page, THERAPIST);
     expect(new URL(page.url()).pathname === "/therapist", `landed on ${page.url()}`);
     await seen(heading(page, "Vaše rodiny"), "dashboard heading");
-    for (const tab of ["Rodiny", "Knižnica", "Pozvánky", "Provízie"]) await seen(page.getByRole("link", { name: new RegExp(`^${tab}`) }).first(), `tab ${tab}`);
+    for (const tab of BILLING_ON ? ["Rodiny", "Knižnica", "Pozvánky", "Provízie"] : ["Rodiny", "Knižnica", "Pozvánky"]) await seen(page.getByRole("link", { name: new RegExp(`^${tab}`) }).first(), `tab ${tab}`);
     await shot(page, "40-therapist-dashboard");
     assertClean(page, "dashboard");
   });
@@ -387,6 +394,11 @@ let cvSeeded = true;
 
   await step("invites, referrals, new exercise form", async () => {
     for (const [path, name] of [["/therapist/invites", "46-invites"], ["/therapist/referrals", "47-referrals"], ["/therapist/library/new", "48-exercise-form"]]) {
+      if (path === "/therapist/referrals" && !BILLING_ON) {
+        await go(page, path);
+        expect(new URL(page.url()).pathname === "/therapist", `referrals should redirect to /therapist, got ${page.url()}`);
+        continue;
+      }
       await go(page, path);
       await seen(page.locator("main h1").first(), `${path} heading`);
       await shot(page, name);

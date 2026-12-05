@@ -3,7 +3,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { Avatar, Button, EmptyState, SectionHeader, StatStrip, Tag } from "@/components/ds";
 import { AdherenceMeter, CellTitle, DataTable, type TableRow } from "@/components/therapist/DataTable";
 import PageHeader from "@/components/therapist/PageHeader";
-import { accessState, trialDaysLeft } from "@/lib/billing";
+import { BILLING_ENABLED, accessState, trialDaysLeft } from "@/lib/billing";
 import { childAge } from "@/lib/conversation/age";
 import { getFamilies, type FamilyOverview } from "@/lib/data/therapist";
 import { getSessionProfile } from "@/lib/data/user";
@@ -101,7 +101,7 @@ export default async function TherapistDashboard({ searchParams }: { searchParam
           </span>
         ),
         week: week(f),
-        sub: subscription(f),
+        ...(BILLING_ENABLED ? { sub: subscription(f) } : {}),
       },
     };
   });
@@ -118,7 +118,7 @@ export default async function TherapistDashboard({ searchParams }: { searchParam
         parent: f.parentName,
         last: <span className="tp-soft">{lastActivity(f)}</span>,
         week: week(f),
-        sub: subscription(f),
+        ...(BILLING_ENABLED ? { sub: subscription(f) } : {}),
       },
     };
   });
@@ -128,7 +128,7 @@ export default async function TherapistDashboard({ searchParams }: { searchParam
     { key: "parent", label: t("parentLabel"), width: "minmax(0, 1.1fr)", narrow: "meta" as const },
     { key: third.key, label: third.label, width: "minmax(0, 1.7fr)", narrow: third.key === "reason" ? ("reason" as const) : ("meta" as const) },
     { key: "week", label: tt("dash.colWeek"), width: "108px", narrow: "meta" as const },
-    { key: "sub", label: tt("dash.colSub"), width: "minmax(0, 1fr)", narrow: "meta" as const },
+    ...(BILLING_ENABLED ? [{ key: "sub", label: tt("dash.colSub"), width: "minmax(0, 1fr)", narrow: "meta" as const }] : []),
   ];
 
   return (

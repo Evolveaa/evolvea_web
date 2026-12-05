@@ -418,6 +418,7 @@
     "invites": {
       "pageTitle": "Einladungen",
       "pageLead": "Jedes Kind kommt über Ihren Code zu Evolvea — so wird die Familie mit Ihnen verknüpft und zählt zu Ihren Provisionen.",
+      "pageLeadNeutral": "Jedes Kind kommt über Ihren Code zu Evolvea — so wird die Familie mit Ihnen verknüpft.",
       "formTitle": "Familie einladen",
       "formLead": "Erstellen Sie einen Code für ein bestimmtes Kind und senden Sie ihn den Eltern.",
       "childName": "Vorname des Kindes",

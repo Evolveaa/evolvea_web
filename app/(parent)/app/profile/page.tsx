@@ -15,7 +15,7 @@ import {
 import { ChildSheet } from "@/components/parent/ChildSheet";
 import { AccountRows, ChildRows, DangerRows, TextSizeRow, VoiceConsentRow } from "@/components/parent/ProfileControls";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
-import { accessState, trialDaysLeft } from "@/lib/billing";
+import { BILLING_ENABLED, accessState, trialDaysLeft } from "@/lib/billing";
 import { childAge } from "@/lib/conversation/age";
 import { loadConversationAbout } from "@/lib/conversation/content";
 import { getActiveChild, getActivePlan, getSubscription } from "@/lib/data/parent";
@@ -107,13 +107,17 @@ export default async function ProfilePage() {
         </>
       )}
 
-      <SectionHeader id="profile-sub" title={tp("profile.subscription")} />
-      <Group list labelledBy="profile-sub">
-        <SettingsRow label={tp("profile.planName")} value={stateLabel} href="/app/checkout" />
-        {state !== "active" && (
-          <SettingsRow action label={tp("profile.activate")} value={tp("pricePerMonth", { value: price })} href="/app/checkout" />
-        )}
-      </Group>
+      {BILLING_ENABLED && (
+        <>
+          <SectionHeader id="profile-sub" title={tp("profile.subscription")} />
+          <Group list labelledBy="profile-sub">
+            <SettingsRow label={tp("profile.planName")} value={stateLabel} href="/app/checkout" />
+            {state !== "active" && (
+              <SettingsRow action label={tp("profile.activate")} value={tp("pricePerMonth", { value: price })} href="/app/checkout" />
+            )}
+          </Group>
+        </>
+      )}
 
       <SectionHeader id="profile-voice" title={tp("profile.voice")} />
       <Group list labelledBy="profile-voice">
@@ -141,7 +145,7 @@ export default async function ProfilePage() {
         <AccountRows />
       </Group>
       <Group list className="profile-danger" label={tp("profile.account")}>
-        <DangerRows childId={child.id} childName={child.first_name} canCancel={state === "active"} />
+        <DangerRows childId={child.id} childName={child.first_name} canCancel={BILLING_ENABLED && state === "active"} />
       </Group>
 
       <p className="t-foot t-soft profile-foot">

@@ -28,7 +28,7 @@ import {
 import { formatKind, materialsOf, minutesOf, toSummary } from "../lib/conversation/meta";
 import { AREA_DOMAIN, type ConversationExercise, type Tier } from "../lib/conversation/types";
 import { domainStats, trickyByExercise, trickyItems } from "../lib/data/parent";
-import { hasAccess, type SubscriptionRow } from "../lib/billing";
+import { canPractiseWith, hasAccess, type SubscriptionRow } from "../lib/billing";
 
 const CONTENT = join(__dirname, "..", "content", "exercises", "conversation");
 const bundle = (lang: "sk" | "en", n: number): ConversationExercise =>
@@ -359,14 +359,17 @@ test("conversation sessions never affect domain percentages or tricky items", ()
 
 /* ---------------------------------------------------------------- subscription gate of the save action (§2.6 step 5) */
 
-test("save gate: only trial and active subscriptions may record a conversation", () => {
+test("save gate (billing on): only trial and active subscriptions may record a conversation", () => {
   const now = new Date("2026-12-04T12:00:00Z");
   const sub = (status: string, trialEnds: string) =>
     ({ status, trial_ends_at: trialEnds }) as unknown as SubscriptionRow;
   assert.equal(hasAccess(sub("trial", "2026-12-10T00:00:00Z"), now), true);
   assert.equal(hasAccess(sub("active", "2026-01-01T00:00:00Z"), now), true);
-  assert.equal(hasAccess(sub("trial", "2026-12-01T00:00:00Z"), now), false, "expired trial → access");
+  assert.equal(hasAccess(sub("trial", "2026-12-01T00:00:00Z"), now), false, "expired trial → no access");
   assert.equal(hasAccess(sub("canceled", "2026-12-10T00:00:00Z"), now), false);
-  // a child the parent does not own: RLS hides the subscription → access
+  // no subscription row → no access while billing is on. Ownership of the
+  // child is enforced by RLS on insert (sessions_insert / is_parent_of), not here.
   assert.equal(hasAccess(null, now), false);
+  // billing paused: the gate is open for every state
+  assert.equal(canPractiseWith(false, null, now), true);
 });

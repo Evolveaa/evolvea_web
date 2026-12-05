@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { getLocale } from "next-intl/server";
-import { hasAccess } from "@/lib/billing";
+import { canPractise } from "@/lib/billing";
 import { getSubscription } from "@/lib/data/parent";
 import { createClient } from "@/lib/supabase/server";
 import type { Json } from "@/lib/database.types";
@@ -89,7 +89,7 @@ export async function completeConversationSessionAction(
     if (answers.length !== bundle.questions.length) return { ok: false, error: "invalid" };
 
     // 5. subscription (RLS does not know about subscriptions)
-    if (!hasAccess(await getSubscription(input.childId))) return { ok: false, error: "access" };
+    if (!canPractise(await getSubscription(input.childId))) return { ok: false, error: "access" };
 
     // 6. plan item: the hint only if it is in the child's active plan for this exercise
     const { data: plan } = await supabase

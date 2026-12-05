@@ -17,7 +17,7 @@ Jednoduchý sprievodca aplikáciou — ľudskou rečou, bez technických výrazo
 - Logopéd v aplikácii vytvorí **pozvánku** pre konkrétne dieťa a dostane krátky **kód** (napríklad `ABCD2345`).
 - Kód pošle rodičovi (stačí e-mailom alebo ho nadiktovať).
 - Rodič sa zaregistruje ako rodič, zadá kód — a hotovo: dieťa je prepojené so svojím logopédom.
-- Rodina má **14 dní zadarmo na vyskúšanie**. Potom si predplatné aktivuje kartou (9,90 € mesačne, kedykoľvek zrušiteľné). Platobná brána je zatiaľ testovacia — nič sa reálne neúčtuje.
+- Aplikácia je zatiaľ **bez predplatného a bez platieb**: rodina môže cvičiť bez obmedzenia a nič sa neúčtuje. (Spoplatnenie je pripravené a dá sa zapnúť neskôr.)
 
 ## Čo vidí a robí rodič
 
@@ -29,7 +29,7 @@ Aplikácia má štyri záložky. Na telefóne sú dole, na tablete hore a na po�
   - **Rozhovory** sú zoradené podľa oblastí (príbehy, logika, slová a hlásky, emócie, premýšľanie o vlastnom myslení) a filtrované podľa veku dieťaťa. Rodič ich môže robiť kedykoľvek, aj nad rámec plánu.
 - **Pokrok** je pokojný prehľad: koľko cvičení ste spolu urobili, ktoré rozhovory ste už vyskúšali, na čom sa s logopédom pracuje a čo sa oplatí zopakovať. Nasleduje história po dňoch, kde sa každé cvičenie dá otvoriť aj s poznámkou. **Rodič tu nevidí body, percentá ani série**. Čísla patria logopédovi, rodič má vidieť, čo ste spolu robili.
 - **Správy** sú priama linka na logopéda: otázky, odpovede a oznámenia o novom pláne. Nová správa sa ukáže ako malá modrá bodka.
-- **Profil** obsahuje dieťa (meno a rok narodenia; nič viac o ňom neukladáme), logopéda, predplatné, súhlas s hlasovými nahrávkami, jazyk, vzhľad (svetlý, tmavý alebo podľa systému) a veľkosť textu. Je tu aj **O metóde** (z čoho cvičenia vychádzajú, vrátane metodiky logopedických cvičení) a **vymazanie všetkých údajov dieťaťa** jedným tlačidlom.
+- **Profil** obsahuje dieťa (meno a rok narodenia; nič viac o ňom neukladáme), logopéda, súhlas s hlasovými nahrávkami, jazyk, vzhľad (svetlý, tmavý alebo podľa systému) a veľkosť textu. Je tu aj **O metóde** (z čoho cvičenia vychádzajú, vrátane metodiky logopedických cvičení) a **vymazanie všetkých údajov dieťaťa** jedným tlačidlom.
 
 ## Ako prebieha rozhovor
 
@@ -68,7 +68,7 @@ Okrem **20 rozhovorov rodič – dieťa** (pre deti od 6 do 12 rokov, po slovens
 
 ## Čo vidí a robí logopéd
 
-- **Rodiny** — prehľad všetkých svojich klientov na jednej obrazovke: sekcia **„Potrebujú pozornosť“** hneď hore ukáže rodiny, ktoré stíchli, spomalili alebo nestíhajú týždenný plán (s dôvodom pri každej), ostatné sú „v dobrom rytme“. Pri každej rodine vidno plnenie plánu (napr. 3 z 8 cvičení tento týždeň), neprečítané správy a stav predplatného.
+- **Rodiny** — prehľad všetkých svojich klientov na jednej obrazovke: sekcia **„Potrebujú pozornosť“** hneď hore ukáže rodiny, ktoré stíchli, spomalili alebo nestíhajú týždenný plán (s dôvodom pri každej), ostatné sú „v dobrom rytme“. Pri každej rodine vidno plnenie plánu (napr. 3 z 8 cvičení tento týždeň), neprečítané správy.
 - **Detail dieťaťa** — všetko o jednom dieťati:
   - úspešnosť podľa oblastí,
   - pri rozhovoroch každú otázku s tým, ako dieťa odpovedalo (silná, čiastočná, potrebuje oporu), a príklad odpovede, ktorý rodič vybral,
@@ -82,18 +82,17 @@ Okrem **20 rozhovorov rodič – dieťa** (pre deti od 6 do 12 rokov, po slovens
 - **Správa o pokroku** — jedným klikom sa vygeneruje tlačiteľná správa za 4/8/12 týždňov: súhrn, oblasti s trendmi, rozhovory, ciele, metakognícia, čo robí problém, poznámky rodiča — pripravená na tlač či PDF pre rodiča, pediatra alebo poisťovňu.
 - **Knižnica** — 20 rozhovorov a 73 vstavaných cvičení sa dá prezrieť a **vyskúšať naostro** v náhľade (náhľad nič neukladá), prehľadne zoskupených podľa oblastí. Ktorékoľvek cvičenie sa dá **zduplikovať do vlastnej upraviteľnej kópie** a logopéd si vie **vytvoriť vlastné cvičenia** v jednoduchom formulári (výber z možností, rečové kartičky alebo vedená aktivita) — bez akéhokoľvek programovania.
 - **Pozvánky** — tu vznikajú kódy pre nové rodiny; kód sa dá skopírovať alebo rovno poslať e-mailom.
-- **Provízie** — za každú aktívne platiacu rodinu, ktorú logopéd priviedol, mu patrí 30 % z predplatného (2,97 € mesačne za rodinu). Stránka ukazuje aktuálnu aj potenciálnu sumu.
+- **Provízie** — zatiaľ vypnuté, kým je predplatné pozastavené.
 
 ## Celý tok v skratke
 
 1. Logopéd pozve rodinu kódom.
-2. Rodič sa zaregistruje, zadá kód, začne 14-dňové skúšanie.
+2. Rodič sa zaregistruje a zadá kód.
 3. Logopéd zostaví dieťaťu plán cvičení.
 4. Rodina cvičí — každý večer pár minút podľa plánu a k tomu rozhovory podľa chuti.
 5. Výsledky, odpovede a poznámky tečú automaticky k logopédovi.
 6. Logopéd reaguje: správou, úpravou plánu, ubratím pomoci, ťažšími cvičeniami.
-7. Rodina po skúšaní zaplatí predplatné; logopéd z neho dostáva províziu.
-8. A znova od bodu 4 — deň po dni, krok za krokom.
+7. A znova od bodu 4 — deň po dni, krok za krokom.
 
 ## Súkromie a bezpečnosť (ľudskou rečou)
 

@@ -39,9 +39,9 @@ Demo účty (heslo pre všetky: `EvolveaDemo2026`):
 | Rola | E-mail |
 |---|---|
 | Logopéd | `stuodstrelovaci+logoped@gmail.com` |
-| Rodič — test, všetky cvičenia + aktívne predplatné | `stuodstrelovaci+test@gmail.com` |
-| Rodič — aktívne predplatné, 3 týždne dát | `stuodstrelovaci+rodic1@gmail.com` |
-| Rodič — čerstvý trial | `stuodstrelovaci+rodic2@gmail.com` |
+| Rodič — test, všetky cvičenia (s `EVOLVEA_BILLING=on`: aktívne predplatné) | `stuodstrelovaci+test@gmail.com` |
+| Rodič — 3 týždne dát (s `EVOLVEA_BILLING=on`: aktívne predplatné) | `stuodstrelovaci+rodic1@gmail.com` |
+| Rodič — čerstvé konto (s `EVOLVEA_BILLING=on`: trial) | `stuodstrelovaci+rodic2@gmail.com` |
 
 Všetky demo účty sú vopred potvrdené (prihlásenie funguje okamžite, bez e-mailu).
 
@@ -54,7 +54,7 @@ app/
                   rozhovory podľa oblastí a veku) · Pokrok · Správy · Profil
                   (+ /app/profile/about „O metóde“ s #metodika) · podobrazovky
                   /app/plan (Celý plán), /app/conversation/[slug] (detail
-                  rozhovoru), /app/checkout (mock platobná brána).
+                  rozhovoru), /app/checkout (mock platobná brána; s vypnutým billingom presmeruje na /app).
                   /app/child a /app/metodika len presmerúvajú.
   (player)/       prehrávače na celú obrazovku: /app/play/[slug] (rozhovor),
                   /app/exercise/[planItemId] (položka plánu, rozhovor alebo
@@ -62,7 +62,7 @@ app/
                   nič neukladá)
   (therapist)/    Rodiny (triáž) · detail dieťaťa (výsledky, rozhovory, správy,
                   ciele, klinické poznámky) · tlačiteľná správa · plán builder
-                  (+ šablóny) · knižnica + vlastné cvičenia · pozvánky · provízie
+                  (+ šablóny) · knižnica + vlastné cvičenia · pozvánky · provízie (len s `EVOLVEA_BILLING=on`)
 components/
   ds/             dizajnový systém (Button, Group, Sheet, TierBar, AppNav, …)
   conversation/   prehrávač rozhovorov
@@ -144,9 +144,15 @@ výkonu (`sessions.detail.metacognition`).
 - Odporúčanie pre produkciu (nastavenie v Supabase dashboarde): zapnúť
   leaked-password protection (HaveIBeenPwned) a vlastné SMTP.
 
-### Predplatné (mock)
+### Predplatné (mock) — momentálne pozastavené
 
-Uplatnenie pozvánky otvára 14-dňový trial (`subscriptions`). `/app/checkout`
+Fakturácia je predvolene **vypnutá**: každá rodina môže cvičiť, nezobrazuje sa
+trial, cena, zámok ani provízie a `/app/checkout` aj `/therapist/referrals`
+presmerúvajú. Zapína sa serverovou premennou `EVOLVEA_BILLING=on` (presná
+hodnota `on`; číta sa pri štarte, po zmene treba redeploy). Kód a texty
+predplatného zostávajú zachované.
+
+Po zapnutí: uplatnenie pozvánky otvára 14-dňový trial (`subscriptions`). `/app/checkout`
 je **priznaná testovacia brána** — nič sa neúčtuje; aktivácia prepne stav,
 DB trigger stráži povolené prechody. Provízie logopéda (30 %, 2,97 €/rodina/mes.)
 sa počítajú z aktívnych predplatných.

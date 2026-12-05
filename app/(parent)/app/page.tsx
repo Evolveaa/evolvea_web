@@ -9,7 +9,7 @@ import { ConversationAreas, type AreaGroup } from "@/components/parent/Conversat
 import { RecommendedCard, type CardData, type DraftTitle } from "@/components/parent/RecommendedCard";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
 import { SubscriptionNote } from "@/components/parent/SubscriptionNote";
-import { accessState, hasAccess, trialDaysLeft } from "@/lib/billing";
+import { BILLING_ENABLED, accessState, canPractise, trialDaysLeft } from "@/lib/billing";
 import { childAge, defaultAgeFilter, fitsAge, parseAgeFilter, recommendedNext } from "@/lib/conversation/age";
 import { formatKind, materialsOf, minutesOf } from "@/lib/conversation/meta";
 import { AREAS, type ConversationSummary } from "@/lib/conversation/types";
@@ -65,7 +65,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
   const now = new Date();
   const state = accessState(sub, now);
-  const locked = !hasAccess(sub, now);
+  const locked = !canPractise(sub, now);
   const week = buildWeekOverview(plan, sessions, now);
   const dose = doseEntries(week);
   const doneToday = dose.filter((e) => e.doneToday).length;
@@ -182,7 +182,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
   /* ---------------- trial note */
   const subNote =
-    state === "trial" && sub ? (
+    BILLING_ENABLED && state === "trial" && sub ? (
       <SubscriptionNote
         title={tp("home.sub.title")}
         line={trialEndsToday(sub, now) ? tp("home.sub.lastDay", { value: price }) : tp("home.sub.daysLeft", { n: trialDaysLeft(sub, now), value: price })}
