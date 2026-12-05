@@ -128,7 +128,8 @@ const stepName = (page) => page.locator(".player-bar__step").first().innerText()
   const page = await newPage({ width: 1280, height: 900 });
   await step("landing renders with its sign-in link", async () => {
     await go(page, "/");
-    await seen(page.locator(".hero"), "hero");
+    await seen(page.locator(".lp h1"), "hero headline");
+    await seen(page.locator(".lp [data-orb]").first(), "hero orb");
     await seen(page.getByRole("link", { name: "Prihlásiť sa" }).first(), "sign-in link");
     await shot(page, "00-landing", false);
     assertClean(page, "landing");
