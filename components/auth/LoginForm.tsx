@@ -71,7 +71,7 @@ export default function LoginForm({
 
       {state?.error === "unconfirmed" && state.sentTo && <ResendButton email={state.sentTo} className="au-extra" />}
 
-      <p className="t-body au-alt">
+      <p className="t-body au-alt au-alt--signup">
         {t("login.noAccount")}{" "}
         <Link href="/register" className="au-link">
           {t("login.goRegister")}

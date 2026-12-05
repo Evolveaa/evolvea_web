@@ -6,7 +6,7 @@
  * dependencies into joinCore().
  */
 
-/** Interest keys the second step offers; the database accepts `^[a-z_]{1,24}$`. */
+/** Interest keys the database accepts (older entries; the form no longer asks). */
 export const INTEREST_KEYS = ["stories", "logic", "feelings", "sounds", "thinking", "slp"] as const;
 export type InterestKey = (typeof INTEREST_KEYS)[number];
 
@@ -54,11 +54,11 @@ export function suggestEmail(email: string): string | null {
 }
 
 /**
- * Version of the consent text (messages evHome wl.consent + the privacy page) the visitor saw.
+ * Version of the consent text (messages evHome wl.once + the privacy page) the visitor saw.
  * Set on the server and stored in p_source.consent so we can show what was agreed to (GDPR art. 7(1)).
- * Bump it whenever wl.consent or the privacy notice changes in substance.
+ * Bump it whenever wl.once or the privacy notice changes in substance.
  */
-export const CONSENT_VERSION = "2026-12-05";
+export const CONSENT_VERSION = "2026-12-05.2";
 
 /** EVOLVEA_WAITLIST_DRY is honoured outside production only (a copied Preview value must not drop real sign-ups). */
 export function isDry(env: Record<string, string | undefined>): boolean {
@@ -84,6 +84,21 @@ export interface JoinInput {
   source?: JoinSource;
   /** honeypot: real people leave it empty */
   hp?: string;
+}
+
+/**
+ * What the form sends: only the e-mail, the honeypot, the share code and where the
+ * visitor came from. Age and interests are not asked any more (the database and
+ * `JoinInput` still accept them for older entries, so no migration is needed).
+ */
+export function buildJoinInput(v: {
+  email: string;
+  hp: string;
+  ref: string | null;
+  source: JoinSource;
+  placement: string;
+}): JoinInput {
+  return { email: v.email, ref: v.ref, source: { ...v.source, placement: v.placement }, hp: v.hp };
 }
 
 export type JoinError = "invalid" | "rate" | "unknown";

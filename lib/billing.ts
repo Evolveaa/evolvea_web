@@ -14,6 +14,8 @@ export const TRIAL_DAYS = 14;
  * Billing is paused: no trial, price, lock, checkout or commission is shown
  * anywhere and every family may practise. Server-side only; set
  * EVOLVEA_BILLING=on (and redeploy) to turn the subscription model back on.
+ * The native app never shows any of it, even then: use billingOn()/canPractiseHere() from lib/billing-server.ts
+ * (they also check the EvolveaApp user agent) instead of reading this flag in a request path (App Store 3.1.1).
  */
 export const BILLING_ENABLED = billingEnabledFrom(process.env.EVOLVEA_BILLING);
 

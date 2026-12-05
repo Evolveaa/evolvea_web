@@ -3,10 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { LiveExchange } from "@/lib/home/data";
-import type { Tier } from "@/lib/conversation/types";
 import { q, quoteMarks } from "./rich";
-
-const TIERS: Tier[] = ["strong", "partial", "needs"];
 
 interface S {
   idx: number;
@@ -119,38 +116,26 @@ export default function LiveCard({
     >
       <div className="hm-live-head">
         <span className="hm-live-dot" aria-hidden="true" />
-        <span className="hm-prof" title={t("hero.profileTitle")}>
-          <span className="hm-av">
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="10" r="4.2" fill="#fbfaf6" />
-              <path d="M4.8 21.5c.6-4 3.5-6 7.2-6s6.6 2 7.2 6Z" fill="#fbfaf6" />
-            </svg>
-          </span>
-          <b>{t("common.profile")}</b>
-          {age ? <span className="hm-age">· {t("common.ageShort", { age })}</span> : null}
-        </span>
         <span className="hm-live-ex" lang={lang}>
           {E.title}
         </span>
-        <span className="hm-live-min">{E.time}</span>
+        {age ? <span className="hm-live-min">{t("common.ageShort", { age })}</span> : null}
       </div>
       <p className="hm-lk">{t("common.askLabel")}</p>
       <p className="hm-live-q hm-serif" lang={lang}>
         {q(lang, E.q)}
       </p>
-      <p className="hm-lk">{t("hero.childAnswers")}</p>
+      <div className="hm-live-alab">
+        <p className="hm-lk">{t("hero.childAnswers")}</p>
+        <span className={`hm-live-tier hm-${E.tier}${tierOn ? " hm-on" : ""}`} aria-hidden="true">
+          <i className={`hm-glyph hm-${E.tier}`} />
+          {label[E.tier]}
+        </span>
+      </div>
       <p className="hm-live-a hm-serif" lang={lang} aria-live="off">
         <span>{typed ? `${quoteMarks(lang)[0]}${typed}${typed.length >= E.a.length ? quoteMarks(lang)[1] : ""}` : ""}</span>
         <span className="hm-caret" aria-hidden="true" style={{ display: done ? "none" : undefined }} />
       </p>
-      <div className="hm-mt" aria-hidden="true">
-        {TIERS.map((k) => (
-          <span key={k} className={`hm-${k}${tierOn && E.tier === k ? " hm-on" : ""}`}>
-            <i className={`hm-glyph hm-${k}`} />
-            {label[k]}
-          </span>
-        ))}
-      </div>
       <div className={`hm-live-say${sayOn ? " hm-on" : ""}`} data-t={tierOn ? E.tier : ""}>
         <p className="hm-lk">{t("common.sayLabel")}</p>
         <p className="hm-s hm-serif" lang={lang}>

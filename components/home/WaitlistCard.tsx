@@ -1,24 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode, type Ref } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { countForAge, shareUrl } from "@/lib/home/data";
-import { INTEREST_KEYS, isValidEmail, normalizeEmail, suggestEmail } from "@/lib/waitlist/core";
-import { md, withMail } from "./rich";
-
+import { shareUrl } from "@/lib/home/data";
+import { isValidEmail, normalizeEmail, suggestEmail } from "@/lib/waitlist/core";
+import ListSphere from "./ListSphere";
 import { useWaitlist, type Placement } from "./WaitlistProvider";
 
 const PRIVACY_HREF = "/sukromie";
-const ICON = "/home/icon.svg";
-const COLOR: Record<string, string> = {
-  stories: "var(--c-stories)",
-  logic: "var(--c-logic)",
-  feelings: "var(--c-feelings)",
-  sounds: "var(--c-sounds)",
-  thinking: "var(--c-thinking)",
-  slp: "#8C8A7E",
-};
 
 function ErrIcon() {
   return (
@@ -51,65 +41,118 @@ function typoLine(text: string, onPick: () => void): ReactNode[] {
 }
 
 /**
- * One waiting-list card (the design has two: hero and closing). Steps: e-mail →
- * optional age + interests → success. Nothing is sent to the server before the
- * second step is saved or skipped.
+ * One waiting-list card (the page has two: hero and closing). An evening-blue
+ * card with a small globe in its corner: one place on it is an empty amber ring
+ * while the form waits and fills with light when the visitor joins (a short
+ * spark runs to it from the button). One step: the e-mail is saved straight
+ * away, then both cards show the confirmation; only the card that was used
+ * offers the invite link.
  */
 export default function WaitlistCard({ placement, showCount = false }: { placement: Placement; showCount?: boolean }) {
   const t = useTranslations("evHome");
   const w = useWaitlist();
   const { state } = w;
   const mine = state.active === placement;
-  const showStep2 = state.phase === "step2" && mine;
   const showOk = state.phase === "ok";
-  const lit = showOk || showStep2;
+  const busy = state.busy && mine;
   const closing = placement === "closing";
-  const okRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const sparkRef = useRef<HTMLSpanElement>(null);
+  const from = useRef<{ x: number; y: number } | null>(null);
   const wasOk = useRef(false);
+  const hid = useId();
 
-  // success → the card the visitor filled in takes focus (the other one just updates)
+  // where the spark starts: the centre of the button the visitor just pressed
   useEffect(() => {
-    if (showOk && !wasOk.current && mine) okRef.current?.focus({ preventScroll: true });
-    wasOk.current = showOk;
-  }, [showOk, mine]);
+    const card = cardRef.current;
+    const btn = card?.querySelector<HTMLElement>(".hm-btn");
+    if (!busy || !card || !btn) return;
+    const c = card.getBoundingClientRect();
+    const b = btn.getBoundingClientRect();
+    from.current = { x: b.left + b.width / 2 - c.left, y: b.top + b.height / 2 - c.top };
+  }, [busy]);
 
-  let body: ReactNode;
-  if (showOk) body = <OkStep ref={okRef} />;
-  else if (showStep2) body = <Step2 />;
-  else body = <FormStep placement={placement} showCount={showCount} />;
+  // success → the card the visitor filled in takes focus (the other one just updates),
+  // and a short spark runs from the button to the empty place on the globe
+  useEffect(() => {
+    const first = showOk && !wasOk.current;
+    wasOk.current = showOk;
+    if (!first || !mine) return;
+    const card = cardRef.current;
+    card?.focus({ preventScroll: true });
+    const spark = sparkRef.current;
+    const slot = card?.querySelector(".hm-lsph-slot");
+    const a = from.current;
+    const still =
+      matchMedia("(prefers-reduced-motion: reduce)").matches || !!card?.closest(".hm-static") || typeof spark?.animate !== "function";
+    if (!card || !spark || !slot || !a || still) return;
+    const c = card.getBoundingClientRect();
+    const s = slot.getBoundingClientRect();
+    const b = { x: s.left + s.width / 2 - c.left, y: s.top + s.height / 2 - c.top };
+    // a gentle arc: the midpoint lifts a little to the left of the straight line
+    const m = { x: (a.x + b.x) / 2 - Math.abs(b.y - a.y) * 0.12, y: (a.y + b.y) / 2 - 18 };
+    const at = (p: { x: number; y: number }, k: number) => `translate(${p.x}px, ${p.y}px) translate(-50%, -50%) scale(${k})`;
+    spark.animate(
+      [
+        { transform: at(a, 0.5), opacity: 0 },
+        { transform: at(a, 1), opacity: 1, offset: 0.12 },
+        { transform: at(m, 1.1), opacity: 1, offset: 0.55 },
+        { transform: at(b, 0.7), opacity: 0.9, offset: 0.92 },
+        { transform: at(b, 0.4), opacity: 0 },
+      ],
+      { duration: 620, easing: "cubic-bezier(.45,0,.2,1)" },
+    );
+  }, [showOk, mine]);
 
   return (
     <div
-      className={`hm-wl${lit ? " hm-lit" : ""}`}
+      ref={cardRef}
+      className={`hm-wl${showOk ? " hm-lit" : ""}`}
       id={closing ? "zoznam-2" : "zoznam"}
       data-r={closing ? "1" : "2"}
+      data-fly={showOk && mine ? "" : undefined}
+      role={showOk ? "group" : undefined}
+      aria-labelledby={showOk ? hid : undefined}
+      tabIndex={showOk ? -1 : undefined}
     >
-      {body}
+      <div className="hm-wl-head">
+        {showOk ? (
+          <h3 className="hm-wl-title hm-wl-step" id={hid}>
+            {t("wl.ok.title")}
+          </h3>
+        ) : (
+          <p className="hm-wl-title">{t("wl.badge")}</p>
+        )}
+        <ListSphere lit={showOk} />
+      </div>
+      {showOk ? <OkStep invite={mine} /> : <FormStep placement={placement} showCount={showCount} />}
+      <span className="hm-wl-spark" ref={sparkRef} aria-hidden="true" />
     </div>
   );
 }
 
-/* ------------------------------------------------------------------ step 1 */
+/* ------------------------------------------------------------------ the form */
 
 function FormStep({ placement, showCount }: { placement: Placement; showCount: boolean }) {
   const t = useTranslations("evHome");
   const locale = useLocale();
   const w = useWaitlist();
   const closing = placement === "closing";
-  // the server turned the address down at the last step → this card is back with the address and a message
-  const bounced = w.state.bounced?.placement === placement;
-  const [value, setValue] = useState(() => (bounced ? w.state.email : ""));
+  const [value, setValue] = useState("");
   const [hp, setHp] = useState("");
-  const [err, setErr] = useState<FormError>(() => (bounced ? { kind: "invalid" } : null));
+  const [err, setErr] = useState<FormError>(null);
   const [typoSeen, setTypoSeen] = useState<string | null>(null);
   const [errSeq, setErrSeq] = useState(0);
+  const busy = w.state.busy && w.state.active === placement;
+  // the server's answer for this card (the database can refuse an address the browser accepted)
+  const saveErr = w.state.active === placement ? w.state.saveError : null;
+  const errorSeq = w.state.errorSeq;
   const inputRef = useRef<HTMLInputElement>(null);
   const idp = closing ? "em2" : "em1";
+  // the server refused the address → back to the field so it can be corrected
   useEffect(() => {
-    if (bounced) inputRef.current?.focus({ preventScroll: true });
-    // only when the card mounts after a bounce
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (saveErr === "invalid") inputRef.current?.focus({ preventScroll: true });
+  }, [saveErr, errorSeq]);
 
   // a new object + a new key every time, so the same message is announced again on a repeated submit
   function fail(e: NonNullable<FormError>) {
@@ -119,6 +162,7 @@ function FormStep({ placement, showCount }: { placement: Placement; showCount: b
 
   function submit(e: FormEvent) {
     e.preventDefault();
+    if (busy) return; // the button stays focusable while sending (a disabled button drops focus to <body>)
     const email = normalizeEmail(value);
     if (!email) {
       fail({ kind: "empty" });
@@ -137,56 +181,33 @@ function FormStep({ placement, showCount }: { placement: Placement; showCount: b
       return;
     }
     setErr(null);
-    w.begin(email, placement, hp);
+    void w.begin(email, placement, hp);
   }
 
   function acceptTypo(fixed: string) {
     setValue(fixed);
     setErr(null);
-    w.begin(fixed, placement, hp);
+    void w.begin(fixed, placement, hp);
   }
 
   const errText =
     err === null
-      ? null
+      ? saveErr
+        ? t(`wl.err.${saveErr}`)
+        : null
       : err.kind === "typo"
         ? typoLine(t("wl.err.typo", { suggestion: err.suggestion }), () => acceptTypo(err.suggestion))
         : t(`wl.err.${err.kind}`);
 
-  const consent = (
-    <>
-      {withMail(t("wl.consent"))}{" "}
-      <Link href={PRIVACY_HREF} prefetch={false}>
-        {t("wl.consentLink")}
-      </Link>
-    </>
-  );
   const counted = showCount && w.count !== null;
 
   return (
     <div className="hm-wl-step" data-step="1">
-      {closing ? (
-        <>
-          <GhostTicket />
-          <h3 style={{ marginTop: 20 }}>{t("close.cardTitle")}</h3>
-        </>
-      ) : (
-        <>
-          <div className="hm-wl-top">
-            <span className="hm-wl-badge">
-              <i aria-hidden="true" />
-              {t("wl.badge")}
-            </span>
-            <span className="hm-wl-plat">{t("wl.platforms")}</span>
-          </div>
-          <h2>{t("wl.title")}</h2>
-        </>
-      )}
       <form noValidate method="post" action="/#zoznam" onSubmit={submit}>
         <label className="hm-sr" htmlFor={idp}>
           {t("wl.emailLabel")}
         </label>
-        <div className={`hm-row${err ? " hm-bad" : ""}`}>
+        <div className={`hm-row${err || saveErr === "invalid" ? " hm-bad" : ""}`}>
           <input
             ref={inputRef}
             id={idp}
@@ -200,14 +221,20 @@ function FormStep({ placement, showCount }: { placement: Placement; showCount: b
             required
             value={value}
             aria-describedby={`${idp}-e ${idp}-c`}
-            aria-invalid={err && err.kind !== "typo" ? true : undefined}
+            aria-invalid={(err && err.kind !== "typo") || saveErr === "invalid" ? true : undefined}
+            readOnly={busy}
             onChange={(e) => {
               setValue(e.target.value);
               if (err) setErr(null);
             }}
           />
-          <button className="hm-btn" type="submit">
-            <span className="hm-lbl">{t("wl.submit")}</span>
+          <button className="hm-btn" type="submit" aria-busy={busy || undefined}>
+            <span className="hm-spin" aria-hidden="true" />
+            {/* both labels share one grid cell, so the button keeps its width while sending */}
+            <span className="hm-lbl">
+              <span className="hm-lbl-go">{t("wl.submit")}</span>
+              <span className="hm-lbl-busy">{t("wl.submitting")}</span>
+            </span>
             <svg className="hm-arr" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
               <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -232,215 +259,46 @@ function FormStep({ placement, showCount }: { placement: Placement; showCount: b
         </div>
         <p className="hm-err" id={`${idp}-e`} role="alert">
           {errText ? (
-            <span key={errSeq} className="hm-err-in">
+            <span key={err ? `c${errSeq}` : `s${errorSeq}`} className="hm-err-in">
               <ErrIcon />
               <span>{errText}</span>
             </span>
           ) : null}
         </p>
       </form>
-      <p className="hm-consent" id={`${idp}-c`}>
-        {consent}
+      <p className="hm-consent hm-wl-foot">
+        <span className="hm-once" id={`${idp}-c`}>
+          {t("wl.once")}
+        </span>
+        <span className="hm-sep" aria-hidden="true">
+          ·
+        </span>
+        <Link href={PRIVACY_HREF} prefetch={false}>
+          {t("wl.consentLink")}
+        </Link>
       </p>
       {counted ? (
         <p className="hm-wl-count" data-wl-count>
-          <i aria-hidden="true" />
           <span>{t("wl.count", { n: (w.count as number).toLocaleString(locale) })}</span>
         </p>
       ) : null}
-      {!closing ? (
-        <ul className="hm-perks-mini" aria-label={t("wl.perksLabel")}>
-          <li>
-            <span className="hm-pi">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8A5A0B" strokeWidth="1.5" strokeLinecap="round">
-                <path d="M5.5 9.3a2.5 2.5 0 1 1 5 0c0 .9-.4 1.3-.8 1.8H6.3c-.4-.5-.8-.9-.8-1.8Z" fill="#F4C25A" />
-                <path d="M6.8 13.5h2.4M8 2v1.6M3.4 4l1.1 1.1M12.6 4l-1.1 1.1" />
-              </svg>
-            </span>
-            {t("wl.perk1")}
-          </li>
-          <li>
-            <span className="hm-pi">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#23407A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M2.5 3.5h11v7h-6l-3.5 2.6v-2.6H2.5Z" />
-                <path d="M5.5 7h5" stroke="#E9A93A" />
-              </svg>
-            </span>
-            {t("wl.perk2")}
-          </li>
-          <li>
-            <span className="hm-pi">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#23407A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="3.5" width="12" height="9" rx="2" />
-                <path d="m2.5 4.5 5.5 4 5.5-4" />
-              </svg>
-            </span>
-            {t("wl.perk3")}
-          </li>
-        </ul>
-      ) : null}
     </div>
   );
-}
-
-function GhostTicket() {
-  const t = useTranslations("evHome");
-  const days = t("common.weekdays").split(",");
-  return (
-    <div className="hm-ticket hm-ghosted" aria-hidden="true" style={{ marginTop: 0 }}>
-      <span className="hm-glow" />
-      <div className="hm-tk-main">
-        <p className="hm-tk-k">{t("wl.ok.ticketKicker")}</p>
-        <p className="hm-tk-t">{t("wl.ok.ticketTitle")}</p>
-        <div className="hm-tk-meta">
-          <span>{t("close.ticketEmail")}</span>
-          <span>{t("common.profileUnknown")}</span>
-        </div>
-        <div className="hm-tk-week">
-          {days.map((d) => (
-            <div key={d}>
-              <i />
-              {d}
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="hm-tk-stub">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={ICON} alt="" />
-        <span>19:30</span>
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ step 2 */
-
-function Step2() {
-  const t = useTranslations("evHome");
-  const w = useWaitlist();
-  const { state } = w;
-  const [age, setAge] = useState<number | null>(null);
-  const [ints, setInts] = useState<string[]>([]);
-  const headRef = useRef<HTMLHeadingElement>(null);
-  const uid = useId();
-  const ages = w.ageOptions;
-
-  // the step's heading takes focus, so a screen reader hears that sign-up is not finished yet
-  useEffect(() => {
-    headRef.current?.focus({ preventScroll: true });
-  }, []);
-
-  const names = useIntNames();
-
-  return (
-    <div className="hm-wl-step" data-step="2">
-      <p className="hm-thanks-mini">{t("wl.s2.thanks")}</p>
-      <h3 tabIndex={-1} ref={headRef}>
-        {t("wl.s2.title")}
-      </h3>
-      <div className="hm-opt-lbl">
-        <span id={`age-${uid}`} style={{ fontWeight: 500, color: "var(--ink)", fontSize: "13.5px" }}>
-          {t("wl.s2.ageLabel")}
-        </span>
-        <span>{t("wl.s2.optional")}</span>
-      </div>
-      <div className="hm-chips" role="group" aria-labelledby={`age-${uid}`} data-age>
-        {ages.map((a) => (
-          <button
-            key={a}
-            type="button"
-            className="hm-chip hm-age"
-            aria-pressed={age === a}
-            onClick={() => setAge(age === a ? null : a)}
-          >
-            {a}
-          </button>
-        ))}
-      </div>
-      <div className="hm-opt-lbl">
-        <span id={`int-${uid}`} style={{ fontWeight: 500, color: "var(--ink)", fontSize: "13.5px" }}>
-          {t("wl.s2.intLabel")}
-        </span>
-        <span>{t("wl.s2.optionalMulti")}</span>
-      </div>
-      <div className="hm-chips" role="group" aria-labelledby={`int-${uid}`} data-int>
-        {INTEREST_KEYS.map((k) => (
-          <button
-            key={k}
-            type="button"
-            className="hm-chip"
-            aria-pressed={ints.includes(k)}
-            onClick={() => setInts(ints.includes(k) ? ints.filter((x) => x !== k) : [...ints, k])}
-          >
-            <i style={{ background: COLOR[k] }} />
-            {names[k]}
-          </button>
-        ))}
-      </div>
-      {state.saveError ? (
-        <p className="hm-err" role="alert">
-          <ErrIcon />
-          <span>{t(`wl.err.${state.saveError}`)}</span>
-        </p>
-      ) : null}
-      <div className="hm-step2-actions">
-        <button
-          className="hm-btn"
-          type="button"
-          aria-busy={state.busy || undefined}
-          disabled={state.busy}
-          onClick={() => w.save({ age, interests: ints })}
-        >
-          <span className="hm-spin" aria-hidden="true" />
-          <span className="hm-lbl">{state.busy ? t("wl.s2.saving") : t("wl.s2.save")}</span>
-        </button>
-        <button className="hm-linkbtn" type="button" disabled={state.busy} onClick={() => w.save({ age: null, interests: [] })}>
-          {t("wl.s2.skip")}
-        </button>
-      </div>
-    </div>
-  );
-}
-
-function useIntNames(): Record<string, string> {
-  const t = useTranslations("evHome");
-  return {
-    stories: t("talks.stories"),
-    logic: t("talks.logic"),
-    feelings: t("talks.feelings"),
-    sounds: t("talks.sounds"),
-    thinking: t("talks.thinking"),
-    slp: t("wl.int.slp"),
-  };
 }
 
 /* ----------------------------------------------------------------- success */
 
-
-function OkStep({ ref }: { ref: Ref<HTMLDivElement> }) {
+/** The confirmation under the lit globe: the one promise, the address, and (in the card that was used) the invite link. */
+function OkStep({ invite }: { invite: boolean }) {
   const t = useTranslations("evHome");
   const w = useWaitlist();
   const { state } = w;
-  const names = useIntNames();
-  const days = t("common.weekdays").split(",");
   const [copied, setCopied] = useState(false);
   const codeRef = useRef<HTMLElement>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const hid = useId();
   useEffect(() => () => { if (copyTimer.current) clearTimeout(copyTimer.current); }, []);
   // this step only ever renders in the browser after a click, so reading navigator here cannot mismatch
   const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
-
-  const tags = [mask(state.email)];
-  if (state.age) tags.push(t("common.profileAge", { age: state.age }));
-  state.interests.slice(0, 2).forEach((k) => tags.push(names[k]));
-  if (state.interests.length > 2) tags.push(`+${state.interests.length - 2}`);
-
-  const n = state.age ? countForAge(w.ageRanges, state.age) : w.total;
-  const line = state.age
-    ? md(t("wl.ok.lineAge", { age: state.age, n }))
-    : md(t("wl.ok.lineNone", { n: w.total, areas: w.areaCount }));
 
   const url = shareUrl(state.code ?? "");
   const shown = url.replace("https://www.", "");
@@ -461,105 +319,60 @@ function OkStep({ ref }: { ref: Ref<HTMLDivElement> }) {
   }
 
   return (
-    <div className="hm-wl-step hm-ok" data-step="3" role="group" aria-labelledby={hid} tabIndex={-1} ref={ref}>
-      <div className="hm-ok-head">
-        <span className="hm-bulbmark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#8A5A0B" strokeWidth="1.6" strokeLinecap="round">
-            <path d="M7.2 13a3.8 3.8 0 1 1 7.6 0c0 1.2-.6 1.9-1.2 2.7H8.4c-.6-.8-1.2-1.5-1.2-2.7Z" fill="#F4C25A" />
-            <path d="M9 19h4M11 2.5v2M4.6 5.1 6 6.5M17.4 5.1 16 6.5" />
-          </svg>
-        </span>
-        <div>
-          <p className="hm-ok-k">{t("wl.ok.kicker")}</p>
-          <h3 id={hid}>{t("wl.ok.title")}</h3>
-        </div>
-      </div>
-      <div className="hm-ticket">
-        <span className="hm-glow" />
-        <div className="hm-tk-main">
-          <p className="hm-tk-k">
-            <b>●</b> {t("wl.ok.ticketKicker")}
-          </p>
-          <p className="hm-tk-t">{t("wl.ok.ticketTitle")}</p>
-          <div className="hm-tk-meta">
-            {tags.map((x, i) => (
-              <span key={i}>{x}</span>
-            ))}
-          </div>
-          <p className="hm-tk-line">{line}</p>
-          <div className="hm-tk-week" role="img" aria-label={t("wl.ok.weekLabel")}>
-            {days.map((d, i) => (
-              <div key={d}>
-                <i style={{ ["--k" as string]: i }} />
-                {d}
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="hm-tk-stub">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={ICON} alt="" />
-          <span>19:30</span>
-        </div>
-      </div>
-      <ol className="hm-next">
-        {[1, 2, 3].map((i) => (
-          <li key={i}>
-            <span className="hm-n">{i}</span>
-            <div>
-              <b>{t(`wl.ok.n${i}t`)}</b>
-              {t(`wl.ok.n${i}b`)}
-            </div>
-          </li>
-        ))}
-      </ol>
-      <div className="hm-share">
-        <p>
-          {t("wl.ok.shareTitle")}
-          <small>{t("wl.ok.shareSub")}</small>
-        </p>
-        <div className="hm-reflink">
-          <code data-ref ref={codeRef}>{shown}</code>
-          <button className={`hm-ghost${copied ? " hm-done" : ""}`} type="button" onClick={copy}>
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="5.5" y="5.5" width="8" height="8" rx="1.8" />
-              <path d="M10.5 3.2V3A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.2" />
-            </svg>
-            <span aria-live="polite">{copied ? t("wl.ok.copied") : t("wl.ok.copy")}</span>
-          </button>
-        </div>
-        <div className="hm-acts">
-          <a className="hm-ghost" target="_blank" rel="noopener" href={`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`}>
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
-              <path d="M2.5 13.5l.8-2.8A5.8 5.8 0 1 1 5.4 12.8Z" />
-            </svg>
-            {t("wl.ok.whatsapp")}
-          </a>
-          <a
-            className="hm-ghost"
-            href={`mailto:?subject=${encodeURIComponent(t("wl.ok.mailSubject"))}&body=${encodeURIComponent(`${text}\n${url}`)}`}
-          >
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
-              <rect x="2" y="3.5" width="12" height="9" rx="2" />
-              <path d="m2.5 4.5 5.5 4 5.5-4" />
-            </svg>
-            {t("wl.ok.email")}
-          </a>
-          {canShare ? (
-            <button
-              className="hm-ghost"
-              type="button"
-              onClick={() => navigator.share({ title: "Evolvea", text, url }).catch(() => {})}
-            >
+    <div className="hm-wl-step hm-ok" data-step="3">
+      <p className="hm-ok-once">
+        <span>{t("wl.ok.once")}</span>
+        <span className="hm-ok-mail">{mask(state.email)}</span>
+      </p>
+      {invite ? (
+        <div className="hm-share">
+          <p>{t("wl.ok.shareTitle")}</p>
+          <div className="hm-reflink">
+            <code data-ref ref={codeRef}>{shown}</code>
+            <button className={`hm-ghost${copied ? " hm-done" : ""}`} type="button" onClick={copy}>
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M8 10V2M5 4.5 8 1.5l3 3" />
-                <path d="M4 7H3v7h10V7h-1" />
+                <rect x="5.5" y="5.5" width="8" height="8" rx="1.8" />
+                <path d="M10.5 3.2V3A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.2" />
               </svg>
-              {t("wl.ok.share")}
+              <span aria-live="polite">{copied ? t("wl.ok.copied") : t("wl.ok.copy")}</span>
             </button>
-          ) : null}
+          </div>
+          <div className="hm-acts">
+            {canShare ? (
+              <button
+                className="hm-ghost"
+                type="button"
+                onClick={() => navigator.share({ title: "Evolvea", text, url }).catch(() => {})}
+              >
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M8 10V2M5 4.5 8 1.5l3 3" />
+                  <path d="M4 7H3v7h10V7h-1" />
+                </svg>
+                {t("wl.ok.share")}
+              </button>
+            ) : (
+              <>
+                <a className="hm-ghost" target="_blank" rel="noopener" href={`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`}>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M2.5 13.5l.8-2.8A5.8 5.8 0 1 1 5.4 12.8Z" />
+                  </svg>
+                  {t("wl.ok.whatsapp")}
+                </a>
+                <a
+                  className="hm-ghost"
+                  href={`mailto:?subject=${encodeURIComponent(t("wl.ok.mailSubject"))}&body=${encodeURIComponent(`${text}\n${url}`)}`}
+                >
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="2" y="3.5" width="12" height="9" rx="2" />
+                    <path d="m2.5 4.5 5.5 4 5.5-4" />
+                  </svg>
+                  {t("wl.ok.email")}
+                </a>
+              </>
+            )}
+          </div>
         </div>
-      </div>
+      ) : null}
     </div>
   );
 }

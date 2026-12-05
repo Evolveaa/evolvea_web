@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
 import HomeOrb from "./HomeOrb";
 import { useWaitlist } from "./WaitlistProvider";
 
@@ -10,7 +9,6 @@ import { useWaitlist } from "./WaitlistProvider";
  * a couple of seconds (plus a burst of synapses) when someone joins the list.
  */
 export function HeroOrb() {
-  const t = useTranslations("evHome");
   const { state } = useWaitlist();
   const [on, setOn] = useState(false);
   const [bright, setBright] = useState(false);
@@ -36,12 +34,10 @@ export function HeroOrb() {
       <HomeOrb
         ink="#345EAC"
         warm="#E9A93A"
-        wordColor="#23407A"
         base={0.06}
         depth={0.42}
         vel={0.0001}
         warmDots
-        words={[1, 2, 3, 4, 5, 6].map((i) => t(`orb.w${i}`))}
         burstKey={key}
       />
     </div>
@@ -50,18 +46,15 @@ export function HeroOrb() {
 
 /** Pale echo of the sphere behind the closing invitation (ambient only). */
 export function NightOrb() {
-  const t = useTranslations("evHome");
   return (
     <div className="hm-night-orb" aria-hidden="true">
       <HomeOrb
         ink="#F5F3EC"
         warm="#F4C25A"
-        wordColor="#F4D48C"
         base={0.05}
         depth={0.4}
         vel={0.00008}
         interactive={false}
-        words={[1, 2, 3].map((i) => t(`orb.n${i}`))}
       />
     </div>
   );

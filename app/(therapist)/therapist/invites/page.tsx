@@ -3,11 +3,12 @@ import { Group, Row, SectionHeader, Tag, EmptyState } from "@/components/ds";
 import ConfirmSubmit from "@/components/app/ConfirmSubmit";
 import InviteForm, { CopyButton } from "@/components/therapist/InviteForm";
 import PageHeader from "@/components/therapist/PageHeader";
-import { BILLING_ENABLED } from "@/lib/billing";
+import { billingOn } from "@/lib/billing-server";
 import { getInvites } from "@/lib/data/therapist";
 import { deleteInviteAction } from "@/lib/therapist/actions";
 
 export default async function InvitesPage() {
+  const billing = await billingOn();
   const [t, tt, format, invites] = await Promise.all([
     getTranslations("therapist.invites"),
     getTranslations("evTherapist.invites"),
@@ -17,7 +18,7 @@ export default async function InvitesPage() {
 
   return (
     <>
-      <PageHeader title={t("pageTitle")} lede={BILLING_ENABLED ? t("pageLead") : t("pageLeadNeutral")} />
+      <PageHeader title={t("pageTitle")} lede={billing ? t("pageLead") : t("pageLeadNeutral")} />
 
       <div className="tp-split">
         <InviteForm />

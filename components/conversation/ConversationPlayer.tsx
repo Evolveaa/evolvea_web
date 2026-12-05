@@ -44,6 +44,7 @@ import { PictureCarousel, PictureDescription, PictureViewer, QuestionPicture } f
 import { PlayerTop } from "./PlayerTop";
 import { QuestionStep } from "./QuestionStep";
 import type { ReviewQuery } from "./review";
+import { haptic, keepAwake } from "@/lib/native/bridge";
 import { RichText } from "./RichText";
 import { pictureOfQuestion, prepareOf, quote, splitPictureText, stimulusKey } from "./text";
 
@@ -199,10 +200,31 @@ function PlayerFor({
   /* ---------------------------------------------------------------- keep the screen awake (Screen Wake Lock API) */
   const blocked = conflict != null;
   useEffect(() => {
-    if (blocked || typeof navigator === "undefined" || !("wakeLock" in navigator)) return;
+    if (blocked || typeof navigator === "undefined") return;
     let lock: WakeLockSentinel | null = null;
     let cancelled = false;
+    let native = false;
+    let cleanedUp = false;
+    // inside the native shell the KeepAwake plugin is reliable (WKWebView's Wake Lock is not, before iOS 18.4)
+    const nativeReady = keepAwake(true).then((ok) => {
+      native = ok;
+      if (ok && cleanedUp) void keepAwake(false);
+      return ok;
+    });
+    // a full navigation / reload (e.g. the offline page) never runs the cleanup: release the native lock on pagehide too
+    const onHide = () => {
+      if (native) void keepAwake(false);
+    };
+    window.addEventListener("pagehide", onHide);
+    if (!("wakeLock" in navigator)) {
+      return () => {
+        cleanedUp = true;
+        if (native) void keepAwake(false);
+        window.removeEventListener("pagehide", onHide);
+      };
+    }
     const acquire = async () => {
+      if ((await nativeReady) || cancelled) return;
       if (document.visibilityState !== "visible" || (lock && !lock.released)) return;
       try {
         const next = await navigator.wakeLock.request("screen");
@@ -219,6 +241,9 @@ function PlayerFor({
     document.addEventListener("visibilitychange", onVis);
     return () => {
       cancelled = true;
+      cleanedUp = true;
+      if (native) void keepAwake(false);
+      window.removeEventListener("pagehide", onHide);
       document.removeEventListener("visibilitychange", onVis);
       if (lock && !lock.released) void lock.release().catch(() => {});
     };
@@ -278,6 +303,7 @@ function PlayerFor({
 
   const choose = (k: Tier) => {
     if (qIndex < 0) return;
+    haptic();
     actions.answer(qIndex, k);
   };
 

@@ -5,7 +5,7 @@ import PlayerUnavailable from "@/components/conversation/PlayerUnavailable";
 import { parseReviewQuery, reviewAllowed, wantsRestart } from "@/components/conversation/review";
 import { conversationTitles, reflectionHrefFor } from "@/components/conversation/server";
 import ExercisePlayer from "@/components/player/ExercisePlayer";
-import { canPractise } from "@/lib/billing";
+import { canPractiseHere } from "@/lib/billing-server";
 import { contentLangFor, loadConversation } from "@/lib/conversation/content";
 import { getConversationRows } from "@/lib/data/conversation";
 import {
@@ -49,7 +49,7 @@ export default async function ExercisePage({
 
   // When billing is enabled, practice is gated on a living trial or active subscription.
   const sub = await getSubscription(item.plans.child_id);
-  if (!canPractise(sub)) redirect("/app/checkout");
+  if (!(await canPractiseHere(sub))) redirect("/app/checkout");
 
   // Voice recording (describe-the-picture) is opt-in per child.
   const { data: childRow } = await supabase

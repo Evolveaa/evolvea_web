@@ -16,6 +16,13 @@ export async function proxy(request: NextRequest) {
   // Confirmation e-mails may land on the site root with a PKCE ?code= param —
   // forward those to the callback route that exchanges it for a session.
   if (pathname === "/") {
+    // the native app (Capacitor shell, user agent "EvolveaApp") never shows the marketing homepage
+    if (request.headers.get("user-agent")?.includes("EvolveaApp") && !searchParams.has("code")) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/app";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
     if (searchParams.has("code")) {
       const url = request.nextUrl.clone();
       url.pathname = "/auth/callback";

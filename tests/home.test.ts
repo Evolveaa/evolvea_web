@@ -3,19 +3,23 @@ import assert from "node:assert/strict";
 import catalog from "../content/exercises/conversation/catalog.json";
 import {
   ageSpan,
+  areaCards,
   areaStats,
-  countForAge,
-  eveningScreens,
-  filterAges,
   firstSentences,
+  lastSentence,
   liveAge,
   liveExchange,
+  momentScene,
   showCount,
   shareUrl,
   skipSentences,
-  tryCard,
   WAITLIST_COUNT_THRESHOLD,
 } from "../lib/home/data";
+import { FALLBACK, FEATURED, homeSources, localAuthors, pickFeatured, toHomeSource, type RawSource } from "../lib/home/sources";
+import { loadHomeData } from "../lib/home/load";
+import sources from "../content/exercises/conversation/sources.json";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import type { ConversationExercise } from "../lib/conversation/types";
 import sk01 from "../content/exercises/conversation/sk/cv-01.json";
 import sk15 from "../content/exercises/conversation/sk/cv-15.json";
@@ -28,13 +32,8 @@ const cat = (catalog as { slug: string; age_min: number; age_max: number; conten
   area: r.content.area as "stories",
 }));
 
-test("age span and per-age counts are computed from the catalog", () => {
+test("age span is computed from the catalog", () => {
   assert.deepEqual(ageSpan(cat), { lo: 6, hi: 12 });
-  assert.deepEqual(filterAges(cat), [6, 7, 8, 9, 10, 11, 12]);
-  // the numbers of the design review (SPEC §6)
-  const counts = Object.fromEntries(filterAges(cat).map((a) => [a, countForAge(cat, a)]));
-  assert.deepEqual(counts, { 6: 5, 7: 10, 8: 14, 9: 14, 10: 10, 11: 5, 12: 3 });
-  assert.equal(countForAge(cat, 5), 0);
   assert.deepEqual(ageSpan([]), { lo: 0, hi: 0 });
 });
 
@@ -48,40 +47,55 @@ test("area stats: 20 conversations in 5 areas, each with its own age range", () 
   assert.deepEqual([by.feelings.total, by.feelings.lo, by.feelings.hi], [4, 7, 11]);
 });
 
+test("area cards list every conversation once, under its area, with the short title", () => {
+  const rows = (catalog as { slug: string; title: string; age_min: number; age_max: number; content: { area: string } }[]).map((r) => ({
+    slug: r.slug,
+    title: r.title,
+    ageMin: r.age_min,
+    ageMax: r.age_max,
+    area: r.content.area as "stories",
+  }));
+  const cards = areaCards(rows);
+  assert.deepEqual(cards.map((c) => c.area), ["stories", "logic", "feelings", "sounds", "thinking"]);
+  assert.equal(cards.reduce((n, c) => n + c.talks.length, 0), rows.length);
+  for (const c of cards) assert.equal(c.talks.length, c.total, c.area);
+  const sounds = cards.find((c) => c.area === "sounds")!;
+  assert.deepEqual(sounds.talks.map((x) => x.title), ["Slovná hra", "Hláskoví detektívi", "Stavitelia slov"]);
+  assert.equal(sounds.talks[0].full, "Slovná hra: rýmy a slabiky");
+});
+
 test("sentence helpers", () => {
   assert.equal(firstSentences("Jedna. Dve! Tri? Štyri.", 3), "Jedna. Dve! Tri?");
   assert.equal(skipSentences("Pozri sa. Vidím slovo VODA.", 1), "Vidím slovo VODA.");
+  assert.equal(lastSentence("Pozri sa na sadu 1. Čo z toho sem nepatrí?"), "Čo z toho sem nepatrí?");
+  assert.equal(lastSentence("Jedna otázka?"), "Jedna otázka?");
 });
 
 /** the content uses non-breaking spaces after one-letter words */
 const plain = (s: string | undefined) => s?.replace(/\u00a0/g, " ");
 
-test("live exchange and the interactive card come straight from the exercise text", () => {
+test("live exchange and the moment scene come straight from the exercise text", () => {
   const ex15 = sk15 as unknown as ConversationExercise;
-  const card = tryCard(ex15, 0, { strong: 0, partial: 0, needs: 1 });
-  assert.ok(card);
-  assert.equal(plain(card.title), "Čo sem nepatrí?");
-  assert.equal(plain(card.tiers.strong.a), "Červené auto, lebo ostatné tri sú ovocie, ktoré sa dá jesť.");
-  assert.equal(plain(card.tiers.needs.a), "Neviem. Všetko vyzerá rovnako.");
-  assert.equal(card.progress.total, 8);
-  assert.match(card.picture?.src ?? "", /ex15-1\.svg$/);
+  const m = momentScene(ex15, 0);
+  assert.ok(m);
+  assert.equal(plain(m.question), "Čo z toho sem nepatrí?");
+  assert.equal(plain(m.answer), "Červené auto, lebo ostatné tri sú ovocie, ktoré sa dá jesť.");
+  assert.match(m.picture.src, /ex15-1\.svg$/);
+  assert.ok(m.picture.alt.length > 10);
 
   // same structure in English
-  const en = tryCard(en15 as unknown as ConversationExercise, 0, { strong: 0, partial: 0, needs: 1 });
-  assert.equal(plain(en?.tiers.needs.a), "I don't know. They all look the same.");
+  const en = momentScene(en15 as unknown as ConversationExercise, 0);
+  assert.equal(en?.question, "Which one doesn't belong?");
 
   const ex01 = sk01 as unknown as ConversationExercise;
   const live = liveExchange(ex01, { q: 1, tier: "strong", nth: 1 });
   assert.equal(plain(live?.a), "Lebo tam lietal motýľ a mačiatko ho chcelo chytiť.");
   assert.equal(live?.tier, "strong");
+  // the "Povedzte" line is cut to two sentences, never rewritten
+  assert.equal(live?.say.split(/(?<=[.!?…])\s+/).length, 2);
+  assert.ok(plain(live?.say)?.startsWith("Áno! Mačiatko uvidelo"));
   assert.equal(liveAge([{ ageMin: 6, ageMax: 8 }, { ageMin: 7, ageMax: 9 }, { ageMin: 7, ageMax: 9 }]), 7);
   assert.equal(liveAge([{ ageMin: 6, ageMax: 7 }, { ageMin: 9, ageMax: 10 }]), null);
-
-  const ev = eveningScreens(ex01, 1, 0);
-  assert.equal(ev?.progress.n, 2);
-  assert.ok(plain(ev?.stimulus)?.startsWith("Mila sa hrala"));
-  assert.ok(ev?.sayNext.endsWith("…"));
-  assert.ok(ev?.purpose.startsWith("určenie"));
 });
 
 test("the waiting-list counter shows only from the threshold on", () => {
@@ -100,4 +114,100 @@ test("share link uses the code", () => {
 
 test("evHome is a registered message namespace", () => {
   assert.ok((MESSAGE_NAMESPACES as readonly string[]).includes("evHome"));
+});
+
+const raw = sources as RawSource[];
+
+test("sources.json: 13 works, each citable, the four featured ones have an https link", () => {
+  assert.equal(raw.length, 13);
+  for (const r of raw) {
+    assert.ok(r.title && r.venue && r.year > 1900 && r.authors, r.key);
+    assert.ok(toHomeSource(r, "sk").citation.includes(String(r.year)), r.key);
+  }
+  const all = raw.map((r) => toHomeSource(r, "sk"));
+  assert.equal(new Set(all.map((s) => s.key)).size, 13);
+  const keys = new Map(all.map((s) => [s.key, s]));
+  for (const f of FEATURED) {
+    const s = keys.get(f.key);
+    assert.ok(s, `featured source ${f.key} exists`);
+    assert.match(s.url ?? "", /^https:\/\//, f.key);
+  }
+  assert.deepEqual(pickFeatured(all).map((s) => s.key), FEATURED.map((f) => f.key));
+  assert.ok(FALLBACK.every((f) => keys.has(f.key)));
+});
+
+test("an unverified source is shown without a link, and a featured one without a link is replaced", () => {
+  // every source is verified today; simulate one that is not
+  const sample = { ...raw[0], verified: false };
+  assert.equal(toHomeSource(sample, "sk").url, null);
+  const all = raw.map((r) => toHomeSource(r, "sk"));
+  const broken = all.map((s) => (s.key === "wwc2007" ? { ...s, url: null } : s));
+  const pick = pickFeatured(broken);
+  assert.equal(pick.length, 4);
+  assert.ok(!pick.some((s) => s.key === "wwc2007"));
+  assert.ok(pick.every((s) => s.url));
+  // first fallback in the documented order
+  assert.equal(pick[1].key, "stein1979");
+  assert.equal(pick[1].claim, "stein");
+});
+
+test("author labels follow the language", () => {
+  assert.equal(localAuthors("Whitehurst a kol.", "sk"), "Whitehurst a kol.");
+  assert.equal(localAuthors("Whitehurst a kol.", "en"), "Whitehurst et al.");
+  assert.equal(localAuthors("Wood, Bruner a Ross", "en"), "Wood, Bruner & Ross");
+  const by = (lang: string) => new Map(homeSources(raw, lang).map((s) => [s.key, s.authors]));
+  assert.deepEqual(
+    ["sk", "en", "de"].map((l) => by(l).get("vygotsky1978")),
+    ["Vygotskij", "Vygotsky", "Wygotski"],
+  );
+  assert.deepEqual(
+    ["sk", "en", "de"].map((l) => by(l).get("elkonin1973")),
+    ["Eľkonin", "Elkonin", "Elkonin"],
+  );
+});
+
+test("the homepage lists only verified sources, and no citation has a double period", () => {
+  for (const l of ["sk", "en", "de"]) {
+    const all = homeSources(raw, l);
+    assert.equal(all.length, raw.filter((r) => r.verified).length);
+    assert.ok(all.some((s) => s.key === "mikulajova2023"), "the Slovak Elkonin manual is listed");
+    for (const s of all) assert.ok(!/\.\./.test(s.citation), s.citation);
+  }
+  assert.match(toHomeSource(raw.find((r) => r.key === "elkonin1973")!, "en").citation, /U\.S\.S\.R\. In J\. Downing/);
+});
+
+test("the German page has no Slovak author labels (UI locale, not content language)", async () => {
+  const d = await loadHomeData("de");
+  for (const s of [...d.sources.all, ...d.sources.featured]) {
+    assert.ok(!/ a kol\.| a /.test(s.authors), s.authors);
+    assert.ok(!/ a kol\.| a /.test(s.citation.split(" (")[0]), s.citation);
+  }
+  assert.equal(d.sources.all.length, 13);
+});
+
+test("the homepage copy makes no promise of other e-mails or opinion questions", () => {
+  const ban = /občas|názor|occasional|opinion|now and then|gelegentlich|Meinung/i;
+  const walk = (v: unknown, path: string, out: string[]) => {
+    if (typeof v === "string") {
+      if (ban.test(v)) out.push(path);
+    } else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) walk(x, `${path}.${k}`, out);
+  };
+  for (const l of ["sk", "en", "de"]) {
+    const msgs = JSON.parse(readFileSync(join(__dirname, "..", "messages", "evHome", `${l}.json`), "utf8"));
+    const hits: string[] = [];
+    walk(msgs, l, hits);
+    assert.deepEqual(hits, []);
+  }
+});
+
+test("the three evHome files have the same keys, and no removed block is left", () => {
+  const keys = (v: unknown, path = ""): string[] =>
+    v && typeof v === "object" ? Object.entries(v).flatMap(([k, x]) => keys(x, `${path}.${k}`)) : [path];
+  const dir = join(__dirname, "..", "messages", "evHome");
+  assert.deepEqual(readdirSync(dir).sort(), ["de.json", "en.json", "sk.json"]);
+  const sk = JSON.parse(readFileSync(join(dir, "sk.json"), "utf8"));
+  for (const gone of ["evening", "try", "wk", "gets", "faq", "orb"]) assert.ok(!(gone in sk), gone);
+  assert.ok(!("s2" in sk.wl) && !("int" in sk.wl));
+  const base = keys(sk).sort();
+  for (const l of ["en", "de"]) assert.deepEqual(keys(JSON.parse(readFileSync(join(dir, `${l}.json`), "utf8"))).sort(), base);
 });

@@ -6,20 +6,19 @@ import {
   loadConversationCatalog,
 } from "@/lib/conversation/content";
 import type { Area, ContentLang } from "@/lib/conversation/types";
+import sourcesJson from "@/content/exercises/conversation/sources.json";
 import {
   ageSpan,
+  areaCards,
   areaCount,
-  areaStats,
-  eveningScreens,
-  filterAges,
   liveAge,
   liveExchange,
-  tryCard,
-  type AreaStat,
-  type EveningScreens,
+  momentScene,
+  type AreaCard,
   type LiveExchange,
-  type TryTiers,
+  type MomentScene,
 } from "./data";
+import { homeSources, pickFeatured, type FeaturedSource, type HomeSource, type RawSource } from "./sources";
 
 /** Everything the parents' homepage shows that comes from the conversation content. */
 export interface HomeData {
@@ -28,18 +27,16 @@ export interface HomeData {
   hi: number;
   total: number;
   areaCount: number;
-  ages: number[];
-  catalog: { slug: string; title: string; area: Area; ageMin: number; ageMax: number }[];
-  areas: AreaStat[];
+  /** the five area cards: name, age range and every conversation title (content language) */
+  areas: AreaCard[];
   live: LiveExchange[];
   liveAge: number | null;
-  tryCard: TryTiers;
-  evening: EveningScreens;
-  references: string[];
-  privacy: string;
+  moment: MomentScene;
+  /** the four research cards and the full list (verified entries only, authors in the UI locale) */
+  sources: { featured: FeaturedSource[]; all: HomeSource[] };
   disclaimer: string;
-  /** illustration per area that has one in the repository (feelings / thinking are drawn inline) */
-  art: Partial<Record<Area, string>>;
+  /** the illustration of each area card (logic / sounds / thinking carry words, so they follow the language) */
+  art: Record<Area, string>;
 }
 
 /** Which real exchanges the live card shows (SPEC §2): exercise, question, tier, which of the two examples. */
@@ -67,10 +64,11 @@ export async function loadHomeData(locale: string): Promise<HomeData> {
     return liveExchange(ex, { q: p.q, tier: p.tier, nth: p.nth, skip: "skip" in p ? p.skip : undefined });
   }).filter((x): x is LiveExchange => x !== null);
 
-  const card = tryCard(ex15, 0, { strong: 0, partial: 0, needs: 1 });
-  const evening = eveningScreens(ex01, 1, 0);
-  if (!card || !evening || live.length === 0) throw new Error("home: conversation content has an unexpected shape");
+  const moment = momentScene(ex15, 0);
+  if (!moment || live.length === 0) throw new Error("home: conversation content has an unexpected shape");
 
+  // authors follow the page (UI locale), not the content language: the DE page shows Slovak content
+  const all = homeSources(sourcesJson as RawSource[], locale);
   const { lo, hi } = ageSpan(catalog);
   return {
     lang,
@@ -78,20 +76,18 @@ export async function loadHomeData(locale: string): Promise<HomeData> {
     hi,
     total: catalog.length || CONVERSATION_SLUGS.length,
     areaCount: areaCount(catalog),
-    ages: filterAges(catalog),
-    catalog: catalog.map((c) => ({ slug: c.slug, title: c.title, area: c.area, ageMin: c.ageMin, ageMax: c.ageMax })),
-    areas: areaStats(catalog),
+    areas: areaCards(catalog),
     live,
     liveAge: liveAge(live),
-    tryCard: card,
-    evening,
-    references: about.references,
-    privacy: about.privacy,
+    moment,
+    sources: { featured: pickFeatured(all), all },
     disclaimer: about.disclaimer,
     art: {
       stories: "/illustrations/cv/ex06-1.svg",
       logic: `/illustrations/cv/ex19-1.${lang}.svg`,
+      feelings: "/home/pocity.svg",
       sounds: `/illustrations/cv/ex18-1.${lang}.svg`,
+      thinking: `/home/premyslanie.${lang === "sk" ? "sk" : "en"}.svg`,
     },
   };
 }

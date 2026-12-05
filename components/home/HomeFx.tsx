@@ -24,7 +24,7 @@ export default function HomeFx() {
     if (!root) return;
     const timers: number[] = [];
 
-    // "Chcem skorý prístup" and /#zoznam (e.g. from /register): bring the hero card to the middle and focus the e-mail field
+    // the header "Čakacia listina" pill and /#zoznam (e.g. from /register): bring the hero card to the middle and focus the e-mail field
     const jump = () => {
       const card = root.querySelector<HTMLElement>("#zoznam");
       if (!card) return;

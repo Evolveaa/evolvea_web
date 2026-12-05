@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { ACTIVE_CHILD_COOKIE, getSubscription } from "@/lib/data/parent";
-import { BILLING_ENABLED, canPractise } from "@/lib/billing";
+import { billingOn, canPractiseHere } from "@/lib/billing-server";
 import type { Json } from "@/lib/database.types";
 
 const YEAR = 60 * 60 * 24 * 365;
@@ -131,7 +131,7 @@ export async function activateSubscriptionAction(
   _prev: CheckoutState,
   formData: FormData,
 ): Promise<CheckoutState> {
-  if (!BILLING_ENABLED) return { error: "unknown" };
+  if (!(await billingOn())) return { error: "unknown" };
   const childId = String(formData.get("child_id") ?? "");
   if (!childId) return { error: "fields" };
 
@@ -149,7 +149,7 @@ export async function activateSubscriptionAction(
 }
 
 export async function cancelSubscriptionAction(formData: FormData): Promise<void> {
-  if (!BILLING_ENABLED) return;
+  if (!(await billingOn())) return;
   const childId = String(formData.get("child_id") ?? "");
   if (!childId) return;
   const supabase = await createClient();
@@ -183,7 +183,7 @@ export async function completeSessionAction(
   // RLS does not know about subscriptions: when billing is enabled, practising
   // needs an active trial or subscription (REDESIGN §2.8, R3) — same gate as
   // the player pages.
-  if (!canPractise(await getSubscription(payload.childId))) return { ok: false, error: "access" };
+  if (!(await canPractiseHere(await getSubscription(payload.childId)))) return { ok: false, error: "access" };
 
   const detailSize = payload.detail ? JSON.stringify(payload.detail).length : 0;
   if (detailSize > 40_000 || payload.parentNote.length > 2000) return { ok: false };

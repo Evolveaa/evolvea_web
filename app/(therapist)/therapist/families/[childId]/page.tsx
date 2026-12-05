@@ -9,7 +9,8 @@ import NotesPanel from "@/components/therapist/NotesPanel";
 import PageHeader from "@/components/therapist/PageHeader";
 import SessionDetail, { hasSessionDetail } from "@/components/therapist/SessionDetail";
 import Sparkline from "@/components/therapist/Sparkline";
-import { BILLING_ENABLED, accessState, trialDaysLeft } from "@/lib/billing";
+import { accessState, trialDaysLeft } from "@/lib/billing";
+import { billingOn } from "@/lib/billing-server";
 import { childAge } from "@/lib/conversation/age";
 import { TIERS } from "@/lib/conversation/types";
 import { getGoals, getTherapistNotes } from "@/lib/data/clinical";
@@ -45,6 +46,7 @@ export default async function FamilyDetailPage({
   params: Promise<{ childId: string }>;
   searchParams: Promise<{ history?: string }>;
 }) {
+  const billing = await billingOn();
   const { childId } = await params;
   const { history } = await searchParams;
   const [t, tt, te, td, format] = await Promise.all([
@@ -154,7 +156,7 @@ export default async function FamilyDetailPage({
         back={{ href: "/therapist", label: t("backToFamilies") }}
         lead={<Avatar name={child.first_name} size={56} />}
         title={child.first_name}
-        lede={[age !== null ? te("count.years", { n: age }) : null, tt("parentLine", { name: parentName }), BILLING_ENABLED ? subText : null].filter(Boolean).join(" · ")}
+        lede={[age !== null ? te("count.years", { n: age }) : null, tt("parentLine", { name: parentName }), billing ? subText : null].filter(Boolean).join(" · ")}
         actions={
           <>
             <Button href={`/therapist/families/${childId}/report`} variant="secondary" size="compact" icon="print" block={false}>

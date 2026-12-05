@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Native shell (Capacitor app, lib/native/bridge.ts): `html.native`.
+   The app is the same site in a WebView, so only what makes no sense there is
+   adjusted: no marketing links, no rubber-band / long-press chrome, tight top.
+   ========================================================================== */
+html.native {
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+html.native body {
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+html.native input,
+html.native textarea,
+html.native [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* the wordmark leads to the marketing homepage on the web; in the app it is only a logo */
+html.native .au-wordmark,
+html.native .sv-brand {
+  pointer-events: none;
+}
+/* language is chosen in Profil → Nastavenia; the pill on sign-in is marketing chrome */
+html.native .au-lang {
+  display: none;
+}
+html.native .au-top {
+  height: 40px;
+}
+html.native .skip-link {
+  display: none;
+}
+/* parent sign-up is not offered in the app (it would leave for the browser); accounts exist already or come via the web */
+html.native .au-alt--signup {
+  display: none;
+}

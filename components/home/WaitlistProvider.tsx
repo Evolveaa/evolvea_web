@@ -2,34 +2,12 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { joinWaitlist } from "@/lib/waitlist/actions";
-import type { JoinSource } from "@/lib/waitlist/core";
+import { buildJoinInput, type JoinResult, type JoinSource } from "@/lib/waitlist/core";
+import { INITIAL_WAITLIST, settleJoin, startJoin, type Placement, type WaitlistState } from "@/lib/waitlist/state";
 
-export type Placement = "hero" | "closing";
-export type Phase = "form" | "step2" | "ok";
-export type SaveError = "rate" | "unknown" | null;
-
-export interface WaitlistState {
-  phase: Phase;
-  /** which card the visitor is filling in (the other one keeps its form until success) */
-  active: Placement | null;
-  email: string;
-  age: number | null;
-  interests: string[];
-  /** the visitor's own share code, once the database has answered */
-  code: string | null;
-  busy: boolean;
-  saveError: SaveError;
-  /** the server refused the address → the card goes back to its form with this message */
-  bounced: { placement: Placement; seq: number } | null;
-  /** counts successful sign-ups (the sphere fires a burst when it changes) */
-  joinedKey: number;
-}
+export type { Placement, Phase, SaveError, WaitlistState } from "@/lib/waitlist/state";
 
 export interface HomeContext {
-  /** every conversation's age range — the success card says how many suit the child */
-  ageRanges: { ageMin: number; ageMax: number }[];
-  /** ages offered as chips in the second step */
-  ageOptions: number[];
   total: number;
   areaCount: number;
   /** families on the list, only when the real number is above the threshold */
@@ -38,8 +16,7 @@ export interface HomeContext {
 
 interface Api extends HomeContext {
   state: WaitlistState;
-  begin: (email: string, placement: Placement, hp: string) => void;
-  save: (choice: { age: number | null; interests: string[] }) => Promise<void>;
+  begin: (email: string, placement: Placement, hp: string) => Promise<void>;
 }
 
 const Ctx = createContext<Api | null>(null);
@@ -50,31 +27,15 @@ export function useWaitlist(): Api {
   return v;
 }
 
-const INITIAL: WaitlistState = {
-  phase: "form",
-  active: null,
-  email: "",
-  age: null,
-  interests: [],
-  code: null,
-  busy: false,
-  saveError: null,
-  bounced: null,
-  joinedKey: 0,
-};
-
 /**
- * Shared state of the two waiting-list cards (hero and closing). The e-mail and the
- * optional second step stay in the browser until "Uložiť" / "Preskočiť": the
- * database function is idempotent and never updates an entry, so it is called
- * exactly once (lib/waitlist/actions.ts) with e-mail + age + interests.
+ * Shared state of the two waiting-list cards (hero and closing). One step: the
+ * e-mail is saved straight away (lib/waitlist/actions.ts, the database function
+ * is idempotent per e-mail) and both cards switch to the success state together.
  */
 export default function WaitlistProvider({ ctx, children }: { ctx: HomeContext; children: ReactNode }) {
-  const [state, setState] = useState<WaitlistState>(INITIAL);
+  const [state, setState] = useState<WaitlistState>(INITIAL_WAITLIST);
   const attribution = useRef<{ ref: string | null; source: JoinSource }>({ ref: null, source: {} });
-  const hpRef = useRef("");
-  const placementRef = useRef<Placement>("hero");
-  const emailRef = useRef("");
+  const busyRef = useRef(false);
 
   // utm_*, the referring page and ?od=<code>, read once on arrival (no cookie, nothing stored)
   useEffect(() => {
@@ -92,46 +53,20 @@ export default function WaitlistProvider({ ctx, children }: { ctx: HomeContext; 
     attribution.current = { ref: q.get("od"), source };
   }, []);
 
-  const begin = useCallback((email: string, placement: Placement, hp: string) => {
-    hpRef.current = hp;
-    placementRef.current = placement;
-    emailRef.current = email;
-    setState((s) => ({ ...s, phase: "step2", active: placement, email, saveError: null, bounced: null }));
-  }, []);
-
-  const save = useCallback(async (choice: { age: number | null; interests: string[] }) => {
-    setState((s) => ({ ...s, busy: true, saveError: null }));
-    let res;
+  const begin = useCallback(async (email: string, placement: Placement, hp: string) => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setState((s) => startJoin(s, email, placement));
+    let res: JoinResult;
     try {
-      res = await joinWaitlist({
-        email: emailRef.current,
-        age: choice.age,
-        interests: choice.interests,
-        ref: attribution.current.ref,
-        source: { ...attribution.current.source, placement: placementRef.current },
-        hp: hpRef.current,
-      });
+      res = await joinWaitlist(buildJoinInput({ email, hp, ref: attribution.current.ref, source: attribution.current.source, placement }));
     } catch {
-      res = { error: "unknown" as const };
+      res = { error: "unknown" };
     }
-    setState((s) => {
-      if ("error" in res) {
-        if (res.error === "invalid")
-          return { ...s, busy: false, phase: "form", active: null, bounced: { placement: placementRef.current, seq: (s.bounced?.seq ?? 0) + 1 } };
-        return { ...s, busy: false, saveError: res.error };
-      }
-      return {
-        ...s,
-        busy: false,
-        phase: "ok",
-        code: res.code,
-        age: choice.age,
-        interests: choice.interests,
-        joinedKey: s.joinedKey + 1,
-      };
-    });
+    busyRef.current = false;
+    setState((s) => settleJoin(s, res));
   }, []);
 
-  const api = useMemo<Api>(() => ({ ...ctx, state, begin, save }), [ctx, state, begin, save]);
+  const api = useMemo<Api>(() => ({ ...ctx, state, begin }), [ctx, state, begin]);
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 }

@@ -5,6 +5,7 @@ import "@/styles/home.css";
 import { homeFontVariables } from "@/components/home/fonts";
 import HomeFx from "@/components/home/HomeFx";
 import { withMail } from "@/components/home/rich";
+import { ArrowUR } from "@/components/home/SourceCards";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("evHome.privacy");
@@ -39,7 +40,16 @@ export default async function PrivacyPage() {
           <span>Evolvea</span>
         </Link>
         <nav className="hm-nav" aria-label={t("hdr.navLabel")}>
-          <Link className="hm-in" href="/login">{t("hdr.login")}</Link>
+          {/* same as "/": parents can only join the waiting list for now; sign-in sits at the very bottom */}
+          <Link className="hm-slpl" href="/pre-logopedov" aria-label={t("hdr.slpAria")}>
+            {t("hdr.slp")}
+            <ArrowUR />
+          </Link>
+          <span className="hm-hdiv hm-mh" aria-hidden="true" />
+          <Link className="hm-pill hm-mh hm-lift" href="/#zoznam">
+            <i aria-hidden="true" />
+            {t("hdr.cta")}
+          </Link>
         </nav>
       </header>
       <main id="main" className="hm-wrap hm-doc">
@@ -81,7 +91,9 @@ export default async function PrivacyPage() {
         <h2>{p("contactH")}</h2>
         <p>{rich("contactP")}</p>
 
-        <p className="hm-doc-foot">Evolvea · {t("foot.copy")}</p>
+        <p className="hm-doc-foot">
+          Evolvea · {t("foot.copy")} · <Link href="/login">{t("hdr.login")}</Link>
+        </p>
       </main>
     </div>
   );

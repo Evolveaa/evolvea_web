@@ -6,11 +6,11 @@ import { useEffect, useRef } from "react";
  * The sphere of dots with synapses ("a child's mind") for the parents' homepage.
  * Same mechanics as components/landing/Orb.tsx, which has no props and a fixed
  * blue palette — the design needs an amber impulse, amber dots at the bottom
- * front, other question words and a pale variant for the dark closing section,
- * so this is a parameterised sibling (Orb.tsx itself is untouched).
+ * front and a pale variant for the dark closing section, so this is a
+ * parameterised sibling (Orb.tsx itself is untouched). It draws no text: the
+ * owner did not want words floating on the sphere.
  *
- *  - words only fire from front-facing dots near the middle and are drawn
- *    above the dot, so they never hang outside the sphere;
+ *  - synapses fire from front-facing dots near the middle;
  *  - drag turns it, a tap fires a synapse, moving the pointer lights up dots;
  *  - `burstKey` (a counter) fires a few synapses when it changes (sign-up success);
  *  - pauses off-screen and in a hidden tab; reduced motion draws one still frame.
@@ -18,12 +18,10 @@ import { useEffect, useRef } from "react";
 export interface HomeOrbProps {
   ink: string;
   warm: string;
-  wordColor: string;
   base: number;
   depth: number;
   vel: number;
   warmDots?: boolean;
-  words?: string[];
   /** drag / tap / hover interaction (the closing echo is ambient only) */
   interactive?: boolean;
   burstKey?: number;
@@ -31,7 +29,7 @@ export interface HomeOrbProps {
 
 type Pt = { x: number; y: number; z: number };
 type Proj = { sx: number; sy: number; z: number };
-type Link = { o: number; br: number[][]; t0: number; dur: number; word: string | null };
+type Link = { o: number; br: number[][]; t0: number; dur: number };
 
 export default function HomeOrb(props: HomeOrbProps) {
   const cvRef = useRef<HTMLCanvasElement>(null);
@@ -47,12 +45,9 @@ export default function HomeOrb(props: HomeOrbProps) {
     if (!ctx) return;
     const o = props;
     const INK = o.ink;
-    const WORDS = o.words ?? [];
     const interactive = o.interactive !== false;
     const reduced =
       new URLSearchParams(location.search).has("static") || matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const sans = getComputedStyle(cv).getPropertyValue("--hm-sans").trim() || '"Instrument Sans"';
-    const WORD_FONT = `500 13.5px ${sans}, ui-sans-serif, system-ui, sans-serif`;
 
     const N = 440;
     const pts: Pt[] = [];
@@ -90,10 +85,8 @@ export default function HomeOrb(props: HomeOrbProps) {
     let nextFire = 0;
     const links: Link[] = [];
     let nextLink = performance.now() + 700;
-    let wi = 0;
-    const small = () => Math.min(W, H) < 380;
 
-    function spawnFrom(start: number, withWord: boolean) {
+    function spawnFrom(start: number) {
       const used: Record<number, 1> = { [start]: 1 };
       const br: number[][] = [];
       const nB = 2 + (Math.random() < 0.6 ? 1 : 0);
@@ -117,16 +110,14 @@ export default function HomeOrb(props: HomeOrbProps) {
         if (path.length >= 2) br.push(path);
       }
       if (!br.length) return;
-      const word =
-        withWord && WORDS.length && !small() && !links.some((l) => l.word) ? WORDS[wi++ % WORDS.length] : null;
-      links.push({ o: start, br, t0: performance.now(), dur: 5200 + Math.random() * 1800, word });
+      links.push({ o: start, br, t0: performance.now(), dur: 5200 + Math.random() * 1800 });
     }
-    function spawn(w: boolean) {
+    function spawn() {
       for (let t = 0; t < 30; t++) {
         const c = (Math.random() * N) | 0;
         const q = proj[c];
         if (q && q.z > 0.25 && Math.hypot(q.sx - W / 2, q.sy - H / 2) < Math.min(W, H) * 0.3) {
-          spawnFrom(c, w);
+          spawnFrom(c);
           return;
         }
       }
@@ -257,21 +248,6 @@ export default function HomeOrb(props: HomeOrbProps) {
         ctx.beginPath();
         ctx.arc(O.sx, O.sy, 1.5 + dO * 1.1, 0, 6.2832);
         ctx.fill();
-        if (L.word) {
-          const wx = O.sx;
-          const wy = O.sy - 16 - k * 8;
-          ctx.font = WORD_FONT;
-          ctx.textBaseline = "middle";
-          ctx.textAlign = "center";
-          const ww = ctx.measureText(L.word).width;
-          ctx.globalAlpha = env * 0.92;
-          ctx.fillStyle = o.wordColor;
-          ctx.fillText(
-            L.word,
-            Math.max(8 + ww / 2, Math.min(W - 8 - ww / 2, wx)),
-            Math.max(12, Math.min(H - 12, wy)),
-          );
-        }
         ctx.fillStyle = INK;
       }
       const proxR = Math.min(W, H) * 0.17;
@@ -301,7 +277,7 @@ export default function HomeOrb(props: HomeOrbProps) {
       }
       ctx.globalAlpha = 1;
       if (!reduced && now > nextLink && links.length < 3) {
-        spawn(Math.random() < 0.55);
+        spawn();
         nextLink = now + 1600 + Math.random() * 1400;
       }
     }
@@ -352,7 +328,7 @@ export default function HomeOrb(props: HomeOrbProps) {
           if (!reduced && travel > 34 && now > nextFire && links.length < 4) {
             const i = nearest(Math.min(W, H) * 0.2);
             if (i >= 0) {
-              spawnFrom(i, Math.random() < 0.6);
+              spawnFrom(i);
               nextFire = now + 420;
             }
             travel = 0;
@@ -372,8 +348,8 @@ export default function HomeOrb(props: HomeOrbProps) {
           loc(e);
           const i = nearest(Math.min(W, H) * 0.32);
           if (i >= 0) {
-            spawnFrom(i, true);
-            spawnFrom(nbr[i][(Math.random() * 6) | 0], false);
+            spawnFrom(i);
+            spawnFrom(nbr[i][(Math.random() * 6) | 0]);
           }
         }
         rotVel = Math.max(-0.006, Math.min(0.006, moveVel));
@@ -418,13 +394,13 @@ export default function HomeOrb(props: HomeOrbProps) {
     }
     burstRef.current = () => {
       if (reduced) return;
-      for (let i = 0; i < 3; i++) spawn(i === 0);
+      for (let i = 0; i < 3; i++) spawn();
     };
     return () => {
       cancelAnimationFrame(raf);
       cleanups.forEach((f) => f());
     };
-    // The palette and words are fixed for the life of the page.
+    // The palette is fixed for the life of the page.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

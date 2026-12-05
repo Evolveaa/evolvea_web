@@ -13,6 +13,7 @@ import { signOutAction } from "@/lib/auth/actions";
 import { cancelSubscriptionAction, deleteChildAction } from "@/lib/parent/actions";
 import { deleteAccountAction } from "@/lib/parent/profile-actions";
 import { clearAllDrafts } from "@/lib/conversation/draft";
+import { appHome } from "@/lib/native/bridge";
 
 type Dialog = "cancel" | "child" | null;
 export type AccountPreview = "add" | "delete-account" | "deleted";
@@ -139,11 +140,11 @@ export function ProfileAccount({
 
       <Sheet
         open={wiping}
-        onClose={wiped ? () => window.location.assign("/") : closeWipe}
+        onClose={wiped ? () => window.location.assign(appHome()) : closeWipe}
         title={wiped ? ta("deletedTitle") : ta("deleteTitle")}
         footer={
           wiped ? (
-            <Button onClick={() => window.location.assign("/")}>{ta("deletedAction")}</Button>
+            <Button onClick={() => window.location.assign(appHome())}>{ta("deletedAction")}</Button>
           ) : (
             <div className="v2-pf-foot-acts">
               <Button

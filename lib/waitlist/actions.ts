@@ -15,10 +15,10 @@ function warnDryOnce() {
 }
 
 /**
- * Join the parents' waiting list. Called once, from the second step of the form
- * ("Uložiť" with age + interests, or "Preskočiť" with the e-mail only) — the
- * database function is idempotent per e-mail and never updates an entry, so the
- * choices are collected in the browser first.
+ * Join the parents' waiting list. Called once, when the visitor sends the form:
+ * the e-mail only (age and interests are not asked any more; the database
+ * function accepts them as null/empty). It is idempotent per e-mail and never
+ * updates an entry.
  *
  * Uses the publishable key through a cookieless anon client (lib/waitlist/client.ts); the database
  * function (public.join_waitlist, SECURITY DEFINER) is the only way in.

@@ -323,7 +323,7 @@
 .ev .v2-col { min-width: 0; display: flex; flex-direction: column; min-height: 100dvh; }
 .ev .v2-main { min-width: 0; padding: 4px 20px 40px; flex: 1; }
 .ev .v2-main:focus { outline: none; }
-.ev .v2-mtop { display: flex; align-items: center; justify-content: space-between; height: 56px; margin-bottom: 14px; padding-top: var(--safe-top); }
+.ev .v2-mtop { display: flex; align-items: center; justify-content: space-between; box-sizing: content-box; height: 56px; margin-bottom: 14px; padding-top: var(--safe-top); }
 .ev .v2-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; letter-spacing: -0.02em; color: var(--ink); }
 .ev :is(.v2-mtop, .v2-rail) > a:first-child { display: inline-flex; align-items: center; min-height: 44px; }
 .ev .v2-brand__mark { width: 30px; height: 30px; border-radius: 9px; overflow: hidden; flex: none; }

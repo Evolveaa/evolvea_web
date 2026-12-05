@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   allow,
+  buildJoinInput,
   CONSENT_VERSION,
   isDry,
   joinCore,
@@ -16,6 +17,7 @@ import {
   type JoinDeps,
   type RpcFn,
 } from "../lib/waitlist/core";
+import { INITIAL_WAITLIST, settleJoin, startJoin } from "../lib/waitlist/state";
 
 type Call = { fn: string; args: Record<string, unknown> };
 
@@ -177,4 +179,40 @@ test("e-mail typo hints", () => {
   assert.equal(suggestEmail("jana@firma.sk"), null);
   assert.equal(isValidEmail("a@b.sk"), true);
   assert.equal(isValidEmail("a@b"), false);
+});
+
+test("the form sends only the e-mail: no age, no interests, and the database gets null / []", async () => {
+  const input = buildJoinInput({ email: "a@b.sk", hp: "", ref: "k7m2qx9p", source: { utm_source: "x" }, placement: "closing" });
+  assert.ok(!("age" in input) && !("interests" in input));
+  assert.deepEqual(input.source, { utm_source: "x", placement: "closing" });
+  const m = mock({ data: { status: "joined", code: "abc23456" }, error: null });
+  const res = await joinCore(input, deps(m.rpc));
+  assert.deepEqual(res, { status: "joined", code: "abc23456" });
+  assert.equal(m.calls[0].args.p_child_age, null);
+  assert.deepEqual(m.calls[0].args.p_interests, []);
+  assert.equal(m.calls[0].args.p_ref, "k7m2qx9p");
+});
+
+test("the consent version was bumped when the consent text lost the occasional question", () => {
+  assert.notEqual(CONSENT_VERSION, "2026-12-05");
+  assert.match(CONSENT_VERSION, /^\d{4}-\d\d-\d\d(\.\d+)?$/);
+});
+
+test("a database refusal (22023) stays on the card that was used, with its address and a fresh error", async () => {
+  const m = mock({ data: null, error: { code: "22023", message: "invalid_email" } });
+  const sent = startJoin(INITIAL_WAITLIST, "ok@looking.sk", "closing");
+  assert.equal(sent.busy, true);
+  const res = await joinCore({ email: sent.email }, deps(m.rpc));
+  const after = settleJoin(sent, res);
+  assert.deepEqual(
+    { phase: after.phase, active: after.active, email: after.email, busy: after.busy, saveError: after.saveError },
+    { phase: "form", active: "closing", email: "ok@looking.sk", busy: false, saveError: "invalid" },
+  );
+  // the same refusal again is a new event (the card announces it and focuses the field again)
+  const again = settleJoin(startJoin(after, "ok@looking.sk", "closing"), res);
+  assert.equal(again.errorSeq, after.errorSeq + 1);
+  assert.equal(again.saveError, "invalid");
+  // a later success clears it and both cards switch to the ticket
+  const ok = settleJoin(startJoin(again, "ok@looking.sk", "hero"), { status: "joined", code: "k7m2qx9p" });
+  assert.deepEqual([ok.phase, ok.saveError, ok.code, ok.joinedKey], ["ok", null, "k7m2qx9p", 1]);
 });

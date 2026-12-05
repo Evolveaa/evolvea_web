@@ -89,7 +89,7 @@
   grid-template-columns: 44px minmax(0, 1fr) 44px;
   align-items: center;
   gap: 8px;
-  padding: calc(var(--safe-top) + 8px) 10px 0;
+  padding: calc(var(--safe-top) + 8px) max(10px, var(--safe-right, 0px)) 0 max(10px, var(--safe-left, 0px));
   min-height: 56px;
 }
 .ev .cvp-top__title,
@@ -109,6 +109,9 @@
   font-weight: 500;
   color: var(--ink-2);
   white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .ev .cvp-top__line {
   width: 100%;

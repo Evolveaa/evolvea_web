@@ -12,7 +12,8 @@ import { ProfileRow } from "@/components/parent/ProfileRow";
 import { ProfileSettings } from "@/components/parent/ProfileSettings";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
 import { ProfileTherapistCard } from "@/components/parent/TherapistCard";
-import { BILLING_ENABLED, accessState } from "@/lib/billing";
+import { accessState } from "@/lib/billing";
+import { billingOn } from "@/lib/billing-server";
 import { childAge } from "@/lib/conversation/age";
 import { getConversationProgress } from "@/lib/data/conversation";
 import { getThread } from "@/lib/data/messages";
@@ -47,6 +48,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
   const preview = typeof sp.preview === "string" ? sp.preview : undefined;
   const sheet = (typeof sp.sheet === "string" ? sp.sheet : undefined) as Sheet | undefined;
 
+  const billing = await billingOn();
   const [t, tp, format, therapists, unread, plan, thread, progress, sub, about] = await Promise.all([
     getTranslations("evV2"),
     getTranslations("evParent"),
@@ -56,7 +58,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
     child.therapist_id ? getActivePlan(child.id) : Promise.resolve(null),
     child.therapist_id ? getThread(child.id) : Promise.resolve([]),
     getConversationProgress(child.id),
-    BILLING_ENABLED ? getSubscription(child.id) : Promise.resolve(null),
+    billing ? getSubscription(child.id) : Promise.resolve(null),
     getLocale().then(loadConversationAbout),
   ]);
   let kids = children.length > 1 || preview === "kids" ? await kidOptions(children) : [];
@@ -135,7 +137,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
           <ProfileAccount
             childId={child.id}
             childName={child.first_name}
-            canCancel={BILLING_ENABLED && state === "active"}
+            canCancel={billing && state === "active"}
             preview={accountPreview}
           />
           <p className="v2-cap v2-pf-foot">

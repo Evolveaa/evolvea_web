@@ -3,12 +3,14 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { Avatar, EmptyState, StatStrip } from "@/components/ds";
 import { CellTitle, DataTable, type TableRow } from "@/components/therapist/DataTable";
 import PageHeader from "@/components/therapist/PageHeader";
-import { accessState, BILLING_ENABLED, COMMISSION_PER_FAMILY_EUR, COMMISSION_RATE, MONTHLY_PRICE_EUR, trialDaysLeft } from "@/lib/billing";
+import { accessState, COMMISSION_PER_FAMILY_EUR, COMMISSION_RATE, MONTHLY_PRICE_EUR, trialDaysLeft } from "@/lib/billing";
+import { billingOn } from "@/lib/billing-server";
 import { getFamilies } from "@/lib/data/therapist";
 import { getSessionProfile } from "@/lib/data/user";
 
 export default async function ReferralsPage() {
-  if (!BILLING_ENABLED) redirect("/therapist");
+  const billing = await billingOn();
+  if (!billing) redirect("/therapist");
   const [t, tTher, tt, format, session] = await Promise.all([
     getTranslations("therapist.referrals"),
     getTranslations("therapist"),

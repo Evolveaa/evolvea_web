@@ -6,6 +6,7 @@ import { APP_ROOT_ID, PORTAL_ID } from "@/lib/ui/portal";
 import { TEXT_SCALE_COOKIE, parseTextScale } from "@/lib/ui/textScale";
 import { TextScaleProvider } from "./TextScale";
 import { ThemeSync } from "./ThemeSync";
+import { NativeBridge } from "@/components/native/NativeBridge";
 import { Toasts } from "./Toasts";
 
 /**
@@ -39,6 +40,7 @@ export default async function DsRoot({ children, className }: { children: ReactN
         <div id={PORTAL_ID} />
         <Toasts />
         <ThemeSync />
+        <NativeBridge />
       </TextScaleProvider>
     </div>
   );

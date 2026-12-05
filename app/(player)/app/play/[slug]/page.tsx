@@ -4,7 +4,7 @@ import { getLocale } from "next-intl/server";
 import ConversationPlayer from "@/components/conversation/ConversationPlayer";
 import { parseReviewQuery, reviewAllowed, wantsRestart } from "@/components/conversation/review";
 import { conversationTitles, reflectionHrefFor } from "@/components/conversation/server";
-import { canPractise } from "@/lib/billing";
+import { canPractiseHere } from "@/lib/billing-server";
 import { contentLangFor, loadConversation } from "@/lib/conversation/content";
 import { isConversationSlug } from "@/lib/conversation/types";
 import { getConversationRows } from "@/lib/data/conversation";
@@ -41,7 +41,7 @@ export default async function PlayConversationPage({ params, searchParams }: { p
     getLocale(),
     searchParams,
   ]);
-  if (!canPractise(sub)) redirect("/app/checkout");
+  if (!(await canPractiseHere(sub))) redirect("/app/checkout");
 
   const row = rows.get(slug);
   if (!row || !row.is_active) notFound();

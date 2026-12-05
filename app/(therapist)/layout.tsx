@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { AppNav, dsViewport } from "@/components/ds";
 import DsRoot from "@/components/ds/DsRoot";
 import TherapistAside from "@/components/therapist/TherapistAside";
-import { BILLING_ENABLED } from "@/lib/billing";
+import { billingOn } from "@/lib/billing-server";
 import { getUnreadCount } from "@/lib/data/unread";
 import { requireRole } from "@/lib/data/user";
 import "@/styles/ds/screens/therapist.css";
@@ -16,6 +16,7 @@ export const viewport = dsViewport;
  * language/appearance and sign-out.
  */
 export default async function TherapistLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const billing = await billingOn();
   const profile = await requireRole("therapist");
   const [t, te, tt, unread] = await Promise.all([
     getTranslations("shell"),
@@ -42,7 +43,7 @@ export default async function TherapistLayout({ children }: Readonly<{ children:
           },
           { href: "/therapist/library", label: t("tabs.library"), icon: "library" },
           { href: "/therapist/invites", label: t("tabs.invites"), icon: "mail" },
-          ...(BILLING_ENABLED ? [{ href: "/therapist/referrals", label: t("tabs.referrals"), icon: "coin" as const }] : []),
+          ...(billing ? [{ href: "/therapist/referrals", label: t("tabs.referrals"), icon: "coin" as const }] : []),
         ]}
         aside={<TherapistAside name={profile.full_name} role={tt("nav.role")} />}
       >

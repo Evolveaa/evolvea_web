@@ -6,7 +6,8 @@ import { Icon } from "@/components/ds";
 import CheckoutForm from "@/components/app/CheckoutForm";
 import { BackLink } from "@/components/parent/BackLink";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
-import { BILLING_ENABLED, accessState, trialDaysLeft } from "@/lib/billing";
+import { accessState, trialDaysLeft } from "@/lib/billing";
+import { billingOn } from "@/lib/billing-server";
 import { getActiveChild, getSubscription } from "@/lib/data/parent";
 import { getConversationRows } from "@/lib/data/conversation";
 import { monthlyPrice } from "@/lib/parent/data";
@@ -24,7 +25,7 @@ const BENEFITS = ["benefit1", "benefit2", "benefit3", "benefit4"] as const;
  * decorative card fields and one docked primary. Same mock gateway action.
  */
 export default async function CheckoutPage({ searchParams }: { searchParams: Promise<{ from?: string }> }) {
-  if (!BILLING_ENABLED) redirect("/app");
+  if (!(await billingOn())) redirect("/app");
   const { child } = await getActiveChild();
   if (!child) return <RedeemScreen />;
 

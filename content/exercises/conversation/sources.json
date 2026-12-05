@@ -1,0 +1,206 @@
+[
+  {
+    "key": "whitehurst1988",
+    "authors": "Whitehurst a kol.",
+    "year": 1988,
+    "title": "Accelerating language development through picture book reading",
+    "venue": "Developmental Psychology, 24(4), 552–559",
+    "url": "https://doi.org/10.1037/0012-1649.24.4.552",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Otázky rodiča pri čítaní urýchlili vývin reči detí.",
+      "en": "Parents' questions during reading sped up children's language.",
+      "de": "Fragen der Eltern beim Vorlesen beschleunigten die Sprachentwicklung."
+    }
+  },
+  {
+    "key": "zevenbergen2003",
+    "authors": "Zevenbergen a Whitehurst",
+    "year": 2003,
+    "title": "Dialogic reading: A shared picture book reading intervention for preschoolers",
+    "venue": "In A. van Kleeck, S. A. Stahl, & E. B. Bauer (Eds.), On reading books to children (pp. 177–200). Lawrence Erlbaum Associates / Routledge",
+    "url": "https://doi.org/10.4324/9781410607355-15",
+    "kind": "chapter",
+    "verified": true,
+    "claim": {
+      "sk": "Dieťa sa stáva rozprávačom, dospelý sa pýta a dopĺňa.",
+      "en": "The child becomes the storyteller; the adult asks and expands.",
+      "de": "Das Kind wird zum Erzähler, der Erwachsene fragt und ergänzt."
+    }
+  },
+  {
+    "key": "wwc2007",
+    "authors": "What Works Clearinghouse",
+    "year": 2007,
+    "title": "Dialogic Reading: WWC Intervention Report (Early Childhood Education)",
+    "venue": "U.S. Department of Education, Institute of Education Sciences",
+    "url": "https://ies.ed.gov/ncee/WWC/Docs/InterventionReports/WWC_Dialogic_Reading_020807.pdf",
+    "kind": "report",
+    "verified": true,
+    "claim": {
+      "sk": "Nezávislé hodnotenie: pozitívny vplyv na reč predškolákov.",
+      "en": "Independent review: positive effects on preschoolers' oral language.",
+      "de": "Unabhängige Prüfung: positive Wirkung auf die Sprache von Vorschulkindern."
+    }
+  },
+  {
+    "key": "stein1979",
+    "authors": "Stein a Glenn",
+    "year": 1979,
+    "title": "An analysis of story comprehension in elementary school children",
+    "venue": "In R. O. Freedle (Ed.), New directions in discourse processing (Vol. 2, pp. 53–120). Ablex",
+    "url": "https://books.google.com/books?id=-l2yAAAAIAAJ",
+    "kind": "chapter",
+    "verified": true,
+    "claim": {
+      "sk": "Deti chápu a pamätajú si príbeh podľa jeho stavby.",
+      "en": "Children understand and recall stories through their structure.",
+      "de": "Kinder verstehen und merken sich Geschichten über ihren Aufbau."
+    }
+  },
+  {
+    "key": "vygotsky1978",
+    "authors": "Vygotskij",
+    "authorsLocal": {
+      "en": "Vygotsky",
+      "de": "Wygotski"
+    },
+    "year": 1978,
+    "title": "Mind in society: The development of higher psychological processes",
+    "venue": "Harvard University Press",
+    "url": "https://www.hup.harvard.edu/books/9780674576292",
+    "kind": "book",
+    "verified": true,
+    "claim": {
+      "sk": "S pomocou dospelého dieťa zvládne viac než samo.",
+      "en": "With an adult's help, a child can do more than alone.",
+      "de": "Mit Hilfe eines Erwachsenen schafft ein Kind mehr als allein."
+    }
+  },
+  {
+    "key": "wood1976",
+    "authors": "Wood, Bruner a Ross",
+    "year": 1976,
+    "title": "The role of tutoring in problem solving",
+    "venue": "Journal of Child Psychology and Psychiatry, 17(2), 89–100",
+    "url": "https://doi.org/10.1111/j.1469-7610.1976.tb00381.x",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Dospelý pomáha len toľko, koľko dieťa práve potrebuje.",
+      "en": "The adult helps only as much as the child needs.",
+      "de": "Der Erwachsene hilft nur so viel, wie das Kind gerade braucht."
+    }
+  },
+  {
+    "key": "vanloon2014",
+    "authors": "van Loon a kol.",
+    "year": 2014,
+    "title": "Can students evaluate their understanding of cause-and-effect relations? The effects of diagram completion on monitoring accuracy",
+    "venue": "Acta Psychologica, 151, 143–154",
+    "url": "https://doi.org/10.1016/j.actpsy.2014.06.007",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Doplnenie príčin a následkov zlepšilo odhad vlastného porozumenia.",
+      "en": "Filling in causes and effects improved judging one's own understanding.",
+      "de": "Ursachen und Folgen zu ergänzen verbesserte die Einschätzung des eigenen Verständnisses."
+    }
+  },
+  {
+    "key": "roebers2017",
+    "authors": "Roebers",
+    "year": 2017,
+    "title": "Executive function and metacognition: Towards a unifying framework of cognitive self-regulation",
+    "venue": "Developmental Review, 45, 31–51",
+    "url": "https://doi.org/10.1016/j.dr.2017.04.001",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Riadenie a sledovanie vlastného myslenia sa v detstve zlepšuje.",
+      "en": "Controlling and monitoring one's own thinking improves through childhood.",
+      "de": "Steuerung und Überwachung des eigenen Denkens verbessern sich in der Kindheit."
+    }
+  },
+  {
+    "key": "eef2025",
+    "authors": "Education Endowment Foundation",
+    "year": 2025,
+    "title": "Metacognition and Self-Regulated Learning: Guidance Report (2nd ed.)",
+    "venue": "London: EEF",
+    "url": "https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition",
+    "kind": "report",
+    "verified": true,
+    "claim": {
+      "sk": "Deti sa dajú naučiť plánovať, sledovať a hodnotiť učenie.",
+      "en": "Children can be taught to plan, monitor and evaluate learning.",
+      "de": "Kinder können lernen, ihr Lernen zu planen, zu überwachen und zu bewerten."
+    }
+  },
+  {
+    "key": "flavell1979",
+    "authors": "Flavell",
+    "year": 1979,
+    "title": "Metacognition and cognitive monitoring: A new area of cognitive–developmental inquiry",
+    "venue": "American Psychologist, 34(10), 906–911",
+    "url": "https://doi.org/10.1037/0003-066X.34.10.906",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Opísal metakogníciu: premýšľanie o vlastnom myslení.",
+      "en": "Described metacognition: thinking about one's own thinking.",
+      "de": "Beschrieb Metakognition: das Nachdenken über das eigene Denken."
+    }
+  },
+  {
+    "key": "mikulajova2023",
+    "authors": "Mikulajová, Tokárová a Sümegiová",
+    "year": 2023,
+    "title": "Tréning fonematického uvedomovania podľa D. B. Eľkonina: Predgrafémová a grafémová etapa – metodická príručka (2. vyd.)",
+    "venue": "Bratislava: Intelligent Solutions",
+    "url": "https://www.elkonin.sk/zakladna-metodika/",
+    "kind": "book",
+    "verified": true,
+    "claim": {
+      "sk": "Slovenská metodika tréningu hlások podľa Eľkonina.",
+      "en": "The Slovak method for training sounds after Elkonin.",
+      "de": "Die slowakische Methode des Lauttrainings nach Elkonin."
+    },
+    "note": "Official methodology page (elkonin.sk) lists this 2nd revised edition (2023) by M. Mikulajová, O. Tokárová, Z. Sümegiová. Replaces the unverifiable 'Mikulajová et al. (2012), Dialóg' reference in about.*.json."
+  },
+  {
+    "key": "elkonin1973",
+    "authors": "Eľkonin",
+    "authorsLocal": {
+      "en": "Elkonin",
+      "de": "Elkonin"
+    },
+    "year": 1973,
+    "title": "U.S.S.R.",
+    "venue": "In J. Downing (Ed.), Comparative reading: Cross-national studies of behavior and processes in reading and writing (pp. 551–579). Macmillan",
+    "url": "https://books.google.com/books?id=_K8cAAAAMAAJ",
+    "kind": "chapter",
+    "verified": true,
+    "claim": {
+      "sk": "Rozklad slova na hlásky pripravuje dieťa na čítanie.",
+      "en": "Breaking words into sounds prepares a child for reading.",
+      "de": "Wörter in Laute zu zerlegen bereitet ein Kind auf das Lesen vor."
+    }
+  },
+  {
+    "key": "adams1998",
+    "authors": "Adams a kol.",
+    "year": 1998,
+    "title": "Phonemic awareness in young children: A classroom curriculum",
+    "venue": "Baltimore: Paul H. Brookes",
+    "url": "https://books.google.com/books?id=N0qTQgAACAAJ",
+    "kind": "book",
+    "verified": true,
+    "claim": {
+      "sk": "Krátke hry so zvukmi slov pripravujú deti na čítanie.",
+      "en": "Short games with word sounds prepare children for reading.",
+      "de": "Kurze Spiele mit Wortlauten bereiten Kinder auf das Lesen vor."
+    }
+  }
+]
