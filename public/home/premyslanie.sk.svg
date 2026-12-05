@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+          <rect width="800" height="500" fill="#f4f2ec"/>
+          <rect x="70" y="70" width="470" height="210" rx="26" fill="#fff"/>
+          <text x="305" y="128" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="30" font-weight="500" fill="#161f33">Nakoľko si si istý?</text>
+          <g font-family="Instrument Sans, sans-serif" font-size="20" fill="#5a6475" text-anchor="middle">
+            <rect x="110" y="178" width="390" height="10" rx="5" fill="#eae7df"/>
+            <rect x="110" y="178" width="282" height="10" rx="5" fill="#5b9fd6"/>
+            <g fill="#a39e93"><circle cx="110" cy="183" r="5"/><circle cx="153" cy="183" r="5"/><circle cx="197" cy="183" r="5"/><circle cx="240" cy="183" r="5"/><circle cx="283" cy="183" r="5"/><circle cx="327" cy="183" r="5"/><circle cx="370" cy="183" r="5"/><circle cx="413" cy="183" r="5"/><circle cx="457" cy="183" r="5"/><circle cx="500" cy="183" r="5"/></g>
+            <text x="110" y="226">1</text><text x="500" y="226">10</text>
+            <circle cx="392" cy="183" r="18" fill="#e3b35b"/><text x="392" y="190" fill="#161f33" font-weight="600">7</text>
+            <text x="392" y="250" font-size="18">Prečo práve sedem?</text>
+          </g>
+          <path d="M520,280 L560,318 L552,276 Z" fill="#fff"/>
+          <ellipse cx="640" cy="472" rx="90" ry="12" fill="#161f33" opacity=".12"/>
+          <g transform="translate(640,470)">
+            <path d="M-14,-100 L-14,-50 L-16,-6 M14,-100 L16,-50 L18,-6" stroke="#ecc6a4" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <ellipse cx="-18" cy="-2" rx="15" ry="8" fill="#fbfaf6"/><ellipse cx="22" cy="-2" rx="15" ry="8" fill="#fbfaf6"/>
+            <path d="M-32,-196 Q0,-204 32,-196 L38,-96 Q0,-86 -38,-96 Z" fill="#5e8f6e"/>
+            <path d="M-26,-184 L-60,-210 L-78,-250" stroke="#ecc6a4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M26,-184 L40,-150 L30,-120" stroke="#ecc6a4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <rect x="-9" y="-214" width="18" height="20" fill="#ecc6a4"/>
+            <circle cx="0" cy="-244" r="36" fill="#ecc6a4"/>
+            <path d="M-36,-250 A36,36 0 0 1 36,-252 Q18,-286 -6,-282 Q-30,-278 -36,-250 Z" fill="#6b4a3a"/>
+            <circle cx="-14" cy="-246" r="3.8" fill="#161f33"/><circle cx="6" cy="-246" r="3.8" fill="#161f33"/>
+            <path d="M-12,-226 Q-4,-220 4,-226" stroke="#161f33" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>

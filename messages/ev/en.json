@@ -7,7 +7,7 @@
   "tabs": {
     "exercises": "Exercises",
     "progress": "Progress",
-    "about": "About",
+    "about": "How it works",
     "messages": "Messages",
     "profile": "Profile"
   },
@@ -316,8 +316,8 @@
     }
   },
   "about": {
-    "title": "About the method",
-    "howItWorks": "How it works",
+    "title": "How it works",
+    "howItWorks": "How a conversation goes",
     "research": "The research behind the exercises",
     "principles": "Good to know",
     "references": "References",

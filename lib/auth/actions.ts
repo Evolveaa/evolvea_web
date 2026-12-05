@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
+import { signupBlocked } from "@/lib/signup";
 
 /**
  * Auth server actions. They return machine-readable error codes;
@@ -11,7 +12,7 @@ import { createClient } from "@/lib/supabase/server";
  */
 
 export type AuthState = {
-  error?: "invalid" | "unconfirmed" | "exists" | "weak_password" | "rate_limit" | "fields" | "unknown";
+  error?: "invalid" | "unconfirmed" | "exists" | "weak_password" | "rate_limit" | "fields" | "closed" | "unknown";
   sentTo?: string;
   resent?: boolean;
   /** Posledné zadané hodnoty — React po dobehnutí action resetuje formulár,
@@ -58,6 +59,8 @@ export async function registerAction(_prev: AuthState, formData: FormData): Prom
   const consent = formData.get("consent") === "on";
 
   const values = { email, fullName };
+  // Until launch parents can only join the waiting list (lib/signup.ts); checked here as well as in the form (soft gate, see lib/signup.ts).
+  if (signupBlocked(role)) return { error: "closed", values };
   if (!fullName || !email || !consent) return { error: "fields", values };
   if (password.length < 8) return { error: "weak_password", values };
 

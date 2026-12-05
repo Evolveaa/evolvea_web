@@ -3,23 +3,34 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { Button, ConfirmDialog } from "@/components/ds";
-import { hasDraftProgress, useConversationDraft } from "@/lib/conversation/draft";
+import { AreaSpot, AreaTag, Card, Cover, PositionLine, PrintFrame, V2Icon } from "@/components/v2";
+import { useDraftSource } from "@/components/parent/progressDraft";
 import type { DraftHint } from "@/lib/conversation/draftHint";
+import { areaFamily, isDomainKey, type AreaOrDomain } from "@/lib/v2/areas";
 
-/** What the server picked for the card (REDESIGN §1.2 priority 2–4, DESIGN-WEB §3.1). */
+/** What the hero art needs: the conversation number (cover mark), its area or legacy domain, its own pictures. */
+export interface HeroArtData {
+  n: number;
+  area: AreaOrDomain;
+  /** public paths of the conversation's own pictures (the first three are used); empty = generated cover */
+  pictures: string[];
+}
+
+/** What the server picked for the hero (priority 2-4; the local draft, priority 1, is the client's). */
 export type CardData =
   | {
       kind: "start";
-      overline: string;
+      art: HeroArtData;
+      /** small caption next to the area tag ("Od logopéda", "Na dnes odporúčame") */
+      caption: string;
       title: string;
-      /** meta lines under the title (body --soft); join values with a non-breaking " · " so it never starts or ends a line */
-      meta: string[];
+      /** one line under the title: "Príbeh · 10–15 min" */
+      meta: string;
       action: string;
-      /** the button: player or checkout */
       href: string;
-      /** tapping the card body (title link) opens the detail; omitted for plan items */
+      /** tapping the title opens the detail; omitted for legacy plan items */
       detailHref?: string;
       /** lang of the title when it differs from the UI (de → sk content) */
       lang?: string;
@@ -29,62 +40,90 @@ export type CardData =
 export interface DraftTitle {
   title: string;
   questions: number;
+  art: HeroArtData;
+  /** "10–15" (minutes of the conversation) */
+  minutes: string;
   lang?: string;
 }
 
+/** The picture side of the hero (SPEC §4 "Hero Pokračovať"): print stack, else the generated cover, else the area spot. */
+function HeroArt({ art }: { art: HeroArtData }) {
+  if (isDomainKey(art.area)) {
+    // a therapist's plan item (no pictures, no cover mark): the same anatomy as a generated cover, i.e. a dot
+    // field fading from the corner and the area's monoline spot
+    return (
+      <div className="v2h-hero__legacy">
+        <span className="v2-cover__dots" />
+        <AreaSpot area={areaFamily(art.area)} className="v2h-hero__spot" />
+      </div>
+    );
+  }
+  if (art.pictures.length > 0) return <PrintFrame pictures={art.pictures.slice(0, 3)} area={art.area} />;
+  return <Cover n={art.n} area={art.area} mode="gen" />;
+}
+
 /**
- * DS §6.8 recommended card. A local draft of an unfinished conversation
- * (priority 1) replaces the server's choice. The server and the first client
- * render use `hint` (the draft's cookie mirror, draftHint.ts), so the right card
- * is there from the first paint with no hydration mismatch; after mount the
- * live localStorage draft takes over. `locked` (no access) keeps the
- * activation card even when a draft exists.
+ * Hero of Cvičenia (SPEC §4): an unfinished local draft first, else the server's choice (next plan item with a
+ * therapist, else a recommended conversation). The server and the first client render use `hint` (the draft's
+ * cookie mirror, draftHint.ts), so the right card is there from the first paint with no hydration mismatch; after
+ * mount the live localStorage draft takes over.
  */
 export function RecommendedCard({
   card,
   childId,
   drafts,
-  locked,
   hint,
+  pinned,
+  alone,
 }: {
   card: CardData | null;
   childId: string;
   drafts: Record<string, DraftTitle>;
-  locked: boolean;
   hint: DraftHint | null;
+  /** dev preview only: keep the hint after hydration */
+  pinned?: boolean;
+  /** no therapist card beside it */
+  alone?: boolean;
 }) {
   const t = useTranslations("ev");
+  const tv = useTranslations("evV2.home");
   const router = useRouter();
-  const live = useConversationDraft(childId);
-  const hydrated = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
   const [restartOpen, setRestartOpen] = useState(false);
-  const source: DraftHint | null = hydrated ? (live && hasDraftProgress(live) ? { slug: live.slug, step: live.step } : null) : hint;
-  const resume = !locked && source && drafts[source.slug] ? { slug: source.slug, step: source.step, ...drafts[source.slug] } : null;
+  const source = useDraftSource(childId, hint, pinned);
+  const resume = source && drafts[source.slug] ? { slug: source.slug, step: source.step, ...drafts[source.slug] } : null;
+  const cls = ["v2h-hero", alone && "v2h-hero--alone"].filter(Boolean).join(" ");
 
   if (resume) {
     const n = Math.min(Math.max(resume.step - 1, 1), resume.questions);
+    const area = resume.art.area;
     return (
-      <section className="home-card home-card--resume" aria-labelledby="home-card-title">
-        <div className="home-card__text">
-          <p className="t-over t-accent">{t("home.continue.label")}</p>
-          <h2 id="home-card-title" className="t-title home-card__title">
-            <Link className="home-card__link" href={`/app/conversation/${resume.slug}`} lang={resume.lang}>
+      <Card as="article" tone="hero" area={area} className={cls} aria-labelledby="home-card-title">
+        <div className="v2h-hero__art">
+          <HeroArt art={resume.art} />
+        </div>
+        <div className="v2h-hero__body">
+          <div className="v2-row">
+            <AreaTag area={area} />
+            <span className="v2-cap">{tv("tagResume")}</span>
+          </div>
+          <h2 id="home-card-title" className="v2-d-l v2h-hero__title" lang={resume.lang}>
+            <Link className="v2h-hero__link" href={`/app/conversation/${resume.slug}`}>
               {resume.title}
             </Link>
           </h2>
-          <p className="t-body t-soft home-card__meta">{t("home.continue.progress", { n, total: resume.questions })}</p>
-        </div>
-        <div className="home-card__actions">
-          <Button size="card" href={`/app/play/${resume.slug}`}>
-            {t("home.continue.action")}
-          </Button>
-          <Button variant="text" onClick={() => setRestartOpen(true)} className="home-card__restart">
-            {t("home.continue.restart")}
-          </Button>
+          <div className="v2h-hero__pos">
+            <PositionLine total={resume.questions} current={n} area={area} />
+            <span className="v2-cap">{tv("position", { n, total: resume.questions, time: resume.minutes })}</span>
+          </div>
+          <div className="v2h-hero__actions">
+            <Button size="card" href={`/app/play/${resume.slug}`} block={false} className="v2h-hero__cta">
+              {t("home.continue.action")}
+              <V2Icon name="arrowR" size="s" />
+            </Button>
+            <Button variant="text" onClick={() => setRestartOpen(true)} className="v2h-hero__restart">
+              {t("home.continue.restart")}
+            </Button>
+          </div>
         </div>
         <ConfirmDialog
           open={restartOpen}
@@ -98,45 +137,48 @@ export function RecommendedCard({
             router.push(`/app/play/${resume.slug}?restart=1`);
           }}
         />
-      </section>
+      </Card>
     );
   }
 
   if (!card) return null;
   if (card.kind === "info") {
     return (
-      <section className="home-card home-card--info" aria-labelledby="home-card-title">
-        <h2 id="home-card-title" className="t-title home-card__title">
+      <Card as="section" tone="hero" pad className={`${cls} v2h-hero--info`} aria-labelledby="home-card-title">
+        <h2 id="home-card-title" className="v2-d-s">
           {card.title}
         </h2>
-        <p className="t-body t-soft home-card__meta">{card.body}</p>
-      </section>
+        <p className="v2-body">{card.body}</p>
+      </Card>
     );
   }
   return (
-    <section className="home-card" aria-labelledby="home-card-title">
-      <div className="home-card__text">
-        <p className="t-over t-accent">{card.overline}</p>
-        <h2 id="home-card-title" className="t-title home-card__title" lang={card.lang}>
+    <Card as="article" tone="hero" area={card.art.area} className={cls} aria-labelledby="home-card-title">
+      <div className="v2h-hero__art">
+        <HeroArt art={card.art} />
+      </div>
+      <div className="v2h-hero__body">
+        <div className="v2-row">
+          <AreaTag area={card.art.area} />
+          <span className="v2-cap">{card.caption}</span>
+        </div>
+        <h2 id="home-card-title" className="v2-d-l v2h-hero__title" lang={card.lang}>
           {card.detailHref ? (
-            <Link className="home-card__link" href={card.detailHref}>
+            <Link className="v2h-hero__link" href={card.detailHref}>
               {card.title}
             </Link>
           ) : (
             card.title
           )}
         </h2>
-        {card.meta.map((m, i) => (
-          <p key={i} className="t-body t-soft home-card__meta">
-            {m}
-          </p>
-        ))}
+        <p className="v2-cap">{card.meta}</p>
+        <div className="v2h-hero__actions">
+          <Button size="card" href={card.href} block={false} className="v2h-hero__cta">
+            {card.action}
+            <V2Icon name="arrowR" size="s" />
+          </Button>
+        </div>
       </div>
-      <div className="home-card__actions">
-        <Button size="card" href={card.href}>
-          {card.action}
-        </Button>
-      </div>
-    </section>
+    </Card>
   );
 }

@@ -24,6 +24,9 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Design v2 QA gallery (app/(qa)/app/%5F%5Fv2): open without a session, never in production.
+  if (process.env.NODE_ENV !== "production" && pathname === "/app/__v2") return NextResponse.next();
+
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(

@@ -38,7 +38,12 @@ export async function kidOptions(children: readonly Child[]): Promise<KidOption[
     const age = childAge(c.birth_year);
     const ageText = age === null ? t("ageUnknown") : t("age", { n: age });
     const therapist = c.therapist_id ? names.get(c.therapist_id) : undefined;
-    return { id: c.id, name: c.first_name, meta: therapist ? `${ageText}${ev("common.separator")}${therapist}` : ageText };
+    return {
+      id: c.id,
+      name: c.first_name,
+      avatar: c.avatar ?? undefined,
+      meta: therapist ? `${ageText}${ev("common.separator")}${therapist}` : ageText,
+    };
   });
 }
 

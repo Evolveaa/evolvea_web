@@ -1,31 +1,37 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { BottomDock, Button, Note, TextField, showToast } from "@/components/ds";
+import { Button, Note, showToast } from "@/components/ds";
+import { CodeBoxes } from "@/components/v2/CodeBoxes";
+import { codeComplete } from "@/lib/parent/code";
 import { redeemInviteAction, type RedeemState } from "@/lib/parent/actions";
 
-const CODE_LEN = 8;
-const clean = (v: string) => v.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
-
 /**
- * The parent enters the code from their therapist to link a child
- * (DESIGN-WEB §3.5). `screen`: first login, the button is docked; `sheet`:
- * "Pridať ďalšie dieťa" in Profil / the child sheet, the button is the last
- * element of the form. Same server action as before (`redeemInviteAction`).
+ * The parent enters the code from their speech therapist (Design v2: the therapist is optional, so this is a
+ * secondary path). `screen`: the code step of the onboarding (title and lead come from the host, the button is the
+ * last element, `footer` sits under it); `sheet`: "Pridať ďalšie dieťa" in Profil / the child sheet. Both create a
+ * child from the code with the existing server action (`redeemInviteAction` → `redeem_invite`). The 8 boxes are the
+ * shared v2 CodeBoxes (the same as Profil → "Prepojiť s logopédom").
  */
 export default function RedeemInviteForm({
   variant = "sheet",
   onLinked,
+  footer,
+  dry = false,
 }: {
   variant?: "screen" | "sheet";
-  /** called after a successful link (e.g. close the sheet) */
+  /** called after a successful link (e.g. close the sheet, go home) */
   onLinked?: () => void;
+  /** screen variant: rendered under the button (the "back" link) */
+  footer?: ReactNode;
+  /** non-production QA preview: the button links nothing, it only reports success */
+  dry?: boolean;
 }) {
   const t = useTranslations("evParent.redeem");
   const te = useTranslations("parent.redeem.errors");
   const [state, action, pending] = useActionState<RedeemState, FormData>(async (prev, formData) => {
-    const result = await redeemInviteAction(prev, formData);
+    const result: RedeemState = dry ? { ok: true } : await redeemInviteAction(prev, formData);
     if (result?.ok) {
       showToast(t("linked"));
       onLinked?.();
@@ -33,53 +39,31 @@ export default function RedeemInviteForm({
     return result;
   }, null);
   const [code, setCode] = useState("");
-  const ready = code.length >= CODE_LEN;
+  const ready = codeComplete(code);
 
   const field = (
-    <div className="pa-code">
-      <TextField
-        label={t("codeLabel")}
-        name="code"
-        variant="code"
-        value={code}
-        onChange={(e) => setCode(clean(e.target.value))}
-        autoComplete="off"
-        inputMode="text"
-        maxLength={12}
-        hint={t("codeHint")}
-        error={state?.error ? te(state.error) : undefined}
-        required
-      />
-      <span className="pa-code__ghost" aria-hidden="true">
-        <span className="pa-code__typed">{code}</span>
-        {"·".repeat(Math.max(0, CODE_LEN - code.length))}
-      </span>
-    </div>
+    <CodeBoxes
+      label={t("codeLabel")}
+      hint={t("codeHint")}
+      error={state?.error ? te(state.error) : undefined}
+      value={code}
+      onChange={setCode}
+    />
   );
   const button = (
     <Button type="submit" disabled={!ready} busy={pending}>
       {pending ? t("linking") : t("link")}
     </Button>
   );
-  const note = (
-    <Note className="pa-redeem__note">
-      <b className="pa-redeem__note-title">{t("noCodeTitle")}</b> {t("noCodeBody")}
-    </Note>
-  );
 
   if (variant === "screen") {
     return (
-      <form action={action} className="pa-redeem__form">
-        <div className="pa-redeem__content">
-          <p className="wordmark" aria-hidden="true">
-            Evolvea
-          </p>
-          <h1 className="t-large pa-redeem__title">{t("title")}</h1>
-          <p className="pa-redeem__lead">{t("lead")}</p>
-          {field}
-          {note}
+      <form action={action} className="v2-onb__codeform">
+        {field}
+        <div className="v2-onb__foot">
+          {button}
+          {footer}
         </div>
-        <BottomDock>{button}</BottomDock>
       </form>
     );
   }
@@ -87,7 +71,9 @@ export default function RedeemInviteForm({
     <form action={action} className="pa-redeem-sheet">
       <p className="t-body t-soft">{t("lead")}</p>
       {field}
-      {note}
+      <Note className="pa-redeem__note">
+        <b className="pa-redeem__note-title">{t("noCodeTitle")}</b> {t("noCodeBody")}
+      </Note>
       {button}
     </form>
   );

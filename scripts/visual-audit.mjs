@@ -152,7 +152,7 @@ for (const width of WIDTHS) {
         await p.locator("main button:has(.tier-bar), main a:has(.tier-bar)").first().click({ timeout: 4000 });
         await p.getByRole("dialog").waitFor();
       });
-      await audit(page, "parent-messages", "/app/messages", tag);
+      await audit(page, "parent-messages", "/app/profile/messages", tag);
       await audit(page, "parent-profile", "/app/profile", tag);
       await audit(page, "parent-about", "/app/profile/about", tag);
       if (BILLING_ON) await audit(page, "parent-checkout", "/app/checkout", tag);
@@ -162,11 +162,11 @@ for (const width of WIDTHS) {
         await p.keyboard.press("Enter");
       });
       await audit(page, "cv-question", null, tag, async (p) => {
-        for (let i = 0; i < 8 && !(await p.locator(".player-bar__step").innerText()).startsWith("Otázka"); i++) {
+        for (let i = 0; i < 8 && !(await p.locator(".cvp-top__step").innerText()).startsWith("Otázka"); i++) {
           await p.keyboard.press("Enter");
           await p.waitForTimeout(200);
         }
-        await p.locator(".cvp-choices [role=radio]").first().focus(); // digits need focus in the tier group
+        await p.locator(".cvp-seg [role=radio]").first().focus(); // digits need focus in the tier group
         await p.keyboard.press("3");
       });
       await audit(page, "cv-exit-dialog", null, tag, async (p) => {

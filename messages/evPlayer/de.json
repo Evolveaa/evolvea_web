@@ -24,5 +24,20 @@
     "lead": "Der Inhalt der Übung konnte nicht geladen werden. Bitte informieren Sie Ihren Logopäden.",
     "back": "Zurück zu den Übungen",
     "closePreview": "Vorschau schließen"
-  }
+  },
+  "lvl": {
+    "strong": "Loben und weiter",
+    "partial": "Ausbauen",
+    "needs": "Kleiner Hinweis"
+  },
+  "sayPlaceholder": "Tippen Sie, was der Antwort am nächsten kam.",
+  "examplesRow": "Beispielantworten und warum",
+  "expandPicture": "Bild im Vollbild anzeigen",
+  "pictureCaption": "Bild {n} von {total} · dem Kind zeigen",
+  "pictureCaptionOne": "Dem Kind zeigen",
+  "showPictureN": "Bild {n} anzeigen",
+  "wrapTitle": "Heute haben Sie zusammen {n, plural, =1 {eine Frage} =2 {zwei Fragen} =3 {drei Fragen} =4 {vier Fragen} =5 {fünf Fragen} =6 {sechs Fragen} =7 {sieben Fragen} =8 {acht Fragen} =9 {neun Fragen} =10 {zehn Fragen} =11 {elf Fragen} =12 {zwölf Fragen} =13 {dreizehn Fragen} =14 {vierzehn Fragen} =15 {fünfzehn Fragen} other {# Fragen}} geschafft",
+  "nextQuestion": "Nächste Frage",
+  "finish": "Abschließen",
+  "textSizeOpen": "Textgröße"
 }

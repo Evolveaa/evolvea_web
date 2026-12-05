@@ -1,171 +1,164 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { getFormatter, getTranslations } from "next-intl/server";
-import { Avatar, EmptyState, Group, Note, Row, SectionHeader, SettingsRow } from "@/components/ds";
-import { AgeFilter } from "@/components/parent/AgeFilter";
-import { ChildSheet } from "@/components/parent/ChildSheet";
-import { ConversationAreas, type AreaGroup } from "@/components/parent/ConversationAreas";
-import { RecommendedCard, type CardData, type DraftTitle } from "@/components/parent/RecommendedCard";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { EmptyState } from "@/components/ds";
+import { CatalogSection, type CatalogItem } from "@/components/home-v2/CatalogSection";
+import { ageCookieName } from "@/components/home-v2/ageCookie";
+import { HomeTherapistCard, type PlanTile } from "@/components/home-v2/TherapistCard";
+import { RecommendedCard, type CardData, type DraftTitle, type HeroArtData } from "@/components/parent/RecommendedCard";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
-import { SubscriptionNote } from "@/components/parent/SubscriptionNote";
-import { BILLING_ENABLED, accessState, canPractise, trialDaysLeft } from "@/lib/billing";
+import { Card, SectionLabel, V2Icon } from "@/components/v2";
 import { childAge, defaultAgeFilter, fitsAge, parseAgeFilter, recommendedNext } from "@/lib/conversation/age";
-import { formatKind, materialsOf, minutesOf } from "@/lib/conversation/meta";
-import { AREAS, type ConversationSummary } from "@/lib/conversation/types";
+import { loadConversation, loadConversationAbout } from "@/lib/conversation/content";
 import { draftHintCookie, parseDraftHint } from "@/lib/conversation/draftHint";
+import { formatKind, minutesOf } from "@/lib/conversation/meta";
+import type { ConversationSummary } from "@/lib/conversation/types";
 import { getConversationProgress } from "@/lib/data/conversation";
-import { getUnreadCount } from "@/lib/data/unread";
+import { getUnreadCountForChild } from "@/lib/data/unread";
+import { buildWeekOverview, getActiveChild, getActivePlan, getRecentSessions, type TodayEntry } from "@/lib/data/parent";
 import { getSessionProfile } from "@/lib/data/user";
-import {
-  buildWeekOverview,
-  getActiveChild,
-  getActivePlan,
-  getRecentSessions,
-  getSubscription,
-  type TodayEntry,
-} from "@/lib/data/parent";
-import { conversationCatalog, kidOptions, monthlyPrice, therapistNamesFor } from "@/lib/parent/data";
-import { conversationRef, doseEntries, greetingFor, trialEndsToday } from "@/lib/parent/view";
+import { conversationCatalog, therapistNamesFor } from "@/lib/parent/data";
+import { conversationRef, doseEntries, greetingFor } from "@/lib/parent/view";
+import { AREA_KEYS, PICTURE_COVERS, type AreaOrDomain } from "@/lib/v2/areas";
+import { METHOD_HREF } from "@/lib/v2/routes";
+import "@/styles/ds/screens/home-v2.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("ev");
   return { title: `${t("tabs.exercises")} · Evolvea` };
 }
 
+const slugOf = (n: number) => `cv-${String(n).padStart(2, "0")}`;
+
+/** First word of the parent's name, when there is a real one (never an e-mail address). */
+function firstName(full: string | null | undefined): string | null {
+  const w = full?.trim().split(/\s+/)[0];
+  return w && !w.includes("@") ? w : null;
+}
+
 /**
- * Cvičenia (REDESIGN §1.2, DESIGN-WEB §3.1 / §5.1, mockups a, b, t): greeting +
- * title (+ child pill) → trial note → recommended card → "Od logopéda dnes" →
- * "Rozhovory" with the age pill → five area sections. At ≥ 1280 the trial
- * note, the week and the therapist move into a context column.
+ * Cvičenia (Design v2 SPEC §3, §4; mockup `?f=home`): greeting → hero (resume the local draft, else the next plan
+ * item when a therapist is linked, else a recommended conversation) + the "Od logopéda" card ONLY with a linked
+ * therapist → "Rozhovory": age chip, area chips, the conversations as covers by area. Billing is paused: no trial,
+ * price or checkout is ever shown here.
  */
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ age?: string | string[] }> }) {
-  const { child, children } = await getActiveChild();
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ age?: string | string[]; preview?: string }> }) {
+  const { child } = await getActiveChild();
   if (!child) return <RedeemScreen />;
 
-  const [sp, t, tp, td, format, plan, sessions, sub, catalog, progress, session, price] = await Promise.all([
+  /* non-production preview of states that need write flows (the same names on every parent screen):
+     ?preview=none (shown as a family without a therapist), ?preview=resume (an unfinished conversation) */
+  const preview = process.env.NODE_ENV !== "production" ? (await searchParams).preview : undefined;
+  const linked = !!child.therapist_id && preview !== "none";
+  const [sp, jar, t, tv, tn, tp, td, format, catalog, progress, session, about] = await Promise.all([
     searchParams,
+    cookies(),
     getTranslations("ev"),
+    getTranslations("evV2.home"),
+    getTranslations("evV2.nav"),
     getTranslations("evParent"),
-    getTranslations("domains"),
+    getTranslations("evV2.domains"),
     getFormatter(),
-    getActivePlan(child.id),
-    getRecentSessions(child.id),
-    getSubscription(child.id),
     conversationCatalog(),
     getConversationProgress(child.id),
     getSessionProfile(),
-    monthlyPrice(),
+    getLocale().then(loadConversationAbout),
   ]);
-  const [kids, therapists, unread] = await Promise.all([
-    children.length > 1 ? kidOptions(children) : Promise.resolve([]),
-    therapistNamesFor([child]),
-    session ? getUnreadCount(session.profile.id) : Promise.resolve(0),
+  const [plan, sessions, therapists, unread] = await Promise.all([
+    linked ? getActivePlan(child.id) : Promise.resolve(null),
+    getRecentSessions(child.id),
+    linked ? therapistNamesFor([child]) : Promise.resolve(new Map<string, string>()),
+    session && linked ? getUnreadCountForChild(child.id, session.profile.id) : Promise.resolve(0),
   ]);
 
   const now = new Date();
-  const state = accessState(sub, now);
-  const locked = !canPractise(sub, now);
-  const week = buildWeekOverview(plan, sessions, now);
-  const dose = doseEntries(week);
-  const doneToday = dose.filter((e) => e.doneToday).length;
-  /* the card, the header count and the list all read this one ordered array */
-  const nextEntry = dose.find((e) => !e.doneToday);
-  const weekDone = week.targetTotal > 0 && week.doneTotal >= week.targetTotal;
   const contentLang = catalog.list[0]?.lang;
   const langAttr = contentLang && contentLang !== catalog.locale ? contentLang : undefined;
-  const sep = t("common.separator");
-  /* a "·" never starts or ends a wrapped line: it is glued to both neighbours */
-  const joinMeta = (parts: string[]) => parts.join(`\u00a0${sep.trim()}\u00a0`);
-  const therapistName = child.therapist_id ? therapists.get(child.therapist_id) : undefined;
-  const checkoutHref = "/app/checkout?from=home";
+  const therapistName = linked && child.therapist_id ? (therapists.get(child.therapist_id) ?? tv("therapistFallback")) : undefined;
 
-  /* ---------------- conversations: age filter, done states */
+  /* ---------------- the conversations' own pictures (cv 6, 9, 13, 15, 18, 19), in the content language */
+  const pictures = new Map<string, string[]>();
+  if (contentLang) {
+    const bundles = await Promise.all(PICTURE_COVERS.map((n) => loadConversation(slugOf(n), contentLang)));
+    for (const b of bundles) if (b?.pictures?.length) pictures.set(b.slug, b.pictures.map((p) => p.src));
+  }
+
+  /* ---------------- age filter: the chosen age (?age=, else the per-child cookie), else from the birth year */
   const age = childAge(child.birth_year, now);
-  const filter = parseAgeFilter(sp.age, defaultAgeFilter(age));
+  const stored = parseAgeFilter(jar.get(ageCookieName(child.id))?.value, defaultAgeFilter(age));
+  const filter = parseAgeFilter(sp.age, stored);
   const visible = catalog.list.filter((c) => fitsAge(c, filter));
+
   const shortFormat = (c: ConversationSummary) => {
     const k = formatKind(c);
     return k ? t(`format.${k}`) : c.format;
   };
-  const conversationMeta = (c: ConversationSummary) => [
-    shortFormat(c),
-    t("exercise.ages", { min: c.ageMin, max: c.ageMax }),
-    t("common.minutes", { n: minutesOf(c) }),
-  ];
-  const groups: AreaGroup[] = AREAS.map((area) => {
-    const items = visible
-      .filter((c) => c.area === area)
-      .map((c) => {
-        const p = progress.get(c.slug);
-        return {
-          slug: c.slug,
-          n: c.n,
-          title: c.title,
-          href: `/app/conversation/${c.slug}`,
-          parts: conversationMeta(c),
-          format: shortFormat(c),
-          doneLabel: p ? t("exercise.doneOn", { date: format.dateTime(new Date(p.lastAt), { day: "numeric", month: "numeric" }) }) : undefined,
-          lang: langAttr,
-        };
-      });
-    return { area, title: t(`area.${area}.name`), done: items.filter((i) => i.doneLabel).length, items };
-  }).filter((g) => g.items.length > 0);
+  const timeOf = (c: ConversationSummary) => t("common.minutes", { n: minutesOf(c) });
+  const metaOf = (c: ConversationSummary) => `${shortFormat(c)}${t("common.separator")}${timeOf(c)}`;
+  const artOf = (c: ConversationSummary): HeroArtData => ({ n: c.n, area: c.area, pictures: pictures.get(c.slug) ?? [] });
 
-  /* ---------------- plan items: titles and meta */
-  const entryTitle = (e: TodayEntry) => {
-    const conv = conversationRef(e.item.exercises);
-    return (conv && catalog.bySlug.get(conv.slug)?.title) || e.item.exercises.title;
-  };
-  const entryMeta = (e: TodayEntry, withSupport: boolean): string[] => {
-    const conv = conversationRef(e.item.exercises);
-    const c = conv ? catalog.bySlug.get(conv.slug) : undefined;
-    if (conv) {
-      const head = [tp("home.dose.conversation"), t(`area.${conv.area}.name`)];
-      return e.doneToday ? [...head, tp("home.dose.doneToday")] : [...head, c ? t("common.minutes", { n: minutesOf(c) }) : tp("home.dose.minutes", { n: e.item.exercises.duration_minutes })];
-    }
-    const domain = td(e.item.exercises.domain);
-    if (e.doneToday) return [domain, tp("home.dose.doneToday")];
-    const parts = [domain, tp("home.dose.minutes", { n: e.item.exercises.duration_minutes })];
-    if (withSupport) parts.push(tp(`home.support.${Math.min(3, Math.max(1, e.item.support_level))}` as "home.support.1"));
-    return parts;
-  };
-  const entryHref = (e: TodayEntry) => (locked ? checkoutHref : `/app/exercise/${e.item.id}`);
+  const items: CatalogItem[] = visible.map((c) => ({
+    slug: c.slug,
+    n: c.n,
+    area: c.area,
+    title: c.title,
+    href: `/app/conversation/${c.slug}`,
+    format: shortFormat(c),
+    time: timeOf(c),
+    pictures: pictures.get(c.slug) ?? [],
+    lang: langAttr,
+  }));
 
-  /* ---------------- recommended card (priority 2–4; the draft is the client's) */
+  /* ---------------- therapist plan (only with a linked therapist) */
+  const week = buildWeekOverview(plan, sessions, now);
+  const dose = linked ? doseEntries(week) : [];
+  const nextEntry = dose.find((e) => !e.doneToday);
+  const weekDone = week.targetTotal > 0 && week.doneTotal >= week.targetTotal;
+  const entryConv = (e: TodayEntry) => {
+    const ref = conversationRef(e.item.exercises);
+    return ref ? { ref, summary: catalog.bySlug.get(ref.slug) } : null;
+  };
+  const entryTitle = (e: TodayEntry) => entryConv(e)?.summary?.title ?? e.item.exercises.title;
+  const entryArea = (e: TodayEntry): AreaOrDomain => entryConv(e)?.ref.area ?? e.item.exercises.domain;
+  const entryMeta = (e: TodayEntry) => {
+    const c = entryConv(e)?.summary;
+    return c ? metaOf(c) : `${td(e.item.exercises.domain)}${t("common.separator")}${tp("home.dose.minutes", { n: e.item.exercises.duration_minutes })}`;
+  };
+  const tiles: PlanTile[] = dose.map((e) => ({
+    id: e.item.id,
+    href: `/app/exercise/${e.item.id}`,
+    title: entryTitle(e),
+    area: entryArea(e),
+    meta: entryMeta(e),
+    done: e.doneToday,
+    lang: entryConv(e) ? langAttr : undefined,
+  }));
+
+  /* ---------------- hero (priority 2-4; the draft, priority 1, is the client's) */
   const firstRun = progress.size === 0 && sessions.length === 0;
   let card: CardData | null = null;
-  if (locked) {
+  if (linked && nextEntry) {
+    const conv = entryConv(nextEntry);
     card = {
       kind: "start",
-      overline: tp(`home.card.locked.${state === "canceled" ? "canceled" : state === "none" ? "none" : "expired"}`),
-      title: tp("home.card.locked.title"),
-      meta: [tp("home.card.locked.body", { value: price })],
-      action: tp("home.card.locked.action"),
-      href: checkoutHref,
-    };
-  } else if (nextEntry) {
-    const next = nextEntry;
-    const conv = conversationRef(next.item.exercises);
-    card = {
-      kind: "start",
-      overline: tp("home.card.fromPlan"),
-      title: entryTitle(next),
-      meta: [joinMeta(entryMeta(next, true))],
-      action: tp("home.card.start"),
-      href: `/app/exercise/${next.item.id}`,
-      detailHref: conv ? `/app/conversation/${conv.slug}` : undefined,
+      art: conv?.summary ? artOf(conv.summary) : { n: 0, area: entryArea(nextEntry), pictures: [] },
+      caption: tv("tagPlan"),
+      title: entryTitle(nextEntry),
+      meta: entryMeta(nextEntry),
+      action: t("home.recommended.action"),
+      href: `/app/exercise/${nextEntry.item.id}`,
+      detailHref: conv ? `/app/conversation/${conv.ref.slug}` : undefined,
       lang: conv ? langAttr : undefined,
     };
   } else {
     const rec = recommendedNext(catalog.list, filter, progress);
     if (rec) {
-      const materials = materialsOf(rec);
       card = {
         kind: "start",
-        overline: firstRun ? t("home.recommended.first") : t("home.recommended.label"),
+        art: artOf(rec),
+        caption: firstRun ? tv("tagFirst") : tv("tagToday"),
         title: rec.title,
-        meta: [joinMeta(conversationMeta(rec)), ...(materials ? [t("home.recommended.materials", { materials })] : [])],
+        meta: metaOf(rec),
         action: t("home.recommended.action"),
         href: `/app/play/${rec.slug}`,
         detailHref: `/app/conversation/${rec.slug}`,
@@ -175,144 +168,65 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       card = { kind: "info", title: t("home.allDone.title"), body: t("home.allDone.body") };
     }
   }
-  const draftHint = parseDraftHint((await cookies()).get(draftHintCookie(child.id))?.value);
+  /* the recommended conversation is the hero: its card goes to the end of its shelf, so it never shows twice above
+     the fold (it stays in the catalogue) */
+  const heroSlug = card?.kind === "start" && card.detailHref ? card.detailHref.split("/").pop() : undefined;
+  const shelfItems = heroSlug ? [...items.filter((i) => i.slug !== heroSlug), ...items.filter((i) => i.slug === heroSlug)] : items;
+  const draftHint = preview === "resume" ? { slug: "cv-15", step: 3 } : parseDraftHint(jar.get(draftHintCookie(child.id))?.value);
   const drafts: Record<string, DraftTitle> = Object.fromEntries(
-    catalog.list.map((c) => [c.slug, { title: c.title, questions: c.questionCount, lang: langAttr }]),
+    catalog.list.map((c) => [c.slug, { title: c.title, questions: c.questionCount, art: artOf(c), minutes: minutesOf(c), lang: langAttr }]),
   );
 
-  /* ---------------- trial note */
-  const subNote =
-    BILLING_ENABLED && state === "trial" && sub ? (
-      <SubscriptionNote
-        title={tp("home.sub.title")}
-        line={trialEndsToday(sub, now) ? tp("home.sub.lastDay", { value: price }) : tp("home.sub.daysLeft", { n: trialDaysLeft(sub, now), value: price })}
-        action={tp("home.sub.action")}
-      />
-    ) : null;
-
   const greeting = t(`home.greeting.${greetingFor(now)}`);
-  const weekCount = tp("home.dose.weekCount", { n: week.doneTotal, total: week.targetTotal });
-  const showDose = !!plan && week.all.length > 0;
-  /* production state today: no plan and no conversation rows yet -> nothing to show, say so */
-  const nothingYet = !card && !showDose && catalog.list.length === 0;
+  const name = firstName(session?.profile.full_name);
+  const today = format.dateTime(now, { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Bratislava" });
+  const nothingYet = catalog.list.length === 0;
+  const hiddenByAge = catalog.list.length - visible.length;
+
+  const therapistCard = therapistName ? (
+    <HomeTherapistCard
+      name={therapistName}
+      note={plan?.note}
+      tiles={tiles}
+      weekDone={weekDone}
+      unread={unread}
+      unreadLabel={unread > 0 ? t("nav.unread", { n: unread }) : undefined}
+    />
+  ) : null;
 
   return (
-    <div className="home">
-      <header className="home-head">
-        <div className="home-head__text">
-          <p className="t-foot t-soft">{greeting}</p>
-          <h1 className="t-large">{t("tabs.exercises")}</h1>
-        </div>
-        {kids.length > 1 && <ChildSheet kids={kids} activeId={child.id} variant="pill" />}
+    <div className="v2h">
+      <header className="v2h-greet">
+        <SectionLabel>{today}</SectionLabel>
+        <h1 className="v2-d-l">{name ? tv("greetingName", { greeting, name }) : tv("greeting", { greeting })}</h1>
       </header>
 
-      <div className="home-aside">
-        {subNote}
-        {showDose && (
-          <section className="home-aside__desk" aria-labelledby="home-week">
-            <SectionHeader id="home-week" title={tp("plan.week")} done={week.doneTotal} total={week.targetTotal} />
-            <Group list>
-              {plan?.note && (
-                <li className="home-aside__note">
-                  <p className="t-over t-soft">{tp("plan.note")}</p>
-                  <p className="t-callout">{plan.note}</p>
-                </li>
-              )}
-              <SettingsRow link label={tp("home.dose.wholePlan")} href="/app/plan" />
-            </Group>
-          </section>
-        )}
-        {therapistName && (
-          <section className="home-aside__desk" aria-labelledby="home-therapist">
-            <SectionHeader id="home-therapist" title={tp("home.therapist.title")} />
-            <Group list>
-              <Row avatar={<Avatar name={therapistName} />} title={therapistName} meta={tp("home.therapist.meta")} trailing="none" />
-              <SettingsRow
-                link
-                label={tp("profile.writeMessage")}
-                href="/app/messages"
-                dot={unread > 0}
-                value={unread > 0 ? tp("profile.unread", { n: unread }) : undefined}
-              />
-            </Group>
-          </section>
-        )}
-      </div>
-
-      {nothingYet && (
-        <EmptyState
-          className="home-empty"
-          icon="book-open"
-          title={tp("plan.empty.title")}
-          body={therapistName ? tp("plan.empty.bodyNoConversations") : tp("plan.empty.bodyBare")}
-          action={therapistName ? { label: tp("profile.writeMessage"), href: "/app/messages" } : undefined}
-        />
-      )}
-      {nothingYet && therapistName && (
-        <section className="home-empty-therapist" aria-labelledby="home-empty-therapist">
-          <SectionHeader id="home-empty-therapist" title={tp("home.therapist.title")} />
-          <Group list labelledBy="home-empty-therapist">
-            <Row avatar={<Avatar name={therapistName} />} title={therapistName} meta={tp("home.therapist.meta")} trailing="none" />
-          </Group>
-        </section>
+      {nothingYet ? (
+        <>
+          <EmptyState className="v2h-empty" icon="book-open" title={tv("noCatalog")} />
+          {therapistCard}
+        </>
+      ) : (
+        <div className={["v2h-top", therapistCard && "v2h-top--ther"].filter(Boolean).join(" ")}>
+          <RecommendedCard card={card} childId={child.id} drafts={drafts} hint={draftHint} pinned={preview === "resume"} alone={!therapistCard} />
+          {therapistCard}
+        </div>
       )}
 
-      <RecommendedCard card={card} childId={child.id} drafts={drafts} locked={locked} hint={draftHint} />
-
-      {showDose && (
-        <section className="home-dose" aria-labelledby="home-dose">
-          {weekDone ? (
-            <>
-              <SectionHeader id="home-dose" title={tp("home.dose.titleWeek")} aside={<span className="t-foot t-soft ds-num">{weekCount}</span>} />
-              <Note>
-                {tp("home.dose.weekDone")}
-                <Link href="/app/plan" className="link pa-note-link">
-                  {tp("home.dose.wholePlan")}
-                </Link>
-              </Note>
-            </>
-          ) : (
-            <>
-              <SectionHeader id="home-dose" title={tp("home.dose.title")} done={doneToday} total={dose.length} />
-              <Group list labelledBy="home-dose">
-                {dose.map((e) => {
-                  const conv = conversationRef(e.item.exercises);
-                  return (
-                    <Row
-                      key={e.item.id}
-                      href={entryHref(e)}
-                      title={<span lang={conv ? langAttr : undefined}>{entryTitle(e)}</span>}
-                      meta={joinMeta(entryMeta(e, false))}
-                      wrap
-                      trailing={e.doneToday ? "check" : "chevron"}
-                      trailingLabel={e.doneToday ? t("exercise.done") : undefined}
-                    />
-                  );
-                })}
-                <SettingsRow link label={tp("home.dose.wholePlan")} value={weekCount} href="/app/plan" className="home-dose__all" />
-              </Group>
-            </>
-          )}
-        </section>
+      {!nothingYet && (
+        <CatalogSection childId={child.id} items={shelfItems} areas={AREA_KEYS} filter={filter} hiddenByAge={hiddenByAge} />
       )}
 
-      {/* conversations appear once their DB rows exist (supabase/seed/conversation.sql) */}
-      {catalog.list.length > 0 && (
-        <section className="home-convs" aria-labelledby="home-convs">
-          <div className="home-convs__head">
-            <h2 id="home-convs" className="t-title">
-              {tp("home.conversations.title")}
-            </h2>
-            <AgeFilter value={filter} />
-          </div>
-          <p className="t-foot t-soft home-convs__lead">{tp("home.conversations.lead")}</p>
-          {groups.length === 0 ? (
-            <EmptyState icon="book-open" title={t("home.empty")} action={{ label: t("home.filter.all"), href: "/app?age=all" }} />
-          ) : (
-            <ConversationAreas groups={groups} childId={child.id} />
-          )}
-        </section>
-      )}
+      {/* the rail card does this on desktop */}
+      <Card href={METHOD_HREF} className="v2h-teaser">
+        <div>
+          <SectionLabel>{tn("method")}</SectionLabel>
+          <p className="v2-d-s">{tn("methodSources", { n: about.references.length })}</p>
+        </div>
+        <span className="v2h-teaser__go">
+          <V2Icon name="arrowR" />
+        </span>
+      </Card>
     </div>
   );
 }

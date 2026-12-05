@@ -5,14 +5,17 @@ import { useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button, Checkbox, EmptyState, FieldError, RadioCards, TextField } from "@/components/ds";
 import { registerAction, type AuthState } from "@/lib/auth/actions";
+import ParentWaitlistPanel from "./ParentWaitlistPanel";
 import ResendButton from "./ResendButton";
 
 type Role = "parent" | "therapist";
 
-export default function RegisterForm() {
+/** `parentSignupOpen`: lib/signup.ts PARENT_SIGNUP_OPEN — closed means parents join the waiting list instead. */
+export default function RegisterForm({ parentSignupOpen = true }: { parentSignupOpen?: boolean }) {
   const t = useTranslations("evAuth");
   const [role, setRole] = useState<Role>("parent");
   const [state, action, pending] = useActionState<AuthState, FormData>(registerAction, null);
+  const parentClosed = role === "parent" && !parentSignupOpen;
 
   if (state?.sentTo && !state.error) {
     return (
@@ -60,47 +63,53 @@ export default function RegisterForm() {
           ]}
         />
 
-        <div className="au-fields">
-          <TextField
-            id="full_name"
-            name="full_name"
-            label={t("register.fullName")}
-            autoComplete="name"
-            maxLength={120}
-            defaultValue={state?.values?.fullName}
-            required
-          />
-          <TextField
-            id="email"
-            name="email"
-            type="email"
-            label={t("register.email")}
-            autoComplete="email"
-            defaultValue={state?.values?.email}
-            error={emailError}
-            required
-          />
-          <TextField
-            id="password"
-            name="password"
-            type="password"
-            label={t("register.password")}
-            autoComplete="new-password"
-            minLength={8}
-            hint={t("register.passwordHint")}
-            error={passwordError}
-            required
-          />
-        </div>
+        {parentClosed ? (
+          <ParentWaitlistPanel />
+        ) : (
+          <>
+            <div className="au-fields">
+              <TextField
+                id="full_name"
+                name="full_name"
+                label={t("register.fullName")}
+                autoComplete="name"
+                maxLength={120}
+                defaultValue={state?.values?.fullName}
+                required
+              />
+              <TextField
+                id="email"
+                name="email"
+                type="email"
+                label={t("register.email")}
+                autoComplete="email"
+                defaultValue={state?.values?.email}
+                error={emailError}
+                required
+              />
+              <TextField
+                id="password"
+                name="password"
+                type="password"
+                label={t("register.password")}
+                autoComplete="new-password"
+                minLength={8}
+                hint={t("register.passwordHint")}
+                error={passwordError}
+                required
+              />
+            </div>
 
-        <Checkbox name="consent" required className="au-consent">
-          {t("register.consent")}
-        </Checkbox>
+            <Checkbox name="consent" required className="au-consent">
+              {t("register.consent")}
+            </Checkbox>
 
-        {formError && <FieldError className="au-form-error">{formError}</FieldError>}
-        <Button type="submit" busy={pending} className="au-submit au-submit--spaced">
-          {pending ? t("register.submitting") : t("register.submit")}
-        </Button>
+            {formError && <FieldError className="au-form-error">{formError}</FieldError>}
+            <Button type="submit" busy={pending} className="au-submit au-submit--spaced">
+              {pending ? t("register.submitting") : t("register.submit")}
+            </Button>
+          </>
+        )}
       </form>
 
       <p className="t-body au-alt">

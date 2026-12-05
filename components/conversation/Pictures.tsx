@@ -2,17 +2,19 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useLayoutEffect, useRef, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { Disclosure, Group, IconButton, reducedMotion, useIsClient, useModal, usePresence } from "@/components/ds";
+import { V2Icon } from "@/components/v2";
 import type { ConversationPicture } from "@/lib/conversation/types";
 import { getPortalRoot } from "@/lib/ui/portal";
 import { RichText } from "./RichText";
 
-/** The illustrations are 800 × 600 SVGs with their own light ground (kept in dark mode, DESIGN §6.22). */
+/** The illustrations are 800 × 600 SVGs with their own light ground (kept in dark mode, dimmed by `v2-pic`). */
 function Picture({ src, alt = "", eager }: { src: string; alt?: string; eager?: boolean }) {
   return (
     <Image
+      className="v2-pic"
       src={src}
       alt={alt}
       width={800}
@@ -25,23 +27,61 @@ function Picture({ src, alt = "", eager }: { src: string; alt?: string; eager?: 
 }
 
 /**
- * DESIGN.md §6.22: horizontal scroll-snap panels (touch swipe is native), pager with round
- * arrows + "Obrázok 1 z 5" + dots, keyboard ←/→ on the focused carousel, tap a panel → full-bleed
- * viewer (owned by the player). Below: the collapsible "Opis obrázka" for the current panel
- * (parent only).
+ * Pager dots under the picture frame: one button per picture (visual 6 px, 44 px tall hit area). The parent
+ * taps; nothing moves by itself.
+ */
+function Dots({ pictures, index, onGo }: { pictures: ConversationPicture[]; index: number; onGo: (i: number) => void }) {
+  const t = useTranslations("evPlayer");
+  return (
+    <span className="cvp-dots">
+      {pictures.map((p, i) => (
+        <button
+          key={p.src}
+          type="button"
+          className={i === index ? "cvp-dots__dot is-on" : "cvp-dots__dot"}
+          aria-label={t("showPictureN", { n: i + 1 })}
+          aria-current={i === index ? "true" : undefined}
+          onClick={() => onGo(i)}
+        >
+          <i />
+        </button>
+      ))}
+    </span>
+  );
+}
+
+function Caption({ index, total }: { index: number; total: number }) {
+  const t = useTranslations("evPlayer");
+  return (
+    <p className="cvp-cap__text ds-num" aria-live="polite">
+      {total > 1 ? t("pictureCaption", { n: index + 1, total }) : t("pictureCaptionOne")}
+    </p>
+  );
+}
+
+function ExpandButton({ onClick }: { onClick: () => void }) {
+  const t = useTranslations("evPlayer");
+  return (
+    <button type="button" className="cvp-expand" onClick={onClick} aria-label={t("expandPicture")} aria-haspopup="dialog">
+      <V2Icon name="image" size="s" />
+    </button>
+  );
+}
+
+/**
+ * Stimulus step of a picture exercise (SPEC §4 Player): horizontal scroll-snap panels (touch swipe is native)
+ * inside the area-tint frame, each picture on a white mat; "Obrázok 1 z 5 · ukážte dieťaťu" + pager dots below,
+ * round arrows on desktop, keyboard ←/→ on the focused carousel, tap a panel (or the expand button) → full-screen
+ * viewer (owned by the player).
  */
 export function PictureCarousel({
   pictures,
-  descriptions,
-  general,
   index,
   onIndex,
   onOpen,
   lang,
 }: {
   pictures: ConversationPicture[];
-  descriptions: string[];
-  general: string;
   index: number;
   onIndex: (i: number) => void;
   /** tap on a panel: open the full-bleed viewer at that picture */
@@ -127,81 +167,88 @@ export function PictureCarousel({
 
   return (
     <div className="cvp-pics">
-      <div
-        ref={scroller}
-        className={many ? "cvp-pics__scroller" : "cvp-pics__scroller cvp-pics__scroller--single"}
-        onScroll={onScroll}
-        onKeyDown={onKey}
-        role="group"
-        aria-roledescription="carousel"
-        aria-label={t("player.pictures")}
-      >
-        {pictures.map((p, i) => (
-          <button
-            key={p.src}
-            type="button"
-            className="cvp-pics__panel"
-            onClick={() => {
-              onIndex(i);
-              onOpen(i);
-            }}
-            aria-label={many ? `${t("player.pictureOf", { n: i + 1, total: n })}: ${p.alt}` : p.alt}
-            aria-current={many && i === index ? "true" : undefined}
-            tabIndex={i === index ? 0 : -1}
-            lang={lang}
-          >
-            <Picture src={p.src} eager={i === index} />
-          </button>
-        ))}
+      <div className="cvp-frame">
+        <div
+          ref={scroller}
+          className={many ? "cvp-pics__scroller" : "cvp-pics__scroller cvp-pics__scroller--single"}
+          onScroll={onScroll}
+          onKeyDown={onKey}
+          role="group"
+          aria-roledescription="carousel"
+          aria-label={t("player.pictures")}
+        >
+          {pictures.map((p, i) => (
+            <button
+              key={p.src}
+              type="button"
+              className="cvp-pics__panel"
+              onClick={() => {
+                onIndex(i);
+                onOpen(i);
+              }}
+              aria-label={many ? `${t("player.pictureOf", { n: i + 1, total: n })}: ${p.alt}` : p.alt}
+              aria-current={many && i === index ? "true" : undefined}
+              tabIndex={i === index ? 0 : -1}
+              lang={lang}
+            >
+              <span className="cvp-mat">
+                <Picture src={p.src} eager={i === index} />
+              </span>
+            </button>
+          ))}
+        </div>
+        <ExpandButton onClick={() => onOpen(index)} />
       </div>
 
-      {many && (
-        <div className="cvp-pager">
-          <IconButton
-            icon="chevron-left"
-            look="round"
-            label={t("player.picturePrev")}
-            disabled={index === 0}
-            onClick={() => go(index - 1)}
-          />
-          <div className="cvp-pager__mid">
-            <p className="t-foot t-soft ds-num" aria-live="polite">
-              {t("player.pictureOf", { n: index + 1, total: n })}
-            </p>
-            <span className="cvp-pager__dots" aria-hidden="true">
-              {pictures.map((p, i) => (
-                <i key={p.src} className={i === index ? "is-on" : undefined} />
-              ))}
+      <div className="cvp-cap">
+        <Caption index={index} total={n} />
+        {many && (
+          <>
+            <Dots pictures={pictures} index={index} onGo={(i) => go(i)} />
+            <span className="cvp-cap__arrows">
+              <IconButton
+                icon="chevron-left"
+                look="round"
+                label={t("player.picturePrev")}
+                disabled={index === 0}
+                onClick={() => go(index - 1)}
+              />
+              <IconButton
+                icon="chevron-right"
+                look="round"
+                label={t("player.pictureNext")}
+                disabled={index === n - 1}
+                onClick={() => go(index + 1)}
+              />
             </span>
-          </div>
-          <IconButton
-            icon="chevron-right"
-            look="round"
-            label={t("player.pictureNext")}
-            disabled={index === n - 1}
-            onClick={() => go(index + 1)}
-          />
-        </div>
-      )}
-
-      <Group className="cvp-pics__desc">
-        <Disclosure title={t("player.pictureDescription")} level={2}>
-          <div lang={lang}>
-            <RichText text={descriptions[index] ?? descriptions[0] ?? ""} />
-            {general && <RichText text={general} />}
-          </div>
-        </Disclosure>
-      </Group>
+          </>
+        )}
+      </div>
     </div>
   );
 }
 
+/** "Opis obrázka" of the picture on show (parent only), collapsed. Lives under the title in the read column. */
+export function PictureDescription({ text, general, lang }: { text: string; general: string; lang?: string }) {
+  const t = useTranslations("ev");
+  return (
+    <Group className="cvp-pics__desc">
+      <Disclosure title={t("player.pictureDescription")} level={2}>
+        <div lang={lang}>
+          <RichText text={text} />
+          {general && <RichText text={general} />}
+        </div>
+      </Disclosure>
+    </Group>
+  );
+}
+
 /**
- * The stimulus during the questions (picture exercises): a strip of 4:3 thumbnails with the one the
- * question is about outlined and "Obrázok 2 z 5" above it; a single picture is shown inline instead.
- * Tapping a picture opens the full-bleed viewer at it.
+ * The picture for the child during a question (SPEC §4 Player): the one the question talks about on a white mat in the
+ * area-tint frame, an expand button (one tap → full screen), "Obrázok 2 z 6 · ukážte dieťaťu" and pager dots that
+ * let the parent show another picture (never automatic). Remount with a `key` per question so `current` is the start.
  */
-export function QuestionPictures({
+export function QuestionPicture({
   pictures,
   current,
   onOpen,
@@ -213,56 +260,28 @@ export function QuestionPictures({
   lang?: string;
 }) {
   const t = useTranslations("ev");
-  const strip = useRef<HTMLDivElement>(null);
   const n = pictures.length;
-
-  /* bring the relevant thumbnail into view (no smooth scroll: it is where the step starts) */
-  useLayoutEffect(() => {
-    const el = strip.current;
-    const item = el?.children[current] as HTMLElement | undefined;
-    if (!el || !item) return;
-    const target = item.offsetLeft - el.offsetLeft - (el.clientWidth - item.offsetWidth) / 2;
-    el.scrollLeft = Math.max(0, target);
-  }, [current]);
-
-  if (n === 1) {
-    const p = pictures[0];
-    return (
-      <div className="cvp-qpics cvp-qpics--single">
+  const [shown, setShown] = useState(Math.min(current, n - 1));
+  const p = pictures[shown];
+  return (
+    <div className="cvp-pics">
+      <div className="cvp-frame">
         <button
           type="button"
-          className="cvp-qpics__one"
-          onClick={() => onOpen(0)}
+          className="cvp-pics__panel cvp-pics__panel--one"
+          onClick={() => onOpen(shown)}
           aria-label={`${t("player.openPicture")}: ${p.alt}`}
           lang={lang}
         >
-          <span className="cvp-qpics__frame">
-            <Picture src={p.src} eager />
+          <span className="cvp-mat">
+            <Picture key={p.src} src={p.src} eager />
           </span>
         </button>
+        <ExpandButton onClick={() => onOpen(shown)} />
       </div>
-    );
-  }
-
-  return (
-    <div className="cvp-qpics">
-      <p className="t-foot t-soft ds-num cvp-qpics__label">{t("player.pictureOf", { n: current + 1, total: n })}</p>
-      <div ref={strip} className="cvp-qpics__strip" role="group" aria-label={t("player.pictures")}>
-        {pictures.map((p, i) => (
-          <button
-            key={p.src}
-            type="button"
-            className={["cvp-qpics__thumb", i === current && "is-current"].filter(Boolean).join(" ")}
-            onClick={() => onOpen(i)}
-            aria-label={`${t("player.pictureOf", { n: i + 1, total: n })}: ${p.alt}`}
-            aria-current={i === current ? "true" : undefined}
-            lang={lang}
-          >
-            <span className="cvp-qpics__frame">
-              <Picture src={p.src} eager />
-            </span>
-          </button>
-        ))}
+      <div className="cvp-cap">
+        <Caption index={shown} total={n} />
+        {n > 1 && <Dots pictures={pictures} index={shown} onGo={setShown} />}
       </div>
     </div>
   );

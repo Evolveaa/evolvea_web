@@ -1,10 +1,13 @@
-import "@/styles/ds/screens/plan.css";
+import "@/styles/ds/screens/v2-plan.css";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
-import { DayHeader, Disclosure, EmptyState, Group, Note, Row, SectionHeader, Tag } from "@/components/ds";
-import { BackLink } from "@/components/parent/BackLink";
+import { Button } from "@/components/ds";
+import { PlanNote } from "@/components/parent/PlanNote";
+import { PlanGroup, PlanRhythm, PlanWeekCard, type PlanGroupView, type RhythmDay } from "@/components/parent/PlanSections";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
-import { canPractise } from "@/lib/billing";
+import { DisplayTitle, SectionLabel, StateArt, V2Icon, WeekStrip, areaFamily, type AreaKey, type AreaOrDomain, type WeekDay } from "@/components/v2";
 import {
   appWeekdayIndex,
   buildWeekOverview,
@@ -12,64 +15,86 @@ import {
   getActiveChild,
   getActivePlan,
   getRecentSessions,
-  getSubscription,
+  localDayKey,
   type PlanItemWithExercise,
+  type PlanWithItems,
+  type SessionRow,
 } from "@/lib/data/parent";
 import { conversationCatalog, therapistNamesFor } from "@/lib/parent/data";
 import { conversationRef, planGroups } from "@/lib/parent/view";
+import { isDomainKey } from "@/lib/v2/areas";
 
 const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("evParent");
-  return { title: `${t("plan.title")} · Evolvea` };
+  const t = await getTranslations("evV2.plan");
+  return { title: `${t("title")} · Evolvea` };
 }
 
 /**
- * Celý plán (REDESIGN §1.4): the therapist's plan as a sub-screen of Cvičenia.
- * Note, "Tento týždeň N z M" (no percentage), items grouped by domain (area for
- * conversations), and the recommended weekly rhythm in a disclosure.
+ * "Celý plán" (Design v2): the therapist's plan, a sub-screen of Cvičenia that exists ONLY for a child linked to a
+ * therapist (without one it goes back to Cvičenia). Header, the therapist's note as a quote, a week strip (one dot
+ * per conversation, in its area colour), the plan grouped by area as closed lists, and the recommended rhythm in a
+ * closed card. No ratios, no percentages, no billing.
  */
-export default async function PlanPage() {
+export default async function PlanPage({ searchParams }: { searchParams: Promise<{ preview?: string }> }) {
+  const sp = await searchParams;
+  const preview = process.env.NODE_ENV !== "production" && (sp.preview === "plan" || sp.preview === "empty");
   const { child } = await getActiveChild();
   if (!child) return <RedeemScreen />;
+  if (!child.therapist_id && !preview) redirect("/app");
 
-  const [t, tp, td, format, plan, sessions, sub, catalog, therapists] = await Promise.all([
-    getTranslations("ev"),
+  const [tp, tv, format, catalog, therapists] = await Promise.all([
     getTranslations("evParent"),
-    getTranslations("domains"),
+    getTranslations("evV2"),
     getFormatter(),
-    getActivePlan(child.id),
-    getRecentSessions(child.id),
-    getSubscription(child.id),
     conversationCatalog(),
     therapistNamesFor([child]),
   ]);
 
+  let plan: PlanWithItems | null;
+  let sessions: SessionRow[];
+  let therapist: string | undefined;
+  if (preview) {
+    const { previewPlan } = await import("./preview");
+    const p = previewPlan();
+    ({ plan, sessions, therapist } = p);
+    if (sp.preview === "empty") plan = null;
+  } else {
+    [plan, sessions] = await Promise.all([getActivePlan(child.id), getRecentSessions(child.id)]);
+    therapist = plan ? (therapists.get(plan.therapist_id) ?? (child.therapist_id ? therapists.get(child.therapist_id) : undefined)) : undefined;
+  }
+
+  const back = (
+    <Link href="/app" className="v2p-back">
+      <V2Icon name="arrowL" size="s" />
+      {tp("back.exercises")}
+    </Link>
+  );
+
   if (!plan) {
     return (
-      <div className="pplan pa-screen-end">
-        <div className="pa-subhead">
-          <BackLink href="/app" label={tp("back.exercises")} />
-          <h1 className="t-large pa-title">{tp("plan.title")}</h1>
+      <div className="v2p v2p--empty">
+        {back}
+        <div className="v2p-empty">
+          <StateArt name="plan-empty" />
+          <DisplayTitle as="h1" size="m">
+            {tp("plan.empty.title")}
+          </DisplayTitle>
+          <p className="v2-body">{tp("plan.empty.bodyBare")}</p>
+          <Button variant="secondary" href="/app" block={false}>
+            {tv("plan.emptyAction")}
+          </Button>
         </div>
-        <EmptyState
-          icon="calendar"
-          title={tp("plan.empty.title")}
-          body={tp("plan.empty.body")}
-          action={{ label: tp("plan.empty.action"), href: "/app" }}
-          className="pplan-empty"
-        />
       </div>
     );
   }
 
-  const locked = !canPractise(sub);
-  const week = buildWeekOverview(plan, sessions);
+  const now = new Date();
+  const week = buildWeekOverview(plan, sessions, now);
   const groups = planGroups(week.all);
   const rhythm = buildWeeklyRhythm(week.all);
-  const todayIdx = appWeekdayIndex();
-  const therapist = therapists.get(plan.therapist_id) ?? (child.therapist_id ? therapists.get(child.therapist_id) : undefined);
+  const todayIdx = appWeekdayIndex(now);
   const date = format.dateTime(new Date(plan.created_at), { day: "numeric", month: "long", year: "numeric" });
   const langAttr = catalog.list[0] && catalog.list[0].lang !== catalog.locale ? catalog.list[0].lang : undefined;
 
@@ -78,81 +103,93 @@ export default async function PlanPage() {
     return (conv && catalog.bySlug.get(conv.slug)?.title) || item.exercises.title;
   };
   const langOf = (item: PlanItemWithExercise) => (conversationRef(item.exercises) ? langAttr : undefined);
+  /** the colour family and icon of a plan item: its conversation area, else its legacy therapy domain */
+  const areaOf = (item: PlanItemWithExercise): AreaOrDomain => {
+    const domain: string = item.exercises.domain;
+    return conversationRef(item.exercises)?.area ?? (isDomainKey(domain) ? domain : "stories");
+  };
+
+  /* ---- week strip: one dot per session of a plan exercise, by weekday of this week */
+  const monday = new Date(now);
+  monday.setDate(monday.getDate() - todayIdx);
+  const sunday = new Date(monday);
+  sunday.setDate(sunday.getDate() + 6);
+  const dayKeys = DAYS.map((_, i) => {
+    const d = new Date(monday);
+    d.setDate(d.getDate() + i);
+    return localDayKey(d);
+  });
+  const itemByExercise = new Map(plan.plan_items.map((i) => [i.exercise_id, i]));
+  const sessionsOn = (i: number) => sessions.filter((s) => localDayKey(s.started_at) === dayKeys[i] && itemByExercise.has(s.exercise_id));
+  const dayName = (i: number) => tp(`plan.days.${DAYS[i]}`);
+  const days: WeekDay[] = DAYS.map((d, i) => {
+    const on = sessionsOn(i);
+    return {
+      label: tv(`plan.dayShort.${d}`),
+      text: tv("plan.dayText", { day: dayName(i), n: on.length }),
+      areas: on.map((s) => areaFamily(areaOf(itemByExercise.get(s.exercise_id)!)) as AreaKey),
+      state: i < todayIdx ? "past" : i === todayIdx ? "today" : "future",
+    };
+  });
+  /** weekday label of the latest session of an exercise this week ("Dnes", "Streda") */
+  const lastDay = (exerciseId: string) => {
+    for (let i = todayIdx; i >= 0; i--) if (sessionsOn(i).some((s) => s.exercise_id === exerciseId)) return i === todayIdx ? tp("plan.today") : dayName(i);
+    return undefined;
+  };
+
+  /* ---- groups */
+  const groupViews: PlanGroupView[] = groups.map((g) => {
+    const key = g.key.kind === "domain" ? g.key.domain : g.key.area;
+    return {
+      id: `${g.key.kind}-${key}`,
+      area: key as AreaOrDomain,
+      name: g.key.kind === "domain" ? tv(`domains.${g.key.domain}`) : tv(`areas.${g.key.area}`),
+      open: groups.length === 1,
+      items: g.entries.map((e) => ({
+        id: e.item.id,
+        title: titleOf(e.item),
+        lang: langOf(e.item),
+        href: `/app/exercise/${e.item.id}`,
+        // the target only, never next to this week's count (no "x z y", SPEC §0.3); once met: a check with the day
+        meta: tp("plan.perWeek", { n: e.target }),
+        doneDay: e.doneThisWeek >= e.target ? lastDay(e.item.exercise_id) : undefined,
+        area: areaOf(e.item),
+      })),
+    };
+  });
+
+  const rhythmDays: RhythmDay[] = rhythm.map((items, i) => ({
+    key: DAYS[i],
+    name: dayName(i),
+    today: i === todayIdx,
+    titles: items.map((it) => ({ id: it.id, title: titleOf(it), lang: langOf(it) })),
+  }));
 
   return (
-    <div className="pplan pa-screen-end">
-      <div className="pa-subhead">
-        <BackLink href="/app" label={tp("back.exercises")} />
-        <h1 className="t-large pa-title">{plan.title}</h1>
-        <p className="t-foot t-soft pplan-from">
-          {therapist ? tp("plan.from", { value: therapist, date }) : tp("plan.fromNoTherapist", { date })}
-        </p>
+    <div className="v2p">
+      {back}
+      <header className="v2p-head">
+        <SectionLabel>{plan.title || tv("plan.kicker")}</SectionLabel>
+        <DisplayTitle as="h1" size="l">
+          {tv("plan.title")}
+        </DisplayTitle>
+        <p className="v2-cap">{tp("plan.fromNoTherapist", { date })}</p>
+      </header>
+
+      <div className="v2p-cols">
+        <div className="v2p-col">
+          {plan.note && <PlanNote name={therapist} label={tv("plan.kicker")} note={plan.note} />}
+          <PlanWeekCard title={tv("plan.weekLabel")} range={format.dateTimeRange(monday, sunday, { day: "numeric", month: "long" })}>
+            <WeekStrip days={days} label={tv("plan.weekLabel")} />
+          </PlanWeekCard>
+          <PlanRhythm days={rhythmDays} />
+        </div>
+        <div className="v2p-col">
+          {groupViews.map((g) => (
+            <PlanGroup key={g.id} group={g} />
+          ))}
+        </div>
       </div>
-
-      {plan.note && (
-        <Note className="pplan-note" title={tp("plan.note")}>
-          {plan.note}
-        </Note>
-      )}
-
-      <SectionHeader id="pplan-week" title={tp("plan.week")} done={week.doneTotal} total={week.targetTotal} />
-      {groups.map((g) => {
-        const label = g.key.kind === "domain" ? td(g.key.domain) : t(`area.${g.key.area}.name`);
-        const id = `pplan-${g.key.kind === "domain" ? g.key.domain : g.key.area}`;
-        return (
-          <section key={id} className="pplan-group" aria-labelledby={id}>
-            <div className="pplan-group__head">
-              <DayHeader id={id}>{label}</DayHeader>
-              <span className="t-foot t-soft ds-num" aria-hidden="true">
-                {t("common.nOfTotal", { n: g.done, total: g.target })}
-              </span>
-            </div>
-            <Group list labelledBy={id}>
-              {g.entries.map((e) => {
-                const met = e.doneThisWeek >= e.target;
-                return (
-                  <Row
-                    key={e.item.id}
-                    href={locked ? "/app/checkout?from=home" : `/app/exercise/${e.item.id}`}
-                    title={<span lang={langOf(e.item)}>{titleOf(e.item)}</span>}
-                    meta={tp("plan.itemMeta", { n: e.target, count: e.doneThisWeek })}
-                    wrap
-                    trailing={met ? "check" : "chevron"}
-                    trailingLabel={met ? tp("plan.targetMet") : undefined}
-                  />
-                );
-              })}
-            </Group>
-          </section>
-        );
-      })}
-
-      <Group className="pplan-rhythm">
-        <Disclosure title={tp("plan.rhythm")} level={2} body="plain">
-          <p className="t-callout t-soft pplan-rhythm__lead">{tp("plan.rhythmLead")}</p>
-          <ul className="pplan-days">
-            {rhythm.map((items, i) => (
-              <li key={DAYS[i]} className="pplan-day" aria-current={i === todayIdx ? "date" : undefined}>
-                <span className="pplan-day__name">
-                  {tp(`plan.days.${DAYS[i]}`)}
-                  {i === todayIdx && <Tag>{tp("plan.today")}</Tag>}
-                </span>
-                <span className="t-foot t-soft pplan-day__items">
-                  {items.length === 0
-                    ? tp("plan.free")
-                    : items.map((it, j) => (
-                        <span key={it.id} className="row__meta-item" lang={langOf(it)}>
-                          {titleOf(it)}
-                          {j < items.length - 1 && <span aria-hidden="true">{t("common.separator")}</span>}
-                          {j < items.length - 1 && <span className="visually-hidden">, </span>}
-                        </span>
-                      ))}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Disclosure>
-      </Group>
     </div>
   );
 }

@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAFAF8">
+<title>Evolvea — večerné rozhovory s dieťaťom, ktoré rozvíjajú reč a myslenie</title>
+<meta name="description" content="Krátke rozhovory s dieťaťom od 6 do 12 rokov, postavené na výskume. Aplikácia vám povie, čo sa spýtať, ako rozumieť odpovedi a čo povedať potom. Pridajte sa na zoznam pre skorý prístup.">
+<link rel="icon" href="%%ICON%%">
+<style>
+/* Fonty: v repozitári Instrument Sans cez next/font (ten istý ako na stránke pre logopédov),
+   Fraunces = „hovorené“ vety, presne ako v aplikácii. V mockupe self-hosted (žiadne Google CDN). */
+@font-face{font-family:"Instrument Sans";font-weight:400 600;font-display:swap;src:url(%%FONT:instrument-latin.woff2%%) format("woff2");unicode-range:U+00-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";font-weight:400 600;font-display:swap;src:url(%%FONT:instrument-latin-ext.woff2%%) format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Fraunces";font-weight:300 700;font-display:swap;src:url(%%FONT:fraunces-latin-opsz-normal.woff2%%) format("woff2");unicode-range:U+00-FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Fraunces";font-weight:300 700;font-display:swap;src:url(%%FONT:fraunces-latin-ext-opsz-normal.woff2%%) format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+1E00-1E9F,U+2020,U+A720-A7FF}
+
+:root{
+  --bg:#FAFAF8; --ink:#191813; --soft:#57544B; --muted:#6E6B60; --line:#E6E3DA; --line2:#D8D4C9; --hair:#F0EEE7;
+  --acc:#23407A; --blue:#345EAC; --amber:#F4C25A; --amber2:#E9A93A; --amber-ink:#8A5A0B; --cream:#FBFAF6; --warm:#F6F1E5;
+  --night:#191813; --night-soft:#A8A499; --night-mute:#8C8A7E; --paper:#F5F3EC;
+  --strong-tint:#e2ebe2; --strong-ink:#38634a; --strong-mark:#4b8a70;
+  --partial-tint:#f2e9d3; --partial-ink:#73551a; --partial-mark:#a07224;
+  --needs-tint:#e8e5f2; --needs-ink:#544c8a; --needs-mark:#7b78b6;
+  --c-stories:#345EAC; --c-logic:#4b8a70; --c-feelings:#d0574b; --c-sounds:#E9A93A; --c-thinking:#7b78b6;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --sans:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(90% 46% at 76% -6%,rgba(52,94,172,.055),transparent 62%),var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+a{color:inherit;text-decoration:none;transition:opacity .2s}
+a:hover{opacity:.62}
+h1,h2,h3,p{margin:0}
+::selection{background:var(--ink);color:var(--bg)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding-left:clamp(20px,5vw,64px);padding-right:clamp(20px,5vw,64px)}
+section[id]{scroll-margin-top:20px}
+main{overflow-x:clip}
+[hidden]{display:none!important}
+.sec{padding-top:clamp(104px,14vw,180px)}
+
+/* kicker — rovnaký jazyk ako „pre logopédov“ (linka + verzálky), navyše čas večera */
+.k{display:flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+.k::before{content:"";width:26px;height:2px;border-radius:1px;background:var(--blue);opacity:.55;flex:none}
+.k .t{color:var(--acc);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.k .kx{display:none}
+@media (min-width:600px){.k .kx{display:inline}}
+.h2{margin-top:18px;font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.06;letter-spacing:-.03em;font-weight:500;text-wrap:balance}
+.lead{margin-top:20px;font-size:clamp(1.02rem,1.3vw,1.12rem);line-height:1.6;color:var(--soft);max-width:52ch;text-wrap:pretty}
+.serif{font-family:var(--serif);font-optical-sizing:auto;letter-spacing:-.01em}
+.lift{transition:transform .2s var(--ease),opacity .2s,box-shadow .2s}
+.lift:hover{transform:translateY(-2px);opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;background:var(--acc);color:#FAFAF8;font-weight:500;font-size:15.5px;padding:14px 24px;border-radius:999px;box-shadow:0 14px 30px -14px rgba(35,64,122,.55);white-space:nowrap;transition:box-shadow .2s,transform .2s var(--ease),background .2s}
+.btn:hover{box-shadow:0 20px 40px -16px rgba(35,64,122,.6);transform:translateY(-1px)}
+.btn[aria-busy="true"]{pointer-events:none;background:#3A578F}
+.btn .spin{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite;display:none}
+.btn[aria-busy="true"] .spin{display:inline-block}
+.btn[aria-busy="true"] .arr{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ghost{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;border:1px solid var(--line2);border-radius:999px;padding:10px 16px;background:#fff;cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s}
+.ghost:hover{border-color:#B9B4A6;opacity:1}
+
+/* ---------- header ---------- */
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:18px;padding-bottom:18px;border-bottom:1px solid var(--line);position:relative;z-index:3}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand img{width:30px;height:30px;border-radius:8px;display:block;box-shadow:0 1px 2px rgba(25,24,19,.12)}
+.brand span{font-size:19px;font-weight:500;letter-spacing:-.02em}
+.nav{display:flex;align-items:center;gap:clamp(14px,2.6vw,32px);font-size:14.5px}
+.nav a{color:var(--soft);white-space:nowrap}
+.nav a.in{color:#2A2823;font-weight:500}
+.nav .pill{color:var(--ink);font-size:14px;font-weight:500;border:1px solid var(--line2);border-radius:999px;padding:9px 18px;display:inline-flex;align-items:center;gap:8px}
+.nav .pill i{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(244,194,90,.25)}
+.nav .mh{display:none}
+@media (min-width:1000px){.nav .mh{display:revert}.nav .pill.mh{display:inline-flex}}
+@media (max-width:420px){.nav{font-size:13.5px;gap:14px}.brand span{font-size:18px}.brand img{width:28px;height:28px}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding-top:clamp(30px,3.4vw,46px)}
+.orbw{position:absolute;z-index:0;pointer-events:none;top:clamp(-30px,-1vw,0px);right:clamp(-70px,-3vw,-10px);width:clamp(330px,44vw,640px);aspect-ratio:1}
+.orbw::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(52,94,172,.085),rgba(52,94,172,.03) 55%,transparent 74%)}
+.orbw::after{content:"";position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(closest-side at 52% 60%,rgba(250,206,110,.26),rgba(247,200,100,.09) 42%,transparent 72%);opacity:0;transform:scale(.92);transition:opacity 2s var(--ease) .4s,transform 2s var(--ease)}
+.orbw.on::after{opacity:1;transform:none}
+.orbw.bright::after{opacity:1;transform:scale(1.14);transition-duration:.8s;transition-delay:0s}
+.orbw canvas{position:relative;width:100%;height:100%;display:block;pointer-events:auto;cursor:grab;touch-action:pan-y}
+@media (max-width:979px){.orbw{width:clamp(220px,62vw,360px);top:-8px;right:-46px}}
+@media (max-width:480px){.orbw{width:clamp(200px,58vw,250px);top:-6px;right:-40px}}
+
+.hero-grid{position:relative;z-index:1;display:grid;gap:28px}
+@media (min-width:980px){.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(36px,4vw,64px)}}
+.h1{margin-top:16px;font-size:clamp(2.7rem,6.2vw,5rem);line-height:1.02;letter-spacing:-.037em;font-weight:500}
+.h1 .ln{display:block;overflow:hidden;padding-block:.07em;margin-block:-.07em}
+.h1 .ln>span{display:block}
+.h1 em{font-style:normal;color:var(--acc)}
+.hero-lead{margin-top:20px;font-size:clamp(1.04rem,1.35vw,1.16rem);line-height:1.55;color:var(--soft);max-width:46ch;text-wrap:pretty}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;list-style:none;padding:0;font-size:13.5px;color:var(--soft)}
+.checks li{display:inline-flex;align-items:center;gap:7px}
+.checks svg{color:var(--strong-mark);flex:none}
+
+/* ---------- waitlist karta ---------- */
+.wl{position:relative;margin-top:26px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 2px rgba(25,24,19,.04),0 30px 70px -36px rgba(25,24,19,.32);padding:clamp(18px,2.2vw,24px) clamp(18px,2.4vw,26px);max-width:600px;transition:box-shadow .8s var(--ease)}
+.wl.lit{box-shadow:0 1px 2px rgba(25,24,19,.04),0 30px 70px -36px rgba(25,24,19,.32),0 0 0 6px rgba(244,194,90,.16)}
+.wl-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wl-badge{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--amber-ink);background:#FBF1DA;border-radius:999px;padding:6px 11px 6px 9px}
+.wl-badge i{width:7px;height:7px;border-radius:50%;background:var(--amber2);animation:bulb 2.6s ease-in-out infinite}
+@keyframes bulb{0%,100%{box-shadow:0 0 0 0 rgba(233,169,58,.45)}50%{box-shadow:0 0 0 5px rgba(233,169,58,0)}}
+.wl-plat{font-size:12.5px;color:var(--muted)}
+.wl h2,.wl h3{font-size:clamp(1.35rem,2vw,1.62rem);line-height:1.15;letter-spacing:-.025em;font-weight:500;margin-top:12px;text-wrap:balance}
+.row{display:flex;gap:8px;margin-top:16px;padding:5px;border:1px solid var(--line2);border-radius:999px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.row:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px rgba(52,94,172,.12)}
+.row.bad{border-color:#C0533F;box-shadow:0 0 0 4px rgba(192,83,63,.1)}
+.row input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:16px;padding:10px 6px 10px 16px}
+.row input::placeholder{color:#9A968A}
+.row .btn{padding:12px 20px}
+.err{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:#9E3A28;margin-top:10px}
+.err:empty{display:none}
+.err svg{flex:none;margin-top:2px}
+.consent{margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+.consent a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.perks-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--hair);list-style:none;padding-left:0}
+.perks-mini li{display:flex;align-items:center;gap:9px;font-size:13px;line-height:1.3;color:var(--soft)}
+.perks-mini .pi{width:30px;height:30px;flex:none;border-radius:9px;background:var(--cream);border:1px solid var(--hair);display:grid;place-items:center}
+@media (max-width:520px){
+  .row{flex-direction:column;border-radius:16px;padding:6px}
+  .row input{padding:12px 12px}
+  .row .btn{width:100%;padding:14px 20px}
+  .perks-mini{gap:6px}
+  .perks-mini li{flex-direction:column;text-align:center;font-size:12px;gap:6px}
+  .wl-plat{display:none}
+}
+/* krok 2 */
+.opt-lbl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:18px;font-size:13.5px;font-weight:500;color:var(--ink)}
+.opt-lbl span{font-weight:400;color:var(--muted);font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:8px 13px;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s var(--ease);display:inline-flex;align-items:center;gap:7px;line-height:1.2}
+.chip:hover{border-color:#B9B4A6}
+.chip:active{transform:scale(.97)}
+.chip i{width:8px;height:8px;border-radius:50%;flex:none}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#FAFAF8}
+.chip[aria-pressed="true"] i{box-shadow:0 0 0 2px #fff}
+.chips[data-age]{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));max-width:400px}
+.chip.age{justify-content:center;font-variant-numeric:tabular-nums;padding:9px 0}
+.step2-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:20px}
+.linkbtn{background:none;border:0;padding:6px 0;cursor:pointer;font-size:14.5px;color:var(--soft);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.wl-step{animation:stepIn .55s var(--ease) both}
+@keyframes stepIn{from{opacity:0;transform:translateY(8px)}}
+.thanks-mini{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--strong-ink);font-weight:500}
+.wl-count{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--muted)}
+.wl-count i{width:7px;height:7px;border-radius:50%;background:var(--strong-mark)}
+
+/* ---------- úspech: pozvánka (skorý prístup) ---------- */
+.ok-head{display:flex;align-items:center;gap:14px}
+.bulbmark{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:#FBF1DA;position:relative}
+.bulbmark::after{content:"";position:absolute;inset:-7px;border-radius:50%;background:radial-gradient(closest-side,rgba(244,194,90,.55),transparent);opacity:0;animation:bulbOn 1.6s var(--ease) .15s forwards}
+@keyframes bulbOn{40%{opacity:1}100%{opacity:.5}}
+.bulbmark svg{position:relative;z-index:1}
+.ok-k{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--strong-ink)}
+.ok .ok-head h3{margin-top:3px}
+.ticket{position:relative;margin-top:18px;border-radius:16px;background:linear-gradient(135deg,#27498A,#1E386B);color:#F5F3EC;display:grid;grid-template-columns:minmax(0,1fr) auto;box-shadow:0 24px 50px -28px rgba(30,56,107,.7)}
+.ticket .glow{position:absolute;inset:0;border-radius:16px;overflow:hidden;pointer-events:none}
+.ticket .glow::before{content:"";position:absolute;right:30px;top:-120px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,130,.22),rgba(255,214,130,.05) 60%,transparent)}
+.ticket .glow::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.10) 45%,transparent 60%);transform:translateX(-100%);animation:sheen 2.4s var(--ease) .5s forwards}
+@keyframes sheen{to{transform:translateX(100%)}}
+.tk-main{position:relative;padding:16px 16px 16px 20px;min-width:0}
+.tk-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,243,236,.66)}
+.tk-k b{color:#F4C25A;font-weight:500}
+.tk-t{margin-top:5px;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.tk-meta{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.tk-meta span{font-size:12.5px;background:rgba(245,243,236,.13);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.tk-line{margin-top:12px;font-size:13.5px;line-height:1.45;color:rgba(245,243,236,.86)}
+.tk-line b{color:#fff;font-weight:500}
+.tk-week{display:flex;gap:11px;margin-top:14px;align-items:flex-end}
+.tk-week div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;color:rgba(245,243,236,.58);letter-spacing:.04em}
+.tk-week i{width:10px;height:10px;border-radius:50%;background:rgba(245,243,236,.2);transition:background .4s,box-shadow .4s}
+.tk-week i.on{background:#F4C25A;box-shadow:0 0 12px 2px rgba(244,194,90,.55)}
+.tk-stub{position:relative;border-left:2px dashed rgba(245,243,236,.25);padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.tk-stub img{width:46px;height:46px;border-radius:12px;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+.tk-stub span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,243,236,.62);writing-mode:vertical-rl;transform:rotate(180deg)}
+.tk-stub::before,.tk-stub::after{content:"";position:absolute;left:-9px;width:16px;height:16px;border-radius:50%;background:var(--notch,#fff)}
+.tk-stub::before{top:-8px}.tk-stub::after{bottom:-8px}
+.ticket.ghosted{filter:saturate(.55);opacity:.92}
+.ticket.ghosted .tk-week i{background:rgba(245,243,236,.16)}
+.next{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:11px}
+.next li{display:grid;grid-template-columns:26px 1fr;gap:12px;font-size:14px;line-height:1.45;color:var(--soft)}
+.next li b{display:block;color:var(--ink);font-weight:500}
+.next .n{width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:12.5px;font-weight:500;color:var(--acc);font-variant-numeric:tabular-nums;background:#fff}
+.next li:first-child .n{background:var(--acc);border-color:var(--acc);color:#fff}
+.share{margin-top:18px;padding-top:16px;border-top:1px solid var(--hair)}
+.share p{font-size:14.5px;font-weight:500}
+.share small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
+.reflink{display:flex;align-items:center;gap:6px;margin-top:12px;border:1px solid var(--line2);border-radius:999px;padding:4px 4px 4px 14px;background:var(--cream)}
+.reflink code{flex:1;min-width:0;font-family:var(--sans);font-size:14px;color:var(--acc);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reflink .ghost{padding:8px 14px;font-size:13.5px}
+.reflink .ghost.done{border-color:var(--strong-mark);color:var(--strong-ink)}
+.share .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.share .acts .ghost{font-size:13.5px;padding:9px 14px}
+
+/* ---------- hero: živá karta večera (B2C variant LiveDemoCard) ---------- */
+.hero-r{position:relative;min-height:0}
+@media (min-width:980px){.hero-r{padding-top:clamp(250px,22vw,300px)}}
+.live{position:relative;z-index:2;max-width:430px;margin-left:auto;margin-right:clamp(0px,2vw,30px);background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(25,24,19,.04),0 30px 60px -30px rgba(25,24,19,.32);padding:16px 18px 14px;transform:rotate(-1.4deg);transition:transform .35s var(--ease)}
+.live:hover{transform:rotate(0) translateY(-2px)}
+@media (max-width:979px){.live{transform:none;margin:0;max-width:600px}.live:hover{transform:none}}
+.live-head{display:flex;align-items:center;gap:8px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--hair);min-width:0}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#2e7d4f;flex:none;animation:demoLive 2.2s ease-in-out infinite}
+@keyframes demoLive{0%,100%{box-shadow:0 0 0 0 rgba(46,125,79,.35)}50%{box-shadow:0 0 0 5px rgba(46,125,79,0)}}
+.prof{display:inline-flex;align-items:center;gap:7px;font-size:13px;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:2px 10px 2px 2px;white-space:nowrap;flex:none}
+.prof .av{width:22px;height:22px;border-radius:50%;background:#2a6fab;display:grid;place-items:center;overflow:hidden}
+.prof b{font-weight:500}
+.prof .age{color:var(--muted)}
+.live-ex{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.live-min{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lk{margin:0 0 5px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+.live-q{font-size:16.5px;line-height:1.38;margin-bottom:12px;min-height:calc(1.38em * 2)}
+.live-a{font-size:15px;line-height:1.45;color:var(--blue);font-style:italic;font-weight:350;min-height:calc(1.45em * 2);margin-bottom:10px}
+.caret{display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:text-bottom;background:var(--blue);animation:caret .9s steps(2,start) infinite}
+@keyframes caret{50%{opacity:0}}
+.mt{display:flex;gap:6px;margin-bottom:10px}
+.mt span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:5px 10px 5px 7px;color:var(--muted);background:#fff;transition:all .35s var(--ease)}
+.mt span.on.strong{background:var(--strong-tint);border-color:var(--strong-mark);color:var(--strong-ink)}
+.mt span.on.partial{background:var(--partial-tint);border-color:var(--partial-mark);color:var(--partial-ink)}
+.mt span.on.needs{background:var(--needs-tint);border-color:var(--needs-mark);color:var(--needs-ink)}
+.mt span.on{transform:translateY(-1px)}
+.live-say{border-radius:12px;padding:11px 13px;background:var(--cream);min-height:calc(1.42em * 3 + 22px + 16px);transition:background .35s}
+.live-say[data-t="strong"]{background:var(--strong-tint)}
+.live-say[data-t="partial"]{background:var(--partial-tint)}
+.live-say[data-t="needs"]{background:var(--needs-tint)}
+.live-say .lk{margin-bottom:4px}
+.live-say p.s{font-size:15px;line-height:1.42;opacity:0;transform:translateY(4px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.live-say.on p.s{opacity:1;transform:none}
+.live-foot{display:flex;align-items:center;gap:8px;margin-top:11px;font-size:12px;color:var(--muted)}
+.live-foot .dots{margin-left:auto;display:flex;gap:5px}
+.live-foot .dots i{width:5px;height:5px;border-radius:50%;background:var(--line2);transition:background .3s}
+.live-foot .dots i.on{background:var(--acc)}
+.glyph{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.glyph.strong{background:var(--strong-mark)}
+.glyph.partial{border:2px solid var(--partial-mark);background:linear-gradient(90deg,var(--partial-mark) 50%,transparent 50%)}
+.glyph.needs{border:2px solid var(--needs-mark)}
+
+/* ---------- 19:30–19:45 · ako vyzerá večer: 4 mini obrazovky ---------- */
+.steps-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
+.steps{display:grid;gap:16px;margin-top:clamp(36px,5vw,56px);list-style:none;padding:0}
+@media (min-width:900px){.steps{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:899px){
+  .steps{grid-auto-flow:column;grid-auto-columns:min(80%,330px);overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(-1*clamp(20px,5vw,64px));margin-right:calc(-1*clamp(20px,5vw,64px));padding:4px clamp(20px,5vw,64px) 18px;scroll-padding-left:clamp(20px,5vw,64px);scrollbar-width:none}
+  .steps::-webkit-scrollbar{display:none}
+  .steps>li{scroll-snap-align:start}
+}
+.stp{display:flex;flex-direction:column;gap:10px}
+.stp-n{display:flex;align-items:baseline;gap:12px}
+.stp-n b{font-size:1.4rem;font-weight:500;color:rgba(35,64,122,.35);font-variant-numeric:tabular-nums;letter-spacing:.04em;transition:color .25s}
+.stp:hover .stp-n b{color:var(--acc)}
+.stp-n span{font-size:12.5px;color:var(--acc);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.stp h3{font-size:1.28rem;letter-spacing:-.02em;font-weight:500;line-height:1.2}
+.stp>p{font-size:14.5px;line-height:1.5;color:var(--soft);min-height:2.9em;text-wrap:pretty}
+.scr{margin-top:4px;position:relative;height:206px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(25,24,19,.04),0 24px 50px -34px rgba(25,24,19,.35);padding:14px 14px 0;overflow:hidden;display:flex;flex-direction:column;gap:9px;transition:transform .35s var(--ease),box-shadow .35s}
+.stp:hover .scr{transform:translateY(-4px);box-shadow:0 1px 2px rgba(25,24,19,.04),0 34px 60px -34px rgba(25,24,19,.4)}
+.scr-top{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted)}
+.scr-top .bar{flex:1;height:3px;border-radius:2px;background:var(--hair);overflow:hidden}
+.scr-top .bar i{display:block;height:100%;background:var(--acc);border-radius:2px}
+.scr .serif{font-size:15px;line-height:1.45}
+.scr .fade{position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,#fff)}
+.scr .purp{font-size:12px;color:var(--muted);line-height:1.4}
+.scr .purp b{font-weight:500;color:var(--soft)}
+.scr .tchip{align-self:flex-start;font-size:11.5px;font-weight:500;color:var(--acc);background:#EEF2F9;border-radius:6px;padding:3px 8px}
+.scr .ansl{font-family:var(--serif);font-style:italic;font-weight:350;color:var(--blue);font-size:14.5px;line-height:1.4}
+.scr .trow{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;font-weight:500}
+.scr .trow.sel{background:var(--partial-tint);border-color:var(--partial-mark);color:var(--partial-ink)}
+.scr .trow.sel::after{content:"";margin-left:auto;width:16px;height:16px;border-radius:50%;background:var(--partial-mark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3 7 10.8l4.6-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.scr .saybox{border-radius:14px;background:var(--partial-tint);padding:12px 13px}
+.scr .saybox .lk{color:var(--partial-ink)}
+.steps-end{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;margin-top:clamp(26px,3vw,36px);padding:16px 20px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.steps-end>div{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.45;color:var(--soft)}
+.steps-end b{color:var(--ink);font-weight:500}
+.moon{width:40px;height:40px;flex:none;border-radius:12px;background:var(--night);display:grid;place-items:center}
+.swipe-hint{display:none;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:2px}
+@media (max-width:899px){.swipe-hint{display:inline-flex}}
+.sdots{display:none;justify-content:center;gap:6px}
+.sdots i{width:6px;height:6px;border-radius:50%;background:var(--line2);transition:background .3s,width .3s}
+.sdots i.on{background:var(--acc);width:18px;border-radius:3px}
+@media (max-width:899px){.sdots{display:flex}}
+
+/* ---------- 19:36 · skúste si to (interaktívne) ---------- */
+.lit-room{position:relative;margin-top:clamp(104px,14vw,180px);padding:clamp(72px,9vw,116px) 0;background:
+  radial-gradient(60% 70% at 72% 0%,rgba(244,194,90,.20),transparent 70%),
+  radial-gradient(50% 60% at 10% 100%,rgba(52,94,172,.06),transparent 70%),var(--warm)}
+.lit-room::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,140,40,.28),transparent)}
+.demo-grid{display:grid;gap:40px;align-items:center}
+@media (min-width:980px){.demo-grid{grid-template-columns:5fr 6fr;gap:clamp(48px,6vw,96px)}}
+.legend{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.legend li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.45}
+.legend .glyph{width:16px;height:16px;margin-top:2px}
+.legend b{font-weight:500}
+.legend span{color:var(--muted)}
+.legend,.principle{}
+@media (max-width:979px){.lit-room .legend,.lit-room .principle{display:none}}
+.principle{margin-top:28px;padding-left:16px;border-left:2px solid #E9C27A;font-family:var(--serif);font-size:1.14rem;line-height:1.45;max-width:36ch}
+.demo{position:relative;max-width:560px;margin:0 auto;width:100%;background:#fff;border:1px solid #E8E1D0;border-radius:24px;box-shadow:0 1px 2px rgba(25,24,19,.05),0 40px 90px -40px rgba(80,55,10,.38),0 18px 40px -30px rgba(25,24,19,.25);overflow:hidden}
+.demo-top{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--hair)}
+.demo-ex{font-size:13.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.demo-n{margin-left:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.demo-body{padding:16px 20px 20px}
+.qrow{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
+.qrow .pic{border-radius:14px;overflow:hidden;background:#f4f2ec;aspect-ratio:4/3}
+.qrow .pic img{width:100%;height:100%;display:block;object-fit:cover}
+.q{margin-top:6px;font-size:clamp(1.15rem,1.7vw,1.34rem);line-height:1.28;font-weight:400}
+.purpose{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.4}
+.purpose b{font-weight:500;color:var(--soft)}
+.dlbl{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:500;color:var(--muted);margin-top:18px}
+.dlbl .tapme{margin-left:auto;letter-spacing:.02em;text-transform:none;font-size:12px;font-weight:500;color:#fff;background:var(--ink);border-radius:999px;padding:3px 9px;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(-2px)}}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.tier{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px 12px;cursor:pointer;font-size:14px;font-weight:500;line-height:1.2;transition:background .25s,border-color .25s,transform .25s var(--ease),box-shadow .25s}
+.tier .glyph{width:15px;height:15px}
+.tier small{font-weight:400;font-size:12px;color:var(--muted);line-height:1.3}
+.tier:hover{border-color:#C9C4B6}
+.tier[aria-checked="true"].strong{background:var(--strong-tint);border-color:var(--strong-mark);color:var(--strong-ink)}
+.tier[aria-checked="true"].partial{background:var(--partial-tint);border-color:var(--partial-mark);color:var(--partial-ink)}
+.tier[aria-checked="true"].needs{background:var(--needs-tint);border-color:var(--needs-mark);color:var(--needs-ink)}
+.tier[aria-checked="true"]{transform:translateY(-2px);box-shadow:0 10px 20px -14px rgba(25,24,19,.4)}
+.ans{margin-top:8px;font-size:1.08rem;line-height:1.42;color:var(--blue);font-style:italic;font-weight:350;min-height:1.42em}
+.say-box{margin-top:12px;border-radius:14px;padding:13px 15px;background:var(--cream);transition:background .35s}
+.say-box[data-t="strong"]{background:var(--strong-tint)}
+.say-box[data-t="partial"]{background:var(--partial-tint)}
+.say-box[data-t="needs"]{background:var(--needs-tint)}
+.say{font-size:1.08rem;line-height:1.45;min-height:4.35em}
+.say.in{animation:stepIn .55s var(--ease) both}
+.why{margin-top:8px;font-size:13px;line-height:1.45;color:var(--soft)}
+.demo-cap{margin-top:14px;text-align:center;font-size:13px;color:var(--muted)}
+.demo-cap b{font-weight:500;color:var(--soft)}
+@media (max-width:520px){
+  .demo-body{padding:14px 15px 18px}
+  .qrow{grid-template-columns:1fr}
+  .qrow .pic{aspect-ratio:16/10}
+  .qrow .pic img{object-fit:contain}
+  .tiers{gap:6px}
+  .tier{padding:10px 9px;font-size:13.5px}
+  .tier small{display:none}
+  .say{min-height:5.8em}
+  .demo-top{padding:12px 14px}
+}
+
+/* ---------- 19:45 · oblasti + filter veku ---------- */
+.ages-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:clamp(30px,4vw,44px)}
+.ages-bar .lbl{font-size:14px;font-weight:500}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-width:44px;border:1px solid var(--line2);background:#fff;border-radius:999px;padding:8px 13px;font-size:14px;cursor:pointer;font-variant-numeric:tabular-nums;transition:all .2s}
+.seg button:hover{border-color:#B9B4A6}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ages-bar .lbl{flex-basis:auto}
+@media (max-width:560px){.ages-bar .lbl{flex-basis:100%}.seg{display:grid;grid-template-columns:auto repeat(7,minmax(0,1fr));gap:4px;width:100%}.seg button{min-width:0;padding:8px 0}.seg button:first-child{padding:8px 11px}}
+.ages-res{font-size:14.5px;color:var(--soft)}
+.ages-res b{color:var(--acc);font-weight:500;font-variant-numeric:tabular-nums}
+.areas{display:grid;gap:16px;margin-top:22px}
+@media (min-width:700px){.areas{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1040px){.areas{grid-template-columns:repeat(6,1fr)}.areas .ar{grid-column:span 2}.areas .ar.big{grid-column:span 3}}
+.ar{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s,opacity .35s}
+.ar:hover{transform:translateY(-4px);box-shadow:0 30px 60px -40px rgba(25,24,19,.35)}
+.ar.off{opacity:.42}
+.ar .pic{aspect-ratio:16/10;overflow:hidden;background:#F4F2EC;position:relative}
+.ar.big .pic{aspect-ratio:16/9}
+.ar .pic img,.ar .pic svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.ar:hover .pic img,.ar:hover .pic svg{transform:scale(1.035)}
+.ar .tag{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:500;background:rgba(255,255,255,.94);border-radius:999px;padding:5px 10px;font-variant-numeric:tabular-nums}
+.ar .tag i{width:8px;height:8px;border-radius:50%}
+.ar .txt{padding:16px 20px 20px;display:flex;flex-direction:column;gap:7px;flex:1}
+.ar h3{font-size:1.3rem;letter-spacing:-.02em;font-weight:500}
+.ar p{font-size:14.5px;line-height:1.5;color:var(--soft);text-wrap:pretty}
+.ar .ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.ar .ex span{font-size:12px;color:var(--soft);background:var(--cream);border:1px solid var(--hair);border-radius:999px;padding:4px 10px;transition:opacity .3s,background .3s,border-color .3s}
+.ar .ex span.dim{opacity:.38}
+.ar .ex span.hit{background:#EEF2F9;border-color:#DCE5F3;color:var(--acc)}
+
+/* ---------- 19:50 · prečo to funguje ---------- */
+.why-grid{display:grid;gap:16px;margin-top:clamp(36px,5vw,60px)}
+@media (min-width:900px){.why-grid{grid-template-columns:repeat(4,1fr)}.pl.feat{grid-column:1 / -1}}
+.pl{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:11px}
+.pl .viz{height:116px;display:grid;place-items:center;border-radius:14px;background:var(--cream)}
+.pl h3{font-size:1.16rem;letter-spacing:-.015em;font-weight:500;line-height:1.25}
+.pl p{font-size:14.5px;line-height:1.5;color:var(--soft);text-wrap:pretty}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.src span{font-size:12px;color:var(--acc);background:#EEF2F9;border-radius:6px;padding:3px 8px;font-variant-numeric:tabular-nums}
+.pl.feat{display:grid;gap:24px;align-items:center;padding:clamp(22px,3vw,36px)}
+@media (min-width:900px){.pl.feat{grid-template-columns:1fr 1.1fr}}
+.pl.feat .viz{height:auto;background:none;padding:0}
+.pl.feat h3{font-size:clamp(1.5rem,2.4vw,2rem);letter-spacing:-.025em;line-height:1.12}
+.pl.feat p{font-size:16px}
+.cycle text{font-family:var(--sans);font-size:14px;fill:var(--ink);font-weight:500}
+.cycle .sm{font-size:12px;fill:var(--muted);font-weight:400}
+.cycle .run{stroke-dasharray:4 7;animation:run 1.4s linear infinite}
+@keyframes run{to{stroke-dashoffset:-22}}
+.refs{margin-top:22px}
+.refs summary{cursor:pointer;font-size:14.5px;font-weight:500;list-style:none;display:inline-flex;align-items:center;gap:8px}
+.refs summary::-webkit-details-marker{display:none}
+.refs summary svg{transition:transform .3s var(--ease)}
+.refs[open] summary svg{transform:rotate(45deg)}
+.refs ol{margin:16px 0 0;padding-left:20px;columns:2 360px;column-gap:40px;font-size:13px;line-height:1.5;color:var(--soft)}
+.refs li{break-inside:avoid;margin-bottom:8px}
+.disc{display:flex;gap:14px;align-items:flex-start;margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--cream);border:1px solid var(--line);max-width:760px;font-size:14.5px;line-height:1.5;color:var(--soft)}
+.disc b{color:var(--ink);font-weight:500}
+.disc svg{flex:none;margin-top:1px}
+
+/* ---------- týždeň · 168 ---------- */
+.wk{display:grid;gap:36px;align-items:start}
+@media (min-width:900px){.wk{grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,96px)}}
+.big168{font-size:clamp(6rem,17vw,13.5rem);line-height:.9;letter-spacing:-.04em;font-weight:500;color:var(--acc);font-variant-numeric:tabular-nums}
+.cap168{margin-top:16px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+.d168{margin-top:28px;max-width:430px}
+.d168 svg{width:100%;height:auto;display:block;overflow:visible}
+.d168 circle{opacity:0;transform-box:fill-box;transform-origin:center}
+.d168 .b{fill:#D8D4C9}.d168 .e{fill:var(--amber2)}
+.d168.on circle{animation:dotIn .5s var(--ease) forwards;animation-delay:calc(var(--i) * 4ms)}
+.d168.on .e{animation:dotIn .5s var(--ease) forwards,glowD 3.2s ease-in-out calc(1.2s + var(--d) * .3s) infinite}
+@keyframes dotIn{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes glowD{50%{opacity:.5}}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.lg span{display:inline-flex;align-items:center;gap:7px}
+.lg i{width:7px;height:7px;border-radius:50%}
+.wk-h{font-size:clamp(1.9rem,3.8vw,3.1rem);line-height:1.08;letter-spacing:-.03em;font-weight:500;text-wrap:balance;max-width:18ch}
+.prins{list-style:none;padding:0;margin:32px 0 0}
+.prins li{display:grid;grid-template-columns:48px 1fr;gap:14px;padding:20px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5;color:var(--soft)}
+.prins li:last-child{border-bottom:1px solid var(--line)}
+.prins b{display:block;color:var(--ink);font-weight:500;font-size:1.12rem;letter-spacing:-.01em;margin-bottom:2px;transition:color .25s}
+.prins .num{font-size:1.3rem;font-weight:500;color:rgba(35,64,122,.35);font-variant-numeric:tabular-nums;padding-top:2px;letter-spacing:.04em;transition:color .25s}
+.prins li:hover .num,.prins li:hover b{color:var(--acc)}
+
+/* ---------- čo dostanete ---------- */
+.gets{display:grid;gap:0;margin-top:clamp(36px,5vw,60px);border-top:1px solid var(--line)}
+@media (min-width:700px){.gets{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1040px){.gets{grid-template-columns:repeat(3,1fr)}}
+.get{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:24px 24px 24px 0;border-bottom:1px solid var(--line)}
+.get .ic{width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.get h3{font-size:1.1rem;letter-spacing:-.015em;font-weight:500;line-height:1.25}
+.get p{margin-top:5px;font-size:14.5px;line-height:1.5;color:var(--soft);text-wrap:pretty}
+.pro{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:26px;font-size:15px;color:var(--soft)}
+.pro b{color:var(--acc);font-weight:500}
+.pro svg{color:var(--acc);transition:transform .3s var(--ease)}
+.pro:hover{opacity:1}.pro:hover svg{transform:translateX(3px)}
+
+/* ---------- FAQ ---------- */
+.faq{margin-top:clamp(30px,4vw,48px);border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-size:clamp(1.04rem,1.5vw,1.2rem);font-weight:500;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{width:30px;height:30px;flex:none;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:transform .3s var(--ease),background .3s}
+.faq details[open] .pm{transform:rotate(45deg);background:var(--ink);color:#fff;border-color:var(--ink)}
+.faq details p{padding:0 50px 22px 0;font-size:15.5px;line-height:1.6;color:var(--soft);max-width:64ch}
+.faq-grid{display:grid;gap:28px}
+@media (min-width:900px){.faq-grid{grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,96px)}.faq{margin-top:0}}
+
+/* ---------- 20:00 · záverečná pozvánka (teplá takmer čierna #191813 ako „kontakt“) ---------- */
+.night{position:relative;overflow:hidden;margin-top:clamp(120px,16vw,200px);background:radial-gradient(50% 55% at 86% 18%,rgba(244,194,90,.10),transparent 70%),var(--night);color:var(--paper)}
+.night .k{color:var(--night-soft)}.night .k::before{background:var(--paper);opacity:.4}.night .k .t{color:var(--amber)}
+.night-orb{position:absolute;top:-6%;right:-8%;width:clamp(280px,40vw,580px);aspect-ratio:1;opacity:.6;pointer-events:none}
+.night-orb canvas{width:100%;height:100%;display:block}
+@media (max-width:979px){.night-orb{width:300px;top:-60px;right:-90px;opacity:.45}}
+.night-in{position:relative;padding-top:clamp(84px,11vw,140px);padding-bottom:clamp(64px,8vw,96px);display:grid;gap:40px;align-items:start}
+@media (min-width:980px){.night-in{grid-template-columns:1fr minmax(0,540px);gap:clamp(48px,6vw,96px)}}
+.night h2.big{margin-top:20px;font-size:clamp(2.5rem,6vw,5rem);line-height:1.02;letter-spacing:-.035em;font-weight:500;max-width:13ch;color:var(--paper)}
+.night h2.big em{font-style:normal;color:#F4D48C}
+.night .lead{color:var(--night-soft);max-width:46ch}
+.perks{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:18px;max-width:480px}
+.perks li{display:grid;grid-template-columns:40px 1fr;gap:14px;font-size:15px;line-height:1.5;color:var(--night-soft)}
+.perks b{display:block;color:var(--paper);font-weight:500}
+.perks .pi{width:40px;height:40px;border-radius:12px;background:rgba(245,243,236,.06);border:1px solid rgba(245,243,236,.1);display:grid;place-items:center}
+.night .wl{margin-top:0;max-width:none;background:#FBFAF6;color:var(--ink);border-color:transparent;box-shadow:0 40px 100px -40px rgba(0,0,0,.7),0 0 0 1px rgba(244,194,90,.16),0 0 90px -30px rgba(244,194,90,.28)}
+.night .wl .tk-stub{--notch:#FBFAF6}
+.night .wl .row{background:#fff}
+footer{background:var(--night);color:var(--night-mute)}
+.foot{border-top:1px solid rgba(245,243,236,.14);padding-top:26px;padding-bottom:42px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:13.5px}
+.foot a{color:#C9C6BC}
+.foot .l{display:flex;flex-wrap:wrap;gap:10px 24px}
+.foot strong{color:var(--paper);font-weight:500}
+.foot .disc2{flex-basis:100%;font-size:12.5px;color:#7E7C72;max-width:80ch}
+
+/* reveal + reduced motion */
+[data-r]{will-change:opacity,transform}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .d168 circle{opacity:1}
+}
+html.static *,html.static *::before,html.static *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+html.static .d168 circle{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="hdr wrap">
+  <a class="brand" href="#top" aria-label="Evolvea — domov"><img src="%%ICON%%" alt=""><span>Evolvea</span></a>
+  <nav class="nav" aria-label="Hlavná navigácia">
+    <a class="mh" href="#vecer">Ako vyzerá večer</a>
+    <a class="mh" href="#oblasti">Rozhovory</a>
+    <a class="mh" href="#vyskum">Výskum</a>
+    <a href="/pre-logopedov">Pre logopédov</a>
+    <a class="in" href="/login">Prihlásiť sa</a>
+    <a class="pill mh lift" href="#pozvanka" data-jump><i aria-hidden="true"></i>Chcem skorý prístup</a>
+  </nav>
+</header>
+
+<main>
+<!-- ============ 19:30 · HERO ============ -->
+<section id="top" class="hero wrap">
+  <div class="orbw" id="orbw" aria-hidden="true"><canvas id="orb"></canvas></div>
+  <div class="hero-grid">
+    <div class="hero-l">
+      <p class="k" data-r="0"><span class="t">19:30</span><span>Pre rodičov<span class="kx"> detí od 6 do 12 rokov</span></span></p>
+      <h1 class="h1">
+        <span class="ln"><span data-line>Večer, keď sa</span></span>
+        <span class="ln"><span data-line>vaše dieťa</span></span>
+        <span class="ln"><span data-line><em>rozhovorí.</em></span></span>
+      </h1>
+      <p class="hero-lead" data-r="1">Krátke večerné rozhovory, ktoré rozvíjajú reč a&nbsp;myslenie. Aplikácia vám povie, čo sa spýtať a&nbsp;čo povedať potom.</p>
+      <ul class="checks" data-r="2">
+        <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m2.5 7.4 3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>postavené na výskume</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m2.5 7.4 3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>telefón držíte vy, nie dieťa</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m2.5 7.4 3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>po slovensky</li>
+      </ul>
+
+      <!-- POZVÁNKA (hero): 1 povinné pole → nepovinný krok 2 → úspech -->
+      <div class="wl" id="wl-hero" data-r="2" data-wl data-source="hero">
+        <div class="wl-step" data-step="1">
+          <div class="wl-top"><span class="wl-badge"><i aria-hidden="true"></i>Skorý prístup</span><span class="wl-plat">Web · iPhone · Android</span></div>
+          <h2>Buďte pri tom od prvého večera.</h2>
+          <form novalidate data-form>
+            <label class="sr" for="em1">Váš e-mail</label>
+            <div class="row">
+              <input id="em1" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="váš@email.sk" required aria-describedby="c1">
+              <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span><span class="lbl">Chcem skorý prístup</span><svg class="arr" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <p class="err" role="alert" aria-live="polite"></p>
+          </form>
+          <p class="consent" id="c1">Pošleme vám pozvánku, správy o&nbsp;spustení a&nbsp;občas krátku otázku na váš názor. Odhlásite sa jedným klikom. <a href="/ochrana-sukromia">Ochrana súkromia</a></p>
+          <!-- Počítadlo: zobrazí sa IBA keď /api/waitlist/count vráti skutočný počet ≥ prahu, ktorý nastaví vlastník. Nikdy odhad. -->
+          <p class="wl-count" hidden data-wl-count data-threshold="OWNER_SET"><i aria-hidden="true"></i><span data-count-text></span></p>
+          <ul class="perks-mini" aria-label="Čo získate">
+            <li><span class="pi"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8A5A0B" stroke-width="1.5" stroke-linecap="round"><path d="M5.5 9.3a2.5 2.5 0 1 1 5 0c0 .9-.4 1.3-.8 1.8H6.3c-.4-.5-.8-.9-.8-1.8Z" fill="#F4C25A"/><path d="M6.8 13.5h2.4M8 2v1.6M3.4 4l1.1 1.1M12.6 4l-1.1 1.1"/></svg></span>Skôr ako ostatní</li>
+            <li><span class="pi"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#23407A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h11v7h-6l-3.5 2.6v-2.6H2.5Z"/><path d="M5.5 7h5" stroke="#E9A93A"/></svg></span>Pomôžete ju vyladiť</li>
+            <li><span class="pi"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#23407A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg></span>Len to podstatné</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- produkt na prvý pohľad: živá karta večera (B2C variant LiveDemoCard) -->
+    <div class="hero-r" data-r="3">
+      <aside class="live" id="live" aria-label="Ukážka večerného rozhovoru v aplikácii" aria-roledescription="ukážka">
+        <div class="live-head">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="prof" title="Profil dieťaťa">
+            <span class="av"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="4.2" fill="#fbfaf6"/><path d="M4.8 21.5c.6-4 3.5-6 7.2-6s6.6 2 7.2 6Z" fill="#fbfaf6"/></svg></span>
+            <b>Profil</b><span class="age">· 7 r.</span>
+          </span>
+          <span class="live-ex" id="lvEx">Mačiatko na strome</span>
+          <span class="live-min" id="lvMin">10–15 min</span>
+        </div>
+        <p class="lk">Spýtajte sa</p>
+        <p class="live-q serif" id="lvQ"></p>
+        <p class="lk">Dieťa odpovedá</p>
+        <p class="live-a serif" aria-live="off"><span id="lvA"></span><span class="caret" id="lvC" aria-hidden="true"></span></p>
+        <div class="mt" aria-hidden="true">
+          <span class="strong" data-t="strong"><i class="glyph strong"></i>Silná</span>
+          <span class="partial" data-t="partial"><i class="glyph partial"></i>Čiastočná</span>
+          <span class="needs" data-t="needs"><i class="glyph needs"></i>Potrebuje oporu</span>
+        </div>
+        <div class="live-say" id="lvSay"><p class="lk">Povedzte</p><p class="s serif" id="lvS"></p></div>
+        <div class="live-foot"><span>Skutočné otázky z&nbsp;aplikácie</span><span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 19:30–19:45 · AKO VYZERÁ VEČER ============ -->
+<section id="vecer" class="sec wrap">
+  <div class="steps-head">
+    <div>
+      <p class="k" data-r="0"><span class="t">19:30 – 19:45</span>Ako vyzerá večer</p>
+      <h2 class="h2" data-r="1" style="max-width:17ch">Jeden rozhovor. Štyri jednoduché kroky.</h2>
+    </div>
+    <span class="swipe-hint" aria-hidden="true">Potiahnite <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+  <ol class="steps" id="steps">
+    <li class="stp" data-r="0">
+      <div class="stp-n"><b>01</b><span>19:30</span></div>
+      <h3>Prečítajte</h3>
+      <p>Nahlas prečítate krátky príbeh, hádanku alebo pravidlá hry.</p>
+      <div class="scr" aria-hidden="true">
+        <div class="scr-top"><span>Príbeh na čítanie nahlas</span></div>
+        <p class="serif">Mila sa hrala v&nbsp;záhrade, keď zrazu začula tenučké mňau. Obzrela sa a&nbsp;pri plote uvidela malé ryšavé mačiatko. Oči mu žiarili zvedavosťou.</p>
+        <span class="fade"></span>
+      </div>
+    </li>
+    <li class="stp" data-r="1">
+      <div class="stp-n"><b>02</b><span>19:32</span></div>
+      <h3>Spýtajte sa</h3>
+      <p>Otázky idú jedna po druhej. Pri každej vidíte, čo rozvíja.</p>
+      <div class="scr" aria-hidden="true">
+        <div class="scr-top"><span>2 z&nbsp;8</span><span class="bar"><i style="width:25%"></i></span></div>
+        <span class="tchip">Otázka „prečo“</span>
+        <p class="serif" style="font-size:18px;line-height:1.3">Prečo mačiatko vybehlo na strom?</p>
+        <p class="purp">Rozvíja: <b>určenie príčiny a&nbsp;motivácie postavy</b></p>
+      </div>
+    </li>
+    <li class="stp" data-r="2">
+      <div class="stp-n"><b>03</b><span>19:33</span></div>
+      <h3>Počúvajte a&nbsp;ťuknite</h3>
+      <p>Necháte dieťaťu čas. Potom ťuknete, čomu sa odpoveď podobá.</p>
+      <div class="scr" aria-hidden="true">
+        <p class="ansl">„Uvidelo motýľa a&nbsp;bežalo za ním.“</p>
+        <div class="trow"><i class="glyph strong"></i>Silná</div>
+        <div class="trow sel"><i class="glyph partial"></i>Čiastočná</div>
+        <div class="trow"><i class="glyph needs"></i>Potrebuje oporu</div>
+      </div>
+    </li>
+    <li class="stp" data-r="3">
+      <div class="stp-n"><b>04</b><span>19:34</span></div>
+      <h3>Povedzte</h3>
+      <p>Dostanete vetu, ktorou nadviažete. Napovie, no odpoveď neprezradí.</p>
+      <div class="scr" aria-hidden="true">
+        <div class="saybox"><p class="lk">Povedzte</p><p class="serif">„Správne, bežalo za motýľom. A&nbsp;kam motýľ letel? Hore, vysoko do vzduchu…“</p></div>
+        <p class="purp" style="display:flex;align-items:center;gap:7px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8A5.5 5.5 0 1 1 11 3.4"/><path d="M11.5 1v3h-3"/></svg>a&nbsp;ďalšia otázka</p>
+      </div>
+    </li>
+  </ol>
+  <div class="sdots" id="sdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="steps-end" data-r="0">
+    <div><span class="moon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M15.5 3.8A8.5 8.5 0 1 0 20.2 15 7 7 0 0 1 15.5 3.8Z" fill="#F4C25A"/></svg></span><span><b>19:45 · Hotovo.</b> Zajtra iný rozhovor.</span></div>
+    <div><svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true" style="flex:none"><rect x="13" y="5" width="18" height="34" rx="4" fill="none" stroke="#23407A" stroke-width="1.6"/><path d="M19.5 9h5" stroke="#23407A" stroke-width="1.6" stroke-linecap="round"/><circle cx="35" cy="12" r="5" fill="#F4C25A"/></svg><span><b>Telefón držíte vy.</b> Dieťa sa pozerá na vás, nie na obrazovku.</span></div>
+  </div>
+</section>
+
+<!-- ============ 19:36 · SKÚSTE SI TO ============ -->
+<section id="ukazka" class="lit-room">
+  <div class="wrap demo-grid">
+    <div>
+      <p class="k" data-r="0"><span class="t">19:36</span>Skúste si to</p>
+      <h2 class="h2" data-r="1" style="max-width:15ch">Neviete, čo povedať ďalej? Nemusíte.</h2>
+      <p class="lead" data-r="2">Ťuknite, aká bola odpoveď dieťaťa. Evolvea vám ponúkne vetu, ktorou rozhovor posuniete.</p>
+      <ul class="legend" data-r="3">
+        <li><span class="glyph strong"></span><div><b>Silná</b> <span>· úplná a&nbsp;jasná</span></div></li>
+        <li><span class="glyph partial"></span><div><b>Čiastočná</b> <span>· časť tam je, niečo chýba</span></div></li>
+        <li><span class="glyph needs"></span><div><b>Potrebuje oporu</b> <span>· ticho, „neviem“ alebo mimo témy</span></div></li>
+      </ul>
+      <p class="principle" data-r="4">„Úrovne opisujú, aká úplná je odpoveď, nie aké je dieťa.“</p>
+    </div>
+    <div data-r="1">
+      <div class="demo" id="demo" aria-label="Interaktívna ukážka: rozhovor Čo sem nepatrí?">
+        <div class="demo-top">
+          <span class="prof" title="Profil dieťaťa">
+            <span class="av"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="4.2" fill="#fbfaf6"/><path d="M4.8 21.5c.6-4 3.5-6 7.2-6s6.6 2 7.2 6Z" fill="#fbfaf6"/></svg></span>
+            <b>Profil</b><span class="age">· 7 r.</span>
+          </span>
+          <span class="demo-ex">Čo sem nepatrí?</span>
+          <span class="demo-n">Otázka 1 z&nbsp;8</span>
+        </div>
+        <div class="demo-body">
+          <div class="qrow">
+            <div class="pic"><img src="%%IMG:ex15-1.svg%%" alt="Štyri obrázky: červené jablko, pomaranč, banán a červené auto." width="800" height="600"></div>
+            <div>
+              <p class="lk" style="margin:0">Spýtajte sa</p>
+              <p class="q serif">Pozri sa na sadu&nbsp;1: jablko, pomaranč, banán a&nbsp;červené auto. Čo z&nbsp;toho sem nepatrí?</p>
+            </div>
+          </div>
+          <p class="dlbl">Aká bola odpoveď? <span class="tapme" id="tapme">Ťuknite</span></p>
+          <div class="tiers" role="radiogroup" aria-label="Aká bola odpoveď dieťaťa">
+            <button type="button" class="tier strong" role="radio" aria-checked="false" data-t="strong"><span class="glyph strong"></span>Silná<small>úplná a&nbsp;jasná</small></button>
+            <button type="button" class="tier partial" role="radio" aria-checked="true" data-t="partial"><span class="glyph partial"></span>Čiastočná<small>niečo chýba</small></button>
+            <button type="button" class="tier needs" role="radio" aria-checked="false" data-t="needs"><span class="glyph needs"></span>Potrebuje oporu<small>malá nápoveda</small></button>
+          </div>
+          <p class="dlbl">Dieťa povedalo napríklad</p>
+          <p class="ans serif" id="dA" aria-live="polite"></p>
+          <div class="say-box" id="sayBox" data-t="partial"><p class="lk">Povedzte</p><p class="say serif" id="dS" aria-live="polite"></p><p class="why" id="dW"></p></div>
+        </div>
+      </div>
+      <p class="demo-cap">Skutočná otázka z&nbsp;rozhovoru <b>Čo sem nepatrí?</b> · Logika · 6–8 rokov</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 19:45 · ROZHOVORY / OBLASTI ============ -->
+<section id="oblasti" class="sec wrap">
+  <p class="k" data-r="0"><span class="t">19:45</span>Zajtra iný rozhovor</p>
+  <h2 class="h2" data-r="1" style="max-width:17ch">Dvadsať rozhovorov v&nbsp;piatich oblastiach.</h2>
+  <div class="ages-bar" data-r="2">
+    <span class="lbl" id="agef-l">Koľko rokov má vaše dieťa?</span>
+    <div class="seg" role="group" aria-labelledby="agef-l" id="agef">
+      <button type="button" aria-pressed="true" data-a="0">Všetky</button>
+      <button type="button" aria-pressed="false" data-a="6">6</button><button type="button" aria-pressed="false" data-a="7">7</button><button type="button" aria-pressed="false" data-a="8">8</button><button type="button" aria-pressed="false" data-a="9">9</button><button type="button" aria-pressed="false" data-a="10">10</button><button type="button" aria-pressed="false" data-a="11">11</button><button type="button" aria-pressed="false" data-a="12">12</button>
+    </div>
+    <span class="ages-res" id="agesRes" aria-live="polite"><b>20</b> rozhovorov pre deti od 6 do 12 rokov</span>
+  </div>
+  <div class="areas" id="areas">
+    <article class="ar big" data-area="stories" data-r="0">
+      <div class="pic"><img src="%%IMG:ex06-1.svg%%" alt="Dievčatko s červeným balónom v parku"><span class="tag"><i style="background:var(--c-stories)"></i><span data-cnt>5 rozhovorov</span> · 6–12 r.</span></div>
+      <div class="txt"><h3>Príbehy</h3><p>Dieťa prerozpráva príbeh a&nbsp;hľadá príčiny a&nbsp;súvislosti.</p><div class="ex" data-list></div></div>
+    </article>
+    <article class="ar big" data-area="logic" data-r="1">
+      <div class="pic"><img src="%%IMG:ex19-1.sk.svg%%" alt="Mapa k pokladu so sopkou, jazierkom a vrakom lode"><span class="tag"><i style="background:var(--c-logic)"></i><span data-cnt>6 rozhovorov</span> · 6–10 r.</span></div>
+      <div class="txt"><h3>Logika</h3><p>Hádanky, poradie a&nbsp;triedenie. Dieťa vysvetľuje, prečo si to myslí.</p><div class="ex" data-list></div></div>
+    </article>
+    <article class="ar" data-area="feelings" data-r="0">
+      <div class="pic">
+        <svg viewBox="0 0 800 500" role="img" aria-label="Dve deti na lavičke, jedno podáva druhému polovicu jablka">
+          <rect width="800" height="500" fill="#f4f2ec"/><rect width="800" height="300" fill="#e6eef0"/>
+          <circle cx="660" cy="86" r="36" fill="#e3b35b"/>
+          <ellipse cx="400" cy="318" rx="560" ry="50" fill="#a9c9b1"/><rect y="310" width="800" height="190" fill="#8fb59a"/>
+          <g transform="translate(120,300)"><rect x="-7" y="-70" width="14" height="72" rx="5" fill="#a39e93"/><ellipse cx="0" cy="-112" rx="52" ry="58" fill="#5e8f6e"/><circle cx="-30" cy="-82" r="30" fill="#5e8f6e"/></g>
+          <ellipse cx="400" cy="448" rx="220" ry="14" fill="#161f33" opacity=".12"/>
+          <rect x="200" y="352" width="400" height="18" rx="6" fill="#c99a78"/><rect x="220" y="370" width="12" height="78" rx="4" fill="#a39e93"/><rect x="568" y="370" width="12" height="78" rx="4" fill="#a39e93"/>
+          <rect x="200" y="290" width="400" height="14" rx="6" fill="#c99a78"/><rect x="214" y="304" width="10" height="50" fill="#a39e93"/><rect x="576" y="304" width="10" height="50" fill="#a39e93"/>
+          <g transform="translate(330,352)">
+            <path d="M-14,0 L-14,40 L-16,92 M14,0 L16,40 L18,92" stroke="#ecc6a4" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <ellipse cx="-16" cy="96" rx="14" ry="8" fill="#fbfaf6"/><ellipse cx="20" cy="96" rx="14" ry="8" fill="#fbfaf6"/>
+            <path d="M-30,-92 Q0,-100 30,-92 L40,6 Q0,16 -40,6 Z" fill="#5b9fd6"/>
+            <path d="M26,-80 L58,-52 L84,-60" stroke="#ecc6a4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <rect x="-9" y="-110" width="18" height="20" fill="#ecc6a4"/>
+            <rect x="-40" y="-178" width="80" height="84" rx="38" fill="#7a5a44"/>
+            <circle cx="0" cy="-138" r="34" fill="#ecc6a4"/>
+            <path d="M-35,-146 A35,35 0 0 1 35,-146 Q0,-176 -35,-146 Z" fill="#7a5a44"/>
+            <circle cx="2" cy="-140" r="3.6" fill="#161f33"/><circle cx="20" cy="-140" r="3.6" fill="#161f33"/>
+            <path d="M4,-124 Q12,-117 20,-124" stroke="#161f33" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="-6" cy="-128" r="6" fill="#e8a6a0" opacity=".6"/>
+          </g>
+          <g transform="translate(420,290)"><path d="M0,-22 A22,22 0 0 0 0,22 Z" fill="#d0574b"/><path d="M0,-20 A20,20 0 0 1 0,20" fill="#fbfaf6"/><path d="M0,-22 q4,-10 12,-12" stroke="#5e8f6e" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+          <g transform="translate(490,352)">
+            <path d="M-14,0 L-16,40 L-18,92 M14,0 L14,40 L16,92" stroke="#c99a78" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <ellipse cx="-22" cy="96" rx="14" ry="8" fill="#fbfaf6"/><ellipse cx="18" cy="96" rx="14" ry="8" fill="#fbfaf6"/>
+            <path d="M-30,-92 Q0,-100 30,-92 L36,6 Q0,14 -36,6 Z" fill="#e3b35b"/>
+            <path d="M-26,-80 L-50,-56 L-62,-62" stroke="#c99a78" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <rect x="-9" y="-110" width="18" height="20" fill="#c99a78"/>
+            <circle cx="0" cy="-140" r="34" fill="#c99a78"/>
+            <path d="M-34,-146 A34,34 0 0 1 34,-150 Q20,-168 -2,-166 Q-24,-166 -34,-146 Z" fill="#161f33"/>
+            <circle cx="-18" cy="-140" r="3.6" fill="#161f33"/><circle cx="-2" cy="-140" r="3.6" fill="#161f33"/>
+            <path d="M-20,-124 Q-12,-118 -4,-124" stroke="#161f33" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(410,150)"><rect x="-34" y="-30" width="68" height="56" rx="20" fill="#fff"/><path d="M-6,26 L0,40 L8,26 Z" fill="#fff"/><path d="M0,12 C-20,0 -16,-18 -4,-14 C-2,-13 0,-11 0,-9 C0,-11 2,-13 4,-14 C16,-18 20,0 0,12 Z" fill="#d0574b"/></g>
+        </svg>
+        <span class="tag"><i style="background:var(--c-feelings)"></i><span data-cnt>4 rozhovory</span> · 7–11 r.</span></div>
+      <div class="txt"><h3>Pocity</h3><p>Rozhovory o&nbsp;pocitoch, priateľstve a&nbsp;o&nbsp;tom, čo je správne.</p><div class="ex" data-list></div></div>
+    </article>
+    <article class="ar" data-area="sounds" data-r="1">
+      <div class="pic"><img src="%%IMG:ex18-1.sk.svg%%" alt="Vodopád so slovami VODA a PÁD"><span class="tag"><i style="background:var(--c-sounds)"></i><span data-cnt>3 rozhovory</span> · 6–9 r.</span></div>
+      <div class="txt"><h3>Hlásky a&nbsp;slová</h3><p>Hry so slovami a&nbsp;hláskami, ktoré pripravujú na čítanie a&nbsp;písanie.</p><div class="ex" data-list></div></div>
+    </article>
+    <article class="ar" data-area="thinking" data-r="2">
+      <div class="pic">
+        <svg viewBox="0 0 800 500" role="img" aria-label="Dieťa ukazuje na stupnici od 1 do 10, nakoľko si je isté">
+          <rect width="800" height="500" fill="#f4f2ec"/>
+          <rect x="70" y="70" width="470" height="210" rx="26" fill="#fff"/>
+          <text x="305" y="128" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="30" font-weight="500" fill="#161f33">Nakoľko si si istý?</text>
+          <g font-family="Instrument Sans, sans-serif" font-size="20" fill="#5a6475" text-anchor="middle">
+            <rect x="110" y="178" width="390" height="10" rx="5" fill="#eae7df"/>
+            <rect x="110" y="178" width="282" height="10" rx="5" fill="#5b9fd6"/>
+            <g fill="#a39e93"><circle cx="110" cy="183" r="5"/><circle cx="153" cy="183" r="5"/><circle cx="197" cy="183" r="5"/><circle cx="240" cy="183" r="5"/><circle cx="283" cy="183" r="5"/><circle cx="327" cy="183" r="5"/><circle cx="370" cy="183" r="5"/><circle cx="413" cy="183" r="5"/><circle cx="457" cy="183" r="5"/><circle cx="500" cy="183" r="5"/></g>
+            <text x="110" y="226">1</text><text x="500" y="226">10</text>
+            <circle cx="392" cy="183" r="18" fill="#e3b35b"/><text x="392" y="190" fill="#161f33" font-weight="600">7</text>
+            <text x="392" y="250" font-size="18">Prečo práve sedem?</text>
+          </g>
+          <path d="M520,280 L560,318 L552,276 Z" fill="#fff"/>
+          <ellipse cx="640" cy="472" rx="90" ry="12" fill="#161f33" opacity=".12"/>
+          <g transform="translate(640,470)">
+            <path d="M-14,-100 L-14,-50 L-16,-6 M14,-100 L16,-50 L18,-6" stroke="#ecc6a4" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <ellipse cx="-18" cy="-2" rx="15" ry="8" fill="#fbfaf6"/><ellipse cx="22" cy="-2" rx="15" ry="8" fill="#fbfaf6"/>
+            <path d="M-32,-196 Q0,-204 32,-196 L38,-96 Q0,-86 -38,-96 Z" fill="#5e8f6e"/>
+            <path d="M-26,-184 L-60,-210 L-78,-250" stroke="#ecc6a4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M26,-184 L40,-150 L30,-120" stroke="#ecc6a4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <rect x="-9" y="-214" width="18" height="20" fill="#ecc6a4"/>
+            <circle cx="0" cy="-244" r="36" fill="#ecc6a4"/>
+            <path d="M-36,-250 A36,36 0 0 1 36,-252 Q18,-286 -6,-282 Q-30,-278 -36,-250 Z" fill="#6b4a3a"/>
+            <circle cx="-14" cy="-246" r="3.8" fill="#161f33"/><circle cx="6" cy="-246" r="3.8" fill="#161f33"/>
+            <path d="M-12,-226 Q-4,-220 4,-226" stroke="#161f33" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <span class="tag"><i style="background:var(--c-thinking)"></i><span data-cnt>2 rozhovory</span> · 8–12 r.</span></div>
+      <div class="txt"><h3>Premýšľanie</h3><p>Dieťa plánuje, odhaduje, nakoľko si je isté, a&nbsp;hodnotí, čo sa podarilo.</p><div class="ex" data-list></div></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 19:50 · PREČO TO FUNGUJE ============ -->
+<section id="vyskum" class="sec wrap">
+  <p class="k" data-r="0"><span class="t">19:50</span>Prečo to funguje</p>
+  <h2 class="h2" data-r="1" style="max-width:19ch">Za každou otázkou je výskum o&nbsp;tom, ako sa deti učia.</h2>
+  <div class="why-grid">
+    <article class="pl feat" data-r="0">
+      <div>
+        <p class="k" style="font-size:11.5px">Dialogické čítanie</p>
+        <h3 style="margin-top:14px">Rodič je poslucháč. Dieťa je rozprávač.</h3>
+        <p style="margin-top:12px;max-width:46ch">Keď sa rodič pýta a&nbsp;nechá dieťa hovoriť, dieťa sa merateľne zlepšuje vo vyjadrovaní.</p>
+        <div class="src" style="margin-top:16px"><span>Whitehurst a&nbsp;kol., 1988</span><span>Zevenbergen &amp; Whitehurst, 2003</span><span>What Works Clearinghouse, 2007</span></div>
+      </div>
+      <div class="viz">
+        <svg class="cycle" viewBox="0 0 520 300" width="100%" role="img" aria-label="Cyklus rozhovoru: opýtate sa, všimnete si odpoveď, trochu ju rozšírite, dieťa ju zopakuje">
+          <ellipse cx="260" cy="150" rx="170" ry="100" fill="none" stroke="#E6E3DA" stroke-width="2"/>
+          <ellipse class="run" cx="260" cy="150" rx="170" ry="100" fill="none" stroke="#345EAC" stroke-width="2" opacity=".6"/>
+          <circle cx="260" cy="50" r="9" fill="#23407A"/><text x="260" y="26" text-anchor="middle">Opýtate sa</text>
+          <circle cx="430" cy="150" r="9" fill="#4b8a70"/><text x="444" y="146">Všimnete si</text><text class="sm" x="444" y="166">odpoveď</text>
+          <circle cx="260" cy="250" r="9" fill="#E9A93A"/><text x="260" y="284" text-anchor="middle">Trochu ju rozšírite</text>
+          <circle cx="90" cy="150" r="9" fill="#7b78b6"/><text x="76" y="146" text-anchor="end">Dieťa ju</text><text x="76" y="166" text-anchor="end">zopakuje</text>
+          <circle r="6" fill="#F4C25A" class="mover"><animateMotion dur="7s" repeatCount="indefinite" path="M260,50 A170,100 0 1,1 259.9,50"/></circle>
+          <text x="260" y="146" text-anchor="middle" class="sm">každá otázka</text><text x="260" y="166" text-anchor="middle" class="sm">je rozhovor</text>
+        </svg>
+      </div>
+    </article>
+    <article class="pl" data-r="0">
+      <div class="viz"><svg width="210" height="70" viewBox="0 0 210 70" aria-hidden="true"><path d="M18 40H192" stroke="#E6E3DA" stroke-width="2"/><g font-family="Instrument Sans,sans-serif" font-size="10.5" fill="#57544B" text-anchor="middle"><circle cx="18" cy="40" r="7" fill="#23407A"/><text x="18" y="64">Kde?</text><circle cx="76" cy="40" r="7" fill="#345EAC"/><text x="76" y="64">Problém</text><circle cx="134" cy="40" r="7" fill="#7b9bd0"/><text x="134" y="64">Riešenie</text><circle cx="192" cy="40" r="7" fill="#E9A93A"/><text x="192" y="64">Koniec</text></g><path d="M18 26 Q76 2 134 20 T192 26" fill="none" stroke="#E9A93A" stroke-width="1.5" stroke-dasharray="3 4"/></svg></div>
+      <h3>Gramatika príbehu</h3>
+      <p>Otázky idú v&nbsp;poradí, v&nbsp;akom je príbeh postavený. Od „Čo sa deje?“ po koniec.</p>
+      <div class="src"><span>Stein &amp; Glenn, 1979</span></div>
+    </article>
+    <article class="pl" data-r="1">
+      <div class="viz"><svg width="200" height="100" viewBox="0 0 200 100" aria-hidden="true"><circle cx="100" cy="50" r="46" fill="#F4E6C8" opacity=".6"/><circle cx="100" cy="50" r="46" fill="none" stroke="#D8D4C9" stroke-dasharray="3 4"/><circle cx="100" cy="50" r="30" fill="#F4C25A" opacity=".55"/><circle cx="100" cy="50" r="15" fill="#23407A"/><g font-family="Instrument Sans,sans-serif" font-size="10" fill="#57544B"><text x="148" y="20">s malou</text><text x="148" y="32">pomocou</text><text x="6" y="92">samo</text></g><path d="M147 28 L126 40" stroke="#8A5A0B" stroke-width="1.2"/><path d="M30 88 L92 56" stroke="#23407A" stroke-width="1.2"/></svg></div>
+      <h3>Postupná opora</h3>
+      <p>Dieťa sa najviac učí tesne nad tým, čo zvládne samo. Preto nápoveda, nie hotová odpoveď.</p>
+      <div class="src"><span>Vygotskij, 1978</span><span>Wood, Bruner &amp; Ross, 1976</span></div>
+    </article>
+    <article class="pl" data-r="2">
+      <div class="viz"><svg width="200" height="60" viewBox="0 0 200 60" aria-hidden="true"><rect x="10" y="26" width="180" height="8" rx="4" fill="#eae7df"/><rect x="10" y="26" width="118" height="8" rx="4" fill="#345EAC"/><circle cx="128" cy="30" r="13" fill="#F4C25A"/><text x="128" y="35" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="13" font-weight="600" fill="#191813">7</text><g font-family="Instrument Sans,sans-serif" font-size="10" fill="#6E6B60"><text x="10" y="54">1</text><text x="182" y="54">10</text></g></svg></div>
+      <h3>Premýšľanie o&nbsp;myslení</h3>
+      <p>„Nakoľko si si istý? Prečo?“ Deti sa môžu naučiť premýšľať o&nbsp;vlastnom myslení.</p>
+      <div class="src"><span>Flavell, 1979</span><span>Roebers, 2017</span><span>EEF, 2021</span></div>
+    </article>
+    <article class="pl" data-r="3">
+      <div class="viz"><svg width="170" height="64" viewBox="0 0 170 64" aria-hidden="true"><g fill="#fff" stroke="#D8D4C9" stroke-width="1.5"><rect x="10" y="8" width="46" height="46" rx="8"/><rect x="62" y="8" width="46" height="46" rx="8"/><rect x="114" y="8" width="46" height="46" rx="8"/></g><circle cx="33" cy="31" r="11" fill="#23407A"/><circle cx="85" cy="31" r="11" fill="#E9A93A"/><circle cx="137" cy="31" r="11" fill="#23407A"/><g font-family="Instrument Sans,sans-serif" font-size="12" font-weight="600" fill="#fff" text-anchor="middle"><text x="33" y="35">p</text><text x="85" y="35" fill="#191813">e</text><text x="137" y="35">s</text></g></svg></div>
+      <h3>Hlásky, ktoré dieťa „vidí“</h3>
+      <p>Za každú hlásku posunie žetón do políčka. Pre slovenčinu metódu upravila M.&nbsp;Mikulajová.</p>
+      <div class="src"><span>Eľkonin, 1973</span><span>Mikulajová a&nbsp;kol., 2012</span></div>
+    </article>
+  </div>
+  <details class="refs" data-r="0">
+    <summary><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Všetkých 13 zdrojov</summary>
+    <ol>
+      <li>Whitehurst, G. J., Falco, F. L., Lonigan, C. J., et al. (1988). Accelerating language development through picture book reading. <i>Developmental Psychology, 24</i>(4), 552–559.</li>
+      <li>Zevenbergen, A. A., &amp; Whitehurst, G. J. (2003). Dialogic reading: A&nbsp;shared picture book reading intervention for preschoolers. In <i>On reading books to children</i> (pp. 177–200). Lawrence Erlbaum.</li>
+      <li>What Works Clearinghouse. (2007). <i>Dialogic Reading: WWC Intervention Report.</i> U.S. Department of Education, IES.</li>
+      <li>Stein, N. L., &amp; Glenn, C. G. (1979). An analysis of story comprehension in elementary school children. In <i>New directions in discourse processing</i> (Vol. 2, pp. 53–120). Ablex.</li>
+      <li>Vygotsky, L. S. (1978). <i>Mind in society.</i> Harvard University Press.</li>
+      <li>Wood, D., Bruner, J. S., &amp; Ross, G. (1976). The role of tutoring in problem solving. <i>Journal of Child Psychology and Psychiatry, 17</i>(2), 89–100.</li>
+      <li>van Loon, M. H., de Bruin, A. B. H., van Gog, T., van Merriënboer, J. J. G., &amp; Dunlosky, J. (2017). Can students evaluate their understanding of cause-and-effect relations? <i>Acta Psychologica, 173</i>, 128–136.</li>
+      <li>Roebers, C. M. (2017). Executive function and metacognition. <i>Developmental Review, 45</i>, 31–51.</li>
+      <li>Education Endowment Foundation. (2021). <i>Metacognition and Self-Regulated Learning: Guidance Report</i> (2nd ed.). EEF.</li>
+      <li>Flavell, J. H. (1979). Metacognition and cognitive monitoring. <i>American Psychologist, 34</i>(10), 906–911.</li>
+      <li>Mikulajová, M., et al. (2012). <i>Trénink jazykových schopností podle D. B. Eľkonina.</i> Bratislava: Dialóg.</li>
+      <li>Elkonin, D. B. (1973). U.S.S.R. In J. Downing (Ed.), <i>Comparative reading</i> (pp. 551–579). Macmillan.</li>
+      <li>Adams, M. J., Foorman, B. R., Lundberg, I., &amp; Beeler, T. (1998). <i>Phonemic awareness in young children.</i> Paul H. Brookes.</li>
+    </ol>
+  </details>
+  <p class="disc" data-r="0"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#23407A" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5" stroke-linecap="round"/><circle cx="10" cy="6.2" r=".6" fill="#23407A"/></svg><span><b>Evolvea podporuje rozvoj reči a&nbsp;myslenia doma, no nenahrádza logopéda ani psychológa.</b> Ak máte o&nbsp;vývin svojho dieťaťa obavy, poraďte sa s&nbsp;odborníkom.</span></p>
+</section>
+
+<!-- ============ TÝŽDEŇ · 168 ============ -->
+<section class="sec wrap" aria-labelledby="wk-h">
+  <div class="wk">
+    <div data-r="0">
+      <div class="big168"><span data-count="168">168</span></div>
+      <p class="cap168">hodín má týždeň dieťaťa</p>
+      <div class="d168" id="d168"></div>
+      <div class="lg" aria-hidden="true"><span><i style="background:#E9A93A"></i>7 večerných rozhovorov</span><span><i style="background:#D8D4C9"></i>zvyšok týždňa</span></div>
+    </div>
+    <div>
+      <h2 class="wk-h" id="wk-h" data-r="1">Krátko. Ale pravidelne.</h2>
+      <ul class="prins">
+        <li data-r="0"><span class="num">01</span><div><b>Radšej kratšie a&nbsp;častejšie</b>Väčšinou 10–15 minút. Keď je dieťa unavené, pokojne skončite.</div></li>
+        <li data-r="1"><span class="num">02</span><div><b>Neexistuje jediná správna odpoveď</b>Každá otázka má viac príkladov odpovedí, nie jednu správnu.</div></li>
+        <li data-r="2"><span class="num">03</span><div><b>„Potrebuje oporu“ nie je neúspech</b>Je to pozvánka pomôcť malou nápovedou.</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ČO DOSTANETE ============ -->
+<section id="pre-koho" class="sec wrap">
+  <p class="k" data-r="0"><span class="t">19:55</span>Čo dostanete</p>
+  <h2 class="h2" data-r="1" style="max-width:20ch">Pre rodičov, ktorí chcú s&nbsp;dieťaťom viac rozprávať.</h2>
+  <div class="gets">
+    <div class="get" data-r="0"><span class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#23407A" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="7" r="3"/><circle cx="15.5" cy="8.5" r="2.4"/><path d="M2.5 19c.5-3.4 2.6-5 5.5-5s5 1.6 5.5 5M13.5 14.3c2.6-.4 5.3.8 6 4.7"/></svg></span><div><h3>Rozhovory podľa veku</h3><p>Pre deti od 6 do 12 rokov. Odporučíme, čím začať.</p></div></div>
+    <div class="get" data-r="1"><span class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#23407A" stroke-width="1.6" stroke-linecap="round"><path d="M4 4.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H10l-4 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 14V6A1.5 1.5 0 0 1 4 4.5Z"/><path d="M7 9.5h8M7 12h5" stroke="#E9A93A"/></svg></span><div><h3>Vety, ktoré vám pomôžu</h3><p>Pri každej odpovedi viete, ako nadviazať. Bez prípravy.</p></div></div>
+    <div class="get" data-r="2"><span class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#23407A" stroke-width="1.6" stroke-linecap="round"><rect x="6" y="2.5" width="10" height="17" rx="2.5"/><path d="M10 5h2"/></svg></span><div><h3>Web, iOS a&nbsp;Android</h3><p>Začíname po slovensky. Telefón držíte vy.</p></div></div>
+    <div class="get" data-r="0"><span class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#23407A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M13 9a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 10 17.7l1-1" stroke="#E9A93A"/></svg></span><div><h3>Logopéd, ak chcete</h3><p>Ak dieťa chodí k&nbsp;logopédovi, môžete sa s&nbsp;ním prepojiť kódom.</p></div></div>
+    <div class="get" data-r="1"><span class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#23407A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2.5 4 5v5.5c0 4.2 3 7.4 7 9 4-1.6 7-4.8 7-9V5Z"/><path d="m8 11 2.2 2.2L14.5 9" stroke="#E9A93A"/></svg></span><div><h3>Súkromie dieťaťa</h3><p>O&nbsp;dieťati ukladáme len krstné meno, rok narodenia a&nbsp;avatar. Údaje sú v&nbsp;EÚ.</p></div></div>
+    <div class="get" data-r="2"><span class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#23407A" stroke-width="1.6" stroke-linecap="round"><path d="M11 3.5v2M4.6 6.1l1.4 1.4M17.4 6.1 16 7.5"/><path d="M7.5 14a3.5 3.5 0 1 1 7 0c0 1.2-.6 1.8-1.2 2.5h-4.6C8.1 15.8 7.5 15.2 7.5 14Z" fill="#F4C25A" stroke="#E9A93A"/><path d="M9 19h4"/></svg></span><div><h3>Žiadne známky</h3><p>Úrovne opisujú odpoveď, nie dieťa. Nikto tu nie je „slabý“.</p></div></div>
+  </div>
+  <a class="pro" href="/pre-logopedov" data-r="0"><span>Ste logopéd alebo logopedička?</span> <b>Evolvea pre logopédov</b><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="otazky" class="sec wrap">
+  <div class="faq-grid">
+    <div>
+      <p class="k" data-r="0"><span class="t">19:58</span>Otázky rodičov</p>
+      <h2 class="h2" data-r="1" style="max-width:12ch">Čo vás možno zaujíma.</h2>
+    </div>
+    <div class="faq" data-r="1">
+      <details><summary>Koľko času to zaberie?<span class="pm" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><p>Väčšina rozhovorov trvá 10 až 15 minút. Niektoré sú kratšie, pár hádaniek trochu dlhších.</p></details>
+      <details><summary>Nahrádza Evolvea logopéda?<span class="pm" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><p>Nie. Podporuje rozvoj reči a&nbsp;myslenia doma, no nenahrádza logopéda ani psychológa. Ak máte obavy, poraďte sa s&nbsp;odborníkom.</p></details>
+      <details><summary>Čo ak dieťa nevie odpovedať?<span class="pm" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><p>To je v&nbsp;poriadku. Ťuknete „Potrebuje oporu“ a&nbsp;dostanete menšiu nápovedu, nie hotovú odpoveď.</p></details>
+      <details><summary>Aké údaje o&nbsp;dieťati ukladáte?<span class="pm" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><p>O&nbsp;dieťati ukladáme len krstné meno, rok narodenia a&nbsp;avatar. Údaje sú uložené na serveroch v&nbsp;Európskej únii a&nbsp;vidíte ich len vy a&nbsp;logopéd, s&nbsp;ktorým ste prepojení. Všetky údaje dieťaťa môžete kedykoľvek natrvalo vymazať v&nbsp;Profile. Hlas dieťaťa nenahrávame, kým na to v&nbsp;Profile výslovne nedáte súhlas.</p></details>
+      <details><summary>Kedy Evolveu spustíte a&nbsp;koľko bude stáť?<span class="pm" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><p>Termín ani cenu zatiaľ nezverejňujeme. Kto je na zozname, dozvie sa oboje ako prvý.</p></details>
+      <details><summary>Čo urobíte s&nbsp;mojím e-mailom?<span class="pm" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><p>Pošleme vám pozvánku, správy o&nbsp;spustení a&nbsp;občas krátku otázku na váš názor. Nikomu ho nedáme. Odhlásite sa jedným klikom.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ 20:00 · ZÁVEREČNÁ POZVÁNKA (tmavá, ako „kontakt“ pre logopédov) ============ -->
+<section id="pozvanka" class="night" aria-labelledby="noc-h">
+  <div class="night-orb" aria-hidden="true"><canvas id="orb2"></canvas></div>
+  <div class="wrap night-in">
+    <div>
+      <p class="k" data-r="0"><span class="t">20:00</span>Dobrú noc</p>
+      <h2 class="big" id="noc-h" data-r="1">Prvé večery sa <em>ešte chystajú.</em></h2>
+      <p class="lead" data-r="2">Pridajte sa na zoznam a&nbsp;buďte pri nich od začiatku. Spolu s&nbsp;vami ich doladíme.</p>
+      <ul class="perks">
+        <li data-r="0"><span class="pi"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F4C25A" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.5v2M3.8 5l1.4 1.4M16.2 5l-1.4 1.4"/><path d="M6.6 12a3.4 3.4 0 1 1 6.8 0c0 1.1-.5 1.7-1.1 2.4H7.7c-.6-.7-1.1-1.3-1.1-2.4Z"/><path d="M8.3 17.5h3.4"/></svg></span><div><b>Skôr ako ostatní</b>Keď otvoríme prvé miesta, ozveme sa najprv vám.</div></li>
+        <li data-r="1"><span class="pi"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F4C25A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.5h13v8h-7l-4 3v-3h-2Z"/><path d="M7 8.5h6"/></svg></span><div><b>Pomôžete ju vyladiť</b>Občas sa spýtame, čo vám chýba. Odpovedať nemusíte.</div></li>
+        <li data-r="2"><span class="pi"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F4C25A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="10.5" rx="2"/><path d="m3.5 6 6.5 5 6.5-5"/></svg></span><div><b>Len to podstatné</b>Napíšeme, len keď je čo povedať.</div></li>
+      </ul>
+    </div>
+
+    <div class="wl" id="wl-foot" data-r="1" data-wl data-source="footer">
+      <div class="wl-step" data-step="1">
+        <!-- náhľad pozvánky: po prihlásení sa „rozsvieti“ -->
+        <div class="ticket ghosted" aria-hidden="true" style="margin-top:0">
+          <span class="glow"></span>
+          <div class="tk-main">
+            <p class="tk-k">Skorý prístup · Evolvea</p>
+            <p class="tk-t">Prvé večery</p>
+            <div class="tk-meta"><span>váš e-mail</span><span>Profil · ? r.</span></div>
+            <div class="tk-week"><div><i></i>Po</div><div><i></i>Ut</div><div><i></i>St</div><div><i></i>Št</div><div><i></i>Pi</div><div><i></i>So</div><div><i></i>Ne</div></div>
+          </div>
+          <div class="tk-stub"><img src="%%ICON%%" alt=""><span>19:30</span></div>
+        </div>
+        <h3 style="margin-top:20px">Vaša pozvánka čaká na e-mail.</h3>
+        <form novalidate data-form>
+          <label class="sr" for="em2">Váš e-mail</label>
+          <div class="row">
+            <input id="em2" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="váš@email.sk" required aria-describedby="c2">
+            <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span><span class="lbl">Chcem skorý prístup</span><svg class="arr" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <p class="err" role="alert" aria-live="polite"></p>
+        </form>
+        <p class="consent" id="c2">Pošleme vám pozvánku, správy o&nbsp;spustení a&nbsp;občas krátku otázku na váš názor. Odhlásite sa jedným klikom. <a href="/ochrana-sukromia">Ochrana súkromia</a></p>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="wrap foot">
+      <span><strong>Evolvea</strong> · večerné rozhovory, ktoré rozvíjajú reč a&nbsp;myslenie</span>
+      <span class="l"><a href="/pre-logopedov">Pre logopédov</a><a href="/login">Prihlásiť sa</a><a href="/ochrana-sukromia">Ochrana súkromia</a><a href="mailto:info@evolvea.sk">info@evolvea.sk</a></span>
+      <span>Vytvorené s&nbsp;láskou pre naše deti. © 2026</span>
+      <span class="disc2">Evolvea podporuje rozvoj reči a&nbsp;myslenia doma, no nenahrádza logopéda ani psychológa. Ak máte o&nbsp;vývin svojho dieťaťa obavy, poraďte sa s&nbsp;odborníkom.</span>
+    </div>
+  </footer>
+</section>
+
+<!-- ============ ŠABLÓNY STAVOV ============ -->
+<template id="tpl-step2">
+  <div class="wl-step" data-step="2">
+    <p class="thanks-mini"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#4b8a70"/><path d="m5.2 9.3 2.5 2.5 5-5.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Ste na zozname.</p>
+    <h3>Ešte dve otázky, aby prvé večery sedeli práve vám.</h3>
+    <div class="opt-lbl"><span style="font-weight:500;color:var(--ink);font-size:13.5px" data-lid="age">Koľko rokov má vaše dieťa?</span><span>nepovinné</span></div>
+    <div class="chips" role="group" data-age></div>
+    <div class="opt-lbl"><span style="font-weight:500;color:var(--ink);font-size:13.5px" data-lid="int">Čo vás najviac zaujíma?</span><span>nepovinné, aj viac</span></div>
+    <div class="chips" role="group" data-int></div>
+    <div class="step2-actions">
+      <button class="btn" type="button" data-save>Uložiť</button>
+      <button class="linkbtn" type="button" data-skip>Preskočiť</button>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-ok">
+  <div class="wl-step ok" data-step="3" tabindex="-1">
+    <div class="ok-head">
+      <span class="bulbmark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#8A5A0B" stroke-width="1.6" stroke-linecap="round"><path d="M7.2 13a3.8 3.8 0 1 1 7.6 0c0 1.2-.6 1.9-1.2 2.7H8.4c-.6-.8-1.2-1.5-1.2-2.7Z" fill="#F4C25A"/><path d="M9 19h4M11 2.5v2M4.6 5.1 6 6.5M17.4 5.1 16 6.5"/></svg></span>
+      <div><p class="ok-k">Ste na zozname</p><h3>Svetlo je zapnuté. Vidíme sa pri prvých večeroch.</h3></div>
+    </div>
+    <div class="ticket">
+      <span class="glow"></span>
+      <div class="tk-main">
+        <p class="tk-k"><b>●</b> Skorý prístup · Evolvea</p>
+        <p class="tk-t">Prvé večery</p>
+        <div class="tk-meta" data-meta></div>
+        <p class="tk-line" data-line></p>
+        <div class="tk-week" role="img" aria-label="Váš prvý týždeň: sedem večerov">
+          <div><i></i>Po</div><div><i></i>Ut</div><div><i></i>St</div><div><i></i>Št</div><div><i></i>Pi</div><div><i></i>So</div><div><i></i>Ne</div>
+        </div>
+      </div>
+      <div class="tk-stub"><img src="%%ICON%%" alt=""><span>19:30</span></div>
+    </div>
+    <ol class="next">
+      <li><span class="n">1</span><div><b>Potvrďte e-mail</b>Práve sme vám poslali krátku správu. Jedným ťuknutím potvrdíte, že ste to vy.</div></li>
+      <li><span class="n">2</span><div><b>Ozveme sa medzi prvými</b>Keď otvoríme prvé večery, dáme vám vedieť skôr než ostatným.</div></li>
+      <li><span class="n">3</span><div><b>Pomôžete nám ich vyladiť</b>Občas sa spýtame na váš názor. Odpovedať nemusíte.</div></li>
+    </ol>
+    <div class="share">
+      <p>Poznáte rodinu, ktorej by sa to hodilo?<small>Pošlite jej svoj odkaz.</small></p>
+      <div class="reflink"><code data-ref></code><button class="ghost" type="button" data-copy><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 3.2V3A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.2"/></svg><span>Kopírovať</span></button></div>
+      <div class="acts">
+        <a class="ghost" data-wa target="_blank" rel="noopener" href="#"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5l.8-2.8A5.8 5.8 0 1 1 5.4 12.8Z"/></svg>WhatsApp</a>
+        <a class="ghost" data-mail href="#"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg>E-mail</a>
+        <button class="ghost" type="button" data-share><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2M5 4.5 8 1.5l3 3"/><path d="M4 7H3v7h10V7h-1"/></svg>Zdieľať…</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+(() => {
+const Q = new URLSearchParams(location.search);
+const STATIC = Q.has('static');
+if (STATIC) document.documentElement.classList.add('static');
+const reduced = STATIC || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+/* ===================== Guľa (port Orb.tsx, s parametrami: ink / warm / words) ===================== */
+function orb(cv, o) {
+  const wrap = cv.parentElement, ctx = cv.getContext('2d');
+  const INK = o.ink, WORDS = o.words || [];
+  const N = o.n || 440, pts = [], ga = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2, r0 = Math.sqrt(Math.max(0, 1 - y*y)), th = ga*i; pts.push({x:Math.cos(th)*r0, y, z:Math.sin(th)*r0}); }
+  const nbr = pts.map((p, i) => pts.map((q, j) => [j===i?9:(q.x-p.x)**2+(q.y-p.y)**2+(q.z-p.z)**2, j]).sort((a,b)=>a[0]-b[0]).slice(0,6).map(b=>b[1]));
+  let W=0,H=0,DPR=1; const proj = new Array(N);
+  function resize(){ DPR=Math.min(2,devicePixelRatio||1); const b=wrap.getBoundingClientRect(); W=b.width; H=b.height; cv.width=Math.max(1,Math.round(W*DPR)); cv.height=Math.max(1,Math.round(H*DPR)); frame(performance.now()); }
+  let rotY=.8, tilt=-.3, rotVel=.0001, dragging=false, px=0, moveVel=0, last=performance.now(), running=true;
+  let mx=-1e4,my=-1e4,mouseIn=false,travel=0,nextFire=0;
+  const links=[]; let nextLink=performance.now()+700, wi=0;
+  const small=()=>Math.min(W,H)<380;
+  function spawnFrom(start, withWord){
+    const used={[start]:1}, br=[]; const nB=2+(Math.random()<.6?1:0);
+    for(let b=0;b<nB;b++){ const path=[start], len=2+((Math.random()*2)|0);
+      for(let s=0;s<len;s++){ const nb=nbr[path[path.length-1]]; let pick=-1; for(let m=0;m<nb.length;m++){const c=nb[(Math.random()*nb.length)|0]; if(!used[c]){pick=c;break;}} if(pick<0)break; used[pick]=1; path.push(pick);} if(path.length>=2)br.push(path);}
+    if(!br.length)return;
+    const word = withWord && WORDS.length && !small() && !links.some(l=>l.word) ? WORDS[wi++%WORDS.length] : null;
+    links.push({o:start,br,t0:performance.now(),dur:5200+Math.random()*1800,word});
+  }
+  // slová len z prednej, vnútornej časti gule — nikdy „neodletia“ mimo
+  function spawn(w){ for(let t=0;t<30;t++){const c=(Math.random()*N)|0, q=proj[c]; if(q&&q.z>.25&&Math.hypot(q.sx-W/2,q.sy-H/2)<Math.min(W,H)*.3){spawnFrom(c,w);return;}} }
+  function nearest(maxD){ let best=-1,bd=maxD*maxD; for(let i=0;i<N;i++){const q=proj[i]; if(!q||q.z<.05)continue; const d=(q.sx-mx)**2+(q.sy-my)**2; if(d<bd){bd=d;best=i;}} return best; }
+  function frame(now){
+    if(!W) return;
+    const cx=W/2, cy=H/2+Math.sin(now/2200)*H*.011, R=Math.min(W,H)*.46*(1+Math.sin(now/3400)*.012), tE=tilt+Math.sin(now/5200)*.05;
+    const cR=Math.cos(rotY),sR=Math.sin(rotY),cT=Math.cos(tE),sT=Math.sin(tE);
+    ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
+    for(let i=0;i<N;i++){const p=pts[i],x=p.x*cR+p.z*sR,z=-p.x*sR+p.z*cR,y2=p.y*cT-z*sT,z2=p.y*sT+z*cT; proj[i]={sx:cx+x*R,sy:cy+y2*R,z:z2};}
+    ctx.lineCap='round'; ctx.lineJoin='round'; ctx.lineWidth=.8;
+    for(let m=links.length-1;m>=0;m--){ const L=links[m],k=(now-L.t0)/L.dur; if(k>=1){links.splice(m,1);continue;}
+      const s3=t=>t*t*(3-2*t), env=k<.3?s3(k/.3):k>.6?1-s3((k-.6)/.4):1;
+      const O=proj[L.o], dO=(O.z+1)/2;
+      ctx.strokeStyle=INK; ctx.fillStyle=INK;
+      for(let b=0;b<L.br.length;b++){ const P=L.br[b], draw=Math.min(1,Math.max(0,(k-b*.05)/.5)), dE=draw<.5?2*draw*draw:1-Math.pow(-2*draw+2,2)/2, segs=P.length-1, total=dE*segs;
+        let depth=0; for(let s=0;s<=segs;s++)depth+=(proj[P[s]].z+1)/2; const dz=depth/(segs+1);
+        ctx.globalAlpha=env*(.07+dz*.3); ctx.beginPath(); ctx.moveTo(proj[P[0]].sx,proj[P[0]].sy); let hx=proj[P[0]].sx,hy=proj[P[0]].sy;
+        for(let s=0;s<segs;s++){ const seg=Math.min(1,Math.max(0,total-s)); if(seg<=0)break; const A=proj[P[s]],B=proj[P[s+1]],mxx=(A.sx+B.sx)/2,myy=(A.sy+B.sy)/2,ox=mxx-cx,oy=myy-cy,ol=Math.hypot(ox,oy)||1,bow=.12*Math.hypot(B.sx-A.sx,B.sy-A.sy),cpx=mxx+ox/ol*bow,cpy=myy+oy/ol*bow;
+          if(seg>=1){ctx.quadraticCurveTo(cpx,cpy,B.sx,B.sy);hx=B.sx;hy=B.sy;} else {const u=seg; hx=(1-u)**2*A.sx+2*(1-u)*u*cpx+u*u*B.sx; hy=(1-u)**2*A.sy+2*(1-u)*u*cpy+u*u*B.sy; ctx.quadraticCurveTo(A.sx+u*(cpx-A.sx),A.sy+u*(cpy-A.sy),hx,hy);} }
+        ctx.stroke();
+        if(total>.05&&total<segs-.02){ ctx.fillStyle=o.warm; ctx.globalAlpha=env*.22; ctx.beginPath(); ctx.arc(hx,hy,5,0,6.2832); ctx.fill(); ctx.globalAlpha=env*.9; ctx.beginPath(); ctx.arc(hx,hy,1.8,0,6.2832); ctx.fill(); ctx.fillStyle=INK; }
+        for(let s=1;s<P.length;s++){const reach=Math.min(1,Math.max(0,total-(s-1))); if(reach<=0)break; const q=proj[P[s]],dq=(q.z+1)/2; ctx.globalAlpha=env*reach*(.1+dq*.3); ctx.beginPath(); ctx.arc(q.sx,q.sy,1+dq*1.05,0,6.2832); ctx.fill();}
+      }
+      ctx.fillStyle=o.warm;
+      ctx.globalAlpha=env*(.1+dO*.16); ctx.beginPath(); ctx.arc(O.sx,O.sy,7+dO*3.2,0,6.2832); ctx.fill();
+      ctx.globalAlpha=env*(.2+dO*.3); ctx.beginPath(); ctx.arc(O.sx,O.sy,3.2+dO*1.6,0,6.2832); ctx.fill();
+      ctx.globalAlpha=env*(.45+dO*.5); ctx.beginPath(); ctx.arc(O.sx,O.sy,1.5+dO*1.1,0,6.2832); ctx.fill();
+      if(L.word){ const wx=O.sx, wy=O.sy-16-k*8;
+        ctx.font='500 13.5px "Instrument Sans", ui-sans-serif, system-ui, sans-serif'; ctx.textBaseline='middle'; ctx.textAlign='center';
+        const ww=ctx.measureText(L.word).width; ctx.globalAlpha=env*.92; ctx.fillStyle=o.wordColor;
+        ctx.fillText(L.word, Math.max(8+ww/2,Math.min(W-8-ww/2,wx)), Math.max(12,Math.min(H-12,wy))); }
+      ctx.fillStyle=INK;
+    }
+    const proxR=Math.min(W,H)*.17;
+    for(let i=0;i<N;i++){ const q=proj[i],dd=(q.z+1)/2; let sx=q.sx,sy=q.sy,boost=0;
+      if(mouseIn&&q.z>-.2){const dx=mx-sx,dy=my-sy,d=Math.hypot(dx,dy); if(d<proxR){boost=1-d/proxR; const pull=boost*boost*6; sx+=dx/(d||1)*pull; sy+=dy/(d||1)*pull;}}
+      const warmth = o.warmDots ? Math.max(0,(q.sy-cy)/R) * Math.max(0,q.z) : 0;
+      ctx.fillStyle = warmth > .5 ? o.warm : INK;
+      ctx.globalAlpha=Math.min(1,o.base+dd*o.depth+boost*.45);
+      ctx.beginPath(); ctx.arc(sx,sy,.6+dd*1.28+boost*1.5,0,6.2832); ctx.fill(); }
+    ctx.globalAlpha=1;
+    if(!reduced && now>nextLink&&links.length<3){spawn(Math.random()<.55); nextLink=now+1600+Math.random()*1400;}
+  }
+  const loc=e=>{const r=cv.getBoundingClientRect(); mx=e.clientX-r.left; my=e.clientY-r.top;};
+  let dX=0,dY=0;
+  cv.addEventListener('pointerdown',e=>{dragging=true;moveVel=0;px=e.clientX;dX=e.clientX;dY=e.clientY;cv.style.cursor='grabbing';try{cv.setPointerCapture(e.pointerId)}catch{}});
+  cv.addEventListener('pointermove',e=>{loc(e);mouseIn=true; if(!dragging){ travel+=Math.abs(e.movementX||0)+Math.abs(e.movementY||0); const now=performance.now(); if(!reduced&&travel>34&&now>nextFire&&links.length<4){const i=nearest(Math.min(W,H)*.2); if(i>=0){spawnFrom(i,Math.random()<.6);nextFire=now+420;} travel=0;} return;}
+    const dx=e.clientX-px; px=e.clientX; rotY+=dx*.006; moveVel=.85*moveVel+.15*(dx*.006)/16; if(reduced)frame(performance.now());});
+  const up=e=>{ if(!dragging)return; dragging=false; if(!reduced&&Math.abs(e.clientX-dX)+Math.abs(e.clientY-dY)<6){loc(e); const i=nearest(Math.min(W,H)*.32); if(i>=0){spawnFrom(i,true); spawnFrom(nbr[i][(Math.random()*6)|0],false);}} rotVel=Math.max(-.006,Math.min(.006,moveVel)); cv.style.cursor='grab'; };
+  cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+  cv.addEventListener('pointerleave',()=>{mouseIn=false;mx=my=-1e4;});
+  resize(); addEventListener('resize',resize);
+  if(!reduced){ const io=new IntersectionObserver(es=>{running=es[es.length-1].isIntersecting},{threshold:0}); io.observe(wrap);
+    const loop=now=>{requestAnimationFrame(loop); if(!running||document.hidden){last=now;return;} const dt=Math.min(50,now-last); last=now; if(!dragging){rotVel+=(o.vel-rotVel)*.01; rotY+=rotVel*dt;} frame(now);}; requestAnimationFrame(loop); }
+  return { burst(){ if(reduced) return; for(let i=0;i<3;i++) spawn(i===0); } };
+}
+const orbA = orb($('#orb'), {ink:'#345EAC', warm:'#E9A93A', wordColor:'#23407A', base:.06, depth:.42, vel:.0001, warmDots:true,
+  words:['Prečo?','Čo bolo potom?','Ako to vieš?','Ako sa cítila?','Nakoľko si si istý?','Čo sem nepatrí?']});
+orb($('#orb2'), {ink:'#F5F3EC', warm:'#F4C25A', wordColor:'#F4D48C', base:.05, depth:.4, vel:.00008, warmDots:false, words:['Dobrú noc.','Čo bolo dnes najlepšie?','Prečo?']});
+setTimeout(()=>$('#orbw').classList.add('on'), reduced?0:350);
+
+/* ===================== reveal + nadpis (port LandingFx) ===================== */
+const EASE='cubic-bezier(.16,1,.3,1)';
+const lines=$$('[data-line]'), items=$$('[data-r]');
+if(!reduced && 'IntersectionObserver' in window){
+  lines.forEach(el=>el.style.transform='translateY(115%)');
+  items.forEach(el=>{el.style.opacity='0';el.style.transform='translateY(24px)';});
+  const show=el=>{const d=(+el.dataset.r||0)*75; el.style.transition=`opacity .65s ${EASE} ${d}ms, transform .65s ${EASE} ${d}ms`; el.style.opacity='1'; el.style.transform='none'; setTimeout(()=>{el.style.transform='';el.style.transition='';},800+d);};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);show(e.target);}}),{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+  let done=false; const go=()=>{ if(done)return; done=true; lines.forEach((el,i)=>{el.style.transition=`transform .85s ${EASE} ${120+i*110}ms`; el.style.transform='none';}); items.forEach(el=>{const r=el.getBoundingClientRect(); if(r.top<innerHeight&&r.bottom>0)show(el); else io.observe(el);}); };
+  requestAnimationFrame(()=>requestAnimationFrame(go)); setTimeout(go,600);
+}
+
+/* ===================== hero: živá karta (3 skutočné výmeny, Profil · 7 r.) ===================== */
+const LIVE=[
+  {ex:'Mačiatko na strome', min:'10–15 min', q:'Prečo mačiatko vybehlo na strom?', a:'Lebo tam lietal motýľ a mačiatko ho chcelo chytiť.', t:'strong',
+   s:'Áno! Mačiatko uvidelo krásneho modrého motýľa a prebudil sa v ňom malý lovec. Šplhalo a vôbec nemyslelo na to, ako sa dostane späť dolu.'},
+  {ex:'Stavitelia slov', min:'8–12 min', q:'Vidím slovo VODA a slovo PÁD. Keď ich spojím dokopy, aké nové slovo dostanem?', a:'Ehm… vodo… vodopád?', t:'partial',
+   s:'Presne tak, vodopád. Pomôžem ti počuť dve časti: VODO (tlesk), PÁD (tlesk). Obe slová sú schované vo veľkom slove.'},
+  {ex:'Nové dievča v škole', min:'10–15 min', q:'Prečo si Maja spomenula na svoj prvý týždeň v starej škole?', a:'Neviem.', t:'needs',
+   s:'Opýtam sa inak. Keď bola Maja nová, hrala sa hneď s kamarátmi?'}
+];
+(function(){
+  const card=$('#live'), q=$('#lvQ'), a=$('#lvA'), c=$('#lvC'), say=$('#lvSay'), s=$('#lvS'), ex=$('#lvEx'), mn=$('#lvMin');
+  const tiers=$$('.mt span',card), dots=$$('.live-foot .dots i',card);
+  let idx=0, timers=[], paused=false, running=false, playing=false;
+  const later=(f,ms)=>timers.push(setTimeout(f,ms)); const clear=()=>{timers.forEach(clearTimeout);timers=[];};
+  function set(i, full){ const E=LIVE[i]; ex.textContent=E.ex; mn.textContent=E.min; q.textContent='„'+E.q+'“'; dots.forEach((d,j)=>d.classList.toggle('on',j===i));
+    tiers.forEach(t=>t.classList.toggle('on', full && t.dataset.t===E.t)); say.dataset.t=full?E.t:''; say.classList.toggle('on',!!full); s.textContent='„'+E.s+'“'; a.textContent=full?'„'+E.a+'“':''; c.style.display=full?'none':''; }
+  function play(){ if(playing) return; playing=true; clear(); const E=LIVE[idx]; set(idx,false); let n=0;
+    const type=()=>{ if(paused){later(type,200);return;} n++; a.textContent='„'+E.a.slice(0,n)+(n>=E.a.length?'“':''); if(n<E.a.length) later(type, E.a[n-1]===' '?46:30); else { c.style.display='none';
+      later(()=>{ tiers.forEach(t=>t.classList.toggle('on',t.dataset.t===E.t)); say.dataset.t=E.t;
+        later(()=>{ say.classList.add('on'); later(()=>{ playing=false; if(!running) return; const go=()=>{ if(paused){later(go,300);return;} idx=(idx+1)%LIVE.length; play(); }; go(); }, 4200); }, 650); }, 500); } };
+    later(type, 1100); }
+  if(reduced){ set(0,true); return; }
+  set(0,false);
+  card.addEventListener('mouseenter',()=>paused=true); card.addEventListener('mouseleave',()=>paused=false);
+  card.addEventListener('focusin',()=>paused=true); card.addEventListener('focusout',()=>paused=false);
+  const io=new IntersectionObserver(es=>{ running=es.some(e=>e.isIntersecting); if(running && !playing) play(); },{threshold:.25}); io.observe(card);
+})();
+
+/* ===================== kroky večera: indikátor pri swipe (mobil) ===================== */
+(function(){ const sc=$('#steps'), d=$$('#sdots i'); sc.addEventListener('scroll',()=>{ const w=sc.firstElementChild.getBoundingClientRect().width+16; const i=Math.min(3,Math.round(sc.scrollLeft/w)); d.forEach((x,j)=>x.classList.toggle('on',j===i)); },{passive:true}); })();
+
+/* ===================== interaktívna ukážka: cv-15 „Čo sem nepatrí?“, otázka 1 ===================== */
+const EX={
+  strong:{a:'Červené auto, lebo ostatné tri sú ovocie, ktoré sa dá jesť.', s:'Presne tak! Auto sa jesť nedá. A keby sme použili iné pravidlo, mohlo by sem nepatriť aj niečo iné?', w:'Dieťa jasne pomenovalo pravidlo a úplne ho zdôvodnilo. Teraz ho posuniete o kúsok ďalej.'},
+  partial:{a:'Červené auto, lebo je červené a ostatné nie.', s:'Vidím, že ťa zaujala farba auta. Pozrime sa však ešte raz: nie je červené aj jablko? A čo keby sme triedili podľa pravidla „červené veci“?', w:'Auto určilo správne, ale pravidlo nesedí: jablko je tiež červené.'},
+  needs:{a:'Neviem. Všetko vyzerá rovnako.', s:'Pozrime sa spolu. Čo z toho sa dá zjesť na obed?', w:'Nie je to neúspech, ale pozvánka pomôcť. Menšia nápoveda, nie hotová odpoveď.'}
+};
+(function(){
+  const dA=$('#dA'), dS=$('#dS'), dW=$('#dW'), box=$('#sayBox'), btns=$$('#demo .tier');
+  function show(t, anim){ btns.forEach(b=>b.setAttribute('aria-checked', b.dataset.t===t)); box.dataset.t=t; dA.textContent='„'+EX[t].a+'“'; dS.textContent='„'+EX[t].s+'“'; dW.textContent=EX[t].w; if(anim&&!reduced){dS.classList.remove('in');void dS.offsetWidth;dS.classList.add('in');} }
+  btns.forEach(b=>{ b.addEventListener('click',()=>{ show(b.dataset.t,true); $('#tapme').hidden=true; });
+    b.addEventListener('keydown',e=>{ const i=btns.indexOf(b); if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault(); const n=btns[(i+1)%3]; n.focus(); n.click();} if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault(); const n=btns[(i+2)%3]; n.focus(); n.click();} }); });
+  show('partial',false);
+})();
+
+/* ===================== rozhovory + filter veku (dáta = cv-NN ageMin/ageMax) ===================== */
+const CV=[
+  ['stories','Mačiatko na strome',6,8],['logic','Záhada zmiznutých keksíkov',8,10],['feelings','Nové dievča v škole',7,9],['sounds','Slovná hra: rýmy a slabiky',6,7],['thinking','Nakoľko si si istý?',8,12],
+  ['stories','Stratený balón',6,8],['stories','Pokazený bicykel',7,9],['logic','Čí je dáždnik?',8,10],['stories','Záhada v záhrade',7,9],['feelings','Spravodlivé delenie',8,10],
+  ['sounds','Hláskoví detektívi',6,7],['feelings','Dve kamarátky, ktoré sa nezhodli',9,11],['logic','Sušienky, ktoré sa nepodarili',7,9],['logic','Hádanka o počasí',8,10],['logic','Čo sem nepatrí?',6,8],
+  ['stories','Časová schránka',9,12],['feelings','Rozbitý hrnček',9,11],['sounds','Stavitelia slov',7,9],['logic','Mapa k pokladu',8,10],['thinking','Naplánuj, urob, zhodnoť',10,12]
+];
+const plural=n=>n===1?'rozhovor':(n>=2&&n<=4?'rozhovory':'rozhovorov');
+const countFor=a=>CV.filter(c=>c[2]<=a&&a<=c[3]).length;
+(function(){
+  $$('#areas .ar').forEach(ar=>{ const k=ar.dataset.area; $('[data-list]',ar).innerHTML=CV.filter(c=>c[0]===k).map(c=>`<span data-a="${c[2]}-${c[3]}">${c[1]}</span>`).join(''); });
+  const res=$('#agesRes');
+  function apply(a){
+    $$('#agef button').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.a===a));
+    if(!a){ res.innerHTML='<b>20</b> rozhovorov pre deti od 6 do 12 rokov'; }
+    else { const n=countFor(a); res.innerHTML=`Pre ${a}-ročné dieťa: <b>${n}</b> ${plural(n)}`; }
+    $$('#areas .ar').forEach(ar=>{ const k=ar.dataset.area, L=CV.filter(c=>c[0]===k), fit=a?L.filter(c=>c[2]<=a&&a<=c[3]).length:L.length;
+      ar.classList.toggle('off', a && !fit);
+      $('[data-cnt]',ar).textContent = a ? `${fit} z ${L.length}` : `${L.length} ${plural(L.length)}`;
+      $$('[data-list] span',ar).forEach(s=>{ const [lo,hi]=s.dataset.a.split('-').map(Number), ok=!a||(lo<=a&&a<=hi); s.classList.toggle('dim',!ok); s.classList.toggle('hit',!!a&&ok); }); });
+  }
+  $('#agef').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) apply(+b.dataset.a); });
+  apply(+(Q.get('filter')||0));
+})();
+
+/* ===================== 168 bodiek (port Dots168) ===================== */
+(function(){ const G=10,R=2.3; let s=`<svg viewBox="0 0 ${24*G} ${7*G}" role="img" aria-label="Týždeň dieťaťa: 168 hodín, z toho sedem krátkych večerných rozhovorov">`;
+  for(let d=0;d<7;d++)for(let h=0;h<24;h++){const i=d*24+h, ev=h===19; s+=`<circle cx="${h*G+G/2}" cy="${d*G+G/2}" r="${ev?R+.8:R}" class="${ev?'e':'b'}" style="--i:${i};--d:${d}"/>`;}
+  const el=$('#d168'); el.innerHTML=s+'</svg>';
+  if(reduced){el.classList.add('on');return;}
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){el.classList.add('on');io.disconnect();}},{threshold:.4}); io.observe(el);
+})();
+$$('[data-count]').forEach(el=>{ if(reduced||!el.dataset.count||isNaN(+el.dataset.count))return; const T=+el.dataset.count; el.textContent='0'; const io=new IntersectionObserver(es=>{ if(!es[0].isIntersecting)return; io.disconnect(); const t0=performance.now(); const st=t=>{const p=Math.min(1,(t-t0)/1000); el.textContent=Math.round((1-(1-p)**3)*T); if(p<1)requestAnimationFrame(st);}; requestAnimationFrame(st); setTimeout(()=>el.textContent=T,1500); },{threshold:.35}); io.observe(el); });
+if(STATIC) $$('.cycle .mover').forEach(m=>m.remove());
+
+/* ===================== POZVÁNKA (waitlist) ===================== */
+const AGES=[6,7,8,9,10,11,12];
+const INTS=[['stories','Príbehy'],['logic','Logika'],['feelings','Pocity'],['sounds','Hlásky a slová'],['thinking','Premýšľanie'],['slp','Prepojenie s logopédom']];
+const EMAIL=/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+const TYPO={'gmial.com':'gmail.com','gmai.com':'gmail.com','gmail.co':'gmail.com','gmail.sk':'gmail.com','azet.com':'azet.sk','centrum.com':'centrum.sk','yahoo.co':'yahoo.com','outlok.com':'outlook.com','hotmial.com':'hotmail.com'};
+const ERR_ICON='<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.5v4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.3" r=".9" fill="currentColor"/></svg>';
+const state={email:null, age:null, ints:[], ref:null};
+const mask=e=>{const [u,d]=e.split('@'); return (u.length<=2?u[0]+'•••':u.slice(0,2)+'•••')+'@'+d;};
+const rnd=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
+
+// mock API — v repozitári POST /api/waitlist (viď SPEC.md). ?state=error|rate simulujú chyby.
+function api(payload){ return new Promise((res,rej)=>setTimeout(()=>{ const f=Q.get('fail'); if(f==='rate') rej({code:'rate'}); else if(f==='net') rej({code:'net'}); else res({ok:true, ref:rnd()}); }, STATIC?0:650)); }
+
+function fillChips(root){
+  const a=$('[data-age]',root), n=$('[data-int]',root);
+  a.innerHTML=AGES.map(x=>`<button type="button" class="chip age" aria-pressed="false" data-v="${x}">${x}</button>`).join('');
+  n.innerHTML=INTS.map(([k,t])=>`<button type="button" class="chip" aria-pressed="false" data-v="${k}"><i style="background:${k==='slp'?'#8C8A7E':'var(--c-'+k+')'}"></i>${t}</button>`).join('');
+  a.addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b)return; const on=b.getAttribute('aria-pressed')!=='true'; $$('.chip',a).forEach(c=>c.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed',on);});
+  n.addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b)return; b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');});
+  const uid=Math.random().toString(36).slice(2,7); $$('[data-lid]',root).forEach(l=>{l.id=l.dataset.lid+'-'+uid;}); a.setAttribute('aria-labelledby','age-'+uid); n.setAttribute('aria-labelledby','int-'+uid);
+}
+const read=root=>({age:+($('[data-age] [aria-pressed="true"]',root)?.dataset.v)||null, ints:$$('[data-int] [aria-pressed="true"]',root).map(b=>b.dataset.v)});
+const SHARE_TXT='Evolvea: krátke večerné rozhovory s dieťaťom, ktoré rozvíjajú reč a myslenie. Na skorý prístup sa dá prihlásiť tu:';
+function renderOk(card, focus){
+  const tpl=$('#tpl-ok').content.cloneNode(true); card.innerHTML=''; card.appendChild(tpl);
+  const tags=[mask(state.email)]; if(state.age) tags.push(`Profil · ${state.age} r.`);
+  const names=state.ints.map(k=>INTS.find(x=>x[0]===k)[1]); names.slice(0,2).forEach(i=>tags.push(i)); if(names.length>2) tags.push(`+${names.length-2}`);
+  $('[data-meta]',card).innerHTML=tags.map(t=>`<span>${t.replace(/</g,'&lt;')}</span>`).join('');
+  const n=state.age?countFor(state.age):20;
+  $('[data-line]',card).innerHTML = state.age
+    ? `Pre ${state.age}-ročné dieťa ${n>=2&&n<=4?'sú pripravené':'je pripravených'} <b>${n} ${plural(n)}</b>.`
+    : `V aplikácii čaká <b>20 rozhovorov</b> v&nbsp;5 oblastiach.`;
+  const url=`https://www.evolvea.sk/?od=${state.ref}`;
+  $('[data-ref]',card).textContent=url.replace('https://www.','');
+  $$('.tk-week i',card).forEach((d,i)=>{ if(reduced) d.classList.add('on'); else setTimeout(()=>d.classList.add('on'), 450+i*160); });
+  $('[data-wa]',card).href='https://wa.me/?text='+encodeURIComponent(SHARE_TXT+' '+url);
+  $('[data-mail]',card).href='mailto:?subject='+encodeURIComponent('Evolvea — večerné rozhovory s dieťaťom')+'&body='+encodeURIComponent(SHARE_TXT+'\n'+url);
+  $('[data-copy]',card).addEventListener('click',async e=>{const b=e.currentTarget; try{await navigator.clipboard.writeText(url);}catch{} b.classList.add('done'); $('span',b).textContent='Skopírované';});
+  const sh=$('[data-share]',card); if(!navigator.share && !STATIC) sh.remove(); else sh.addEventListener('click',()=>navigator.share&&navigator.share({title:'Evolvea',text:SHARE_TXT,url}).catch(()=>{}));
+  card.classList.add('lit');
+  if(focus) $('.ok',card).focus({preventScroll:true});
+}
+function renderStep2(card){
+  const s2=$('#tpl-step2').content.cloneNode(true); card.innerHTML=''; card.appendChild(s2); fillChips(card); card.classList.add('lit');
+  const done=(save)=>{ if(save){ Object.assign(state, read(card)); /* TODO: PATCH /api/waitlist/{token} { age, interests } */ } finish(card); };
+  $('[data-save]',card).addEventListener('click',()=>done(true)); $('[data-skip]',card).addEventListener('click',()=>done(false));
+  return card;
+}
+function finish(card){
+  $$('[data-wl]').forEach(c=>renderOk(c, c===card));
+  $('#orbw').classList.add('bright'); orbA.burst(); setTimeout(()=>$('#orbw').classList.remove('bright'),2600);
+}
+function setErr(form, msg){ const err=$('.err',form), row=$('.row',form), inp=$('input',form); if(!msg){err.innerHTML='';row.classList.remove('bad');inp.removeAttribute('aria-invalid');return;} err.innerHTML=ERR_ICON+'<span>'+msg+'</span>'; row.classList.add('bad'); inp.setAttribute('aria-invalid','true'); }
+$$('[data-wl]').forEach(card=>{
+  const form=$('[data-form]',card), inp=$('input',form), btn=$('button[type=submit]',form);
+  inp.addEventListener('input',()=>setErr(form,null));
+  form.addEventListener('submit',async e=>{ e.preventDefault(); const email=inp.value.trim().toLowerCase();
+    if(!email){ setErr(form,'Napíšte, prosím, váš e-mail.'); inp.focus(); return; }
+    if(!EMAIL.test(email)){ setErr(form,'Tento e-mail nevyzerá celkom správne. Skontrolujte ho, prosím.'); inp.focus(); return; }
+    const dom=email.split('@')[1]; if(TYPO[dom] && !form.dataset.typoOk){ form.dataset.typoOk='1'; setErr(form,`Mysleli ste <b>${email.split('@')[0]}@${TYPO[dom]}</b>? Ak nie, odošlite znova.`); return; }
+    btn.setAttribute('aria-busy','true'); $('.lbl',btn).textContent='Pridávame…';
+    try{ const r=await api({email, source:card.dataset.source, ref:Q.get('od')||null, locale:'sk'}); state.email=email; state.ref=r.ref;
+      renderStep2(card); $$('[data-wl]').forEach(c=>{ if(c!==card) renderOk(c,false); });
+      $('.chip',card)?.focus({preventScroll:true});
+    }catch(x){ btn.removeAttribute('aria-busy'); $('.lbl',btn).textContent='Chcem skorý prístup';
+      setErr(form, x.code==='rate' ? 'Priveľa pokusov za krátky čas. Skúste to, prosím, o&nbsp;minútu.' : 'Nepodarilo sa odoslať. Skontrolujte pripojenie a&nbsp;skúste to znova.'); }
+  });
+});
+$$('[data-jump]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); const c=$('#wl-hero'); const i=$('input',c); if(i){ c.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'}); setTimeout(()=>i.focus({preventScroll:true}),reduced?0:450);} else location.hash='pozvanka'; }));
+
+/* stavy pre screenshoty: ?state=step2|success|error|typo  &age=8&ints=logic,feelings */
+const st=Q.get('state');
+if(st){ const hero=$('#wl-hero'); state.email='jana.kovacova@gmail.com'; state.ref='k7m2qx';
+  if(st==='error'){ const f=$('[data-form]',hero); $('input',f).value='jana.kovacova@gmail'; setErr(f,'Tento e-mail nevyzerá celkom správne. Skontrolujte ho, prosím.'); }
+  if(st==='typo'){ const f=$('[data-form]',hero); $('input',f).value='jana@gmial.com'; setErr(f,'Mysleli ste <b>jana@gmail.com</b>? Ak nie, odošlite znova.'); }
+  if(st==='rate'){ const f=$('[data-form]',hero); $('input',f).value='jana.kovacova@gmail.com'; setErr(f,'Priveľa pokusov za krátky čas. Skúste to, prosím, o&nbsp;minútu.'); }
+  if(st==='step2'){ renderStep2(hero); $$('[data-wl]').forEach(c=>{ if(c!==hero) renderOk(c,false); });
+    const ag=Q.get('age'); if(ag) $(`[data-age] [data-v="${ag}"]`,hero)?.setAttribute('aria-pressed','true');
+    (Q.get('ints')||'').split(',').filter(Boolean).forEach(k=>$(`[data-int] [data-v="${k}"]`,hero)?.setAttribute('aria-pressed','true')); }
+  if(st==='success'){ state.age=+Q.get('age')||null; state.ints=(Q.get('ints')||'').split(',').filter(Boolean); $$('[data-wl]').forEach(c=>renderOk(c,false)); }
+}
+})();
+</script>
+</body>
+</html>

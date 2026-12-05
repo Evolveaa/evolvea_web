@@ -15,7 +15,7 @@
  *                 Without it the run stops on the wrap-up and nothing is written.
  *
  * Covers (docs/REDESIGN.md §6.2 P8): landing; parent login → Cvičenia (dose + areas),
- * Celý plán, Pokrok, Správy, Profil, O metóde, checkout, redirects; a full conversation
+ * Celý plán, Pokrok, Profil (+ Správy pod ním), Ako to funguje, checkout, redirects; a full conversation
  * run of cv-15 (pictures) → Pokrok row with a tier bar; legacy player intro → strategy →
  * play → quit; therapist dashboard → family detail with a conversation session expanded →
  * plan builder → library "Rozhovory" + preview → report. Every page is also checked for
@@ -124,18 +124,26 @@ async function assertCalm(page, where) {
   expect(!/\d\s?%/.test(text), `${where}: shows a percentage`);
   expect(!/🔥/.test(text), `${where}: shows a streak emoji`);
 }
-const stepName = (page) => page.locator(".player-bar__step").first().innerText();
+const stepName = (page) => page.locator(".cvp-top__step").first().innerText();
 
 /* ------------------------------------------------------------------ landing */
 {
   const page = await newPage({ width: 1280, height: 900 });
   await step("landing renders with its sign-in link", async () => {
+    // "/" is the parents' homepage with the waiting list (B2C, 2026-12-05)
     await go(page, "/");
-    await seen(page.locator(".lp h1"), "hero headline");
-    await seen(page.locator(".lp [data-orb]").first(), "hero orb");
+    await seen(page.locator(".hm h1").first(), "parents' hero headline");
+    await seen(page.locator('.hm input[type="email"]').first(), "waiting-list e-mail field");
     await seen(page.getByRole("link", { name: "Prihlásiť sa" }).first(), "sign-in link");
+    await seen(page.getByRole("link", { name: "Pre logopédov" }).first(), "link to the therapists' page");
     await shot(page, "00-landing", false);
     assertClean(page, "landing");
+    // the owner's original homepage now lives at /pre-logopedov
+    await go(page, "/pre-logopedov");
+    await seen(page.locator(".lp h1"), "therapists' hero headline");
+    await seen(page.locator(".lp [data-orb]").first(), "hero orb");
+    await shot(page, "00b-pre-logopedov", false);
+    assertClean(page, "pre-logopedov");
   });
   await step("login screen", async () => {
     await go(page, "/login");
@@ -155,13 +163,16 @@ let cvSeeded = true;
   await step("parent login → Cvičenia (dose + areas)", async () => {
     await login(page, PARENT);
     expect(new URL(page.url()).pathname === "/app", `landed on ${page.url()}`);
-    await seen(heading(page, "Cvičenia"), "Cvičenia heading");
-    // the 4-tab bar
-    const nav = page.getByRole("navigation").first();
-    for (const tab of ["Cvičenia", "Pokrok", "Správy", "Profil"]) await seen(nav.getByRole("link", { name: new RegExp(`^${tab}`) }), `tab ${tab}`);
+    await seen(page.locator("main h1").first(), "home greeting");
+    expect((await page.title()).startsWith("Cvičenia"), `home title is ${await page.title()}`);
+    // exactly three tabs: Cvičenia · Pokrok · Profil (no Správy tab, owner decision 2026-12-05)
+    const nav = page.getByRole("navigation").last();
+    for (const tab of ["Cvičenia", "Pokrok", "Profil"]) await seen(nav.getByRole("link", { name: new RegExp(`^${tab}`) }), `tab ${tab}`);
+    expect((await nav.getByRole("link").count()) === 3, "the tab bar has exactly 3 links");
+    expect((await nav.getByRole("link", { name: /^Správy/ }).count()) === 0, "no Správy tab");
     if (await page.getByText("Od logopéda dnes").count()) await seen(page.getByText("Od logopéda dnes").first(), "dose section");
     else console.log("  (no plan for this child: dose section omitted)");
-    const areas = await page.getByRole("heading", { name: "Príbehy a porozumenie" }).count();
+    const areas = await page.getByRole("heading", { name: "Príbehy", exact: true }).count();
     if (!areas) {
       cvSeeded = false;
       console.log("  (no conversation rows yet: area sections omitted)");
@@ -183,26 +194,36 @@ let cvSeeded = true;
 
   await step("Pokrok", async () => {
     await go(page, "/app/progress");
-    await seen(heading(page, "Pokrok"), "Pokrok heading");
-    await seen(page.getByText("Nejde o body ani o skóre", { exact: false }).first(), "intro line");
+    await seen(page.locator("main h1").first(), "Pokrok headline");
+    expect((await page.title()).startsWith("Pokrok"), `progress title is ${await page.title()}`);
     await shot(page, "12-parent-progress");
     await assertCalm(page, "progress");
     assertClean(page, "progress");
   });
 
-  await step("Správy", async () => {
+  await step("Správy are inside Profil (no tab)", async () => {
+    // the old route is a redirect: with a therapist it lands on the thread under Profil, without one on Profil itself
     await go(page, "/app/messages");
-    await seen(heading(page, "Správy"), "Správy heading");
-    const composer = page.locator("textarea").first();
-    if (!(await page.getByText("Zatiaľ nemáte logopéda", { exact: false }).count())) await seen(composer, "composer");
-    await shot(page, "13-parent-messages", false);
-    await assertCalm(page, "messages");
-    assertClean(page, "messages");
+    const path = new URL(page.url()).pathname;
+    expect(path === "/app/profile" || path === "/app/profile/messages", `/app/messages landed on ${path}`);
+    if (path === "/app/profile/messages") {
+      await seen(page.locator(".msgs-who h1"), "therapist name heading");
+      await seen(page.getByRole("log"), "message thread");
+      await seen(page.locator("textarea").first(), "composer");
+      await shot(page, "13-parent-messages", false);
+      await assertCalm(page, "messages");
+      assertClean(page, "profile/messages");
+    } else {
+      console.log("  (no therapist linked: /app/messages sent the parent to /app/profile)");
+      expect((await page.getByRole("link", { name: /Napísať správu/ }).count()) === 0, "no message row without a therapist");
+    }
   });
 
-  await step("Profil + O metóde (#metodika)", async () => {
+  await step("Profil + Ako to funguje (#metodika)", async () => {
     await go(page, "/app/profile");
-    for (const g of ["Dieťa", "Nastavenia", "Účet"]) await seen(page.getByText(g, { exact: true }).first(), `group ${g}`);
+    await seen(heading(page, "Profil"), "Profil heading");
+    await seen(page.getByText("Nastavenia", { exact: true }).first(), "settings group");
+    await seen(page.locator('main a[href="/app/profile/about"]').first(), "Ako to funguje row");
     await seen(page.getByText("Odhlásiť sa").first(), "sign-out row");
     await shot(page, "14-parent-profile");
     await assertCalm(page, "profile");
@@ -238,7 +259,7 @@ let cvSeeded = true;
     await shot(page, "20-cv-detail");
     // "Začať" (or "Pokračovať" when a draft exists: start over for a deterministic run)
     await go(page, `/app/play/${CV}?restart=1`);
-    await seen(page.locator(".player-bar__step"), "player top bar");
+    await seen(page.locator(".cvp-top__step"), "player top bar");
     expect((await stepName(page)) === "Úvod", `starts at ${await stepName(page)}`);
     await shot(page, "21-cv-intro", false);
     // intro → pictures → questions, by keyboard (Enter = primary action)
@@ -254,11 +275,11 @@ let cvSeeded = true;
     for (let q = 1; q <= total; q++) {
       expect((await stepName(page)) === `Otázka ${q} z ${total}`, `expected question ${q}, got ${await stepName(page)}`);
       // digits act only while focus is in the tier group (WCAG 2.1.4)
-      await page.locator(".cvp-choices [role=radio], .cvp-switch [role=radio]").first().focus();
+      await page.locator(".cvp-seg [role=radio]").first().focus();
       await page.keyboard.press(String(((q - 1) % 3) + 1)); // 1 strong · 2 partial · 3 needs
       await page.waitForTimeout(200);
       if (q === 3) {
-        await seen(page.locator(".cvp-helper"), "helper line after 'needs'");
+        await seen(page.locator(".cvp-q__caption"), "tier caption after 'needs'");
         await shot(page, "23-cv-question-needs", false);
       }
       await page.keyboard.press("Enter");
@@ -278,13 +299,15 @@ let cvSeeded = true;
     assertClean(page, "progress after save");
   });
 
-  await step("Pokrok history: conversation rows carry a tier bar", async () => {
+  await step("Pokrok history: a conversation row opens its answers", async () => {
     await go(page, "/app/progress");
-    if (!(await page.getByText("História").count())) skip("no history yet");
-    if (!(await page.locator(".tier-bar").count())) skip("no conversation session in the history yet");
-    await page.locator("button:has(.tier-bar), a:has(.tier-bar)").first().click();
+    if (!(await page.locator(".v2-pg-list--hist").count())) skip("no history yet");
+    const rows = page.locator(".v2-pg-list--hist button.v2-pg-row");
+    if (!(await rows.count())) skip("no session in the history yet");
+    await rows.first().click();
     await seen(page.getByRole("dialog"), "session sheet");
-    await seen(page.locator(".tp-answers"), "conversation answers in the sheet");
+    await seen(page.locator(".v2-pg-sheet").first(), "session details in the sheet");
+    if (!(await page.locator(".tp-answers").count())) console.log("  (first history row is not a conversation: no answer list)");
     await shot(page, "26-progress-sheet", false);
     assertClean(page, "progress sheet");
   });
@@ -305,7 +328,7 @@ let cvSeeded = true;
     await shot(page, "30-legacy-intro", false);
     await page.getByRole("button", { name: "Začať", exact: true }).click();
     await page.waitForTimeout(300);
-    if ((await stepName(page)) === "Môj plán") {
+    if ((await page.locator(".player-bar__step").first().innerText()) === "Môj plán") {
       await shot(page, "31-legacy-strategy", false);
       await page.locator(".lp-choices button").first().click();
       await page.waitForTimeout(900); // 550 ms auto-advance

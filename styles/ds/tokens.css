@@ -85,6 +85,12 @@
   --s-7: 28px;
   --s-8: 32px;
   --s-11: 44px;
+  /* v2 steps that the 4pt index above lacks (§1.5) */
+  --sp-14: 14px;
+  --sp-18: 18px;
+  --sp-22: 22px;
+  --sp-64: 64px;
+  --sec-gap: 44px;           /* section gap: 44 mobile, 64 desktop (v2.css) */
 
   /* screen margins */
   --margin-tab: 20px;       /* tab screens, detail, question step */
@@ -102,6 +108,12 @@
   --r-callout: 18px;
   --r-card: 20px;           /* recommended card, sheet, dialog */
   --r-bar: 3px;
+  /* v2 radii (§1.5) */
+  --r-tile-s: 10px;
+  --r-tile: 12px;
+  --r-control: 16px;
+  --r-hero: 24px;
+  --r-cover: 28px;
 
   /* ---- targets ---- */
   --target: 44px;
@@ -129,6 +141,9 @@
   --t-scrim: 200ms;
   --t-progress: 240ms;
   --t-sheet: 260ms;
+  --ease-v2: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-move: 320ms;
+  --t-fill: 600ms;
 
   /* ---- safe areas (§10) ---- */
   --safe-top: env(safe-area-inset-top, 0px);
@@ -236,5 +251,174 @@ body:has(.ev) {
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) body:has(.ev) {
     background: #0c1322;
+  }
+}
+
+
+/* ==========================================================================
+   Design v2 palette (design/v2/SPEC.md §1). Applied ONLY where a layout opts in
+   with `<DsRoot className="ev-v2">` (the parent area). The therapist portal,
+   auth and the legacy player keep the palette above until they move to v2.
+   The v2 names are the source of truth; the pre-v2 names (--bg, --surface, …)
+   are aliases that keep unmigrated screens working inside an ev-v2 root.
+   --cream and --ink-line are NOT defined here: app/globals.css owns them and the legacy
+   stylesheets (styles/app.css) read them, so a v2 token must never reuse those names.
+   ========================================================================== */
+.ev.ev-v2 {
+  --font-display: var(--font-read);
+  --r-tag: 6px;
+  --paper: #fafaf8;          /* page ground */
+  --paper-2: #f0eee8;        /* wells, tracks, segmented bg */
+  --card: #ffffff;
+  --ink: #191813;
+  --ink-2: #57544b;          /* body */
+  --ink-3: #67645a;          /* captions, kickers */
+  --rule: #e9e6de;           /* hairlines */
+  --rule-strong: #d6d1c5;    /* outline buttons, switch off */
+  --accent: #23649f;         /* the ONE action colour = app-icon blue */
+  --accent-press: #1d5587;
+  --accent-tint: #e4edf5;
+  --on-accent: #ffffff;
+  --brand-deep: #23407a;     /* landing deep blue: initials, rare display accents; never on buttons */
+  --brand: #345eac;          /* sphere dots, kicker dash */
+  --spark: #f4c25a;          /* amber bulb of the icon; decoration only, never text */
+  --icon-blue: #23649f;
+  --danger: #9b2f2f;
+
+  /* pre-v2 names (aliases) */
+  --bg: var(--paper);
+  --surface: var(--card);
+  --raised: var(--card);
+  --fill: var(--paper-2);
+  --text: var(--ink);
+  --soft: var(--ink-2);
+  --line: var(--rule);
+  --line-strong: var(--rule-strong);
+  --control: #8a8473;
+  --focus: var(--accent);
+  --scrim: rgba(25, 24, 19, 0.4);
+
+  /* tiers (unchanged): hues do not rank — sage, ochre, lavender; red is never used */
+  --strong-tint: #e2ebe2;  --strong-ink: #38634a;  --strong-mark: #4b8a70;
+  --partial-tint: #f2e9d3; --partial-ink: #73551a; --partial-mark: #a07224;
+  --needs-tint: #e8e5f2;   --needs-ink: #544c8a;   --needs-mark: #7b78b6;
+
+  /* the 5 conversation areas (§1.3): identity, never action */
+  --stories-tint: #f5e6dc;  --stories-ink: #874127;  --stories-mark: #c7724b;
+  --logic-tint: #dcebe8;    --logic-ink: #1f5f5a;    --logic-mark: #3f8c84;
+  --feelings-tint: #f5e3e6; --feelings-ink: #893a50; --feelings-mark: #c06a82;
+  --sounds-tint: #e1eaf5;   --sounds-ink: #2b5586;   --sounds-mark: #5b87be;
+  --thinking-tint: #e9ebd9; --thinking-ink: #4f591d; --thinking-mark: #8c9843;
+
+  /* elevation (§1.5) */
+  --sh-1: 0 1px 2px rgba(25, 24, 19, 0.04), 0 10px 28px -18px rgba(25, 24, 19, 0.22);
+  --sh-2: 0 1px 2px rgba(25, 24, 19, 0.04), 0 30px 60px -34px rgba(25, 24, 19, 0.34);
+  --sh-print: 0 1px 2px rgba(25, 24, 19, 0.08), 0 18px 30px -16px rgba(25, 24, 19, 0.35);
+  --sh-cta: 0 14px 30px -14px rgba(35, 100, 159, 0.6);
+  --ring: 0 0 0 1px rgba(25, 24, 19, 0.06);
+  --shadow-card: var(--sh-1);
+  --shadow-thumb: 0 1px 2px rgba(25, 24, 19, 0.1);
+  --shadow-sheet: 0 -8px 32px rgba(25, 24, 19, 0.14);
+  /* centred dialogs (wide sheets, confirm) */
+  --shadow-dialog: 0 2px 6px rgba(25, 24, 19, 0.06), 0 16px 48px rgba(25, 24, 19, 0.16);
+
+}
+
+[data-theme="dark"] .ev.ev-v2 {
+  color-scheme: dark;
+  --paper: #0e131d;
+  --paper-2: #1a2130;
+  --card: #151b27;
+  --ink: #eeece6;
+  --ink-2: #b4b8c2;
+  --ink-3: #969cab;
+  --rule: #252d3d;
+  --rule-strong: #343e52;
+  --accent: #8cc0ea;
+  --accent-press: #a3cdf0;
+  --accent-tint: #18293f;
+  --on-accent: #0c1322;
+  --brand-deep: #a9c1ee;
+  --brand: #7d9edb;
+  --danger: #f0a3a3;
+
+  --control: #6b7896;
+  --scrim: rgba(3, 6, 14, 0.6);
+
+  --strong-tint: #182a25;  --strong-ink: #a3cbae;  --strong-mark: #6fb597;
+  --partial-tint: #2b2516; --partial-ink: #dcc184; --partial-mark: #c99a4a;
+  --needs-tint: #22213b;   --needs-ink: #bbb5e6;   --needs-mark: #928fd6;
+
+  --stories-tint: #2c211b;  --stories-ink: #efbd9f;  --stories-mark: #d98c66;
+  --logic-tint: #142826;    --logic-ink: #96d2c8;    --logic-mark: #5fb0a6;
+  --feelings-tint: #2d1c22; --feelings-ink: #eeadbf; --feelings-mark: #d27f97;
+  --sounds-tint: #17233a;   --sounds-ink: #abc7ee;   --sounds-mark: #7ba3da;
+  --thinking-tint: #22251a; --thinking-ink: #cdd494; --thinking-mark: #a6b25c;
+
+  /* dark: no drop shadows, every elevation is a 1px ring */
+  --sh-1: 0 0 0 1px #222a3a;
+  --sh-2: 0 0 0 1px #252e40;
+  --sh-print: 0 0 0 1px #2a3346, 0 18px 30px -18px rgba(0, 0, 0, 0.7);
+  --sh-cta: none;
+  --ring: 0 0 0 1px #222a3a;
+  --shadow-thumb: none;
+  --shadow-sheet: 0 -1px 0 #252d3d;
+  --shadow-dialog: 0 0 0 1px #252d3d;
+}
+
+/* ---------- dark v2, no-JS fallback ("Podľa systému" before the script ran) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .ev.ev-v2 {
+    color-scheme: dark;
+    --paper: #0e131d;
+    --paper-2: #1a2130;
+    --card: #151b27;
+    --ink: #eeece6;
+    --ink-2: #b4b8c2;
+    --ink-3: #969cab;
+    --rule: #252d3d;
+    --rule-strong: #343e52;
+    --accent: #8cc0ea;
+    --accent-press: #a3cdf0;
+    --accent-tint: #18293f;
+    --on-accent: #0c1322;
+    --brand-deep: #a9c1ee;
+    --brand: #7d9edb;
+    --danger: #f0a3a3;
+
+    --control: #6b7896;
+    --scrim: rgba(3, 6, 14, 0.6);
+
+    --strong-tint: #182a25;  --strong-ink: #a3cbae;  --strong-mark: #6fb597;
+    --partial-tint: #2b2516; --partial-ink: #dcc184; --partial-mark: #c99a4a;
+    --needs-tint: #22213b;   --needs-ink: #bbb5e6;   --needs-mark: #928fd6;
+
+    --stories-tint: #2c211b;  --stories-ink: #efbd9f;  --stories-mark: #d98c66;
+    --logic-tint: #142826;    --logic-ink: #96d2c8;    --logic-mark: #5fb0a6;
+    --feelings-tint: #2d1c22; --feelings-ink: #eeadbf; --feelings-mark: #d27f97;
+    --sounds-tint: #17233a;   --sounds-ink: #abc7ee;   --sounds-mark: #7ba3da;
+    --thinking-tint: #22251a; --thinking-ink: #cdd494; --thinking-mark: #a6b25c;
+
+    --sh-1: 0 0 0 1px #222a3a;
+    --sh-2: 0 0 0 1px #252e40;
+    --sh-print: 0 0 0 1px #2a3346, 0 18px 30px -18px rgba(0, 0, 0, 0.7);
+    --sh-cta: none;
+    --ring: 0 0 0 1px #222a3a;
+    --shadow-thumb: none;
+    --shadow-sheet: 0 -1px 0 #252d3d;
+    --shadow-dialog: 0 0 0 1px #252d3d;
+  }
+}
+
+/* The page behind a v2 root (overscroll areas) */
+body:has(.ev-v2) {
+  background: #fafaf8;
+}
+[data-theme="dark"] body:has(.ev-v2) {
+  background: #0e131d;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) body:has(.ev-v2) {
+    background: #0e131d;
   }
 }

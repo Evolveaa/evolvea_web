@@ -57,16 +57,17 @@
     "switch": "Wechseln",
     "pillLabel": "{value} übt. Kind wechseln",
     "age": "{n, plural, one {# Jahr} other {# Jahre}}",
-    "ageUnknown": "Alter nicht angegeben"
+    "ageUnknown": "Alter nicht angegeben",
+    "switchChild": "Kind wechseln"
   },
   "redeem": {
     "title": "Code vom Logopäden eingeben",
     "lead": "Der Code verbindet Ihr Kind mit seinem Logopäden. Sie haben ihn mit der Einladung erhalten.",
-    "codeLabel": "Einladungscode",
+    "codeLabel": "Code des Logopäden",
     "codeHint": "8 Zeichen, zum Beispiel ABCD2345.",
     "noCodeTitle": "Kein Code?",
     "noCodeBody": "Fragen Sie Ihren Logopäden. Er erstellt ihn in wenigen Sekunden und schickt ihn Ihnen per E-Mail.",
-    "link": "Kind verbinden",
+    "link": "Verbinden",
     "linking": "Wird verbunden…",
     "linked": "Ihr Kind ist mit dem Logopäden verbunden."
   },
@@ -81,6 +82,7 @@
     "note": "Nachricht vom Logopäden",
     "week": "Diese Woche",
     "itemMeta": "{n}× pro Woche · diese Woche {count}×",
+    "perWeek": "{n}× pro Woche",
     "targetMet": "Für diese Woche erledigt",
     "rhythm": "Empfohlener Wochenrhythmus",
     "rhythmLead": "So können Sie die Übungen über die Woche verteilen. Wenn Sie einen Tag auslassen, geht nichts verloren: Unter Übungen sehen Sie immer, was als Nächstes kommt.",
@@ -178,7 +180,7 @@
     "voiceError": "Die Änderung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
     "settings": "Einstellungen",
     "app": "Über die App",
-    "aboutMethod": "Über die Methode",
+    "aboutMethod": "So funktioniert es",
     "privacy": "Datenschutz und Daten",
     "account": "Konto",
     "email": "E-Mail",
@@ -195,7 +197,88 @@
     "deleteConfirm": "Endgültig löschen",
     "deleteKeep": "Daten behalten",
     "deleteError": "Die Daten konnten nicht gelöscht werden. Bitte versuchen Sie es erneut.",
-    "version": "Version {version}"
+    "version": "Version {version}",
+    "familyTitle": "Profil",
+    "conversations": "{n, plural, one {Gespräch zusammen} other {Gespräche zusammen}}",
+    "noConversations": "Das erste Gespräch wartet auf Sie.",
+    "seeProgress": "Fortschritt ansehen",
+    "startFirst": "Gespräch wählen",
+    "edit": {
+      "open": "{name} bearbeiten",
+      "title": "Kind bearbeiten",
+      "avatar": "Bild des Kindes",
+      "avatarN": "Bild {n}"
+    },
+    "add": {
+      "submit": "Kind hinzufügen",
+      "done": "{name} wurde hinzugefügt.",
+      "tooMany": "Sie können keine weiteren Kinder hinzufügen.",
+      "error": "Das Kind konnte nicht hinzugefügt werden. Bitte versuchen Sie es erneut."
+    },
+    "set": {
+      "title": "Einstellungen",
+      "theme": "Darstellung",
+      "themeAuto": "Auto",
+      "textSize": "Textgröße",
+      "language": "Sprache",
+      "voice": "Antworten aufnehmen",
+      "voiceOff": "Aus. Nur für Sie und die Logopädin.",
+      "voiceOn": "An. Nur für Sie und die Logopädin."
+    },
+    "therapistCard": {
+      "role": "Logopäde",
+      "since": "Logopäde · verbunden seit {date}",
+      "lastNote": "Letzte Nachricht",
+      "write": "Schreiben",
+      "plan": "Plan",
+      "unread": "{n, plural, one {# neue Nachricht} other {# neue Nachrichten}}"
+    },
+    "connect": {
+      "cardTitle": "Arbeiten Sie mit einem Logopäden?",
+      "cardLead": "Verbinden Sie ihn per Code und sehen Sie Plan und Nachrichten.",
+      "cardAction": "Mit Code verbinden",
+      "sheetTitle": "Logopäden verbinden",
+      "lead": "Geben Sie den 8-stelligen Code des Logopäden für {child} ein.",
+      "codeLabel": "Code des Logopäden",
+      "charLabel": "Zeichen {n} von {total}",
+      "submit": "Verbinden",
+      "submitting": "Wird verbunden…",
+      "noCode": "Den Code schickt Ihnen der Logopäde per E-Mail. Ohne ihn üben Sie allein weiter.",
+      "errors": {
+        "invalid_code": "Diesen Code kennen wir nicht oder er wurde schon benutzt. Bitte prüfen Sie ihn.",
+        "already_linked": "Dieses Kind hat schon einen Logopäden.",
+        "not_your_child": "Dieses Kind gehört nicht zu Ihrem Konto.",
+        "only_parent": "Nur Eltern können einen Logopäden verbinden.",
+        "fields": "Geben Sie alle 8 Zeichen ein.",
+        "unknown": "Die Verbindung hat nicht geklappt. Bitte versuchen Sie es erneut."
+      },
+      "doneTitle": "Logopäde verbunden",
+      "doneNamed": "{name} ist bei Ihnen",
+      "doneLead": "Plan und Nachrichten für {child} finden Sie hier im Profil.",
+      "doneAction": "Fertig"
+    },
+    "acct": {
+      "delete": "Konto löschen",
+      "deleteCaption": "Endgültig, mit den Daten der Kinder",
+      "deleteTitle": "Das ganze Konto löschen?",
+      "lose": {
+        "a": "Die Profile aller Kinder und ihre Gespräche",
+        "b": "Nachrichten mit dem Logopäden und eventuelle Aufnahmen",
+        "c": "Ihr Anmeldekonto"
+      },
+      "irreversible": "Das lässt sich nicht rückgängig machen. Wir können nichts davon wiederherstellen.",
+      "typeLabel": "Zur Bestätigung tippen Sie {word}",
+      "deleteWord": "LÖSCHEN",
+      "deleteConfirm": "Konto endgültig löschen",
+      "deleting": "Wird gelöscht…",
+      "keep": "Konto behalten",
+      "deleteError": "Das Konto konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.",
+      "deleteOnlyParent": "Dieses Konto kann nur ein Elternteil löschen.",
+      "deletedTitle": "Konto gelöscht",
+      "deletedLead": "Alle Daten sind weg. Danke, dass Sie bei uns waren.",
+      "deletedAction": "Fertig"
+    },
+    "disclaimer": "Evolvea unterstützt Sprache und Denken zu Hause und ersetzt keinen Logopäden."
   },
   "about": {
     "intro": "Wie die Übungen funktionieren, auf welcher Forschung sie beruhen und was gut zu wissen ist.",

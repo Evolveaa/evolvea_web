@@ -7,7 +7,7 @@
   "tabs": {
     "exercises": "Cvičenia",
     "progress": "Pokrok",
-    "about": "O metóde",
+    "about": "Ako to funguje",
     "messages": "Správy",
     "profile": "Profil"
   },
@@ -316,8 +316,8 @@
     }
   },
   "about": {
-    "title": "O metóde",
-    "howItWorks": "Ako to funguje",
+    "title": "Ako to funguje",
+    "howItWorks": "Ako rozhovor prebieha",
     "research": "Výskum, na ktorom cvičenia stoja",
     "principles": "Dôležité vedieť",
     "references": "Zdroje",

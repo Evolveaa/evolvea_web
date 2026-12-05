@@ -5,7 +5,7 @@
  * Pure + isomorphic (unit-tested; also used by scripts/check-messages.mjs's
  * expectations).
  */
-export const MESSAGE_NAMESPACES = ["ev", "evPlayer", "evLegacy", "evParent", "evTherapist", "evAuth"] as const;
+export const MESSAGE_NAMESPACES = ["ev", "evPlayer", "evLegacy", "evParent", "evTherapist", "evAuth", "evV2", "evHome"] as const;
 export type MessageNamespace = (typeof MESSAGE_NAMESPACES)[number];
 
 export type Messages = Record<string, unknown>;

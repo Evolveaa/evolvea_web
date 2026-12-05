@@ -57,16 +57,17 @@
     "switch": "Prepnúť",
     "pillLabel": "Cvičí {value}. Prepnúť dieťa",
     "age": "{n, plural, one {# rok} few {# roky} other {# rokov}}",
-    "ageUnknown": "Vek neuvedený"
+    "ageUnknown": "Vek neuvedený",
+    "switchChild": "Prepnúť dieťa"
   },
   "redeem": {
     "title": "Zadajte kód od logopéda",
     "lead": "Kód prepojí vaše dieťa s jeho logopédom. Dostali ste ho v pozvánke.",
-    "codeLabel": "Kód pozvánky",
+    "codeLabel": "Kód od logopéda",
     "codeHint": "8 znakov, napríklad ABCD2345.",
     "noCodeTitle": "Nemáte kód?",
     "noCodeBody": "Požiadajte oň svojho logopéda. Vytvorí ho za pár sekúnd a pošle vám ho e-mailom.",
-    "link": "Prepojiť dieťa",
+    "link": "Prepojiť",
     "linking": "Prepájame…",
     "linked": "Dieťa je prepojené s logopédom."
   },
@@ -81,6 +82,7 @@
     "note": "Odkaz od logopéda",
     "week": "Tento týždeň",
     "itemMeta": "{n}× týždenne · tento týždeň {count}×",
+    "perWeek": "{n}× týždenne",
     "targetMet": "Tento týždeň splnené",
     "rhythm": "Odporúčaný týždenný rytmus",
     "rhythmLead": "Takto si môžete cvičenia rozložiť počas týždňa. Ak deň vynecháte, nič sa nestratí: na Cvičeniach vždy uvidíte, čo je na rade.",
@@ -178,7 +180,7 @@
     "voiceError": "Zmenu sa nepodarilo uložiť. Skúste to znova.",
     "settings": "Nastavenia",
     "app": "O aplikácii",
-    "aboutMethod": "O metóde",
+    "aboutMethod": "Ako to funguje",
     "privacy": "Súkromie a údaje",
     "account": "Účet",
     "email": "E-mail",
@@ -195,7 +197,88 @@
     "deleteConfirm": "Vymazať natrvalo",
     "deleteKeep": "Ponechať údaje",
     "deleteError": "Údaje sa nepodarilo vymazať. Skúste to znova.",
-    "version": "Verzia {version}"
+    "version": "Verzia {version}",
+    "familyTitle": "Profil",
+    "conversations": "{n, plural, one {rozhovor spolu} few {rozhovory spolu} other {rozhovorov spolu}}",
+    "noConversations": "Prvý rozhovor vás čaká.",
+    "seeProgress": "Pozrieť pokrok",
+    "startFirst": "Vybrať rozhovor",
+    "edit": {
+      "open": "Upraviť dieťa {name}",
+      "title": "Upraviť dieťa",
+      "avatar": "Obrázok dieťaťa",
+      "avatarN": "Obrázok {n}"
+    },
+    "add": {
+      "submit": "Pridať dieťa",
+      "done": "{name} je pridané.",
+      "tooMany": "Viac detí už pridať nemôžete.",
+      "error": "Dieťa sa nepodarilo pridať. Skúste to znova."
+    },
+    "set": {
+      "title": "Nastavenia",
+      "theme": "Vzhľad",
+      "themeAuto": "Auto",
+      "textSize": "Veľkosť textu",
+      "language": "Jazyk",
+      "voice": "Nahrávať odpovede",
+      "voiceOff": "Vypnuté. Len pre vás a logopéda.",
+      "voiceOn": "Zapnuté. Len pre vás a logopéda."
+    },
+    "therapistCard": {
+      "role": "Logopéd",
+      "since": "Logopéd · prepojení od {date}",
+      "lastNote": "Posledná správa",
+      "write": "Napísať",
+      "plan": "Plán",
+      "unread": "{n, plural, one {# nová správa} few {# nové správy} other {# nových správ}}"
+    },
+    "connect": {
+      "cardTitle": "Spolupracujete s logopédom?",
+      "cardLead": "Prepojte sa kódom a uvidíte jeho plán aj správy.",
+      "cardAction": "Prepojiť kódom",
+      "sheetTitle": "Prepojiť s logopédom",
+      "lead": "Zadajte 8-znakový kód od logopéda pre dieťa {child}.",
+      "codeLabel": "Kód od logopéda",
+      "charLabel": "Znak {n} z {total}",
+      "submit": "Prepojiť",
+      "submitting": "Prepájame…",
+      "noCode": "Kód vám pošle logopéd e-mailom. Bez neho cvičíte ďalej sami.",
+      "errors": {
+        "invalid_code": "Tento kód nepoznáme alebo už bol použitý. Skontrolujte ho.",
+        "already_linked": "Toto dieťa už logopéda má.",
+        "not_your_child": "Toto dieťa nepatrí k vášmu účtu.",
+        "only_parent": "Logopéda môže prepojiť len rodič.",
+        "fields": "Zadajte všetkých 8 znakov.",
+        "unknown": "Prepojenie sa nepodarilo. Skúste to znova."
+      },
+      "doneTitle": "Logopéd je prepojený",
+      "doneNamed": "{name} je s vami",
+      "doneLead": "Jeho plán a správy pre dieťa {child} nájdete tu v Profile.",
+      "doneAction": "Hotovo"
+    },
+    "acct": {
+      "delete": "Vymazať účet",
+      "deleteCaption": "Natrvalo, aj s údajmi detí",
+      "deleteTitle": "Vymazať celý účet?",
+      "lose": {
+        "a": "Profily všetkých detí a ich rozhovory",
+        "b": "Správy s logopédom a prípadné nahrávky",
+        "c": "Váš prihlasovací účet"
+      },
+      "irreversible": "Toto sa nedá vrátiť späť. Nič z toho nevieme obnoviť.",
+      "typeLabel": "Na potvrdenie napíšte {word}",
+      "deleteWord": "VYMAZAŤ",
+      "deleteConfirm": "Vymazať účet natrvalo",
+      "deleting": "Maže sa…",
+      "keep": "Ponechať účet",
+      "deleteError": "Účet sa nepodarilo vymazať. Skúste to znova.",
+      "deleteOnlyParent": "Tento účet môže vymazať len rodič.",
+      "deletedTitle": "Účet je vymazaný",
+      "deletedLead": "Všetky údaje sú preč. Ďakujeme, že ste s nami boli.",
+      "deletedAction": "Hotovo"
+    },
+    "disclaimer": "Evolvea podporuje rozvoj reči a myslenia doma, nenahrádza logopéda."
   },
   "about": {
     "intro": "Ako fungujú cvičenia, z akého výskumu vychádzajú a čo je dobré vedieť.",

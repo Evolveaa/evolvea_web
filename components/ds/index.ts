@@ -49,5 +49,5 @@ export {
 export { Skeleton, SkeletonFrame, SkeletonRows, ScreenSkeleton, PlayerSkeleton } from "./Skeleton";
 export { ThemeSetting, LanguageSetting } from "./Settings";
 export { ThemeSync } from "./ThemeSync";
-export { dsViewport } from "./viewport";
+export { dsViewport, dsViewportV2 } from "./viewport";
 export { TEXT_SCALES, TEXT_SCALE_NAMES, textScaleIndex } from "@/lib/ui/textScale";

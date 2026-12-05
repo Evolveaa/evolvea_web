@@ -18,7 +18,8 @@
     "weak_password": "The password must be at least 8 characters.",
     "rate_limit": "Too many attempts. Please try again in a moment.",
     "unknown": "Something went wrong. Please try again.",
-    "callback": "This link is no longer valid. Sign in, or request a new one."
+    "callback": "This link is no longer valid. Sign in, or request a new one.",
+    "closed": "Parents are joining the waiting list for now. Please sign up on the homepage."
   },
   "login": {
     "title": "Sign in",
@@ -34,7 +35,7 @@
   },
   "register": {
     "title": "Sign up",
-    "lead": "Parents link up with their speech therapist after signing up, using the code from the invitation.",
+    "lead": "Choose who you are. A speech therapist can be connected later, with a code.",
     "roleLabel": "Who are you?",
     "roleParent": "Parent",
     "roleParentHint": "I will practise with my child at home.",
@@ -51,7 +52,12 @@
     "goLogin": "Sign in",
     "sentTitle": "Check your email",
     "sentLead": "We sent a confirmation link to {value}. Click it and your account will be ready.",
-    "backToLogin": "Back to sign in"
+    "backToLogin": "Back to sign in",
+    "closedKicker": "Early access",
+    "closedTitle": "Parents are joining the waiting list for now",
+    "closedLead": "Evolvea for parents is not open yet. Join the list and we will get in touch with you among the first.",
+    "closedCta": "Join the waiting list",
+    "closedNote": "Speech therapists can register right away: choose Speech therapist above."
   },
   "resend": {
     "action": "Send confirmation again",

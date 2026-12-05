@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import RegisterForm from "@/components/auth/RegisterForm";
+import { PARENT_SIGNUP_OPEN } from "@/lib/signup";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("evAuth.register");
@@ -8,5 +9,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function RegisterPage() {
-  return <RegisterForm />;
+  return <RegisterForm parentSignupOpen={PARENT_SIGNUP_OPEN} />;
 }

@@ -682,6 +682,11 @@ export type Database = {
     }
     Functions: {
       can_access_exercise: { Args: { p_exercise: string }; Returns: boolean }
+      create_own_child: {
+        Args: { p_avatar?: string; p_birth_year?: number; p_first_name: string }
+        Returns: string
+      }
+      delete_my_account: { Args: never; Returns: undefined }
       generate_invite_code: { Args: never; Returns: string }
       is_parent_of: { Args: { p_child: string }; Returns: boolean }
       is_therapist_of: { Args: { p_child: string }; Returns: boolean }
@@ -690,6 +695,10 @@ export type Database = {
         Returns: Database["public"]["Enums"]["user_role"]
       }
       redeem_invite: { Args: { p_code: string }; Returns: string }
+      redeem_invite_for_child: {
+        Args: { p_child_id: string; p_code: string }
+        Returns: string
+      }
       shares_child: { Args: { p_profile: string }; Returns: boolean }
     }
     Enums: {

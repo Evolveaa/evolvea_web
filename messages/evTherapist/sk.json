@@ -47,7 +47,10 @@
     "composerLabel": "Nová správa",
     "composerPlaceholder": "Napíšte správu…",
     "send": "Odoslať",
-    "sending": "Odosielam…"
+    "sending": "Odosielam…",
+    "planKicker": "Nový plán",
+    "planOpen": "Zobraziť plán",
+    "welcomeTitle": "Logopéd je pripojený"
   },
   "session": {
     "metaLabel": "Sebahodnotenie dieťaťa",

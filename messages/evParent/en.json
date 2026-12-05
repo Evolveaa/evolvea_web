@@ -57,17 +57,18 @@
     "switch": "Switch",
     "pillLabel": "{value} is practising. Switch child",
     "age": "{n, plural, one {# year old} other {# years old}}",
-    "ageUnknown": "Age not set"
+    "ageUnknown": "Age not set",
+    "switchChild": "Switch child"
   },
   "redeem": {
     "title": "Enter the code from your therapist",
     "lead": "The code links your child with their speech therapist. You received it in the invitation.",
-    "codeLabel": "Invitation code",
+    "codeLabel": "Therapist code",
     "codeHint": "8 characters, for example ABCD2345.",
     "noCodeTitle": "No code?",
     "noCodeBody": "Ask your speech therapist. They can create one in a few seconds and email it to you.",
-    "link": "Link child",
-    "linking": "Linking…",
+    "link": "Connect",
+    "linking": "Connecting…",
     "linked": "Your child is linked with the therapist."
   },
   "detail": {
@@ -81,6 +82,7 @@
     "note": "Note from your therapist",
     "week": "This week",
     "itemMeta": "{n}× a week · {count}× this week",
+    "perWeek": "{n}× a week",
     "targetMet": "Done for this week",
     "rhythm": "Suggested weekly rhythm",
     "rhythmLead": "This is one way to spread the exercises over the week. If you skip a day, nothing is lost: Exercises always shows what comes next.",
@@ -178,7 +180,7 @@
     "voiceError": "The change could not be saved. Please try again.",
     "settings": "Settings",
     "app": "About the app",
-    "aboutMethod": "About the method",
+    "aboutMethod": "How it works",
     "privacy": "Privacy and data",
     "account": "Account",
     "email": "Email",
@@ -195,7 +197,88 @@
     "deleteConfirm": "Delete permanently",
     "deleteKeep": "Keep data",
     "deleteError": "The data could not be deleted. Please try again.",
-    "version": "Version {version}"
+    "version": "Version {version}",
+    "familyTitle": "Profile",
+    "conversations": "{n, plural, one {conversation together} other {conversations together}}",
+    "noConversations": "Your first conversation is waiting.",
+    "seeProgress": "See progress",
+    "startFirst": "Choose a conversation",
+    "edit": {
+      "open": "Edit {name}",
+      "title": "Edit child",
+      "avatar": "Child picture",
+      "avatarN": "Picture {n}"
+    },
+    "add": {
+      "submit": "Add child",
+      "done": "{name} was added.",
+      "tooMany": "You cannot add more children.",
+      "error": "Could not add the child. Please try again."
+    },
+    "set": {
+      "title": "Settings",
+      "theme": "Appearance",
+      "themeAuto": "Auto",
+      "textSize": "Text size",
+      "language": "Language",
+      "voice": "Record answers",
+      "voiceOff": "Off. Only for you and the therapist.",
+      "voiceOn": "On. Only for you and the therapist."
+    },
+    "therapistCard": {
+      "role": "Speech therapist",
+      "since": "Speech therapist · connected on {date}",
+      "lastNote": "Last message",
+      "write": "Write",
+      "plan": "Plan",
+      "unread": "{n, plural, one {# new message} other {# new messages}}"
+    },
+    "connect": {
+      "cardTitle": "Working with a speech therapist?",
+      "cardLead": "Connect them with a code to see their plan and messages.",
+      "cardAction": "Connect with a code",
+      "sheetTitle": "Connect with a therapist",
+      "lead": "Enter the 8-character code from the therapist for {child}.",
+      "codeLabel": "Therapist code",
+      "charLabel": "Character {n} of {total}",
+      "submit": "Connect",
+      "submitting": "Connecting…",
+      "noCode": "The therapist sends you the code by e-mail. Without it you carry on on your own.",
+      "errors": {
+        "invalid_code": "We do not know this code, or it was already used. Please check it.",
+        "already_linked": "This child already has a therapist.",
+        "not_your_child": "This child does not belong to your account.",
+        "only_parent": "Only a parent can connect a therapist.",
+        "fields": "Enter all 8 characters.",
+        "unknown": "Could not connect. Please try again."
+      },
+      "doneTitle": "Therapist connected",
+      "doneNamed": "{name} is with you",
+      "doneLead": "Their plan and messages for {child} are here in Profile.",
+      "doneAction": "Done"
+    },
+    "acct": {
+      "delete": "Delete account",
+      "deleteCaption": "For good, with your children's data",
+      "deleteTitle": "Delete the whole account?",
+      "lose": {
+        "a": "The profiles of all your children and their conversations",
+        "b": "Messages with the therapist and any recordings",
+        "c": "Your sign-in account"
+      },
+      "irreversible": "This cannot be undone. We cannot restore any of it.",
+      "typeLabel": "To confirm, type {word}",
+      "deleteWord": "DELETE",
+      "deleteConfirm": "Delete account for good",
+      "deleting": "Deleting…",
+      "keep": "Keep my account",
+      "deleteError": "Could not delete the account. Please try again.",
+      "deleteOnlyParent": "Only a parent can delete this account.",
+      "deletedTitle": "Account deleted",
+      "deletedLead": "All data is gone. Thank you for being with us.",
+      "deletedAction": "Done"
+    },
+    "disclaimer": "Evolvea supports speech and thinking at home. It does not replace a speech therapist."
   },
   "about": {
     "intro": "How the exercises work, the research behind them and what is good to know.",

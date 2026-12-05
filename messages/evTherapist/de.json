@@ -47,7 +47,10 @@
     "composerLabel": "Neue Nachricht",
     "composerPlaceholder": "Nachricht schreiben…",
     "send": "Senden",
-    "sending": "Wird gesendet…"
+    "sending": "Wird gesendet…",
+    "planKicker": "Neuer Plan",
+    "planOpen": "Plan ansehen",
+    "welcomeTitle": "Logopäde verbunden"
   },
   "session": {
     "metaLabel": "Selbsteinschätzung des Kindes",

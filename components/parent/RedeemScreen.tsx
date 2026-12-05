@@ -1,24 +1,10 @@
-import { getTranslations } from "next-intl/server";
-import RedeemInviteForm from "@/components/app/RedeemInviteForm";
-import { signOutAction } from "@/lib/auth/actions";
+import { Onboarding } from "@/components/onboarding/Onboarding";
 
 /**
- * First login without a linked child (DESIGN-WEB §3.5, mockup g): onboarding
- * frame without the tab bar — "Odhlásiť sa" top right, wordmark, title, lede,
- * invite-code field, note, docked "Prepojiť dieťa".
+ * A signed-in parent without any child (Design v2 SPEC §4 Onboarding): the 3-step intro that ends in creating the
+ * child, with "Mám kód od logopéda" as the secondary path. Every parent page renders this while `getActiveChild()`
+ * is empty; the parent layout already hides the tab bar for it (`bare`).
  */
 export async function RedeemScreen() {
-  const t = await getTranslations("ev");
-  return (
-    <div className="l-screen pa-redeem">
-      <div className="pa-redeem__top">
-        <form action={signOutAction}>
-          <button type="submit" className="link pa-redeem__signout">
-            {t("common.signOut")}
-          </button>
-        </form>
-      </div>
-      <RedeemInviteForm variant="screen" />
-    </div>
-  );
+  return <Onboarding />;
 }

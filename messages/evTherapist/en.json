@@ -47,7 +47,10 @@
     "composerLabel": "New message",
     "composerPlaceholder": "Write a message…",
     "send": "Send",
-    "sending": "Sending…"
+    "sending": "Sending…",
+    "planKicker": "New plan",
+    "planOpen": "Show plan",
+    "welcomeTitle": "Therapist connected"
   },
   "session": {
     "metaLabel": "The child's reflection",

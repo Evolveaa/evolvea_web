@@ -3,56 +3,90 @@
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { Button, ConfirmDialog, Note } from "@/components/ds";
-import { hasDraftProgress, useConversationDraft } from "@/lib/conversation/draft";
+import { Button, ConfirmDialog } from "@/components/ds";
+import { V2Icon } from "@/components/v2";
+import { draftActions, hasDraftProgress, useConversationDraft } from "@/lib/conversation/draft";
 
 /**
- * Detail dock (DS §8.3, REDESIGN §1.3): "Začať", or — with a local draft of this
- * exercise — "Pokračovať" with the plain link "Začať odznova" above it. Without
- * access (only possible when billing is enabled) the one primary action is the activation. Reads the draft after mount.
+ * Detail dock (Design v2 SPEC §4 "Detail"): the screen's one `.btn`, the pause caption and the guards.
+ * - nothing in progress: "Začať rozhovor";
+ * - this conversation in progress: "Pokračovať" with the quiet "Začať odznova" above it (asks first);
+ * - ANOTHER conversation in progress: the start asks before it replaces it (the app's start guard, same
+ *   three choices as the player's dialog: continue the one in progress / discard and start / back).
+ * Reads the draft after mount (null on the server, so the first paint is always "Začať rozhovor").
  */
-export function DetailActions({ slug, childId, locked }: { slug: string; childId: string; locked: boolean }) {
-  const t = useTranslations("ev");
-  const tp = useTranslations("evParent.detail");
+export function DetailActions({ slug, childId, titles, title }: { slug: string; childId: string; titles: Record<string, string>; title: string }) {
+  const t = useTranslations("evV2.detail");
   const router = useRouter();
   const draft = useConversationDraft(childId);
   const [restartOpen, setRestartOpen] = useState(false);
+  const [otherOpen, setOtherOpen] = useState(false);
   const play = `/app/play/${slug}`;
+  const mine = draft?.slug === slug && hasDraftProgress(draft);
+  const other = draft && draft.slug !== slug && hasDraftProgress(draft) ? draft : null;
+  const otherTitle = other ? titles[other.slug] : undefined;
 
-  if (locked)
-    return (
-      <Button href="/app/checkout?from=home" prefetch={false}>
-        {tp("activate")}
-      </Button>
-    );
-  if (draft?.slug === slug && hasDraftProgress(draft))
-    return (
-      <>
-        <Button variant="text" onClick={() => setRestartOpen(true)} className="detail-restart">
-          {t("detail.restart")}
-        </Button>
-        <Button href={play}>{t("detail.continue")}</Button>
-        <ConfirmDialog
-          open={restartOpen}
-          title={t("home.restart.title")}
-          body={t("home.restart.body")}
-          confirmLabel={t("home.restart.confirm")}
-          cancelLabel={t("common.cancel")}
-          onCancel={() => setRestartOpen(false)}
-          onConfirm={() => {
-            setRestartOpen(false);
-            router.push(`${play}?restart=1`);
-          }}
-        />
-      </>
-    );
-  return <Button href={play}>{t("detail.start")}</Button>;
-}
+  return (
+    <div className="v2d-dock">
+      <div className="v2d-dock__inner">
+        {mine ? (
+          <>
+            <button type="button" className="v2d-restart" onClick={() => setRestartOpen(true)}>
+              {t("restart")}
+            </button>
+            <Button href={play}>{t("continue")}</Button>
+          </>
+        ) : (
+          <Button
+            href={play}
+            onClick={(e) => {
+              if (!other) return;
+              e.preventDefault();
+              setOtherOpen(true);
+            }}
+          >
+            {t("start")}
+          </Button>
+        )}
+        <p className="v2-cap v2d-pause">
+          <V2Icon name="info" size="xs" />
+          {t("pause")}
+        </p>
+      </div>
 
-/** "Máte rozpracované „…“." when a different exercise is unfinished (the player asks before replacing it). */
-export function DetailOtherDraft({ slug, childId, titles }: { slug: string; childId: string; titles: Record<string, string> }) {
-  const t = useTranslations("ev");
-  const draft = useConversationDraft(childId);
-  if (!draft || draft.slug === slug || !hasDraftProgress(draft) || !titles[draft.slug]) return null;
-  return <Note className="detail-other">{t("detail.activeOther", { title: titles[draft.slug] })}</Note>;
+      <ConfirmDialog
+        open={restartOpen}
+        title={t("restartTitle")}
+        body={t("restartBody")}
+        confirmLabel={t("restartConfirm")}
+        cancelLabel={t("cancel")}
+        onCancel={() => setRestartOpen(false)}
+        onConfirm={() => {
+          setRestartOpen(false);
+          router.push(`${play}?restart=1`);
+        }}
+      />
+      <ConfirmDialog
+        open={otherOpen && !!other}
+        title={t("dialog.title")}
+        body={otherTitle ? t("dialog.body", { title: otherTitle, next: title }) : t("dialog.bodyNoTitle", { next: title })}
+        primary="confirm"
+        confirmLabel={t("dialog.keep")}
+        cancelLabel={t("dialog.back")}
+        onCancel={() => setOtherOpen(false)}
+        onConfirm={() => {
+          setOtherOpen(false);
+          if (other) router.push(`/app/play/${other.slug}`);
+        }}
+        extra={{
+          label: t("dialog.discard"),
+          onClick: () => {
+            setOtherOpen(false);
+            draftActions(childId).discard();
+            router.push(play);
+          },
+        }}
+      />
+    </div>
+  );
 }

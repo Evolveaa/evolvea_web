@@ -168,6 +168,39 @@ function subscribe(scope: string, listener: () => void): () => void {
 
 /* ---------------------------------------------------------------- public API */
 
+/**
+ * Forget everything this browser keeps about the family's children: every local conversation draft (the child's
+ * answers), their `evcv_<id>` cookie mirrors and the per-child age-chip cookies `evage_<id>`. Called after the
+ * account was deleted.
+ */
+export function clearAllDrafts(): void {
+  if (typeof window === "undefined") return;
+  try {
+    const keys: string[] = [];
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const k = window.localStorage.key(i);
+      if (k?.startsWith(PREFIX)) keys.push(k);
+    }
+    for (const k of keys) window.localStorage.removeItem(k);
+  } catch {
+    /* storage blocked: nothing was kept there */
+  }
+  try {
+    for (const part of document.cookie.split(";")) {
+      const name = part.split("=")[0]?.trim();
+      if (!name) continue;
+      if (name.startsWith("evcv_")) document.cookie = `${name}=; Path=/app; Max-Age=0; SameSite=Lax`;
+      if (name.startsWith("evage_")) document.cookie = `${name}=; Path=/; Max-Age=0; SameSite=Lax`;
+    }
+  } catch {
+    /* cookies blocked */
+  }
+  for (const scope of [...snapshots.keys()]) {
+    snapshots.delete(scope);
+    emit(scope);
+  }
+}
+
 /** Draft of the scope (child id or `"preview"`); null on the server and when there is none. */
 export function useConversationDraft(scope: string): ConversationDraft | null {
   return useSyncExternalStore(

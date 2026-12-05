@@ -24,5 +24,20 @@
     "lead": "The exercise content could not be loaded. Please let your speech therapist know.",
     "back": "Back to exercises",
     "closePreview": "Close preview"
-  }
+  },
+  "lvl": {
+    "strong": "Praise and move on",
+    "partial": "Build on it",
+    "needs": "A small hint"
+  },
+  "sayPlaceholder": "Tap what the answer was closest to.",
+  "examplesRow": "Example answers and why",
+  "expandPicture": "Show the picture full screen",
+  "pictureCaption": "Picture {n} of {total} · show it to the child",
+  "pictureCaptionOne": "Show it to the child",
+  "showPictureN": "Show picture {n}",
+  "wrapTitle": "Today you went through {n, plural, =1 {one question} =2 {two questions} =3 {three questions} =4 {four questions} =5 {five questions} =6 {six questions} =7 {seven questions} =8 {eight questions} =9 {nine questions} =10 {ten questions} =11 {eleven questions} =12 {twelve questions} =13 {thirteen questions} =14 {fourteen questions} =15 {fifteen questions} other {# questions}} together",
+  "nextQuestion": "Next question",
+  "finish": "Finish",
+  "textSizeOpen": "Text size"
 }

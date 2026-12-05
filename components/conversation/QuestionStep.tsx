@@ -1,26 +1,11 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useId, useRef, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, type Ref } from "react";
-import { Button, Icon, Tag, TierGlyph } from "@/components/ds";
+import { useId, type ReactNode, type Ref } from "react";
+import { Segmented, V2Icon, V2TierGlyph, type SegmentedOption } from "@/components/v2";
 import { examplesOf, type ExampleIndex } from "@/lib/conversation/session";
 import { TIERS, type ContentLang, type ConversationQuestion, type Tier } from "@/lib/conversation/types";
 import { quote } from "./text";
-
-/** Arrow-key handling for a radiogroup of buttons: ←/↑ previous, →/↓ next, Home/End (wraps). */
-function roving(e: ReactKeyboardEvent<HTMLElement>, count: number, current: number, select: (i: number) => void) {
-  let next = -1;
-  if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (current + 1) % count;
-  else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (current - 1 + count) % count;
-  else if (e.key === "Home") next = 0;
-  else if (e.key === "End") next = count - 1;
-  if (next < 0) return;
-  e.preventDefault();
-  e.stopPropagation();
-  select(next);
-  const items = e.currentTarget.querySelectorAll<HTMLElement>('[role="radio"]');
-  items[next]?.focus();
-}
 
 export interface QuestionStepProps {
   question: ConversationQuestion;
@@ -28,227 +13,171 @@ export interface QuestionStepProps {
   contentLang: ContentLang;
   /** `lang` attribute for content text when it differs from the UI language */
   lang?: string;
-  /** chosen tier (null = not chosen yet → "before" state) */
+  /** chosen tier (null = not chosen yet: the "Povedzte" card shows its quiet placeholder) */
   tier: Tier | null;
   /** example shown within the tier (0 / 1) */
   example: ExampleIndex;
   onChoose: (tier: Tier) => void;
-  onExample: (i: ExampleIndex) => void;
-  onShowAll: () => void;
+  /** pick a tier AND one of its examples (the inline examples list) */
+  onUseAnswer: (tier: Tier, example: ExampleIndex) => void;
+  examplesOpen: boolean;
+  onExamplesOpen: (open: boolean) => void;
   onSkip: () => void;
   headingRef: Ref<HTMLHeadingElement>;
-  /** the stimulus during questions: picture strip / inline picture (picture exercises), under the question */
-  pictures?: ReactNode;
-  /** "Zobraziť príbeh" / "Zobraziť zadanie" button (story and parent exercises) */
+  /** "Zobraziť príbeh" / "Zobraziť zadanie" (story and parent exercises); picture exercises show the picture pane instead */
   reference?: ReactNode;
 }
 
-/** long questions get a smaller face before the choice so the tier choices start in the first viewport */
-const askClass = (text: string) =>
-  text.length > 180
-    ? "t-ask-compact cvp-q__ask"
-    : text.length > 120
-      ? "t-ask cvp-q__ask cvp-q__ask--long"
-      : "t-ask cvp-q__ask";
-
-/** DESIGN.md §8.4 question step — before choice (mockup #f) and after choice (#g). */
-export function QuestionStep(props: QuestionStepProps) {
-  return props.tier == null ? <Before {...props} /> : <After {...props} tier={props.tier} />;
-}
-
-function Before({ question, lang, onChoose, onShowAll, onSkip, headingRef, pictures, reference }: QuestionStepProps) {
-  const t = useTranslations("ev");
-  const labelId = useId();
-  const groupRef = useRef<HTMLDivElement>(null);
-  const onKey = (e: ReactKeyboardEvent<HTMLElement>) => {
-    // in the "before" state arrows only move focus; Enter / Space / click chooses
-    const items = groupRef.current?.querySelectorAll<HTMLElement>('[role="radio"]');
-    if (!items) return;
-    const cur = Array.from(items).indexOf(document.activeElement as HTMLElement);
-    roving(e, TIERS.length, cur < 0 ? 0 : cur, () => {});
-  };
-  return (
-    <div className="cvp-q">
-      <div className="cvp-q__top">
-        <div className={reference ? "cvp-q__head cvp-q__head--ref" : "cvp-q__head"}>
-          <h1 ref={headingRef} tabIndex={-1} className="cvp-heading">
-            <span className="t-over t-accent cvp-over">{t("player.ask")}</span>
-            <span className={askClass(question.text)} lang={lang}>
-              {question.text}
-            </span>
-          </h1>
-          {reference && <div className="cvp-q__ref">{reference}</div>}
-        </div>
-        {pictures}
-        <p className="cvp-q__meta">
-          <Tag>{t(`qtype.${question.type}.name`)}</Tag>
-          <span className="t-foot t-soft" lang={lang}>
-            {question.purpose}
-          </span>
-        </p>
-      </div>
-
-      <div className="cvp-q__bottom">
-        <h2 id={labelId} className="t-headline">
-          {t("player.howAnswered")}
-        </h2>
-        <p className="t-foot t-soft cvp-q__hint">{t("player.chooseHint")}</p>
-        <div ref={groupRef} className="cvp-choices" role="radiogroup" aria-labelledby={labelId} onKeyDown={onKey}>
-          {TIERS.map((k, i) => (
-            <button
-              key={k}
-              type="button"
-              role="radio"
-              aria-checked="false"
-              tabIndex={i === 0 ? 0 : -1}
-              className={`cvp-choice cvp-choice--${k}`}
-              onClick={() => onChoose(k)}
-              aria-keyshortcuts={String(i + 1)}
-            >
-              <TierGlyph tier={k} />
-              <span className="cvp-choice__text">
-                <span className="cvp-choice__label">{t(`tier.${k}.name`)}</span>
-                <span className="cvp-choice__hint">{t(`tier.${k}.hint`)}</span>
-              </span>
-            </button>
-          ))}
-        </div>
-        <div className="cvp-q__links">
-          <Button variant="text" className="cvp-q__all" onClick={onShowAll} aria-haspopup="dialog">
-            {t("player.showAll")}
-          </Button>
-          <Button variant="text" className="cvp-q__skip" onClick={onSkip}>
-            {t("player.skipQuestion")}
-          </Button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function After({
+/**
+ * Question step (SPEC §4 Player): read block, the neutral tier control, the "Povedzte" card, the collapsed examples.
+ * One layout for every state: choosing a tier never repaints the screen; only the text of the "Povedzte" card and the
+ * small level tag cross-fade (180 ms). Before a choice the card shows a quiet placeholder and the dock button is off.
+ */
+export function QuestionStep({
   question,
   contentLang,
   lang,
   tier,
   example,
   onChoose,
-  onExample,
-  onShowAll,
+  onUseAnswer,
+  examplesOpen,
+  onExamplesOpen,
+  onSkip,
   headingRef,
-  pictures,
   reference,
-}: QuestionStepProps & { tier: Tier }) {
+}: QuestionStepProps) {
   const t = useTranslations("ev");
-  const switchId = useId();
-  const exId = useId();
-  const examples = examplesOf(question, tier);
-  const ex = examples[Math.min(example, examples.length - 1)];
-  const tierIdx = TIERS.indexOf(tier);
+  const tp = useTranslations("evPlayer");
+  const tv = useTranslations("evV2");
+  const examples = tier ? examplesOf(question, tier) : null;
+  const ex = examples ? examples[Math.min(example, examples.length - 1)] : null;
+  const options: SegmentedOption<Tier>[] = TIERS.map((k) => ({ value: k, glyph: k, label: t(`tier.${k}.short`) }));
 
   return (
-    <div className="cvp-q cvp-q--after">
-      <div className="cvp-q__head">
-        <h1 ref={headingRef} tabIndex={-1} className="cvp-heading">
-          <span className="visually-hidden">{t("player.ask")}: </span>
-          <span className="t-ask-compact" lang={lang}>
-            {question.text}
-          </span>
-        </h1>
-        {reference && <div className="cvp-q__ref">{reference}</div>}
-      </div>
-      {pictures}
+    <div className="cvp-q">
+      {reference && <div className="cvp-q__ref">{reference}</div>}
 
-      <span id={switchId} className="visually-hidden">
-        {t("player.howAnswered")}
-      </span>
-      <div
-        className="cvp-switch"
-        role="radiogroup"
-        aria-labelledby={switchId}
-        onKeyDown={(e) => roving(e, TIERS.length, tierIdx, (i) => onChoose(TIERS[i]))}
-      >
-        {TIERS.map((k, i) => (
-          <button
-            key={k}
-            type="button"
-            role="radio"
-            aria-checked={k === tier}
-            aria-label={t(`tier.${k}.name`)}
-            tabIndex={k === tier ? 0 : -1}
-            className={["cvp-switch__seg", `cvp-switch__seg--${k}`, k === tier && "is-on"].filter(Boolean).join(" ")}
-            onClick={() => onChoose(k)}
-            aria-keyshortcuts={String(i + 1)}
-          >
-            <TierGlyph tier={k} size={12} />
-            <span>{t(`tier.${k}.short`)}</span>
-          </button>
-        ))}
+      <h1 ref={headingRef} tabIndex={-1} className="cvp-heading cvp-q__read">
+        <span className="cvp-eyebrow">
+          <V2Icon name="speaker" size="xs" />
+          {t("player.readAloud")}
+        </span>
+        <span className="v2-read" lang={lang}>
+          {question.text}
+        </span>
+      </h1>
+
+      <div className="cvp-q__answer">
+        <p className="v2-label cvp-q__label">
+          {t("tier.label")}
+        </p>
+        <Segmented
+          className="cvp-seg"
+          variant="tier"
+          label={t("tier.label")}
+          options={options}
+          value={tier}
+          onChange={onChoose}
+        />
+        <p className="v2-cap cvp-q__caption">{tv("tiers.caption")}</p>
       </div>
 
-      {tier === "needs" && <p className="t-foot t-soft cvp-helper">{t("tier.needs.helper")}</p>}
-
-      {ex && (
-        <section className="cvp-callout" aria-label={t("player.sayNext")}>
-          <p className="t-over t-accent cvp-callout__over" aria-hidden="true">
-            <Icon name="speech" size={18} />
+      <section className="cvp-say" aria-label={t("player.sayNext")}>
+        <div className="cvp-say__head">
+          <p className="cvp-say__kicker" aria-hidden="true">
+            <V2Icon name="qbubble" size="xs" />
             {t("player.sayNext")}
           </p>
-          <p className="t-say" lang={lang}>
+          {tier && (
+            <span key={tier} className="cvp-lvl cvp-fade">
+              <V2TierGlyph tier={tier} size={12} />
+              {tp(`lvl.${tier}`)}
+            </span>
+          )}
+        </div>
+        {ex ? (
+          <p key={`${tier}-${example}`} className="v2-read v2-read--lg cvp-say__text cvp-fade" lang={lang}>
             {quote(contentLang, ex.next)}
           </p>
-        </section>
-      )}
+        ) : (
+          <p className="cvp-say__text cvp-say__text--ph">{tp("sayPlaceholder")}</p>
+        )}
+      </section>
 
-      <div className="cvp-examples">
-        <div className="cvp-examples__head">
-          <h2 id={exId} className="t-over t-soft">
-            {t("player.whichExample")}
-          </h2>
-          <Button
-            variant="text"
-            className="cvp-examples__all"
-            onClick={onShowAll}
-            aria-label={t("player.showAll")}
-            aria-haspopup="dialog"
-          >
-            {t("player.showAllShort")}
-          </Button>
-        </div>
-        <div
-          className="group cvp-examples__group"
-          role="radiogroup"
-          aria-labelledby={exId}
-          onKeyDown={(e) => roving(e, examples.length, example, (i) => onExample(i === 1 ? 1 : 0))}
-        >
-          {examples.map((a, i) => (
-            <button
-              key={i}
-              type="button"
-              role="radio"
-              aria-checked={i === example}
-              tabIndex={i === example ? 0 : -1}
-              className={["cvp-example", i === example && "is-on"].filter(Boolean).join(" ")}
-              onClick={() => onExample(i === 1 ? 1 : 0)}
-            >
-              <span className="cvp-radio" aria-hidden="true" />
-              <span className="cvp-example__text">
-                <span className="t-quote cvp-example__quote" lang={lang}>
-                  {quote(contentLang, a.quote)}
-                </span>
-                <span className="cvp-example__why">
-                  <b>{t("player.why")}:</b> <span lang={lang}>{a.why}</span>
-                </span>
-              </span>
-            </button>
-          ))}
+      <Examples
+        question={question}
+        contentLang={contentLang}
+        lang={lang}
+        tier={tier}
+        example={example}
+        open={examplesOpen}
+        onOpen={onExamplesOpen}
+        onUse={onUseAnswer}
+      />
+
+      <button type="button" className="v2-link cvp-q__skip" onClick={onSkip}>
+        {t("player.skipQuestion")}
+      </button>
+    </div>
+  );
+}
+
+/** One collapsed row "Príklady odpovedí a prečo" (info icon + chevron); open = the inline list. 260 ms height reveal. */
+function Examples({
+  question,
+  contentLang,
+  lang,
+  tier,
+  example,
+  open,
+  onOpen,
+  onUse,
+}: {
+  question: ConversationQuestion;
+  contentLang: ContentLang;
+  lang?: string;
+  tier: Tier | null;
+  example: ExampleIndex;
+  open: boolean;
+  onOpen: (open: boolean) => void;
+  onUse: (tier: Tier, example: ExampleIndex) => void;
+}) {
+  const tp = useTranslations("evPlayer");
+  const id = useId();
+  return (
+    <div className={open ? "cvp-ex is-open" : "cvp-ex"}>
+      <button
+        type="button"
+        className="cvp-ex__head"
+        aria-expanded={open}
+        aria-controls={`${id}-panel`}
+        onClick={() => onOpen(!open)}
+      >
+        <V2Icon name="info" size="s" />
+        <span>{tp("examplesRow")}</span>
+        <V2Icon name="chevD" size="s" className="cvp-ex__chev" />
+      </button>
+      <div id={`${id}-panel`} className="cvp-ex__panel" role="region" aria-label={tp("examplesRow")} inert={!open}>
+        <div className="cvp-ex__clip">
+          <AllAnswers
+            question={question}
+            contentLang={contentLang}
+            lang={lang}
+            canUse={tier != null}
+            selected={tier != null ? { tier, example } : null}
+            onUse={onUse}
+          />
         </div>
       </div>
     </div>
   );
 }
 
-/** "Príklady odpovedí" sheet body (DESIGN §6.21): three tier sections, two answers each. */
+/**
+ * The example answers, three tier groups of two. Each row: tier glyph, the quote and the "prečo" line. After a choice a
+ * row can be picked ("Vybrať"): it sets the tier and which example fills the "Povedzte" card. No counters, no points.
+ */
 export function AllAnswers({
   question,
   contentLang,
@@ -273,26 +202,23 @@ export function AllAnswers({
     <div className="cvp-all">
       {TIERS.map((k) => (
         <section key={k} className="cvp-all__section" aria-labelledby={`${sectionId}-${k}`}>
-          <h3 id={`${sectionId}-${k}`} className={`t-section cvp-all__title cvp-all__title--${k}`}>
-            <TierGlyph tier={k} size={12} />
+          <h3 id={`${sectionId}-${k}`} className="cvp-all__title">
+            <V2TierGlyph tier={k} size={12} />
             {t(`tier.${k}.name`)}
           </h3>
-          <ul className="group group--dividers cvp-all__group">
+          <ul className="cvp-all__list">
             {examplesOf(question, k).map((a, i) => {
               const idx: ExampleIndex = i === 1 ? 1 : 0;
               const isOn = selected?.tier === k && selected.example === idx;
               const body = (
-                <>
-                  <span className="t-quote cvp-all__quote" lang={lang}>
+                <span className="cvp-all__text">
+                  <span className="cvp-all__quote" lang={lang}>
                     {quote(contentLang, a.quote)}
                   </span>
-                  <span className="cvp-all__line">
-                    <b className="cvp-all__why">{t("player.why")}:</b> <span lang={lang}>{a.why}</span>
+                  <span className="cvp-all__why">
+                    <b>{t("player.why")}:</b> <span lang={lang}>{a.why}</span>
                   </span>
-                  <span className="cvp-all__line">
-                    <b className="cvp-all__say">{t("player.sayNext")}:</b> <span lang={lang}>{a.next}</span>
-                  </span>
-                </>
+                </span>
               );
               return (
                 <li key={i}>
@@ -303,11 +229,11 @@ export function AllAnswers({
                       aria-current={isOn ? "true" : undefined}
                       onClick={() => onUse(k, idx)}
                     >
-                      <span className="cvp-all__text">{body}</span>
+                      {body}
                       <span className="cvp-all__use" aria-hidden="true">
                         {isOn ? (
                           <>
-                            <Icon name="check" size={18} />
+                            <V2Icon name="check" size="xs" />
                             {tp("answerChosen")}
                           </>
                         ) : (
@@ -317,9 +243,7 @@ export function AllAnswers({
                       <span className="visually-hidden">{isOn ? tp("answerChosen") : t("player.useAnswerLabel")}</span>
                     </button>
                   ) : (
-                    <div className="cvp-all__row">
-                      <span className="cvp-all__text">{body}</span>
-                    </div>
+                    <div className="cvp-all__row">{body}</div>
                   )}
                 </li>
               );

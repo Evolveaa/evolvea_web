@@ -77,7 +77,7 @@ for (const w of WIDTHS) {
   await sweep(
     w,
     PARENT,
-    ["/app", "/app/plan", "/app/progress", "/app/messages", "/app/profile", "/app/profile/about", ...(BILLING_ON ? ["/app/checkout"] : []), "/app/conversation/cv-13", "/app/play/cv-13"],
+    ["/app", "/app/plan", "/app/progress", "/app/profile/messages", "/app/profile", "/app/profile/about", ...(BILLING_ON ? ["/app/checkout"] : []), "/app/conversation/cv-13", "/app/play/cv-13"],
     async (page) => (await hrefs(page, "/app/plan", "/app/exercise/")).slice(0, 4),
   );
   console.log(`\n=== therapist ${w}px ===`);

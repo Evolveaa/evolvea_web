@@ -522,3 +522,10 @@
     transform: none;
   }
 }
+
+/* "Pre rodičov" header link: hidden on phones so the header matches the pre-parents layout (pill fits) */
+@media (max-width: 520px) {
+  .lp .slp-parents {
+    display: none;
+  }
+}

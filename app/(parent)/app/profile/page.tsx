@@ -1,156 +1,148 @@
-import "@/styles/ds/screens/profile.css";
+import "@/styles/ds/screens/profile-v2.css";
 import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import pkg from "@/package.json";
-import {
-  Avatar,
-  Group,
-  LanguageSetting,
-  Row,
-  SectionHeader,
-  SettingsRow,
-  TextSizePreview,
-  ThemeSetting,
-} from "@/components/ds";
-import { ChildSheet } from "@/components/parent/ChildSheet";
-import { AccountRows, ChildRows, DangerRows, TextSizeRow, VoiceConsentRow } from "@/components/parent/ProfileControls";
+import { Card } from "@/components/v2/Card";
+import { DisplayTitle, SectionLabel } from "@/components/v2/Type";
+import { PrivacyTiles } from "@/components/v2/PrivacyTiles";
+import { ProfileAccount, type AccountPreview } from "@/components/parent/ProfileAccount";
+import { ProfileChild } from "@/components/parent/ProfileChild";
+import { ProfileConnect, type ConnectPreview } from "@/components/parent/ProfileConnect";
+import { ProfileRow } from "@/components/parent/ProfileRow";
+import { ProfileSettings } from "@/components/parent/ProfileSettings";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
-import { BILLING_ENABLED, accessState, trialDaysLeft } from "@/lib/billing";
+import { ProfileTherapistCard } from "@/components/parent/TherapistCard";
+import { BILLING_ENABLED, accessState } from "@/lib/billing";
 import { childAge } from "@/lib/conversation/age";
-import { loadConversationAbout } from "@/lib/conversation/content";
+import { getConversationProgress } from "@/lib/data/conversation";
+import { getThread } from "@/lib/data/messages";
 import { getActiveChild, getActivePlan, getSubscription } from "@/lib/data/parent";
-import { getUnreadCount } from "@/lib/data/unread";
+import { getUnreadCountForChild } from "@/lib/data/unread";
 import { getSessionProfile } from "@/lib/data/user";
-import { kidOptions, monthlyPrice, therapistNamesFor } from "@/lib/parent/data";
+import { birthYearOptions } from "@/lib/parent/avatar";
+import { kidOptions, therapistNamesFor } from "@/lib/parent/data";
+import { loadConversationAbout } from "@/lib/conversation/content";
+import { METHOD_HREF } from "@/lib/v2/routes";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("evParent.profile");
   return { title: `${t("title")} · Evolvea` };
 }
 
+/** non-production only: `?preview=therapist|none|kids` forces the therapist state, `?sheet=` opens a sheet (never reaches the database). */
+const isDev = process.env.NODE_ENV !== "production";
+type Sheet = "connect" | "connect-error" | "connect-done" | "edit" | "add" | "delete-account" | "deleted";
+
 /**
- * Profil (REDESIGN §1.7, DESIGN-WEB §3.4, mockups e, f): child, therapist,
- * subscription, voice recordings, settings (language, theme, text size), about,
- * account. Settings rows open sheets; destructive actions ask first.
+ * Profil (Design v2 SPEC §4, owner rules B2C): the child card, then EITHER the therapist card (a speech therapist is
+ * optional and connected by a code) OR one quiet "connect" card, the three privacy tiles, settings, "Ako to funguje"
+ * and the account box. Without a therapist nothing else about therapists shows. No trial, price or checkout.
  */
-export default async function ProfilePage() {
+export default async function ProfilePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const session = await getSessionProfile();
   const { child, children } = await getActiveChild();
   if (!child || !session) return <RedeemScreen />;
 
-  const [t, tp, format, sub, plan, therapists, unread, price, about] = await Promise.all([
-    getTranslations("ev"),
+  const sp = isDev ? await searchParams : {};
+  const preview = typeof sp.preview === "string" ? sp.preview : undefined;
+  const sheet = (typeof sp.sheet === "string" ? sp.sheet : undefined) as Sheet | undefined;
+
+  const [t, tp, format, therapists, unread, plan, thread, progress, sub, about] = await Promise.all([
+    getTranslations("evV2"),
     getTranslations("evParent"),
     getFormatter(),
-    getSubscription(child.id),
-    getActivePlan(child.id),
     therapistNamesFor([child]),
-    getUnreadCount(session.profile.id),
-    monthlyPrice(),
+    child.therapist_id ? getUnreadCountForChild(child.id, session.profile.id) : Promise.resolve(0),
+    child.therapist_id ? getActivePlan(child.id) : Promise.resolve(null),
+    child.therapist_id ? getThread(child.id) : Promise.resolve([]),
+    getConversationProgress(child.id),
+    BILLING_ENABLED ? getSubscription(child.id) : Promise.resolve(null),
     getLocale().then(loadConversationAbout),
   ]);
-  const kids = children.length > 1 ? await kidOptions(children) : [];
+  let kids = children.length > 1 || preview === "kids" ? await kidOptions(children) : [];
+  if (preview === "kids") kids = [...kids, { id: "preview-2", name: "Anka", meta: "5 rokov", avatar: "a3" }];
   const now = new Date();
   const age = childAge(child.birth_year, now);
-  const state = accessState(sub, now);
-  const therapist = child.therapist_id ? therapists.get(child.therapist_id) : undefined;
+  /* distinct finished conversations: the same number as the Pokrok title, sphere and map */
+  const conversations = progress.size;
   const year = Number(now.toLocaleDateString("en-US", { timeZone: "Europe/Bratislava", year: "numeric" }));
-  // ages 3–15 (the child form's range), newest first; the stored year is always offered
-  const years = Array.from({ length: 13 }, (_, i) => year - 3 - i).filter((y) => y >= 2005 && y <= 2030);
-  if (child.birth_year !== null && !years.includes(child.birth_year)) years.push(child.birth_year);
-  const stateLabel =
-    state === "trial" && sub ? tp("profile.state.trial", { n: trialDaysLeft(sub, now) }) : tp(`profile.state.${state}`);
+  const day = (iso: string) => format.dateTime(new Date(iso), { day: "numeric", month: "numeric", timeZone: "Europe/Bratislava" });
+
+  // the therapist, real or (non-production) previewed
+  let therapist: { name: string; since: string | null; note: string | null; unread: number; planHref: string | null } | null = null;
+  const realName = child.therapist_id ? therapists.get(child.therapist_id) : undefined;
+  if (preview === "therapist") {
+    therapist = { name: "Mgr. Jana Kováčová", since: "12. 11.", note: "Super, že ste skúsili hlásku R. Zajtra pridám ešte jedno cvičenie.", unread: 2, planHref: "/app/plan" };
+  } else if (preview !== "none" && child.therapist_id && realName) {
+    const welcome = thread.find((m) => m.kind === "system");
+    const lastNote = [...thread].reverse().find((m) => m.kind !== "system" && m.sender_id !== session.profile.id && m.body.trim());
+    therapist = {
+      name: realName,
+      since: welcome ? day(welcome.created_at) : null,
+      note: lastNote ? lastNote.body.trim() : null,
+      unread,
+      planHref: plan ? "/app/plan" : null,
+    };
+  }
+
+  const voice = { show: !!therapist || !!child.speech_consent_at, on: !!child.speech_consent_at };
+  const state = sub ? accessState(sub, now) : null;
+  const connectPreview: ConnectPreview | undefined =
+    sheet === "connect" ? "open" : sheet === "connect-error" ? "error" : sheet === "connect-done" ? "done" : undefined;
+  const accountPreview: AccountPreview | undefined = sheet === "add" || sheet === "delete-account" || sheet === "deleted" ? sheet : undefined;
 
   return (
-    <div className="profile pa-screen-end">
-      <header className="profile-head">
-        <Avatar name={child.first_name} size={56} />
-        <div className="profile-head__text">
-          <h1 className="t-large">{child.first_name}</h1>
-          {age !== null && <p className="t-foot t-soft">{tp("child.age", { n: age })}</p>}
-        </div>
-        {kids.length > 1 && <ChildSheet kids={kids} activeId={child.id} variant="switch" />}
+    <div className="v2-pf">
+      <header className="v2-pf-head">
+        <DisplayTitle size="l" as="h1">
+          {tp("profile.familyTitle")}
+        </DisplayTitle>
       </header>
-
-      <SectionHeader id="profile-child" title={tp("profile.child")} />
-      <Group list labelledBy="profile-child">
-        <ChildRows
-          child={{ id: child.id, name: child.first_name, avatar: child.avatar, birthYear: child.birth_year }}
-          years={years.sort((a, b) => b - a)}
-        />
-      </Group>
-
-      {therapist && (
-        <>
-          <SectionHeader id="profile-therapist" title={tp("profile.therapist")} />
-          <Group list labelledBy="profile-therapist">
-            <Row
-              avatar={<Avatar name={therapist} />}
-              title={therapist}
-              meta={
-                plan
-                  ? tp("profile.therapistPlan", {
-                      title: plan.title,
-                      date: format.dateTime(new Date(plan.created_at), { day: "numeric", month: "numeric" }),
-                    })
-                  : tp("profile.therapistNoPlan")
-              }
-              trailing="none"
+      <div className="v2-pf-cols">
+        <div className="v2-pf-col">
+          <ProfileChild
+            child={{ id: child.id, name: child.first_name, avatar: child.avatar, birthYear: child.birth_year }}
+            ageText={age === null ? null : tp("child.age", { n: age })}
+            years={birthYearOptions(year, child.birth_year)}
+            conversations={conversations}
+            kids={kids}
+            preview={sheet === "edit"}
+          />
+          <ProfileConnect
+            childId={child.id}
+            childName={child.first_name}
+            preview={connectPreview}
+            connected={
+              therapist ? (
+                <ProfileTherapistCard name={therapist.name} since={therapist.since} note={therapist.note} unread={therapist.unread} planHref={therapist.planHref} />
+              ) : null
+            }
+          />
+          <PrivacyTiles />
+        </div>
+        <div className="v2-pf-col">
+          <ProfileSettings childId={child.id} voice={voice} />
+          <Card as="section" tone="default" className="v2-pf-card" aria-label={tp("profile.aboutMethod")}>
+            <ProfileRow
+              icon="star"
+              tint
+              href={METHOD_HREF}
+              label={t("nav.method")}
+              caption={t("nav.methodSources", { n: about.references.length })}
+              labelId="pf-method-l"
             />
-            <SettingsRow
-              label={tp("profile.writeMessage")}
-              href="/app/messages"
-              dot={unread > 0}
-              value={unread > 0 ? tp("profile.unread", { n: unread }) : undefined}
-            />
-          </Group>
-        </>
-      )}
-
-      {BILLING_ENABLED && (
-        <>
-          <SectionHeader id="profile-sub" title={tp("profile.subscription")} />
-          <Group list labelledBy="profile-sub">
-            <SettingsRow label={tp("profile.planName")} value={stateLabel} href="/app/checkout" />
-            {state !== "active" && (
-              <SettingsRow action label={tp("profile.activate")} value={tp("pricePerMonth", { value: price })} href="/app/checkout" />
-            )}
-          </Group>
-        </>
-      )}
-
-      <SectionHeader id="profile-voice" title={tp("profile.voice")} />
-      <Group list labelledBy="profile-voice">
-        <VoiceConsentRow childId={child.id} initial={!!child.speech_consent_at} />
-      </Group>
-      <p className="t-foot t-soft profile-hint">{tp("profile.voiceHint")}</p>
-
-      <SectionHeader id="profile-settings" title={tp("profile.settings")} />
-      <Group list labelledBy="profile-settings">
-        <LanguageSetting />
-        <ThemeSetting />
-        <TextSizeRow />
-      </Group>
-      <TextSizePreview className="profile-preview" />
-
-      <SectionHeader id="profile-app" title={tp("profile.app")} />
-      <Group list labelledBy="profile-app">
-        <SettingsRow label={tp("profile.aboutMethod")} href="/app/profile/about" />
-        <SettingsRow label={tp("profile.privacy")} href="/app/profile/about#sukromie" />
-      </Group>
-
-      <SectionHeader id="profile-account" title={tp("profile.account")} />
-      <Group list labelledBy="profile-account">
-        {session.user.email && <SettingsRow label={tp("profile.email")} value={session.user.email} />}
-        <AccountRows />
-      </Group>
-      <Group list className="profile-danger" label={tp("profile.account")}>
-        <DangerRows childId={child.id} childName={child.first_name} canCancel={BILLING_ENABLED && state === "active"} />
-      </Group>
-
-      <p className="t-foot t-soft profile-foot">
-        {about.disclaimer} {tp("profile.version", { version: pkg.version })}
-      </p>
+          </Card>
+          <ProfileAccount
+            childId={child.id}
+            childName={child.first_name}
+            canCancel={BILLING_ENABLED && state === "active"}
+            preview={accountPreview}
+          />
+          <p className="v2-cap v2-pf-foot">
+            {tp("profile.disclaimer")} {tp("profile.version", { version: pkg.version })}
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

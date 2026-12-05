@@ -1,0 +1,69 @@
+/* "Celý plán" (Design v2). Classes v2p-*; one column on mobile, two (note + week | groups) at the shell's container query. */
+
+.ev .v2p { display: grid; gap: 18px; align-content: start; padding-bottom: 8px; }
+.ev .v2p-back { display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 44px; margin-top: -6px; font-size: 15px; font-weight: 500; color: var(--ink-2); }
+.ev .v2p-back:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.ev .v2p-back .v2-ic { width: 20px; height: 20px; }
+.ev .v2p-head { display: grid; gap: 10px; }
+.ev .v2p-head .v2-kicker { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+
+.ev .v2p-cols { display: grid; gap: 14px; align-items: start; }
+.ev .v2p-col { display: grid; gap: 14px; align-content: start; min-width: 0; }
+
+/* the therapist's note, as a quote */
+.ev .v2p-note { display: grid; gap: 14px; padding: 20px; }
+.ev .v2p-note__head { display: flex; align-items: center; gap: 12px; }
+.ev .v2p-note__head .v2-av { width: 42px; height: 42px; font-size: 16px; }
+.ev .v2p-quote { margin: 0; font-size: 20px; line-height: 1.35; font-weight: 380; letter-spacing: -0.008em; text-wrap: pretty; overflow-wrap: anywhere; }
+.ev .v2p-quote::before { content: "„"; }
+.ev .v2p-quote::after { content: "“"; }
+.ev .v2p-quote--clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ev .v2p-more { justify-self: start; min-height: 44px; margin: -8px 0 -10px; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: var(--accent); background: none; border: 0; cursor: pointer; }
+.ev .v2p-more:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+.ev .v2p-week { padding: 20px; }
+.ev .v2p-week .v2-card-h { margin-bottom: 14px; }
+
+/* closed lists: an area tile + name + count; opened, the items */
+.ev .v2p-group > summary, .ev .v2p-fold > summary { display: flex; align-items: center; gap: 12px; min-height: 44px; list-style: none; cursor: pointer; }
+.ev .v2p-group > summary { padding: 12px 16px 12px 12px; border-radius: var(--r-card); }
+.ev .v2p-group > summary::-webkit-details-marker, .ev .v2p-fold > summary::-webkit-details-marker { display: none; }
+.ev .v2p-group > summary:focus-visible, .ev .v2p-fold > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+.ev .v2p-group__name { flex: 1; min-width: 0; }
+.ev .v2p-group > summary .v2-ic:last-child, .ev .v2p-fold > summary .v2-ic { color: var(--ink-3); flex: none; }
+.ev .v2p-fold > summary { justify-content: space-between; }
+.ev .v2p-group[open] > summary .v2-ic:last-child, .ev .v2p-fold[open] > summary .v2-ic { transform: rotate(180deg); }
+.ev .v2p-items { list-style: none; margin: 0; padding: 0 8px 8px; display: grid; }
+.ev .v2p-items li + li { border-top: 1px solid var(--rule); }
+.ev .v2p-item { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 8px; border-radius: 12px; color: inherit; }
+.ev .v2p-item:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.ev .v2p-item__txt { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.ev .v2p-item__txt .v2-card-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ev .v2p-item > .v2-ic { color: var(--ink-3); flex: none; }
+.ev .v2p-item__done { display: inline-flex; align-items: center; gap: 5px; flex: none; white-space: nowrap; }
+.ev .v2p-item__done .v2-ic { color: var(--a-mark); stroke-width: 2.2; }
+
+.ev .v2p-rhythm { padding: 14px 20px; }
+.ev .v2p-lead { margin: 10px 0 6px; }
+.ev .v2p-days { list-style: none; margin: 0; padding: 0; display: grid; }
+.ev .v2p-days li { display: grid; gap: 2px; padding: 11px 0; }
+.ev .v2p-days li + li { border-top: 1px solid var(--rule); }
+.ev .v2p-days__name { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.ev .v2p-days li:not(.is-today) .v2p-days__name { font-weight: 500; }
+.ev .v2p-today { background: var(--accent-tint); color: var(--accent); }
+
+/* nothing in the plan yet */
+.ev .v2p-empty { display: grid; justify-items: start; gap: 14px; padding-top: 20px; }
+.ev .v2p-empty .v2-body { max-width: 28em; }
+
+@container scr (min-width: 900px) {
+  .ev .v2p { gap: 28px; }
+  .ev .v2p-back { margin-top: 0; }
+  .ev .v2p-cols { grid-template-columns: 1fr 1.1fr; gap: 28px; }
+  .ev .v2p-col { gap: 16px; }
+  .ev .v2p-note { padding: 26px; }
+  .ev .v2p-quote { font-size: 23px; }
+  .ev .v2p-week { padding: 26px; }
+  .ev .v2p-rhythm { padding: 18px 26px; }
+  .ev .v2p-empty { padding-top: 44px; }
+}

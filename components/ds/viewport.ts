@@ -16,3 +16,12 @@ export const dsViewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#0c1322" },
   ],
 };
+
+/** Same for the Design v2 areas (`<DsRoot className="ev-v2">`): the browser chrome matches the v2 `--paper` ground. */
+export const dsViewportV2: Viewport = {
+  ...dsViewport,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafaf8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e131d" },
+  ],
+};

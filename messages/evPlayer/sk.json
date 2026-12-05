@@ -24,5 +24,20 @@
     "lead": "Obsah cvičenia sa nepodarilo načítať. Dajte, prosím, vedieť svojmu logopédovi.",
     "back": "Späť na cvičenia",
     "closePreview": "Zavrieť náhľad"
-  }
+  },
+  "lvl": {
+    "strong": "Pochváliť a ísť ďalej",
+    "partial": "Rozvinúť",
+    "needs": "Malá nápoveda"
+  },
+  "sayPlaceholder": "Ťuknite, čomu sa odpoveď podobala.",
+  "examplesRow": "Príklady odpovedí a prečo",
+  "expandPicture": "Zobraziť obrázok na celú obrazovku",
+  "pictureCaption": "Obrázok {n} z {total} · ukážte dieťaťu",
+  "pictureCaptionOne": "Ukážte dieťaťu",
+  "showPictureN": "Zobraziť obrázok {n}",
+  "wrapTitle": "Dnes ste spolu prešli {n, plural, =1 {jednu otázku} =2 {dve otázky} =3 {tri otázky} =4 {štyri otázky} =5 {päť otázok} =6 {šesť otázok} =7 {sedem otázok} =8 {osem otázok} =9 {deväť otázok} =10 {desať otázok} =11 {jedenásť otázok} =12 {dvanásť otázok} =13 {trinásť otázok} =14 {štrnásť otázok} =15 {pätnásť otázok} other {# otázok}}",
+  "nextQuestion": "Ďalšia otázka",
+  "finish": "Dokončiť",
+  "textSizeOpen": "Veľkosť textu"
 }

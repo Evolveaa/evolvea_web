@@ -123,7 +123,8 @@
     margin-inline: calc(var(--pad-left) * -1) calc(var(--pad-right) * -1);
     padding: 8px max(12px, var(--safe-right)) 8px max(20px, var(--safe-left));
   }
-  @media (min-width: 768px) {
+  /* v2 desktop shell has no tab bar (container `scr`, same query as styles/ds/v2.css) */
+  @container scr (min-width: 900px) {
     .thread--page .thread__composer {
       bottom: 0;
       margin-inline: 0;

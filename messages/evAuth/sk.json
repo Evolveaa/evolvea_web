@@ -18,7 +18,8 @@
     "weak_password": "Heslo musí mať aspoň 8 znakov.",
     "rate_limit": "Príliš veľa pokusov. Skúste to, prosím, o chvíľu.",
     "unknown": "Niečo sa pokazilo. Skúste to znova.",
-    "callback": "Odkaz už nie je platný. Prihláste sa alebo si nechajte poslať nový."
+    "callback": "Odkaz už nie je platný. Prihláste sa alebo si nechajte poslať nový.",
+    "closed": "Rodičia sa zatiaľ pridávajú na čakaciu listinu. Zapíšte sa na úvodnej stránke."
   },
   "login": {
     "title": "Prihlásenie",
@@ -34,7 +35,7 @@
   },
   "register": {
     "title": "Registrácia",
-    "lead": "Rodičia sa po registrácii prepoja s logopédom kódom z pozvánky.",
+    "lead": "Vyberte, kto ste. Logopéda môžete s dieťaťom prepojiť aj neskôr, kódom.",
     "roleLabel": "Kto ste?",
     "roleParent": "Rodič",
     "roleParentHint": "Budem cvičiť s dieťaťom doma.",
@@ -51,7 +52,12 @@
     "goLogin": "Prihláste sa",
     "sentTitle": "Skontrolujte si e-mail",
     "sentLead": "Na {value} sme poslali potvrdzovací odkaz. Kliknite naň a účet bude pripravený.",
-    "backToLogin": "Späť na prihlásenie"
+    "backToLogin": "Späť na prihlásenie",
+    "closedKicker": "Skorý prístup",
+    "closedTitle": "Rodičia sa zatiaľ pridávajú na čakaciu listinu",
+    "closedLead": "Evolvea pre rodičov ešte nie je otvorená. Zapíšte sa na zoznam a ozveme sa vám medzi prvými.",
+    "closedCta": "Pridať sa na čakaciu listinu",
+    "closedNote": "Logopédi sa môžu registrovať hneď: vyberte vyššie možnosť Logopéd."
   },
   "resend": {
     "action": "Poslať potvrdenie znova",

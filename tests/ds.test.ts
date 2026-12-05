@@ -132,14 +132,15 @@ test("nav: longest prefix wins, siblings do not match", () => {
   const tabs = [
     { href: "/app", activeFor: ["/app/plan"] },
     { href: "/app/progress" },
-    { href: "/app/messages" },
     { href: "/app/profile" },
   ];
   assert.equal(activeTabIndex(tabs, "/app"), 0);
   assert.equal(activeTabIndex(tabs, "/app/plan"), 0);
   assert.equal(activeTabIndex(tabs, "/app/conversation/cv-06"), 0);
   assert.equal(activeTabIndex(tabs, "/app/progress"), 1);
-  assert.equal(activeTabIndex(tabs, "/app/profile/about"), 3);
+  assert.equal(activeTabIndex(tabs, "/app/profile/about"), 2);
+  // the therapist thread lives under Profil (there is no Správy tab)
+  assert.equal(activeTabIndex(tabs, "/app/profile/messages"), 2);
   assert.equal(activeTabIndex(tabs, "/therapist"), -1);
   assert.equal(isUnder("/application", "/app"), false);
 });
