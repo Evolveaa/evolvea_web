@@ -186,7 +186,7 @@ let cvSeeded = true;
     await go(page, "/app/plan");
     await seen(page.getByRole("link", { name: /Cvičenia/ }).first(), "back link");
     const empty = await page.getByText("Logopéd zatiaľ nepripravil plán").count();
-    if (!empty) await seen(page.getByText("Tento týždeň").first(), "week section");
+    if (!empty) await seen(page.locator('a[href^="/app/exercise/"]').first(), "plan item link");
     await shot(page, "11-parent-plan");
     await assertCalm(page, "plan");
     assertClean(page, "plan");
@@ -278,8 +278,9 @@ let cvSeeded = true;
       await page.locator(".cvp-seg [role=radio]").first().focus();
       await page.keyboard.press(String(((q - 1) % 3) + 1)); // 1 strong · 2 partial · 3 needs
       await page.waitForTimeout(200);
+      // the tier caption is shown only on the first question
+      if (q === 1) await seen(page.locator(".cvp-q__caption"), "tier caption on the first question");
       if (q === 3) {
-        await seen(page.locator(".cvp-q__caption"), "tier caption after 'needs'");
         await shot(page, "23-cv-question-needs", false);
       }
       await page.keyboard.press("Enter");
@@ -338,7 +339,8 @@ let cvSeeded = true;
     await page.getByRole("button", { name: "Zavrieť cvičenie" }).click();
     await seen(page.getByRole("alertdialog"), "quit dialog");
     await page.getByRole("button", { name: "Ukončiť", exact: true }).click();
-    await page.waitForURL((u) => u.pathname === "/app", { timeout: 60_000 });
+    // opened from the plan (?from=plan), so closing returns there
+    await page.waitForURL((u) => u.pathname === "/app/plan", { timeout: 60_000 });
     assertClean(page, "legacy player");
   });
 
