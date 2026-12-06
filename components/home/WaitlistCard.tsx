@@ -267,13 +267,7 @@ function FormStep({ placement, showCount }: { placement: Placement; showCount: b
         </p>
       </form>
       <p className="hm-consent hm-wl-foot">
-        <span className="hm-once" id={`${idp}-c`}>
-          {t("wl.once")}
-        </span>
-        <span className="hm-sep" aria-hidden="true">
-          ·
-        </span>
-        <Link href={PRIVACY_HREF} prefetch={false}>
+        <Link href={PRIVACY_HREF} prefetch={false} id={`${idp}-c`}>
           {t("wl.consentLink")}
         </Link>
       </p>
@@ -320,10 +314,7 @@ function OkStep({ invite }: { invite: boolean }) {
 
   return (
     <div className="hm-wl-step hm-ok" data-step="3">
-      <p className="hm-ok-once">
-        <span>{t("wl.ok.once")}</span>
-        <span className="hm-ok-mail">{mask(state.email)}</span>
-      </p>
+      <p className="hm-ok-addr">{mask(state.email)}</p>
       {invite ? (
         <div className="hm-share">
           <p>{t("wl.ok.shareTitle")}</p>

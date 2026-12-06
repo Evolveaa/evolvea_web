@@ -6,21 +6,19 @@ import { V2Icon } from "@/components/v2/V2Icon";
 
 /**
  * The therapist card of Profil — shown only once a speech therapist is connected (SPEC §4): initials, the name,
- * "Logopéd · prepojení od 12. 11.", the last note as a quiet bubble and two outline actions, "Napísať" (the messages
- * live under Profil) with the unread count, and "Plán" when the therapist has prepared one.
+ * "Prepojené od 2. júla" (or "Logopéd" when the day is unknown) and two outline actions, "Napísať" (the messages live
+ * under Profil) with the unread count, and "Plán" when the therapist has prepared one. The messages themselves stay
+ * in Správy.
  */
 export function ProfileTherapistCard({
   name,
   since,
-  note,
   unread,
   planHref,
 }: {
   name: string;
-  /** "12. 11." — the day the family was connected; null when unknown */
+  /** "2. júla" — the day the family was connected; null when unknown */
   since: string | null;
-  /** the therapist's latest message, as text */
-  note: string | null;
   unread: number;
   planHref: string | null;
 }) {
@@ -36,12 +34,6 @@ export function ProfileTherapistCard({
           <p className="v2-cap">{since ? t("since", { date: since }) : t("role")}</p>
         </div>
       </div>
-      {note && (
-        <p className="v2-pf-bubble">
-          <span className="visually-hidden">{t("lastNote")}: </span>
-          <span className="v2-pf-bubble__t">{note}</span>
-        </p>
-      )}
       <div className="v2-pf-acts">
         <Button href="/app/profile/messages" variant="secondary" size="small" block={false}>
           <V2Icon name="chat" size="s" />

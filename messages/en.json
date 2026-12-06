@@ -735,7 +735,7 @@
     "story": {
       "orderPrompt": "Put the story in order: {title}",
       "retellHelp": "Let your child tell it in their own words. Don't fill in the gaps — just listen and nod.",
-      "retold": "Retold ✓"
+      "retold": "Retold"
     },
     "speech": {
       "parentHint": "Your child says it out loud. You rate how it went.",
@@ -744,18 +744,18 @@
       "almost": "Almost",
       "practice": "Still practicing",
       "expected": "Expected answer",
-      "recordHint": "Let your child describe the picture in their own words. Our helper will review the recording.",
+      "recordHint": "Let your child describe the picture in their own words.",
       "startRec": "Record",
       "stopRec": "Stop",
       "uploading": "Saving recording…",
-      "recorded": "Recorded! We'll assess it shortly.",
+      "recorded": "Recorded. We'll send it to your speech therapist.",
       "again": "Again",
       "next": "Next",
       "finish": "Done",
-      "recError": "Recording failed. Please try again.",
-      "recordPreviewTitle": "Voice recording + AI feedback",
+      "recError": "Recording didn't work. Please try again.",
+      "recordPreviewTitle": "Voice recording",
       "recordPreview": {
-        "consent": "Here your child records their answer and the language helper reviews it. It turns on once you give consent in Child settings.",
+        "consent": "Turn it on in Profile, under Settings.",
         "preview": "Here your child records their answer and the language helper reviews it. Recording is off in preview — it runs in the live exercise.",
         "unsupported": "Here your child records and the language helper reviews the answer. This browser doesn't support recording yet."
       }
@@ -766,7 +766,7 @@
       "tipLabel": "Tip",
       "finish": "Finish"
     },
-    "savedLead": "Your speech therapist will see the result and your note at the next review.",
+    "savedLead": "Your speech therapist will see the exercise and your note.",
     "statHints": "hints",
     "notePlaceholder": "How did it go today? What was hard?",
     "saving": "Saving…",
@@ -855,7 +855,7 @@
       }
     },
     "recPendingStat": "Recordings sent",
-    "recPendingSub": "The assessment will arrive shortly — find it in Progress.",
+    "recPendingSub": "Your speech therapist will get the recording.",
     "minimalPairs": {
       "parentLabel": "For the parent",
       "parentSay": "Say this word to your child: “{word}”. Don't give hints with your mouth or eyes.",
@@ -889,7 +889,7 @@
       "pickWord": "Pick a word that makes the sentence longer.",
       "parentReads": "Parent reads aloud:",
       "readAloud": "Great! Say the whole sentence out loud.",
-      "saidIt": "I said the sentence ✓"
+      "saidIt": "Sentence said"
     },
     "sorting": {
       "prompt": "Where does it belong? Tap the right group.",
@@ -909,7 +909,7 @@
       "check": "Done!"
     },
     "methodBasis": "Methodological basis",
-    "methodMore": "Full methodology & sources →"
+    "methodMore": "Full methodology and sources"
   },
   "categories": {
     "pronunciation": "Pronunciation",

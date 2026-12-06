@@ -396,7 +396,7 @@
 .ev .cvp-q__label {
   margin: 0 0 8px;
 }
-.ev .cvp-q .cvp-q__caption {
+.ev .cvp-q :is(.cvp-q__caption, .cvp-q__hint) {
   margin: 8px 0 0;
 }
 .ev .cvp-seg .v2-seg__opt {
@@ -459,11 +459,6 @@
 }
 .ev .cvp-say__text {
   margin: 0;
-}
-.ev .cvp-say__text--ph {
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--ink-3);
 }
 .ev .cvp-say--wrap {
   min-height: 0;
@@ -587,14 +582,7 @@
 }
 
 /* ---------- wrap-up ---------- */
-.ev .cvp-wrap__meta {
-  margin: -6px 0 0;
-}
-.ev .cvp-summary {
-  display: grid;
-  gap: 10px;
-}
-.ev .cvp-summary__skipped {
+.ev .cvp-wrap__note {
   margin: 0;
 }
 .ev .cvp-note {
@@ -862,9 +850,6 @@
   .ev .cvp-say {
     min-height: 0;
     padding: 18px 24px 24px 28px;
-  }
-  .ev .cvp-say__text--ph {
-    font-size: 16px;
   }
   .ev .cvp-say--wrap .v2-read {
     font-size: calc(22px * var(--read-scale, 1));

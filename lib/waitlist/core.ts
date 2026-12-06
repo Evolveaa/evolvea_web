@@ -54,11 +54,12 @@ export function suggestEmail(email: string): string | null {
 }
 
 /**
- * Version of the consent text (messages evHome wl.once + the privacy page) the visitor saw.
+ * Version of the consent context the visitor saw: the privacy notice (/sukromie) and the
+ * "Ochrana súkromia" link under the waiting-list form (messages evHome wl.consentLink).
  * Set on the server and stored in p_source.consent so we can show what was agreed to (GDPR art. 7(1)).
- * Bump it whenever wl.once or the privacy notice changes in substance.
+ * Bump it whenever the privacy notice or the text around the form's privacy link changes in substance.
  */
-export const CONSENT_VERSION = "2026-12-05.2";
+export const CONSENT_VERSION = "2026-12-06.2";
 
 /** EVOLVEA_WAITLIST_DRY is honoured outside production only (a copied Preview value must not drop real sign-ups). */
 export function isDry(env: Record<string, string | undefined>): boolean {

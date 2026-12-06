@@ -29,12 +29,12 @@
     "dose": {
       "title": "Od logopéda dnes",
       "titleWeek": "Od logopéda",
-      "weekCount": "{n} z {total} tento týždeň",
-      "weekDone": "Tento týždeň máte plán splnený.",
       "wholePlan": "Celý plán",
       "doneToday": "Hotové dnes",
       "minutes": "asi {n} min",
-      "conversation": "Rozhovor"
+      "conversation": "Rozhovor",
+      "allDone": "Všetko z plánu máte hotové. Keď logopéd pridá ďalšie cvičenia, nájdete ich tu.",
+      "dayDone": "Na dnes stačí. Ďalšie cvičenia z plánu tu budú zajtra."
     },
     "conversations": {
       "title": "Rozhovory",
@@ -42,8 +42,7 @@
       "agePill": "Vek {n} rokov"
     },
     "therapist": {
-      "title": "Váš logopéd",
-      "meta": "odpovedá zvyčajne do 24 hodín"
+      "title": "Váš logopéd"
     },
     "support": {
       "1": "samostatne",
@@ -78,32 +77,17 @@
   "plan": {
     "title": "Celý plán",
     "from": "{value} · od {date}",
-    "fromNoTherapist": "Od {date}",
+    "fromNoTherapist": "Zostavené {date}",
     "note": "Odkaz od logopéda",
-    "week": "Tento týždeň",
-    "itemMeta": "{n}× týždenne · tento týždeň {count}×",
-    "perWeek": "{n}× týždenne",
-    "targetMet": "Tento týždeň splnené",
-    "rhythm": "Odporúčaný týždenný rytmus",
-    "rhythmLead": "Takto si môžete cvičenia rozložiť počas týždňa. Ak deň vynecháte, nič sa nestratí: na Cvičeniach vždy uvidíte, čo je na rade.",
-    "free": "Voľno",
-    "today": "Dnes",
-    "days": {
-      "mon": "Pondelok",
-      "tue": "Utorok",
-      "wed": "Streda",
-      "thu": "Štvrtok",
-      "fri": "Piatok",
-      "sat": "Sobota",
-      "sun": "Nedeľa"
-    },
     "empty": {
-      "title": "Logopéd zatiaľ nepripravil plán",
+      "title": "Plán ešte nie je pripravený.",
       "body": "Keď ho pripraví, nájdete ho tu. Dovtedy môžete robiť rozhovory alebo napísať logopédovi.",
       "action": "Späť na cvičenia",
       "bodyNoConversations": "Keď ho pripraví, nájdete ho tu. Dovtedy mu môžete napísať.",
       "bodyBare": "Keď ho pripraví, nájdete ho tu."
-    }
+    },
+    "done": "Hotové · {date}",
+    "fallbackTitle": "Plán od logopéda"
   },
   "progress": {
     "intro": "Prehľad cvičení, ktoré ste spolu urobili. Nejde o body ani o skóre.",
@@ -142,7 +126,7 @@
   },
   "messages": {
     "title": "Správy",
-    "therapistFoot": "Váš logopéd · odpovedá zvyčajne do 24 hodín",
+    "therapistFoot": "Logopéd",
     "noTherapist": "Keď dieťa prepojíte s logopédom, budete si tu môcť písať."
   },
   "profile": {
@@ -172,9 +156,9 @@
       "none": "Neaktívne"
     },
     "activate": "Aktivovať predplatné",
-    "voice": "Hlasové nahrávky",
+    "voice": "Nahrávanie hlasu",
     "voiceSwitch": "Povoliť nahrávanie pri cvičeniach",
-    "voiceHint": "Pri cvičeniach s opisom obrázka sa nahrá, ako dieťa rozpráva, a pomocník posúdi, či spomenulo, čo malo. Nahrávky vidí len váš logopéd, po 30 dňoch sa samy vymažú a súhlas môžete kedykoľvek odvolať.",
+    "voiceHint": "Pri cvičeniach od logopéda, v ktorých dieťa opisuje obrázok, sa nahrá, ako rozpráva. Nahrávku prepíše služba umelej inteligencie a pomocník posúdi, či dieťa spomenulo, čo malo. Výsledok a nahrávku vidí len logopéd. Nahrávky sa po 30 dňoch samy vymažú a súhlas môžete kedykoľvek odvolať.",
     "voiceOn": "Nahrávanie je povolené.",
     "voiceOff": "Nahrávanie je vypnuté.",
     "voiceError": "Zmenu sa nepodarilo uložiť. Skúste to znova.",
@@ -199,9 +183,7 @@
     "deleteError": "Údaje sa nepodarilo vymazať. Skúste to znova.",
     "version": "Verzia {version}",
     "familyTitle": "Profil",
-    "conversations": "{n, plural, one {rozhovor spolu} few {rozhovory spolu} other {rozhovorov spolu}}",
     "noConversations": "Prvý rozhovor vás čaká.",
-    "seeProgress": "Pozrieť pokrok",
     "startFirst": "Vybrať rozhovor",
     "edit": {
       "open": "Upraviť dieťa {name}",
@@ -218,16 +200,16 @@
     "set": {
       "title": "Nastavenia",
       "theme": "Vzhľad",
-      "themeAuto": "Auto",
+      "themeAuto": "Podľa systému",
       "textSize": "Veľkosť textu",
       "language": "Jazyk",
-      "voice": "Nahrávať odpovede",
-      "voiceOff": "Vypnuté. Len pre vás a logopéda.",
-      "voiceOn": "Zapnuté. Len pre vás a logopéda."
+      "voice": "Nahrávanie hlasu",
+      "voiceCaption": "Len pri cvičeniach od logopéda. Nahrávky sa po 30 dňoch vymažú.",
+      "voiceMore": "Viac"
     },
     "therapistCard": {
       "role": "Logopéd",
-      "since": "Logopéd · prepojení od {date}",
+      "since": "Prepojené od {date}",
       "lastNote": "Posledná správa",
       "write": "Napísať",
       "plan": "Plán",
@@ -235,15 +217,15 @@
     },
     "connect": {
       "cardTitle": "Spolupracujete s logopédom?",
-      "cardLead": "Prepojte sa kódom a uvidíte jeho plán aj správy.",
+      "cardLead": "Prepojte sa kódom a uvidíte plán aj správy.",
       "cardAction": "Prepojiť kódom",
       "sheetTitle": "Prepojiť s logopédom",
-      "lead": "Zadajte 8-znakový kód od logopéda pre dieťa {child}.",
+      "lead": "Zadajte kód, ktorý ste dostali od logopéda.",
       "codeLabel": "Kód od logopéda",
       "charLabel": "Znak {n} z {total}",
       "submit": "Prepojiť",
       "submitting": "Prepájame…",
-      "noCode": "Kód vám pošle logopéd e-mailom. Bez neho cvičíte ďalej sami.",
+      "noCode": "Nemáte kód? Cvičiť môžete aj bez neho.",
       "errors": {
         "invalid_code": "Tento kód nepoznáme alebo už bol použitý. Skontrolujte ho.",
         "already_linked": "Toto dieťa už logopéda má.",
@@ -254,7 +236,7 @@
       },
       "doneTitle": "Logopéd je prepojený",
       "doneNamed": "{name} je s vami",
-      "doneLead": "Jeho plán a správy pre dieťa {child} nájdete tu v Profile.",
+      "doneLead": "Plán nájdete na Cvičeniach, správy v Profile.",
       "doneAction": "Hotovo"
     },
     "acct": {
@@ -278,7 +260,10 @@
       "deletedLead": "Všetky údaje sú preč. Ďakujeme, že ste s nami boli.",
       "deletedAction": "Hotovo"
     },
-    "disclaimer": "Evolvea podporuje rozvoj reči a myslenia doma, nenahrádza logopéda."
+    "disclaimer": "Evolvea podporuje rozvoj reči a myslenia doma, nenahrádza logopéda.",
+    "statConversations": "{n, plural, one {# rozhovor} few {# rozhovory} other {# rozhovorov}}",
+    "statExercises": "{n, plural, one {# cvičenie} few {# cvičenia} other {# cvičení}}",
+    "ageLabel": "Vek dieťaťa"
   },
   "about": {
     "intro": "Ako fungujú cvičenia, z akého výskumu vychádzajú a čo je dobré vedieť.",

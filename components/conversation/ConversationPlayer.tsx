@@ -23,12 +23,11 @@ import {
   PlayerSkeleton,
   Sheet,
   TextArea,
-  countTiers,
   isModalOpen,
   showToast,
   useIsClient,
 } from "@/components/ds";
-import { Sphere, TierTiles, V2Icon, V2Screen, areaClass } from "@/components/v2";
+import { Sphere, V2Icon, V2Screen, areaClass } from "@/components/v2";
 import { completeConversationSessionAction } from "@/lib/conversation/actions";
 import {
   PREVIEW_SCOPE,
@@ -146,9 +145,6 @@ function PlayerFor({
   const [note, setNote] = useState("");
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<SaveError | null>(null);
-  // minutes on the wrap-up: from the start to the moment the wrap-up was reached (or this page was opened)
-  const [openedAt] = useState(Date.now);
-  const [wrapAt, setWrapAt] = useState<number | null>(null);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const liveRef = useRef<HTMLParagraphElement>(null);
@@ -272,7 +268,6 @@ function PlayerFor({
     setExamplesOpen(false);
     setStoryOpen(false);
     setViewer((v) => (v.open ? { ...v, open: false } : v));
-    if (next === total - 1) setWrapAt(Date.now());
     setSaveError(null);
     actions.setStep(next);
   };
@@ -542,11 +537,8 @@ function PlayerFor({
   }
 
   /* ---------------------------------------------------------------- render */
-  const counts = countTiers(answers);
-  const skipped = counts.skipped;
-  const started = session ? Date.parse(session.startedAt) : NaN;
-  const spentMs = session?.activeMs ?? (wrapAt ?? openedAt) - started;
-  const minutes = Number.isFinite(spentMs) ? Math.max(1, Math.round(Math.min(spentMs, 90 * 60000) / 60000)) : 0;
+  // the wrap-up names what was talked through, never how it went (no tallies, minutes or skips: trust rules)
+  const answered = answers.filter((a) => a != null).length;
   const offerReflection = kind === "wrapup" && live && !!reflectionHref;
   const position = kind === "question" ? qIndex + 1 : kind === "wrapup" ? qCount + 1 : 0;
 
@@ -559,13 +551,10 @@ function PlayerFor({
     pane = (
       <PictureCarousel pictures={pictures} index={at} onIndex={setPicIndex} onOpen={openViewer} lang={lang} />
     );
+    // no "Ukážte dieťaťu obrázok" eyebrow: the picture's own caption already says "· ukážte dieťaťu"
     body = (
       <>
         <h1 ref={headingRef} tabIndex={-1} className="cvp-heading">
-          <span className="cvp-eyebrow">
-            <V2Icon name="image" size="xs" />
-            {t("player.showPicture")}
-          </span>
           <span className="v2-d-m cvp-title" lang={lang}>
             {ex.title}
           </span>
@@ -609,6 +598,7 @@ function PlayerFor({
     body = (
       <QuestionStep
         question={question}
+        index={qIndex}
         contentLang={ex.lang}
         lang={lang}
         tier={tier}
@@ -639,9 +629,10 @@ function PlayerFor({
     body = (
       <>
         <h1 ref={headingRef} tabIndex={-1} className="cvp-heading">
-          <span className="v2-d-m cvp-title">{tp("wrapTitle", { n: qCount })}</span>
+          <span className="v2-d-m cvp-title">
+            {answered > 0 ? tp("wrapTitle", { n: answered }) : tp("wrapTitleNone")}
+          </span>
         </h1>
-        {minutes > 0 && minutes <= 120 && <p className="v2-cap cvp-wrap__meta ds-num">{t("common.minutes", { n: minutes })}</p>}
         <section className="cvp-say cvp-say--wrap" aria-label={t("player.sayToChild")}>
           <div className="cvp-say__head">
             <p className="cvp-say__kicker">
@@ -653,11 +644,7 @@ function PlayerFor({
             {quote(ex.lang, ex.wrapup)}
           </p>
         </section>
-        <section className="cvp-summary" aria-label={t("player.summaryTitle")}>
-          <TierTiles counts={counts} />
-          {skipped > 0 && <p className="v2-cap cvp-summary__skipped ds-num">{t("player.skipped", { n: skipped })}</p>}
-          {mode === "preview" && <p className="v2-cap cvp-summary__skipped">{tp("preview.summaryNote")}</p>}
-        </section>
+        {mode === "preview" && <p className="v2-cap cvp-wrap__note">{tp("preview.summaryNote")}</p>}
         {live && hasTherapist && (
           <Group className="cvp-note">
             <Disclosure title={tp("note.title")} level={2} body="plain">

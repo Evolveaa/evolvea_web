@@ -5,8 +5,8 @@
   },
   "step": {
     "intro": "Intro",
-    "strategy": "My plan",
-    "selfEval": "Looking back",
+    "strategy": "How to do it",
+    "selfEval": "How it went",
     "task": "Task {n} of {total}",
     "guided": "Step {n} of {total}",
     "closing": "Wrap-up"
@@ -19,7 +19,7 @@
     "level": "Level",
     "levelValue": "{n} of 3",
     "minutes": "about {count} min",
-    "supportOver": "Level of support today",
+    "supportOver": "How much to help today",
     "sayOver": "Say to your child",
     "start": "Start"
   },
@@ -30,7 +30,7 @@
     "cancel": "Continue the exercise"
   },
   "task": {
-    "myPlan": "My plan: {title}",
+    "myPlan": "How to do it: {title}",
     "help": "Guide",
     "helpLabel": "Go to the parent guide",
     "stage": "Task for the child"
@@ -46,8 +46,8 @@
     "steps": "{n, plural, one {# step} other {# steps}}",
     "spoken": "{n, plural, one {# spoken task} other {# spoken tasks}}",
     "minutes": "{n} min",
-    "kvPlan": "Your child's plan",
-    "kvSelf": "How it felt to your child",
+    "kvPlan": "How to do it",
+    "kvSelf": "How it went",
     "kvHints": "Hints",
     "detailNote": "Your therapist receives the detailed record. You do not need to look at the numbers.",
     "save": "Save and send",
@@ -56,8 +56,8 @@
     "next": "Next: {title}",
     "backHome": "Back to exercises",
     "closePreview": "Close preview",
-    "dayDoneTitle": "Today's plan is done",
-    "dayDoneLead": "Short and regular, that is how children grow. See you tomorrow.",
+    "dayDoneTitle": "That's enough for today",
+    "dayDoneLead": "Thank you for the time together.",
     "noteLabel": "Note for the therapist"
   }
 }

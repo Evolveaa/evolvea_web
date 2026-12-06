@@ -5,9 +5,10 @@
  * the app timezone (Europe/Bratislava), never the host's.
  */
 import type { Database } from "../database.types";
-import { DOMAINS, type ExerciseDomain, type ExerciseRow } from "../exercises/types";
+import type { ExerciseDomain, ExerciseRow } from "../exercises/types";
 import { toConversationContent } from "../conversation/descriptor";
-import { AREAS, type Area } from "../conversation/types";
+import type { Area } from "../conversation/types";
+import { AREA_KEYS, areaFamily, isDomainKey } from "../v2/areas";
 
 type SessionRow = Database["public"]["Tables"]["sessions"]["Row"];
 type GoalRow = Database["public"]["Tables"]["goals"]["Row"];
@@ -52,69 +53,43 @@ export function conversationRef(ex: Pick<ExerciseRow, "content"> | null | undefi
   return c ? { slug: c.slug, area: c.area } : null;
 }
 
-/* ------------------------------------------------------------------ dose */
+/* ------------------------------------------------------------------ plan sections */
 
-interface DoseLike {
-  item: { id: string; sort_order: number };
-  doneToday: boolean;
-}
-
-/**
- * "Od logopéda dnes" (REDESIGN §1.2, DESIGN-WEB §3.1): today's dose (`week.today`,
- * max 3) plus the items already done today, in plan order.
- */
-export function doseEntries<T extends DoseLike>(week: { today: T[]; all: T[] }): T[] {
-  const queued = new Set(week.today.map((e) => e.item.id));
-  return week.all
-    .filter((e) => e.doneToday || queued.has(e.item.id))
-    .sort((a, b) => a.item.sort_order - b.item.sort_order);
-}
-
-/* ------------------------------------------------------------------ plan groups */
+/** Up to this many plan items Celý plán is one flat list; above it, one card per area. */
+export const PLAN_FLAT_MAX = 12;
 
 interface PlanEntryLike {
   item: { exercises: Pick<ExerciseRow, "domain" | "content">; sort_order: number };
-  doneThisWeek: number;
-  target: number;
 }
 
-export type PlanGroupKey = { kind: "domain"; domain: ExerciseDomain } | { kind: "area"; area: Area };
-
-export interface PlanGroup<T> {
-  key: PlanGroupKey;
+export interface PlanSection<T> {
+  /** null = the one flat list (no heading) */
+  area: Area | null;
   entries: T[];
-  done: number;
-  target: number;
+}
+
+/** The parent area of a plan item: its conversation area, else the colour family of its legacy domain. */
+export function planItemArea(ex: Pick<ExerciseRow, "domain" | "content">): Area {
+  const conv = conversationRef(ex);
+  if (conv) return conv.area;
+  const domain: string = ex.domain;
+  return isDomainKey(domain) ? areaFamily(domain) : "stories";
 }
 
 /**
- * Plan items grouped for Celý plán (REDESIGN §1.4): legacy items by therapy
- * domain (canonical order), conversation items by their area (after the
- * domains), because the DB domain of a conversation is only a mapping.
+ * Plan items for Celý plán (therapist order inside every section): a short plan is ONE flat list, a long one is
+ * grouped by the 5 parent areas (the same areas as Cvičenia), in the canonical area order.
  */
-export function planGroups<T extends PlanEntryLike>(entries: T[]): PlanGroup<T>[] {
-  const byDomain = new Map<ExerciseDomain, T[]>();
+export function planSections<T extends PlanEntryLike>(entries: readonly T[]): PlanSection<T>[] {
+  const sorted = [...entries].sort((a, b) => a.item.sort_order - b.item.sort_order);
+  if (sorted.length === 0) return [];
+  if (sorted.length <= PLAN_FLAT_MAX) return [{ area: null, entries: sorted }];
   const byArea = new Map<Area, T[]>();
-  for (const e of entries) {
-    const conv = conversationRef(e.item.exercises);
-    if (conv) byArea.set(conv.area, [...(byArea.get(conv.area) ?? []), e]);
-    else byDomain.set(e.item.exercises.domain, [...(byDomain.get(e.item.exercises.domain) ?? []), e]);
+  for (const e of sorted) {
+    const area = planItemArea(e.item.exercises);
+    byArea.set(area, [...(byArea.get(area) ?? []), e]);
   }
-  const sum = (list: T[]) => ({
-    done: list.reduce((n, e) => n + Math.min(e.doneThisWeek, e.target), 0),
-    target: list.reduce((n, e) => n + e.target, 0),
-  });
-  const sorted = (list: T[]) => [...list].sort((a, b) => a.item.sort_order - b.item.sort_order);
-  return [
-    ...DOMAINS.filter((d) => byDomain.has(d)).map((domain) => {
-      const list = sorted(byDomain.get(domain)!);
-      return { key: { kind: "domain", domain } as PlanGroupKey, entries: list, ...sum(list) };
-    }),
-    ...AREAS.filter((a) => byArea.has(a)).map((area) => {
-      const list = sorted(byArea.get(area)!);
-      return { key: { kind: "area", area } as PlanGroupKey, entries: list, ...sum(list) };
-    }),
-  ];
+  return AREA_KEYS.filter((a) => byArea.has(a)).map((area) => ({ area, entries: byArea.get(area)! }));
 }
 
 /* ------------------------------------------------------------------ goals (DESIGN-WEB §3.2) */

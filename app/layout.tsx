@@ -15,15 +15,19 @@ const rootFontStyle = {
   "--font-fraunces": "var(--ev-font-read-latin), var(--ev-font-read-ext)",
 } as CSSProperties;
 
-const FAVICON =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b2336'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%238cc0ea'/%3E%3C/svg%3E";
-
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
   return {
     title: t("title"),
     description: t("description"),
-    icons: { icon: FAVICON },
+    // the app logo (two children + a bulb), same as the iOS/Android icon
+    icons: {
+      icon: [
+        { url: "/favicon.svg", type: "image/svg+xml" },
+        { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
+      ],
+      apple: "/apple-touch-icon.png",
+    },
   };
 }
 

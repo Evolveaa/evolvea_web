@@ -39,5 +39,6 @@
   "wrapTitle": "Heute haben Sie zusammen {n, plural, =1 {eine Frage} =2 {zwei Fragen} =3 {drei Fragen} =4 {vier Fragen} =5 {fünf Fragen} =6 {sechs Fragen} =7 {sieben Fragen} =8 {acht Fragen} =9 {neun Fragen} =10 {zehn Fragen} =11 {elf Fragen} =12 {zwölf Fragen} =13 {dreizehn Fragen} =14 {vierzehn Fragen} =15 {fünfzehn Fragen} other {# Fragen}} geschafft",
   "nextQuestion": "Nächste Frage",
   "finish": "Abschließen",
-  "textSizeOpen": "Textgröße"
+  "textSizeOpen": "Textgröße",
+  "wrapTitleNone": "Danke für die gemeinsame Zeit."
 }

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Evolvea — der Abend, an dem Ihr Kind erzählt",
+    "title": "Evolvea — Gespräche, die Sprache und Denken fördern",
     "description": "Kurze Abendgespräche mit Ihrem Kind von {lo} bis {hi} Jahren. Die App flüstert Ihnen zu, was Sie fragen und was Sie danach sagen. Tragen Sie sich in die Warteliste ein."
   },
   "common": {
@@ -22,13 +22,13 @@
   },
   "hero": {
     "kicker": "Für Eltern von {lo}–{hi}-Jährigen",
-    "h1a": "Am Abend,",
-    "h1b": "wenn Ihr Kind",
-    "h1c": "erzählt.",
+    "h1a": "Gespräche,",
+    "h1b": "die Sprache und",
+    "h1c": "Denken fördern.",
     "lead": "Die App flüstert Ihnen zu, was Sie fragen. Und was Sie danach sagen.",
     "liveLabel": "Vorschau eines Abendgesprächs in der App",
     "liveRole": "Vorschau",
-    "liveNote": "Echte Fragen aus der App",
+    "liveNote": "Echte Fragen aus der App (auf Slowakisch)",
     "childAnswers": "Das Kind antwortet"
   },
   "wl": {
@@ -37,14 +37,12 @@
     "placeholder": "ihre@email.de",
     "submit": "Eintragen",
     "submitting": "Einen Moment…",
-    "once": "Wir schreiben Ihnen einmal – zum Start.",
     "consentLink": "Datenschutz",
     "count": "{n} Familien stehen auf der Warteliste.",
     "honeypot": "Dieses Feld bitte leer lassen",
     "ok": {
       "title": "Sie stehen auf der Warteliste.",
-      "once": "Zum Start schreiben wir Ihnen. Einmal.",
-      "shareTitle": "Laden Sie eine weitere Familie ein.",
+      "shareTitle": "Laden Sie andere ein.",
       "copy": "Kopieren",
       "copied": "Kopiert",
       "whatsapp": "WhatsApp",
@@ -66,25 +64,23 @@
     "h2b": "Das Wort hat Ihr Kind.",
     "line": "Kein Bildschirm fürs Kind. Höchstens ein Bild, das Sie ihm zeigen.",
     "you": "Sie",
-    "child": "Kind",
-    "note": "Echte Frage aus der App und eine Beispielantwort"
+    "child": "Kind"
   },
   "worlds": {
     "line": "{areas, select, 5 {Gespräche in fünf Bereichen.} other {Gespräche in # Bereichen.}}",
-    "line2": "Jeden Abend ein anderes.",
-    "caption": "Zum Start auf Slowakisch. Meist 10–15 Minuten pro Abend."
+    "line2": "Vorerst auf Slowakisch. Meist 10⁠–⁠15 Minuten pro Abend."
   },
   "talks": {
     "stories": "Geschichten",
-    "storiesD": "Das Kind erzählt eine Geschichte nach und sucht Ursachen und Zusammenhänge.",
+    "storiesD": "Nacherzählen und verstehen, warum.",
     "logic": "Logik",
-    "logicD": "Rätsel, Reihenfolgen und Sortieren. Das Kind erklärt, warum es das denkt.",
+    "logicD": "Rätsel, Reihenfolgen, Sortieren.",
     "feelings": "Gefühle",
-    "feelingsD": "Gespräche über Gefühle, Freundschaft und darüber, was fair ist.",
+    "feelingsD": "Gefühle, Freundschaft, was fair ist.",
     "sounds": "Laute und Wörter",
-    "soundsD": "Spiele mit Wörtern und Lauten, die aufs Lesen und Schreiben vorbereiten.",
+    "soundsD": "Vorbereitung aufs Lesen und Schreiben.",
     "thinking": "Nachdenken",
-    "thinkingD": "Das Kind plant, schätzt ein, wie sicher es ist, und bewertet, was gelungen ist.",
+    "thinkingD": "Planen, einschätzen, bewerten.",
     "altStories": "Ein Mädchen mit rotem Luftballon im Park",
     "altLogic": "Eine Schatzkarte mit Vulkan, Teich und Schiffswrack",
     "altFeelings": "Zwei Kinder auf einer Bank, eines gibt dem anderen einen halben Apfel",
@@ -92,20 +88,51 @@
     "altThinking": "Ein Kind zeigt auf einer Skala von 1 bis 10, wie sicher es sich ist",
     "ages": "{lo}–{hi} Jahre"
   },
+  "how": {
+    "kicker": "So sieht ein Abend aus",
+    "h2": "Ein Gespräch. Vier Schritte.",
+    "s1t": "Vorlesen",
+    "s1b": "Eine kurze Geschichte oder ein Rätsel.",
+    "s1screen": "Geschichte zum Vorlesen",
+    "s2t": "Fragen",
+    "s2b": "Sie sehen, was die Frage fördert.",
+    "progress": "{n} von {total}",
+    "purposeLabel": "Fördert:",
+    "s3t": "Zuhören",
+    "s3b": "Sie tippen, wie das Kind antwortet.",
+    "s4t": "Sagen Sie",
+    "s4b": "Ein Satz, der hilft, aber nichts verrät."
+  },
   "res": {
-    "h2": "Jede Frage hat ihren Grund.",
-    "lead": "Dahinter steht Forschung dazu, wie Kinder sprechen und denken lernen.",
-    "c": {
-      "whitehurst": "Wenn Eltern beim Vorlesen fragen und das Kind erzählt, entwickelt sich die Sprache kleiner Kinder schneller.",
-      "wwc": "Unabhängige Prüfung der Studien: Dialogisches Lesen fördert die Sprache von Vorschulkindern.",
-      "wood": "Es hilft ein Hinweis im richtigen Moment, nicht die fertige Antwort.",
-      "eef": "Kinder können lernen, über ihr eigenes Denken nachzudenken. Und es hilft ihnen.",
-      "stein": "Kinder verstehen Geschichten besser, wenn sie ihren Aufbau kennen.",
-      "flavell": "Wer weiß, wie er denkt, denkt besser."
-    },
-    "study": "Studie",
-    "report": "Bericht",
-    "book": "Buch",
+    "kicker": "Warum es funktioniert",
+    "h2": "Auf bewährten Methoden aufgebaut.",
+    "dialogicK": "Dialogisches Lesen",
+    "dialogicT": "Das Elternteil fragt. Das Kind erzählt.",
+    "dialogicB": "So entwickelt sich die Sprache kleiner Kinder schneller.",
+    "cycleLabel": "Der Gesprächskreislauf: Sie fragen, bemerken die Antwort, erweitern sie ein wenig, das Kind wiederholt sie",
+    "cyc1": "Sie fragen",
+    "cyc2a": "Sie bemerken",
+    "cyc2b": "die Antwort",
+    "cyc3": "Sie erweitern sie ein wenig",
+    "cyc4a": "Das Kind",
+    "cyc4b": "wiederholt sie",
+    "storyT": "Geschichtengrammatik",
+    "storyB": "Die Fragen folgen dem Aufbau der Geschichte.",
+    "storyD1": "Anfang",
+    "storyD2": "Problem",
+    "storyD3": "Lösung",
+    "storyD4": "Ende",
+    "scaffoldT": "Schrittweise Unterstützung",
+    "scaffoldB": "Ein Hinweis, nicht die fertige Antwort.",
+    "scaffoldD1": "mit kleiner",
+    "scaffoldD1b": "Hilfe",
+    "scaffoldD2": "allein",
+    "metaT": "Nachdenken über das Denken",
+    "metaB": "„Wie sicher bist du? Und warum?“",
+    "soundsT": "Laute, die das Kind „sieht“",
+    "soundsB": "Ein Plättchen pro Laut. Nach Elkonin, auf Slowakisch.",
+    "soundsWord": "Hut",
+    "sourcesLabel": "Quellen",
     "all": "Alle Quellen ({n})",
     "newTab": "(öffnet in neuem Tab)"
   },
@@ -116,7 +143,7 @@
     "h2b": "werden noch vorbereitet."
   },
   "foot": {
-    "tagline": "Abendgespräche, die Sprache und Denken fördern",
+    "tagline": "Abendgespräche mit Ihrem Kind",
     "platforms": "Web · iPhone · Android",
     "privacy": "Datenschutz",
     "data": "Die Daten der Warteliste bleiben in der EU. Auf Wunsch löschen wir sie.",

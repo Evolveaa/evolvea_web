@@ -21,11 +21,12 @@
   }
 
   /* ---------------------------------------------------------- intro / closing */
-  .lp-title {
-    margin-top: 6px;
+  /* the v2 display title (Fraunces, as in the conversation player); .lp-body outranks the v2 role's margin: 0 */
+  .lp-body > .lp-title:first-child {
+    margin-top: 22px;
   }
-  .lp-over + .lp-title {
-    margin-top: 6px;
+  .lp-body .lp-over + .lp-title {
+    margin-top: 8px;
   }
   .lp-summary {
     margin-top: 8px;
@@ -62,18 +63,11 @@
   .lp-pending {
     margin-top: 18px;
   }
-  .lp-detail-note {
-    margin: 10px 4px 0;
+  .lp-note {
+    margin-top: 22px;
   }
   .lp-note-field {
     min-height: 96px;
-  }
-  .lp-detail-note + .ds-field,
-  .lp-detail-note + * {
-    margin-top: 22px;
-  }
-  .lp-facts-line {
-    margin-top: 14px;
   }
 
   /* ---------------------------------------------------------- strategy / self-evaluation */

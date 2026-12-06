@@ -20,7 +20,7 @@
     "narrative": "Storytelling",
     "attention": "Attention",
     "working_memory": "Memory",
-    "guided": "Guided"
+    "guided": "Activities together"
   },
   "tiers": {
     "strongGloss": "a full answer",
@@ -38,8 +38,8 @@
   "privacy": {
     "eu": "Data in the EU",
     "euGloss": "we process it within the Union",
-    "name": "First name only",
-    "nameGloss": "nothing more about the child",
+    "name": "Only what's needed",
+    "nameGloss": "first name, age and records",
     "delete": "Delete any time",
     "deleteGloss": "right here in Profile"
   },
@@ -48,7 +48,7 @@
   },
   "onb": {
     "kicker": "For parents of children aged 6 to 12",
-    "title1": "Ten minutes of conversation that grow language and thinking.",
+    "title1": "A short conversation that grows language and thinking.",
     "lead1": "You read and ask, your child talks. After every answer you get the next sentence to say.",
     "statTalks": "conversations",
     "statEvening": "per evening",
@@ -60,7 +60,7 @@
     "back": "Back",
     "stepOf": "{n} of 3",
     "stepAria": "Step {n} of 3",
-    "privacy": "Data in the EU · first name only",
+    "privacy": "Data in the EU · first name and age only",
     "haveCode": "I have a code from a therapist",
     "signOut": "Sign out",
     "questions": [
@@ -91,7 +91,9 @@
     },
     "codeBack": "Continue without a code",
     "codeTitle": "Code from a therapist",
-    "codeLead": "It came with your invitation. It connects you with the therapist."
+    "codeLead": "It came with your invitation. It connects you with the therapist.",
+    "statMinutes": "10–20",
+    "statMinutesLabel": "minutes"
   },
   "home": {
     "greetingName": "{greeting}, {name}.",
@@ -100,19 +102,17 @@
     "tagPlan": "From your therapist",
     "tagToday": "Suggested for today",
     "tagFirst": "Start here",
-    "position": "Question {n} of {total} · about {time} min",
+    "position": "Question {n} of {total}",
     "positionShort": "Question {n} of {total}",
     "therapist": "From your therapist",
     "therapistPlan": "Plan",
     "therapistDone": "Today",
     "therapistNoPlan": "No plan is ready yet.",
-    "therapistWeekDone": "This week's plan is done.",
-    "catalogKicker": "Anytime",
     "catalogTitle": "Conversations",
-    "ageChip": "For age {n}",
+    "ageChip": "{n} years",
     "ageAll": "Any age",
     "ageChipLabel": "Age: {value}. Change",
-    "allChip": "All · {n}",
+    "allChip": "All",
     "areaFilter": "Area",
     "ageSheet": "Conversations for age",
     "noCatalog": "Conversations are coming soon.",
@@ -126,17 +126,13 @@
       "words": "Together you have had {words}.",
       "many": "Together you have had {n, plural, one {# conversation} other {# conversations}}.",
       "exercises": "Together you have finished {n, plural, one {# exercise} other {# exercises}}.",
-      "noConversations": "Your first conversation is still ahead."
+      "mixed": "Together you've done {words} and {n, plural, one {# exercise} other {# exercises}}."
     },
-    "lede": "Every lit dot is one conversation.",
+    "lede": "Each light is one conversation.",
     "mapTitle": "Map of conversations",
-    "mapCount": "20 in 5 areas",
     "weekTitle": "This week",
-    "weekCaption": "Even one conversation a week counts.",
     "weekDay": "{day}: {n, plural, =0 {no conversation} one {# conversation} other {# conversations}}",
-    "answersTitle": "How your child answered",
-    "answersCount": "{n, plural, one {# answer} other {# answers}}",
-    "recentTitle": "Recent conversations",
+    "recentTitle": "Recent",
     "all": "All",
     "older": "Older records",
     "draft": "In progress",
@@ -158,26 +154,25 @@
       "delete": "Delete record",
       "deleteTitle": "Delete this record?",
       "deleteBody": "The record is removed from Progress for good. This cannot be undone.",
-      "deleteBodyTherapist": "The record is removed from Progress, and from your speech therapist's view, for good. This cannot be undone.",
+      "deleteBodyTherapist": "The record is removed for good, from Progress and for your speech therapist. This cannot be undone.",
       "deleteConfirm": "Delete",
       "deleted": "Record deleted.",
       "deleteError": "The record could not be deleted. Please try again.",
-      "open": "Show record: {title}"
+      "open": "Show record: {title}",
+      "repeatExercise": "Repeat exercise"
     },
     "therapist": {
       "title": "From your therapist",
       "plan": "Whole plan",
-      "goalsTitle": "What we are working on",
-      "goalsHint": "The therapist sets the goals and adjusts them with you as you go.",
-      "repeatTitle": "Worth repeating"
+      "goalsTitle": "What we are working on"
     },
     "empty": {
       "title": "Your first conversation is waiting.",
-      "lede": "After every conversation, one dot lights up here.",
-      "note": "No points, no grades.",
+      "lede": "After each conversation, one light comes on here.",
+      "note": "No scores, no grades.",
       "kicker": "To begin with",
       "action": "Start the first conversation",
-      "ghost": "Over time, the map of all 20 conversations will appear here"
+      "ghost": "Over time, the map of conversations will appear here."
     },
     "words": {
       "1": "one conversation",
@@ -201,7 +196,7 @@
       "19": "nineteen conversations",
       "20": "twenty conversations"
     },
-    "ledeNoConversations": "Earlier exercises are in the record below."
+    "convCount": "{n, plural, one {# conversation} other {# conversations}}"
   },
   "detail": {
     "lede": {
@@ -266,21 +261,7 @@
   "plan": {
     "title": "The full plan",
     "kicker": "From your therapist",
-    "moreNote": "Show more",
-    "lessNote": "Less",
-    "dayShort": {
-      "mon": "Mo",
-      "tue": "Tu",
-      "wed": "We",
-      "thu": "Th",
-      "fri": "Fr",
-      "sat": "Sa",
-      "sun": "Su"
-    },
-    "dayText": "{day}: {n, plural, =0 {no conversation} one {# conversation} other {# conversations}}",
-    "weekLabel": "This week",
     "items": "{n, plural, one {# item} other {# items}}",
-    "doneOn": "Done: {day}",
     "open": "Open",
     "emptyAction": "Back to exercises"
   },
@@ -290,7 +271,7 @@
     "lede": "Short conversations built on research into how children learn to talk and think.",
     "statSources": "{n, plural, one {scientific source} other {scientific sources}}",
     "statMethods": "{n, plural, one {proven method} other {proven methods}}",
-    "statEu": "is where your data is",
+    "statEu": "data in the EU",
     "stepsLabel": "With every question",
     "stepsTitle": "Four steps",
     "step1": "Read the story aloud, show the picture.",

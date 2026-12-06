@@ -8,7 +8,7 @@
  * unverified entry is a stand-in for a reference we could not find, so it is
  * not presented as a work the app is built on). A link is shown only for an
  * https URL (never a search link, never a guess). The claims on the page are
- * short paraphrases (messages evHome res.c.*) and carry no effect sizes.
+ * short paraphrases (messages evHome why.*) and carry no effect sizes.
  */
 
 export type SourceKind = "article" | "chapter" | "report" | "book";
@@ -40,24 +40,50 @@ export interface HomeSource {
   kind: SourceKind;
 }
 
-export interface FeaturedSource extends HomeSource {
-  /** message id of the claim: evHome res.c.<claim> */
-  claim: string;
+/** The five ideas of "Why it works", each drawn as a small diagram (message keys evHome why.<topic>*). */
+export type WhyTopic = "dialogic" | "story" | "scaffold" | "meta" | "sounds";
+
+/** Which works stand behind each idea, oldest first. Together they cite all 13 sources. */
+export const WHY: readonly { topic: WhyTopic; sources: readonly string[] }[] = [
+  { topic: "dialogic", sources: ["whitehurst1988", "zevenbergen2003", "wwc2007"] },
+  { topic: "story", sources: ["stein1979"] },
+  { topic: "scaffold", sources: ["wood1976", "vygotsky1978"] },
+  { topic: "meta", sources: ["flavell1979", "vanloon2014", "roebers2017", "eef2025"] },
+  { topic: "sounds", sources: ["elkonin1973", "adams1998", "mikulajova2023"] },
+];
+
+/** Shorter labels for the small author · year links (Slovak; other languages via localAuthors). */
+const SHORT: Record<string, string> = {
+  eef2025: "EEF",
+  mikulajova2023: "Mikulajová a kol.",
+};
+
+/** One author · year link under an idea (url null = shown as plain text). */
+export interface WhyCite {
+  key: string;
+  label: string;
+  year: number;
+  url: string | null;
 }
 
-/** The four cards, in order; `claim` is the key under evHome res.c. */
-export const FEATURED: readonly { key: string; claim: string }[] = [
-  { key: "whitehurst1988", claim: "whitehurst" },
-  { key: "wwc2007", claim: "wwc" },
-  { key: "wood1976", claim: "wood" },
-  { key: "eef2025", claim: "eef" },
-];
+export interface WhyCard {
+  topic: WhyTopic;
+  cites: WhyCite[];
+}
 
-/** Used, in this order, when a featured source has no verified link. */
-export const FALLBACK: readonly { key: string; claim: string }[] = [
-  { key: "stein1979", claim: "stein" },
-  { key: "flavell1979", claim: "flavell" },
-];
+/** The idea cards with their works, from the verified list only (a missing work is left out, never invented). */
+export function whyCards(all: readonly HomeSource[], lang: string): WhyCard[] {
+  const by = new Map(all.map((s) => [s.key, s]));
+  return WHY.map((w) => ({
+    topic: w.topic,
+    cites: w.sources.flatMap((key) => {
+      const s = by.get(key);
+      if (!s) return [];
+      const label = SHORT[key] ? localAuthors(SHORT[key], lang) : s.authors;
+      return [{ key, label, year: s.year, url: s.url }];
+    }),
+  }));
+}
 
 /** "Wood, Bruner a Ross" / "Whitehurst a kol." → "et al." and "&" outside Slovak. */
 export function localAuthors(authors: string, lang: string): string {
@@ -86,26 +112,4 @@ export function toHomeSource(raw: RawSource, lang: string): HomeSource {
 /** The full list on the homepage: verified entries only, in the data order, authors in the page language. */
 export function homeSources(raw: readonly RawSource[], lang: string): HomeSource[] {
   return raw.filter((r) => r.verified === true).map((r) => toHomeSource(r, lang));
-}
-
-/** The four cards: the featured works that have a link, topped up from the fallbacks. */
-export function pickFeatured(all: readonly HomeSource[]): FeaturedSource[] {
-  const by = new Map(all.map((s) => [s.key, s]));
-  const out: FeaturedSource[] = [];
-  const spare = [...FALLBACK];
-  for (const f of FEATURED) {
-    let pick = by.get(f.key);
-    let claim = f.claim;
-    while (!pick?.url) {
-      const next = spare.shift();
-      if (!next) {
-        pick = undefined;
-        break;
-      }
-      pick = by.get(next.key);
-      claim = next.claim;
-    }
-    if (pick) out.push({ ...pick, claim });
-  }
-  return out;
 }

@@ -63,7 +63,7 @@
       "ageLabel": "For age {n}",
       "all": "All",
       "sheetTitle": "Show exercises",
-      "note": "Showing exercises for {n}-year-olds.",
+      "note": "More conversations are for other ages.",
       "showAll": "Show all",
       "age": {
         "option": "{n} years"
@@ -234,10 +234,10 @@
     "textSmaller": "Smaller text",
     "textLarger": "Larger text",
     "exit": {
-      "title": "End the exercise?",
+      "title": "Leave the conversation?",
       "body": "We will save where you are. You can continue later.",
       "confirm": "End",
-      "cancel": "Keep going",
+      "cancel": "Keep talking",
       "discard": "Discard progress"
     },
     "toQuestions": "On to the questions",

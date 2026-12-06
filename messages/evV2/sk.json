@@ -20,7 +20,7 @@
     "narrative": "Rozprávanie",
     "attention": "Pozornosť",
     "working_memory": "Pamäť",
-    "guided": "Sprevádzané"
+    "guided": "Spoločné aktivity"
   },
   "tiers": {
     "strongGloss": "celá odpoveď",
@@ -38,8 +38,8 @@
   "privacy": {
     "eu": "Údaje v EÚ",
     "euGloss": "spracúvame ich v Únii",
-    "name": "Len krstné meno",
-    "nameGloss": "nič viac o dieťati",
+    "name": "Len to nutné",
+    "nameGloss": "krstné meno, vek a záznamy",
     "delete": "Vymazanie kedykoľvek",
     "deleteGloss": "priamo tu v Profile"
   },
@@ -48,7 +48,7 @@
   },
   "onb": {
     "kicker": "Pre rodičov detí od 6 do 12 rokov",
-    "title1": "Desať minút rozhovoru, ktoré rozvíjajú reč aj myslenie.",
+    "title1": "Krátky rozhovor, ktorý rozvíja reč aj myslenie.",
     "lead1": "Vy čítate a pýtate sa, dieťa rozpráva. Ku každej odpovedi dostanete ďalšiu vetu.",
     "statTalks": "rozhovorov",
     "statEvening": "na večer",
@@ -60,7 +60,7 @@
     "back": "Späť",
     "stepOf": "{n} z 3",
     "stepAria": "Krok {n} z 3",
-    "privacy": "Údaje v EÚ · len krstné meno",
+    "privacy": "Údaje v EÚ · len krstné meno a vek",
     "haveCode": "Mám kód od logopéda",
     "signOut": "Odhlásiť sa",
     "questions": [
@@ -91,7 +91,9 @@
     },
     "codeBack": "Pokračovať bez kódu",
     "codeTitle": "Kód od logopéda",
-    "codeLead": "Dostali ste ho v pozvánke. Prepojí vás s logopédom."
+    "codeLead": "Dostali ste ho v pozvánke. Prepojí vás s logopédom.",
+    "statMinutes": "10–20",
+    "statMinutesLabel": "minút"
   },
   "home": {
     "greetingName": "{greeting}, {name}.",
@@ -100,19 +102,17 @@
     "tagPlan": "Od logopéda",
     "tagToday": "Na dnes odporúčame",
     "tagFirst": "Začnite týmto",
-    "position": "Otázka {n} z {total} · asi {time} min",
+    "position": "Otázka {n} z {total}",
     "positionShort": "Otázka {n} z {total}",
     "therapist": "Od logopéda",
     "therapistPlan": "Plán",
     "therapistDone": "Dnes",
     "therapistNoPlan": "Plán zatiaľ nie je pripravený.",
-    "therapistWeekDone": "Plán na tento týždeň je hotový.",
-    "catalogKicker": "Kedykoľvek",
     "catalogTitle": "Rozhovory",
-    "ageChip": "Pre {n} rokov",
-    "ageAll": "Pre každý vek",
+    "ageChip": "{n} rokov",
+    "ageAll": "Každý vek",
     "ageChipLabel": "Vek: {value}. Zmeniť",
-    "allChip": "Všetky · {n}",
+    "allChip": "Všetky",
     "areaFilter": "Oblasť",
     "ageSheet": "Rozhovory pre vek",
     "noCatalog": "Rozhovory pribudnú čoskoro.",
@@ -126,17 +126,13 @@
       "words": "Spolu ste prešli {words}.",
       "many": "Spolu ste prešli {n, plural, one {# rozhovor} few {# rozhovory} other {# rozhovorov}}.",
       "exercises": "Spolu ste dokončili {n, plural, one {# cvičenie} few {# cvičenia} other {# cvičení}}.",
-      "noConversations": "Prvý rozhovor ešte len príde."
+      "mixed": "Spolu ste prešli {words} a {n, plural, one {# cvičenie} few {# cvičenia} other {# cvičení}}."
     },
-    "lede": "Každý svetlý bod je jeden rozhovor.",
+    "lede": "Každé svetielko je jeden rozhovor.",
     "mapTitle": "Mapa rozhovorov",
-    "mapCount": "20 v 5 oblastiach",
     "weekTitle": "Tento týždeň",
-    "weekCaption": "Aj jeden rozhovor do týždňa má zmysel.",
     "weekDay": "{day}: {n, plural, =0 {bez rozhovoru} one {# rozhovor} few {# rozhovory} other {# rozhovorov}}",
-    "answersTitle": "Ako dieťa odpovedalo",
-    "answersCount": "{n, plural, one {# odpoveď} few {# odpovede} other {# odpovedí}}",
-    "recentTitle": "Posledné rozhovory",
+    "recentTitle": "Naposledy",
     "all": "Všetky",
     "older": "Staršie záznamy",
     "draft": "Rozpracované",
@@ -148,7 +144,7 @@
       "lastWeek": "Minulý týždeň"
     },
     "privacyOwn": "Vidíte len vy.",
-    "privacyTherapist": "Vidíte len vy a vaša logopédka.",
+    "privacyTherapist": "Vidíte len vy a váš logopéd.",
     "sheet": {
       "when": "{date} · {min} min",
       "answers": "Odpovede dieťaťa",
@@ -158,26 +154,25 @@
       "delete": "Vymazať záznam",
       "deleteTitle": "Vymazať tento záznam?",
       "deleteBody": "Záznam sa natrvalo odstráni z Pokroku. Nedá sa vrátiť.",
-      "deleteBodyTherapist": "Záznam sa natrvalo odstráni z Pokroku aj pred vašou logopédkou. Nedá sa vrátiť.",
+      "deleteBodyTherapist": "Záznam sa natrvalo odstráni z Pokroku aj u vášho logopéda. Nedá sa vrátiť.",
       "deleteConfirm": "Vymazať",
       "deleted": "Záznam je vymazaný.",
       "deleteError": "Záznam sa nepodarilo vymazať. Skúste to znova.",
-      "open": "Zobraziť záznam: {title}"
+      "open": "Zobraziť záznam: {title}",
+      "repeatExercise": "Zopakovať cvičenie"
     },
     "therapist": {
       "title": "Od logopéda",
       "plan": "Celý plán",
-      "goalsTitle": "Na čom pracujeme",
-      "goalsHint": "Ciele nastavuje logopéd a priebežne ich s vami upraví.",
-      "repeatTitle": "Oplatí sa zopakovať"
+      "goalsTitle": "Na čom pracujeme"
     },
     "empty": {
       "title": "Prvý rozhovor vás čaká.",
-      "lede": "Po každom rozhovore sa tu rozsvieti jeden bod.",
-      "note": "Bez bodov a bez známok.",
+      "lede": "Po každom rozhovore sa tu rozsvieti jedno svetielko.",
+      "note": "Bez skóre a bez známok.",
       "kicker": "Na začiatok",
       "action": "Začať prvý rozhovor",
-      "ghost": "Tu sa časom ukáže mapa všetkých 20 rozhovorov"
+      "ghost": "Tu sa časom ukáže mapa rozhovorov."
     },
     "words": {
       "1": "jeden rozhovor",
@@ -201,7 +196,7 @@
       "19": "devätnásť rozhovorov",
       "20": "dvadsať rozhovorov"
     },
-    "ledeNoConversations": "Staršie cvičenia nájdete v zázname nižšie."
+    "convCount": "{n, plural, one {# rozhovor} few {# rozhovory} other {# rozhovorov}}"
   },
   "detail": {
     "lede": {
@@ -266,21 +261,7 @@
   "plan": {
     "title": "Celý plán",
     "kicker": "Od logopéda",
-    "moreNote": "Zobraziť viac",
-    "lessNote": "Menej",
-    "dayShort": {
-      "mon": "Po",
-      "tue": "Ut",
-      "wed": "St",
-      "thu": "Št",
-      "fri": "Pi",
-      "sat": "So",
-      "sun": "Ne"
-    },
-    "dayText": "{day}: {n, plural, =0 {bez rozhovoru} one {# rozhovor} few {# rozhovory} other {# rozhovorov}}",
-    "weekLabel": "Tento týždeň",
     "items": "{n, plural, one {# položka} few {# položky} other {# položiek}}",
-    "doneOn": "Hotové: {day}",
     "open": "Otvoriť",
     "emptyAction": "Späť na cvičenia"
   },
@@ -290,7 +271,7 @@
     "lede": "Krátke rozhovory postavené na výskume o tom, ako sa deti učia rozprávať a premýšľať.",
     "statSources": "{n, plural, one {vedecký zdroj} few {vedecké zdroje} other {vedeckých zdrojov}}",
     "statMethods": "{n, plural, one {overená metóda} few {overené metódy} other {overených metód}}",
-    "statEu": "tu sú vaše údaje",
+    "statEu": "údaje v EÚ",
     "stepsLabel": "Pri každej otázke",
     "stepsTitle": "Štyri kroky",
     "step1": "Príbeh nahlas, obrázok ukážte.",
@@ -325,7 +306,7 @@
       "9": "EEF",
       "10": "Flavell",
       "11": "Mikulajová a kol.",
-      "12": "Elkonin",
+      "12": "Eľkonin",
       "13": "Adams a kol."
     },
     "privacyMore": "Čo ukladáme",

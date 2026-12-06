@@ -9,15 +9,13 @@ import { BrandMark } from "@/components/v2/BrandMark";
 import { ChildAvatar } from "@/components/v2/Avatars";
 import { V2Icon } from "@/components/v2/V2Icon";
 import { V2Screen } from "@/components/v2/Screen";
-import { SphereRef } from "@/components/v2/Sphere";
 import type { V2IconName } from "@/lib/v2/art";
 import { activeTabIndex, isUnder } from "@/lib/ui/nav";
 import { childAvatarVariant } from "@/lib/parent/avatar";
-import { METHOD_HREF, METHOD_SOURCE_COUNT } from "@/lib/v2/routes";
 
 /** Sub-screens without navigation (exercise detail, checkout). */
 const BARE = ["/app/conversation", "/app/checkout"];
-/** "Ako to funguje" (the method page): the rail card, under Profil. Lives in lib/v2/routes.ts (server + client). */
+/** "Ako to funguje" (the method page), under Profil. Lives in lib/v2/routes.ts (server + client). */
 export { METHOD_HREF } from "@/lib/v2/routes";
 
 export interface NavChild {
@@ -77,8 +75,8 @@ function ChildChip({ child, kids, variant }: { child: NavChild; kids?: KidOption
 /**
  * Parent shell (Design v2 SPEC §3, owner decision 2026-12-05): THREE tabs Cvičenia · Pokrok · Profil.
  * Mobile (container < 900): top bar 56 (brand mark + child chip), content, sticky tab bar (90 % paper, 14 px blur).
- * Desktop (container ≥ 900): a full-height sticky 256 px rail with the brand mark, the 3 tabs, a foot with the
- * "Ako to funguje" card and the child chip. There is no Správy tab: the therapist is optional and her messages live
+ * Desktop (container ≥ 900): a full-height sticky 256 px rail with the brand mark, the 3 tabs and the child chip in
+ * the foot ("Ako to funguje" is reached from Profil). There is no Správy tab: the therapist is optional and her messages live
  * inside Profil (`/app/profile/messages`); Profil carries an accent dot while they are unread.
  * `bare` (no linked child) hides the navigation everywhere. Also the container for the v2 container query.
  */
@@ -113,8 +111,6 @@ export function ParentNav({ unread, bare, child, kids, children }: ParentNavProp
     { href: "/app/profile", label: t("tabs.profile"), icon: "user", activeFor: ["/app/checkout"], dot: unread > 0 },
   ];
   const active = activeTabIndex(tabs, pathname);
-  const methodActive = isUnder(pathname, METHOD_HREF);
-  const railActive = methodActive ? -1 : active;
   const unreadLabel = unread > 0 ? t("nav.unread", { n: unread }) : undefined;
 
   const items = (current: number) =>
@@ -143,7 +139,7 @@ export function ParentNav({ unread, bare, child, kids, children }: ParentNavProp
           {brand}
           <nav className="v2-rail__nav" aria-label={tp("nav.label")}>
             {tabs.map((tab, i) => (
-              <Link key={tab.href} href={tab.href} aria-current={i === railActive ? "page" : undefined}>
+              <Link key={tab.href} href={tab.href} aria-current={i === active ? "page" : undefined}>
                 <V2Icon name={tab.icon} />
                 {tab.label}
                 {tab.dot && <i className="v2-rail__dot" aria-hidden="true" />}
@@ -152,15 +148,6 @@ export function ParentNav({ unread, bare, child, kids, children }: ParentNavProp
             ))}
           </nav>
           <div className="v2-rail__foot">
-            <Link href={METHOD_HREF} className="v2-railcard" aria-current={methodActive ? "page" : undefined}>
-              <SphereRef symbol="s" className="v2-railcard__orb" />
-              <span className="v2-kicker v2-kicker--plain">{tv("method")}</span>
-              <span className="v2-railcard__t">{tv("methodSources", { n: METHOD_SOURCE_COUNT })}</span>
-              <span className="v2-railcard__l">
-                {tv("methodLink")}
-                <V2Icon name="chevR" size="xs" />
-              </span>
-            </Link>
             {child && <ChildChip child={child} kids={kids} variant="rail" />}
           </div>
         </aside>

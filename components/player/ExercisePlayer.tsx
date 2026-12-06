@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -110,7 +109,9 @@ export default function ExercisePlayer({
 }) {
   const t = useTranslations("evLegacy");
   const tp = useTranslations("player");
-  const td = useTranslations("domains");
+  // one vocabulary with the plan, home and Pokrok ("Hlásky", "Spoločné aktivity"); the root
+  // `domains` stays the therapist portal's
+  const td = useTranslations("evV2.domains");
   const router = useRouter();
 
   const [phase, setPhase] = useState<Phase>("intro");
@@ -345,49 +346,48 @@ export default function ExercisePlayer({
 
   /* ---------------- intro ---------------- */
   if (phase === "intro") {
+    // The parent sees only what helps right now: what it is, how long, how much to help, how to guide.
+    // The clinical summary, the level and the method basis stay in the therapist's preview
+    // (the method lives in Profil → Ako to funguje).
+    const live = mode === "live";
     const level = Math.min(3, Math.max(1, exercise.difficulty));
+    const facts: Fact[] = [
+      { label: t("intro.area"), value: td(exercise.domain) },
+      { label: t("intro.duration"), value: t("intro.minutes", { count: exercise.duration_minutes }) },
+    ];
+    if (!live) facts.push({ label: t("intro.level"), value: t("intro.levelValue", { n: level }) });
     return frame(
       <>
-        <p className="t-over lp-over t-accent">{mode === "preview" ? t("intro.overPreview") : t("intro.over")}</p>
-        <h1 ref={headingRef} tabIndex={-1} className="t-large lp-title">
+        <p className="t-over lp-over t-accent">{live ? t("intro.over") : t("intro.overPreview")}</p>
+        <h1 ref={headingRef} tabIndex={-1} className="v2-d-m lp-title">
           {exercise.title}
         </h1>
-        {exercise.summary && <p className="t-body t-soft lp-summary">{exercise.summary}</p>}
+        {!live && exercise.summary && <p className="t-body t-soft lp-summary">{exercise.summary}</p>}
 
-        <FactStrip
-          className="lp-facts"
-          items={[
-            { label: t("intro.area"), value: td(exercise.domain) },
-            { label: t("intro.duration"), value: t("intro.minutes", { count: exercise.duration_minutes }) },
-            { label: t("intro.level"), value: t("intro.levelValue", { n: level }) },
-          ]}
-        />
+        <FactStrip className="lp-facts" items={facts} />
 
         <h2 className="t-over lp-section-over">{t("intro.supportOver")}</h2>
         <Note title={tp(`support.${supportLevel}.label`)}>
           <p className="t-soft">{tp(`support.${supportLevel}.hint`)}</p>
         </Note>
 
-        <Group className="lp-disclosures">
-          {showGuide && (
-            <Disclosure title={tp("parentGuide")} defaultOpen={supportLevel === 3}>
-              <p>{exercise.parent_guide}</p>
-            </Disclosure>
-          )}
-          <Disclosure title={tp("methodBasis")}>
-            <p>
-              {DOMAIN_METHOD[exercise.domain].work}
-              <span className="lp-authors">{DOMAIN_METHOD[exercise.domain].authors}</span>
-            </p>
-            {mode === "live" && (
-              <p>
-                <Link className="lp-link" href="/app/profile/about#metodika">
-                  {tp("methodMore")}
-                </Link>
-              </p>
+        {(showGuide || !live) && (
+          <Group className="lp-disclosures">
+            {showGuide && (
+              <Disclosure title={tp("parentGuide")} defaultOpen={live || supportLevel === 3}>
+                <p>{exercise.parent_guide}</p>
+              </Disclosure>
             )}
-          </Disclosure>
-        </Group>
+            {!live && (
+              <Disclosure title={tp("methodBasis")}>
+                <p>
+                  {DOMAIN_METHOD[exercise.domain].work}
+                  <span className="lp-authors">{DOMAIN_METHOD[exercise.domain].authors}</span>
+                </p>
+              </Disclosure>
+            )}
+          </Group>
+        )}
 
         {content.intro && (
           <>
@@ -496,18 +496,18 @@ export default function ExercisePlayer({
     const kv: Fact[] = [];
     if (strategyLabel) kv.push({ label: t("done.kvPlan"), value: strategyLabel });
     if (selfEval) kv.push({ label: t("done.kvSelf"), value: tp(`selfEval.${selfEval}`) });
-    if (summary && summary.hintsUsed > 0) {
+    // hints used read as a score to a parent: the therapist gets them in the saved detail, the parent never sees them
+    if (mode === "preview" && summary && summary.hintsUsed > 0) {
       kv.push({ label: t("done.kvHints"), value: <span className="ds-num">{summary.hintsUsed}</span> });
     }
 
     if (phase === "saved") {
       return frame(
         <>
-          <h1 ref={headingRef} tabIndex={-1} className="t-large lp-title">
+          <h1 ref={headingRef} tabIndex={-1} className="v2-d-m lp-title">
             {dayDone ? t("done.dayDoneTitle") : t("done.savedTitle")}
           </h1>
           <p className="t-body t-soft lp-summary">{dayDone ? t("done.dayDoneLead") : tp("savedLead")}</p>
-          {summary && <p className="t-foot t-soft ds-num lp-facts-line">{factLine}</p>}
         </>,
         <>
           {next && (
@@ -553,19 +553,17 @@ export default function ExercisePlayer({
         )}
 
         {mode === "live" ? (
-          <>
-            <p className="t-foot t-soft lp-detail-note">{t("done.detailNote")}</p>
-            <TextArea
-              className="lp-note-field"
-              label={t("done.noteLabel")}
-              optional
-              rows={3}
-              maxLength={2000}
-              placeholder={tp("notePlaceholder")}
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-            />
-          </>
+          <TextArea
+            className="lp-note-field"
+            fieldClassName="lp-note"
+            label={t("done.noteLabel")}
+            optional
+            rows={3}
+            maxLength={2000}
+            placeholder={tp("notePlaceholder")}
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+          />
         ) : (
           <Note className="lp-pending">{t("done.previewNote")}</Note>
         )}

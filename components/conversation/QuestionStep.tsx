@@ -9,11 +9,13 @@ import { quote } from "./text";
 
 export interface QuestionStepProps {
   question: ConversationQuestion;
+  /** 0-based position of the question: the tier caption is said once, on the first one */
+  index?: number;
   /** language of the exercise text (quotation marks, `lang` attribute) */
   contentLang: ContentLang;
   /** `lang` attribute for content text when it differs from the UI language */
   lang?: string;
-  /** chosen tier (null = not chosen yet: the "Povedzte" card shows its quiet placeholder) */
+  /** chosen tier (null = not chosen yet: a quiet hint under the tiers, no "Povedzte" card) */
   tier: Tier | null;
   /** example shown within the tier (0 / 1) */
   example: ExampleIndex;
@@ -30,11 +32,13 @@ export interface QuestionStepProps {
 
 /**
  * Question step (SPEC §4 Player): read block, the neutral tier control, the "Povedzte" card, the collapsed examples.
- * One layout for every state: choosing a tier never repaints the screen; only the text of the "Povedzte" card and the
- * small level tag cross-fade (180 ms). Before a choice the card shows a quiet placeholder and the dock button is off.
+ * Before a choice there is no card, only a one-line hint under the tiers (and the dock button is off); the choice
+ * fades the card in where the hint was, so nothing above the parent's tap moves. Switching tiers only cross-fades
+ * the card's text and level tag (180 ms). The tier caption is said once, on the first question.
  */
 export function QuestionStep({
   question,
+  index = 0,
   contentLang,
   lang,
   tier,
@@ -80,30 +84,29 @@ export function QuestionStep({
           value={tier}
           onChange={onChoose}
         />
-        <p className="v2-cap cvp-q__caption">{tv("tiers.caption")}</p>
+        {index === 0 && <p className="v2-cap cvp-q__caption">{tv("tiers.caption")}</p>}
+        {!tier && <p className="v2-cap cvp-q__hint">{tp("sayPlaceholder")}</p>}
       </div>
 
-      <section className="cvp-say" aria-label={t("player.sayNext")}>
-        <div className="cvp-say__head">
-          <p className="cvp-say__kicker" aria-hidden="true">
-            <V2Icon name="qbubble" size="xs" />
-            {t("player.sayNext")}
-          </p>
-          {tier && (
+      {tier && (
+        <section className="cvp-say cvp-fade" aria-label={t("player.sayNext")}>
+          <div className="cvp-say__head">
+            <p className="cvp-say__kicker" aria-hidden="true">
+              <V2Icon name="qbubble" size="xs" />
+              {t("player.sayNext")}
+            </p>
             <span key={tier} className="cvp-lvl cvp-fade">
               <V2TierGlyph tier={tier} size={12} />
               {tp(`lvl.${tier}`)}
             </span>
+          </div>
+          {ex && (
+            <p key={`${tier}-${example}`} className="v2-read v2-read--lg cvp-say__text cvp-fade" lang={lang}>
+              {quote(contentLang, ex.next)}
+            </p>
           )}
-        </div>
-        {ex ? (
-          <p key={`${tier}-${example}`} className="v2-read v2-read--lg cvp-say__text cvp-fade" lang={lang}>
-            {quote(contentLang, ex.next)}
-          </p>
-        ) : (
-          <p className="cvp-say__text cvp-say__text--ph">{tp("sayPlaceholder")}</p>
-        )}
-      </section>
+        </section>
+      )}
 
       <Examples
         question={question}

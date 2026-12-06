@@ -4,7 +4,7 @@ import { q } from "./rich";
 
 /**
  * "Telefón držíte vy. Slovo má dieťa." One real picture from the app, the parent's
- * line and a real answer of a child, and nothing is explained. All text comes from
+ * line and a real answer of a child, and nothing is explained (no caption). All text comes from
  * the conversation content (cv-15, question 1); the bubbles are static (they fade
  * in through HomeFx's data-r, nothing loops).
  */
@@ -24,7 +24,6 @@ export default async function MomentScene({ scene, lang }: { scene: Scene; lang:
         <small>{t("moment.child")}</small>
         {q(lang, scene.answer)}
       </p>
-      <figcaption>{t("moment.note")}</figcaption>
     </figure>
   );
 }

@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { OptionList, Sheet } from "@/components/ds";
-import { AreaCount, AreaMark, ExerciseCard, SectionLabel, V2Icon, useAreaName } from "@/components/v2";
+import { AreaMark, ExerciseCard, V2Icon, useAreaName } from "@/components/v2";
 import { AGES, type AgeFilter } from "@/lib/conversation/age";
 import type { AreaKey } from "@/lib/v2/areas";
 import { AGE_COOKIE_MAX_AGE, ageCookieName } from "./ageCookie";
@@ -35,7 +35,6 @@ function Chapter({ area, items }: { area: AreaKey; items: CatalogItem[] }) {
         <h3 id={id} className="v2-d-s">
           {name}
         </h3>
-        <AreaCount area={area}>{items.length}</AreaCount>
       </div>
       <div className="v2h-shelf" role="list">
         {items.map((it) => (
@@ -62,7 +61,7 @@ function Chapter({ area, items }: { area: AreaKey; items: CatalogItem[] }) {
 }
 
 /**
- * "Rozhovory" (SPEC §4 "Area chapter"): kicker + Fraunces title + the age chip, the area filter chips and the
+ * "Rozhovory" (SPEC §4 "Area chapter"): Fraunces title + the age chip, the area filter chips and the
  * 20 conversations as ExerciseCard grids by area. The age chip opens a sheet; the choice is remembered per child
  * (cookie) and goes to `?age=`. The area chips only narrow what is shown here (no tried marks anywhere).
  */
@@ -109,7 +108,6 @@ export function CatalogSection({
     <section className="v2-sec v2h-catalog" aria-labelledby="home-convs">
       <div className="v2-sec-h">
         <div>
-          <SectionLabel>{tv("catalogKicker")}</SectionLabel>
           <h2 id="home-convs" className="v2-d-m">
             {tv("catalogTitle")}
           </h2>
@@ -131,7 +129,7 @@ export function CatalogSection({
       {items.length > 0 && (
         <div className="v2h-filters" role="group" aria-label={tv("areaFilter")}>
           <button type="button" className="v2-chip v2h-chip" aria-pressed={selected === "all"} onClick={() => setArea("all")}>
-            {tv("allChip", { n: items.length })}
+            {tv("allChip")}
           </button>
           {shownAreas.map((a) => (
             <button
@@ -158,7 +156,7 @@ export function CatalogSection({
 
       {filter !== "all" && hiddenByAge > 0 && (
         <p className="v2-cap v2h-note">
-          {t("home.filter.note", { n: filter })}{" "}
+          {t("home.filter.note")}{" "}
           <Link className="v2-link v2h-note__link" href={`${pathname}?age=all`} onClick={() => remember("all")}>
             {t("home.filter.showAll")}
           </Link>

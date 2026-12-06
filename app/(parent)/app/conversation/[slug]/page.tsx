@@ -15,6 +15,7 @@ import { getConversationRows } from "@/lib/data/conversation";
 import { getActiveChild } from "@/lib/data/parent";
 
 type Params = { params: Promise<{ slug: string }> };
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
@@ -27,12 +28,14 @@ const NOTHING = /^\s*(žiadne|nič netreba|nothing|none|no materials)/i;
 
 /**
  * Conversation detail (Design v2 SPEC §3 and §4 "Detail", no tab bar): back link, the exercise's own prints (or its
- * generated cover) on the area tint, area tag + format, Fraunces title, one-sentence lede, three fact tiles, the one
+ * generated cover) on the area tint, the area tag (one label: the format is not repeated next to it), Fraunces title, one-sentence lede, three fact tiles, the one
  * `.btn` (a sticky dock on mobile, directly under the facts on desktop), short skill tags, "Pred začiatkom" as three
  * pictogram tiles, and the closed "Prečo to funguje" card with author chips. No billing UI (lib/billing.ts).
+ * Opened from Pokrok (`?from=progress`), the back link returns there; otherwise to Cvičenia.
  */
-export default async function ConversationDetailPage({ params }: Params) {
-  const { slug } = await params;
+export default async function ConversationDetailPage({ params, searchParams }: Params & { searchParams: SearchParams }) {
+  const [{ slug }, sp] = await Promise.all([params, searchParams]);
+  const fromProgress = sp.from === "progress";
   const { child } = await getActiveChild();
   if (!child) return <RedeemScreen />;
 
@@ -63,9 +66,9 @@ export default async function ConversationDetailPage({ params }: Params) {
 
   return (
     <div className={`v2d ${areaClass(ex.area)}`}>
-      <Link href="/app" className="v2d-back">
+      <Link href={fromProgress ? "/app/progress" : "/app"} className="v2d-back">
         <V2Icon name="arrowL" size="s" />
-        {tp("back.exercises")}
+        {fromProgress ? t("tabs.progress") : tp("back.exercises")}
       </Link>
 
       <div className="v2d-left">
@@ -100,9 +103,6 @@ export default async function ConversationDetailPage({ params }: Params) {
       <div className="v2d-info">
         <div className="v2-row v2d-meta">
           <AreaTag area={ex.area} />
-          <span className="v2-cap" lang={contentLang}>
-            {ex.format}
-          </span>
         </div>
         <DisplayTitle as="h1" size={ex.title.length > 30 ? "l" : "xl"} lang={contentLang}>
           {ex.title}

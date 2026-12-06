@@ -735,7 +735,7 @@
     "story": {
       "orderPrompt": "Usporiadaj príbeh: {title}",
       "retellHelp": "Nechajte dieťa rozprávať vlastnými slovami. Nedopĺňajte — len počúvajte a prikyvujte.",
-      "retold": "Prerozprávané ✓"
+      "retold": "Prerozprávané"
     },
     "speech": {
       "parentHint": "Dieťa hovorí nahlas. Vy ohodnotíte, ako sa mu darilo.",
@@ -744,18 +744,18 @@
       "almost": "Takmer",
       "practice": "Ešte trénujeme",
       "expected": "Očakávaná odpoveď",
-      "recordHint": "Nechaj dieťa opísať obrázok vlastnými slovami. Nahrávku posúdi náš pomocník.",
+      "recordHint": "Nechajte dieťa opísať obrázok vlastnými slovami.",
       "startRec": "Nahrať",
       "stopRec": "Zastaviť",
-      "uploading": "Ukladám nahrávku…",
-      "recorded": "Nahraté! Vyhodnotíme to o chvíľu.",
+      "uploading": "Nahrávka sa ukladá…",
+      "recorded": "Nahraté. Pošleme to logopédovi.",
       "again": "Znova",
       "next": "Ďalej",
       "finish": "Hotovo",
-      "recError": "Nahrávanie sa nepodarilo. Skús to znova.",
-      "recordPreviewTitle": "Nahrávanie hlasu + AI spätná väzba",
+      "recError": "Nahrávanie sa nepodarilo. Skúste to znova.",
+      "recordPreviewTitle": "Nahrávanie hlasu",
       "recordPreview": {
-        "consent": "Tu dieťa nahrá svoju odpoveď a jazykový pomocník ju vyhodnotí. Zapne sa po udelení súhlasu v Nastaveniach dieťaťa.",
+        "consent": "Zapnete v Profile, v časti Nastavenia.",
         "preview": "Tu dieťa nahrá svoju odpoveď a jazykový pomocník ju vyhodnotí. V náhľade sa nenahráva — spustí sa v ostrom cvičení.",
         "unsupported": "Tu sa dieťa nahráva a jazykový pomocník odpoveď vyhodnotí. Tento prehliadač zatiaľ nahrávanie nepodporuje."
       }
@@ -766,10 +766,10 @@
       "tipLabel": "Tip",
       "finish": "Dokončiť"
     },
-    "savedLead": "Logopéd uvidí výsledok aj vašu poznámku pri najbližšej kontrole.",
+    "savedLead": "Logopéd uvidí cvičenie aj vašu poznámku.",
     "statHints": "pomôcky",
     "notePlaceholder": "Ako to dnes išlo? Čo bolo ťažké?",
-    "saving": "Ukladám…",
+    "saving": "Ukladá sa…",
     "saveError": "Uloženie zlyhalo. Skúste to znova.",
     "strategyTitle": "Ako to dnes zvládneš?",
     "strategyLead": "Vyber si, čo ti pomôže. To je tvoj plán!",
@@ -855,7 +855,7 @@
       }
     },
     "recPendingStat": "Nahrávky odoslané",
-    "recPendingSub": "Vyhodnotenie príde o chvíľu — nájdete ho v Pokroku.",
+    "recPendingSub": "Nahrávku dostane logopéd.",
     "minimalPairs": {
       "parentLabel": "Pre rodiča",
       "parentSay": "Povedzte dieťaťu slovo: „{word}“. Nenaznačujte ústami ani pohľadom.",
@@ -889,7 +889,7 @@
       "pickWord": "Vyber slovko, ktoré vetu predĺži.",
       "parentReads": "Rodič číta nahlas:",
       "readAloud": "Skvelé! Povedz celú vetu nahlas.",
-      "saidIt": "Povedal(a) som vetu ✓"
+      "saidIt": "Veta je povedaná"
     },
     "sorting": {
       "prompt": "Kam to patrí? Ťukni na správnu skupinu.",
@@ -909,7 +909,7 @@
       "check": "Hotovo!"
     },
     "methodBasis": "Metodický základ",
-    "methodMore": "Celá metodika a zdroje →"
+    "methodMore": "Celá metodika a zdroje"
   },
   "categories": {
     "pronunciation": "Výslovnosť",

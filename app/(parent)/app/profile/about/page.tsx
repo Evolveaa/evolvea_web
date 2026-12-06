@@ -56,6 +56,7 @@ const refYear = (ref: string) => /\((\d{4})\)/.exec(ref)?.[1] ?? "";
  * pictogram steps, three equal answer levels, the five question types, the research as cards with author chips,
  * principles and privacy. The old Metodika (#metodika, plan exercises from a speech therapist) is a collapsed card
  * that only exists when the child is connected to a therapist; the privacy text (#sukromie) is collapsed too.
+ * The back link returns to Cvičenia when the page was opened from there (`?from=home`), else to Profil.
  */
 export default async function MethodPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const locale = await getLocale();
@@ -67,8 +68,10 @@ export default async function MethodPage({ searchParams }: { searchParams: Promi
     loadConversationAbout(locale),
     getActiveChild(),
   ]);
-  const sp = isDev ? await searchParams : {};
-  const preview = typeof sp.preview === "string" ? sp.preview : undefined;
+  const sp = await searchParams;
+  const preview = isDev && typeof sp.preview === "string" ? sp.preview : undefined;
+  // opened from the Cvičenia teaser (`?from=home`): back goes there; otherwise back to Profil
+  const fromHome = sp.from === "home";
   const hasTherapist = preview === "therapist" ? true : preview === "none" ? false : Boolean(child?.therapist_id);
 
   const total = about.references.length;
@@ -80,9 +83,9 @@ export default async function MethodPage({ searchParams }: { searchParams: Promi
 
   return (
     <article className="v2-m">
-      <Link href="/app/profile" className="v2-link v2-m-back">
+      <Link href={fromHome ? "/app" : "/app/profile"} className="v2-link v2-m-back">
         <V2Icon name="arrowL" size="s" />
-        {tp("back.profile")}
+        {fromHome ? tp("back.exercises") : tp("back.profile")}
       </Link>
 
       <header className="v2-m-hero">

@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { Button, ConfirmDialog, Sheet, TextField, showToast } from "@/components/ds";
-import { ProfileAddChild } from "@/components/parent/ProfileAddChild";
 import { ProfileRow } from "@/components/parent/ProfileRow";
 import { StateArt } from "@/components/v2/Art";
 import { Card } from "@/components/v2/Card";
@@ -16,12 +15,13 @@ import { clearAllDrafts } from "@/lib/conversation/draft";
 import { appHome } from "@/lib/native/bridge";
 
 type Dialog = "cancel" | "child" | null;
-export type AccountPreview = "add" | "delete-account" | "deleted";
+export type AccountPreview = "delete-account" | "deleted";
 
 /**
- * The account box of Profil (outline card): Odhlásiť sa, Pridať ďalšie dieťa, Vymazať údaje dieťaťa and — last and
- * strongest — Vymazať účet. Data of one child is confirmed in a dialog; the whole account in a sheet that lists what
- * goes and wants the word typed. `canCancel` is false while billing is paused (nothing about subscriptions shows).
+ * The account box of Profil (outline card): Odhlásiť sa, Vymazať údaje dieťaťa and — last and strongest — Vymazať
+ * účet. Data of one child is confirmed in a dialog whose safe "Ponechať údaje" is the filled, focused button; the
+ * whole account in a sheet that lists what goes and wants the word typed. `canCancel` is false while billing is
+ * paused (nothing about subscriptions shows). "Pridať ďalšie dieťa" lives under the child card, not here.
  */
 export function ProfileAccount({
   childId,
@@ -38,7 +38,6 @@ export function ProfileAccount({
   const ta = useTranslations("evParent.profile.acct");
   const router = useRouter();
   const [dialog, setDialog] = useState<Dialog>(null);
-  const [adding, setAdding] = useState(preview === "add");
   const [wiping, setWiping] = useState(preview === "delete-account" || preview === "deleted");
   const [wiped, setWiped] = useState(preview === "deleted");
   const [typed, setTyped] = useState("");
@@ -84,15 +83,10 @@ export function ProfileAccount({
     <>
       <Card as="section" tone="outline" className="v2-pf-card v2-pf-card--acct" aria-label={t("account")}>
         <ProfileRow icon="logout" label={t("signOut")} onClick={() => startSigning(() => signOutAction())} busy={signing} />
-        <ProfileRow icon="people" label={t("addChild")} onClick={() => setAdding(true)} />
         {canCancel && <ProfileRow icon="clock" label={t("cancelSub")} onClick={() => setDialog("cancel")} />}
         <ProfileRow icon="trash" label={t("deleteChild")} onClick={() => setDialog("child")} tone="danger" />
         <ProfileRow icon="x" label={ta("delete")} caption={ta("deleteCaption")} onClick={() => setWiping(true)} tone="danger" />
       </Card>
-
-      <Sheet open={adding} onClose={() => setAdding(false)} title={t("addChild")}>
-        <ProfileAddChild onDone={() => setAdding(false)} dry={!!preview} />
-      </Sheet>
 
       <ConfirmDialog
         open={dialog === "cancel"}
@@ -122,6 +116,7 @@ export function ProfileAccount({
         body={t("deleteBody")}
         confirmLabel={t("deleteConfirm")}
         cancelLabel={t("deleteKeep")}
+        primary="cancel"
         busy={pending}
         onCancel={() => setDialog(null)}
         onConfirm={() =>

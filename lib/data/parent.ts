@@ -2,7 +2,9 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/database.types";
-import { DOMAINS, type ExerciseDomain, type ExerciseRow } from "@/lib/exercises/types";
+import type { ExerciseRow } from "@/lib/exercises/types";
+import { parseConversationDetail } from "@/lib/conversation/session";
+import { conversationRef } from "@/lib/parent/view";
 
 export type Child = Database["public"]["Tables"]["children"]["Row"];
 export type PlanRow = Database["public"]["Tables"]["plans"]["Row"];
@@ -142,7 +144,10 @@ export interface WeekOverview {
   targetTotal: number;
 }
 
-/** Weekly recommendation queue: least-covered plan items first. */
+/**
+ * Weekly view of the plan for the THERAPIST portal only (times_per_week targets). Parent code uses planProgress:
+ * for a family a plan item is done once.
+ */
 export function buildWeekOverview(
   plan: PlanWithItems | null,
   sessions: SessionRow[],
@@ -186,63 +191,93 @@ export function buildWeekOverview(
   };
 }
 
+/* ---------------- the therapist's plan, as the family sees it ---------------- */
+
 /**
- * Recommended weekly rhythm: spreads the plan across Mon–Sun so each day is a
- * short, varied batch instead of one big pile. Purely illustrative — the daily
- * "today" queue stays adaptive so a missed day never loses exercises.
- *
- * Frequent exercises claim their days first; each occurrence lands on the
- * least-loaded day, preferring days that don't yet cover its domain (variety).
- * Deterministic (stable tie-breaks, no randomness).
+ * How many plan items the family is offered per day (the "Od logopéda" tiles on Cvičenia). A plan item is done ONCE:
+ * the therapist's times_per_week stays in the DB for the therapist portal and is never used here.
  */
-export function buildWeeklyRhythm(entries: TodayEntry[]): PlanItemWithExercise[][] {
-  const days: PlanItemWithExercise[][] = Array.from({ length: 7 }, () => []);
-  const dayDomains: Set<string>[] = Array.from({ length: 7 }, () => new Set());
+export const DAILY_DOSE = 3;
 
-  const ordered = [...entries].sort(
-    (a, b) =>
-      b.target - a.target ||
-      a.item.exercises.domain.localeCompare(b.item.exercises.domain) ||
-      a.item.exercises.title.localeCompare(b.item.exercises.title),
-  );
-
-  for (const entry of ordered) {
-    const domain = entry.item.exercises.domain;
-    const times = Math.min(Math.max(entry.target, 1), 7);
-    const chosen = [0, 1, 2, 3, 4, 5, 6]
-      .sort(
-        (d1, d2) =>
-          days[d1].length - days[d2].length ||
-          Number(dayDomains[d1].has(domain)) - Number(dayDomains[d2].has(domain)) ||
-          d1 - d2,
-      )
-      .slice(0, times);
-    for (const day of chosen) {
-      days[day].push(entry.item);
-      dayDomains[day].add(domain);
-    }
-  }
-  return days;
+export interface PlanEntry {
+  item: PlanItemWithExercise;
+  /** started_at of the newest completed session of this exercise, any date (null = not done yet) */
+  doneAt: string | null;
+  /** doneAt falls on today (app timezone) */
+  doneToday: boolean;
 }
 
-export interface DomainGroup {
-  domain: ExerciseDomain;
-  entries: TodayEntry[];
-  done: number;
-  target: number;
+export interface PlanProgress {
+  /** every plan item, therapist order */
+  entries: PlanEntry[];
+  /** not done yet, therapist order */
+  next: PlanEntry[];
+  /** done today, therapist order */
+  doneToday: PlanEntry[];
+  /** every item of a non-empty plan is done */
+  allDone: boolean;
 }
 
-/** Plan entries bucketed by therapy domain, in the canonical domain order. */
-export function groupEntriesByDomain(entries: TodayEntry[]): DomainGroup[] {
-  return DOMAINS.map((domain) => {
-    const group = entries.filter((e) => e.item.exercises.domain === domain);
-    return {
-      domain,
-      entries: group,
-      done: group.reduce((n, e) => n + Math.min(e.doneThisWeek, e.target), 0),
-      target: group.reduce((n, e) => n + e.target, 0),
-    };
-  }).filter((g) => g.entries.length > 0);
+/**
+ * Which plan items are done. Matched by exercise (and, for a conversation, by the slug its session recorded), at ANY
+ * date: a new plan row is inserted on every edit of the plan, so neither plan item ids nor plan.created_at may wipe
+ * what the family already did. Sessions must be completed ones (getRecentSessions) and cover the full history.
+ */
+export function planProgress(
+  plan: PlanWithItems | null,
+  sessions: readonly SessionRow[],
+  now = new Date(),
+): PlanProgress {
+  if (!plan || plan.plan_items.length === 0) return { entries: [], next: [], doneToday: [], allDone: false };
+  const todayKey = localDayKey(now);
+  const slugOf = new Map<string, string | undefined>();
+  const sessionSlug = (s: SessionRow) => {
+    if (!slugOf.has(s.id)) slugOf.set(s.id, parseConversationDetail(s.detail)?.slug);
+    return slugOf.get(s.id);
+  };
+  const entries: PlanEntry[] = [...plan.plan_items]
+    .sort((a, b) => a.sort_order - b.sort_order)
+    .map((item) => {
+      const slug = conversationRef(item.exercises)?.slug;
+      let doneAt: string | null = null;
+      for (const s of sessions) {
+        if (s.exercise_id !== item.exercise_id && !(slug && sessionSlug(s) === slug)) continue;
+        if (!doneAt || s.started_at > doneAt) doneAt = s.started_at;
+      }
+      return { item, doneAt, doneToday: doneAt !== null && localDayKey(doneAt) === todayKey };
+    });
+  const next = entries.filter((e) => e.doneAt === null);
+  return { entries, next, doneToday: entries.filter((e) => e.doneToday), allDone: next.length === 0 };
+}
+
+export interface TodayQueue {
+  /** the next plan item (the hero of Cvičenia), null when today's dose or the whole plan is done */
+  hero: PlanEntry | null;
+  /** done-today items plus the rest of today's dose, never the hero; therapist order */
+  tiles: PlanEntry[];
+  /** today's dose is done but the plan is not */
+  dayDone: boolean;
+}
+
+/** Today's dose of the plan: DAILY_DOSE items a day, counting what was already done today. */
+export function todayQueue(p: PlanProgress): TodayQueue {
+  const remaining = Math.max(0, DAILY_DOSE - p.doneToday.length);
+  const upcoming = p.next.slice(0, remaining);
+  return {
+    hero: upcoming[0] ?? null,
+    tiles: [...p.doneToday, ...upcoming.slice(1)].sort((a, b) => a.item.sort_order - b.item.sort_order),
+    dayDone: remaining === 0 && !p.allDone,
+  };
+}
+
+/**
+ * The plan item to offer after finishing `currentItemId` (the player's "next" button): null once today's dose is
+ * reached (the calm end screen), else the first undone item other than the current one.
+ */
+export function nextAfter(p: PlanProgress, currentItemId: string): PlanEntry | null {
+  const doneToday = p.doneToday.some((e) => e.item.id === currentItemId) ? p.doneToday.length : p.doneToday.length + 1;
+  if (doneToday >= DAILY_DOSE) return null;
+  return p.next.find((e) => e.item.id !== currentItemId) ?? null;
 }
 
 /** Consecutive practice days ending today or yesterday. */

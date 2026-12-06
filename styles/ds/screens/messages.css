@@ -4,18 +4,20 @@
    ========================================================================== */
 
 :where(.ev) {
+  /* the screen is exactly the space between the top bar and the tab bar: the document never scrolls, the log
+     scrolls inside it (MessageThread keeps it at the newest message), the header and composer stay put */
   .msgs {
     display: flex;
     flex-direction: column;
     /* the v2 shell: .v2-main padding-top 4 + top bar 56 + its 14 margin = 74 above, 40 padding below */
-    min-height: calc(100dvh - var(--tabbar-h) - var(--safe-bottom) - 74px);
+    height: calc(100dvh - var(--tabbar-h) - var(--safe-bottom) - 74px);
+    min-height: 320px;
     /* cancel .v2-main's 40px bottom padding: the composer sits flush on the tab bar */
     margin-bottom: -40px;
   }
-  /* therapist header: avatar 40, name, foot line; bottom hairline; stays while the thread scrolls */
+  /* therapist header: avatar 40, name, foot line; bottom hairline */
   .msgs-who {
-    position: sticky;
-    top: 0; /* nothing is fixed above it: the v2 top bar scrolls away and the desktop rail is a side column */
+    flex: none;
     z-index: 5;
     display: grid;
     grid-template-columns: 52px minmax(0, 1fr);
@@ -23,11 +25,11 @@
     align-items: center;
     margin-top: 4px;
     padding: 8px 0 14px;
-    padding-top: max(8px, var(--safe-top));
     background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
   .msgs-back {
+    flex: none;
     align-self: flex-start;
     min-height: 44px;
     margin-left: -2px;
@@ -38,10 +40,18 @@
   /* the thread fills the column: messages sit at the bottom, right above the composer */
   .msgs > .thread {
     flex: 1 1 auto;
+    min-height: 0;
   }
+  /* messages sit at the bottom while there are few (auto margin, not justify-content: the log must still scroll
+     to its first message when it overflows) */
   .msgs > .thread > .thread__log {
     flex: 1 1 auto;
-    justify-content: flex-end;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .msgs > .thread > .thread__log > :first-child {
+    margin-top: auto;
   }
   .msgs > .thread > .thread__empty {
     flex: 1 1 auto;
@@ -55,7 +65,7 @@
     .msgs {
       max-width: 640px;
       /* .v2-main padding is 44 above and 72 below here */
-      min-height: calc(100dvh - 44px);
+      height: calc(100dvh - 44px);
       margin: 0 auto -72px;
     }
   }

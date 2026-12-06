@@ -31,7 +31,8 @@ const GROUP_MS = 10 * 60_000;
  *
  * Optional props (all backwards compatible):
  * - `layout`: "inline" (default; a card in a column, the log scrolls inside max-height 420)
- *   or "page" (Správy: the log flows with the page and the composer sticks above the tab bar);
+ *   or "page" (Správy: the screen fills the viewport, the log scrolls inside it and the composer sits above the tab
+ *   bar; styles/ds/screens/messages.css);
  * - `now`: ISO instant from the server, enables "Dnes / Včera" in the time lines;
  * - `otherName`: name shown in the time line of incoming messages;
  * - `planHref`: shows a "Zobraziť" link in "plan assigned" events (parent: "/app/plan");
@@ -76,16 +77,11 @@ export default function MessageThread({
     if (hasUnread && !dry) void markThreadReadAction(childId);
   }, [childId, hasUnread, dry]);
 
-  // New messages scroll into view without animation. Only the log container
-  // scrolls (inline); scrollIntoView would move the whole page, so the page
-  // layout does it only when the newest message is what the parent came for.
+  // New messages scroll into view without animation, inside the log's own scroll container in both layouts: the
+  // document never moves, so the top bar and the header of Správy stay in place when the thread opens.
   useEffect(() => {
-    if (layout === "inline") {
-      const el = listRef.current;
-      if (el) el.scrollTop = el.scrollHeight;
-    } else if (messages.length > 0) {
-      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
-    }
+    const el = listRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
   }, [messages.length, layout]);
 
   // The reply of the other side arrives without any action of the reader

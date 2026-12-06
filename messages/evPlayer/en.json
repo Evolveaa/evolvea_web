@@ -39,5 +39,6 @@
   "wrapTitle": "Today you went through {n, plural, =1 {one question} =2 {two questions} =3 {three questions} =4 {four questions} =5 {five questions} =6 {six questions} =7 {seven questions} =8 {eight questions} =9 {nine questions} =10 {ten questions} =11 {eleven questions} =12 {twelve questions} =13 {thirteen questions} =14 {fourteen questions} =15 {fifteen questions} other {# questions}} together",
   "nextQuestion": "Next question",
   "finish": "Finish",
-  "textSizeOpen": "Text size"
+  "textSizeOpen": "Text size",
+  "wrapTitleNone": "Thank you for the time together."
 }

@@ -39,5 +39,6 @@
   "wrapTitle": "Dnes ste spolu prešli {n, plural, =1 {jednu otázku} =2 {dve otázky} =3 {tri otázky} =4 {štyri otázky} =5 {päť otázok} =6 {šesť otázok} =7 {sedem otázok} =8 {osem otázok} =9 {deväť otázok} =10 {desať otázok} =11 {jedenásť otázok} =12 {dvanásť otázok} =13 {trinásť otázok} =14 {štrnásť otázok} =15 {pätnásť otázok} other {# otázok}}",
   "nextQuestion": "Ďalšia otázka",
   "finish": "Dokončiť",
-  "textSizeOpen": "Veľkosť textu"
+  "textSizeOpen": "Veľkosť textu",
+  "wrapTitleNone": "Ďakujeme za spoločný čas."
 }

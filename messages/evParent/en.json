@@ -29,12 +29,12 @@
     "dose": {
       "title": "From your therapist today",
       "titleWeek": "From your therapist",
-      "weekCount": "{n} of {total} this week",
-      "weekDone": "You have finished this week’s plan.",
       "wholePlan": "Full plan",
       "doneToday": "Done today",
       "minutes": "about {n} min",
-      "conversation": "Conversation"
+      "conversation": "Conversation",
+      "allDone": "You've done everything in the plan. When your speech therapist adds more, you'll find them here.",
+      "dayDone": "That's enough for today. More from the plan tomorrow."
     },
     "conversations": {
       "title": "Conversations",
@@ -42,8 +42,7 @@
       "agePill": "Age {n}"
     },
     "therapist": {
-      "title": "Your therapist",
-      "meta": "usually replies within 24 hours"
+      "title": "Your therapist"
     },
     "support": {
       "1": "on their own",
@@ -78,32 +77,17 @@
   "plan": {
     "title": "Full plan",
     "from": "{value} · since {date}",
-    "fromNoTherapist": "Since {date}",
+    "fromNoTherapist": "Created {date}",
     "note": "Note from your therapist",
-    "week": "This week",
-    "itemMeta": "{n}× a week · {count}× this week",
-    "perWeek": "{n}× a week",
-    "targetMet": "Done for this week",
-    "rhythm": "Suggested weekly rhythm",
-    "rhythmLead": "This is one way to spread the exercises over the week. If you skip a day, nothing is lost: Exercises always shows what comes next.",
-    "free": "Free day",
-    "today": "Today",
-    "days": {
-      "mon": "Monday",
-      "tue": "Tuesday",
-      "wed": "Wednesday",
-      "thu": "Thursday",
-      "fri": "Friday",
-      "sat": "Saturday",
-      "sun": "Sunday"
-    },
     "empty": {
-      "title": "Your therapist has not prepared a plan yet",
+      "title": "The plan isn't ready yet.",
       "body": "Once they do, you will find it here. Until then you can do the conversations or write to your therapist.",
       "action": "Back to exercises",
       "bodyNoConversations": "Once they do, you will find it here. Until then you can write to your therapist.",
       "bodyBare": "Once they do, you will find it here."
-    }
+    },
+    "done": "Done · {date}",
+    "fallbackTitle": "Speech therapy plan"
   },
   "progress": {
     "intro": "An overview of the exercises you have done together. It is not about points or scores.",
@@ -142,7 +126,7 @@
   },
   "messages": {
     "title": "Messages",
-    "therapistFoot": "Your therapist · usually replies within 24 hours",
+    "therapistFoot": "Speech therapist",
     "noTherapist": "Once your child is linked with a therapist, you can write to each other here."
   },
   "profile": {
@@ -172,9 +156,9 @@
       "none": "Not active"
     },
     "activate": "Activate subscription",
-    "voice": "Voice recordings",
+    "voice": "Voice recording",
     "voiceSwitch": "Allow recording during exercises",
-    "voiceHint": "In picture-description exercises we record how your child speaks, and a helper checks whether they mentioned what they should. Only your therapist sees the recordings, they are deleted automatically after 30 days, and you can withdraw consent at any time.",
+    "voiceHint": "In exercises from your speech therapist where the child describes a picture, the app records how the child speaks. An AI service transcribes the recording and an assistant checks whether the child mentioned what mattered. Only your speech therapist sees the result and the recording. Recordings are deleted automatically after 30 days, and you can withdraw consent at any time.",
     "voiceOn": "Recording is allowed.",
     "voiceOff": "Recording is off.",
     "voiceError": "The change could not be saved. Please try again.",
@@ -199,9 +183,7 @@
     "deleteError": "The data could not be deleted. Please try again.",
     "version": "Version {version}",
     "familyTitle": "Profile",
-    "conversations": "{n, plural, one {conversation together} other {conversations together}}",
     "noConversations": "Your first conversation is waiting.",
-    "seeProgress": "See progress",
     "startFirst": "Choose a conversation",
     "edit": {
       "open": "Edit {name}",
@@ -218,16 +200,16 @@
     "set": {
       "title": "Settings",
       "theme": "Appearance",
-      "themeAuto": "Auto",
+      "themeAuto": "System",
       "textSize": "Text size",
       "language": "Language",
-      "voice": "Record answers",
-      "voiceOff": "Off. Only for you and the therapist.",
-      "voiceOn": "On. Only for you and the therapist."
+      "voice": "Voice recording",
+      "voiceCaption": "Only in exercises from your speech therapist. Recordings are deleted after 30 days.",
+      "voiceMore": "More"
     },
     "therapistCard": {
       "role": "Speech therapist",
-      "since": "Speech therapist · connected on {date}",
+      "since": "Connected since {date}",
       "lastNote": "Last message",
       "write": "Write",
       "plan": "Plan",
@@ -235,15 +217,15 @@
     },
     "connect": {
       "cardTitle": "Working with a speech therapist?",
-      "cardLead": "Connect them with a code to see their plan and messages.",
+      "cardLead": "Connect with a code to see the plan and messages.",
       "cardAction": "Connect with a code",
       "sheetTitle": "Connect with a therapist",
-      "lead": "Enter the 8-character code from the therapist for {child}.",
+      "lead": "Enter the code you got from your speech therapist.",
       "codeLabel": "Therapist code",
       "charLabel": "Character {n} of {total}",
       "submit": "Connect",
       "submitting": "Connecting…",
-      "noCode": "The therapist sends you the code by e-mail. Without it you carry on on your own.",
+      "noCode": "No code? You can practise without one.",
       "errors": {
         "invalid_code": "We do not know this code, or it was already used. Please check it.",
         "already_linked": "This child already has a therapist.",
@@ -254,7 +236,7 @@
       },
       "doneTitle": "Therapist connected",
       "doneNamed": "{name} is with you",
-      "doneLead": "Their plan and messages for {child} are here in Profile.",
+      "doneLead": "The plan is under Exercises, messages are in Profile.",
       "doneAction": "Done"
     },
     "acct": {
@@ -278,7 +260,10 @@
       "deletedLead": "All data is gone. Thank you for being with us.",
       "deletedAction": "Done"
     },
-    "disclaimer": "Evolvea supports speech and thinking at home. It does not replace a speech therapist."
+    "disclaimer": "Evolvea supports speech and thinking at home. It does not replace a speech therapist.",
+    "statConversations": "{n, plural, one {# conversation} other {# conversations}}",
+    "statExercises": "{n, plural, one {# exercise} other {# exercises}}",
+    "ageLabel": "Child's age"
   },
   "about": {
     "intro": "How the exercises work, the research behind them and what is good to know.",

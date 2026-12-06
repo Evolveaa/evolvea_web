@@ -29,7 +29,7 @@
 .ev .v2-onb__stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); }
 .ev .v2-onb__stats > div { padding: 14px 0 0; display: grid; gap: 4px; align-content: start; }
 .ev .v2-onb__stats > div + div { padding-left: 14px; border-left: 1px solid var(--rule); }
-.ev .v2-onb__stats .v2-num { font-size: 30px; }
+.ev .v2-onb__stats .v2-num { font-size: 30px; white-space: nowrap; }
 .ev .v2-onb__authors { display: none; }
 
 /* step 2: four pictograms, one line each */
@@ -43,6 +43,8 @@
 .ev .v2-onb__age { min-width: 52px; min-height: 52px; justify-content: center; padding: 0 12px; cursor: pointer; font: inherit; }
 .ev .v2-onb__age::after { inset: -2px; }
 .ev .v2-onb__age .v2-num { font-size: 24px; font-weight: 400; letter-spacing: 0; }
+/* .v2-num paints itself in --ink: on the selected (ink) chip the number takes the chip's paper colour */
+.ev .v2-onb__age.v2-chip--on .v2-num { color: var(--paper); }
 .ev .v2-onb__age:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* foot: primary button, step dots + privacy line, secondary path */

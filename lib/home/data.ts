@@ -152,6 +152,40 @@ export function momentScene(ex: ConversationExercise, q: number): MomentScene | 
   return { picture, question: lastSentence(question.text), answer: answer.quote };
 }
 
+/** The four small app screens of "How an evening looks" (one real question of a story). */
+export interface EveningScreens {
+  /** the opening of the story the parent reads aloud */
+  story: string;
+  progress: { n: number; total: number };
+  question: string;
+  /** what the question develops, lower-case first letter ("príčinné uvažovanie…") */
+  purpose: string;
+  /** the child's answer on the "listen and tap" screen (a "partial" example) */
+  answer: string;
+  /** the first sentences of the line the parent says next */
+  say: string;
+  /** the question that follows (shown faintly under the "say" line), null after the last one */
+  next: string | null;
+}
+
+const lowerFirst = (s: string) => s.charAt(0).toLocaleLowerCase() + s.slice(1);
+
+export function eveningScreens(ex: ConversationExercise, q: number, nth: 0 | 1): EveningScreens | null {
+  const question = ex.questions[q];
+  const answer = modelAnswer(ex, q, "partial", nth);
+  if (!question || !answer || !ex.stimulus) return null;
+  const opening = ex.stimulus.split(/\n\s*\n/)[0] ?? ex.stimulus;
+  return {
+    story: firstSentences(opening, 3),
+    progress: { n: q + 1, total: ex.questions.length },
+    question: question.text,
+    purpose: lowerFirst(question.purpose.trim()),
+    answer: answer.quote,
+    say: firstSentences(answer.next, SAY_SENTENCES),
+    next: ex.questions[q + 1]?.text ?? null,
+  };
+}
+
 /** Number of distinct areas present in the catalog (counted, not typed). */
 export function areaCount(catalog: readonly { area: Area }[]): number {
   return AREAS.filter((a) => catalog.some((c) => c.area === a)).length;

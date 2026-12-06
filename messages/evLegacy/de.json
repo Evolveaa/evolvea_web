@@ -5,8 +5,8 @@
   },
   "step": {
     "intro": "Einstieg",
-    "strategy": "Mein Plan",
-    "selfEval": "Rückblick",
+    "strategy": "So geht's",
+    "selfEval": "Wie es lief",
     "task": "Aufgabe {n} von {total}",
     "guided": "Schritt {n} von {total}",
     "closing": "Zum Abschluss"
@@ -19,7 +19,7 @@
     "level": "Stufe",
     "levelValue": "{n} von 3",
     "minutes": "etwa {count} Min.",
-    "supportOver": "Unterstützung heute",
+    "supportOver": "Wie viel Hilfe heute",
     "sayOver": "Sagen Sie dem Kind",
     "start": "Starten"
   },
@@ -30,7 +30,7 @@
     "cancel": "Mit der Übung fortfahren"
   },
   "task": {
-    "myPlan": "Mein Plan: {title}",
+    "myPlan": "So geht's: {title}",
     "help": "Leitfaden",
     "helpLabel": "Zum Elternleitfaden",
     "stage": "Aufgabe für das Kind"
@@ -46,8 +46,8 @@
     "steps": "{n, plural, one {# Schritt} other {# Schritte}}",
     "spoken": "{n, plural, one {# gesprochene Aufgabe} other {# gesprochene Aufgaben}}",
     "minutes": "{n} Min.",
-    "kvPlan": "Plan des Kindes",
-    "kvSelf": "Wie das Kind es erlebt hat",
+    "kvPlan": "So geht's",
+    "kvSelf": "Wie es lief",
     "kvHints": "Hilfen",
     "detailNote": "Der Logopäde erhält das ausführliche Protokoll. Sie müssen sich die Zahlen nicht ansehen.",
     "save": "Speichern und senden",
@@ -56,8 +56,8 @@
     "next": "Weiter: {title}",
     "backHome": "Zurück zu den Übungen",
     "closePreview": "Vorschau schließen",
-    "dayDoneTitle": "Der heutige Plan ist erledigt",
-    "dayDoneLead": "Kurz und regelmäßig, so wächst man. Bis morgen.",
+    "dayDoneTitle": "Für heute reicht es",
+    "dayDoneLead": "Danke für die gemeinsame Zeit.",
     "noteLabel": "Notiz für den Logopäden"
   }
 }

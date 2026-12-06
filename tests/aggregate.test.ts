@@ -1,18 +1,21 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  DAILY_DOSE,
   computeStreak,
   domainStats,
+  nextAfter,
+  planProgress,
+  todayQueue,
   trickyByExercise,
   groupSessionsByDay,
 } from "../lib/data/parent";
 import {
   conversationRef,
-  doseEntries,
   goalStatus,
   greetingFor,
   historyPages,
-  planGroups,
+  planSections,
   repeatLabels,
   sessionMinutes,
   trialEndsToday,
@@ -136,36 +139,116 @@ test("conversationRef: descriptor only for conversation rows", () => {
   assert.equal(conversationRef(null), null);
 });
 
-test("doseEntries: today's queue plus items done today, in plan order", () => {
-  const e = (id: string, sort: number, doneToday = false) => ({ item: { id, sort_order: sort }, doneToday });
-  const a = e("a", 2);
-  const b = e("b", 0, true);
-  const c = e("c", 1);
-  const d = e("d", 3); // neither queued nor done today
-  const out = doseEntries({ today: [c, a], all: [a, b, c, d] });
-  assert.deepEqual(out.map((x) => x.item.id), ["b", "c", "a"]);
+test("planSections: 12 items or fewer are one flat list in therapist order", () => {
+  const entry = (domain: string, sort: number, content: unknown = {}) => ({ item: { exercises: { domain, content }, sort_order: sort } });
+  const sections = planSections([
+    entry("narrative", 3, cvContent("cv-01", "stories")),
+    entry("vocabulary", 1),
+    entry("attention", 2),
+    entry("phonemic_awareness", 0),
+  ] as never);
+  assert.equal(sections.length, 1);
+  assert.equal(sections[0].area, null);
+  assert.deepEqual(sections[0].entries.map((e) => e.item.sort_order), [0, 1, 2, 3]);
+  assert.deepEqual(planSections([]), []);
 });
 
-test("planGroups: legacy by domain (canonical order), conversations by area after them", () => {
-  const entry = (domain: string, sort: number, content: unknown = {}, done = 0, target = 2) => ({
-    item: { exercises: { domain, content }, sort_order: sort },
-    doneThisWeek: done,
-    target,
+test("planSections: more than 12 items are grouped by the 5 parent areas", () => {
+  const entry = (domain: string, sort: number, content: unknown = {}) => ({ item: { exercises: { domain, content }, sort_order: sort } });
+  const list = [
+    entry("narrative", 12, cvContent("cv-01", "stories")), // conversation: its own area
+    entry("attention", 11), // → logic
+    entry("guided", 10), // → thinking
+    ...Array.from({ length: 10 }, (_, i) => entry("phonemic_awareness", 9 - i)), // → sounds
+  ];
+  const sections = planSections(list as never);
+  assert.deepEqual(sections.map((s) => s.area), ["stories", "logic", "sounds", "thinking"]); // canonical area order
+  const sounds = sections.find((s) => s.area === "sounds")!;
+  assert.equal(sounds.entries.length, 10);
+  assert.deepEqual(sounds.entries.map((e) => e.item.sort_order), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+});
+
+/* ---------------- the therapist plan: done once (lib/data/parent.ts) ---------------- */
+
+const NOW = new Date("2026-12-06T12:00:00Z");
+const planOf = (items: { id: string; exercise_id: string; sort_order: number; content?: unknown }[]) =>
+  ({
+    id: "p",
+    plan_items: items.map((i) => ({ ...i, times_per_week: 3, exercises: { id: i.exercise_id, domain: "vocabulary", content: i.content ?? {} } })),
+  }) as never;
+const sess = (exercise_id: string, daysAgo: number, detail: unknown = null) =>
+  day(1, {
+    id: `${exercise_id}-${daysAgo}`,
+    exercise_id,
+    started_at: new Date(NOW.getTime() - daysAgo * 86_400_000).toISOString(),
+    completed_at: new Date(NOW.getTime() - daysAgo * 86_400_000 + 60_000).toISOString(),
+    detail: detail as never,
   });
-  const groups = planGroups([
-    entry("narrative", 3, cvContent("cv-01", "stories"), 1, 1),
-    entry("vocabulary", 1, {}, 3, 2),
-    entry("phonemic_awareness", 2),
-    entry("phonemic_awareness", 0, {}, 1, 3),
-  ] as never);
-  assert.deepEqual(
-    groups.map((g) => (g.key.kind === "domain" ? g.key.domain : `area:${g.key.area}`)),
-    ["phonemic_awareness", "vocabulary", "area:stories"],
-  );
-  assert.equal(groups[0].entries[0].item.sort_order, 0);
-  assert.equal(groups[0].done, 1);
-  assert.equal(groups[0].target, 5);
-  assert.equal(groups[1].done, 2); // capped at the target
+const five = planOf(["a", "b", "c", "d", "e"].map((x, i) => ({ id: `pi-${x}`, exercise_id: `e-${x}`, sort_order: i })));
+
+test("planProgress: an item is done once, at any date, matched by exercise", () => {
+  const p = planProgress(five, [sess("e-b", 200), sess("e-b", 3), sess("e-d", 0)], NOW);
+  assert.equal(p.entries.length, 5);
+  assert.equal(p.entries[1].doneAt, sess("e-b", 3).started_at); // the newest session
+  assert.equal(p.entries[1].doneToday, false);
+  assert.equal(p.entries[3].doneToday, true);
+  assert.deepEqual(p.next.map((e) => e.item.id), ["pi-a", "pi-c", "pi-e"]);
+  assert.deepEqual(p.doneToday.map((e) => e.item.id), ["pi-d"]);
+  assert.equal(p.allDone, false);
+  // a session 200 days old still marks the item done
+  assert.notEqual(planProgress(five, [sess("e-a", 200)], NOW).entries[0].doneAt, null);
+  assert.equal(planProgress(null, [], NOW).allDone, false);
+});
+
+test("planProgress: a conversation item also counts a session that recorded its slug", () => {
+  const plan = planOf([{ id: "pi-cv", exercise_id: "e-copy", sort_order: 0, content: cvContent("cv-04", "sounds") }]);
+  const detail = {
+    conversation: { v: 1, slug: "cv-04", lang: "sk", area: "sounds", answers: [{ i: 0, type: "open", q: "Q1", tier: "strong" }] },
+  };
+  assert.equal(planProgress(plan, [sess("e-builtin", 40, detail)], NOW).allDone, true);
+  const other = { conversation: { ...detail.conversation, slug: "cv-05", area: "thinking" } };
+  assert.equal(planProgress(plan, [sess("e-builtin", 40, other)], NOW).allDone, false);
+});
+
+test("todayQueue: a dose of 3, the hero is never a tile, done-today tiles stay", () => {
+  assert.equal(DAILY_DOSE, 3);
+  // nothing done: hero a, tiles b, c
+  let q = todayQueue(planProgress(five, [], NOW));
+  assert.equal(q.hero?.item.id, "pi-a");
+  assert.deepEqual(q.tiles.map((e) => e.item.id), ["pi-b", "pi-c"]);
+  assert.equal(q.dayDone, false);
+  // a done today (b done long ago): hero c, tiles a (done) + d
+  q = todayQueue(planProgress(five, [sess("e-a", 0), sess("e-b", 30)], NOW));
+  assert.equal(q.hero?.item.id, "pi-c");
+  assert.deepEqual(q.tiles.map((e) => [e.item.id, e.doneToday]), [["pi-a", true], ["pi-d", false]]);
+  // three done today: no hero, the day is done, the plan is not
+  q = todayQueue(planProgress(five, [sess("e-a", 0), sess("e-c", 0), sess("e-e", 0)], NOW));
+  assert.equal(q.hero, null);
+  assert.deepEqual(q.tiles.map((e) => e.item.id), ["pi-a", "pi-c", "pi-e"]);
+  assert.equal(q.dayDone, true);
+  // everything done (some today): no hero, allDone, not dayDone
+  const all = planProgress(five, [sess("e-a", 0), sess("e-b", 9), sess("e-c", 9), sess("e-d", 9), sess("e-e", 9)], NOW);
+  q = todayQueue(all);
+  assert.equal(all.allDone, true);
+  assert.equal(q.hero, null);
+  assert.equal(q.dayDone, false);
+  assert.deepEqual(q.tiles.map((e) => e.item.id), ["pi-a"]);
+});
+
+test("nextAfter: the first undone item, until today's dose is reached", () => {
+  const p0 = planProgress(five, [], NOW);
+  assert.equal(nextAfter(p0, "pi-a")?.item.id, "pi-b");
+  // one done today + the current one = 2 < 3: go on
+  const p1 = planProgress(five, [sess("e-a", 0)], NOW);
+  assert.equal(nextAfter(p1, "pi-b")?.item.id, "pi-c");
+  // two done today + the current one = 3: the calm end screen
+  const p2 = planProgress(five, [sess("e-a", 0), sess("e-b", 0)], NOW);
+  assert.equal(nextAfter(p2, "pi-c"), null);
+  // redoing an item already done today does not count twice
+  assert.equal(nextAfter(p2, "pi-a")?.item.id, "pi-c");
+  // nothing left
+  const done = planProgress(five, ["a", "b", "c", "d"].map((x) => sess(`e-${x}`, 9)), NOW);
+  assert.equal(nextAfter(done, "pi-e"), null);
 });
 
 test("goalStatus: words from the 14-day window, best of the last 7 days, never numbers", () => {

@@ -735,7 +735,7 @@
     "story": {
       "orderPrompt": "Bring die Geschichte in die richtige Reihenfolge: {title}",
       "retellHelp": "Lassen Sie das Kind mit eigenen Worten erzählen. Ergänzen Sie nichts — nur zuhören und nicken.",
-      "retold": "Nacherzählt ✓"
+      "retold": "Nacherzählt"
     },
     "speech": {
       "parentHint": "Das Kind spricht laut. Sie bewerten, wie gut es geklappt hat.",
@@ -744,18 +744,18 @@
       "almost": "Fast",
       "practice": "Wir üben noch",
       "expected": "Erwartete Antwort",
-      "recordHint": "Lassen Sie Ihr Kind das Bild in eigenen Worten beschreiben. Unser Helfer prüft die Aufnahme.",
+      "recordHint": "Lassen Sie Ihr Kind das Bild in eigenen Worten beschreiben.",
       "startRec": "Aufnehmen",
       "stopRec": "Stopp",
       "uploading": "Aufnahme wird gespeichert…",
-      "recorded": "Aufgenommen! Wir werten es gleich aus.",
+      "recorded": "Aufgenommen. Wir schicken es an die Logopädie.",
       "again": "Nochmal",
       "next": "Weiter",
       "finish": "Fertig",
-      "recError": "Aufnahme fehlgeschlagen. Bitte erneut versuchen.",
-      "recordPreviewTitle": "Sprachaufnahme + KI-Feedback",
+      "recError": "Die Aufnahme hat nicht geklappt. Bitte versuchen Sie es erneut.",
+      "recordPreviewTitle": "Sprachaufnahme",
       "recordPreview": {
-        "consent": "Hier nimmt Ihr Kind seine Antwort auf und der Sprachhelfer wertet sie aus. Sie wird aktiviert, sobald Sie in den Kindeinstellungen zustimmen.",
+        "consent": "Sie schalten das im Profil unter Einstellungen ein.",
         "preview": "Hier nimmt Ihr Kind seine Antwort auf und der Sprachhelfer wertet sie aus. In der Vorschau wird nicht aufgenommen — es läuft in der echten Übung.",
         "unsupported": "Hier nimmt Ihr Kind auf und der Sprachhelfer wertet die Antwort aus. Dieser Browser unterstützt die Aufnahme noch nicht."
       }
@@ -766,7 +766,7 @@
       "tipLabel": "Tipp",
       "finish": "Abschließen"
     },
-    "savedLead": "Der Logopäde sieht das Ergebnis und Ihre Notiz bei der nächsten Durchsicht.",
+    "savedLead": "Die Logopädie sieht die Übung und Ihre Notiz.",
     "statHints": "Tipps",
     "notePlaceholder": "Wie lief es heute? Was war schwierig?",
     "saving": "Wird gespeichert…",
@@ -855,7 +855,7 @@
       }
     },
     "recPendingStat": "Aufnahmen gesendet",
-    "recPendingSub": "Die Auswertung kommt in Kürze — im Fortschritt zu finden.",
+    "recPendingSub": "Die Aufnahme geht an die Logopädie.",
     "minimalPairs": {
       "parentLabel": "Für die Eltern",
       "parentSay": "Sagen Sie Ihrem Kind das Wort: „{word}“. Geben Sie keine Hinweise mit Mund oder Blick.",
@@ -889,7 +889,7 @@
       "pickWord": "Wähle ein Wort, das den Satz länger macht.",
       "parentReads": "Elternteil liest vor:",
       "readAloud": "Super! Sag den ganzen Satz laut.",
-      "saidIt": "Ich habe den Satz gesagt ✓"
+      "saidIt": "Satz gesagt"
     },
     "sorting": {
       "prompt": "Wohin gehört das? Tippe auf die richtige Gruppe.",
@@ -909,7 +909,7 @@
       "check": "Fertig!"
     },
     "methodBasis": "Methodische Grundlage",
-    "methodMore": "Ganze Methodik & Quellen →"
+    "methodMore": "Ganze Methodik und Quellen"
   },
   "categories": {
     "pronunciation": "Aussprache",

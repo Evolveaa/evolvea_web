@@ -1,10 +1,9 @@
 import "@/styles/ds/screens/profile-v2.css";
 import type { Metadata } from "next";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
 import pkg from "@/package.json";
 import { Card } from "@/components/v2/Card";
-import { DisplayTitle, SectionLabel } from "@/components/v2/Type";
-import { PrivacyTiles } from "@/components/v2/PrivacyTiles";
+import { DisplayTitle } from "@/components/v2/Type";
 import { ProfileAccount, type AccountPreview } from "@/components/parent/ProfileAccount";
 import { ProfileChild } from "@/components/parent/ProfileChild";
 import { ProfileConnect, type ConnectPreview } from "@/components/parent/ProfileConnect";
@@ -15,14 +14,13 @@ import { ProfileTherapistCard } from "@/components/parent/TherapistCard";
 import { accessState } from "@/lib/billing";
 import { billingOn } from "@/lib/billing-server";
 import { childAge } from "@/lib/conversation/age";
-import { getConversationProgress } from "@/lib/data/conversation";
+import { parseConversationDetail } from "@/lib/conversation/session";
+import { getConversationProgress, getConversationRows } from "@/lib/data/conversation";
 import { getThread } from "@/lib/data/messages";
-import { getActiveChild, getActivePlan, getSubscription } from "@/lib/data/parent";
+import { getActiveChild, getActivePlan, getRecentSessions, getSubscription } from "@/lib/data/parent";
 import { getUnreadCountForChild } from "@/lib/data/unread";
 import { getSessionProfile } from "@/lib/data/user";
-import { birthYearOptions } from "@/lib/parent/avatar";
 import { kidOptions, therapistNamesFor } from "@/lib/parent/data";
-import { loadConversationAbout } from "@/lib/conversation/content";
 import { METHOD_HREF } from "@/lib/v2/routes";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -35,9 +33,10 @@ const isDev = process.env.NODE_ENV !== "production";
 type Sheet = "connect" | "connect-error" | "connect-done" | "edit" | "add" | "delete-account" | "deleted";
 
 /**
- * Profil (Design v2 SPEC §4, owner rules B2C): the child card, then EITHER the therapist card (a speech therapist is
- * optional and connected by a code) OR one quiet "connect" card, the three privacy tiles, settings, "Ako to funguje"
- * and the account box. Without a therapist nothing else about therapists shows. No trial, price or checkout.
+ * Profil (Design v2 SPEC §4, owner rules B2C): the child card (with "Pridať ďalšie dieťa" under it), then EITHER the
+ * therapist card (a speech therapist is optional and connected by a code) OR one quiet "connect" card, settings,
+ * "Ako to funguje" and the account box. Without a therapist nothing else about therapists shows. No trial, price or
+ * checkout. The privacy tiles live in "Ako to funguje".
  */
 export default async function ProfilePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const session = await getSessionProfile();
@@ -49,7 +48,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
   const sheet = (typeof sp.sheet === "string" ? sp.sheet : undefined) as Sheet | undefined;
 
   const billing = await billingOn();
-  const [t, tp, format, therapists, unread, plan, thread, progress, sub, about] = await Promise.all([
+  const [t, tp, format, therapists, unread, plan, thread, progress, sub, sessions, convRows] = await Promise.all([
     getTranslations("evV2"),
     getTranslations("evParent"),
     getFormatter(),
@@ -59,29 +58,33 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
     child.therapist_id ? getThread(child.id) : Promise.resolve([]),
     getConversationProgress(child.id),
     billing ? getSubscription(child.id) : Promise.resolve(null),
-    getLocale().then(loadConversationAbout),
+    getRecentSessions(child.id, 3650),
+    getConversationRows(),
   ]);
   let kids = children.length > 1 || preview === "kids" ? await kidOptions(children) : [];
   if (preview === "kids") kids = [...kids, { id: "preview-2", name: "Anka", meta: "5 rokov", avatar: "a3" }];
   const now = new Date();
   const age = childAge(child.birth_year, now);
-  /* distinct finished conversations: the same number as the Pokrok title, sphere and map */
+  /* distinct finished conversations and distinct finished plan exercises: the same numbers as the Pokrok title */
   const conversations = progress.size;
-  const year = Number(now.toLocaleDateString("en-US", { timeZone: "Europe/Bratislava", year: "numeric" }));
-  const day = (iso: string) => format.dateTime(new Date(iso), { day: "numeric", month: "numeric", timeZone: "Europe/Bratislava" });
+  const convIds = new Set([...convRows.values()].map((r) => r.id));
+  const exercises = new Set(
+    sessions.filter((s) => !convIds.has(s.exercise_id) && parseConversationDetail(s.detail) === null).map((s) => s.exercise_id),
+  ).size;
+  const day = (iso: string) => format.dateTime(new Date(iso), { day: "numeric", month: "long", timeZone: "Europe/Bratislava" });
 
   // the therapist, real or (non-production) previewed
-  let therapist: { name: string; since: string | null; note: string | null; unread: number; planHref: string | null } | null = null;
+  let therapist: { name: string; since: string | null; unread: number; planHref: string | null } | null = null;
   const realName = child.therapist_id ? therapists.get(child.therapist_id) : undefined;
   if (preview === "therapist") {
-    therapist = { name: "Mgr. Jana Kováčová", since: "12. 11.", note: "Super, že ste skúsili hlásku R. Zajtra pridám ešte jedno cvičenie.", unread: 2, planHref: "/app/plan" };
+    therapist = { name: "Mgr. Jana Kováčová", since: day(new Date(now.getTime() - 24 * 86_400_000).toISOString()), unread: 2, planHref: "/app/plan" };
   } else if (preview !== "none" && child.therapist_id && realName) {
-    const welcome = thread.find((m) => m.kind === "system");
-    const lastNote = [...thread].reverse().find((m) => m.kind !== "system" && m.sender_id !== session.profile.id && m.body.trim());
+    const welcome = thread.find(
+      (m) => m.kind === "system" && !!m.meta && typeof m.meta === "object" && !Array.isArray(m.meta) && m.meta.event === "welcome",
+    );
     therapist = {
       name: realName,
       since: welcome ? day(welcome.created_at) : null,
-      note: lastNote ? lastNote.body.trim() : null,
       unread,
       planHref: plan ? "/app/plan" : null,
     };
@@ -91,7 +94,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
   const state = sub ? accessState(sub, now) : null;
   const connectPreview: ConnectPreview | undefined =
     sheet === "connect" ? "open" : sheet === "connect-error" ? "error" : sheet === "connect-done" ? "done" : undefined;
-  const accountPreview: AccountPreview | undefined = sheet === "add" || sheet === "delete-account" || sheet === "deleted" ? sheet : undefined;
+  const accountPreview: AccountPreview | undefined = sheet === "delete-account" || sheet === "deleted" ? sheet : undefined;
 
   return (
     <div className="v2-pf">
@@ -105,10 +108,10 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
           <ProfileChild
             child={{ id: child.id, name: child.first_name, avatar: child.avatar, birthYear: child.birth_year }}
             ageText={age === null ? null : tp("child.age", { n: age })}
-            years={birthYearOptions(year, child.birth_year)}
             conversations={conversations}
+            exercises={exercises}
             kids={kids}
-            preview={sheet === "edit"}
+            preview={sheet === "edit" || sheet === "add" ? sheet : undefined}
           />
           <ProfileConnect
             childId={child.id}
@@ -116,11 +119,10 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
             preview={connectPreview}
             connected={
               therapist ? (
-                <ProfileTherapistCard name={therapist.name} since={therapist.since} note={therapist.note} unread={therapist.unread} planHref={therapist.planHref} />
+                <ProfileTherapistCard name={therapist.name} since={therapist.since} unread={therapist.unread} planHref={therapist.planHref} />
               ) : null
             }
           />
-          <PrivacyTiles />
         </div>
         <div className="v2-pf-col">
           <ProfileSettings childId={child.id} voice={voice} />
@@ -130,7 +132,6 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
               tint
               href={METHOD_HREF}
               label={t("nav.method")}
-              caption={t("nav.methodSources", { n: about.references.length })}
               labelId="pf-method-l"
             />
           </Card>
@@ -140,9 +141,10 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
             canCancel={billing && state === "active"}
             preview={accountPreview}
           />
-          <p className="v2-cap v2-pf-foot">
-            {tp("profile.disclaimer")} {tp("profile.version", { version: pkg.version })}
-          </p>
+          <div className="v2-cap v2-pf-foot">
+            <p>{tp("profile.disclaimer")}</p>
+            <p>{tp("profile.version", { version: pkg.version })}</p>
+          </div>
         </div>
       </div>
     </div>

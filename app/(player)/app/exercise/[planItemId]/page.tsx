@@ -8,19 +8,24 @@ import ExercisePlayer from "@/components/player/ExercisePlayer";
 import { canPractiseHere } from "@/lib/billing-server";
 import { contentLangFor, loadConversation } from "@/lib/conversation/content";
 import { getConversationRows } from "@/lib/data/conversation";
-import {
-  buildWeekOverview,
-  computeStreak,
-  getActivePlan,
-  getRecentSessions,
-  getSubscription,
-  localDayKey,
-} from "@/lib/data/parent";
+import { getActivePlan, getRecentSessions, getSubscription, nextAfter, planProgress } from "@/lib/data/parent";
+import { conversationRef } from "@/lib/parent/view";
 import { requireRole } from "@/lib/data/user";
 import { createClient } from "@/lib/supabase/server";
 import { asSupportLevel, tryParseExerciseContent, type ExerciseRow } from "@/lib/exercises/types";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+/** Where the player was opened from (`?from=`): closing goes back there, and the next item keeps it. */
+const FROM_HREF = { plan: "/app/plan", progress: "/app/progress" } as const;
+type From = keyof typeof FROM_HREF;
+const parseFrom = (v: string | string[] | undefined): From | undefined => {
+  const s = Array.isArray(v) ? v[0] : v;
+  return s === "plan" || s === "progress" ? s : undefined;
+};
+
+/** The whole session history (the same window as Pokrok): a plan item done in July is still done. */
+const FULL_HISTORY_DAYS = 3650;
 
 /**
  * A plan item from the therapist (any exercise type). Dispatches on the content
@@ -36,7 +41,9 @@ export default async function ExercisePage({
   searchParams: SearchParams;
 }) {
   await requireRole("parent");
-  const { planItemId } = await params;
+  const [{ planItemId }, sp] = await Promise.all([params, searchParams]);
+  const from = parseFrom(sp.from);
+  const closeHref = from ? FROM_HREF[from] : "/app";
 
   const supabase = await createClient();
   const { data: item } = await supabase
@@ -63,23 +70,23 @@ export default async function ExercisePage({
   const content = tryParseExerciseContent(exercise.content);
   const childId = item.plans.child_id;
 
-  if (!content) return <PlayerUnavailable href="/app" />;
+  if (!content) return <PlayerUnavailable href={closeHref} />;
 
   // Parent–child conversation assigned by the therapist: the conversation player.
   // (only the built-in: a therapist's copy of it must not reach the conversation player)
   if (content.type === "conversation") {
-    if (!exercise.is_builtin) return <PlayerUnavailable href="/app" />;
-    const [locale, rows, sp] = await Promise.all([getLocale(), getConversationRows(), searchParams]);
+    if (!exercise.is_builtin) return <PlayerUnavailable href={closeHref} />;
+    const [locale, rows] = await Promise.all([getLocale(), getConversationRows()]);
     const lang = contentLangFor(locale);
     const [bundle, titles] = await Promise.all([loadConversation(content.slug, lang), conversationTitles(lang)]);
-    if (!bundle) return <PlayerUnavailable href="/app" />;
+    if (!bundle) return <PlayerUnavailable href={closeHref} />;
     return (
       <ConversationPlayer
         exercise={bundle}
         mode="live"
         childId={childId}
         planItemId={item.id}
-        closeHref="/app"
+        closeHref={closeHref}
         hasTherapist={!!childRow?.therapist_id}
         restart={wantsRestart(sp)}
         review={reviewAllowed("live") ? parseReviewQuery(sp) : null}
@@ -89,27 +96,22 @@ export default async function ExercisePage({
     );
   }
 
-  // Session chaining: after saving, offer the next exercise from today's
-  // adaptive queue instead of bouncing the parent back home between each one.
-  const [plan, sessions] = await Promise.all([
+  // Session chaining: after saving, offer the next undone plan item (a plan item is done once) until today's dose is
+  // reached; then the player shows its calm end screen instead.
+  const [plan, sessions, titles] = await Promise.all([
     getActivePlan(childId),
-    getRecentSessions(childId),
+    getRecentSessions(childId, FULL_HISTORY_DAYS),
+    getLocale().then((locale) => conversationTitles(contentLangFor(locale))),
   ]);
-  const week = buildWeekOverview(plan, sessions);
-  const nextEntry = week.today.find((e) => e.item.id !== item.id) ?? null;
+  const nextEntry = nextAfter(planProgress(plan, sessions), item.id);
+  const nextConv = nextEntry ? conversationRef(nextEntry.item.exercises) : null;
   const next = nextEntry
     ? {
-        href: `/app/exercise/${nextEntry.item.id}`,
-        title: nextEntry.item.exercises.title,
+        href: `/app/exercise/${nextEntry.item.id}${from ? `?from=${from}` : ""}`,
+        title: (nextConv && titles[nextConv.slug]) || nextEntry.item.exercises.title,
         domain: nextEntry.item.exercises.domain,
       }
     : null;
-  // Streak as it will read AFTER this session is saved (today counts) — same
-  // Europe/Bratislava day bucketing as computeStreak, or the +1 goes wrong
-  // between local midnight and 02:00 on a UTC host.
-  const todayKey = localDayKey(new Date());
-  const practisedToday = sessions.some((s) => localDayKey(s.started_at) === todayKey);
-  const streakAfterSave = computeStreak(sessions) + (practisedToday ? 0 : 1);
 
   return (
     <ExercisePlayer
@@ -119,10 +121,9 @@ export default async function ExercisePage({
       childId={childId}
       planItemId={item.id}
       mode="live"
-      closeHref="/app"
+      closeHref={closeHref}
       speechConsent={speechConsent}
       next={next}
-      streakAfterSave={streakAfterSave}
     />
   );
 }

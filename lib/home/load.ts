@@ -11,14 +11,16 @@ import {
   ageSpan,
   areaCards,
   areaCount,
+  eveningScreens,
   liveAge,
   liveExchange,
   momentScene,
   type AreaCard,
+  type EveningScreens,
   type LiveExchange,
   type MomentScene,
 } from "./data";
-import { homeSources, pickFeatured, type FeaturedSource, type HomeSource, type RawSource } from "./sources";
+import { homeSources, whyCards, type HomeSource, type RawSource, type WhyCard } from "./sources";
 
 /** Everything the parents' homepage shows that comes from the conversation content. */
 export interface HomeData {
@@ -32,8 +34,10 @@ export interface HomeData {
   live: LiveExchange[];
   liveAge: number | null;
   moment: MomentScene;
-  /** the four research cards and the full list (verified entries only, authors in the UI locale) */
-  sources: { featured: FeaturedSource[]; all: HomeSource[] };
+  /** the four small app screens of "How an evening looks" (one real question of a story) */
+  evening: EveningScreens;
+  /** the ideas of "Why it works" with their works, and the full list (verified entries only, authors in the UI locale) */
+  sources: { why: WhyCard[]; all: HomeSource[] };
   disclaimer: string;
   /** the illustration of each area card (logic / sounds / thinking carry words, so they follow the language) */
   art: Record<Area, string>;
@@ -48,15 +52,16 @@ const LIVE_PICKS = [
 
 export async function loadHomeData(locale: string): Promise<HomeData> {
   const lang = contentLangFor(locale);
-  const [catalog, about, ex01, ex03, ex15, ex18] = await Promise.all([
+  const [catalog, about, ex01, ex03, ex07, ex15, ex18] = await Promise.all([
     loadConversationCatalog(lang),
     loadConversationAbout(locale),
     loadConversation("cv-01", lang),
     loadConversation("cv-03", lang),
+    loadConversation("cv-07", lang),
     loadConversation("cv-15", lang),
     loadConversation("cv-18", lang),
   ]);
-  if (!ex01 || !ex03 || !ex15 || !ex18) throw new Error("home: conversation content is missing");
+  if (!ex01 || !ex03 || !ex07 || !ex15 || !ex18) throw new Error("home: conversation content is missing");
   const bySlug = { "cv-01": ex01, "cv-03": ex03, "cv-18": ex18 } as const;
 
   const live = LIVE_PICKS.map((p) => {
@@ -65,7 +70,9 @@ export async function loadHomeData(locale: string): Promise<HomeData> {
   }).filter((x): x is LiveExchange => x !== null);
 
   const moment = momentScene(ex15, 0);
-  if (!moment || live.length === 0) throw new Error("home: conversation content has an unexpected shape");
+  // "Pokazený bicykel": a story the hero does not show, its fourth question (a causal "what would happen")
+  const evening = eveningScreens(ex07, 3, 0);
+  if (!moment || !evening || live.length === 0) throw new Error("home: conversation content has an unexpected shape");
 
   // authors follow the page (UI locale), not the content language: the DE page shows Slovak content
   const all = homeSources(sourcesJson as RawSource[], locale);
@@ -80,7 +87,8 @@ export async function loadHomeData(locale: string): Promise<HomeData> {
     live,
     liveAge: liveAge(live),
     moment,
-    sources: { featured: pickFeatured(all), all },
+    evening,
+    sources: { why: whyCards(all, locale), all },
     disclaimer: about.disclaimer,
     art: {
       stories: "/illustrations/cv/ex06-1.svg",

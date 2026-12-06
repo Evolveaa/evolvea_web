@@ -63,7 +63,7 @@
       "ageLabel": "Für {n} Jahre",
       "all": "Alle",
       "sheetTitle": "Übungen anzeigen",
-      "note": "Angezeigt werden Übungen für {n}-jährige Kinder.",
+      "note": "Weitere Gespräche sind für ein anderes Alter.",
       "showAll": "Alle anzeigen",
       "age": {
         "option": "{n} Jahre"
@@ -234,10 +234,10 @@
     "textSmaller": "Text verkleinern",
     "textLarger": "Text vergrößern",
     "exit": {
-      "title": "Übung beenden?",
+      "title": "Gespräch beenden?",
       "body": "Wir merken uns, wo Sie aufgehört haben. Sie können später weitermachen.",
       "confirm": "Beenden",
-      "cancel": "Mit der Übung weitermachen",
+      "cancel": "Weiter im Gespräch",
       "discard": "Begonnene Übung verwerfen"
     },
     "toQuestions": "Weiter zu den Fragen",

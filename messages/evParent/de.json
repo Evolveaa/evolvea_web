@@ -29,12 +29,12 @@
     "dose": {
       "title": "Heute vom Logopäden",
       "titleWeek": "Vom Logopäden",
-      "weekCount": "{n} von {total} diese Woche",
-      "weekDone": "Den Plan für diese Woche haben Sie erledigt.",
       "wholePlan": "Ganzer Plan",
       "doneToday": "Heute erledigt",
       "minutes": "etwa {n} Min.",
-      "conversation": "Gespräch"
+      "conversation": "Gespräch",
+      "allDone": "Alles aus dem Plan ist erledigt. Neue Übungen aus der Logopädie finden Sie dann hier.",
+      "dayDone": "Für heute reicht es. Weitere Übungen aus dem Plan gibt es morgen."
     },
     "conversations": {
       "title": "Gespräche",
@@ -42,8 +42,7 @@
       "agePill": "Alter {n}"
     },
     "therapist": {
-      "title": "Ihr Logopäde",
-      "meta": "antwortet meist innerhalb von 24 Stunden"
+      "title": "Ihr Logopäde"
     },
     "support": {
       "1": "selbstständig",
@@ -78,32 +77,17 @@
   "plan": {
     "title": "Ganzer Plan",
     "from": "{value} · seit {date}",
-    "fromNoTherapist": "Seit {date}",
+    "fromNoTherapist": "Erstellt am {date}",
     "note": "Nachricht vom Logopäden",
-    "week": "Diese Woche",
-    "itemMeta": "{n}× pro Woche · diese Woche {count}×",
-    "perWeek": "{n}× pro Woche",
-    "targetMet": "Für diese Woche erledigt",
-    "rhythm": "Empfohlener Wochenrhythmus",
-    "rhythmLead": "So können Sie die Übungen über die Woche verteilen. Wenn Sie einen Tag auslassen, geht nichts verloren: Unter Übungen sehen Sie immer, was als Nächstes kommt.",
-    "free": "Frei",
-    "today": "Heute",
-    "days": {
-      "mon": "Montag",
-      "tue": "Dienstag",
-      "wed": "Mittwoch",
-      "thu": "Donnerstag",
-      "fri": "Freitag",
-      "sat": "Samstag",
-      "sun": "Sonntag"
-    },
     "empty": {
-      "title": "Ihr Logopäde hat noch keinen Plan erstellt",
+      "title": "Der Plan ist noch nicht fertig.",
       "body": "Sobald er fertig ist, finden Sie ihn hier. Bis dahin können Sie Gespräche führen oder Ihrem Logopäden schreiben.",
       "action": "Zurück zu den Übungen",
       "bodyNoConversations": "Sobald er fertig ist, finden Sie ihn hier. Bis dahin können Sie Ihrem Logopäden schreiben.",
       "bodyBare": "Sobald er fertig ist, finden Sie ihn hier."
-    }
+    },
+    "done": "Erledigt · {date}",
+    "fallbackTitle": "Logopädie-Plan"
   },
   "progress": {
     "intro": "Ein Überblick über die Übungen, die Sie gemeinsam gemacht haben. Es geht nicht um Punkte oder Noten.",
@@ -142,7 +126,7 @@
   },
   "messages": {
     "title": "Nachrichten",
-    "therapistFoot": "Ihr Logopäde · antwortet meist innerhalb von 24 Stunden",
+    "therapistFoot": "Logopädie",
     "noTherapist": "Sobald Ihr Kind mit einem Logopäden verbunden ist, können Sie sich hier schreiben."
   },
   "profile": {
@@ -172,9 +156,9 @@
       "none": "Nicht aktiv"
     },
     "activate": "Abo aktivieren",
-    "voice": "Sprachaufnahmen",
+    "voice": "Sprachaufnahme",
     "voiceSwitch": "Aufnahmen bei Übungen erlauben",
-    "voiceHint": "Bei Übungen mit Bildbeschreibung wird aufgenommen, wie Ihr Kind spricht, und ein Helfer prüft, ob es das Wichtige erwähnt hat. Die Aufnahmen sieht nur Ihr Logopäde, sie werden nach 30 Tagen automatisch gelöscht, und Sie können die Einwilligung jederzeit widerrufen.",
+    "voiceHint": "Bei Übungen von Ihrer Logopädin oder Ihrem Logopäden, in denen das Kind ein Bild beschreibt, wird aufgenommen, wie es spricht. Ein KI-Dienst schreibt die Aufnahme mit, und ein Helfer prüft, ob das Kind das Wichtige erwähnt hat. Ergebnis und Aufnahme sieht nur Ihre Logopädin oder Ihr Logopäde. Aufnahmen werden nach 30 Tagen automatisch gelöscht, und Sie können die Einwilligung jederzeit widerrufen.",
     "voiceOn": "Aufnahmen sind erlaubt.",
     "voiceOff": "Aufnahmen sind ausgeschaltet.",
     "voiceError": "Die Änderung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
@@ -199,9 +183,7 @@
     "deleteError": "Die Daten konnten nicht gelöscht werden. Bitte versuchen Sie es erneut.",
     "version": "Version {version}",
     "familyTitle": "Profil",
-    "conversations": "{n, plural, one {Gespräch zusammen} other {Gespräche zusammen}}",
     "noConversations": "Das erste Gespräch wartet auf Sie.",
-    "seeProgress": "Fortschritt ansehen",
     "startFirst": "Gespräch wählen",
     "edit": {
       "open": "{name} bearbeiten",
@@ -218,16 +200,16 @@
     "set": {
       "title": "Einstellungen",
       "theme": "Darstellung",
-      "themeAuto": "Auto",
+      "themeAuto": "Wie System",
       "textSize": "Textgröße",
       "language": "Sprache",
-      "voice": "Antworten aufnehmen",
-      "voiceOff": "Aus. Nur für Sie und die Logopädin.",
-      "voiceOn": "An. Nur für Sie und die Logopädin."
+      "voice": "Sprachaufnahme",
+      "voiceCaption": "Nur bei Übungen aus der Logopädie. Aufnahmen werden nach 30 Tagen gelöscht.",
+      "voiceMore": "Mehr"
     },
     "therapistCard": {
       "role": "Logopäde",
-      "since": "Logopäde · verbunden seit {date}",
+      "since": "Verbunden seit {date}",
       "lastNote": "Letzte Nachricht",
       "write": "Schreiben",
       "plan": "Plan",
@@ -235,15 +217,15 @@
     },
     "connect": {
       "cardTitle": "Arbeiten Sie mit einem Logopäden?",
-      "cardLead": "Verbinden Sie ihn per Code und sehen Sie Plan und Nachrichten.",
+      "cardLead": "Verbinden Sie sich mit einem Code, dann sehen Sie Plan und Nachrichten.",
       "cardAction": "Mit Code verbinden",
       "sheetTitle": "Logopäden verbinden",
-      "lead": "Geben Sie den 8-stelligen Code des Logopäden für {child} ein.",
+      "lead": "Geben Sie den Code aus der Logopädie ein.",
       "codeLabel": "Code des Logopäden",
       "charLabel": "Zeichen {n} von {total}",
       "submit": "Verbinden",
       "submitting": "Wird verbunden…",
-      "noCode": "Den Code schickt Ihnen der Logopäde per E-Mail. Ohne ihn üben Sie allein weiter.",
+      "noCode": "Kein Code? Sie können auch ohne üben.",
       "errors": {
         "invalid_code": "Diesen Code kennen wir nicht oder er wurde schon benutzt. Bitte prüfen Sie ihn.",
         "already_linked": "Dieses Kind hat schon einen Logopäden.",
@@ -254,7 +236,7 @@
       },
       "doneTitle": "Logopäde verbunden",
       "doneNamed": "{name} ist bei Ihnen",
-      "doneLead": "Plan und Nachrichten für {child} finden Sie hier im Profil.",
+      "doneLead": "Den Plan finden Sie unter Übungen, Nachrichten im Profil.",
       "doneAction": "Fertig"
     },
     "acct": {
@@ -278,7 +260,10 @@
       "deletedLead": "Alle Daten sind weg. Danke, dass Sie bei uns waren.",
       "deletedAction": "Fertig"
     },
-    "disclaimer": "Evolvea unterstützt Sprache und Denken zu Hause und ersetzt keinen Logopäden."
+    "disclaimer": "Evolvea unterstützt Sprache und Denken zu Hause und ersetzt keinen Logopäden.",
+    "statConversations": "{n, plural, one {# Gespräch} other {# Gespräche}}",
+    "statExercises": "{n, plural, one {# Übung} other {# Übungen}}",
+    "ageLabel": "Alter des Kindes"
   },
   "about": {
     "intro": "Wie die Übungen funktionieren, auf welcher Forschung sie beruhen und was gut zu wissen ist.",

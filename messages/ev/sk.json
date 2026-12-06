@@ -63,7 +63,7 @@
       "ageLabel": "Pre vek {n} rokov",
       "all": "Všetky",
       "sheetTitle": "Zobraziť cvičenia",
-      "note": "Zobrazené sú cvičenia pre {n}-ročné deti.",
+      "note": "Ďalšie rozhovory sú pre iný vek.",
       "showAll": "Zobraziť všetky",
       "age": {
         "option": "{n} rokov"
@@ -234,10 +234,10 @@
     "textSmaller": "Zmenšiť text",
     "textLarger": "Zväčšiť text",
     "exit": {
-      "title": "Ukončiť cvičenie?",
+      "title": "Ukončiť rozhovor?",
       "body": "Uložíme, kde ste skončili. Pokračovať môžete neskôr.",
       "confirm": "Ukončiť",
-      "cancel": "Pokračovať v cvičení",
+      "cancel": "Pokračovať v rozhovore",
       "discard": "Zahodiť rozpracované"
     },
     "toQuestions": "Ďalej k otázkam",

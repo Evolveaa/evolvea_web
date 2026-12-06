@@ -16,7 +16,6 @@ import {
 import { ProgressSheetRow } from "@/components/parent/ProgressSheetRow";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
 import {
-  AreaMark,
   Card,
   CardHeader,
   Cover,
@@ -24,9 +23,7 @@ import {
   GhostMap,
   SectionLabel,
   Sphere,
-  TierTiles,
   V2Icon,
-  V2TierGlyph,
   WeekStrip,
   areaFamily,
   conversationNumber,
@@ -34,12 +31,10 @@ import {
   type NodeState,
   type WeekDay,
 } from "@/components/v2";
-import SessionDetail, { hasSessionDetail } from "@/components/therapist/SessionDetail";
 import { childAge, defaultAgeFilter, recommendedNext } from "@/lib/conversation/age";
 import { draftHintCookie, parseDraftHint } from "@/lib/conversation/draftHint";
 import { formatKind, minutesOf } from "@/lib/conversation/meta";
 import { parseConversationDetail } from "@/lib/conversation/session";
-import { TIERS } from "@/lib/conversation/types";
 import { getGoals } from "@/lib/data/clinical";
 import {
   getActiveChild,
@@ -48,7 +43,6 @@ import {
   getRecentSessions,
   localDayKey,
   localWeekdayIndex,
-  trickyByExercise,
   type SessionRow,
 } from "@/lib/data/parent";
 import { conversationCatalog } from "@/lib/parent/data";
@@ -56,9 +50,7 @@ import {
   HISTORY_PAGE,
   appDayKey,
   conversationRef,
-  goalStatus,
   historyPages,
-  repeatLabels,
   sessionMinutes,
   visibleGoals,
 } from "@/lib/parent/view";
@@ -68,24 +60,35 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: `${t("tabs.progress")} · Evolvea` };
 }
 
-/** Rows of the "Posledné rozhovory" card before "Všetky". */
+/** Rows of the "Naposledy" card before "Všetky". */
 const RECENT = 6;
 /** The sphere lights at most this many dots (one per finished conversation). */
 const MAX_LIT = 48;
 
 const DAY_MS = 86_400_000;
-/** "Oplatí sa zopakovať" counts misses from this many recent days. */
-const TRICKY_DAYS = 90;
 /** `YYYY-MM-DD` shifted by n days (pure calendar arithmetic, no timezone involved). */
 const shiftKey = (key: string, n: number) => new Date(Date.parse(`${key}T12:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
 const daysBetween = (laterKey: string, earlierKey: string) => Math.round((Date.parse(`${laterKey}T12:00:00Z`) - Date.parse(`${earlierKey}T12:00:00Z`)) / DAY_MS);
 
+/** The two words a legacy (therapist plan) exercise keeps for the parent: the child's plan and self-evaluation. */
+type SelfEval = "great" | "ok" | "hard";
+const SELF_EVALS: readonly string[] = ["great", "ok", "hard"];
+function metacognitionOf(detail: SessionRow["detail"]): { strategy: string | null; selfEval: SelfEval | null } {
+  const m = detail && typeof detail === "object" && !Array.isArray(detail) ? detail.metacognition : undefined;
+  if (!m || typeof m !== "object" || Array.isArray(m)) return { strategy: null, selfEval: null };
+  const strategy = typeof m.strategy === "string" && m.strategy.trim() ? m.strategy.trim() : null;
+  const selfEval = typeof m.selfEval === "string" && SELF_EVALS.includes(m.selfEval) ? (m.selfEval as SelfEval) : null;
+  return { strategy, selfEval };
+}
+
 /**
- * Pokrok (design v2 SPEC §4): a sphere header with one lit dot per finished conversation, the map of the 20
- * conversations, the week, how the child answered (equal tier tiles, never ranked), the latest records with an
- * unfinished one on top, and the privacy line. No streaks, scores, ratios or percentages (§0). The speech
- * therapist's goals and "Oplatí sa zopakovať" appear only when one is connected. Empty = a faint sphere with one
- * amber seed and the recommended first conversation.
+ * Pokrok (design v2 SPEC §4): a sphere header with one lit dot per finished conversation and a headline that counts
+ * what the family really did (conversations and/or exercises from the therapist's plan), the map of the 20
+ * conversations, the week, the latest records with an unfinished one on top, and the privacy line. No streaks,
+ * scores, ratios, per-answer tallies or percentages (§0). With a connected speech therapist one card lists the goals
+ * ("Na čom pracujeme"). A plan exercise's record shows only when, how long, the parent's note and the child's own
+ * plan and self-evaluation: never per-item grades. Empty = a faint sphere with one amber seed and the recommended
+ * first conversation.
  */
 export default async function ProgressPage({
   searchParams,
@@ -97,11 +100,13 @@ export default async function ProgressPage({
 
   const sp = await searchParams;
   const preview = previewOf(sp.preview);
-  const [t, tv, tp, td, format, catalog, realSessions] = await Promise.all([
+  const [t, tv, tp, td, tl, tpl, format, catalog, realSessions] = await Promise.all([
     getTranslations("ev"),
     getTranslations("evV2.progress"),
     getTranslations("evParent"),
     getTranslations("evV2.domains"),
+    getTranslations("evLegacy.done"),
+    getTranslations("player.selfEval"),
     getFormatter(),
     conversationCatalog(),
     getRecentSessions(child.id, 3650),
@@ -140,9 +145,8 @@ export default async function ProgressPage({
   const convCount = doneSlugs.size;
   const states: Partial<Record<number, NodeState>> = Object.fromEntries([...doneSlugs].map((slug) => [conversationNumber(slug), "done" as const]));
   const titles: Partial<Record<number, string>> = Object.fromEntries([...catalog.bySlug.values()].map((c) => [c.n, c.title]));
-  const counts = { strong: 0, partial: 0, needs: 0 };
-  for (const r of recs) if (r.conv) for (const k of TIERS) counts[k] += r.conv.counts[k];
-  const answered = counts.strong + counts.partial + counts.needs;
+  /* distinct exercises from the therapist's plan (records that are not one of the 20 conversations) */
+  const exCount = new Set(recs.flatMap((r) => (r.ref ? [] : [r.s.exercise_id]))).size;
 
   const privacy = <p className="v2-cap v2-note-line"><V2Icon name="lock" size="xs" />{hasTherapist ? tv("privacyTherapist") : tv("privacyOwn")}</p>;
 
@@ -165,7 +169,7 @@ export default async function ProgressPage({
         </div>
         <div className="v2-pg-empty__left">
           <div className="v2-pg-empty__txt">
-            <SectionLabel>{t("tabs.progress")}</SectionLabel>
+            <SectionLabel>{tv("kicker", { name: child.first_name })}</SectionLabel>
             <DisplayTitle size="l" as="h1">
               {tv("empty.title")}
             </DisplayTitle>
@@ -204,15 +208,18 @@ export default async function ProgressPage({
 
   /* ================================================================ FILLED */
   /* one lit dot per distinct finished conversation, in its area: the same number as the map and as Profil.
-     Older exercises (from a therapist's plan) stay in the history only. */
+     Exercises from a therapist's plan are counted in the headline and listed in the history. */
   const areaBySlug = new Map(recs.flatMap((r) => (r.ref ? [[r.ref.slug, r.ref.area] as const] : [])));
   const lit: AreaKey[] = [...areaBySlug.values()].slice(0, MAX_LIT);
+  const convWords = () => (convCount <= 20 ? tv(`words.${convCount}`) : tv("convCount", { n: convCount }));
   const title =
-    convCount === 0
-      ? tv("title.noConversations")
-      : convCount <= 20
-        ? tv("title.words", { words: tv(`words.${convCount}`) })
-        : tv("title.many", { n: convCount });
+    convCount > 0 && exCount > 0
+      ? tv("title.mixed", { words: tv("convCount", { n: convCount }), n: exCount }) // digits for both, as on Profil
+      : convCount > 0
+        ? convCount <= 20
+          ? tv("title.words", { words: convWords() })
+          : tv("title.many", { n: convCount })
+        : tv("title.exercises", { n: exCount });
 
   /* ---------------- week (Mon–Sun in the app timezone): one soft dot per session, no counter */
   const todayKey = localDayKey(now);
@@ -250,26 +257,14 @@ export default async function ProgressPage({
     return format.dateTime(new Date(iso), { day: "numeric", month: "long", timeZone: "Europe/Bratislava" });
   };
 
-  /* ---------------- therapist: plan, goals, "Oplatí sa zopakovať" (only with a connected therapist) */
+  /* ---------------- therapist: plan (for "Zopakovať cvičenie") and goals (only with a connected therapist) */
   const [plan, goals] = !hasTherapist
     ? [null, []]
     : preview === "therapist"
       ? [await getActivePlan(child.id), fixtureGoals(child.id, now)]
       : await Promise.all([getActivePlan(child.id), getGoals(child.id)]);
   const planItemByExercise = new Map((plan?.plan_items ?? []).map((pi) => [pi.exercise_id, pi.id]));
-  const shownGoals = visibleGoals(goals, now);
-  /* "Oplatí sa zopakovať" looks at the last 90 days only (the all-time list feeds the sphere, map and history) */
-  const trickySince = now.getTime() - TRICKY_DAYS * DAY_MS;
-  const tricky = hasTherapist
-    ? trickyByExercise(
-        sessions.filter((s) => Date.parse(s.started_at) >= trickySince),
-        exercises,
-        3,
-      )
-    : [];
-  const domainOf = (id: string) => exercises.get(id)?.domain;
-  const dateShort = (iso: string) => format.dateTime(new Date(iso), { day: "numeric", month: "numeric" });
-  const hasTherapistCard = hasTherapist && (shownGoals.length > 0 || tricky.length > 0);
+  const shownGoals = hasTherapist ? visibleGoals(goals, now) : [];
 
   const recordRow = (r: Rec) => {
     const { s, conv, ref } = r;
@@ -277,11 +272,13 @@ export default async function ProgressPage({
     const rowTitle = (ref && catalog.bySlug.get(ref.slug)?.title) || ex?.title || "—";
     const lang = ref ? langAttr : undefined;
     const min = sessionMinutes(s);
-    const repeatHref = ref
-      ? `/app/conversation/${ref.slug}`
-      : planItemByExercise.has(s.exercise_id)
-        ? `/app/exercise/${planItemByExercise.get(s.exercise_id)}`
+    const planItem = ref ? undefined : planItemByExercise.get(s.exercise_id);
+    const repeat = ref
+      ? { href: `/app/conversation/${ref.slug}?from=progress`, label: tv("sheet.repeat") }
+      : planItem
+        ? { href: `/app/exercise/${planItem}?from=progress`, label: tv("sheet.repeatExercise") }
         : null;
+    const mc = conv ? null : metacognitionOf(s.detail);
     return (
       <ProgressSheetRow
         key={s.id}
@@ -301,35 +298,37 @@ export default async function ProgressPage({
             min,
           })}
         </p>
-        {conv && (
-          <ul className="v2-pg-tiers" aria-label={t("tier.label")}>
-            {TIERS.map((k) => (
-              <li key={k} className={`v2-pg-tiers__i v2-pg-tiers__i--${k}`}>
-                <V2TierGlyph tier={k} />
-                <b>{conv.counts[k]}</b> {t(`tier.${k}.short`)}
-              </li>
-            ))}
-          </ul>
-        )}
         {s.parent_note && (
           <section className="v2-pg-note">
             <h3 className="v2-label">{tv("sheet.note")}</h3>
             <p className="v2-body">„{s.parent_note}“</p>
           </section>
         )}
-        {conv ? (
+        {conv && (
           <section>
             <h3 className="v2-label">{tv("sheet.answers")}</h3>
             <ConversationSessionDetail detail={conv} />
           </section>
-        ) : hasSessionDetail(s.detail) ? (
-          <SessionDetail detail={s.detail} scoreCorrect={null} scoreTotal={null} viewer="parent" />
-        ) : (
-          !s.parent_note && <p className="v2-cap">{tv("sheet.noDetail")}</p>
         )}
-        {repeatHref && (
-          <Button variant="secondary" href={repeatHref}>
-            {tv("sheet.repeat")}
+        {mc && (mc.strategy || mc.selfEval) && (
+          <dl className="v2-pg-kv">
+            {mc.strategy && (
+              <div className="v2-pg-kv__row">
+                <dt>{tl("kvPlan")}</dt>
+                <dd>{mc.strategy}</dd>
+              </div>
+            )}
+            {mc.selfEval && (
+              <div className="v2-pg-kv__row">
+                <dt>{tl("kvSelf")}</dt>
+                <dd>{tpl(mc.selfEval)}</dd>
+              </div>
+            )}
+          </dl>
+        )}
+        {repeat && (
+          <Button variant="secondary" href={repeat.href}>
+            {repeat.label}
           </Button>
         )}
       </ProgressSheetRow>
@@ -344,7 +343,7 @@ export default async function ProgressPage({
         <DisplayTitle size="l" as="h1">
           {title}
         </DisplayTitle>
-        <p className="v2-body">{convCount === 0 ? tv("ledeNoConversations") : tv("lede")}</p>
+        {convCount > 0 && <p className="v2-body">{tv("lede")}</p>}
       </header>
 
       <div className="v2-pg-grid">
@@ -354,7 +353,6 @@ export default async function ProgressPage({
               <h2 id="pg-map" className="v2-title">
                 {tv("mapTitle")}
               </h2>
-              <span className="v2-cap">{tv("mapCount")}</span>
             </CardHeader>
             <ProgressMap states={states} titles={titles} childId={child.id} hint={hint} forceHint={forceHint} />
           </Card>
@@ -369,26 +367,13 @@ export default async function ProgressPage({
               <span className="v2-cap">{weekRange}</span>
             </CardHeader>
             <WeekStrip days={weekDays} label={tv("weekTitle")} />
-            <p className="v2-cap v2-pg-weekcap">{tv("weekCaption")}</p>
           </Card>
 
-          {answered > 0 && (
-            <Card as="section" pad aria-labelledby="pg-answers">
-              <CardHeader>
-                <h2 id="pg-answers" className="v2-title">
-                  {tv("answersTitle")}
-                </h2>
-                <span className="v2-cap">{tv("answersCount", { n: answered })}</span>
-              </CardHeader>
-              <TierTiles counts={counts} />
-            </Card>
-          )}
-
-          {hasTherapistCard && (
+          {shownGoals.length > 0 && (
             <Card as="section" pad aria-labelledby="pg-therapist" className="v2-pg-therapist">
               <CardHeader>
                 <h2 id="pg-therapist" className="v2-title">
-                  {tv("therapist.title")}
+                  {tv("therapist.goalsTitle")}
                 </h2>
                 {plan && (
                   <Link href="/app/plan" className="v2-link">
@@ -397,89 +382,38 @@ export default async function ProgressPage({
                   </Link>
                 )}
               </CardHeader>
-              {shownGoals.length > 0 && (
-                <>
-                  <h3 className="v2-label v2-pg-therapist__h">{tv("therapist.goalsTitle")}</h3>
-                  <div className="v2-pg-list">
-                    {shownGoals.map((g) => {
-                      const achieved = g.status === "achieved";
-                      const status = achieved ? null : goalStatus(g, sessions, domainOf, now);
-                      const statusWord = achieved ? tp("progress.goalDoneLabel") : status ? tp(`progress.goalStatus.${status}`) : null;
-                      const meta = [
-                        statusWord,
-                        achieved && g.achieved_at
-                          ? tp("progress.goalDone", { date: dateShort(g.achieved_at) })
-                          : g.target_date
-                            ? tp("progress.goalDue", { date: dateShort(g.target_date) })
-                            : null,
-                      ]
-                        .filter(Boolean)
-                        .join(sep) || td(g.domain);
-                      const feeds = (plan?.plan_items ?? []).filter((pi) => pi.exercises.domain === g.domain);
-                      return (
-                        <ProgressSheetRow key={g.id} area={g.domain} title={g.title} meta={meta} sheetTitle={g.title} label={g.title}>
-                          <p className="v2-cap">{[td(g.domain), meta].join(sep)}</p>
-                          <h3 className="v2-label">{tp("progress.goalSheet.feeds")}</h3>
-                          {feeds.length > 0 ? (
-                            <Group list>
-                              {feeds.map((pi) => {
-                                const ref = conversationRef(pi.exercises);
-                                return (
-                                  <Row
-                                    key={pi.id}
-                                    href={`/app/exercise/${pi.id}`}
-                                    title={<span lang={ref ? langAttr : undefined}>{(ref && catalog.bySlug.get(ref.slug)?.title) || pi.exercises.title}</span>}
-                                    wrap
-                                  />
-                                );
-                              })}
-                            </Group>
-                          ) : (
-                            <p className="v2-cap">{tp("progress.goalSheet.noItems")}</p>
-                          )}
-                          <Button variant="secondary" href="/app/profile/messages">
-                            {tp("progress.goalSheet.write")}
-                          </Button>
-                        </ProgressSheetRow>
-                      );
-                    })}
-                  </div>
-                  <p className="v2-cap v2-pg-therapist__hint">{tv("therapist.goalsHint")}</p>
-                </>
-              )}
-              {tricky.length > 0 && (
-                <>
-                  <h3 className="v2-label v2-pg-therapist__h">{tv("therapist.repeatTitle")}</h3>
-                  <div className="v2-pg-list">
-                    {tricky.map((te) => {
-                      const ex = exercises.get(te.exerciseId);
-                      if (!ex) return null;
-                      const pi = planItemByExercise.get(te.exerciseId);
-                      const words = repeatLabels(te.labels);
-                      const meta = (words.length > 0 ? words : [td(ex.domain)]).join(sep);
-                      const body = (
-                        <>
-                          <AreaMark area={ex.domain} size="s" />
-                          <span className="v2-pg-row__txt">
-                            <b>{ex.title}</b>
-                            <span>{meta}</span>
-                          </span>
-                          {pi && <V2Icon name="chevR" size="s" />}
-                        </>
-                      );
-                      return pi ? (
-                        <Link key={te.exerciseId} href={`/app/exercise/${pi}`} className={`v2-pg-row a-${areaFamily(ex.domain)}`}>
-                          {body}
-                        </Link>
+              <div className="v2-pg-list">
+                {shownGoals.map((g) => {
+                  const meta = [td(g.domain), g.status === "achieved" ? tp("progress.goalDoneLabel") : null].filter(Boolean).join(sep);
+                  const feeds = (plan?.plan_items ?? []).filter((pi) => pi.exercises.domain === g.domain);
+                  return (
+                    <ProgressSheetRow key={g.id} area={g.domain} title={g.title} meta={meta} sheetTitle={g.title} label={g.title}>
+                      <p className="v2-cap">{td(g.domain)}</p>
+                      <h3 className="v2-label">{tp("progress.goalSheet.feeds")}</h3>
+                      {feeds.length > 0 ? (
+                        <Group list>
+                          {feeds.map((pi) => {
+                            const ref = conversationRef(pi.exercises);
+                            return (
+                              <Row
+                                key={pi.id}
+                                href={`/app/exercise/${pi.id}?from=progress`}
+                                title={<span lang={ref ? langAttr : undefined}>{(ref && catalog.bySlug.get(ref.slug)?.title) || pi.exercises.title}</span>}
+                                wrap
+                              />
+                            );
+                          })}
+                        </Group>
                       ) : (
-                        <div key={te.exerciseId} className={`v2-pg-row a-${areaFamily(ex.domain)}`}>
-                          {body}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </>
-              )}
+                        <p className="v2-cap">{tp("progress.goalSheet.noItems")}</p>
+                      )}
+                      <Button variant="secondary" href="/app/profile/messages">
+                        {tp("progress.goalSheet.write")}
+                      </Button>
+                    </ProgressSheetRow>
+                  );
+                })}
+              </div>
             </Card>
           )}
         </div>

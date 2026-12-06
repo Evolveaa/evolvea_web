@@ -134,6 +134,7 @@ function VoiceRow({ childId, initial }: { childId: string; initial: boolean }) {
   const t = useTranslations("evParent.profile");
   const router = useRouter();
   const [on, setOn] = useState(initial);
+  const [info, setInfo] = useState(false);
   const [pending, startTransition] = useTransition();
   const change = (next: boolean) => {
     setOn(next);
@@ -152,12 +153,24 @@ function VoiceRow({ childId, initial }: { childId: string; initial: boolean }) {
     });
   };
   return (
-    <ProfileRow
-      icon="mic"
-      label={t("set.voice")}
-      caption={on ? t("set.voiceOn") : t("set.voiceOff")}
-      labelId="pf-voice-l"
-      control={(id) => <Switch labelledBy={id} checked={on} disabled={pending} onChange={(e) => change(e.target.checked)} />}
-    />
+    <>
+      <ProfileRow
+        icon="mic"
+        label={t("set.voice")}
+        caption={
+          <>
+            {t("set.voiceCaption")}{" "}
+            <button type="button" className="v2-pf-more" onClick={() => setInfo(true)}>
+              {t("set.voiceMore")}
+            </button>
+          </>
+        }
+        labelId="pf-voice-l"
+        control={(id) => <Switch labelledBy={id} checked={on} disabled={pending} onChange={(e) => change(e.target.checked)} />}
+      />
+      <Sheet open={info} onClose={() => setInfo(false)} title={t("voice")}>
+        <p className="v2-pf-sheet-text">{t("voiceHint")}</p>
+      </Sheet>
+    </>
   );
 }

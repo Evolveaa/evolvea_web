@@ -20,7 +20,7 @@
     "narrative": "Erzählen",
     "attention": "Aufmerksamkeit",
     "working_memory": "Gedächtnis",
-    "guided": "Begleitet"
+    "guided": "Gemeinsame Aktivitäten"
   },
   "tiers": {
     "strongGloss": "eine volle Antwort",
@@ -38,8 +38,8 @@
   "privacy": {
     "eu": "Daten in der EU",
     "euGloss": "wir verarbeiten sie in der Union",
-    "name": "Nur der Vorname",
-    "nameGloss": "nichts weiter über das Kind",
+    "name": "Nur das Nötige",
+    "nameGloss": "Vorname, Alter und Einträge",
     "delete": "Jederzeit löschen",
     "deleteGloss": "direkt hier im Profil"
   },
@@ -48,7 +48,7 @@
   },
   "onb": {
     "kicker": "Für Eltern von Kindern von 6 bis 12 Jahren",
-    "title1": "Zehn Minuten Gespräch, die Sprache und Denken fördern.",
+    "title1": "Ein kurzes Gespräch, das Sprache und Denken fördert.",
     "lead1": "Sie lesen und fragen, Ihr Kind spricht. Zu jeder Antwort bekommen Sie den nächsten Satz.",
     "statTalks": "Gespräche",
     "statEvening": "pro Abend",
@@ -60,7 +60,7 @@
     "back": "Zurück",
     "stepOf": "{n} von 3",
     "stepAria": "Schritt {n} von 3",
-    "privacy": "Daten in der EU · nur Vorname",
+    "privacy": "Daten in der EU · nur Vorname und Alter",
     "haveCode": "Ich habe einen Code vom Logopäden",
     "signOut": "Abmelden",
     "questions": [
@@ -91,7 +91,9 @@
     },
     "codeBack": "Ohne Code weiter",
     "codeTitle": "Code vom Logopäden",
-    "codeLead": "Er stand in Ihrer Einladung. Er verbindet Sie mit dem Logopäden."
+    "codeLead": "Er stand in Ihrer Einladung. Er verbindet Sie mit dem Logopäden.",
+    "statMinutes": "10–20",
+    "statMinutesLabel": "Minuten"
   },
   "home": {
     "greetingName": "{greeting}, {name}.",
@@ -100,19 +102,17 @@
     "tagPlan": "Vom Logopäden",
     "tagToday": "Für heute empfohlen",
     "tagFirst": "Hier beginnen",
-    "position": "Frage {n} von {total} · etwa {time} Min.",
+    "position": "Frage {n} von {total}",
     "positionShort": "Frage {n} von {total}",
     "therapist": "Vom Logopäden",
     "therapistPlan": "Plan",
     "therapistDone": "Heute",
     "therapistNoPlan": "Noch kein Plan vorbereitet.",
-    "therapistWeekDone": "Der Plan für diese Woche ist erledigt.",
-    "catalogKicker": "Jederzeit",
     "catalogTitle": "Gespräche",
-    "ageChip": "Für {n} Jahre",
+    "ageChip": "{n} Jahre",
     "ageAll": "Jedes Alter",
     "ageChipLabel": "Alter: {value}. Ändern",
-    "allChip": "Alle · {n}",
+    "allChip": "Alle",
     "areaFilter": "Bereich",
     "ageSheet": "Gespräche für das Alter",
     "noCatalog": "Die Gespräche kommen bald.",
@@ -126,17 +126,13 @@
       "words": "Zusammen haben Sie {words} geführt.",
       "many": "Zusammen haben Sie {n, plural, one {# Gespräch} other {# Gespräche}} geführt.",
       "exercises": "Zusammen haben Sie {n, plural, one {# Übung} other {# Übungen}} abgeschlossen.",
-      "noConversations": "Ihr erstes Gespräch steht noch bevor."
+      "mixed": "Zusammen haben Sie {words} und {n, plural, one {# Übung} other {# Übungen}} geschafft."
     },
-    "lede": "Jeder leuchtende Punkt ist ein Gespräch.",
+    "lede": "Jedes Licht ist ein Gespräch.",
     "mapTitle": "Karte der Gespräche",
-    "mapCount": "20 in 5 Bereichen",
     "weekTitle": "Diese Woche",
-    "weekCaption": "Schon ein Gespräch pro Woche zählt.",
     "weekDay": "{day}: {n, plural, =0 {kein Gespräch} one {# Gespräch} other {# Gespräche}}",
-    "answersTitle": "Wie das Kind geantwortet hat",
-    "answersCount": "{n, plural, one {# Antwort} other {# Antworten}}",
-    "recentTitle": "Letzte Gespräche",
+    "recentTitle": "Zuletzt",
     "all": "Alle",
     "older": "Ältere Einträge",
     "draft": "Begonnen",
@@ -148,7 +144,7 @@
       "lastWeek": "Letzte Woche"
     },
     "privacyOwn": "Das sehen nur Sie.",
-    "privacyTherapist": "Das sehen nur Sie und Ihr Logopäde.",
+    "privacyTherapist": "Nur Sie und die verbundene Logopädie sehen das.",
     "sheet": {
       "when": "{date} · {min} Min.",
       "answers": "Antworten des Kindes",
@@ -158,26 +154,25 @@
       "delete": "Eintrag löschen",
       "deleteTitle": "Diesen Eintrag löschen?",
       "deleteBody": "Der Eintrag wird endgültig aus dem Fortschritt entfernt. Das lässt sich nicht rückgängig machen.",
-      "deleteBodyTherapist": "Der Eintrag wird endgültig entfernt, auch für Ihren Logopäden. Das lässt sich nicht rückgängig machen.",
+      "deleteBodyTherapist": "Der Eintrag wird endgültig aus dem Fortschritt und bei der Logopädie entfernt. Das lässt sich nicht rückgängig machen.",
       "deleteConfirm": "Löschen",
       "deleted": "Eintrag gelöscht.",
       "deleteError": "Der Eintrag konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.",
-      "open": "Eintrag anzeigen: {title}"
+      "open": "Eintrag anzeigen: {title}",
+      "repeatExercise": "Übung wiederholen"
     },
     "therapist": {
       "title": "Vom Logopäden",
       "plan": "Ganzer Plan",
-      "goalsTitle": "Woran wir arbeiten",
-      "goalsHint": "Die Ziele setzt der Logopäde und passt sie mit Ihnen laufend an.",
-      "repeatTitle": "Lohnt sich zu wiederholen"
+      "goalsTitle": "Woran wir arbeiten"
     },
     "empty": {
       "title": "Das erste Gespräch wartet auf Sie.",
-      "lede": "Nach jedem Gespräch leuchtet hier ein Punkt auf.",
-      "note": "Ohne Punkte und ohne Noten.",
+      "lede": "Nach jedem Gespräch leuchtet hier ein Licht auf.",
+      "note": "Keine Punkte, keine Noten.",
       "kicker": "Zum Anfang",
       "action": "Erstes Gespräch starten",
-      "ghost": "Mit der Zeit erscheint hier die Karte aller 20 Gespräche"
+      "ghost": "Mit der Zeit erscheint hier die Karte der Gespräche."
     },
     "words": {
       "1": "ein Gespräch",
@@ -201,7 +196,7 @@
       "19": "neunzehn Gespräche",
       "20": "zwanzig Gespräche"
     },
-    "ledeNoConversations": "Frühere Übungen finden Sie unten im Verlauf."
+    "convCount": "{n, plural, one {# Gespräch} other {# Gespräche}}"
   },
   "detail": {
     "lede": {
@@ -266,21 +261,7 @@
   "plan": {
     "title": "Der ganze Plan",
     "kicker": "Vom Logopäden",
-    "moreNote": "Mehr anzeigen",
-    "lessNote": "Weniger",
-    "dayShort": {
-      "mon": "Mo",
-      "tue": "Di",
-      "wed": "Mi",
-      "thu": "Do",
-      "fri": "Fr",
-      "sat": "Sa",
-      "sun": "So"
-    },
-    "dayText": "{day}: {n, plural, =0 {kein Gespräch} one {# Gespräch} other {# Gespräche}}",
-    "weekLabel": "Diese Woche",
     "items": "{n, plural, one {# Eintrag} other {# Einträge}}",
-    "doneOn": "Erledigt: {day}",
     "open": "Öffnen",
     "emptyAction": "Zurück zu den Übungen"
   },
@@ -290,7 +271,7 @@
     "lede": "Kurze Gespräche, aufgebaut auf Forschung dazu, wie Kinder sprechen und denken lernen.",
     "statSources": "{n, plural, one {wissenschaftliche Quelle} other {wissenschaftliche Quellen}}",
     "statMethods": "{n, plural, one {bewährte Methode} other {bewährte Methoden}}",
-    "statEu": "liegen Ihre Daten",
+    "statEu": "Daten in der EU",
     "stepsLabel": "Bei jeder Frage",
     "stepsTitle": "Vier Schritte",
     "step1": "Geschichte vorlesen, Bild zeigen.",

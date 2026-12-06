@@ -4,6 +4,7 @@ import catalog from "../content/exercises/conversation/catalog.json";
 import {
   ageSpan,
   areaCards,
+  eveningScreens,
   areaStats,
   firstSentences,
   lastSentence,
@@ -15,13 +16,14 @@ import {
   skipSentences,
   WAITLIST_COUNT_THRESHOLD,
 } from "../lib/home/data";
-import { FALLBACK, FEATURED, homeSources, localAuthors, pickFeatured, toHomeSource, type RawSource } from "../lib/home/sources";
+import { WHY, homeSources, localAuthors, toHomeSource, whyCards, type RawSource } from "../lib/home/sources";
 import { loadHomeData } from "../lib/home/load";
 import sources from "../content/exercises/conversation/sources.json";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import type { ConversationExercise } from "../lib/conversation/types";
 import sk01 from "../content/exercises/conversation/sk/cv-01.json";
+import sk07 from "../content/exercises/conversation/sk/cv-07.json";
 import sk15 from "../content/exercises/conversation/sk/cv-15.json";
 import en15 from "../content/exercises/conversation/en/cv-15.json";
 import { MESSAGE_NAMESPACES } from "../lib/ui/messages";
@@ -118,37 +120,49 @@ test("evHome is a registered message namespace", () => {
 
 const raw = sources as RawSource[];
 
-test("sources.json: 13 works, each citable, the four featured ones have an https link", () => {
+test("sources.json: 13 works, each citable with an https link", () => {
   assert.equal(raw.length, 13);
   for (const r of raw) {
     assert.ok(r.title && r.venue && r.year > 1900 && r.authors, r.key);
     assert.ok(toHomeSource(r, "sk").citation.includes(String(r.year)), r.key);
+    assert.match(toHomeSource(r, "sk").url ?? "", /^https:\/\//, r.key);
   }
-  const all = raw.map((r) => toHomeSource(r, "sk"));
-  assert.equal(new Set(all.map((s) => s.key)).size, 13);
-  const keys = new Map(all.map((s) => [s.key, s]));
-  for (const f of FEATURED) {
-    const s = keys.get(f.key);
-    assert.ok(s, `featured source ${f.key} exists`);
-    assert.match(s.url ?? "", /^https:\/\//, f.key);
-  }
-  assert.deepEqual(pickFeatured(all).map((s) => s.key), FEATURED.map((f) => f.key));
-  assert.ok(FALLBACK.every((f) => keys.has(f.key)));
+  assert.equal(new Set(raw.map((r) => r.key)).size, 13);
 });
 
-test("an unverified source is shown without a link, and a featured one without a link is replaced", () => {
+test("why it works: five ideas that cite every source once, with the corrected works", () => {
+  const keys = WHY.flatMap((w) => w.sources);
+  assert.deepEqual([...keys].sort(), raw.map((r) => r.key).sort());
+  const cards = whyCards(homeSources(raw, "sk"), "sk");
+  assert.deepEqual(cards.map((c) => c.topic), ["dialogic", "story", "scaffold", "meta", "sounds"]);
+  const meta = cards.find((c) => c.topic === "meta")!.cites.map((c) => `${c.label} ${c.year}`);
+  assert.deepEqual(meta, ["Flavell 1979", "van Loon a kol. 2014", "Roebers 2017", "EEF 2025"]);
+  const sounds = cards.find((c) => c.topic === "sounds")!.cites.map((c) => `${c.label} ${c.year}`);
+  assert.deepEqual(sounds, ["Eľkonin 1973", "Adams a kol. 1998", "Mikulajová a kol. 2023"]);
+  for (const c of cards.flatMap((x) => x.cites)) assert.match(c.url ?? "", /^https:\/\//, c.key);
+  const en = whyCards(homeSources(raw, "en"), "en").flatMap((x) => x.cites.map((c) => c.label));
+  assert.ok(en.includes("Mikulajová et al.") && en.includes("Vygotsky"), en.join(", "));
+});
+
+test("an unverified source is shown without a link, and a missing one is left out", () => {
   // every source is verified today; simulate one that is not
   const sample = { ...raw[0], verified: false };
   assert.equal(toHomeSource(sample, "sk").url, null);
-  const all = raw.map((r) => toHomeSource(r, "sk"));
-  const broken = all.map((s) => (s.key === "wwc2007" ? { ...s, url: null } : s));
-  const pick = pickFeatured(broken);
-  assert.equal(pick.length, 4);
-  assert.ok(!pick.some((s) => s.key === "wwc2007"));
-  assert.ok(pick.every((s) => s.url));
-  // first fallback in the documented order
-  assert.equal(pick[1].key, "stein1979");
-  assert.equal(pick[1].claim, "stein");
+  const all = homeSources(raw.map((r) => (r.key === "wwc2007" ? { ...r, verified: false } : r)), "sk");
+  const dialogic = whyCards(all, "sk")[0].cites.map((c) => c.key);
+  assert.deepEqual(dialogic, ["whitehurst1988", "zevenbergen2003"]);
+});
+
+test("the evening screens come from one real question of a story", () => {
+  const ev = eveningScreens(sk07 as unknown as ConversationExercise, 3, 0);
+  assert.ok(ev);
+  assert.deepEqual(ev.progress, { n: 4, total: 8 });
+  assert.match(ev.story, /^Matej bol natešený\./);
+  assert.match(ev.purpose, /^[a-zá-ž]/);
+  assert.ok(ev.answer.length > 0 && ev.say.length > 0);
+  assert.equal(ev.next, sk07.questions[4].text);
+  assert.equal(eveningScreens(sk07 as unknown as ConversationExercise, sk07.questions.length - 1, 0)?.next ?? null, null);
+  assert.equal(eveningScreens(sk07 as unknown as ConversationExercise, 99, 0), null);
 });
 
 test("author labels follow the language", () => {
@@ -178,7 +192,7 @@ test("the homepage lists only verified sources, and no citation has a double per
 
 test("the German page has no Slovak author labels (UI locale, not content language)", async () => {
   const d = await loadHomeData("de");
-  for (const s of [...d.sources.all, ...d.sources.featured]) {
+  for (const s of [...d.sources.all, ...d.sources.why.flatMap((w) => w.cites.map((c) => ({ authors: c.label, citation: c.label })))]) {
     assert.ok(!/ a kol\.| a /.test(s.authors), s.authors);
     assert.ok(!/ a kol\.| a /.test(s.citation.split(" (")[0]), s.citation);
   }

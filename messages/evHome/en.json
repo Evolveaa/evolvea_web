@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Evolvea — the evening your child opens up",
+    "title": "Evolvea — conversations that grow speech and thinking",
     "description": "Short evening conversations with your {lo}–{hi}-year-old. The app whispers what to ask and what to say next. Join the waiting list."
   },
   "common": {
@@ -22,13 +22,13 @@
   },
   "hero": {
     "kicker": "For parents of children aged {lo}–{hi}",
-    "h1a": "The evening",
-    "h1b": "your child",
-    "h1c": "opens up.",
+    "h1a": "Conversations",
+    "h1b": "that grow speech",
+    "h1c": "and thinking.",
     "lead": "The app whispers what to ask. And what to say next.",
     "liveLabel": "Preview of an evening conversation in the app",
     "liveRole": "preview",
-    "liveNote": "Real questions from the app",
+    "liveNote": "Real questions from the app, translated",
     "childAnswers": "Child answers"
   },
   "wl": {
@@ -37,14 +37,12 @@
     "placeholder": "you@email.com",
     "submit": "Join the list",
     "submitting": "Adding you…",
-    "once": "We'll write to you once — when we launch.",
     "consentLink": "Privacy",
     "count": "{n} families are on the waiting list.",
     "honeypot": "Leave this field empty",
     "ok": {
       "title": "You're on the waiting list.",
-      "once": "When we launch, we'll write to you. Once.",
-      "shareTitle": "Invite another family.",
+      "shareTitle": "Invite others.",
       "copy": "Copy",
       "copied": "Copied",
       "whatsapp": "WhatsApp",
@@ -66,25 +64,23 @@
     "h2b": "Your child does the talking.",
     "line": "No screen for your child. At most a picture you show them.",
     "you": "You",
-    "child": "Child",
-    "note": "A real question from the app and an example answer"
+    "child": "Child"
   },
   "worlds": {
     "line": "{areas, select, 5 {conversations in five areas.} other {conversations in # areas.}}",
-    "line2": "A different one every evening.",
-    "caption": "In Slovak for now (the examples here are translated). Usually 10–15 minutes an evening."
+    "line2": "In Slovak for now. Usually 10⁠–⁠15 minutes an evening."
   },
   "talks": {
     "stories": "Stories",
-    "storiesD": "Your child retells a story and looks for causes and links.",
+    "storiesD": "Retell it and work out why.",
     "logic": "Logic",
-    "logicD": "Riddles, ordering and sorting. Your child explains why.",
+    "logicD": "Riddles, order and sorting.",
     "feelings": "Feelings",
-    "feelingsD": "Talking about feelings, friendship and what's fair.",
+    "feelingsD": "Feelings, friendship, what’s fair.",
     "sounds": "Sounds and words",
-    "soundsD": "Word and sound games that prepare for reading and writing.",
+    "soundsD": "Ready for reading and writing.",
     "thinking": "Thinking",
-    "thinkingD": "Your child plans, rates how sure they are and reviews what worked.",
+    "thinkingD": "Plan, estimate, look back.",
     "altStories": "A girl with a red balloon in a park",
     "altLogic": "A treasure map with a volcano, a pond and a shipwreck",
     "altFeelings": "Two children on a bench, one handing the other half an apple",
@@ -92,20 +88,51 @@
     "altThinking": "A child pointing on a scale from 1 to 10 to show how sure they are",
     "ages": "Ages {lo}–{hi}"
   },
+  "how": {
+    "kicker": "How an evening looks",
+    "h2": "One conversation. Four steps.",
+    "s1t": "Read",
+    "s1b": "A short story or riddle, aloud.",
+    "s1screen": "A story to read aloud",
+    "s2t": "Ask",
+    "s2b": "Each question shows what it develops.",
+    "progress": "{n} of {total}",
+    "purposeLabel": "Develops:",
+    "s3t": "Listen",
+    "s3b": "Tap what the answer is closest to.",
+    "s4t": "Say",
+    "s4b": "A line that hints, not the answer."
+  },
   "res": {
-    "h2": "Every question has a reason.",
-    "lead": "It's built on research into how children learn to talk and think.",
-    "c": {
-      "whitehurst": "When a parent asks and lets the child tell the story, young children's language develops faster.",
-      "wwc": "An independent review of the studies: dialogic reading helps preschoolers' oral language.",
-      "wood": "What helps is a hint at the right moment, not the answer.",
-      "eef": "Children can learn to think about their own thinking. And it helps them.",
-      "stein": "Children understand a story better when they know how it's built.",
-      "flavell": "Knowing how you think helps you think better."
-    },
-    "study": "Study",
-    "report": "Report",
-    "book": "Book",
+    "kicker": "Why it works",
+    "h2": "Built on proven methods.",
+    "dialogicK": "Dialogic reading",
+    "dialogicT": "The parent asks. The child tells.",
+    "dialogicB": "That’s how young children’s language grows faster.",
+    "cycleLabel": "The conversation cycle: you ask, notice the answer, expand it a little, your child repeats it",
+    "cyc1": "You ask",
+    "cyc2a": "You notice",
+    "cyc2b": "the answer",
+    "cyc3": "You expand it a little",
+    "cyc4a": "Your child",
+    "cyc4b": "repeats it",
+    "storyT": "Story grammar",
+    "storyB": "Questions follow how a story is built.",
+    "storyD1": "Setting",
+    "storyD2": "Problem",
+    "storyD3": "Solution",
+    "storyD4": "End",
+    "scaffoldT": "Scaffolding",
+    "scaffoldB": "A hint, not the answer.",
+    "scaffoldD1": "with a",
+    "scaffoldD1b": "little help",
+    "scaffoldD2": "alone",
+    "metaT": "Thinking about thinking",
+    "metaB": "“How sure are you? And why?”",
+    "soundsT": "Sounds a child can “see”",
+    "soundsB": "One token per sound. Elkonin’s method, in Slovak.",
+    "soundsWord": "dog",
+    "sourcesLabel": "Sources",
     "all": "All sources ({n})",
     "newTab": "(opens in a new tab)"
   },
@@ -116,7 +143,7 @@
     "h2b": "still being prepared."
   },
   "foot": {
-    "tagline": "evening conversations that build speech and thinking",
+    "tagline": "evening conversations with your child",
     "platforms": "Web · iPhone · Android",
     "privacy": "Privacy",
     "data": "Waiting-list data stays in the EU. We delete it on request.",

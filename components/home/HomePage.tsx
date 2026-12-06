@@ -9,7 +9,9 @@ import HomeLang from "./HomeLang";
 import LiveCard from "./LiveCard";
 import MomentScene from "./MomentScene";
 import AreaCards from "./AreaCards";
-import SourceCards, { ArrowUR } from "./SourceCards";
+import { ArrowUR } from "./SourceCards";
+import HowEvening from "./HowEvening";
+import WhyItWorks from "./WhyItWorks";
 import WaitlistCard from "./WaitlistCard";
 import WaitlistProvider from "./WaitlistProvider";
 import WaitlistPill from "./WaitlistPill";
@@ -18,8 +20,9 @@ import { HeroOrb, NightOrb } from "./Orbs";
 const ICON = "/home/icon.svg";
 
 /**
- * "/" for parents (design/home-b2c/TEASER.md): a short, strong teaser with five
- * sections (hero, moment, five areas, research, closing). Server component: copy
+ * "/" for parents (design/home-b2c/TEASER.md): a short, strong teaser — hero,
+ * moment, five areas, then the two pictures of how an evening looks and why it
+ * works (with the research behind it), and the closing. Server component: copy
  * from the evHome messages, content (counts, ages, real questions, sources) from
  * HomeData. Interactive parts are small client islands; the two waiting-list cards
  * share state through WaitlistProvider.
@@ -69,7 +72,14 @@ export default async function HomePage({ data, count }: { data: HomeData; count:
                   <span className="hm-ln"><span data-line>{t("hero.h1b")}</span></span>
                   <span className="hm-ln"><span data-line><em>{t("hero.h1c")}</em></span></span>
                 </h1>
-                <p className="hm-hero-lead" data-r="1">{t("hero.lead")}</p>
+                {/* two sentences: the second (the punchline) starts its own line, never cut in half */}
+                <p className="hm-hero-lead" data-r="1">
+                  {t("hero.lead")
+                    .split(/(?<=[.!?])\s+/)
+                    .map((s, i) => (
+                      <span key={i}>{i ? ` ${s}` : s}</span>
+                    ))}
+                </p>
                 <WaitlistCard placement="hero" showCount />
               </div>
               <div className="hm-hero-r" data-r="3">
@@ -105,15 +115,13 @@ export default async function HomePage({ data, count }: { data: HomeData; count:
               </div>
             </div>
             <AreaCards areas={data.areas} art={data.art} lang={lang} />
-            <p className="hm-worlds-cap" data-r="0">{t("worlds.caption")}</p>
           </section>
 
-          {/* ============ RESEARCH ============ */}
-          <section id="vyskum" className="hm-sec hm-wrap">
-            <h2 className="hm-h2" data-r="0">{t("res.h2")}</h2>
-            <p className="hm-lead" data-r="1">{t("res.lead")}</p>
-            <SourceCards featured={data.sources.featured} all={data.sources.all} />
-          </section>
+          {/* ============ HOW AN EVENING LOOKS ============ */}
+          <HowEvening ev={data.evening} lang={lang} />
+
+          {/* ============ WHY IT WORKS · the research ============ */}
+          <WhyItWorks why={data.sources.why} all={data.sources.all} />
         </main>
 
         {/* ============ 20:00 · CLOSING INVITATION ============ */}

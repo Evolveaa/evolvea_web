@@ -5,8 +5,8 @@
   },
   "step": {
     "intro": "Úvod",
-    "strategy": "Môj plán",
-    "selfEval": "Ohliadnutie",
+    "strategy": "Ako na to",
+    "selfEval": "Ako to išlo",
     "task": "Úloha {n} z {total}",
     "guided": "Krok {n} z {total}",
     "closing": "Na záver"
@@ -19,7 +19,7 @@
     "level": "Úroveň",
     "levelValue": "{n} z 3",
     "minutes": "asi {count} min",
-    "supportOver": "Miera opory dnes",
+    "supportOver": "Ako veľmi dnes pomáhať",
     "sayOver": "Povedzte dieťaťu",
     "start": "Začať"
   },
@@ -30,7 +30,7 @@
     "cancel": "Pokračovať v cvičení"
   },
   "task": {
-    "myPlan": "Môj plán: {title}",
+    "myPlan": "Ako na to: {title}",
     "help": "Sprievodca",
     "helpLabel": "Prejsť na sprievodcu pre rodiča",
     "stage": "Úloha pre dieťa"
@@ -46,8 +46,8 @@
     "steps": "{n, plural, one {# krok} few {# kroky} other {# krokov}}",
     "spoken": "{n, plural, one {# povedaná úloha} few {# povedané úlohy} other {# povedaných úloh}}",
     "minutes": "{n} min",
-    "kvPlan": "Plán dieťaťa",
-    "kvSelf": "Ako to videlo dieťa",
+    "kvPlan": "Ako na to",
+    "kvSelf": "Ako to išlo dieťaťu",
     "kvHints": "Pomôcky",
     "detailNote": "Podrobný záznam dostane logopéd. Vy sa nemusíte pozerať na čísla.",
     "save": "Uložiť a poslať",
@@ -56,8 +56,8 @@
     "next": "Ďalej: {title}",
     "backHome": "Späť na cvičenia",
     "closePreview": "Zavrieť náhľad",
-    "dayDoneTitle": "Dnešný plán je hotový",
-    "dayDoneLead": "Krátko a pravidelne, presne takto sa rastie. Vidíme sa zajtra.",
+    "dayDoneTitle": "Na dnes stačí",
+    "dayDoneLead": "Ďakujeme za spoločný čas.",
     "noteLabel": "Poznámka pre logopéda"
   }
 }

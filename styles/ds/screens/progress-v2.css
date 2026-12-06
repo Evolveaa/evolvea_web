@@ -13,7 +13,6 @@
 
 .ev .v2-pg-grid { display: grid; gap: 14px; margin-top: 28px; }
 .ev .v2-pg-col { display: grid; gap: 14px; align-content: start; min-width: 0; }
-.ev .v2-pg-weekcap { margin-top: 14px; }
 .ev .v2-pg-hist { min-width: 0; }
 .ev .v2-pg .v2-note-line { margin-top: 24px; }
 
@@ -32,22 +31,19 @@
 .ev .v2-pg-row__txt span { font-size: 13px; line-height: 1.4; color: var(--ink-3); }
 .ev .v2-pg-row--draft .v2-pg-row__txt span { color: var(--a-ink); font-weight: 500; }
 .ev .v2-pg-more { display: inline-flex; margin-top: 8px; }
-.ev .v2-pg-therapist__h { margin: 4px 0 6px; }
-.ev .v2-pg-therapist__h:not(:first-of-type) { margin-top: 18px; }
-.ev .v2-pg-therapist__hint { margin-top: 10px; }
 
 /* ---------- record sheet ---------- */
 .ev .v2-pg-sheet { display: grid; gap: 16px; padding-bottom: 8px; }
 .ev .v2-pg-sheet__foot { display: flex; justify-content: center; padding-top: 4px; border-top: 1px solid var(--rule); }
 .ev .v2-pg-danger { color: var(--danger); }
 .ev .v2-pg-danger .ds-btn__label { display: inline-flex; align-items: center; gap: 8px; }
-.ev .v2-pg-tiers { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
-.ev .v2-pg-tiers__i { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: var(--r-pill); font-size: 13.5px; font-weight: 600; }
-.ev .v2-pg-tiers__i b { font-family: var(--font-display); font-weight: 420; font-size: 16px; }
-.ev .v2-pg-tiers__i--strong { background: var(--strong-tint); color: var(--strong-ink); }
-.ev .v2-pg-tiers__i--partial { background: var(--partial-tint); color: var(--partial-ink); }
-.ev .v2-pg-tiers__i--needs { background: var(--needs-tint); color: var(--needs-ink); }
 .ev .v2-pg-note { display: grid; gap: 4px; }
+/* a plan exercise: the child's own plan and self-evaluation, two quiet rows (no per-item grades) */
+.ev .v2-pg-kv { display: grid; margin: 0; }
+.ev .v2-pg-kv__row { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--rule); }
+.ev .v2-pg-kv__row:first-child { border-top: 0; padding-top: 0; }
+.ev .v2-pg-kv dt { font-size: 13px; line-height: 1.4; color: var(--ink-3); }
+.ev .v2-pg-kv dd { margin: 0; font-size: 15px; line-height: 1.4; color: var(--ink); }
 .ev .v2-pg-answers { list-style: none; margin: 8px 0 0; padding: 0; display: grid; }
 .ev .v2-pg-answers__row { display: grid; grid-template-columns: 18px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); }
 .ev .v2-pg-answers__row:first-child { border-top: 0; }
@@ -90,14 +86,15 @@
   .ev .v2-pg-empty .v2-d-l { font-size: 52px; }
 }
 
-/* map left, week + answers right only when both columns are wide enough for the tier tiles (main column ≥ ~860) */
+/* map left, week (+ goals) right only when both columns are wide enough (main column ≥ ~860) */
 @container scr (min-width: 1120px) {
   .ev .v2-pg-grid { grid-template-columns: 1.3fr 1fr; align-items: stretch; }
   .ev .v2-pg-hist { grid-column: 1 / -1; }
-  /* the map spans the height of week + answers, its five rows spaced evenly */
+  /* the map spans the height of the right column, its five rows spaced evenly */
   .ev .v2-pg-col:has(> .v2-pg-mapcard) { align-content: stretch; }
   .ev .v2-pg-mapcard { display: flex; flex-direction: column; }
   .ev .v2-pg-mapcard > :last-child { flex: 1; display: flex; flex-direction: column; }
+  .ev .v2-pg-mapcard .v2-pg-map__m { flex: 1; display: flex; flex-direction: column; }
   .ev .v2-pg-mapcard .v2-map { flex: 1; align-content: space-evenly; }
 }
 

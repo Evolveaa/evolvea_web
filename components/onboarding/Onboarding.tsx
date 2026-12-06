@@ -134,10 +134,8 @@ export function Onboarding({ initialView = 1, dry = false }: { initialView?: Onb
                   <span className="v2-onb__cap">{t("statTalks")}</span>
                 </div>
                 <div>
-                  <span className="v2-num">
-                    10<small> {t("minUnit")}</small>
-                  </span>
-                  <span className="v2-onb__cap">{t("statEvening")}</span>
+                  <span className="v2-num">{t("statMinutes")}</span>
+                  <span className="v2-onb__cap">{t("statMinutesLabel")}</span>
                 </div>
                 <div>
                   <span className="v2-num">13</span>

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Evolvea — večer, keď sa vaše dieťa rozhovorí",
+    "title": "Evolvea — rozhovory, ktoré rozvíjajú reč a myslenie",
     "description": "Krátke večerné rozhovory s dieťaťom od {lo} do {hi} rokov. Aplikácia vám našepká, čo sa spýtať a čo povedať potom. Zapíšte sa na čakaciu listinu."
   },
   "common": {
@@ -22,10 +22,10 @@
   },
   "hero": {
     "kicker": "Pre rodičov detí {lo}–{hi} rokov",
-    "h1a": "Večer, keď sa",
-    "h1b": "vaše dieťa",
-    "h1c": "rozhovorí.",
-    "lead": "Aplikácia vám našepká, čo sa spýtať. A čo povedať potom.",
+    "h1a": "Rozhovory,",
+    "h1b": "ktoré rozvíjajú",
+    "h1c": "reč a myslenie.",
+    "lead": "Aplikácia vám našepká, čo sa spýtať. A čo povedať potom.",
     "liveLabel": "Ukážka večerného rozhovoru v aplikácii",
     "liveRole": "ukážka",
     "liveNote": "Skutočné otázky z aplikácie",
@@ -37,14 +37,12 @@
     "placeholder": "váš@email.sk",
     "submit": "Zapíšte ma",
     "submitting": "Zapisujeme…",
-    "once": "Napíšeme vám raz — keď spustíme.",
     "consentLink": "Ochrana súkromia",
     "count": "Na čakacej listine je {n} rodín.",
     "honeypot": "Toto pole nechajte prázdne",
     "ok": {
       "title": "Ste na čakacej listine.",
-      "once": "Keď spustíme, napíšeme vám. Raz.",
-      "shareTitle": "Pozvite ďalšiu rodinu.",
+      "shareTitle": "Pozvite ďalších.",
       "copy": "Kopírovať",
       "copied": "Skopírované",
       "whatsapp": "WhatsApp",
@@ -57,7 +55,7 @@
       "empty": "Napíšte, prosím, váš e-mail.",
       "invalid": "Tento e-mail nevyzerá celkom správne. Skontrolujte ho, prosím.",
       "typo": "Mysleli ste **{suggestion}**? Ak nie, odošlite znova.",
-      "rate": "Práve sa zapisuje veľa ľudí naraz. Skúste to, prosím, o minútu.",
+      "rate": "Práve sa zapisuje veľa ľudí naraz. Skúste to, prosím, o minútu.",
       "unknown": "Nepodarilo sa odoslať. Skontrolujte pripojenie a skúste to znova."
     }
   },
@@ -66,25 +64,23 @@
     "h2b": "Slovo má dieťa.",
     "line": "Žiadna obrazovka pre dieťa. Nanajvýš obrázok, ktorý mu ukážete.",
     "you": "Vy",
-    "child": "Dieťa",
-    "note": "Skutočná otázka z aplikácie a príklad odpovede"
+    "child": "Dieťa"
   },
   "worlds": {
-    "line": "{areas, select, 5 {rozhovorov v piatich oblastiach.} other {rozhovorov v # oblastiach.}}",
-    "line2": "Každý večer iný.",
-    "caption": "Po slovensky. Zvyčajne 10–15 minút za večer."
+    "line": "{areas, select, 5 {rozhovorov v piatich oblastiach.} other {rozhovorov v # oblastiach.}}",
+    "line2": "Po slovensky. Zvyčajne 10⁠–⁠15 minút za večer."
   },
   "talks": {
     "stories": "Príbehy",
-    "storiesD": "Dieťa prerozpráva príbeh a hľadá príčiny a súvislosti.",
+    "storiesD": "Prerozprávať a pochopiť prečo.",
     "logic": "Logika",
-    "logicD": "Hádanky, poradie a triedenie. Dieťa vysvetľuje, prečo si to myslí.",
+    "logicD": "Hádanky, poradie a triedenie.",
     "feelings": "Pocity",
-    "feelingsD": "Rozhovory o pocitoch, priateľstve a o tom, čo je správne.",
+    "feelingsD": "Pocity, priateľstvo, čo je správne.",
     "sounds": "Hlásky a slová",
-    "soundsD": "Hry so slovami a hláskami, ktoré pripravujú na čítanie a písanie.",
+    "soundsD": "Príprava na čítanie a písanie.",
     "thinking": "Premýšľanie",
-    "thinkingD": "Dieťa plánuje, odhaduje, nakoľko si je isté, a hodnotí, čo sa podarilo.",
+    "thinkingD": "Plánovať, odhadnúť, zhodnotiť.",
     "altStories": "Dievčatko s červeným balónom v parku",
     "altLogic": "Mapa k pokladu so sopkou, jazierkom a vrakom lode",
     "altFeelings": "Dve deti na lavičke, jedno podáva druhému polovicu jablka",
@@ -92,22 +88,53 @@
     "altThinking": "Dieťa ukazuje na stupnici od 1 do 10, nakoľko si je isté",
     "ages": "{lo}–{hi} rokov"
   },
+  "how": {
+    "kicker": "Ako vyzerá večer",
+    "h2": "Jeden rozhovor. Štyri kroky.",
+    "s1t": "Prečítajte",
+    "s1b": "Krátky príbeh alebo hádanku, nahlas.",
+    "s1screen": "Príbeh na čítanie nahlas",
+    "s2t": "Spýtajte sa",
+    "s2b": "Pri otázke vidíte, čo rozvíja.",
+    "progress": "{n} z {total}",
+    "purposeLabel": "Rozvíja:",
+    "s3t": "Počúvajte",
+    "s3b": "Ťuknete, čomu sa odpoveď podobá.",
+    "s4t": "Povedzte",
+    "s4b": "Vetu, ktorá napovie, no neprezradí."
+  },
   "res": {
-    "h2": "Každá otázka má svoj dôvod.",
-    "lead": "Stojí na výskume o tom, ako sa deti učia rozprávať a premýšľať.",
-    "c": {
-      "whitehurst": "Keď sa rodič pri knihe pýta a dieťa rozpráva, reč malých detí sa rozvíja rýchlejšie.",
-      "wwc": "Nezávislé hodnotenie štúdií: dialogické čítanie pomáha reči predškolákov.",
-      "wood": "Pomáha nápoveda v pravú chvíľu, nie hotová odpoveď.",
-      "eef": "Deti sa dajú naučiť premýšľať o vlastnom myslení. A pomáha im to.",
-      "stein": "Deti lepšie rozumejú príbehu, keď poznajú jeho stavbu.",
-      "flavell": "Kto vie, ako premýšľa, premýšľa lepšie."
-    },
-    "study": "Štúdia",
-    "report": "Správa",
-    "book": "Kniha",
+    "kicker": "Prečo to funguje",
+    "h2": "Postavené na overených postupoch.",
+    "dialogicK": "Dialogické čítanie",
+    "dialogicT": "Rodič sa pýta. Dieťa rozpráva.",
+    "dialogicB": "Tak sa reč malých detí rozvíja rýchlejšie.",
+    "cycleLabel": "Kruh rozhovoru: opýtate sa, všimnete si odpoveď, trochu ju rozšírite, dieťa ju zopakuje",
+    "cyc1": "Opýtate sa",
+    "cyc2a": "Všimnete si",
+    "cyc2b": "odpoveď",
+    "cyc3": "Trochu ju rozšírite",
+    "cyc4a": "Dieťa ju",
+    "cyc4b": "zopakuje",
+    "storyT": "Gramatika príbehu",
+    "storyB": "Otázky idú po stavbe príbehu.",
+    "storyD1": "Začiatok",
+    "storyD2": "Problém",
+    "storyD3": "Riešenie",
+    "storyD4": "Koniec",
+    "scaffoldT": "Postupná opora",
+    "scaffoldB": "Nápoveda, nie hotová odpoveď.",
+    "scaffoldD1": "s malou",
+    "scaffoldD1b": "pomocou",
+    "scaffoldD2": "samo",
+    "metaT": "Premýšľanie o myslení",
+    "metaB": "„Nakoľko si si istý? A prečo?“",
+    "soundsT": "Hlásky, ktoré dieťa „vidí“",
+    "soundsB": "Za každú hlásku žetón. Podľa Eľkonina, po slovensky.",
+    "soundsWord": "pes",
+    "sourcesLabel": "Zdroje",
     "all": "Všetky zdroje ({n})",
-    "newTab": "(otvorí sa v novom okne)"
+    "newTab": "(otvorí sa v novom okne)"
   },
   "close": {
     "time": "20:00",
@@ -116,10 +143,10 @@
     "h2b": "ešte chystajú."
   },
   "foot": {
-    "tagline": "večerné rozhovory, ktoré rozvíjajú reč a myslenie",
+    "tagline": "večerné rozhovory s dieťaťom",
     "platforms": "Web · iPhone · Android",
     "privacy": "Ochrana súkromia",
-    "data": "Údaje z čakacej listiny sú v EÚ. Na požiadanie ich vymažeme.",
+    "data": "Údaje z čakacej listiny sú v EÚ. Na požiadanie ich vymažeme.",
     "copy": "© 2026"
   },
   "privacy": {

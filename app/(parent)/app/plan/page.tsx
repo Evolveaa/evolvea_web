@@ -5,37 +5,36 @@ import { redirect } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Button } from "@/components/ds";
 import { PlanNote } from "@/components/parent/PlanNote";
-import { PlanGroup, PlanRhythm, PlanWeekCard, type PlanGroupView, type RhythmDay } from "@/components/parent/PlanSections";
+import { PlanSection, type PlanSectionView } from "@/components/parent/PlanSections";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
-import { DisplayTitle, SectionLabel, StateArt, V2Icon, WeekStrip, areaFamily, type AreaKey, type AreaOrDomain, type WeekDay } from "@/components/v2";
+import { DisplayTitle, StateArt, V2Icon, type AreaOrDomain } from "@/components/v2";
+import { minutesOf } from "@/lib/conversation/meta";
 import {
-  appWeekdayIndex,
-  buildWeekOverview,
-  buildWeeklyRhythm,
   getActiveChild,
   getActivePlan,
   getRecentSessions,
-  localDayKey,
+  planProgress,
   type PlanItemWithExercise,
   type PlanWithItems,
   type SessionRow,
 } from "@/lib/data/parent";
 import { conversationCatalog, therapistNamesFor } from "@/lib/parent/data";
-import { conversationRef, planGroups } from "@/lib/parent/view";
+import { conversationRef, planSections } from "@/lib/parent/view";
 import { isDomainKey } from "@/lib/v2/areas";
-
-const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("evV2.plan");
   return { title: `${t("title")} · Evolvea` };
 }
 
+/** The whole session history (the same window as Pokrok): a plan item done in July is still done. */
+const FULL_HISTORY_DAYS = 3650;
+
 /**
- * "Celý plán" (Design v2): the therapist's plan, a sub-screen of Cvičenia that exists ONLY for a child linked to a
- * therapist (without one it goes back to Cvičenia). Header, the therapist's note as a quote, a week strip (one dot
- * per conversation, in its area colour), the plan grouped by area as closed lists, and the recommended rhythm in a
- * closed card. No ratios, no percentages, no billing.
+ * "Celý plán": the therapist's plan, a sub-screen of Cvičenia that exists ONLY for a child linked to a therapist
+ * (without one it goes back to Cvičenia). Header (the plan's title, who and since when) → the therapist's note in
+ * full → the items in the therapist's order. A plan item is done once: done rows say when, the rest how long they
+ * take. No quotas, no ratios, no percentages, no billing.
  */
 export default async function PlanPage({ searchParams }: { searchParams: Promise<{ preview?: string }> }) {
   const sp = await searchParams;
@@ -44,7 +43,8 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
   if (!child) return <RedeemScreen />;
   if (!child.therapist_id && !preview) redirect("/app");
 
-  const [tp, tv, format, catalog, therapists] = await Promise.all([
+  const [t, tp, tv, format, catalog, therapists] = await Promise.all([
+    getTranslations("ev"),
     getTranslations("evParent"),
     getTranslations("evV2"),
     getFormatter(),
@@ -61,7 +61,7 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
     ({ plan, sessions, therapist } = p);
     if (sp.preview === "empty") plan = null;
   } else {
-    [plan, sessions] = await Promise.all([getActivePlan(child.id), getRecentSessions(child.id)]);
+    [plan, sessions] = await Promise.all([getActivePlan(child.id), getRecentSessions(child.id, FULL_HISTORY_DAYS)]);
     therapist = plan ? (therapists.get(plan.therapist_id) ?? (child.therapist_id ? therapists.get(child.therapist_id) : undefined)) : undefined;
   }
 
@@ -90,103 +90,64 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
     );
   }
 
-  const now = new Date();
-  const week = buildWeekOverview(plan, sessions, now);
-  const groups = planGroups(week.all);
-  const rhythm = buildWeeklyRhythm(week.all);
-  const todayIdx = appWeekdayIndex(now);
-  const date = format.dateTime(new Date(plan.created_at), { day: "numeric", month: "long", year: "numeric" });
+  const progress = planProgress(plan, sessions);
+  const sections = planSections(progress.entries);
+  const date = format.dateTime(new Date(plan.created_at), { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Bratislava" });
   const langAttr = catalog.list[0] && catalog.list[0].lang !== catalog.locale ? catalog.list[0].lang : undefined;
 
-  const titleOf = (item: PlanItemWithExercise) => {
-    const conv = conversationRef(item.exercises);
-    return (conv && catalog.bySlug.get(conv.slug)?.title) || item.exercises.title;
+  const conversationOf = (item: PlanItemWithExercise) => {
+    const ref = conversationRef(item.exercises);
+    return ref ? catalog.bySlug.get(ref.slug) : undefined;
   };
-  const langOf = (item: PlanItemWithExercise) => (conversationRef(item.exercises) ? langAttr : undefined);
   /** the colour family and icon of a plan item: its conversation area, else its legacy therapy domain */
   const areaOf = (item: PlanItemWithExercise): AreaOrDomain => {
     const domain: string = item.exercises.domain;
     return conversationRef(item.exercises)?.area ?? (isDomainKey(domain) ? domain : "stories");
   };
-
-  /* ---- week strip: one dot per session of a plan exercise, by weekday of this week */
-  const monday = new Date(now);
-  monday.setDate(monday.getDate() - todayIdx);
-  const sunday = new Date(monday);
-  sunday.setDate(sunday.getDate() + 6);
-  const dayKeys = DAYS.map((_, i) => {
-    const d = new Date(monday);
-    d.setDate(d.getDate() + i);
-    return localDayKey(d);
-  });
-  const itemByExercise = new Map(plan.plan_items.map((i) => [i.exercise_id, i]));
-  const sessionsOn = (i: number) => sessions.filter((s) => localDayKey(s.started_at) === dayKeys[i] && itemByExercise.has(s.exercise_id));
-  const dayName = (i: number) => tp(`plan.days.${DAYS[i]}`);
-  const days: WeekDay[] = DAYS.map((d, i) => {
-    const on = sessionsOn(i);
-    return {
-      label: tv(`plan.dayShort.${d}`),
-      text: tv("plan.dayText", { day: dayName(i), n: on.length }),
-      areas: on.map((s) => areaFamily(areaOf(itemByExercise.get(s.exercise_id)!)) as AreaKey),
-      state: i < todayIdx ? "past" : i === todayIdx ? "today" : "future",
-    };
-  });
-  /** weekday label of the latest session of an exercise this week ("Dnes", "Streda") */
-  const lastDay = (exerciseId: string) => {
-    for (let i = todayIdx; i >= 0; i--) if (sessionsOn(i).some((s) => s.exercise_id === exerciseId)) return i === todayIdx ? tp("plan.today") : dayName(i);
-    return undefined;
+  const minutesLabel = (item: PlanItemWithExercise) => {
+    const c = conversationOf(item);
+    return c ? t("common.minutes", { n: minutesOf(c) }) : tp("home.dose.minutes", { n: item.exercises.duration_minutes });
   };
 
-  /* ---- groups */
-  const groupViews: PlanGroupView[] = groups.map((g) => {
-    const key = g.key.kind === "domain" ? g.key.domain : g.key.area;
-    return {
-      id: `${g.key.kind}-${key}`,
-      area: key as AreaOrDomain,
-      name: g.key.kind === "domain" ? tv(`domains.${g.key.domain}`) : tv(`areas.${g.key.area}`),
-      open: groups.length === 1,
-      items: g.entries.map((e) => ({
+  const views: PlanSectionView[] = sections.map((s) => ({
+    id: s.area ?? "all",
+    area: s.area,
+    name: s.area ? tv(`areas.${s.area}`) : undefined,
+    items: s.entries.map((e) => {
+      const conv = conversationOf(e.item);
+      return {
         id: e.item.id,
-        title: titleOf(e.item),
-        lang: langOf(e.item),
-        href: `/app/exercise/${e.item.id}`,
-        // the target only, never next to this week's count (no "x z y", SPEC §0.3); once met: a check with the day
-        meta: tp("plan.perWeek", { n: e.target }),
-        doneDay: e.doneThisWeek >= e.target ? lastDay(e.item.exercise_id) : undefined,
+        title: conv?.title || e.item.exercises.title,
+        lang: conversationRef(e.item.exercises) ? langAttr : undefined,
+        href: `/app/exercise/${e.item.id}?from=plan`,
         area: areaOf(e.item),
-      })),
-    };
-  });
-
-  const rhythmDays: RhythmDay[] = rhythm.map((items, i) => ({
-    key: DAYS[i],
-    name: dayName(i),
-    today: i === todayIdx,
-    titles: items.map((it) => ({ id: it.id, title: titleOf(it), lang: langOf(it) })),
+        minutes: minutesLabel(e.item),
+        doneLabel: e.doneAt
+          ? tp("plan.done", { date: format.dateTime(new Date(e.doneAt), { day: "numeric", month: "long", timeZone: "Europe/Bratislava" }) })
+          : undefined,
+      };
+    }),
   }));
 
   return (
     <div className="v2p">
       {back}
       <header className="v2p-head">
-        <SectionLabel>{plan.title || tv("plan.kicker")}</SectionLabel>
         <DisplayTitle as="h1" size="l">
-          {tv("plan.title")}
+          {plan.title?.trim() || tp("plan.fallbackTitle")}
         </DisplayTitle>
-        <p className="v2-cap">{tp("plan.fromNoTherapist", { date })}</p>
+        <p className="v2-cap">{therapist ? tp("plan.from", { value: therapist, date }) : tp("plan.fromNoTherapist", { date })}</p>
       </header>
 
-      <div className="v2p-cols">
+      <div className={["v2p-cols", !plan.note?.trim() && "v2p-cols--one"].filter(Boolean).join(" ")}>
+        {plan.note?.trim() && (
+          <div className="v2p-col">
+            <PlanNote note={plan.note.trim()} />
+          </div>
+        )}
         <div className="v2p-col">
-          {plan.note && <PlanNote name={therapist} label={tv("plan.kicker")} note={plan.note} />}
-          <PlanWeekCard title={tv("plan.weekLabel")} range={format.dateTimeRange(monday, sunday, { day: "numeric", month: "long" })}>
-            <WeekStrip days={days} label={tv("plan.weekLabel")} />
-          </PlanWeekCard>
-          <PlanRhythm days={rhythmDays} />
-        </div>
-        <div className="v2p-col">
-          {groupViews.map((g) => (
-            <PlanGroup key={g.id} group={g} />
+          {views.map((s) => (
+            <PlanSection key={s.id} section={s} />
           ))}
         </div>
       </div>
