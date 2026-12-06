@@ -166,8 +166,7 @@ for (const width of WIDTHS) {
           await p.keyboard.press("Enter");
           await p.waitForTimeout(200);
         }
-        await p.locator(".cvp-seg [role=radio]").first().focus(); // digits need focus in the tier group
-        await p.keyboard.press("3");
+        await p.locator(".cvp-ans__row").nth(2).click(); // pick a model answer
       });
       await audit(page, "cv-exit-dialog", null, tag, async (p) => {
         await p.getByRole("button", { name: "Zavrieť cvičenie" }).click();

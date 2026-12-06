@@ -6,7 +6,7 @@ import { Button } from "@/components/ds";
  * Shown on /register for the parent role while parent sign-up is closed
  * (lib/signup.ts): parents join the waiting list on the homepage instead.
  */
-export default function ParentWaitlistPanel() {
+export default function ParentWaitlistPanel({ therapistNote = false }: { therapistNote?: boolean }) {
   const t = useTranslations("evAuth.register");
   return (
     <section className="sc-panel" aria-labelledby="sc-title">
@@ -24,7 +24,7 @@ export default function ParentWaitlistPanel() {
       <Button href="/#zoznam" block className="sc-cta">
         {t("closedCta")}
       </Button>
-      <p className="t-foot t-soft sc-note">{t("closedNote")}</p>
+      {therapistNote && <p className="t-foot t-soft sc-note">{t("closedNote")}</p>}
     </section>
   );
 }

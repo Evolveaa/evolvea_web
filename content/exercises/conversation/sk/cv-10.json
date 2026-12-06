@@ -156,7 +156,7 @@
     },
     {
       "type": "distancing",
-      "text": "A teraz si spomeň na chvíľu, keď si ty chcel niečo v tom istom čase ako brat, sestra alebo kamarát. Čo to bolo a ako ste to vyriešili, alebo prečo ste to nevyriešili?",
+      "text": "A teraz si spomeň na chvíľu, keď si ty chcel niečo v tom istom čase ako brat, sestra alebo kamarát. Čo to bolo a ako ste to vyriešili? Alebo sa vám to nepodarilo?",
       "purpose": "Spája príbeh s vlastnou skúsenosťou dieťaťa a rozvíja uvedomovanie si toho, ako samo uvažuje o spravodlivosti",
       "answers": [
         {
@@ -273,7 +273,7 @@
           "tier": "needs",
           "quote": "Hm, že by mali počkať.",
           "why": "Dieťa otázke nerozumelo a zamieňa pochopenie s prijatím nespravodlivosti.",
-          "next": "Skúsim to povedať inak: keď sa so súrodencom o niečo delíte, čo chceš, aby pochopil o tom, ako sa cítiš ty?"
+          "next": "Skúsim to povedať inak: keby sa tvoj súrodenec vžil do tvojej situácie, čo by si chcel, aby cítil a pochopil?"
         },
         {
           "tier": "needs",

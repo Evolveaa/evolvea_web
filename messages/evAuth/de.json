@@ -4,7 +4,10 @@
     "point1": "Übungen nach Maß von Ihrer Logopädin oder Ihrem Logopäden.",
     "point2": "Abendgespräche, die Sprache und Denken fördern.",
     "point3": "Privat und sicher. Die Daten werden in der EU gespeichert.",
-    "disclaimer": "Evolvea ersetzt keine fachliche Betreuung."
+    "disclaimer": "Evolvea ersetzt keine fachliche Betreuung.",
+    "headlineSolo": "Gespräche, die Sprache und Denken fördern",
+    "point1Solo": "Ein paar Minuten am Abend, ohne Vorbereitung.",
+    "point2Solo": "Zu jeder Antwort Ihres Kindes bekommen Sie einen Satz zum Anknüpfen."
   },
   "brandLabel": "Evolvea, Startseite",
   "language": {
@@ -35,7 +38,7 @@
   },
   "register": {
     "title": "Registrieren",
-    "lead": "Wählen Sie, wer Sie sind. Eine Logopädin oder ein Logopäde lässt sich später per Code verbinden.",
+    "lead": "Wählen Sie, wer Sie sind.",
     "roleLabel": "Wer sind Sie?",
     "roleParent": "Elternteil",
     "roleParentHint": "Ich übe zu Hause mit meinem Kind.",

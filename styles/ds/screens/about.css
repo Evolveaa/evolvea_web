@@ -15,11 +15,6 @@
 .ev .v2-m-hero .v2-d-xxl { max-width: 80%; }
 .ev .v2-m-lede { display: grid; gap: 0; }
 .ev .v2-m-lede > .v2-body { font-size: 16.5px; max-width: 32em; }
-.ev .v2-m-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 20px 0 0; border-top: 1px solid var(--rule); }
-.ev .v2-m-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding-top: 14px; min-width: 0; }
-.ev .v2-m-stats > div + div { padding-left: 14px; border-left: 1px solid var(--rule); }
-.ev .v2-m-stats dd { margin: 0; }
-.ev .v2-m-stats .v2-num { font-size: 32px; }
 
 /* ---------- four steps: pictogram tiles joined by a hairline ---------- */
 .ev .v2-m-flow { display: grid; position: relative; margin: 0; padding: 0; list-style: none; }
@@ -108,7 +103,6 @@
   .ev .v2-m-hero > :not(.v2-m-orb) { grid-column: 1; }
   .ev .v2-m-hero .v2-d-xxl { max-width: none; }
   .ev .v2-m-lede > .v2-body { font-size: 19px; }
-  .ev .v2-m-stats .v2-num { font-size: 40px; }
   .ev .v2-m-flow { grid-template-columns: repeat(4, 1fr); gap: 20px; }
   .ev .v2-m-flow::before { left: 12%; right: 12%; top: 66px; bottom: auto; width: auto; height: 1px; }
   .ev .v2-m-step { grid-template-columns: 1fr; justify-items: center; align-items: start; text-align: center; gap: 14px; padding: 20px 14px; }

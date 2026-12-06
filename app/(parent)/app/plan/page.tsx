@@ -20,6 +20,7 @@ import {
 } from "@/lib/data/parent";
 import { conversationCatalog, therapistNamesFor } from "@/lib/parent/data";
 import { conversationRef, planSections } from "@/lib/parent/view";
+import { THERAPIST_ENABLED } from "@/lib/therapist";
 import { isDomainKey } from "@/lib/v2/areas";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -37,6 +38,8 @@ const FULL_HISTORY_DAYS = 3650;
  * take. No quotas, no ratios, no percentages, no billing.
  */
 export default async function PlanPage({ searchParams }: { searchParams: Promise<{ preview?: string }> }) {
+  // B2C: no therapist plan in the parent area (lib/therapist.ts)
+  if (!THERAPIST_ENABLED) redirect("/app");
   const sp = await searchParams;
   const preview = process.env.NODE_ENV !== "production" && (sp.preview === "plan" || sp.preview === "empty");
   const { child } = await getActiveChild();

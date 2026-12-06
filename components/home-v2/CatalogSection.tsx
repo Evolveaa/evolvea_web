@@ -23,10 +23,13 @@ export interface CatalogItem {
   /** the conversation's own pictures (cv 6, 9, 13, 15, 18, 19 show the first one as cover) */
   pictures: string[];
   lang?: string;
+  /** the family did it already: its last day, "28. 11." (undefined = not done yet) */
+  doneAt?: string;
 }
 
 function Chapter({ area, items }: { area: AreaKey; items: CatalogItem[] }) {
   const name = useAreaName(area);
+  const t = useTranslations("ev");
   const id = `home-area-${area}`;
   return (
     <section className={`v2h-chapter a-${area}`} aria-labelledby={id}>
@@ -45,12 +48,17 @@ function Chapter({ area, items }: { area: AreaKey; items: CatalogItem[] }) {
               n={it.n}
               area={area}
               pictures={it.pictures}
+              done={it.doneAt !== undefined}
               meta={
-                <>
-                  <span>{it.format}</span>
-                  <i className="v2-dotsep" />
-                  <span>{it.time}</span>
-                </>
+                it.doneAt !== undefined ? (
+                  <span>{t("exercise.doneOn", { date: it.doneAt })}</span>
+                ) : (
+                  <>
+                    <span>{it.format}</span>
+                    <i className="v2-dotsep" />
+                    <span>{it.time}</span>
+                  </>
+                )
               }
             />
           </div>

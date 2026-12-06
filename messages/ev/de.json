@@ -141,7 +141,6 @@
     }
   },
   "tier": {
-    "label": "Antwort Ihres Kindes",
     "strong": {
       "name": "Starke Antwort",
       "hint": "Vollständig und klar",
@@ -221,7 +220,6 @@
     "sayNext": "Sagen Sie",
     "examples": "Beispielantworten",
     "childSaid": "Ihr Kind sagte",
-    "why": "Warum",
     "showAll": "Alle Beispielantworten",
     "hideAll": "Beispielantworten ausblenden",
     "changeTier": "Antwort ändern",
@@ -246,8 +244,6 @@
     "whichExample": "Welcher Antwort ähnelte die Antwort Ihres Kindes am meisten?",
     "showAllShort": "Alle",
     "allAnswers": "Beispielantworten",
-    "useAnswer": "Auswählen",
-    "useAnswerLabel": "Diese Antwort auswählen",
     "summaryTitle": "Die heutige Übung",
     "summaryNote": "Das sind keine Punkte und keine Noten. Die Fragen, bei denen Ihr Kind Unterstützung brauchte, zeigen Ihnen, was Sie nächstes Mal versuchen können.",
     "skipped": "Nicht erfasst: {n}",

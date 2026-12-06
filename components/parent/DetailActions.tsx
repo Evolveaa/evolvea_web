@@ -4,18 +4,30 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button, ConfirmDialog } from "@/components/ds";
-import { V2Icon } from "@/components/v2";
 import { draftActions, hasDraftProgress, useConversationDraft } from "@/lib/conversation/draft";
 
 /**
  * Detail dock (Design v2 SPEC §4 "Detail"): the screen's one `.btn`, the pause caption and the guards.
- * - nothing in progress: "Začať rozhovor";
+ * - nothing in progress: "Začať rozhovor" (done before: "Zopakovať rozhovor");
  * - this conversation in progress: "Pokračovať" with the quiet "Začať odznova" above it (asks first);
  * - ANOTHER conversation in progress: the start asks before it replaces it (the app's start guard, same
  *   three choices as the player's dialog: continue the one in progress / discard and start / back).
  * Reads the draft after mount (null on the server, so the first paint is always "Začať rozhovor").
  */
-export function DetailActions({ slug, childId, titles, title }: { slug: string; childId: string; titles: Record<string, string>; title: string }) {
+export function DetailActions({
+  slug,
+  childId,
+  titles,
+  title,
+  done = false,
+}: {
+  slug: string;
+  childId: string;
+  titles: Record<string, string>;
+  title: string;
+  /** the child already did this conversation: the one button says "Zopakovať rozhovor" */
+  done?: boolean;
+}) {
   const t = useTranslations("evV2.detail");
   const router = useRouter();
   const draft = useConversationDraft(childId);
@@ -45,13 +57,9 @@ export function DetailActions({ slug, childId, titles, title }: { slug: string; 
               setOtherOpen(true);
             }}
           >
-            {t("start")}
+            {done ? t("repeat") : t("start")}
           </Button>
         )}
-        <p className="v2-cap v2d-pause">
-          <V2Icon name="info" size="xs" />
-          {t("pause")}
-        </p>
       </div>
 
       <ConfirmDialog

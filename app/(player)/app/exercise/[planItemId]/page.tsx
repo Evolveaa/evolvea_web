@@ -12,6 +12,7 @@ import { getConversationRows } from "@/lib/data/conversation";
 import { getActivePlan, getRecentSessions, getSubscription, nextAfter, planProgress } from "@/lib/data/parent";
 import { conversationRef } from "@/lib/parent/view";
 import { requireRole } from "@/lib/data/user";
+import { THERAPIST_ENABLED, therapistVisible } from "@/lib/therapist";
 import { createClient } from "@/lib/supabase/server";
 import { asSupportLevel, tryParseExerciseContent, type ExerciseRow } from "@/lib/exercises/types";
 
@@ -42,6 +43,8 @@ export default async function ExercisePage({
   searchParams: SearchParams;
 }) {
   await requireRole("parent");
+  // plan items come from the therapist: B2C-only parent app has no entry to them (old links, bookmarks)
+  if (!THERAPIST_ENABLED) redirect("/app");
   const [{ planItemId }, sp] = await Promise.all([params, searchParams]);
   const from = parseFrom(sp.from);
   const closeHref = from ? FROM_HREF[from] : "/app";
@@ -88,7 +91,7 @@ export default async function ExercisePage({
         childId={childId}
         planItemId={item.id}
         closeHref={closeHref}
-        hasTherapist={!!childRow?.therapist_id}
+        hasTherapist={therapistVisible(childRow)}
         restart={wantsRestart(sp)}
         review={reviewAllowed("live") ? parseReviewQuery(sp) : null}
         reflectionHref={reflectionHrefFor(content.slug, childRow?.birth_year, rows)}

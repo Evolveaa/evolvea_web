@@ -141,7 +141,6 @@
     }
   },
   "tier": {
-    "label": "Odpoveď dieťaťa",
     "strong": {
       "name": "Silná odpoveď",
       "hint": "Úplná a jasná",
@@ -221,7 +220,6 @@
     "sayNext": "Povedzte",
     "examples": "Príklady odpovedí",
     "childSaid": "Dieťa povedalo",
-    "why": "Prečo",
     "showAll": "Všetky príklady odpovedí",
     "hideAll": "Skryť príklady odpovedí",
     "changeTier": "Zmeniť odpoveď",
@@ -246,8 +244,6 @@
     "whichExample": "Čomu sa odpoveď dieťaťa najviac podobala?",
     "showAllShort": "Všetky",
     "allAnswers": "Príklady odpovedí",
-    "useAnswer": "Vybrať",
-    "useAnswerLabel": "Vybrať túto odpoveď",
     "summaryTitle": "Dnešné cvičenie",
     "summaryNote": "Nie sú to body ani známka. Otázky, pri ktorých dieťa potrebovalo oporu, vám napovedia, čo skúsiť nabudúce.",
     "skipped": "Bez záznamu: {n}",

@@ -47,6 +47,26 @@ export function examplesOf(q: ConversationQuestion, tier: Tier): ModelAnswer[] {
 export type ExampleIndex = 0 | 1;
 export type ExamplePicks = Partial<Record<number, ExampleIndex>>;
 
+/** A model answer of a question with the (tier, index within the tier) it is stored as. */
+export interface PickableAnswer {
+  answer: ModelAnswer;
+  tier: Tier;
+  example: ExampleIndex;
+}
+
+/**
+ * All model answers of a question in CONTENT order (the order of the artifact), each with the pair the saved
+ * session uses: its tier and its index within that tier (0 / 1). The saved format stays `answers[i] = tier`
+ * plus `examples[i] = index`, so Pokrok, therapist reports and old drafts keep working.
+ */
+export function pickableAnswers(q: ConversationQuestion): PickableAnswer[] {
+  const seen: Record<Tier, number> = { strong: 0, partial: 0, needs: 0 };
+  return q.answers.map((answer) => {
+    const n = seen[answer.tier]++;
+    return { answer, tier: answer.tier, example: n >= 1 ? 1 : 0 };
+  });
+}
+
 /**
  * Builds the `detail.conversation` snapshot from the server-loaded bundle, so a
  * client can never inject question text. `answers` must have one entry per

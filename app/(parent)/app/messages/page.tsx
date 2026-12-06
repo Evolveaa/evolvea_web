@@ -1,10 +1,11 @@
 import { redirect } from "next/navigation";
+import { THERAPIST_ENABLED } from "@/lib/therapist";
 
 /**
- * The Správy tab is gone (owner decision 2026-12-05: the therapist is optional and her messages live inside Profil).
- * Old links, bookmarks and notification deep links land on the thread under Profil; without a linked therapist that
- * page sends the parent on to Profil.
+ * The Správy tab is gone (the therapist is optional and her messages live inside Profil). With the therapist features
+ * off (lib/therapist.ts, the B2C default) there are no messages at all: back to Cvičenia. Otherwise old links and
+ * notification deep links land on the thread under Profil.
  */
 export default function MessagesRedirect(): never {
-  redirect("/app/profile/messages");
+  redirect(THERAPIST_ENABLED ? "/app/profile/messages" : "/app");
 }

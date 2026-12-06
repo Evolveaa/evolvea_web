@@ -27,11 +27,14 @@ export function ProfileAccount({
   childId,
   childName,
   canCancel,
+  therapist = false,
   preview,
 }: {
   childId: string;
   childName: string;
   canCancel: boolean;
+  /** therapist features on (lib/therapist.ts): the deletion texts then mention plan and messages */
+  therapist?: boolean;
   preview?: AccountPreview;
 }) {
   const t = useTranslations("evParent.profile");
@@ -113,7 +116,7 @@ export function ProfileAccount({
       <ConfirmDialog
         open={dialog === "child"}
         title={t("deleteTitle", { value: childName })}
-        body={t("deleteBody")}
+        body={t(therapist ? "deleteBody" : "deleteBodySolo")}
         confirmLabel={t("deleteConfirm")}
         cancelLabel={t("deleteKeep")}
         primary="cancel"
@@ -174,7 +177,7 @@ export function ProfileAccount({
             noValidate
           >
             <ul className="v2-pf-lose">
-              {(["a", "b", "c"] as const).map((k) => (
+              {(["a", therapist ? "b" : "bSolo", "c"] as const).map((k) => (
                 <li key={k}>
                   <V2Icon name="trash" size="s" />
                   <span>{ta(`lose.${k}`)}</span>

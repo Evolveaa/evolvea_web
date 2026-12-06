@@ -5,6 +5,7 @@ import { areaOfConversation, PICTURE_COVERS, type AreaKey } from "@/lib/v2/areas
 import { coverMark } from "./Art";
 import { areaClass } from "./Area";
 import { SphereRef } from "./Sphere";
+import { V2Icon } from "./V2Icon";
 
 /** A conversation picture: its public path (`/illustrations/cv/ex15-1.svg`) or `{ src, alt }`. */
 export type CoverPicture = string | { src: string; alt?: string };
@@ -125,17 +126,27 @@ export interface ExerciseCardProps extends Omit<CoverProps, "className" | "squar
   /** one line: "Príbeh · 10–15 min" (compose it from messages) */
   meta: ReactNode;
   className?: string;
+  /** the family already did it: a filled check badge on the cover and a calmer card (the meta line says when) */
+  done?: boolean;
 }
 
 /**
  * Catalogue card (SPEC §4 `.xcard`): card r20, 8 px padding, cover 4:3, title clamped to 2 lines with its rows
- * reserved (all cards in a row share a height), meta line. No tried / done badge. Pressed = scale .98.
+ * reserved (all cards in a row share a height), meta line. `done` = a filled check badge on the cover, a quieter
+ * cover and no shadow (still a link: it can be done again). Pressed = scale .98.
  */
-export function ExerciseCard({ href, title, meta, className, ...cover }: ExerciseCardProps) {
+export function ExerciseCard({ href, title, meta, className, done, ...cover }: ExerciseCardProps) {
   const a = cover.area ?? areaOfConversation(cover.n) ?? "stories";
   return (
-    <Link href={href} className={["v2-xcard", areaClass(a), className].filter(Boolean).join(" ")}>
-      <Cover {...cover} area={a} />
+    <Link href={href} className={["v2-xcard", done && "v2-xcard--done", areaClass(a), className].filter(Boolean).join(" ")}>
+      <div className="v2-xcard__cover">
+        <Cover {...cover} area={a} />
+        {done && (
+          <span className="v2-xcard__badge" aria-hidden="true">
+            <V2Icon name="check" size="s" />
+          </span>
+        )}
+      </div>
       <div className="v2-xcard__body">
         <div className="v2-card-title v2-xcard__title">{title}</div>
         <div className="v2-xcard__meta">{meta}</div>

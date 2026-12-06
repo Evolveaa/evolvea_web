@@ -64,7 +64,7 @@ export function ConversationMap({ states, titles, legend = true, className }: Co
       </div>
       {legend && (
         <div className="v2-legend" aria-hidden="true">
-          <span><i className="v2-node v2-node--done" />{tv("map.done")}</span>
+          <span><i className="v2-node v2-node--done"><V2Icon name="check" /></i>{tv("map.done")}</span>
           <span><i className="v2-node v2-node--half" />{tv("map.half")}</span>
           <span><i className="v2-node v2-node--todo" />{tv("map.todo")}</span>
         </div>

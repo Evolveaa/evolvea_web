@@ -272,7 +272,7 @@
           "tier": "needs",
           "quote": "Go left and find stuff.",
           "why": "Uses a directional word but doesn't specify landmarks or create a coherent route.",
-          "next": "Left and right are great words for directions! But look at the map again: do you go left or right around the crocodile pond? Let's point to the landmarks together."
+          "next": "Left is good! But which landmarks do you pass on the left side? Let's point to them together."
         },
         {
           "tier": "needs",

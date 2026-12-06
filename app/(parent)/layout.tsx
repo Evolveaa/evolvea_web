@@ -7,20 +7,21 @@ import { childAge } from "@/lib/conversation/age";
 import { getActiveChild } from "@/lib/data/parent";
 import { getUnreadCountForChild } from "@/lib/data/unread";
 import { requireRole } from "@/lib/data/user";
+import { therapistVisible } from "@/lib/therapist";
 import { kidOptions } from "@/lib/parent/data";
 
 export const viewport = dsViewportV2;
 
 /**
  * Parent area (Design v2 SPEC §3): DS root + the 3-tab shell Cvičenia · Pokrok · Profil. Without a linked child the
- * navigation is hidden and every page shows the invite-code screen. The therapist is optional: the unread dot on
- * Profil exists only when the ACTIVE child has a linked therapist (messages live under Profil).
+ * navigation is hidden and every page shows the onboarding. The parent area is B2C (lib/therapist.ts): the unread dot on
+ * Profil exists only when the therapist features are on AND the ACTIVE child has a linked therapist.
  */
 export default async function ParentLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const profile = await requireRole("parent");
   const { child, children: kids } = await getActiveChild();
   const [unread, options, tc] = await Promise.all([
-    child?.therapist_id ? getUnreadCountForChild(child.id, profile.id) : Promise.resolve(0),
+    therapistVisible(child) && child ? getUnreadCountForChild(child.id, profile.id) : Promise.resolve(0),
     kids.length > 1 ? kidOptions(kids) : Promise.resolve(undefined),
     getTranslations("evParent.child"),
   ]);

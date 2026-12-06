@@ -4,7 +4,10 @@
     "point1": "Cvičenia na mieru od vášho logopéda.",
     "point2": "Večerné rozhovory, ktoré rozvíjajú reč a myslenie.",
     "point3": "Súkromne a bezpečne. Údaje sú uložené v EÚ.",
-    "disclaimer": "Evolvea nenahrádza odbornú starostlivosť."
+    "disclaimer": "Evolvea nenahrádza odbornú starostlivosť.",
+    "headlineSolo": "Rozhovory, ktoré rozvíjajú reč a myslenie",
+    "point1Solo": "Pár minút večer, bez prípravy.",
+    "point2Solo": "Ku každej odpovedi dieťaťa dostanete vetu, ktorou nadviažete."
   },
   "brandLabel": "Evolvea, úvodná stránka",
   "language": {
@@ -35,7 +38,7 @@
   },
   "register": {
     "title": "Registrácia",
-    "lead": "Vyberte, kto ste. Logopéda môžete s dieťaťom prepojiť aj neskôr, kódom.",
+    "lead": "Vyberte, kto ste.",
     "roleLabel": "Kto ste?",
     "roleParent": "Rodič",
     "roleParentHint": "Budem cvičiť s dieťaťom doma.",

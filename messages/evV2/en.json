@@ -29,7 +29,7 @@
     "caption": "The level describes the answer, not the child. None is worse."
   },
   "map": {
-    "done": "Tried",
+    "done": "Done",
     "half": "In progress",
     "todo": "Not yet",
     "nodeLabel": "{title}, {state}",
@@ -127,10 +127,7 @@
       "exercises": "Together you have finished {n, plural, one {# exercise} other {# exercises}}.",
       "mixed": "Together you've done {words} and {n, plural, one {# exercise} other {# exercises}}."
     },
-    "lede": "Each light is one conversation.",
     "mapTitle": "Map of conversations",
-    "weekTitle": "This week",
-    "weekDay": "{day}: {n, plural, =0 {no conversation} one {# conversation} other {# conversations}}",
     "recentTitle": "Recent",
     "all": "All",
     "older": "Older records",
@@ -167,11 +164,8 @@
     },
     "empty": {
       "title": "Your first conversation is waiting.",
-      "lede": "After each conversation, one light comes on here.",
-      "note": "No scores, no grades.",
       "kicker": "To begin with",
-      "action": "Start the first conversation",
-      "ghost": "Over time, the map of conversations will appear here."
+      "action": "Start the first conversation"
     },
     "words": {
       "1": "one conversation",
@@ -208,9 +202,7 @@
     "minutesUnit": "minutes",
     "questionsUnit": "{n, plural, one {question} other {questions}}",
     "start": "Start the conversation",
-    "pause": "You can pause at any time and carry on later.",
     "lastDone": "Last done {date}",
-    "skills": "Builds",
     "before": "Before you start",
     "steps": {
       "sit": "Sit side by side",
@@ -220,28 +212,6 @@
       "after": "Right after another conversation"
     },
     "materials": "What you need",
-    "why": "Why it works",
-    "allSources": "All {n} sources",
-    "author": {
-      "whitehurst": "Whitehurst",
-      "stein": "Stein & Glenn",
-      "wood": "Wood et al.",
-      "vygotsky": "Vygotsky",
-      "flavell": "Flavell",
-      "eef": "EEF",
-      "elkonin": "Elkonin",
-      "mikulajova": "Mikulajová et al."
-    },
-    "note": {
-      "whitehurst": "dialogic reading",
-      "stein": "story structure",
-      "wood": "scaffolding",
-      "vygotsky": "proximal zone",
-      "flavell": "metacognition",
-      "eef": "self-regulation",
-      "elkonin": "tokens and boxes",
-      "mikulajova": "Slovak adaptation"
-    },
     "dialog": {
       "title": "You have another exercise in progress",
       "body": "You have not finished “{title}”. If you start “{next}”, the unfinished one is discarded.",
@@ -255,7 +225,8 @@
     "restartConfirm": "Start over",
     "continue": "Continue",
     "restart": "Start over",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "repeat": "Do it again"
   },
   "plan": {
     "title": "The full plan",
@@ -268,9 +239,6 @@
     "kicker": "How it works",
     "title": "A conversation, not a test.",
     "lede": "Short conversations built on research into how children learn to talk and think.",
-    "statSources": "{n, plural, one {scientific source} other {scientific sources}}",
-    "statMethods": "{n, plural, one {proven method} other {proven methods}}",
-    "statEu": "data in the EU",
     "stepsLabel": "With every question",
     "stepsTitle": "Four steps",
     "step1": "Read the story aloud, show the picture.",
@@ -309,13 +277,13 @@
       "13": "Adams et al."
     },
     "privacyMore": "What we store",
-    "privacySolo": "We store only your child's first name, year of birth and avatar. The data is kept on servers in the European Union and only you can see it. You can permanently delete all of your child's data in Profile at any time. We never record your child's voice unless you explicitly allow it in Profile.",
     "metodikaOpen": "Methods by area",
-    "statEuValue": "EU",
     "principle1": "There is no single right answer.",
     "principle2": "“Needs support” is not a failure.",
     "principle3": "Little and often works best.",
     "principlesMore": "More about these principles",
-    "whyAll": "Why these methods work"
+    "whyAll": "Why these methods work",
+    "sourcesAll": "Sources and methods",
+    "privacyLine": "Your data is stored in the EU and only you can see it. You can delete it any time in Profile."
   }
 }

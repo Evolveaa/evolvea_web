@@ -29,7 +29,7 @@
     "caption": "Die Stufe beschreibt die Antwort, nicht das Kind. Keine ist schlechter."
   },
   "map": {
-    "done": "Ausprobiert",
+    "done": "Erledigt",
     "half": "Begonnen",
     "todo": "Noch nicht",
     "nodeLabel": "{title}, {state}",
@@ -127,10 +127,7 @@
       "exercises": "Zusammen haben Sie {n, plural, one {# Übung} other {# Übungen}} abgeschlossen.",
       "mixed": "Zusammen haben Sie {words} und {n, plural, one {# Übung} other {# Übungen}} geschafft."
     },
-    "lede": "Jedes Licht ist ein Gespräch.",
     "mapTitle": "Karte der Gespräche",
-    "weekTitle": "Diese Woche",
-    "weekDay": "{day}: {n, plural, =0 {kein Gespräch} one {# Gespräch} other {# Gespräche}}",
     "recentTitle": "Zuletzt",
     "all": "Alle",
     "older": "Ältere Einträge",
@@ -167,11 +164,8 @@
     },
     "empty": {
       "title": "Das erste Gespräch wartet auf Sie.",
-      "lede": "Nach jedem Gespräch leuchtet hier ein Licht auf.",
-      "note": "Keine Punkte, keine Noten.",
       "kicker": "Zum Anfang",
-      "action": "Erstes Gespräch starten",
-      "ghost": "Mit der Zeit erscheint hier die Karte der Gespräche."
+      "action": "Erstes Gespräch starten"
     },
     "words": {
       "1": "ein Gespräch",
@@ -208,9 +202,7 @@
     "minutesUnit": "Minuten",
     "questionsUnit": "{n, plural, one {Frage} other {Fragen}}",
     "start": "Gespräch beginnen",
-    "pause": "Sie können jederzeit unterbrechen und später weitermachen.",
     "lastDone": "Zuletzt {date}",
-    "skills": "Fördert",
     "before": "Vor dem Start",
     "steps": {
       "sit": "Setzen Sie sich nebeneinander",
@@ -220,28 +212,6 @@
       "after": "Direkt nach einem anderen Gespräch"
     },
     "materials": "Was Sie brauchen",
-    "why": "Warum es funktioniert",
-    "allSources": "Alle {n} Quellen",
-    "author": {
-      "whitehurst": "Whitehurst",
-      "stein": "Stein & Glenn",
-      "wood": "Wood u. a.",
-      "vygotsky": "Wygotski",
-      "flavell": "Flavell",
-      "eef": "EEF",
-      "elkonin": "Elkonin",
-      "mikulajova": "Mikulajová u. a."
-    },
-    "note": {
-      "whitehurst": "dialogisches Lesen",
-      "stein": "Geschichtenaufbau",
-      "wood": "schrittweise Hilfe",
-      "vygotsky": "Entwicklungszone",
-      "flavell": "Metakognition",
-      "eef": "Selbstregulation",
-      "elkonin": "Plättchen und Felder",
-      "mikulajova": "slowakische Fassung"
-    },
     "dialog": {
       "title": "Sie haben eine andere Übung begonnen",
       "body": "Sie haben „{title}“ nicht beendet. Wenn Sie „{next}“ beginnen, wird die angefangene Übung verworfen.",
@@ -255,7 +225,8 @@
     "restartConfirm": "Neu beginnen",
     "continue": "Weiter",
     "restart": "Neu beginnen",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "repeat": "Noch einmal machen"
   },
   "plan": {
     "title": "Der ganze Plan",
@@ -268,9 +239,6 @@
     "kicker": "So funktioniert es",
     "title": "Ein Gespräch, kein Test.",
     "lede": "Kurze Gespräche, aufgebaut auf Forschung dazu, wie Kinder sprechen und denken lernen.",
-    "statSources": "{n, plural, one {wissenschaftliche Quelle} other {wissenschaftliche Quellen}}",
-    "statMethods": "{n, plural, one {bewährte Methode} other {bewährte Methoden}}",
-    "statEu": "Daten in der EU",
     "stepsLabel": "Bei jeder Frage",
     "stepsTitle": "Vier Schritte",
     "step1": "Geschichte vorlesen, Bild zeigen.",
@@ -309,13 +277,13 @@
       "13": "Adams u. a."
     },
     "privacyMore": "Was wir speichern",
-    "privacySolo": "Von Ihrem Kind speichern wir nur den Vornamen, das Geburtsjahr und den Avatar. Die Daten liegen auf Servern in der Europäischen Union und sind nur für Sie sichtbar. Alle Daten Ihres Kindes können Sie jederzeit im Profil endgültig löschen. Die Stimme Ihres Kindes nehmen wir nur auf, wenn Sie dem im Profil ausdrücklich zustimmen.",
     "metodikaOpen": "Methoden nach Bereich",
-    "statEuValue": "EU",
     "principle1": "Es gibt nicht die eine richtige Antwort.",
     "principle2": "„Braucht Unterstützung“ ist kein Misserfolg.",
     "principle3": "Lieber kürzer und öfter.",
     "principlesMore": "Mehr zu diesen Grundsätzen",
-    "whyAll": "Warum diese Methoden wirken"
+    "whyAll": "Warum diese Methoden wirken",
+    "sourcesAll": "Quellen und Methoden",
+    "privacyLine": "Die Daten liegen in der EU und nur Sie sehen sie. Sie können sie jederzeit im Profil löschen."
   }
 }

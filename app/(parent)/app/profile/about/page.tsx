@@ -11,7 +11,6 @@ import {
   Card,
   DisplayTitle,
   MethodPictogram,
-  Numeral,
   PrivacyTiles,
   SectionHead,
   SectionLabel,
@@ -26,6 +25,7 @@ import { QTYPES, TIERS } from "@/lib/conversation/types";
 import { getActiveChild } from "@/lib/data/parent";
 import { DOMAIN_METHOD, METHODOLOGY_SOURCES } from "@/lib/exercises/methodology";
 import { DOMAINS } from "@/lib/exercises/types";
+import { THERAPIST_ENABLED } from "@/lib/therapist";
 import type { V2IconName } from "@/lib/v2/art";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -52,11 +52,9 @@ const QTYPE_ICON: Record<(typeof QTYPES)[number], V2IconName> = {
 const refYear = (ref: string) => /\((\d{4})\)/.exec(ref)?.[1] ?? "";
 
 /**
- * "Ako to funguje" (Design v2 SPEC §4, mockup f=method): the story of how a conversation goes. Hero, four
- * pictogram steps, three equal answer levels, the five question types, the research as cards with author chips,
- * principles and privacy. The old Metodika (#metodika, plan exercises from a speech therapist) is a collapsed card
- * that only exists when the child is connected to a therapist; the privacy text (#sukromie) is collapsed too.
- * The back link returns to Cvičenia when the page was opened from there (`?from=home`), else to Profil.
+ * "Ako to funguje": what a parent needs. Hero, four pictogram steps, the three answer levels (the same names as in the
+ * player) and one privacy line. Question types, research and principles sit behind one "Zdroje a metódy" fold. The old
+ * Metodika (#metodika, plan exercises from a speech therapist) only exists with the therapist flag and a linked child.
  */
 export default async function MethodPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const locale = await getLocale();
@@ -70,9 +68,7 @@ export default async function MethodPage({ searchParams }: { searchParams: Promi
   ]);
   const sp = await searchParams;
   const preview = isDev && typeof sp.preview === "string" ? sp.preview : undefined;
-  // opened from the Cvičenia teaser (`?from=home`): back goes there; otherwise back to Profil
-  const fromHome = sp.from === "home";
-  const hasTherapist = preview === "therapist" ? true : preview === "none" ? false : Boolean(child?.therapist_id);
+  const hasTherapist = THERAPIST_ENABLED && (preview === "therapist" ? true : preview === "none" ? false : Boolean(child?.therapist_id));
 
   const total = about.references.length;
   const sourcesLabel = tv("nav.methodSources", { n: total });
@@ -83,9 +79,9 @@ export default async function MethodPage({ searchParams }: { searchParams: Promi
 
   return (
     <article className="v2-m">
-      <Link href={fromHome ? "/app" : "/app/profile"} className="v2-link v2-m-back">
+      <Link href="/app/profile" className="v2-link v2-m-back">
         <V2Icon name="arrowL" size="s" />
-        {fromHome ? tp("back.exercises") : tp("back.profile")}
+        {tp("back.profile")}
       </Link>
 
       <header className="v2-m-hero">
@@ -96,26 +92,6 @@ export default async function MethodPage({ searchParams }: { searchParams: Promi
         </DisplayTitle>
         <div className="v2-m-lede">
           <p className="v2-body">{tv("method.lede")}</p>
-          <dl className="v2-m-stats">
-            <div>
-              <dt className="v2-cap">{tv("method.statSources", { n: total })}</dt>
-              <dd>
-                <Numeral>{total}</Numeral>
-              </dd>
-            </div>
-            <div>
-              <dt className="v2-cap">{tv("method.statMethods", { n: about.pillars.length })}</dt>
-              <dd>
-                <Numeral>{about.pillars.length}</Numeral>
-              </dd>
-            </div>
-            <div>
-              <dt className="v2-cap">{tv("method.statEu")}</dt>
-              <dd>
-                <Numeral>{tv("method.statEuValue")}</Numeral>
-              </dd>
-            </div>
-          </dl>
         </div>
       </header>
 
@@ -154,12 +130,14 @@ export default async function MethodPage({ searchParams }: { searchParams: Promi
         </p>
       </section>
 
+      <section className="v2-sec" id="vyskum">
+        <MethodCollapse anchor="vyskum" summary={tv("method.sourcesAll")}>
       <section className="v2-sec" aria-labelledby="m-qtypes">
         <SectionHead label={tv("method.qtypesLabel")} title={<span id="m-qtypes">{t("about.qtypes")}</span>} />
         <MethodQTypes items={qtypes} label={t("about.qtypes")} />
       </section>
 
-      <section className="v2-sec" id="vyskum" aria-labelledby="m-research">
+      <section className="v2-sec" aria-labelledby="m-research">
         <SectionHead
           label={tv("method.researchLabel")}
           title={<span id="m-research">{tv("method.researchTitle")}</span>}
@@ -216,6 +194,9 @@ export default async function MethodPage({ searchParams }: { searchParams: Promi
         </MethodCollapse>
       </section>
 
+        </MethodCollapse>
+      </section>
+
       {hasTherapist && (
         <section className="v2-sec v2-m-anchor" id="metodika" aria-labelledby="m-metodika">
           <SectionHead title={<span id="m-metodika">{tp("about.metodika")}</span>} />
@@ -244,10 +225,16 @@ export default async function MethodPage({ searchParams }: { searchParams: Promi
 
       <section className="v2-sec v2-m-anchor" id="sukromie" aria-labelledby="m-privacy">
         <SectionHead title={<span id="m-privacy">{tp("about.privacy")}</span>} />
-        <PrivacyTiles />
-        <MethodCollapse anchor="sukromie" summary={tv("method.privacyMore")}>
-          <p className="v2-body">{hasTherapist ? about.privacy : tv("method.privacySolo")}</p>
-        </MethodCollapse>
+        {hasTherapist ? (
+          <>
+            <PrivacyTiles />
+            <MethodCollapse anchor="sukromie" summary={tv("method.privacyMore")}>
+              <p className="v2-body">{about.privacy}</p>
+            </MethodCollapse>
+          </>
+        ) : (
+          <p className="v2-body">{tv("method.privacyLine")}</p>
+        )}
       </section>
 
       <p className="v2-cap v2-note v2-m-disclaimer">

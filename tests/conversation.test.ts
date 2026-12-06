@@ -11,6 +11,7 @@ import {
   hasConversationDetail,
   isConversationContent,
   parseConversationDetail,
+  pickableAnswers,
 } from "../lib/conversation/session";
 import { contentLangFor, aboutLocaleFor } from "../lib/conversation/lang";
 import {
@@ -261,6 +262,15 @@ test("draft store: start, answer, example picks, discard, persistence", async ()
     assert.deepEqual(d?.answers, ["strong", null, null, null, null, null]);
     assert.deepEqual(d?.examples, { 0: 1 });
     assert.ok(hasDraftProgress(d));
+    a.pick(0, "needs", 1); // one write: tier + index within the tier
+    d = getConversationDraft("child-1");
+    assert.deepEqual(d?.answers.slice(0, 2), ["needs", null]);
+    assert.deepEqual(d?.examples, { 0: 1 });
+    a.pick(0, null); // clearing drops the tier and the pick
+    d = getConversationDraft("child-1");
+    assert.deepEqual(d?.answers.slice(0, 2), [null, null]);
+    assert.deepEqual(d?.examples, {});
+    a.answer(0, "strong");
     a.answer(0, "partial"); // a new tier clears the example pick
     d = getConversationDraft("child-1");
     assert.deepEqual(d?.examples, {});
@@ -284,6 +294,22 @@ test("draft store: start, answer, example picks, discard, persistence", async ()
   } finally {
     delete g.window;
   }
+});
+
+test("pickableAnswers: six rows in content order, stored as (tier, index within tier)", () => {
+  for (const lang of ["sk", "en"] as const)
+    for (const n of ALL)
+      for (const q of bundle(lang, n).questions) {
+        const rows = pickableAnswers(q);
+        assert.equal(rows.length, 6, `${lang} cv-${n}`);
+        assert.deepEqual(rows.map((r) => r.answer), q.answers, "content order");
+        for (const tier of ["strong", "partial", "needs"] as Tier[]) {
+          const mine = rows.filter((r) => r.tier === tier);
+          assert.deepEqual(mine.map((r) => r.example), [0, 1], `${lang} cv-${n} ${tier}`);
+          // the pair maps back to the very same model answer the saved session records
+          mine.forEach((r) => assert.equal(examplesOf(q, tier)[r.example], r.answer));
+        }
+      }
 });
 
 /* ---------------------------------------------------------------- age */

@@ -29,7 +29,7 @@
     "caption": "Úroveň opisuje odpoveď, nie dieťa. Žiadna nie je horšia."
   },
   "map": {
-    "done": "Vyskúšané",
+    "done": "Hotové",
     "half": "Rozpracované",
     "todo": "Ešte nie",
     "nodeLabel": "{title}, {state}",
@@ -127,10 +127,7 @@
       "exercises": "Spolu ste dokončili {n, plural, one {# cvičenie} few {# cvičenia} other {# cvičení}}.",
       "mixed": "Spolu ste prešli {words} a {n, plural, one {# cvičenie} few {# cvičenia} other {# cvičení}}."
     },
-    "lede": "Každé svetielko je jeden rozhovor.",
     "mapTitle": "Mapa rozhovorov",
-    "weekTitle": "Tento týždeň",
-    "weekDay": "{day}: {n, plural, =0 {bez rozhovoru} one {# rozhovor} few {# rozhovory} other {# rozhovorov}}",
     "recentTitle": "Naposledy",
     "all": "Všetky",
     "older": "Staršie záznamy",
@@ -167,11 +164,8 @@
     },
     "empty": {
       "title": "Prvý rozhovor vás čaká.",
-      "lede": "Po každom rozhovore sa tu rozsvieti jedno svetielko.",
-      "note": "Bez skóre a bez známok.",
       "kicker": "Na začiatok",
-      "action": "Začať prvý rozhovor",
-      "ghost": "Tu sa časom ukáže mapa rozhovorov."
+      "action": "Začať prvý rozhovor"
     },
     "words": {
       "1": "jeden rozhovor",
@@ -208,9 +202,7 @@
     "minutesUnit": "minút",
     "questionsUnit": "{n, plural, one {otázka} few {otázky} other {otázok}}",
     "start": "Začať rozhovor",
-    "pause": "Môžete kedykoľvek prerušiť a pokračovať neskôr.",
     "lastDone": "Naposledy {date}",
-    "skills": "Rozvíja",
     "before": "Pred začiatkom",
     "steps": {
       "sit": "Sadnite si vedľa seba",
@@ -220,28 +212,6 @@
       "after": "Hneď po inom rozhovore"
     },
     "materials": "Pomôcky",
-    "why": "Prečo to funguje",
-    "allSources": "Všetkých {n} zdrojov",
-    "author": {
-      "whitehurst": "Whitehurst",
-      "stein": "Stein a Glenn",
-      "wood": "Wood a kol.",
-      "vygotsky": "Vygotskij",
-      "flavell": "Flavell",
-      "eef": "EEF",
-      "elkonin": "Eľkonin",
-      "mikulajova": "Mikulajová a kol."
-    },
-    "note": {
-      "whitehurst": "dialogické čítanie",
-      "stein": "stavba príbehu",
-      "wood": "postupná opora",
-      "vygotsky": "zóna vývinu",
-      "flavell": "metakognícia",
-      "eef": "samoregulácia",
-      "elkonin": "žetóny a políčka",
-      "mikulajova": "slovenská úprava"
-    },
     "dialog": {
       "title": "Máte rozpracované iné cvičenie",
       "body": "Cvičenie „{title}“ ste nedokončili. Ak začnete „{next}“, rozpracované sa zahodí.",
@@ -255,7 +225,8 @@
     "restartConfirm": "Začať odznova",
     "continue": "Pokračovať",
     "restart": "Začať odznova",
-    "cancel": "Zrušiť"
+    "cancel": "Zrušiť",
+    "repeat": "Zopakovať rozhovor"
   },
   "plan": {
     "title": "Celý plán",
@@ -268,9 +239,6 @@
     "kicker": "Ako to funguje",
     "title": "Rozhovor, nie test.",
     "lede": "Krátke rozhovory postavené na výskume o tom, ako sa deti učia rozprávať a premýšľať.",
-    "statSources": "{n, plural, one {vedecký zdroj} few {vedecké zdroje} other {vedeckých zdrojov}}",
-    "statMethods": "{n, plural, one {overená metóda} few {overené metódy} other {overených metód}}",
-    "statEu": "údaje v EÚ",
     "stepsLabel": "Pri každej otázke",
     "stepsTitle": "Štyri kroky",
     "step1": "Príbeh nahlas, obrázok ukážte.",
@@ -309,13 +277,13 @@
       "13": "Adams a kol."
     },
     "privacyMore": "Čo ukladáme",
-    "privacySolo": "O dieťati ukladáme len krstné meno, rok narodenia a avatar. Údaje sú uložené na serveroch v Európskej únii a vidíte ich len vy. Všetky údaje dieťaťa môžete kedykoľvek natrvalo vymazať v Profile. Hlas dieťaťa nenahrávame, kým na to v Profile výslovne nedáte súhlas.",
     "metodikaOpen": "Metodika podľa oblastí",
-    "statEuValue": "EÚ",
     "principle1": "Jediná správna odpoveď neexistuje.",
     "principle2": "„Potrebuje oporu“ nie je neúspech.",
     "principle3": "Radšej kratšie a častejšie.",
     "principlesMore": "Viac o týchto zásadách",
-    "whyAll": "Prečo tieto metódy fungujú"
+    "whyAll": "Prečo tieto metódy fungujú",
+    "sourcesAll": "Zdroje a metódy",
+    "privacyLine": "Údaje sú v EÚ a vidíte ich len vy. Vymazať ich môžete kedykoľvek v Profile."
   }
 }

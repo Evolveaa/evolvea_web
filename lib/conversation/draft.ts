@@ -228,6 +228,8 @@ export interface DraftActions {
   resume(): void;
   /** Record (or clear with null) the tier of question `i`. Clears that question's example pick. */
   answer(i: number, tier: Tier | null): void;
+  /** Pick a model answer in one write: tier + its index within the tier (null tier clears both). */
+  pick(i: number, tier: Tier | null, example?: ExampleIndex): void;
   /** The parent actively picked example 0/1 of the chosen tier (null clears the pick). */
   setExample(i: number, example: ExampleIndex | null): void;
   /** Drop the draft (after saving, "Zahodiť rozpracované", `?restart=1`). */
@@ -278,6 +280,17 @@ export function draftActions(scope: string): DraftActions {
         answers[i] = tier;
         const examples = { ...d.examples };
         delete examples[i];
+        return { ...d, answers, examples };
+      });
+    },
+    pick(i, tier, example = 0) {
+      update((d) => {
+        if (!Number.isInteger(i) || i < 0 || i >= d.answers.length) return d;
+        const answers = d.answers.slice();
+        answers[i] = tier;
+        const examples = { ...d.examples };
+        if (tier && (example === 0 || example === 1)) examples[i] = example;
+        else delete examples[i];
         return { ...d, answers, examples };
       });
     },

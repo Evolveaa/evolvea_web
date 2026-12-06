@@ -1,5 +1,4 @@
 {
-  "answerChosen": "Ausgewählt",
   "otherBody": "Sie haben eine andere Übung nicht beendet. Wenn Sie „{next}“ beginnen, geht der bisherige Stand verloren.",
   "contentLangNote": "Die Übungsinhalte sind auf Slowakisch.",
   "saving": "Wird gespeichert…",
@@ -30,8 +29,6 @@
     "partial": "Ausbauen",
     "needs": "Kleiner Hinweis"
   },
-  "sayPlaceholder": "Tippen Sie, was der Antwort am nächsten kam.",
-  "examplesRow": "Beispielantworten und warum",
   "expandPicture": "Bild im Vollbild anzeigen",
   "pictureCaption": "Bild {n} von {total} · dem Kind zeigen",
   "pictureCaptionOne": "Dem Kind zeigen",
@@ -40,5 +37,6 @@
   "nextQuestion": "Nächste Frage",
   "finish": "Abschließen",
   "textSizeOpen": "Textgröße",
-  "wrapTitleNone": "Danke für die gemeinsame Zeit."
+  "wrapTitleNone": "Danke für die gemeinsame Zeit.",
+  "pick": "Welche Antwort kam am nächsten?"
 }

@@ -198,7 +198,7 @@
     },
     {
       "type": "distancing",
-      "text": "Poznáš to, keď je človek sám alebo bokom, tak ako Petra? Hoci aj len na chvíľu?",
+      "text": "Bolo ti už niekedy tak ako Petre, osamote alebo bokom? Hoci aj len na chvíľu?",
       "purpose": "Prepojenie príbehu s vlastným zážitkom dieťaťa a pomoc pri jeho pomenovaní",
       "answers": [
         {
@@ -211,7 +211,7 @@
           "tier": "strong",
           "quote": "Áno, raz v novej triede, keď sa ostatní hrali spolu a ja som netušil, čo hrajú.",
           "why": "Dieťa si spomína na konkrétnu chvíľu vylúčenia s relevantnými podrobnosťami.",
-          "next": "Takže ťa do hry ešte nikto nezobral. Všimol si ťa niekto tak, ako si Maja všimla Petru?"
+          "next": "Takže si bol pri tom, ale ešte nie s nimi. Všimol si ťa niekto tak, ako si Maja všimla Petru?"
         },
         {
           "tier": "partial",

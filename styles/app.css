@@ -150,9 +150,11 @@
   color: #fff;
   box-shadow: 0 10px 24px -12px rgba(22, 31, 51, 0.7);
 }
-:where(.ev) .btn-primary:hover {
-  transform: translateY(-1px);
-  background: #0f1726;
+@media (hover: hover) and (pointer: fine) {
+  :where(.ev) .btn-primary:hover {
+    transform: translateY(-1px);
+    background: #0f1726;
+  }
 }
 :where(.ev) .btn-primary:disabled {
   opacity: 0.55;
@@ -164,8 +166,10 @@
   color: var(--ink);
   background: transparent;
 }
-:where(.ev) .btn-outline:hover {
-  border-color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  :where(.ev) .btn-outline:hover {
+    border-color: var(--ink);
+  }
 }
 :where(.ev) .btn-sm {
   padding: 0.55rem 1rem;
@@ -181,9 +185,11 @@
   box-shadow: var(--shadow-xs);
   transition: box-shadow 0.18s var(--ease), transform 0.18s var(--ease);
 }
-.stat:hover {
-  box-shadow: var(--shadow-card);
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .stat:hover {
+    box-shadow: var(--shadow-card);
+    transform: translateY(-1px);
+  }
 }
 .stat b {
   display: block;
@@ -252,10 +258,12 @@
   font-size: 2.6rem;
   line-height: 1;
 }
-.opt-card:hover {
-  border-color: var(--accent-ink);
-  transform: translateY(-3px);
-  box-shadow: 0 6px 0 var(--ink-line), 0 14px 26px -16px rgba(22, 31, 51, 0.35);
+@media (hover: hover) and (pointer: fine) {
+  .opt-card:hover {
+    border-color: var(--accent-ink);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 0 var(--ink-line), 0 14px 26px -16px rgba(22, 31, 51, 0.35);
+  }
 }
 .opt-card:active {
   transform: scale(0.97);
@@ -416,7 +424,9 @@
   transition: transform 0.15s var(--ease), filter 0.15s;
   box-shadow: 0 6px 14px -8px rgba(22, 31, 51, 0.5);
 }
-.sbx-chip:hover { transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) {
+  .sbx-chip:hover { transform: translateY(-2px); }
+}
 .sbx-chip[data-kind="vowel"]      { background: #e26d6d; }
 .sbx-chip[data-kind="long_vowel"] { background: #e26d6d; box-shadow: inset 0 -5px 0 #b3403a, 0 6px 14px -8px rgba(22,31,51,.5); }
 .sbx-chip[data-kind="diphthong"]  { background: linear-gradient(135deg, #e26d6d 50%, #f0a3a3 50%); }
@@ -456,9 +466,11 @@ button.mem-tile {
     transform 0.15s ease,
     border-color 0.15s ease;
 }
-button.mem-tile:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent-ink);
+@media (hover: hover) and (pointer: fine) {
+  button.mem-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-ink);
+  }
 }
 button.mem-tile:active {
   transform: translateY(0);
@@ -506,9 +518,11 @@ button.mem-tile:active {
   background: rgba(255, 255, 255, 0.55);
   border: 2px solid rgba(35, 100, 159, 0.2);
 }
-.px-card[data-state="down"]:hover {
-  border-color: var(--accent-ink);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .px-card[data-state="down"]:hover {
+    border-color: var(--accent-ink);
+    transform: translateY(-2px);
+  }
 }
 .px-card[data-state="up"],
 .px-card[data-state="done"] {
@@ -547,8 +561,10 @@ button.mem-tile:active {
   font-variant-numeric: tabular-nums;
   transition: background 0.18s, border-color 0.18s, opacity 0.3s;
 }
-.nt-cell:hover {
-  border-color: var(--accent-ink);
+@media (hover: hover) and (pointer: fine) {
+  .nt-cell:hover {
+    border-color: var(--accent-ink);
+  }
 }
 .nt-cell[data-state="done"] {
   background: var(--success-soft);
@@ -611,9 +627,11 @@ button.mem-tile:active {
   transition: transform 0.15s var(--ease), border-color 0.15s;
   min-height: 96px;
 }
-.story-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent-ink);
+@media (hover: hover) and (pointer: fine) {
+  .story-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-ink);
+  }
 }
 .story-card[data-state="wrong"] {
   animation: shake 0.4s var(--ease);
@@ -798,10 +816,15 @@ button.mem-tile:active {
   font-style: normal;
   font-size: 1.4rem;
 }
-.sp-score-btn:hover { border-color: var(--accent-ink); }
-.sp-score-btn[data-tone="good"]:hover  { border-color: var(--success-ink); background: var(--success-soft); }
-.sp-score-btn[data-tone="mid"]:hover   { border-color: var(--warn-ink); background: var(--warn-soft); }
-.sp-score-btn[data-tone="tricky"]:hover{ border-color: var(--danger-ink); background: var(--danger-soft); }
+/* hover only with a real pointer: on touch it stayed on the same button of the NEXT item */
+@media (hover: hover) and (pointer: fine) {
+  .sp-score-btn:hover { border-color: var(--accent-ink); }
+  .sp-score-btn[data-tone="good"]:hover  { border-color: var(--success-ink); background: var(--success-soft); }
+  .sp-score-btn[data-tone="mid"]:hover   { border-color: var(--warn-ink); background: var(--warn-soft); }
+  .sp-score-btn[data-tone="tricky"]:hover{ border-color: var(--danger-ink); background: var(--danger-soft); }
+}
+/* the tapped score, for the moment the praise shows */
+.sp-score-btn[data-picked="true"] { border-color: var(--accent-ink); box-shadow: inset 0 0 0 1px var(--accent-ink); }
 
 /* guided steps */
 .gd-step {
@@ -929,9 +952,11 @@ button.mem-tile:active {
   transition: transform 0.14s var(--ease), box-shadow 0.16s;
   animation: micInvite 2.6s ease-in-out infinite;
 }
-.sp-rec-btn:hover {
-  transform: translateY(-1px);
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .sp-rec-btn:hover {
+    transform: translateY(-1px);
+    animation-play-state: paused;
+  }
 }
 .sp-rec-btn.is-live {
   animation: none;
@@ -1048,10 +1073,12 @@ button.mem-tile:active {
 .hint-btn {
   transition: background 0.16s, transform 0.16s;
 }
-.hint-btn:hover {
-  background: var(--warn-soft);
-  filter: brightness(0.97);
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .hint-btn:hover {
+    background: var(--warn-soft);
+    filter: brightness(0.97);
+    transform: translateY(-1px);
+  }
 }
 
 /* Two-step destructive buttons (ConfirmSubmit) */
@@ -1135,12 +1162,18 @@ button.mem-tile:active {
   background:linear-gradient(180deg,#bfe0f6,#93c5ec);color:#0c1730;
   box-shadow:0 12px 26px -14px rgba(140,192,234,.55),inset 0 1px 0 rgba(255,255,255,.4);
 }
-[data-theme="dark"] .btn-primary:hover{background:linear-gradient(180deg,#cbe6f8,#9fcbef);transform:translateY(-1px)}
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="dark"] .btn-primary:hover{background:linear-gradient(180deg,#cbe6f8,#9fcbef);transform:translateY(-1px)}
+}
 [data-theme="dark"] .btn-outline{border-color:var(--ink-line);color:var(--ink)}
-[data-theme="dark"] .btn-outline:hover{border-color:var(--ink-soft)}
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="dark"] .btn-outline:hover{border-color:var(--ink-soft)}
+}
 
 /* ---- tracks / faint overlays (ink-on-light → light-on-dark) ---- */
-[data-theme="dark"] .stat:hover{box-shadow:var(--shadow-card)}
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="dark"] .stat:hover{box-shadow:var(--shadow-card)}
+}
 
 /* ---- dark-mode sweep (adversarial audit): player, plan, path, messages ---- */
 [data-theme="dark"] .gd-choice{background:rgba(255,255,255,.06)}
@@ -1373,9 +1406,11 @@ button.mem-tile:active {
   box-shadow: var(--shadow-xs);
   transition: transform 0.15s var(--ease), border-color 0.15s, opacity 0.3s var(--ease);
 }
-.snt-tile:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent-ink);
+@media (hover: hover) and (pointer: fine) {
+  .snt-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-ink);
+  }
 }
 .snt-tile[data-state="wrong"] {
   animation: shake 0.4s var(--ease);
@@ -1449,9 +1484,11 @@ button.mem-tile:active {
   color: var(--ink);
   transition: transform 0.15s var(--ease), border-color 0.15s, background 0.15s;
 }
-.srt-bucket:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent-ink);
+@media (hover: hover) and (pointer: fine) {
+  .srt-bucket:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-ink);
+  }
 }
 .srt-bucket[data-state="hit"] {
   border-style: solid;
@@ -1613,8 +1650,10 @@ button.scd-cell:disabled {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.scd-empty:not(:disabled):hover {
-  border-color: var(--accent-ink);
+@media (hover: hover) and (pointer: fine) {
+  .scd-empty:not(:disabled):hover {
+    border-color: var(--accent-ink);
+  }
 }
 .scd-board[data-lifted] .scd-empty:not(:disabled) {
   border-style: dashed;
@@ -1626,9 +1665,11 @@ button.scd-cell:disabled {
   line-height: 1;
   animation: scd-drop 0.22s var(--ease);
 }
-.scd-filled[data-state="filled"]:not(:disabled):hover {
-  border-color: var(--accent-ink);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .scd-filled[data-state="filled"]:not(:disabled):hover {
+    border-color: var(--accent-ink);
+    transform: translateY(-2px);
+  }
 }
 .scd-filled[data-state="wrong"] {
   border-color: var(--danger-ink);
@@ -1676,9 +1717,11 @@ button.scd-cell:disabled {
   box-shadow: 0 3px 0 var(--ink-line);
   transition: transform 0.15s var(--ease), border-color 0.15s, background 0.15s, box-shadow 0.15s, opacity 0.2s;
 }
-.scd-token:not(:disabled):hover {
-  transform: translateY(-3px);
-  border-color: var(--accent-ink);
+@media (hover: hover) and (pointer: fine) {
+  .scd-token:not(:disabled):hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-ink);
+  }
 }
 .scd-token[aria-pressed="true"] {
   transform: translateY(-6px) scale(1.08);

@@ -36,6 +36,9 @@ const SAVE = process.env.E2E_SAVE === "1";
 // Set EVOLVEA_BILLING=on here only when the server under test runs with billing on;
 // otherwise the checkout and referrals pages redirect and are skipped.
 const BILLING_ON = process.env.EVOLVEA_BILLING === "on";
+// The parent app is B2C-only unless the server runs with EVOLVEA_THERAPIST=on (lib/therapist.ts):
+// then plan, messages and the therapist card come back. Set it here to match the server under test.
+const THERAPIST_ON = process.env.EVOLVEA_THERAPIST === "on";
 const CV = "cv-15";
 mkdirSync(SHOTS, { recursive: true });
 
@@ -170,8 +173,12 @@ let cvSeeded = true;
     for (const tab of ["Cvičenia", "Pokrok", "Profil"]) await seen(nav.getByRole("link", { name: new RegExp(`^${tab}`) }), `tab ${tab}`);
     expect((await nav.getByRole("link").count()) === 3, "the tab bar has exactly 3 links");
     expect((await nav.getByRole("link", { name: /^Správy/ }).count()) === 0, "no Správy tab");
-    if (await page.getByText("Od logopéda dnes").count()) await seen(page.getByText("Od logopéda dnes").first(), "dose section");
-    else console.log("  (no plan for this child: dose section omitted)");
+    if (THERAPIST_ON) {
+      if (await page.getByText("Od logopéda dnes").count()) await seen(page.getByText("Od logopéda dnes").first(), "dose section");
+      else console.log("  (no plan for this child: dose section omitted)");
+    } else {
+      expect((await page.getByText("Od logopéda").count()) === 0, "B2C home shows no therapist card");
+    }
     const areas = await page.getByRole("heading", { name: "Príbehy", exact: true }).count();
     if (!areas) {
       cvSeeded = false;
@@ -182,7 +189,16 @@ let cvSeeded = true;
     assertClean(page, "home");
   });
 
-  await step("Celý plán", async () => {
+  await step(THERAPIST_ON ? "Celý plán" : "plan redirects to /app (B2C)", async () => {
+    if (!THERAPIST_ON) {
+      await go(page, "/app/plan");
+      expect(new URL(page.url()).pathname === "/app", `/app/plan should redirect to /app, got ${page.url()}`);
+      assertClean(page, "plan redirect");
+      // the legacy plan player is gated too (old links / bookmarks)
+      await go(page, "/app/exercise/00000000-0000-0000-0000-000000000000");
+      expect(new URL(page.url()).pathname === "/app", `/app/exercise/<id> should redirect to /app, got ${page.url()}`);
+      return;
+    }
     await go(page, "/app/plan");
     await seen(page.getByRole("link", { name: /Cvičenia/ }).first(), "back link");
     const empty = await page.getByText("Logopéd zatiaľ nepripravil plán").count();
@@ -205,6 +221,13 @@ let cvSeeded = true;
     // the old route is a redirect: with a therapist it lands on the thread under Profil, without one on Profil itself
     await go(page, "/app/messages");
     const path = new URL(page.url()).pathname;
+    if (!THERAPIST_ON) {
+      expect(path === "/app", `/app/messages should redirect to /app in B2C, got ${path}`);
+      await go(page, "/app/profile/messages");
+      expect(new URL(page.url()).pathname === "/app/profile", `/app/profile/messages should redirect to /app/profile, got ${page.url()}`);
+      expect((await page.getByRole("link", { name: /Napísať správu|Prepojiť kódom/ }).count()) === 0, "no therapist rows in B2C");
+      return;
+    }
     expect(path === "/app/profile" || path === "/app/profile/messages", `/app/messages landed on ${path}`);
     if (path === "/app/profile/messages") {
       await seen(page.locator(".msgs-who h1"), "therapist name heading");
@@ -228,7 +251,11 @@ let cvSeeded = true;
     await shot(page, "14-parent-profile");
     await assertCalm(page, "profile");
     await go(page, "/app/profile/about");
-    await seen(page.locator("#metodika"), "#metodika section");
+    if (THERAPIST_ON) await seen(page.locator("#metodika"), "#metodika section");
+    else {
+      await seen(page.locator("#vyskum"), "#vyskum section");
+      expect((await page.locator("#metodika").count()) === 0, "no therapist-plan section (#metodika) in B2C");
+    }
     await shot(page, "15-parent-about");
     assertClean(page, "profile/about");
   });
@@ -274,20 +301,52 @@ let cvSeeded = true;
     const total = Number(m[1]);
     for (let q = 1; q <= total; q++) {
       expect((await stepName(page)) === `Otázka ${q} z ${total}`, `expected question ${q}, got ${await stepName(page)}`);
-      // digits act only while focus is in the tier group (WCAG 2.1.4)
-      await page.locator(".cvp-seg [role=radio]").first().focus();
-      await page.keyboard.press(String(((q - 1) % 3) + 1)); // 1 strong · 2 partial · 3 needs
+      // every new question starts with nothing selected, and the primary button is disabled
+      expect((await page.locator(".cvp-ans__row.is-on").count()) === 0, `question ${q} starts with a selection`);
+      expect((await page.locator(".cvp-say").count()) === 0, `question ${q} shows a "Povedzte" card before a pick`);
+      expect(await page.locator(".cvp-dock button").last().isDisabled(), `primary enabled on question ${q} before a pick`);
+      // tap a model answer: it stays marked, the "Povedzte" card appears
+      const rows = page.locator(".cvp-ans__row");
+      expect((await rows.count()) === 6, `question ${q} has ${await rows.count()} model answers`);
+      await rows.nth((q - 1) % 6).click();
       await page.waitForTimeout(200);
-      // the tier caption is shown only on the first question
-      if (q === 1) await seen(page.locator(".cvp-q__caption"), "tier caption on the first question");
+      expect((await page.locator(".cvp-ans__row.is-on").count()) === 1, `exactly one row is marked on question ${q}`);
+      await seen(page.locator(".cvp-say"), `"Povedzte" card on question ${q}`);
+      if (q === 1) await shot(page, "23a-cv-question-picked", false);
+      // another tap switches the pick, tapping the marked row clears it
+      await rows.nth(q % 6).click();
+      expect((await rows.nth(q % 6).getAttribute("aria-checked")) === "true", "second tap switches the pick");
+      expect((await rows.nth((q - 1) % 6).getAttribute("aria-checked")) !== "true", "the old pick is released");
+      await rows.nth(q % 6).click();
+      expect((await page.locator(".cvp-ans__row.is-on").count()) === 0, "tap on the marked row clears it");
+      // keys 1-6 act only while focus is inside the answer list (WCAG 2.1.4)
+      await rows.first().focus();
+      await page.keyboard.press(String(((q - 1) % 6) + 1));
+      await page.waitForTimeout(200);
+      expect((await rows.nth((q - 1) % 6).getAttribute("aria-checked")) === "true", `key ${((q - 1) % 6) + 1} picks row ${(q - 1) % 6 + 1}`);
       if (q === 3) {
         await shot(page, "23-cv-question-needs", false);
+        // back to the previous question: its pick is kept; going forward again starts the next one clean
+        const prev = (q - 2) % 6;
+        await page.getByRole("button", { name: "Späť", exact: true }).click();
+        await page.waitForTimeout(300);
+        expect((await stepName(page)) === `Otázka ${q - 1} z ${total}`, `back went to ${await stepName(page)}`);
+        expect((await rows.nth(prev).getAttribute("aria-checked")) === "true", "previous question keeps its pick after going back");
+        await shot(page, "23b-cv-after-back", false);
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(300);
+        expect((await stepName(page)) === `Otázka ${q} z ${total}`, `forward went to ${await stepName(page)}`);
+        expect((await rows.nth((q - 1) % 6).getAttribute("aria-checked")) === "true", "later question keeps its pick when coming forward again");
       }
       await page.keyboard.press("Enter");
       await page.waitForTimeout(250);
     }
     expect((await stepName(page)) === "Na záver spolu", `wrap-up not reached (${await stepName(page)})`);
     await shot(page, "24-cv-wrapup", false);
+    if (!THERAPIST_ON) {
+      const wrapText = await page.locator("main, body").first().innerText();
+      expect(!/logop/i.test(wrapText), "B2C wrap-up mentions a therapist");
+    }
     assertClean(page, "conversation player");
     if (!SAVE) return;
     await page.getByRole("button", { name: "Hotovo", exact: true }).click();
@@ -314,8 +373,10 @@ let cvSeeded = true;
   });
 
   await step("legacy player intro → strategy → play → quit", async () => {
+    if (!THERAPIST_ON) skip("B2C mode: no therapist plan, so no legacy exercise");
     await go(page, "/app/plan");
     const hrefs = await page.locator('a[href^="/app/exercise/"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href")))]);
+    if (!THERAPIST_ON) skip("B2C mode: no therapist plan, so no legacy exercise");
     if (!hrefs.length) skip("no plan items");
     let found = false;
     for (const href of hrefs) {

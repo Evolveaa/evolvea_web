@@ -164,7 +164,6 @@
     "voiceError": "Die Änderung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
     "settings": "Einstellungen",
     "app": "Über die App",
-    "aboutMethod": "So funktioniert es",
     "privacy": "Datenschutz und Daten",
     "account": "Konto",
     "email": "E-Mail",
@@ -246,7 +245,8 @@
       "lose": {
         "a": "Die Profile aller Kinder und ihre Gespräche",
         "b": "Nachrichten mit dem Logopäden und eventuelle Aufnahmen",
-        "c": "Ihr Anmeldekonto"
+        "c": "Ihr Anmeldekonto",
+        "bSolo": "Eventuelle Aufnahmen von Antworten"
       },
       "irreversible": "Das lässt sich nicht rückgängig machen. Wir können nichts davon wiederherstellen.",
       "typeLabel": "Zur Bestätigung tippen Sie {word}",
@@ -263,7 +263,9 @@
     "disclaimer": "Evolvea unterstützt Sprache und Denken zu Hause und ersetzt keinen Logopäden.",
     "statConversations": "{n, plural, one {# Gespräch} other {# Gespräche}}",
     "statExercises": "{n, plural, one {# Übung} other {# Übungen}}",
-    "ageLabel": "Alter des Kindes"
+    "ageLabel": "Alter des Kindes",
+    "deleteBodySolo": "Das Profil des Kindes und alle Gesprächsprotokolle werden endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
+    "help": "Hilfe"
   },
   "about": {
     "intro": "Wie die Übungen funktionieren, auf welcher Forschung sie beruhen und was gut zu wissen ist.",

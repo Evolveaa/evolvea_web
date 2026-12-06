@@ -7,7 +7,6 @@ import { ageCookieName } from "@/components/home-v2/ageCookie";
 import { HomeTherapistCard, type PlanTile } from "@/components/home-v2/TherapistCard";
 import { RecommendedCard, type CardData, type DraftTitle, type HeroArtData } from "@/components/parent/RecommendedCard";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
-import { Card, SectionLabel, V2Icon } from "@/components/v2";
 import { childAge, defaultAgeFilter, fitsAge, parseAgeFilter, recommendedNext } from "@/lib/conversation/age";
 import { loadConversation } from "@/lib/conversation/content";
 import { draftHintCookie, parseDraftHint } from "@/lib/conversation/draftHint";
@@ -17,10 +16,10 @@ import { getConversationProgress } from "@/lib/data/conversation";
 import { getUnreadCountForChild } from "@/lib/data/unread";
 import { getActiveChild, getActivePlan, getRecentSessions, planProgress, todayQueue, type PlanEntry } from "@/lib/data/parent";
 import { getSessionProfile } from "@/lib/data/user";
+import { THERAPIST_ENABLED } from "@/lib/therapist";
 import { conversationCatalog, therapistNamesFor } from "@/lib/parent/data";
 import { conversationRef, greetingFor } from "@/lib/parent/view";
 import { AREA_KEYS, PICTURE_COVERS, type AreaOrDomain } from "@/lib/v2/areas";
-import { METHOD_HREF } from "@/lib/v2/routes";
 import "@/styles/ds/screens/home-v2.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -40,10 +39,10 @@ function firstName(full: string | null | undefined): string | null {
 }
 
 /**
- * Cvičenia (Design v2 SPEC §3, §4; mockup `?f=home`): greeting → hero (resume the local draft, else the next plan
- * item when a therapist is linked, else a recommended conversation) + the "Od logopéda" card ONLY with a linked
- * therapist → "Rozhovory": age chip, area chips, the conversations as covers by area. Billing is paused: no trial,
- * price or checkout is ever shown here.
+ * Cvičenia (B2C): greeting → ONE hero (resume the local draft, else the next conversation the child has not done) →
+ * "Rozhovory": age chip, area chips, the conversations as covers by area; a done one carries a check badge and its
+ * date. The therapist's plan card and plan hero exist only with EVOLVEA_THERAPIST=on (lib/therapist.ts) and a linked
+ * therapist. Billing is paused: no trial, price or checkout is ever shown here.
  */
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ age?: string | string[]; preview?: string }> }) {
   const { child } = await getActiveChild();
@@ -52,13 +51,12 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   /* non-production preview of states that need write flows (the same names on every parent screen):
      ?preview=none (shown as a family without a therapist), ?preview=resume (an unfinished conversation) */
   const preview = process.env.NODE_ENV !== "production" ? (await searchParams).preview : undefined;
-  const linked = !!child.therapist_id && preview !== "none";
-  const [sp, jar, t, tv, tn, tp, format, catalog, progress, session] = await Promise.all([
+  const linked = THERAPIST_ENABLED && !!child.therapist_id && preview !== "none";
+  const [sp, jar, t, tv, tp, format, catalog, progress, session] = await Promise.all([
     searchParams,
     cookies(),
     getTranslations("ev"),
     getTranslations("evV2.home"),
-    getTranslations("evV2.nav"),
     getTranslations("evParent"),
     getFormatter(),
     conversationCatalog(),
@@ -67,7 +65,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   ]);
   const [plan, sessions, therapists, unread] = await Promise.all([
     linked ? getActivePlan(child.id) : Promise.resolve(null),
-    getRecentSessions(child.id, FULL_HISTORY_DAYS),
+    linked ? getRecentSessions(child.id, FULL_HISTORY_DAYS) : Promise.resolve([]),
     linked ? therapistNamesFor([child]) : Promise.resolve(new Map<string, string>()),
     session && linked ? getUnreadCountForChild(child.id, session.profile.id) : Promise.resolve(0),
   ]);
@@ -108,6 +106,9 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     time: timeOf(c),
     pictures: pictures.get(c.slug) ?? [],
     lang: langAttr,
+    doneAt: progress.has(c.slug)
+      ? format.dateTime(new Date(progress.get(c.slug)!.lastAt), { day: "numeric", month: "numeric", timeZone: "Europe/Bratislava" })
+      : undefined,
   }));
 
   /* ---------------- therapist plan (only with a linked therapist): every item is done once, DAILY_DOSE a day */
@@ -193,7 +194,6 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
   const greeting = t(`home.greeting.${greetingFor(now)}`);
   const name = firstName(session?.profile.full_name);
-  const today = format.dateTime(now, { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Bratislava" });
   const nothingYet = catalog.list.length === 0;
   const hiddenByAge = catalog.list.length - visible.length;
 
@@ -210,7 +210,6 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   return (
     <div className="v2h">
       <header className="v2h-greet">
-        <SectionLabel>{today}</SectionLabel>
         <h1 className="v2-d-l">{name ? tv("greetingName", { greeting, name }) : tv("greeting", { greeting })}</h1>
       </header>
 
@@ -229,14 +228,6 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       {!nothingYet && (
         <CatalogSection childId={child.id} items={shelfItems} areas={AREA_KEYS} filter={filter} hiddenByAge={hiddenByAge} />
       )}
-
-      {/* the method page, on every width (the desktop rail has no card of its own) */}
-      <Card href={`${METHOD_HREF}?from=home`} className="v2h-teaser">
-        <span className="v2-card-title">{tn("method")}</span>
-        <span className="v2h-teaser__go">
-          <V2Icon name="arrowR" />
-        </span>
-      </Card>
     </div>
   );
 }

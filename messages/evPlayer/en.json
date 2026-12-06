@@ -1,5 +1,4 @@
 {
-  "answerChosen": "Chosen",
   "otherBody": "You have not finished another exercise. If you start “{next}”, that progress will be discarded.",
   "contentLangNote": "The exercise content is in Slovak.",
   "saving": "Saving…",
@@ -30,8 +29,6 @@
     "partial": "Build on it",
     "needs": "A small hint"
   },
-  "sayPlaceholder": "Tap what the answer was closest to.",
-  "examplesRow": "Example answers and why",
   "expandPicture": "Show the picture full screen",
   "pictureCaption": "Picture {n} of {total} · show it to the child",
   "pictureCaptionOne": "Show it to the child",
@@ -40,5 +37,6 @@
   "nextQuestion": "Next question",
   "finish": "Finish",
   "textSizeOpen": "Text size",
-  "wrapTitleNone": "Thank you for the time together."
+  "wrapTitleNone": "Thank you for the time together.",
+  "pick": "Which answer was closest?"
 }

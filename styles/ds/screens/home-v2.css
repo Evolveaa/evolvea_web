@@ -64,8 +64,6 @@
 .ev .v2h-note { margin-top: 28px; }
 .ev .v2h-note__link { font-size: 13px; display: inline; }
 
-.ev .v2h-teaser { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: center; padding: 14px 16px 14px 22px; margin-top: var(--sec-gap); }
-.ev .v2h-teaser__go { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-tint); color: var(--accent); }
 .ev .v2h-empty { margin-top: 32px; }
 
 @container scr (min-width: 900px) {

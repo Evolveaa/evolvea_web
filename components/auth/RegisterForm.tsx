@@ -11,7 +11,14 @@ import ResendButton from "./ResendButton";
 type Role = "parent" | "therapist";
 
 /** `parentSignupOpen`: lib/signup.ts PARENT_SIGNUP_OPEN — closed means parents join the waiting list instead. */
-export default function RegisterForm({ parentSignupOpen = true }: { parentSignupOpen?: boolean }) {
+export default function RegisterForm({
+  parentSignupOpen = true,
+  therapistEnabled = false,
+}: {
+  parentSignupOpen?: boolean;
+  /** lib/therapist.ts THERAPIST_ENABLED: off = parents only, no role picker */
+  therapistEnabled?: boolean;
+}) {
   const t = useTranslations("evAuth");
   const [role, setRole] = useState<Role>("parent");
   const [state, action, pending] = useActionState<AuthState, FormData>(registerAction, null);
@@ -49,22 +56,26 @@ export default function RegisterForm({ parentSignupOpen = true }: { parentSignup
   return (
     <div className="au-card">
       <h1 className="t-large au-title au-title--compact">{t("register.title")}</h1>
-      <p className="t-body au-lead">{t("register.lead")}</p>
+      {therapistEnabled && <p className="t-body au-lead">{t("register.lead")}</p>}
 
       <form action={action} className="au-form au-form--roles">
-        <RadioCards<Role>
-          name="role"
-          legend={t("register.roleLabel")}
-          value={role}
-          onChange={setRole}
-          options={[
-            { value: "parent", label: t("register.roleParent"), hint: t("register.roleParentHint") },
-            { value: "therapist", label: t("register.roleTherapist"), hint: t("register.roleTherapistHint") },
-          ]}
-        />
+        {therapistEnabled ? (
+          <RadioCards<Role>
+            name="role"
+            legend={t("register.roleLabel")}
+            value={role}
+            onChange={setRole}
+            options={[
+              { value: "parent", label: t("register.roleParent"), hint: t("register.roleParentHint") },
+              { value: "therapist", label: t("register.roleTherapist"), hint: t("register.roleTherapistHint") },
+            ]}
+          />
+        ) : (
+          <input type="hidden" name="role" value="parent" />
+        )}
 
         {parentClosed ? (
-          <ParentWaitlistPanel />
+          <ParentWaitlistPanel therapistNote={therapistEnabled} />
         ) : (
           <>
             <div className="au-fields">

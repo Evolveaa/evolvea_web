@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ConversationMap, type NodeState } from "@/components/v2";
+import { ConversationMap, V2Icon, type NodeState } from "@/components/v2";
 import { conversationNumber } from "@/components/v2";
 import type { DraftHint } from "@/lib/conversation/draftHint";
 import { useDraftSource } from "./progressDraft";
@@ -37,7 +37,9 @@ export function ProgressMap({
       <ConversationMap states={next} titles={titles} legend={false} className="v2-pg-map__m" />
       <div className="v2-legend" aria-hidden="true">
         <span>
-          <i className="v2-node v2-node--done" />
+          <i className="v2-node v2-node--done">
+            <V2Icon name="check" />
+          </i>
           {tv("done")}
         </span>
         {hasHalf && (

@@ -68,6 +68,7 @@ export default function SpeechTask({
       : "preview";
 
   const [index, setIndex] = useState(0);
+  const [picked, setPicked] = useState<Score | null>(null);
   const [feedback, setFeedback] = useState<{ kind: "good" | "bad"; text: string } | null>(null);
   const results = useRef<Score[]>([]);
   const attemptIds = useRef<string[]>([]);
@@ -127,6 +128,7 @@ export default function SpeechTask({
   function score(s: Score) {
     if (lock.current) return;
     lock.current = true;
+    setPicked(s);
     // speaking is the hardest task in the app — the child gets a moment of
     // praise before the next card, whatever the parent tapped
     setFeedback({ kind: "good", text: s === "great" ? praise() : encourage() });
@@ -138,6 +140,7 @@ export default function SpeechTask({
     results.current.push(s);
     unlockTimer.current = setTimeout(() => {
       setFeedback(null);
+      setPicked(null);
       setIndex(next);
       lock.current = false;
     }, 900);
@@ -338,16 +341,16 @@ export default function SpeechTask({
               <p className="sp-rec-preview-note">{t(`speech.recordPreview.${previewReason}`)}</p>
             </div>
           )}
-          <div className="sp-score" role="group" aria-label={t("speech.scoreLabel")}>
-            <button type="button" className="sp-score-btn" data-tone="good" onClick={() => score("great")}>
+          <div key={index} className="sp-score" role="group" aria-label={t("speech.scoreLabel")}>
+            <button type="button" className="sp-score-btn" data-tone="good" data-picked={picked === "great" ? "true" : undefined} onClick={(e) => { e.currentTarget.blur(); score("great"); }}>
               <TierGlyph tier="strong" />
               <span className="sp-score-label">{t("speech.great")}</span>
             </button>
-            <button type="button" className="sp-score-btn" data-tone="mid" onClick={() => score("almost")}>
+            <button type="button" className="sp-score-btn" data-tone="mid" data-picked={picked === "almost" ? "true" : undefined} onClick={(e) => { e.currentTarget.blur(); score("almost"); }}>
               <TierGlyph tier="partial" />
               <span className="sp-score-label">{t("speech.almost")}</span>
             </button>
-            <button type="button" className="sp-score-btn" data-tone="tricky" onClick={() => score("practice")}>
+            <button type="button" className="sp-score-btn" data-tone="tricky" data-picked={picked === "practice" ? "true" : undefined} onClick={(e) => { e.currentTarget.blur(); score("practice"); }}>
               <TierGlyph tier="needs" />
               <span className="sp-score-label">{t("speech.practice")}</span>
             </button>

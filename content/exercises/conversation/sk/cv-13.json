@@ -63,7 +63,7 @@
           "tier": "needs",
           "quote": "Neviem, čo robí.",
           "why": "Zatiaľ nesleduje obrázky ani príbeh.",
-          "next": "To nevadí, začnime prvým obrázkom. Čo tam dieťa robí? Hrá sa, stavia niečo, alebo varí?"
+          "next": "To nevadí, začnime prvým obrázkom. Čo tam dieťa robí? Niečo je, niečo stavia, alebo varí?"
         }
       ]
     },
@@ -211,7 +211,7 @@
           "tier": "strong",
           "quote": "Povedal by som mu, nech dá cukor namiesto soli, lebo do sušienok patrí cukor.",
           "why": "Určilo správnu náhradu a jasne vysvetlilo dôvod.",
-          "next": "Presne! A napadne ťa ešte niečo biele a zrnité? Ako by si mu pomohol tie veci rozlíšiť?"
+          "next": "Presne! A napadne ti ešte niečo biele a zrnité? Ako by si mu pomohol tie veci rozlíšiť?"
         },
         {
           "tier": "partial",
@@ -235,7 +235,7 @@
           "tier": "needs",
           "quote": "Neviem. Možno nech radšej sušienky nepečie.",
           "why": "Nezapája sa do riešenia problému a navrhuje radšej to vzdať, než recept opraviť.",
-          "next": "To je jedna možnosť, ale mám aj inú: čo keby sa nevzdalo a zmenilo len jednu vec? Čo keby dalo cukor? Bolo by to lepšie?"
+          "next": "To je jedna možnosť, ale mám aj inú: čo keby to nevzdalo a ty by si mu pomohol zmeniť len jednu vec? Čo keby dalo cukor? Bolo by to lepšie?"
         }
       ]
     },

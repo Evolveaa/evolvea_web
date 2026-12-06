@@ -11,6 +11,7 @@ import { getThread, type MessageRow } from "@/lib/data/messages";
 import { getActiveChild } from "@/lib/data/parent";
 import { getSessionProfile } from "@/lib/data/user";
 import { therapistNamesFor } from "@/lib/parent/data";
+import { THERAPIST_ENABLED } from "@/lib/therapist";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("evParent");
@@ -41,6 +42,8 @@ function previewThread(childId: string, me: string): MessageRow[] {
  * above the tab bar. Without a linked therapist there is nothing to show: back to Profil.
  */
 export default async function MessagesPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  // B2C: no therapist thread in the parent area (lib/therapist.ts)
+  if (!THERAPIST_ENABLED) redirect("/app/profile");
   const session = await getSessionProfile();
   const { child } = await getActiveChild();
   if (!child || !session) return <RedeemScreen />;

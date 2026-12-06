@@ -164,7 +164,6 @@
     "voiceError": "The change could not be saved. Please try again.",
     "settings": "Settings",
     "app": "About the app",
-    "aboutMethod": "How it works",
     "privacy": "Privacy and data",
     "account": "Account",
     "email": "Email",
@@ -246,7 +245,8 @@
       "lose": {
         "a": "The profiles of all your children and their conversations",
         "b": "Messages with the therapist and any recordings",
-        "c": "Your sign-in account"
+        "c": "Your sign-in account",
+        "bSolo": "Any recorded answers"
       },
       "irreversible": "This cannot be undone. We cannot restore any of it.",
       "typeLabel": "To confirm, type {word}",
@@ -263,7 +263,9 @@
     "disclaimer": "Evolvea supports speech and thinking at home. It does not replace a speech therapist.",
     "statConversations": "{n, plural, one {# conversation} other {# conversations}}",
     "statExercises": "{n, plural, one {# exercise} other {# exercises}}",
-    "ageLabel": "Child's age"
+    "ageLabel": "Child's age",
+    "deleteBodySolo": "The child's profile and all conversation records will be permanently deleted. This cannot be undone.",
+    "help": "Help"
   },
   "about": {
     "intro": "How the exercises work, the research behind them and what is good to know.",

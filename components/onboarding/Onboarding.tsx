@@ -35,7 +35,16 @@ const SOURCES = [
  * is ONE quiet link on step 3 only, where the child would otherwise be created. Nothing moves by itself; every step
  * is the parent's tap. `initialView` and `dry` are only for the QA preview route: `dry` calls nothing.
  */
-export function Onboarding({ initialView = 1, dry = false }: { initialView?: OnboardingView; dry?: boolean }) {
+export function Onboarding({
+  initialView = 1,
+  dry = false,
+  therapistCode = false,
+}: {
+  initialView?: OnboardingView;
+  dry?: boolean;
+  /** therapist features on (lib/therapist.ts): step 3 offers "Mám kód od logopéda"; off = purely B2C, no code path */
+  therapistCode?: boolean;
+}) {
   const t = useTranslations("evV2.onb");
   const ta = useTranslations("ev.app");
   const router = useRouter();
@@ -193,7 +202,7 @@ export function Onboarding({ initialView = 1, dry = false }: { initialView?: Onb
             </div>
           )}
 
-          {view === "code" && (
+          {view === "code" && therapistCode && (
             <RedeemInviteForm
               variant="screen"
               dry={dry}
@@ -230,7 +239,7 @@ export function Onboarding({ initialView = 1, dry = false }: { initialView?: Onb
                 {t("privacy")}
               </p>
             </div>
-            {view === 3 && (
+            {view === 3 && therapistCode && (
               <button type="button" className="v2-onb__textbtn" onClick={() => setView("code")}>
                 {t("haveCode")}
               </button>

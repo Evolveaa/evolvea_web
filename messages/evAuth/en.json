@@ -4,7 +4,10 @@
     "point1": "Exercises tailored by your speech therapist.",
     "point2": "Evening conversations that build language and thinking.",
     "point3": "Private and secure. Your data is stored in the EU.",
-    "disclaimer": "Evolvea does not replace professional care."
+    "disclaimer": "Evolvea does not replace professional care.",
+    "headlineSolo": "Conversations that build language and thinking",
+    "point1Solo": "A few minutes in the evening, no preparation.",
+    "point2Solo": "For every answer your child gives, you get a sentence to say next."
   },
   "brandLabel": "Evolvea, home page",
   "language": {
@@ -35,7 +38,7 @@
   },
   "register": {
     "title": "Sign up",
-    "lead": "Choose who you are. A speech therapist can be connected later, with a code.",
+    "lead": "Choose who you are.",
     "roleLabel": "Who are you?",
     "roleParent": "Parent",
     "roleParentHint": "I will practise with my child at home.",

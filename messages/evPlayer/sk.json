@@ -1,5 +1,4 @@
 {
-  "answerChosen": "Vybraté",
   "otherBody": "Iné cvičenie ste nedokončili. Ak začnete „{next}“, rozpracované sa zahodí.",
   "contentLangNote": "Obsah cvičenia je v slovenčine.",
   "saving": "Ukladá sa…",
@@ -30,8 +29,6 @@
     "partial": "Rozvinúť",
     "needs": "Malá nápoveda"
   },
-  "sayPlaceholder": "Ťuknite, čomu sa odpoveď podobala.",
-  "examplesRow": "Príklady odpovedí a prečo",
   "expandPicture": "Zobraziť obrázok na celú obrazovku",
   "pictureCaption": "Obrázok {n} z {total} · ukážte dieťaťu",
   "pictureCaptionOne": "Ukážte dieťaťu",
@@ -40,5 +37,6 @@
   "nextQuestion": "Ďalšia otázka",
   "finish": "Dokončiť",
   "textSizeOpen": "Veľkosť textu",
-  "wrapTitleNone": "Ďakujeme za spoločný čas."
+  "wrapTitleNone": "Ďakujeme za spoločný čas.",
+  "pick": "Ktorá odpoveď bola najbližšie?"
 }

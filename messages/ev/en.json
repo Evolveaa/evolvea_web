@@ -141,7 +141,6 @@
     }
   },
   "tier": {
-    "label": "Your child's answer",
     "strong": {
       "name": "Strong",
       "hint": "Complete and clear",
@@ -221,7 +220,6 @@
     "sayNext": "You say next",
     "examples": "Example answers",
     "childSaid": "Child said",
-    "why": "Why",
     "showAll": "All example answers",
     "hideAll": "Hide example answers",
     "changeTier": "Change answer",
@@ -246,8 +244,6 @@
     "whichExample": "What was your child's answer most like?",
     "showAllShort": "All",
     "allAnswers": "Example answers",
-    "useAnswer": "Choose",
-    "useAnswerLabel": "Choose this answer",
     "summaryTitle": "Today's exercise",
     "summaryNote": "These are not points or grades. Questions where your child needed support show you what to try next time.",
     "skipped": "Not recorded: {n}",

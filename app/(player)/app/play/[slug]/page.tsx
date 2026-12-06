@@ -10,6 +10,7 @@ import { isConversationSlug } from "@/lib/conversation/types";
 import { getConversationRows } from "@/lib/data/conversation";
 import { getActiveChild, getSubscription } from "@/lib/data/parent";
 import { requireRole } from "@/lib/data/user";
+import { therapistVisible } from "@/lib/therapist";
 
 type Params = Promise<{ slug: string }>;
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -58,7 +59,7 @@ export default async function PlayConversationPage({ params, searchParams }: { p
       planItemId={null}
       closeHref="/app"
       backHref={`/app/conversation/${slug}`}
-      hasTherapist={!!child.therapist_id}
+      hasTherapist={therapistVisible(child)}
       restart={wantsRestart(sp)}
       review={reviewAllowed("live") ? parseReviewQuery(sp) : null}
       reflectionHref={reflectionHrefFor(slug, child.birth_year, rows)}

@@ -7,12 +7,7 @@ import { Button, Group, Row } from "@/components/ds";
 import ConversationSessionDetail from "@/components/parent/ConversationSessionDetail";
 import { ProgressDraftRow, type DraftTitle } from "@/components/parent/ProgressDraftRow";
 import { ProgressMap } from "@/components/parent/ProgressMap";
-import {
-  FIXTURE_DRAFT,
-  fixtureGoals,
-  fixtureSessions,
-  previewOf,
-} from "@/components/parent/ProgressPreview";
+import { FIXTURE_DRAFT, fixtureGoals, fixtureSessions, previewOf } from "@/components/parent/ProgressPreview";
 import { ProgressSheetRow } from "@/components/parent/ProgressSheetRow";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
 import {
@@ -24,36 +19,20 @@ import {
   SectionLabel,
   Sphere,
   V2Icon,
-  WeekStrip,
   areaFamily,
   conversationNumber,
   type AreaKey,
   type NodeState,
-  type WeekDay,
 } from "@/components/v2";
 import { childAge, defaultAgeFilter, recommendedNext } from "@/lib/conversation/age";
 import { draftHintCookie, parseDraftHint } from "@/lib/conversation/draftHint";
 import { formatKind, minutesOf } from "@/lib/conversation/meta";
 import { parseConversationDetail } from "@/lib/conversation/session";
 import { getGoals } from "@/lib/data/clinical";
-import {
-  getActiveChild,
-  getActivePlan,
-  getExercisesByIds,
-  getRecentSessions,
-  localDayKey,
-  localWeekdayIndex,
-  type SessionRow,
-} from "@/lib/data/parent";
+import { getActiveChild, getActivePlan, getExercisesByIds, getRecentSessions, localDayKey, type SessionRow } from "@/lib/data/parent";
 import { conversationCatalog } from "@/lib/parent/data";
-import {
-  HISTORY_PAGE,
-  appDayKey,
-  conversationRef,
-  historyPages,
-  sessionMinutes,
-  visibleGoals,
-} from "@/lib/parent/view";
+import { THERAPIST_ENABLED } from "@/lib/therapist";
+import { HISTORY_PAGE, appDayKey, conversationRef, historyPages, sessionMinutes, visibleGoals } from "@/lib/parent/view";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("ev");
@@ -66,14 +45,16 @@ const RECENT = 6;
 const MAX_LIT = 48;
 
 const DAY_MS = 86_400_000;
-/** `YYYY-MM-DD` shifted by n days (pure calendar arithmetic, no timezone involved). */
-const shiftKey = (key: string, n: number) => new Date(Date.parse(`${key}T12:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
-const daysBetween = (laterKey: string, earlierKey: string) => Math.round((Date.parse(`${laterKey}T12:00:00Z`) - Date.parse(`${earlierKey}T12:00:00Z`)) / DAY_MS);
+const daysBetween = (laterKey: string, earlierKey: string) =>
+  Math.round((Date.parse(`${laterKey}T12:00:00Z`) - Date.parse(`${earlierKey}T12:00:00Z`)) / DAY_MS);
 
 /** The two words a legacy (therapist plan) exercise keeps for the parent: the child's plan and self-evaluation. */
 type SelfEval = "great" | "ok" | "hard";
 const SELF_EVALS: readonly string[] = ["great", "ok", "hard"];
-function metacognitionOf(detail: SessionRow["detail"]): { strategy: string | null; selfEval: SelfEval | null } {
+function metacognitionOf(detail: SessionRow["detail"]): {
+  strategy: string | null;
+  selfEval: SelfEval | null;
+} {
   const m = detail && typeof detail === "object" && !Array.isArray(detail) ? detail.metacognition : undefined;
   if (!m || typeof m !== "object" || Array.isArray(m)) return { strategy: null, selfEval: null };
   const strategy = typeof m.strategy === "string" && m.strategy.trim() ? m.strategy.trim() : null;
@@ -93,7 +74,10 @@ function metacognitionOf(detail: SessionRow["detail"]): { strategy: string | nul
 export default async function ProgressPage({
   searchParams,
 }: {
-  searchParams: Promise<{ history?: string | string[]; preview?: string | string[] }>;
+  searchParams: Promise<{
+    history?: string | string[];
+    preview?: string | string[];
+  }>;
 }) {
   const { child } = await getActiveChild();
   if (!child) return <RedeemScreen />;
@@ -112,13 +96,16 @@ export default async function ProgressPage({
     getRecentSessions(child.id, 3650),
   ]);
   const now = new Date();
-  const hasTherapist = preview === "filled" || preview === "none" ? false : preview === "therapist" ? true : !!child.therapist_id;
+  const hasTherapist =
+    THERAPIST_ENABLED && (preview === "filled" || preview === "none" ? false : preview === "therapist" ? true : !!child.therapist_id);
   const sep = t("common.separator");
   const langAttr = catalog.list[0] && catalog.list[0].lang !== catalog.locale ? catalog.list[0].lang : undefined;
 
   const fixture = preview === "filled" || preview === "therapist";
-  const sessions: SessionRow[] = preview === "empty" ? [] : fixture ? fixtureSessions(child.id, (slug) => catalog.bySlug.get(slug)?.title ?? slug, now) : realSessions;
-  const exercises = fixture || sessions.length === 0 ? new Map() : await getExercisesByIds([...new Set(sessions.map((s) => s.exercise_id))]);
+  const sessions: SessionRow[] =
+    preview === "empty" ? [] : fixture ? fixtureSessions(child.id, (slug) => catalog.bySlug.get(slug)?.title ?? slug, now) : realSessions;
+  const exercises =
+    fixture || sessions.length === 0 ? new Map() : await getExercisesByIds([...new Set(sessions.map((s) => s.exercise_id))]);
 
   /* the unfinished conversation (cookie mirror of the local draft; the client re-checks it) */
   const cookieHint = parseDraftHint((await cookies()).get(draftHintCookie(child.id))?.value);
@@ -135,20 +122,35 @@ export default async function ProgressPage({
     ref: { slug: string; area: AreaKey } | null;
     area: AreaKey;
   }
-  const recs: Rec[] = sessions.map((s) => {
-    const ex = exercises.get(s.exercise_id);
-    const conv = parseConversationDetail(s.detail);
-    const ref = conv ? { slug: conv.slug, area: conv.area } : conversationRef(ex);
-    return { s, conv, ref, area: ref ? ref.area : ex ? areaFamily(ex.domain) : "stories" };
-  });
+  // B2C: only the conversations count; a therapist's plan (legacy) exercises stay in the database but are not listed
+  const recs: Rec[] = sessions
+    .map((s) => {
+      const ex = exercises.get(s.exercise_id);
+      const conv = parseConversationDetail(s.detail);
+      const ref = conv ? { slug: conv.slug, area: conv.area } : conversationRef(ex);
+      return {
+        s,
+        conv,
+        ref,
+        area: ref ? ref.area : ex ? areaFamily(ex.domain) : "stories",
+      };
+    })
+    .filter((r) => THERAPIST_ENABLED || r.ref !== null);
   const doneSlugs = new Set(recs.flatMap((r) => (r.ref ? [r.ref.slug] : [])));
   const convCount = doneSlugs.size;
-  const states: Partial<Record<number, NodeState>> = Object.fromEntries([...doneSlugs].map((slug) => [conversationNumber(slug), "done" as const]));
+  const states: Partial<Record<number, NodeState>> = Object.fromEntries(
+    [...doneSlugs].map((slug) => [conversationNumber(slug), "done" as const]),
+  );
   const titles: Partial<Record<number, string>> = Object.fromEntries([...catalog.bySlug.values()].map((c) => [c.n, c.title]));
   /* distinct exercises from the therapist's plan (records that are not one of the 20 conversations) */
   const exCount = new Set(recs.flatMap((r) => (r.ref ? [] : [r.s.exercise_id]))).size;
 
-  const privacy = <p className="v2-cap v2-note-line"><V2Icon name="lock" size="xs" />{hasTherapist ? tv("privacyTherapist") : tv("privacyOwn")}</p>;
+  const privacy = (
+    <p className="v2-cap v2-note-line">
+      <V2Icon name="lock" size="xs" />
+      {hasTherapist ? tv("privacyTherapist") : tv("privacyOwn")}
+    </p>
+  );
 
   /* ================================================================ EMPTY */
   if (recs.length === 0) {
@@ -173,11 +175,6 @@ export default async function ProgressPage({
             <DisplayTitle size="l" as="h1">
               {tv("empty.title")}
             </DisplayTitle>
-            <p className="v2-body">{tv("empty.lede")}</p>
-            <p className="v2-pg-empty__nb">
-              <V2Icon name="check" size="xs" />
-              {tv("empty.note")}
-            </p>
           </div>
           <ProgressDraftRow childId={child.id} hint={hint} drafts={drafts} forceHint={forceHint} />
           {rec && (
@@ -198,7 +195,6 @@ export default async function ProgressPage({
             </Button>
           )}
           <div className="v2-pg-ghost">
-            <p className="v2-cap">{tv("empty.ghost")}</p>
             <GhostMap />
           </div>
         </div>
@@ -214,34 +210,18 @@ export default async function ProgressPage({
   const convWords = () => (convCount <= 20 ? tv(`words.${convCount}`) : tv("convCount", { n: convCount }));
   const title =
     convCount > 0 && exCount > 0
-      ? tv("title.mixed", { words: tv("convCount", { n: convCount }), n: exCount }) // digits for both, as on Profil
+      ? tv("title.mixed", {
+          words: tv("convCount", { n: convCount }),
+          n: exCount,
+        }) // digits for both, as on Profil
       : convCount > 0
         ? convCount <= 20
           ? tv("title.words", { words: convWords() })
           : tv("title.many", { n: convCount })
         : tv("title.exercises", { n: exCount });
 
-  /* ---------------- week (Mon–Sun in the app timezone): one soft dot per session, no counter */
   const todayKey = localDayKey(now);
-  const monday = shiftKey(todayKey, -localWeekdayIndex(now));
-  const byDay = new Map<string, AreaKey[]>();
-  for (const r of recs) {
-    const k = appDayKey(r.s.started_at);
-    byDay.set(k, [...(byDay.get(k) ?? []), r.area]);
-  }
   const cap = (s: string) => s.charAt(0).toLocaleUpperCase(catalog.locale) + s.slice(1);
-  const weekDays: WeekDay[] = Array.from({ length: 7 }, (_, i) => {
-    const key = shiftKey(monday, i);
-    const at = new Date(`${key}T12:00:00Z`);
-    const areas = byDay.get(key) ?? [];
-    return {
-      label: cap(format.dateTime(at, { weekday: "short", timeZone: "UTC" }).replace(/\.$/, "")),
-      text: tv("weekDay", { day: cap(format.dateTime(at, { weekday: "long", timeZone: "UTC" })), n: areas.length }),
-      areas,
-      state: key === todayKey ? "today" : key > todayKey ? "future" : "past",
-    };
-  });
-  const weekRange = format.dateTimeRange(new Date(`${monday}T12:00:00Z`), new Date(`${shiftKey(monday, 6)}T12:00:00Z`), { day: "numeric", month: "long", timeZone: "UTC" });
 
   /* ---------------- history */
   const pages = sp.history === undefined ? 0 : historyPages(sp.history);
@@ -252,9 +232,19 @@ export default async function ProgressPage({
     const diff = daysBetween(todayKey, appDayKey(iso));
     if (diff <= 0) return tv("day.today");
     if (diff === 1) return tv("day.yesterday");
-    if (diff < 7) return cap(format.dateTime(new Date(iso), { weekday: "long", timeZone: "Europe/Bratislava" }));
+    if (diff < 7)
+      return cap(
+        format.dateTime(new Date(iso), {
+          weekday: "long",
+          timeZone: "Europe/Bratislava",
+        }),
+      );
     if (diff < 14) return tv("day.lastWeek");
-    return format.dateTime(new Date(iso), { day: "numeric", month: "long", timeZone: "Europe/Bratislava" });
+    return format.dateTime(new Date(iso), {
+      day: "numeric",
+      month: "long",
+      timeZone: "Europe/Bratislava",
+    });
   };
 
   /* ---------------- therapist: plan (for "Zopakovať cvičenie") and goals (only with a connected therapist) */
@@ -274,9 +264,15 @@ export default async function ProgressPage({
     const min = sessionMinutes(s);
     const planItem = ref ? undefined : planItemByExercise.get(s.exercise_id);
     const repeat = ref
-      ? { href: `/app/conversation/${ref.slug}?from=progress`, label: tv("sheet.repeat") }
+      ? {
+          href: `/app/conversation/${ref.slug}?from=progress`,
+          label: tv("sheet.repeat"),
+        }
       : planItem
-        ? { href: `/app/exercise/${planItem}?from=progress`, label: tv("sheet.repeatExercise") }
+        ? {
+            href: `/app/exercise/${planItem}?from=progress`,
+            label: tv("sheet.repeatExercise"),
+          }
         : null;
     const mc = conv ? null : metacognitionOf(s.detail);
     return (
@@ -294,7 +290,14 @@ export default async function ProgressPage({
       >
         <p className="v2-cap">
           {tv("sheet.when", {
-            date: format.dateTime(new Date(s.started_at), { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Bratislava" }),
+            date: format.dateTime(new Date(s.started_at), {
+              weekday: "long",
+              day: "numeric",
+              month: "long",
+              hour: "2-digit",
+              minute: "2-digit",
+              timeZone: "Europe/Bratislava",
+            }),
             min,
           })}
         </p>
@@ -343,7 +346,6 @@ export default async function ProgressPage({
         <DisplayTitle size="l" as="h1">
           {title}
         </DisplayTitle>
-        {convCount > 0 && <p className="v2-body">{tv("lede")}</p>}
       </header>
 
       <div className="v2-pg-grid">
@@ -358,18 +360,8 @@ export default async function ProgressPage({
           </Card>
         </div>
 
-        <div className="v2-pg-col">
-          <Card as="section" pad aria-labelledby="pg-week">
-            <CardHeader>
-              <h2 id="pg-week" className="v2-title">
-                {tv("weekTitle")}
-              </h2>
-              <span className="v2-cap">{weekRange}</span>
-            </CardHeader>
-            <WeekStrip days={weekDays} label={tv("weekTitle")} />
-          </Card>
-
-          {shownGoals.length > 0 && (
+        {shownGoals.length > 0 && (
+          <div className="v2-pg-col">
             <Card as="section" pad aria-labelledby="pg-therapist" className="v2-pg-therapist">
               <CardHeader>
                 <h2 id="pg-therapist" className="v2-title">
@@ -398,7 +390,11 @@ export default async function ProgressPage({
                               <Row
                                 key={pi.id}
                                 href={`/app/exercise/${pi.id}?from=progress`}
-                                title={<span lang={ref ? langAttr : undefined}>{(ref && catalog.bySlug.get(ref.slug)?.title) || pi.exercises.title}</span>}
+                                title={
+                                  <span lang={ref ? langAttr : undefined}>
+                                    {(ref && catalog.bySlug.get(ref.slug)?.title) || pi.exercises.title}
+                                  </span>
+                                }
                                 wrap
                               />
                             );
@@ -415,8 +411,8 @@ export default async function ProgressPage({
                 })}
               </div>
             </Card>
-          )}
-        </div>
+          </div>
+        )}
 
         <Card as="section" pad aria-labelledby="pg-recent" className="v2-pg-hist">
           <CardHeader>

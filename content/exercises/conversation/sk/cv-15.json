@@ -38,7 +38,7 @@
           "tier": "strong",
           "quote": "Auto sem nepatrí, lebo ostatné sú okrúhle.",
           "why": "Dieťa našlo platné pravidlo podľa tvaru, hoci banán nie je celkom okrúhly. Ukazuje, že vie myslieť pružne.",
-          "next": "Dobrý nápad! Aj takto sa dá triediť. A keby sme triedili podľa toho, čo sa dá jesť, patrilo by sem auto?"
+          "next": "Dobrý nápad! Aj takto sa dá triediť. A keby sme triedili podľa toho, čo sa dá jesť, nepatrilo by sem niektoré ovocie?"
         },
         {
           "tier": "partial",
@@ -173,7 +173,7 @@
           "tier": "partial",
           "quote": "Stôl sem nepatrí, lebo pri ňom jeme a pri ostatných nie.",
           "why": "Dieťa použilo pravidlo podľa použitia, no tvrdenie nie je celkom presné (aj na stoličke pri jedle sedíme). Smer úvahy je však správny.",
-          "next": "Vidím, že myslíš na to, čo s vecami robíme. Ale ako pri stole jeme? Na čom pritom sedíme?"
+          "next": "Vidím, že myslíš na to, čo s vecami robíme. Ale jeme len pri stole? A čo stolička?"
         },
         {
           "tier": "partial",
@@ -288,7 +288,7 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Oblak sem nepatrí, lebo slnko, mesiac a hviezda svietia, ale oblak nesvieti.",
+          "quote": "Oblak sem nepatrí, lebo slnko, mesiac a hviezda svietia, ale oblak je biely a nesvieti.",
           "why": "Dieťa použilo jasné pravidlo (svieti a nesvieti); úvaha je úplná a správna.",
           "next": "Úžasné! Slnko, mesiac aj hviezda svietia a oblak nie. Napadá ťa ešte nejaké iné pravidlo?"
         },
@@ -296,7 +296,7 @@
           "tier": "strong",
           "quote": "Slnko sem nepatrí, lebo ho vidno len cez deň, a mesiac a hviezdy vychádzajú v noci.",
           "why": "Dieťa použilo časové pravidlo, ktoré ukazuje znalosť dňa a noci, hoci oblaky sú na oblohe aj cez deň, aj v noci.",
-          "next": "Pekná myšlienka s dňom a nocou! Ale nedá sa mesiac niekedy vidieť aj cez deň?"
+          "next": "Pekná myšlienka s dňom a nocou! Ale napadá mi: vidno mesiac u nás vždy len v noci?"
         },
         {
           "tier": "partial",
@@ -333,7 +333,7 @@
           "tier": "strong",
           "quote": "Lepšie je pravidlo o svietení, lebo aj keď mesiac vidíš cez deň, stále svieti. A oblaky môžu byť cez deň aj v noci.",
           "why": "Dieťa porovnalo obe pravidlá, všimlo si výnimku a zdôvodnilo, prečo je jedno spoľahlivejšie. Je to myslenie o myslení.",
-          "next": "Presne! Zistili sme, že pravidlo o dni a noci má výnimky, ale pravidlo o svietení platí vždy. To je výborná úvaha!"
+          "next": "Presne! Všimol si si, že pravidlo o dni a noci má výnimky, ale pravidlo o svietení platí vždy. To je výborná úvaha!"
         },
         {
           "tier": "strong",
@@ -368,7 +368,7 @@
       ]
     }
   ],
-  "wrapup": "Dnes ti to skvele myslelo! Objavili sme veľa spôsobov, ako veci triediť, a mnohé pravidlá prišli priamo od teba. Keď budeš niekedy veci triediť, môžeš si položiť otázky: „Čo majú tieto tri veci spoločné? Čím sa od nich líši táto jedna?“ Správnych odpovedí býva aj viac a preto je také zaujímavé vysvetliť, PREČO sme vybrali práve túto.",
+  "wrapup": "Dnes ti to skvele myslelo! Objavili sme veľa spôsobov, ako veci triediť, a mnohé pravidlá prišli priamo od teba. Keď budeš niekedy veci triediť, môžeš si položiť otázky: „Čo majú tieto tri veci spoločné? Čím sa od nich líši táto jedna?“ Správnych odpovedí býva aj viac, a preto je také zaujímavé vysvetliť, PREČO sme vybrali práve túto.",
   "research": "Cvičenie využíva dialogické čítanie prostredníctvom štruktúrovaných otázok typu CROWD (otvorené, otázky čo–prečo, vybavenie, doplnenie a prepojenie so životom), vďaka ktorým dieťa preberá úlohu toho, kto vymýšľa pravidlá a obhajuje ich. Každá vaša reakcia vychádza z modelu PEER: podnecujete ďalšie uvažovanie, hodnotíte ho podľa pravidla, rozširujete ho o iné pravidlá a zopakujete úvahu. Zóna najbližšieho vývinu (Vygotskij) sa rešpektuje tak, že pri odpovediach „Potrebuje oporu“ ponúkate len nenápadnú oporu, ktorá dieťa jemne nasmeruje, no odpoveď mu neprezradí. Zámerná nejednoznačnosť úlohy (viac platných pravidiel pre jednu sadu) zodpovedá triedeniu v skutočnom živote a bráni mechanickým odpovediam, takže dieťa pracuje s pojmami naozaj.",
   "stimulusKind": "pictures",
   "pictures": [

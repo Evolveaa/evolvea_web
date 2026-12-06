@@ -175,7 +175,7 @@
           "tier": "partial",
           "quote": "Hm, vak? Je to tak?",
           "why": "Odpoveď je správna, ale neisto vyslovená. K správnemu slovu prišlo, no celému postupu ešte nedôveruje.",
-          "next": "Je to tak! Vak je nové slovo, napríklad vak na prezuvky. Prvá hláska sa zmenila z „m“ na „v“ a „ak“ ostalo rovnaké."
+          "next": "Je to tak! Vak je nové slovo. Prvá hláska sa zmenila z „m“ na „v“ a „ak“ ostalo rovnaké."
         },
         {
           "tier": "partial",
@@ -191,9 +191,9 @@
         },
         {
           "tier": "needs",
-          "quote": "Pak?",
-          "why": "Prvú hlásku vymenilo, ale za inú, než sme zadali: namiesto v povedalo p. Obe hlásky sa tvoria pri perách, preto si ich môže zamieňať.",
-          "next": "Skoro! Prvú hlásku už máš vymenenú, len za inú. My chceme v, nie p. Počúvaj: MAK sa začína hláskou m. Tú vymeníme za v: VVV… AK. Povedz: VAK."
+          "quote": "Rak?",
+          "why": "Odpoveď je nesprávna. Dieťa možno len háda alebo si úlohu pomiešalo s rýmami z predchádzajúcej časti hry.",
+          "next": "Ešte nie celkom. MAK sa začína hláskou m. Tú vymeníme za v: VVV… AK. Povedz: VAK."
         }
       ]
     },
@@ -229,7 +229,7 @@
         {
           "tier": "needs",
           "quote": "Hm, chosť?",
-          "why": "Odpoveď je nesprávna. Dieťa zamenilo h za podobne znejúcu hlásku ch (h a ch tvoria v slovenčine dvojicu, líšia sa najmä znelosťou) alebo ešte nevie jasne vyčleniť prvú hlásku.",
+          "why": "Odpoveď je nesprávna. Dieťa si možno zamieňa podobné hlásky h a ch alebo ešte nevie jasne vyčleniť prvú hlásku.",
           "next": "Počúvaj: KOSŤ sa začína hláskou k. Ak k vymeníme za h… HHH… OSŤ. Hosť. To je niekto, kto k nám príde na návštevu!"
         },
         {
@@ -273,7 +273,7 @@
           "tier": "needs",
           "quote": "Hm, vlk?",
           "why": "Odpoveď je nesprávna. Dieťa si všíma podobne znejúce slovo s rovnakým začiatkom, nie rovnaký koniec.",
-          "next": "Vlk je pekné slovo, ale rýmuje sa? VLAK končí na „ak“ a VLK na „lk“. Na konci znejú inak. Pomôžem ti: ako sa volá červený kvet, ktorý rastie na poli? MAK!"
+          "next": "Vlk je pekné slovo, ale rýmuje sa? VLAK končí na „ak“ a VLK na „lk“. Na konci znejú inak. Pomôžem ti: čo tak MAK?"
         },
         {
           "tier": "needs",
@@ -292,7 +292,7 @@
           "tier": "strong",
           "quote": "Seno! M sme zmenili na s a vzniklo seno.",
           "why": "Odpoveď je správna a dieťa jasne pomenovalo výmenu hlásky. S hláskami narába isto.",
-          "next": "Výborne! Menenie hlások ti ide skvele. Povedz mi, ktorú hlásku sme zmenili a ktoré ostali rovnaké?"
+          "next": "Výborne! Menenie hlások ti už ide skvele. A keby sme v slove „mak“ vymenili prvú hlásku za „r“, čo vznikne?"
         },
         {
           "tier": "strong",
@@ -315,8 +315,8 @@
         {
           "tier": "needs",
           "quote": "Zeno?",
-          "why": "Odpoveď je nesprávna. Dieťa zamenilo s za podobne znejúcu hlásku z (líšia sa len tým, že z je znelé), alebo ešte jasne neoddeľuje prvú hlásku.",
-          "next": "Skoro. Počúvaj: M–ENO. Teraz namiesto M povedz S, tichučko ako had: SSS–ENO. Vieš to povedať? Seno."
+          "why": "Odpoveď je nesprávna. Dieťa si možno zamieňa podobné hlásky s a z alebo ešte jasne neoddeľuje prvú hlásku.",
+          "next": "Ešte nie celkom. Počúvaj: MMM–ENO. Teraz to M vymeň za SSS: SSS–ENO. Vieš to povedať? Seno."
         },
         {
           "tier": "needs",
@@ -327,7 +327,7 @@
       ]
     }
   ],
-  "wrapup": "Dnes ti tá hra išla skvele! Vytlieskavali sme slabiky, hľadali sme rýmy a menili sme hlásky, aby vznikli nové slová. Presne toto robia dobrí čitatelia a pisatelia: pozorne počúvajú zvuky v slovách. Čím viac sa so zvukmi hráme, tým ľahšie sa naučíš čítať a písať. Zahráme si túto hru aj nabudúce?",
+  "wrapup": "Dnes ti tá hra išla skvele! Vytlieskavali sme slabiky, hľadali sme rýmy a menili sme hlásky, aby vznikli nové slová. Presne to robia deti, ktorým ide čítanie a písanie: pozorne počúvajú zvuky v slovách. Čím viac sa so zvukmi hráme, tým ľahšie sa naučíš čítať a písať. Zahráme si túto hru aj nabudúce?",
   "research": "Cvičenie vychádza z Eľkoninovej metódy: od konkrétneho pohybového vnímania slabík (tlieskanie) postupuje k vnímaniu jednotlivých hlások. Pracuje v zóne najbližšieho vývinu podľa Vygotského s postupne ubúdajúcou oporou: najprv slabiky ukazujete vy, potom spoločne hľadáte rýmy a nakoniec dieťa samostatne mení hlásky. Každá otázka sa začína vašou ukážkou alebo pomocou, ktorú s rastúcou istotou dieťaťa postupne uberáte. Práve to je typické pre dialogické čítanie aj pre prácu v zóne najbližšieho vývinu. Šesť vzorových odpovedí na troch úrovniach vám pomáha vyjsť dieťaťu v ústrety presne tam, kde je, bez toho, aby ste ho predbiehali alebo nechali bez pomoci.",
   "stimulusKind": "parent"
 }

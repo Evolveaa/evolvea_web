@@ -15,7 +15,9 @@
 .ev .v2-onb__so-wrap { margin: 0; }
 .ev .v2-onb__so { color: var(--accent); font: inherit; font-size: 15px; font-weight: 500; padding: 10px; min-height: 44px; background: none; border: 0; cursor: pointer; }
 .ev .v2-onb__so-wrap--blue .v2-onb__so { color: #fff; padding: 10px 0; }
-.ev .v2-onb__so:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .ev .v2-onb__so:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
 
 .ev .v2-onb__copy { display: grid; gap: 16px; align-content: start; padding-top: 86px; }
 .ev .v2-onb:not([data-view="1"]) .v2-onb__copy { padding-top: 12px; }
@@ -56,7 +58,9 @@
 .ev .v2-onb__dots .v2-onb__cap { margin-left: 6px; }
 .ev .v2-onb__safe { display: flex; gap: 7px; align-items: center; margin: 0; font-size: 13px; color: var(--ink-3); }
 .ev .v2-onb__textbtn { justify-self: center; min-height: 44px; padding: 0 12px; background: none; border: 0; color: var(--accent); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
-.ev .v2-onb__textbtn:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .ev .v2-onb__textbtn:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
 
 /* code step */
 .ev .v2-onb__codeform { display: grid; gap: 4px; margin-top: 4px; flex: 1; align-content: start; }

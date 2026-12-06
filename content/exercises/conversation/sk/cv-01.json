@@ -249,7 +249,7 @@
           "tier": "strong",
           "quote": "Lebo sa mačiatko veľmi bálo, a keď pani Nováková hovorila pokojne a milo, bálo sa menej. Vedelo, že tam niekto je a pomôže mu, tak sa odvážilo skočiť.",
           "why": "Dieťa sleduje celý reťazec: strach, upokojenie, odvaha. Zdôvodňuje ho jasne.",
-          "next": "To je krásne zdôvodnenie. Vystrašené zviera nepočúva hlasný ani nahnevaný hlas. Ale pokojný hlas hovorí: „Som tu, si v bezpečí.“ A to pomáha."
+          "next": "To je krásne zdôvodnenie. Vystrašené mačiatko nepočúva hlasný ani nahnevaný hlas. Ale pokojný hlas hovorí: „Som tu, si v bezpečí.“ A to pomáha."
         },
         {
           "tier": "strong",
@@ -285,7 +285,7 @@
     },
     {
       "type": "distancing",
-      "text": "Stalo sa ti už niekedy, že ti bolo tak úzko ako mačiatku na strome? Čo sa stalo a čo ti pomohlo, aby ti bolo lepšie?",
+      "text": "Stalo sa ti už niekedy, že ťa niečo vystrašilo tak ako mačiatko na strome? Čo sa stalo a čo ti pomohlo, aby ti bolo lepšie?",
       "purpose": "Prepojenie citov z príbehu s vlastným zážitkom dieťaťa a zamyslenie sa nad ním",
       "answers": [
         {
@@ -341,7 +341,7 @@
           "tier": "strong",
           "quote": "Áno, mačiatka sa rady hrajú a naháňajú, ale možno tentoraz ostane na zemi, lebo vie, aké je strašidelné uviaznuť.",
           "why": "Predpovedá, že hra bude pokračovať, ale zmenená tým, čo sa mačiatko naučilo.",
-          "next": "To je múdra úvaha. Keď zažiješ niečo strašidelné, zvyčajne si nabudúce dáš pozor."
+          "next": "To je múdra úvaha. Keď zažiješ niečo strašidelné, zvyčajne to nabudúce urobíš inak."
         },
         {
           "tier": "partial",
@@ -365,12 +365,12 @@
           "tier": "needs",
           "quote": "Neviem, čo bude potom, príbeh už skončil.",
           "why": "Dieťa sa nepokúša odvodzovať a možno nevie, že sa môže domýšľať.",
-          "next": "Máš pravdu, príbeh končí tým, že Mila mačiatko objíme. Ale môžeš hádať! Čo už vieš o mačiatkach a o tomto mačiatku? Čo myslíš, čo bude robiť ďalej?"
+          "next": "Máš pravdu, príbeh končí tým, že Mila mačiatko objíme. Ale môžeš hádať! Podľa toho, čo vieš o mačiatkach a o tomto mačiatku, čo myslíš, že bude robiť ďalej?"
         }
       ]
     }
   ],
-  "wrapup": "Aké odvážne mačiatko! A aká dobrá kamarátka bola Mila! A pani Nováková nám ukázala niečo dôležité: keď sa niekto, koho máme radi, bojí, pomôže mu náš pokojný hlas a dobrý plán. Keď sa nabudúce budeš báť ty alebo uvidíš niekoho, kto sa bojí, spomeň si, že milý hlas a dobrý plán vedia veľmi pomôcť.",
+  "wrapup": "Aké odvážne mačiatko! A aká dobrá kamarátka bola Mila! A pani Nováková nám ukázala niečo dôležité: keď sa niekto, koho máme radi, bojí, náš pokojný hlas a dobrý plán mu môžu dodať odvahu. Keď sa nabudúce budeš báť ty alebo uvidíš niekoho, kto sa bojí, spomeň si, že milý hlas a dobrý plán vedia veľmi pomôcť.",
   "research": "Cvičenie využíva dialogické čítanie v cykle PEER: každá otázka vedie dieťa k tomu, aby si niečo vybavilo, odvodilo alebo zdôvodnilo. Vzorové odpovede ukazujú krok Hodnotenie (ako úplná a presná je odpoveď) a vety „Povedzte“ ponúkajú krok Rozšírenie, ktorý posúva myslenie dieťaťa do zóny najbližšieho vývinu. Gramatika príbehu sa prejavuje v otázkach, ktoré sledujú prostredie (záhrada, mačiatko, motýľ), spúšťaciu udalosť (naháňanie, šplhanie), problém (uviaznutie, strach), pokus o riešenie (Milino volanie, deka, pokojný hlas) a vyriešenie (bezpečné pristátie, objatie). Neskoršie otázky prehlbujú úvahy o pocitoch a motiváciách postáv. Otázka 7 (prepojenie so životom) spája príbeh s vlastným zážitkom dieťaťa.",
   "stimulusKind": "read"
 }

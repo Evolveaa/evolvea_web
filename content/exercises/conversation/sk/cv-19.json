@@ -248,7 +248,7 @@
           "tier": "strong",
           "quote": "Začni pri palme. Choď vpravo okolo krokodílieho jazierka. Prejdi medzi sopkou a lebkovou skalou. Choď popri vraku lode. Potom vykopeš poklad v piesku. To je všetko!",
           "why": "Úplná trasa so všetkými dôležitými miestami, správne slová na smer a priestor a jasné vyjadrovanie krok za krokom.",
-          "next": "Výborne, to bolo skvelé vysvetlenie! Vďaka slovám vpravo, medzi a popri je cesta úplne jasná. Kamarát by poklad určite našiel!"
+          "next": "Páni! Vysvetlil si to výborne. Použil si slová vpravo, medzi a popri. Kamarát by poklad určite našiel!"
         },
         {
           "tier": "strong",
@@ -272,7 +272,7 @@
           "tier": "needs",
           "quote": "Choď vľavo a tam niečo nájdeš.",
           "why": "Používa slovo na smer, ale neuvádza miesta ani nevytvára súvislú trasu.",
-          "next": "Slová vľavo a vpravo sa na opis cesty výborne hodia! Pozri sa však ešte raz na mapu: ideš okolo krokodílieho jazierka vľavo, alebo vpravo? Ukážme si spolu miesta, popri ktorých cesta vedie."
+          "next": "Vľavo je dobré slovo! Ale popri ktorých miestach prejdeš po ľavej strane? Ukážme si ich spolu."
         },
         {
           "tier": "needs",

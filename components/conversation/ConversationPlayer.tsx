@@ -18,7 +18,6 @@ import {
   ConfirmDialog,
   Disclosure,
   Group,
-  IconButton,
   Note,
   PlayerSkeleton,
   Sheet,
@@ -37,8 +36,8 @@ import {
   useConversationDraft,
   type ConversationDraft,
 } from "@/lib/conversation/draft";
-import { examplesOf, type ExampleIndex } from "@/lib/conversation/session";
-import { TIERS, type ConversationExercise, type Tier } from "@/lib/conversation/types";
+import { pickableAnswers, type ExampleIndex } from "@/lib/conversation/session";
+import type { ConversationExercise, Tier } from "@/lib/conversation/types";
 import { PictureCarousel, PictureDescription, PictureViewer, QuestionPicture } from "./Pictures";
 import { PlayerTop } from "./PlayerTop";
 import { QuestionStep } from "./QuestionStep";
@@ -136,7 +135,6 @@ function PlayerFor({
   const tier: Tier | null = qIndex >= 0 ? answers[qIndex] : null;
   const example: ExampleIndex = qIndex >= 0 ? (session?.examples[qIndex] ?? 0) : 0;
 
-  const [examplesOpen, setExamplesOpen] = useState(review?.sheet ?? false);
   const [storyOpen, setStoryOpen] = useState(false);
   const [exitOpen, setExitOpen] = useState(review?.exitDialog ?? false);
   // full-bleed picture viewer, opened from the stimulus carousel or the question strip
@@ -265,7 +263,8 @@ function PlayerFor({
   /* ---------------------------------------------------------------- navigation */
   const goTo = (n: number) => {
     const next = Math.max(0, Math.min(total - 1, n));
-    setExamplesOpen(false);
+    // a tapped control must not keep focus / hover into the next screen
+    if (document.activeElement instanceof HTMLElement && document.activeElement !== document.body) document.activeElement.blur();
     setStoryOpen(false);
     setViewer((v) => (v.open ? { ...v, open: false } : v));
     setSaveError(null);
@@ -296,10 +295,18 @@ function PlayerFor({
     else requestClose();
   };
 
-  const choose = (k: Tier) => {
+  /** tap a model answer: choose / switch to it; the chosen one again clears the choice */
+  const pick = (k: Tier, i: ExampleIndex) => {
     if (qIndex < 0) return;
     haptic();
-    actions.answer(qIndex, k);
+    if (tier === k && example === i) actions.pick(qIndex, null);
+    else actions.pick(qIndex, k, i);
+  };
+
+  /** the child said something else: no answer recorded, on to the next question */
+  const skip = () => {
+    if (qIndex >= 0) actions.pick(qIndex, null);
+    goTo(step + 1);
   };
 
   /** save the finished conversation (live) and go on to `next` */
@@ -377,7 +384,7 @@ function PlayerFor({
   }, [step, ready]);
 
   /* tier chosen / switched or example swapped: announce the new "Povedzte" line */
-  const sayLine = question && tier ? examplesOf(question, tier)[example]?.next : undefined;
+  const sayLine = question && tier ? pickableAnswers(question).find((a) => a.tier === tier && a.example === example)?.answer.next : undefined;
   const onSayLine = useEffectEvent(() => {
     if (sayLine) announce(`${t("player.sayNext")}: ${sayLine}`);
   });
@@ -394,24 +401,25 @@ function PlayerFor({
       e.preventDefault();
       requestClose();
     } else if (e.key === "ArrowLeft") {
-      if (el?.closest('[role="radiogroup"], .cvp-pics')) return;
+      if (el?.closest('.cvp-pics')) return;
       e.preventDefault();
       goBack();
     } else if (
       kind === "question" &&
-      (e.key === "1" || e.key === "2" || e.key === "3") &&
-      el?.closest(".cvp-seg") // WCAG 2.1.4: digits act only while focus is in the tier group
+      /^[1-6]$/.test(e.key) &&
+      el?.closest(".cvp-ans") // WCAG 2.1.4: digits act only while focus is in the answers list
     ) {
       e.preventDefault();
       const i = Number(e.key) - 1;
-      choose(TIERS[i]);
-      // keyboard focus follows the selection, otherwise Enter would re-activate the stale segment
-      document.querySelectorAll<HTMLElement>(".cvp-seg [role=radio]")[i]?.focus({ preventScroll: true });
+      const rows = document.querySelectorAll<HTMLElement>(".cvp-ans__row");
+      rows[i]?.click();
+      // keyboard focus follows the tapped row, otherwise Enter would re-activate the stale one
+      rows[i]?.focus({ preventScroll: true });
     } else if (e.key === "Enter" && !primary.disabled) {
       // Enter on a control activates that control; elsewhere it is the dock button
       // (an already-selected tier / example radio has nothing left to activate, so there
       // Enter moves on: "1/2/3, Enter" works without leaving the keyboard)
-      const onChecked = !!el?.closest('[role="radio"][aria-checked="true"]');
+      const onChecked = !!el?.closest('.cvp-ans__row[aria-checked="true"]');
       if (!onChecked && el && el !== document.body && el.closest('button, a, [role="radio"], summary')) return;
       e.preventDefault();
       primary.run();
@@ -597,20 +605,14 @@ function PlayerFor({
     }
     body = (
       <QuestionStep
+        key={qIndex}
         question={question}
-        index={qIndex}
         contentLang={ex.lang}
         lang={lang}
         tier={tier}
         example={example}
-        onChoose={choose}
-        onUseAnswer={(k, i) => {
-          actions.answer(qIndex, k);
-          actions.setExample(qIndex, i);
-        }}
-        examplesOpen={examplesOpen}
-        onExamplesOpen={setExamplesOpen}
-        onSkip={() => goTo(step + 1)}
+        onPick={pick}
+        onSkip={skip}
         headingRef={headingRef}
         reference={reference}
       />
@@ -703,13 +705,16 @@ function PlayerFor({
               )}
               <div className={step > 0 ? "cvp-dock" : "cvp-dock cvp-dock--single"}>
                 {step > 0 && (
-                  <IconButton
+                  <Button
+                    variant="secondary"
                     icon="chevron-left"
-                    label={t("player.back")}
                     className="cvp-dock__back"
                     onClick={goBack}
                     disabled={saving}
-                  />
+                    aria-keyshortcuts="ArrowLeft"
+                  >
+                    {t("player.back")}
+                  </Button>
                 )}
                 <Button
                   onClick={primary.run}

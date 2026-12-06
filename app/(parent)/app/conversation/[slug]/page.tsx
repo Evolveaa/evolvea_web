@@ -2,16 +2,14 @@ import "@/styles/ds/screens/v2-detail.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { DetailActions } from "@/components/parent/DetailActions";
-import { DetailBefore, DetailMaterials, DetailSkills, DetailWhy, type BeforeStep } from "@/components/parent/DetailSections";
+import { DetailBefore, DetailMaterials, type BeforeStep } from "@/components/parent/DetailSections";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
 import { AreaTag, Cover, DisplayTitle, FactTiles, PrintFrame, V2Icon, areaClass } from "@/components/v2";
-import { contentLangFor, loadConversation, loadConversationAbout, loadConversationCatalog } from "@/lib/conversation/content";
+import { contentLangFor, loadConversation, loadConversationCatalog } from "@/lib/conversation/content";
 import { isReflection, materialsOf, minutesOf } from "@/lib/conversation/meta";
-import { skillTags } from "@/lib/conversation/skillTags";
-import { sourcesFor } from "@/lib/conversation/sources";
-import { getConversationRows } from "@/lib/data/conversation";
+import { getConversationProgress, getConversationRows } from "@/lib/data/conversation";
 import { getActiveChild } from "@/lib/data/parent";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -29,8 +27,8 @@ const NOTHING = /^\s*(žiadne|nič netreba|nothing|none|no materials)/i;
 /**
  * Conversation detail (Design v2 SPEC §3 and §4 "Detail", no tab bar): back link, the exercise's own prints (or its
  * generated cover) on the area tint, the area tag (one label: the format is not repeated next to it), Fraunces title, one-sentence lede, three fact tiles, the one
- * `.btn` (a sticky dock on mobile, directly under the facts on desktop), short skill tags, "Pred začiatkom" as three
- * pictogram tiles, and the closed "Prečo to funguje" card with author chips. No billing UI (lib/billing.ts).
+ * `.btn` (a sticky dock on mobile, directly under the facts on desktop), "Pred začiatkom" as three
+ * pictogram tiles. No research block (that is Profil > Ako to funguje). No billing UI (lib/billing.ts).
  * Opened from Pokrok (`?from=progress`), the back link returns there; otherwise to Cvičenia.
  */
 export default async function ConversationDetailPage({ params, searchParams }: Params & { searchParams: SearchParams }) {
@@ -41,16 +39,15 @@ export default async function ConversationDetailPage({ params, searchParams }: P
 
   const locale = await getLocale();
   const lang = contentLangFor(locale);
-  const [ex, rows] = await Promise.all([loadConversation(slug, lang), getConversationRows()]);
+  const [ex, rows, progress, format] = await Promise.all([loadConversation(slug, lang), getConversationRows(), getConversationProgress(child.id), getFormatter()]);
   // only exercises with an active DB row can be played (the play route 404s otherwise)
   if (!ex || !rows.get(ex.slug)?.is_active) notFound();
 
-  const [t, tp, tv, catalog, about] = await Promise.all([
+  const [t, tp, tv, catalog] = await Promise.all([
     getTranslations("ev"),
     getTranslations("evParent"),
     getTranslations("evV2"),
     loadConversationCatalog(lang),
-    loadConversationAbout(locale),
   ]);
   const reflection = isReflection(ex);
   const contentLang = ex.lang !== locale ? ex.lang : undefined;
@@ -62,6 +59,8 @@ export default async function ConversationDetailPage({ params, searchParams }: P
     reflection ? { icon: "clock", key: "after" } : ex.stimulusKind === "pictures" ? { icon: "phone", key: "pictures" } : { icon: "phone", key: "hold" },
     { icon: "speaker", key: "read" },
   ];
+  const last = progress.get(ex.slug)?.lastAt;
+  const doneOn = last ? format.dateTime(new Date(last), { day: "numeric", month: "long", timeZone: "Europe/Bratislava" }) : null;
   const ages = ex.ageMin === ex.ageMax ? `${ex.ageMin}` : `${ex.ageMin}–${ex.ageMax}`;
 
   return (
@@ -103,12 +102,17 @@ export default async function ConversationDetailPage({ params, searchParams }: P
       <div className="v2d-info">
         <div className="v2-row v2d-meta">
           <AreaTag area={ex.area} />
+          {doneOn && (
+            <span className="v2d-done">
+              <V2Icon name="check" size="xs" />
+              {t("exercise.doneOn", { date: doneOn })}
+            </span>
+          )}
         </div>
         <DisplayTitle as="h1" size={ex.title.length > 30 ? "l" : "xl"} lang={contentLang}>
           {ex.title}
         </DisplayTitle>
         <p className="v2-body v2d-lede">{tv(`detail.lede.${reflection ? "reflection" : ex.stimulusKind}`)}</p>
-        {/* no "tried / last done" marker here: Pokrok is where tried things show (SPEC §0) */}
         {contentLang && <p className="v2-cap v2d-last">{tp("detail.deNote")}</p>}
 
         <FactTiles
@@ -120,12 +124,10 @@ export default async function ConversationDetailPage({ params, searchParams }: P
           ]}
         />
 
-        <DetailActions slug={ex.slug} childId={child.id} titles={titles} title={ex.title} />
+        <DetailActions slug={ex.slug} childId={child.id} titles={titles} title={ex.title} done={doneOn !== null} />
 
-        <DetailSkills tags={skillTags(ex.skills, ex.lang)} lang={contentLang} />
         <DetailBefore steps={steps} />
         {materials && !NOTHING.test(materials) && <DetailMaterials text={materials} lang={contentLang} />}
-        <DetailWhy research={ex.research} sources={sourcesFor(ex.frameworks)} sourceCount={about.references.length} lang={contentLang} />
       </div>
     </div>
   );

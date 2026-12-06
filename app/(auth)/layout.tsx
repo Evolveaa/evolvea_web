@@ -4,14 +4,23 @@ import { getTranslations } from "next-intl/server";
 import AuthLanguage from "@/components/auth/AuthLanguage";
 import { Icon, dsViewport, type IconName } from "@/components/ds";
 import DsRoot from "@/components/ds/DsRoot";
+import { THERAPIST_ENABLED } from "@/lib/therapist";
 
 export const viewport = dsViewport;
 
-const POINTS: { key: "point1" | "point2" | "point3"; icon: IconName }[] = [
-  { key: "point1", icon: "calendar" },
-  { key: "point2", icon: "speech" },
-  { key: "point3", icon: "lock" },
-];
+type PointKey = "point1" | "point2" | "point3" | "point1Solo" | "point2Solo";
+/** B2C (default): the trust lines say nothing about a therapist; with EVOLVEA_THERAPIST=on the original lines return. */
+const POINTS: { key: PointKey; icon: IconName }[] = THERAPIST_ENABLED
+  ? [
+      { key: "point1", icon: "calendar" },
+      { key: "point2", icon: "speech" },
+      { key: "point3", icon: "lock" },
+    ]
+  : [
+      { key: "point1Solo", icon: "calendar" },
+      { key: "point2Solo", icon: "speech" },
+      { key: "point3", icon: "lock" },
+    ];
 
 /**
  * Calm DS frame for sign-in, sign-up and password reset (DESIGN-WEB §3.6, §5.2).
@@ -38,7 +47,7 @@ export default async function AuthLayout({
             Evolvea
           </Link>
           <div className="au-aside__body">
-            <p className="t-large au-aside__title">{t("panel.headline")}</p>
+            <p className="t-large au-aside__title">{t(THERAPIST_ENABLED ? "panel.headline" : "panel.headlineSolo")}</p>
             <ul className="au-trust">
               {POINTS.map(({ key, icon }) => (
                 <li key={key}>

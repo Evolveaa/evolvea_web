@@ -82,7 +82,7 @@
           "tier": "strong",
           "quote": "Sú celé pošliapané. Myslím, že tadiaľ prebehol pes a podupal ich alebo tak.",
           "why": "Spája pošliapanie s pohybom zvieraťa; uvažuje o váhe a náraze.",
-          "next": "Pes? To je dobrý nápad. Čo vidíš na zemi, čo by to potvrdzovalo?"
+          "next": "Pes, to je šikovná úvaha. Čo vidíš na zemi, čo by to potvrdzovalo?"
         },
         {
           "tier": "partial",
@@ -229,7 +229,7 @@
           "tier": "needs",
           "quote": "Pes do nej strčil a otvoril ju.",
           "why": "Nápadité, ale neopiera sa o to, čo je pravdepodobné; nezvažuje možnosti.",
-          "next": "Psy naozaj vedia niečo odtlačiť! Ale pozri sa na bránu. Je dosť veľká a ťažká. Čo je pravdepodobnejšie: že ju niekto nechal otvorenú, alebo že ju otvoril pes?"
+          "next": "Psy naozaj vedia niečo odtlačiť! Ale pozri sa na bránu. Je dosť veľká a ťažká. Čo je pravdepodobnejšie: že ju niekto omylom nechal otvorenú, alebo že ju otvoril pes?"
         },
         {
           "tier": "needs",

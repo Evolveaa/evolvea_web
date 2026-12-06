@@ -8,7 +8,6 @@ import { TIERS, type Tier } from "@/lib/conversation/types";
  *   ?step=N        player step (0 intro, 1 stimulus, 2… questions, last = wrap-up)
  *   &tier=strong|partial|needs   answer the question of that step
  *   &ex=1          the parent picked the second example
- *   &sheet=1       open the all-answers sheet
  *   &dialog=exit   open the exit dialog
  *   &answers=spn-… one letter per question (strong / partial / needs / skipped)
  *
@@ -18,7 +17,6 @@ export interface ReviewQuery {
   step: number;
   tier: Tier | null;
   example: 0 | 1;
-  sheet: boolean;
   exitDialog: boolean;
   answers: (Tier | null)[];
 }
@@ -35,7 +33,6 @@ export function parseReviewQuery(sp: SearchParams): ReviewQuery | null {
     step: Number(step),
     tier: (TIERS as readonly string[]).includes(tier ?? "") ? (tier as Tier) : null,
     example: one(sp.ex) === "1" ? 1 : 0,
-    sheet: one(sp.sheet) === "1",
     exitDialog: one(sp.dialog) === "exit",
     answers: letters.map((c): Tier | null => (c === "s" ? "strong" : c === "p" ? "partial" : c === "n" ? "needs" : null)),
   };

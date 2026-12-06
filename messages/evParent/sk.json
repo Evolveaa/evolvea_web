@@ -164,7 +164,6 @@
     "voiceError": "Zmenu sa nepodarilo uložiť. Skúste to znova.",
     "settings": "Nastavenia",
     "app": "O aplikácii",
-    "aboutMethod": "Ako to funguje",
     "privacy": "Súkromie a údaje",
     "account": "Účet",
     "email": "E-mail",
@@ -246,7 +245,8 @@
       "lose": {
         "a": "Profily všetkých detí a ich rozhovory",
         "b": "Správy s logopédom a prípadné nahrávky",
-        "c": "Váš prihlasovací účet"
+        "c": "Váš prihlasovací účet",
+        "bSolo": "Prípadné nahrávky odpovedí"
       },
       "irreversible": "Toto sa nedá vrátiť späť. Nič z toho nevieme obnoviť.",
       "typeLabel": "Na potvrdenie napíšte {word}",
@@ -263,7 +263,9 @@
     "disclaimer": "Evolvea podporuje rozvoj reči a myslenia doma, nenahrádza logopéda.",
     "statConversations": "{n, plural, one {# rozhovor} few {# rozhovory} other {# rozhovorov}}",
     "statExercises": "{n, plural, one {# cvičenie} few {# cvičenia} other {# cvičení}}",
-    "ageLabel": "Vek dieťaťa"
+    "ageLabel": "Vek dieťaťa",
+    "deleteBodySolo": "Natrvalo sa odstráni profil dieťaťa a všetky záznamy z rozhovorov. Toto sa nedá vrátiť späť.",
+    "help": "Pomoc"
   },
   "about": {
     "intro": "Ako fungujú cvičenia, z akého výskumu vychádzajú a čo je dobré vedieť.",
