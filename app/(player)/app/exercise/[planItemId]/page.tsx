@@ -1,4 +1,5 @@
 import { notFound, redirect } from "next/navigation";
+import { VOICE_ENABLED } from "@/lib/voice";
 import { getLocale } from "next-intl/server";
 import ConversationPlayer from "@/components/conversation/ConversationPlayer";
 import PlayerUnavailable from "@/components/conversation/PlayerUnavailable";
@@ -64,7 +65,7 @@ export default async function ExercisePage({
     .select("speech_consent_at, therapist_id, birth_year")
     .eq("id", item.plans.child_id)
     .maybeSingle();
-  const speechConsent = !!childRow?.speech_consent_at;
+  const speechConsent = VOICE_ENABLED && !!childRow?.speech_consent_at;
 
   const exercise = item.exercises as ExerciseRow;
   const content = tryParseExerciseContent(exercise.content);
@@ -123,6 +124,7 @@ export default async function ExercisePage({
       mode="live"
       closeHref={closeHref}
       speechConsent={speechConsent}
+      voiceAvailable={VOICE_ENABLED}
       next={next}
     />
   );

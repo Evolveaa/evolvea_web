@@ -92,6 +92,7 @@ export default function ExercisePlayer({
   mode,
   closeHref,
   speechConsent = false,
+  voiceAvailable = true,
   next = null,
 }: {
   exercise: ExerciseRow;
@@ -102,6 +103,7 @@ export default function ExercisePlayer({
   mode: "live" | "preview";
   closeHref: string;
   speechConsent?: boolean;
+  voiceAvailable?: boolean;
   /** Next item in today's queue — powers the "one more" chain after saving. */
   next?: { href: string; title: string; domain: ExerciseDomain } | null;
   /** Streak as it reads once this session lands. Kept for the callers; never shown (no streaks for parents). */
@@ -623,6 +625,7 @@ export default function ExercisePlayer({
               childId={childId}
               exerciseId={exercise.id}
               speechConsent={speechConsent}
+              voiceAvailable={voiceAvailable}
               recordingLive={mode === "live"}
             />
           )}

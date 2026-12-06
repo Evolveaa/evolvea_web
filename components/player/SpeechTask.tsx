@@ -30,6 +30,7 @@ export default function SpeechTask({
   childId,
   exerciseId,
   speechConsent,
+  voiceAvailable = true,
   recordingLive,
 }: TaskProps<SpeechItemsContent>) {
   const t = useTranslations("player");
@@ -49,6 +50,7 @@ export default function SpeechTask({
   // (live, with parental consent, in a browser that supports it).
   const recordMode =
     isDescribe &&
+    voiceAvailable &&
     !!recordingLive &&
     !!speechConsent &&
     !!childId &&
@@ -58,7 +60,7 @@ export default function SpeechTask({
   // When it's a describe exercise but recording can't run yet, we still SHOW
   // the feature — a calm preview that makes clear the child records here, and
   // says what turns it on — so it's visibly part of the exercise.
-  const recordPreview = isDescribe && !recordMode;
+  const recordPreview = isDescribe && !recordMode && voiceAvailable;
   const previewReason: "consent" | "preview" | "unsupported" = !recorderSupported
     ? "unsupported"
     : recordingLive && !speechConsent

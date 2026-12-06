@@ -1,4 +1,5 @@
 import "@/styles/ds/screens/profile-v2.css";
+import { VOICE_ENABLED } from "@/lib/voice";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import pkg from "@/package.json";
@@ -90,7 +91,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
     };
   }
 
-  const voice = { show: !!therapist || !!child.speech_consent_at, on: !!child.speech_consent_at };
+  const voice = { show: VOICE_ENABLED && (!!therapist || !!child.speech_consent_at), on: !!child.speech_consent_at };
   const state = sub ? accessState(sub, now) : null;
   const connectPreview: ConnectPreview | undefined =
     sheet === "connect" ? "open" : sheet === "connect-error" ? "error" : sheet === "connect-done" ? "done" : undefined;

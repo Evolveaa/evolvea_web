@@ -179,5 +179,20 @@
     "appP2": "Údaje sú uložené u poskytovateľa databázy Supabase a vidíte ich len vy a logopéd, s ktorým ste sa prepojili. Všetky údaje dieťaťa aj celý účet môžete kedykoľvek natrvalo vymazať v Profile. Hlas dieťaťa nenahrávame, kým na to v Profile výslovne nedáte súhlas. Ak súhlas dáte, nahrávka sa na prepis a vyhodnotenie odošle technickým poskytovateľom OpenAI a Deepgram (USA).",
     "contactH": "Kontakt",
     "contactP": "S čímkoľvek k údajom nám napíšte na info@evolvea.sk."
+  },
+  "support": {
+    "metaTitle": "Podpora · Evolvea",
+    "title": "Podpora",
+    "lead": "Napíšte nám na info@evolvea.sk. Odpovieme zvyčajne do 2 pracovných dní.",
+    "q1": "Ako získam účet?",
+    "a1": "Účty pre rodičov otvárame postupne. Zapíšte sa na čakaciu listinu na evolvea.sk a ozveme sa vám.",
+    "q2": "Ako sa prepojím s logopédom?",
+    "a2": "Logopéd vám dá kód. V aplikácii ho zadáte v Profile cez „Prepojiť kódom“.",
+    "q3": "Ako vymažem údaje alebo účet?",
+    "a3": "V aplikácii v Profile: „Vymazať údaje dieťaťa“ alebo „Vymazať účet“. Vymazanie je trvalé.",
+    "q4": "Nahrádza Evolvea logopéda?",
+    "a4": "Nie. Evolvea podporuje rozvoj reči a myslenia doma. Ak máte o vývin dieťaťa obavy, poraďte sa s odborníkom.",
+    "contactH": "Kontakt",
+    "contactP": "E-mail: info@evolvea.sk"
   }
 }

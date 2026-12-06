@@ -179,5 +179,20 @@
     "appP2": "Die Daten liegen bei unserem Datenbankanbieter Supabase und sind nur für Sie und den Logopäden sichtbar, mit dem Sie sich verbunden haben. Alle Daten Ihres Kindes und Ihr ganzes Konto können Sie jederzeit im Profil endgültig löschen. Die Stimme Ihres Kindes nehmen wir nur auf, wenn Sie dies im Profil ausdrücklich erlauben. Wenn Sie zustimmen, wird die Aufnahme zur Transkription und Auswertung an unsere technischen Dienstleister OpenAI und Deepgram (USA) gesendet.",
     "contactH": "Kontakt",
     "contactP": "Bei allen Fragen zu Ihren Daten schreiben Sie uns an info@evolvea.sk."
+  },
+  "support": {
+    "metaTitle": "Hilfe · Evolvea",
+    "title": "Hilfe",
+    "lead": "Schreiben Sie uns an info@evolvea.sk. Wir antworten meist innerhalb von 2 Werktagen.",
+    "q1": "Wie bekomme ich ein Konto?",
+    "a1": "Elternkonten öffnen wir schrittweise. Tragen Sie sich auf evolvea.sk in die Warteliste ein, wir melden uns.",
+    "q2": "Wie verbinde ich mich mit der Logopädie?",
+    "a2": "Sie erhalten einen Code von Ihrer Logopädin oder Ihrem Logopäden. Geben Sie ihn in der App unter Profil → „Mit Code verbinden“ ein.",
+    "q3": "Wie lösche ich Daten oder mein Konto?",
+    "a3": "In der App unter Profil: „Daten des Kindes löschen“ oder „Konto löschen“. Das Löschen ist endgültig.",
+    "q4": "Ersetzt Evolvea die Logopädie?",
+    "a4": "Nein. Evolvea unterstützt Sprache und Denken zu Hause. Wenn Sie sich um die Entwicklung Ihres Kindes sorgen, wenden Sie sich an Fachleute.",
+    "contactH": "Kontakt",
+    "contactP": "E-Mail: info@evolvea.sk"
   }
 }

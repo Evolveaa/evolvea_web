@@ -27,6 +27,8 @@ export interface TaskProps<C> {
   speechConsent?: boolean;
   /** Live mode only — preview never records. */
   recordingLive?: boolean;
+  /** False while voice recording is switched off for the whole service (lib/voice.ts): no recording UI at all. */
+  voiceAvailable?: boolean;
 }
 
 const PRAISE_COUNT = 6;

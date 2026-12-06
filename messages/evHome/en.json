@@ -179,5 +179,20 @@
     "appP2": "The data is stored with our database provider Supabase and is visible only to you and the speech therapist you connected with. You can permanently delete all of your child’s data, and your whole account, in Profile at any time. We never record your child’s voice unless you explicitly allow it in Profile. If you do, the recording is sent for transcription and assessment to our technical providers OpenAI and Deepgram (USA).",
     "contactH": "Contact",
     "contactP": "For anything about your data, write to info@evolvea.sk."
+  },
+  "support": {
+    "metaTitle": "Support · Evolvea",
+    "title": "Support",
+    "lead": "Write to us at info@evolvea.sk. We usually reply within 2 working days.",
+    "q1": "How do I get an account?",
+    "a1": "We open parent accounts gradually. Join the waiting list at evolvea.sk and we will get in touch.",
+    "q2": "How do I connect a speech therapist?",
+    "a2": "Your speech therapist gives you a code. Enter it in the app under Profile → “Connect with a code”.",
+    "q3": "How do I delete data or my account?",
+    "a3": "In the app, under Profile: “Delete child's data” or “Delete account”. Deletion is permanent.",
+    "q4": "Does Evolvea replace a speech therapist?",
+    "a4": "No. Evolvea supports speech and thinking at home. If you are worried about your child's development, talk to a professional.",
+    "contactH": "Contact",
+    "contactP": "E-mail: info@evolvea.sk"
   }
 }
