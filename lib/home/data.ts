@@ -1,15 +1,14 @@
 import type { Area, ConversationExercise, ConversationSummary, Tier } from "@/lib/conversation/types";
-import { AREAS } from "@/lib/conversation/types";
 
 /**
  * Pure helpers behind the parents' homepage "/" (design/home-b2c). Everything the
- * page says about the content — how many conversations exist, which ages they
- * cover, how many fit an N-year-old — is computed from the conversation catalog
+ * page says about the content — which areas exist and which ages they cover — is
+ * computed from the conversation catalog
  * (cv-NN ageMin/ageMax), never typed in. Isomorphic: used by the server loader
  * and by the unit tests.
  */
 
-/** Order of the five areas on the page (the design shows two large cards first). */
+/** Order of the areas on the page. */
 export const HOME_AREAS: readonly Area[] = ["stories", "logic", "feelings", "sounds", "thinking"];
 
 type AgeRange = Pick<ConversationSummary, "ageMin" | "ageMax">;
@@ -184,11 +183,6 @@ export function eveningScreens(ex: ConversationExercise, q: number, nth: 0 | 1):
     say: firstSentences(answer.next, SAY_SENTENCES),
     next: ex.questions[q + 1]?.text ?? null,
   };
-}
-
-/** Number of distinct areas present in the catalog (counted, not typed). */
-export function areaCount(catalog: readonly { area: Area }[]): number {
-  return AREAS.filter((a) => catalog.some((c) => c.area === a)).length;
 }
 
 /** Share URL a family gets after joining (`?od=<code>`). */

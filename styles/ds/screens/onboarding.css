@@ -26,7 +26,7 @@
 .ev .v2-onb__lede { margin: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.5; max-width: 30em; }
 .ev .v2-onb__cap { font-size: 13px; line-height: 1.3; color: var(--ink-3); }
 
-.ev .v2-onb__stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); }
+.ev .v2-onb__stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-top: 1px solid var(--rule); }
 .ev .v2-onb__stats > div { padding: 14px 0 0; display: grid; gap: 4px; align-content: start; }
 .ev .v2-onb__stats > div + div { padding-left: 14px; border-left: 1px solid var(--rule); }
 .ev .v2-onb__stats .v2-num { font-size: 30px; white-space: nowrap; }

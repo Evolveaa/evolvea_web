@@ -67,7 +67,7 @@
     "child": "Kind"
   },
   "worlds": {
-    "line": "{areas, select, 5 {Gespräche in fünf Bereichen.} other {Gespräche in # Bereichen.}}",
+    "h2": "Gespräche, die Ihrem Kind Freude machen.",
     "line2": "Vorerst auf Slowakisch. Meist 10⁠–⁠15 Minuten pro Abend."
   },
   "talks": {

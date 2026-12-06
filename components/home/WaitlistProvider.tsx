@@ -8,8 +8,6 @@ import { INITIAL_WAITLIST, settleJoin, startJoin, type Placement, type WaitlistS
 export type { Placement, Phase, SaveError, WaitlistState } from "@/lib/waitlist/state";
 
 export interface HomeContext {
-  total: number;
-  areaCount: number;
   /** families on the list, only when the real number is above the threshold */
   count: number | null;
 }

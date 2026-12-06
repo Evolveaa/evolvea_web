@@ -270,69 +270,43 @@
 .hm .hm-bub-kid{align-self:flex-end;margin-top:-10px;right:auto;bottom:auto;font-size:17px}
 }
 
-/* ---------- five worlds ---------- */
-.hm .hm-worlds-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 40px;align-items:end}
-.hm .hm-bignum{font-size:clamp(6rem,17vw,13.5rem);line-height:.9;letter-spacing:-.04em;font-weight:500;color:var(--acc);font-variant-numeric:tabular-nums}
-.hm .hm-worlds-h,.hm .hm-worlds-l2{font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.12;letter-spacing:-.025em;font-weight:500;text-wrap:balance}
-.hm .hm-worlds-l2{margin-top:6px;color:var(--soft)}
-.hm .hm-worlds-top>div:last-child{padding-bottom:.4em}
-@media (max-width:699px){
-.hm .hm-worlds-top{grid-template-columns:minmax(0,1fr);gap:14px}
-}
-/* five area cards (AreaCards): 2 large + 3 small at desktop, 2 columns with the
-   fifth card lying across both on a tablet, 1 column on a phone. --ac is the area colour. */
-.hm .hm-acards{list-style:none;padding:0;margin:clamp(40px,5vw,64px) 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.hm .hm-acard{--ac:var(--acc);display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
-.hm .hm-acard-pic{position:relative;aspect-ratio:16/10;overflow:hidden;background:#F4F2EC;border-bottom:1px solid var(--hair)}
+/* ---------- the areas (AreaCards): compact, no counts, the whole section fits one screen ---------- */
+.hm .hm-sec.hm-worlds{padding-top:clamp(88px,11vw,140px)}
+.hm .hm-worlds-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px}
+.hm .hm-worlds-h{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.1;letter-spacing:-.025em;font-weight:500;text-wrap:balance}
+.hm .hm-worlds-l2{font-size:15px;line-height:1.5;color:var(--muted)}
+/* phone: one column of rows, a small picture beside the name */
+.hm .hm-acards{list-style:none;padding:0;margin:clamp(22px,3vw,36px) 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.hm .hm-acard{--ac:var(--acc);display:flex;align-items:center;gap:14px;min-width:0;padding:8px 14px 8px 8px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
+.hm .hm-acard-pic{position:relative;flex:0 0 92px;aspect-ratio:4/3;overflow:hidden;border-radius:12px;background:#F4F2EC}
 .hm .hm-acard-pic img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:var(--op,50% 50%);transition:transform .9s var(--ease)}
-/* each picture is shown whole or nearly whole: the map lies on its own table colour (contain),
-   the 4:3 scenes lose only sky (balloon) or the top of the cliffs (waterfall, VODA / PÁD stay) */
-.hm .hm-acard[data-area="stories"]{--op:50% 30%}
-.hm .hm-acard[data-area="logic"] .hm-acard-pic img{object-fit:contain}
-.hm .hm-acard[data-area="sounds"]{--op:50% 88%}
-/* one column: the 4:3 scenes are shown whole (the map labels would be too small at 16:10) */
-@media (max-width:699px){
-.hm .hm-acard[data-area="stories"] .hm-acard-pic,.hm .hm-acard[data-area="logic"] .hm-acard-pic,.hm .hm-acard[data-area="sounds"] .hm-acard-pic{aspect-ratio:4/3}
-}
-.hm .hm-acard-txt{flex:1;display:flex;flex-direction:column;padding:20px 22px 22px}
-.hm .hm-acard-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
-.hm .hm-acard-age{font-size:12.5px;font-weight:500;letter-spacing:.02em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.hm .hm-acard h3{display:flex;align-items:center;gap:10px;font-size:1.32rem;line-height:1.15;letter-spacing:-.02em;font-weight:500}
-.hm .hm-acard h3 i{width:9px;height:9px;border-radius:50%;background:var(--ac);flex:none}
-.hm .hm-acard p{margin-top:8px;font-size:14.5px;line-height:1.5;color:var(--soft);text-wrap:pretty;max-width:46ch}
-.hm .hm-acard-talks{list-style:none;padding:0;margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr);column-gap:28px;border-top:1px solid var(--hair)}
-.hm .hm-acard-talks li{display:flex;align-items:center;gap:11px;min-height:40px;padding:9px 0;border-bottom:1px solid var(--hair);font-size:14px;line-height:1.3;color:var(--ink)}
-.hm .hm-acard-talks li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--ac);opacity:.75}
+.hm .hm-acard[data-area="stories"]{--op:50% 35%}
+.hm .hm-acard[data-area="sounds"]{--op:50% 80%}
+.hm .hm-acard-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.hm .hm-acard h3{display:flex;align-items:center;gap:8px;font-size:1.06rem;line-height:1.2;letter-spacing:-.015em;font-weight:500}
+.hm .hm-acard h3 i{width:8px;height:8px;border-radius:50%;background:var(--ac);flex:none}
+.hm .hm-acard p{font-size:13.5px;line-height:1.4;color:var(--soft);text-wrap:pretty}
+.hm .hm-acard-age{font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-.hm .hm-acard:hover{transform:translateY(-4px);box-shadow:0 30px 60px -40px rgba(25,24,19,.38);border-color:var(--line2)}
-.hm .hm-acard:hover .hm-acard-pic img{transform:scale(1.035)}
+.hm .hm-acard:hover{transform:translateY(-3px);box-shadow:0 24px 48px -34px rgba(25,24,19,.38);border-color:var(--line2)}
+.hm .hm-acard:hover .hm-acard-pic img{transform:scale(1.04)}
 }
+/* tablet: the same rows in two columns, the fifth across both */
 @media (min-width:700px){
-.hm .hm-acards{grid-template-columns:repeat(2,minmax(0,1fr))}
-.hm .hm-acard:last-child:nth-child(odd){grid-column:1 / -1;flex-direction:row}
-.hm .hm-acard:last-child:nth-child(odd) .hm-acard-pic{flex:0 0 50%;aspect-ratio:auto;min-height:250px;border-bottom:0;border-right:1px solid var(--hair)}
-/* the lying card's frame is taller than the 16:10 art below ~840 px: show it whole on the
-   frame's own #F4F2EC (the art's background), so the bubble's edge is not cut off */
-.hm .hm-acard:last-child:nth-child(odd) .hm-acard-pic img{object-fit:contain}
-.hm .hm-acard:last-child:nth-child(odd) .hm-acard-txt{justify-content:center;padding:28px}
+.hm .hm-acards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hm .hm-acard:last-child:nth-child(odd){grid-column:1 / -1}
+.hm .hm-acard-pic{flex-basis:112px}
 }
+/* desktop: five small tiles in one row, the picture on top */
 @media (min-width:1040px){
-.hm .hm-acards{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
-.hm .hm-acard,.hm .hm-acard:last-child:nth-child(odd){grid-column:span 2;flex-direction:column}
-.hm .hm-acard.hm-acard-l{grid-column:span 3}
-.hm .hm-acard:last-child:nth-child(odd) .hm-acard-pic{flex:none;aspect-ratio:16/10;min-height:0;border-right:0;border-bottom:1px solid var(--hair)}
-.hm .hm-acard:last-child:nth-child(odd) .hm-acard-txt{justify-content:flex-start;padding:20px 22px 22px}
-/* the small cards keep two lines for the description, so their titles start on one line */
-.hm .hm-acard:not(.hm-acard-l) p{min-height:1.5em}
-.hm .hm-acard-l .hm-acard-txt{padding:24px 28px 26px}
-.hm .hm-acard-l h3{font-size:1.6rem}
-.hm .hm-acard-l p{font-size:15.5px}
-/* two columns filled top to bottom (--rows from AreaCards), so the left one is always the full one;
-   each row's hairline is drawn by its left item across both columns */
-.hm .hm-acard-l .hm-acard-talks{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(var(--rows,3),auto)}
-.hm .hm-acard-l .hm-acard-talks li{position:relative;border-bottom:0}
-.hm .hm-acard-l .hm-acard-talks li.hm-c1::after{content:"";position:absolute;left:0;bottom:0;width:calc(200% + 28px);height:1px;background:var(--hair)}
-.hm .hm-acard-l .hm-acard-talks li{font-size:14.5px}
+.hm .hm-acards{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.hm .hm-acard:last-child:nth-child(odd){grid-column:auto}
+.hm .hm-acard{flex-direction:column;align-items:stretch;gap:0;padding:0;border-radius:20px}
+.hm .hm-acard-pic{flex:none;border-radius:0;border-bottom:1px solid var(--hair)}
+.hm .hm-acard-txt{padding:14px 16px 16px;gap:5px}
+.hm .hm-acard h3{font-size:1.1rem}
+.hm .hm-acard p{min-height:2.8em}
+.hm .hm-acard-age{margin-top:2px}
 }
 
 .hm .hm-refs{margin-top:28px}

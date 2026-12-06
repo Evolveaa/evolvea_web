@@ -67,7 +67,7 @@
     "child": "Dieťa"
   },
   "worlds": {
-    "line": "{areas, select, 5 {rozhovorov v piatich oblastiach.} other {rozhovorov v # oblastiach.}}",
+    "h2": "Rozhovory, ktoré dieťa bavia.",
     "line2": "Po slovensky. Zvyčajne 10⁠–⁠15 minút za večer."
   },
   "talks": {

@@ -1,5 +1,4 @@
 import {
-  CONVERSATION_SLUGS,
   contentLangFor,
   loadConversation,
   loadConversationAbout,
@@ -10,7 +9,6 @@ import sourcesJson from "@/content/exercises/conversation/sources.json";
 import {
   ageSpan,
   areaCards,
-  areaCount,
   eveningScreens,
   liveAge,
   liveExchange,
@@ -27,9 +25,7 @@ export interface HomeData {
   lang: ContentLang;
   lo: number;
   hi: number;
-  total: number;
-  areaCount: number;
-  /** the five area cards: name, age range and every conversation title (content language) */
+  /** the area tiles: name and age range (titles stay in the data for tests, the page shows no counts) */
   areas: AreaCard[];
   live: LiveExchange[];
   liveAge: number | null;
@@ -81,8 +77,6 @@ export async function loadHomeData(locale: string): Promise<HomeData> {
     lang,
     lo,
     hi,
-    total: catalog.length || CONVERSATION_SLUGS.length,
-    areaCount: areaCount(catalog),
     areas: areaCards(catalog),
     live,
     liveAge: liveAge(live),

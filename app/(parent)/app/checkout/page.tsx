@@ -36,7 +36,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
     monthlyPrice(),
     getConversationRows(),
   ]);
-  /* the "20 rozhovorov" benefit is promised only once the conversation rows exist */
+  /* the conversations benefit is promised only once the conversation rows exist */
   const conversationsAvailable = conversationRows.size > 0;
   const state = accessState(sub);
   const back = sp.from === "home" ? { href: "/app", label: tp("back.exercises") } : { href: "/app/profile", label: tp("back.profile") };

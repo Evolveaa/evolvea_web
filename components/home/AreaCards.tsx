@@ -19,50 +19,30 @@ const ALT: Record<Area, string> = {
 };
 
 /**
- * The five areas as cards: the whole illustration of the area, its name, a
- * one-line description, the age range it covers and every conversation title
- * as a quiet list (all equal, no filter). In the two large cards the list runs in two
- * columns filled top to bottom (--rows = half the titles, rounded up; the left column,
- * .hm-c1, draws each row's hairline across both). Two large cards on top and three below at desktop,
- * two columns on a tablet (the fifth card lies across both), one on a phone.
- * Titles, ages and order come from the catalog; only the descriptions are copy.
+ * The areas as compact tiles: a crop of the area's illustration, its name, one
+ * short line and the age range it covers. No counts and no list of titles: the
+ * catalog grows, the tiles stay the same. Five in a row at desktop (the whole
+ * section fits one screen), two columns of rows on a tablet, one column of rows
+ * with a small picture on a phone. Ages and order come from the catalog; only the
+ * descriptions are copy.
  */
-export default async function AreaCards({ areas, art, lang }: { areas: AreaCard[]; art: Record<Area, string>; lang: string }) {
+export default async function AreaCards({ areas, art }: { areas: AreaCard[]; art: Record<Area, string> }) {
   const t = await getTranslations("evHome");
   return (
     <ul className="hm-acards">
       {areas.map((a, i) => (
-        <li
-          key={a.area}
-          className={`hm-acard${i < 2 ? " hm-acard-l" : ""}`}
-          data-area={a.area}
-          data-r={i < 2 ? i : i - 2}
-          style={{ ["--ac" as string]: DOT[a.area] }}
-        >
+        <li key={a.area} className="hm-acard" data-area={a.area} data-r={i} style={{ ["--ac" as string]: DOT[a.area] }}>
           <div className="hm-acard-pic">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={art[a.area]} alt={t(`talks.${ALT[a.area]}`)} loading="lazy" decoding="async" />
           </div>
           <div className="hm-acard-txt">
-            <div className="hm-acard-head">
-              <h3>
-                <i aria-hidden="true" />
-                {t(`talks.${a.area}`)}
-              </h3>
-              <span className="hm-acard-age">{t("talks.ages", { lo: a.lo, hi: a.hi })}</span>
-            </div>
+            <h3>
+              <i aria-hidden="true" />
+              {t(`talks.${a.area}`)}
+            </h3>
             <p>{t(`talks.${a.area}D`)}</p>
-            <ul className="hm-acard-talks" lang={lang} style={{ ["--rows" as string]: Math.ceil(a.talks.length / 2) }}>
-              {a.talks.map((c, k) => (
-                <li
-                  key={c.slug}
-                  className={k < Math.ceil(a.talks.length / 2) ? "hm-c1" : undefined}
-                  title={c.full !== c.title ? c.full : undefined}
-                >
-                  {c.title}
-                </li>
-              ))}
-            </ul>
+            <span className="hm-acard-age">{t("talks.ages", { lo: a.lo, hi: a.hi })}</span>
           </div>
         </li>
       ))}

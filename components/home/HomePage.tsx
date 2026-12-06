@@ -21,19 +21,17 @@ const ICON = "/home/icon.svg";
 
 /**
  * "/" for parents (design/home-b2c/TEASER.md): a short, strong teaser — hero,
- * moment, five areas, then the two pictures of how an evening looks and why it
+ * moment, the areas, then the two pictures of how an evening looks and why it
  * works (with the research behind it), and the closing. Server component: copy
- * from the evHome messages, content (counts, ages, real questions, sources) from
+ * from the evHome messages, content (ages, real questions, sources) from
  * HomeData. Interactive parts are small client islands; the two waiting-list cards
  * share state through WaitlistProvider.
  */
 export default async function HomePage({ data, count }: { data: HomeData; count: number | null }) {
   const t = await getTranslations("evHome");
-  const { lang, lo, hi, total, areaCount } = data;
+  const { lang, lo, hi } = data;
 
   const ctx = {
-    total,
-    areaCount,
     count: showCount(count) ? count : null,
   };
 
@@ -102,19 +100,13 @@ export default async function HomePage({ data, count }: { data: HomeData; count:
             </div>
           </section>
 
-          {/* ============ FIVE WORLDS ============ */}
-          <section id="svety" className="hm-sec hm-wrap" aria-labelledby="svety-h">
+          {/* ============ THE AREAS (no counts: the catalog grows) ============ */}
+          <section id="svety" className="hm-sec hm-worlds hm-wrap" aria-labelledby="svety-h">
             <div className="hm-worlds-top" data-r="0">
-              <div className="hm-bignum" aria-hidden="true"><span data-count={total}>{total}</span></div>
-              <div>
-                <h2 className="hm-worlds-h" id="svety-h">
-                  <span className="hm-sr">{total} </span>
-                  {t("worlds.line", { areas: areaCount })}
-                </h2>
-                <p className="hm-worlds-l2">{t("worlds.line2")}</p>
-              </div>
+              <h2 className="hm-worlds-h" id="svety-h">{t("worlds.h2")}</h2>
+              <p className="hm-worlds-l2">{t("worlds.line2")}</p>
             </div>
-            <AreaCards areas={data.areas} art={data.art} lang={lang} />
+            <AreaCards areas={data.areas} art={data.art} />
           </section>
 
           {/* ============ HOW AN EVENING LOOKS ============ */}

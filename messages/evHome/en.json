@@ -67,7 +67,7 @@
     "child": "Child"
   },
   "worlds": {
-    "line": "{areas, select, 5 {conversations in five areas.} other {conversations in # areas.}}",
+    "h2": "Conversations your child enjoys.",
     "line2": "In Slovak for now. Usually 10⁠–⁠15 minutes an evening."
   },
   "talks": {
