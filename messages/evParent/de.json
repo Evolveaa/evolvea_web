@@ -200,7 +200,7 @@
     "set": {
       "title": "Einstellungen",
       "theme": "Darstellung",
-      "themeAuto": "Wie System",
+      "themeAuto": "Auto",
       "textSize": "Textgröße",
       "language": "Sprache",
       "voice": "Sprachaufnahme",

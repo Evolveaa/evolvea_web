@@ -471,3 +471,18 @@
 .ev .v2-code__msg { display: flex; gap: 8px; align-items: flex-start; margin: 0; min-height: 3em; font-size: 14px; line-height: 1.45; color: var(--ink-3); }
 .ev .v2-code__msg .v2-ic { flex: none; margin-top: 2px; }
 .ev .v2-code__msg--err { color: var(--danger); font-weight: 500; }
+
+/* Status-bar backdrop: under a notch (iOS app, iOS Safari with viewport-fit=cover) the page scrolled
+   under the clock and battery. A fixed strip of the page ground covers the safe area; it is 0 px tall
+   wherever there is no inset. Above content and the tab bar (z 20), below sheets and dialogs. */
+.ev.ev-v2::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--safe-top);
+  background: var(--paper);
+  z-index: 30;
+  pointer-events: none;
+}

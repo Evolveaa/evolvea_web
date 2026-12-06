@@ -200,7 +200,7 @@
     "set": {
       "title": "Settings",
       "theme": "Appearance",
-      "themeAuto": "System",
+      "themeAuto": "Auto",
       "textSize": "Text size",
       "language": "Language",
       "voice": "Voice recording",

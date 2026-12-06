@@ -200,7 +200,7 @@
     "set": {
       "title": "Nastavenia",
       "theme": "Vzhľad",
-      "themeAuto": "Podľa systému",
+      "themeAuto": "Systém",
       "textSize": "Veľkosť textu",
       "language": "Jazyk",
       "voice": "Nahrávanie hlasu",
