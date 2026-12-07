@@ -265,7 +265,9 @@
     "statExercises": "{n, plural, one {# cvičenie} few {# cvičenia} other {# cvičení}}",
     "ageLabel": "Vek dieťaťa",
     "deleteBodySolo": "Natrvalo sa odstráni profil dieťaťa a všetky záznamy z rozhovorov. Toto sa nedá vrátiť späť.",
-    "help": "Pomoc"
+    "help": "Pomoc",
+    "yourData": "Vaše údaje",
+    "privacyPolicy": "Celé zásady ochrany súkromia"
   },
   "about": {
     "intro": "Ako fungujú cvičenia, z akého výskumu vychádzajú a čo je dobré vedieť.",

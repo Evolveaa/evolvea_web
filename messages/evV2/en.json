@@ -50,9 +50,6 @@
     "kicker": "For parents of children aged 6 to 12",
     "title1": "A short conversation that grows language and thinking.",
     "lead1": "You read and ask, your child talks. After every answer you get the next sentence to say.",
-    "statEvening": "per evening",
-    "statSources": "scientific sources",
-    "minUnit": "min",
     "continue": "Continue",
     "start": "Start",
     "starting": "Setting up…",
@@ -62,14 +59,6 @@
     "privacy": "Data in the EU · first name and age only",
     "haveCode": "I have a code from a therapist",
     "signOut": "Sign out",
-    "questions": [
-      "Why do you think so?",
-      "How do you know?"
-    ],
-    "sayKicker": "Say",
-    "sayText": "“Good idea! That is another way to sort. Would the car belong here?”",
-    "exampleTitle": "What does not belong here?",
-    "exampleMeta": "Logic · 8–12 min",
     "title2": "What one evening looks like",
     "lead2": "You hold the phone. You show your child only the picture.",
     "stepRead": "You read the intro",
@@ -79,8 +68,8 @@
     "title3": "Who will practise?",
     "lead3": "A first name and an age are enough. You can change both later in Profile.",
     "nameLabel": "First name",
-    "namePlaceholder": "Child",
-    "defaultName": "Child",
+    "namePlaceholder": "e.g. Max",
+    "defaultName": "Your child",
     "ageLabel": "Child's age",
     "ageOption": "{n} years",
     "errors": {
@@ -91,15 +80,14 @@
     "codeBack": "Continue without a code",
     "codeTitle": "Code from a therapist",
     "codeLead": "It came with your invitation. It connects you with the therapist.",
-    "statMinutes": "10–20",
-    "statMinutesLabel": "minutes"
+    "ageNeeded": "Please choose your child’s age."
   },
   "home": {
     "greetingName": "{greeting}, {name}.",
     "greeting": "{greeting}.",
     "tagResume": "In progress",
     "tagPlan": "From your therapist",
-    "tagToday": "Suggested for today",
+    "tagToday": "For today",
     "tagFirst": "Start here",
     "position": "Question {n} of {total}",
     "positionShort": "Question {n} of {total}",
@@ -155,7 +143,8 @@
       "deleted": "Record deleted.",
       "deleteError": "The record could not be deleted. Please try again.",
       "open": "Show record: {title}",
-      "repeatExercise": "Repeat exercise"
+      "repeatExercise": "Repeat exercise",
+      "skipped": "Something else"
     },
     "therapist": {
       "title": "From your therapist",
@@ -189,7 +178,14 @@
       "19": "nineteen conversations",
       "20": "twenty conversations"
     },
-    "convCount": "{n, plural, one {# conversation} other {# conversations}}"
+    "convCount": "{n, plural, one {# conversation} other {# conversations}}",
+    "draftCard": {
+      "label": "In progress",
+      "action": "Continue",
+      "step": "Question {n} of {total}"
+    },
+    "doneTitle": "Finished conversations",
+    "nothingYet": "Nothing yet"
   },
   "detail": {
     "lede": {
@@ -226,7 +222,10 @@
     "continue": "Continue",
     "restart": "Start over",
     "cancel": "Cancel",
-    "repeat": "Do it again"
+    "repeat": "Do it again",
+    "questionsCount": "{n, plural, one {# question} other {# questions}}",
+    "develops": "Builds: {what}",
+    "viewAnswers": "View answers"
   },
   "plan": {
     "title": "The full plan",
@@ -284,6 +283,14 @@
     "principlesMore": "More about these principles",
     "whyAll": "Why these methods work",
     "sourcesAll": "Sources and methods",
-    "privacyLine": "Your data is stored in the EU and only you can see it. You can delete it any time in Profile."
+    "privacyLine": "Your data is stored in the EU. You can delete it any time in Profile."
+  },
+  "trust": {
+    "line": "Built on research · Data stored in the EU",
+    "whoTitle": "Who is behind Evolvea",
+    "whoBody": "The conversations are based on published research on language and thinking development. They do not replace a speech therapist or a psychologist.",
+    "contact": "Contact:",
+    "aboutTitle": "About Evolvea",
+    "aboutBody": "The conversations are based on published research on speech and thinking development."
   }
 }

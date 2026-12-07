@@ -38,5 +38,19 @@
   "finish": "Abschließen",
   "textSizeOpen": "Textgröße",
   "wrapTitleNone": "Danke für die gemeinsame Zeit.",
-  "pick": "Welche Antwort kam am nächsten?"
+  "pick": "Welche Antwort kam am nächsten?",
+  "record": {
+    "label": "Aufnahme starten",
+    "soon": "In Vorbereitung",
+    "toast": "Aufnahme und Auswertung der Antworten sind in Vorbereitung.",
+    "aria": "Aufnahme starten – in Vorbereitung"
+  },
+  "done": {
+    "title": "Fertig",
+    "at": "{title} · {date}",
+    "back": "Zurück zu den Übungen",
+    "answers": "Antworten ansehen",
+    "reflectTitle": "Noch 5 Minuten?",
+    "reflectBody": "Eine kurze Reflexion"
+  }
 }

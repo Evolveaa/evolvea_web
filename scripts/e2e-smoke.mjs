@@ -150,8 +150,11 @@ const stepName = (page) => page.locator(".cvp-top__step").first().innerText();
   });
   await step("login screen", async () => {
     await go(page, "/login");
+    await seen(page.getByRole("heading", { name: "Vitajte späť" }), "v2 login heading");
     await seen(page.locator("#email"), "e-mail field");
     await seen(page.locator("#password"), "password field");
+    await seen(page.getByText("Údaje uložené v EÚ"), "trust line under the login");
+    expect((await page.getByText(/vidíte ich len vy/i).count()) === 0, "login claims only the family sees the data");
     await shot(page, "01-login", false);
     assertClean(page, "login");
   });
@@ -166,8 +169,11 @@ let cvSeeded = true;
   await step("parent login → Cvičenia (dose + areas)", async () => {
     await login(page, PARENT);
     expect(new URL(page.url()).pathname === "/app", `landed on ${page.url()}`);
-    await seen(page.locator("main h1").first(), "home greeting");
+    await seen(page.locator("main h1").first(), "home heading");
     expect((await page.title()).startsWith("Cvičenia"), `home title is ${await page.title()}`);
+    // no greeting with the account holder's name, no filter chips, one eyebrow "Na dnes" and ONE primary "Začať"
+    expect((await page.getByText(/^(Dobré ráno|Dobrý deň|Dobrý večer)/).count()) === 0, "home still greets the account holder");
+    expect((await page.locator(".v2h-filters").count()) === 0, "home still has area filter chips");
     // exactly three tabs: Cvičenia · Pokrok · Profil (no Správy tab, owner decision 2026-12-05)
     const nav = page.getByRole("navigation").last();
     for (const tab of ["Cvičenia", "Pokrok", "Profil"]) await seen(nav.getByRole("link", { name: new RegExp(`^${tab}`) }), `tab ${tab}`);
@@ -183,6 +189,16 @@ let cvSeeded = true;
     if (!areas) {
       cvSeeded = false;
       console.log("  (no conversation rows yet: area sections omitted)");
+    } else {
+      await seen(page.getByText("Na dnes", { exact: true }).first(), "hero eyebrow 'Na dnes'");
+      expect((await page.locator(".v2h-hero .v2-tag").count()) === 0, "hero repeats the area chip");
+      expect((await page.locator(".v2-xcard").count()) > 0, "no conversation rows");
+      const done = page.locator(".v2-xcard--done");
+      if (await done.count()) {
+        await seen(done.first().locator(".v2-xcard__badge"), "done badge");
+        expect(/Hotové · /.test(await done.first().innerText()), "done card meta is 'Hotové · date'");
+      }
+      await seen(page.getByRole("link", { name: /Postavené na výskume/ }), "trust line at the foot of Cvičenia");
     }
     await shot(page, "10-parent-home");
     await assertCalm(page, "home");
@@ -248,9 +264,21 @@ let cvSeeded = true;
     await seen(page.getByText("Nastavenia", { exact: true }).first(), "settings group");
     await seen(page.locator('main a[href="/app/profile/about"]').first(), "Ako to funguje row");
     await seen(page.getByText("Odhlásiť sa").first(), "sign-out row");
+    expect((await page.getByText("Vymazať účet").count()) === 0 && (await page.getByText("Vymazať údaje dieťaťa").count()) === 0, "Profil still shows the delete rows");
+    await seen(page.getByRole("button", { name: /Pridať ďalšie dieťa/ }), "Pridať dieťa row in the child card");
     await shot(page, "14-parent-profile");
+    // the deletions live under Súkromie a údaje > Vaše údaje
+    await go(page, "/app/profile/privacy");
+    await seen(page.getByRole("heading", { name: "Vaše údaje" }), "Vaše údaje section");
+    await seen(page.getByText("Vymazať účet").first(), "delete account row");
+    await seen(page.getByRole("link", { name: /Celé zásady ochrany súkromia/ }), "link to the full policy");
+    await seen(page.getByRole("link", { name: "info@evolvea.sk" }).first(), "contact");
+    await shot(page, "14b-parent-privacy");
     await assertCalm(page, "profile");
     await go(page, "/app/profile/about");
+    await seen(page.getByText(/Postavené na výskume · Údaje v EÚ/).first(), "trust line on Ako to funguje");
+    await seen(page.getByRole("heading", { name: "O Evolvei" }), "About Evolvea block (no names yet)");
+    expect((await page.locator(".v2-m-qt").count()) === 0, "question-type grid is back");
     if (THERAPIST_ON) await seen(page.locator("#metodika"), "#metodika section");
     else {
       await seen(page.locator("#vyskum"), "#vyskum section");
@@ -304,6 +332,12 @@ let cvSeeded = true;
       // every new question starts with nothing selected, and the primary button is disabled
       expect((await page.locator(".cvp-ans__row.is-on").count()) === 0, `question ${q} starts with a selection`);
       expect((await page.locator(".cvp-say").count()) === 0, `question ${q} shows a "Povedzte" card before a pick`);
+      // the legend of the three marks only on question 1; the recording placeholder is calm, disabled and says "V príprave"
+      expect((await page.locator(".cvp-legend").count()) === (q === 1 ? 1 : 0), `legend count on question ${q}`);
+      expect((await page.locator('.cvp-rec__btn[aria-disabled="true"]').count()) === 1, `recording placeholder missing on question ${q}`);
+      await seen(page.locator(".cvp-rec__btn").getByText("Spustiť nahrávanie", { exact: true }), "recording placeholder label");
+      await seen(page.locator(".cvp-rec__badge").getByText("V príprave", { exact: true }), "recording badge");
+      await seen(page.getByRole("button", { name: "Dieťa povedalo niečo iné" }), `skip button before a pick on question ${q}`);
       expect(await page.locator(".cvp-dock button").last().isDisabled(), `primary enabled on question ${q} before a pick`);
       // tap a model answer: it stays marked, the "Povedzte" card appears
       const rows = page.locator(".cvp-ans__row");
@@ -312,7 +346,25 @@ let cvSeeded = true;
       await page.waitForTimeout(200);
       expect((await page.locator(".cvp-ans__row.is-on").count()) === 1, `exactly one row is marked on question ${q}`);
       await seen(page.locator(".cvp-say"), `"Povedzte" card on question ${q}`);
-      if (q === 1) await shot(page, "23a-cv-question-picked", false);
+      expect((await page.getByRole("button", { name: "Dieťa povedalo niečo iné" }).count()) === 0, `skip stays visible after a pick on question ${q}`);
+      if (q === 1) {
+        // the recording placeholder must not touch the microphone nor send anything
+        await page.evaluate(() => {
+          window.__mic = 0;
+          const md = navigator.mediaDevices;
+          if (md) md.getUserMedia = async () => { window.__mic++; throw new Error("blocked"); };
+        });
+        const writes = [];
+        const onReq = (r) => { if (r.method() !== "GET" && r.method() !== "HEAD" && r.method() !== "OPTIONS") writes.push(`${r.method()} ${r.url()}`); };
+        page.on("request", onReq);
+        await page.locator(".cvp-rec__btn").dispatchEvent("click"); // it sits behind the sticky dock on a short screen
+        await page.waitForTimeout(400);
+        page.off("request", onReq);
+        expect((await page.evaluate(() => window.__mic)) === 0, "recording placeholder asked for the microphone");
+        expect(writes.length === 0, `recording placeholder sent a request: ${writes.join(", ")}`);
+        await seen(page.getByText("Nahrávanie a vyhodnotenie odpovedí pripravujeme."), "recording toast");
+        await shot(page, "23a-cv-question-picked", false);
+      }
       // another tap switches the pick, tapping the marked row clears it
       await rows.nth(q % 6).click();
       expect((await rows.nth(q % 6).getAttribute("aria-checked")) === "true", "second tap switches the pick");
@@ -343,6 +395,9 @@ let cvSeeded = true;
     }
     expect((await stepName(page)) === "Na záver spolu", `wrap-up not reached (${await stepName(page)})`);
     await shot(page, "24-cv-wrapup", false);
+    // the wrap-up keeps ONE primary "Hotovo" plus "Späť"; the reflection is offered after saving
+    expect((await page.getByText(/krátkym zamyslením/).count()) === 0, "wrap-up still offers the reflection");
+    expect((await page.locator(".cvp-dock").getByRole("button").count()) === 2, "wrap-up must have exactly Späť + Hotovo");
     if (!THERAPIST_ON) {
       const wrapText = await page.locator("main, body").first().innerText();
       expect(!/logop/i.test(wrapText), "B2C wrap-up mentions a therapist");
@@ -350,12 +405,20 @@ let cvSeeded = true;
     assertClean(page, "conversation player");
     if (!SAVE) return;
     await page.getByRole("button", { name: "Hotovo", exact: true }).click();
-    await page.waitForURL((u) => u.pathname === "/app", { timeout: 60_000 });
-    await seen(page.getByText("Uložené do Pokroku.").first(), "saved toast");
-    await go(page, "/app/progress");
-    const row = page.locator("li, a, button").filter({ hasText: "Čo sem nepatrí?" }).filter({ has: page.locator(".tier-bar") }).first();
-    await seen(row, "Pokrok row with a tier bar");
-    await shot(page, "25-cv-progress-row");
+    // the done screen: a check, "Hotovo", the title, a tally of dots, ONE primary and the link to the saved answers
+    await seen(page.getByRole("heading", { name: "Hotovo", exact: true }), "done screen heading");
+    await seen(page.locator(".cvp-done__check"), "check in a solid circle");
+    await seen(page.locator(".cvp-done .v2-tally"), "tally dots");
+    await seen(page.getByText("Uložené do Pokroku.").first(), "saved line");
+    await seen(page.getByRole("link", { name: "Späť na cvičenia" }), "primary back to the exercises");
+    await shot(page, "25a-cv-done", false);
+    await page.getByRole("link", { name: "Pozrieť odpovede" }).click();
+    await page.waitForURL((u) => u.pathname === "/app/progress", { timeout: 60_000 });
+    await seen(page.getByRole("dialog"), "the record's sheet opened by ?open=");
+    await seen(page.locator(".v2-pg-sheet .v2-tally"), "dot tally under the date");
+    const sheetText = await page.locator(".v2-pg-sheet").first().innerText();
+    expect(sheetText.includes("„") && /Silná|Čiastočná|Potrebuje oporu|Iná odpoveď/.test(sheetText), "sheet rows show the chosen quote and a tier label");
+    await shot(page, "25-cv-progress-row", false);
     assertClean(page, "progress after save");
   });
 
@@ -367,7 +430,11 @@ let cvSeeded = true;
     await rows.first().click();
     await seen(page.getByRole("dialog"), "session sheet");
     await seen(page.locator(".v2-pg-sheet").first(), "session details in the sheet");
-    if (!(await page.locator(".tp-answers").count())) console.log("  (first history row is not a conversation: no answer list)");
+    if (!(await page.locator(".v2-pg-answers").count())) console.log("  (first history row is not a conversation: no answer list)");
+    else {
+      const t = await page.locator(".v2-pg-answers").first().innerText();
+      expect(/Silná|Čiastočná|Potrebuje oporu|Iná odpoveď/.test(t), "answer rows carry a tier label");
+    }
     await shot(page, "26-progress-sheet", false);
     assertClean(page, "progress sheet");
   });

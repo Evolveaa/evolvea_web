@@ -2,14 +2,14 @@
 
 import { useTranslations } from "next-intl";
 import { useState, useTransition, type ReactNode } from "react";
-import { Button, ConfirmDialog, Sheet, showToast } from "@/components/ds";
+import { ConfirmDialog, Sheet, showToast } from "@/components/ds";
 import { AreaMark, V2Icon, type AreaOrDomain } from "@/components/v2";
 import { deleteSessionAction } from "@/lib/parent/session-actions";
 
 /**
  * A Pokrok history record (design v2): area tile, title, "day · minutes", chevron. Opens a sheet whose body is
- * rendered by the server and passed in as `children`; a record also offers "Vymazať záznam" (confirm dialog, then the
- * server action). `preview` (non-production preview switch only) closes without calling the action.
+ * rendered by the server and passed in as `children`; a record also offers "Vymazať záznam", a small muted text link at
+ * the very bottom (confirm dialog, then the server action). `preview` (non-production preview switch only) closes without calling the action.
  */
 export function ProgressSheetRow({
   area,
@@ -21,6 +21,7 @@ export function ProgressSheetRow({
   therapist,
   preview,
   lang,
+  defaultOpen = false,
   children,
 }: {
   area: AreaOrDomain;
@@ -35,11 +36,13 @@ export function ProgressSheetRow({
   therapist?: boolean;
   preview?: boolean;
   lang?: string;
+  /** `?open=<slug>`: the sheet is open on arrival */
+  defaultOpen?: boolean;
   children: ReactNode;
 }) {
   const tv = useTranslations("evV2.progress.sheet");
   const t = useTranslations("ev");
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const [confirm, setConfirm] = useState(false);
   const [pending, start] = useTransition();
 
@@ -77,10 +80,9 @@ export function ProgressSheetRow({
           {children}
           {sessionId && (
             <div className="v2-pg-sheet__foot">
-              <Button variant="text" size="small" className="v2-pg-danger" onClick={() => setConfirm(true)}>
-                <V2Icon name="trash" size="s" />
+              <button type="button" className="v2-pg-delete" onClick={() => setConfirm(true)}>
                 {tv("delete")}
-              </Button>
+              </button>
             </div>
           )}
         </div>

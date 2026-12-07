@@ -6,7 +6,7 @@ export interface BeforeStep {
   key: "sit" | "pictures" | "hold" | "read" | "after";
 }
 
-/** "Pred začiatkom": three pictogram tiles, one short line each. */
+/** "Pred začiatkom": a plain three-line list (one small mark and one short line each), no boxes. */
 export function DetailBefore({ steps }: { steps: readonly BeforeStep[] }) {
   const t = useTranslations("evV2.detail");
   return (
@@ -17,7 +17,7 @@ export function DetailBefore({ steps }: { steps: readonly BeforeStep[] }) {
       <ul className="v2d-before">
         {steps.map((s) => (
           <li key={s.key}>
-            <V2Icon name={s.icon} size="l" />
+            <V2Icon name={s.icon} size="s" />
             <span>{t(`steps.${s.key}`)}</span>
           </li>
         ))}

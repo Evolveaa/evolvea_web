@@ -265,7 +265,9 @@
     "statExercises": "{n, plural, one {# exercise} other {# exercises}}",
     "ageLabel": "Child's age",
     "deleteBodySolo": "The child's profile and all conversation records will be permanently deleted. This cannot be undone.",
-    "help": "Help"
+    "help": "Help",
+    "yourData": "Your data",
+    "privacyPolicy": "Full privacy policy"
   },
   "about": {
     "intro": "How the exercises work, the research behind them and what is good to know.",

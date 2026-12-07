@@ -10,7 +10,42 @@ import type { ContentLang, ConversationExercise } from "@/lib/conversation/types
 export function quote(lang: ContentLang, s: string): string {
   const text = s.trim();
   if (/^[„“"‚'«]/.test(text)) return text;
-  return lang === "sk" ? `„${text}“` : `“${text}”`;
+  // speech inside the quoted line takes the inner marks ‚…‘ (never „…“ inside „…“)
+  const inner = lang === "sk" ? text.replace(/„([^“„]*)“/g, "‚$1‘") : text.replace(/“([^”“]*)”/g, "‘$1’");
+  return lang === "sk" ? `„${inner}“` : `“${inner}”`;
+}
+
+/**
+ * A story is read aloud: dialogue gets its own paragraphs. Split only
+ *  - before a quote that follows narration (the speaker changes from the narrator to a character),
+ *  - before a quote that directly follows another closed quote (another speaker answers),
+ *  - before narration that follows a closed quote line (`„Porozmýšľajme spolu.“ Rozprávali sa…`).
+ * Never between a quote and its own attribution, nor between two quoted sentences of one speaker
+ * (`„Neboj sa,“ povedala láskavo. „Porozmýšľajme spolu.“` stays one paragraph). Blank lines the author already wrote stay.
+ */
+export function splitDialogue(text: string): string {
+  return text
+    .split(/(\n[ \t]*\n)/)
+    .map((chunk, i) => (i % 2 ? chunk : splitChunk(chunk)))
+    .join("");
+}
+
+function splitChunk(chunk: string): string {
+  const out: string[] = [];
+  let start = 0;
+  for (const m of chunk.matchAll(/([.!?…“”])[ \t]+(?=([„“](?!\s))|(\p{Lu}))/gu)) {
+    const end = (m.index ?? 0) + 1;
+    const cur = chunk.slice(start, end);
+    const closed = m[1] === "“" || m[1] === "”";
+    const endedSentence = !closed || /[.!?…]$/.test(cur.slice(0, -1));
+    const startsWithQuote = /^[„“‚‘]/.test(cur);
+    const split = m[2] ? (closed ? endedSentence : !startsWithQuote) : closed && endedSentence && startsWithQuote;
+    if (!split) continue;
+    out.push(cur);
+    start = end + m[0].length - 1;
+  }
+  out.push(chunk.slice(start));
+  return out.join("\n\n");
 }
 
 /** `ev` key of the stimulus step name in the top bar ("Príbeh", "Hádanka", "Hra", "Obrázok", "Úvaha"). */

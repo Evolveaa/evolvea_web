@@ -38,5 +38,19 @@
   "finish": "Finish",
   "textSizeOpen": "Text size",
   "wrapTitleNone": "Thank you for the time together.",
-  "pick": "Which answer was closest?"
+  "pick": "Which answer was closest?",
+  "record": {
+    "label": "Start recording",
+    "soon": "Coming soon",
+    "toast": "We are preparing recording and evaluation of the answers.",
+    "aria": "Start recording – coming soon"
+  },
+  "done": {
+    "title": "Done",
+    "at": "{title} · {date}",
+    "back": "Back to exercises",
+    "answers": "View answers",
+    "reflectTitle": "5 more minutes?",
+    "reflectBody": "A short reflection"
+  }
 }

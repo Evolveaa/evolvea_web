@@ -43,6 +43,24 @@ export function examplesOf(q: ConversationQuestion, tier: Tier): ModelAnswer[] {
   return q.answers.filter((a) => a.tier === tier);
 }
 
+/**
+ * The quote shown for a saved answer in the history sheet: the saved quote, else the example the parent picked
+ * (`ex`) of that tier, else null (a skipped answer, or an older record with no saved pick: never an invented sentence).
+ */
+export function savedQuote(
+  q: ConversationQuestion | undefined,
+  a: { tier: Tier | null; quote?: string | null; ex?: number | null },
+): string | null {
+  if (!a.tier) return null;
+  if (a.quote) return a.quote;
+  return q && a.ex != null ? (examplesOf(q, a.tier)[a.ex]?.quote ?? null) : null;
+}
+
+/** "otázka n z N" of a draft: the step (0 intro, 1 story, 2… questions) as a question number, never outside 1…N. */
+export function draftQuestionNumber(step: number, total: number): number {
+  return Math.min(Math.max(step - 1, 1), total);
+}
+
 /** Example index picked by the parent ("Ktorej odpovedi sa podobala?"). */
 export type ExampleIndex = 0 | 1;
 export type ExamplePicks = Partial<Record<number, ExampleIndex>>;

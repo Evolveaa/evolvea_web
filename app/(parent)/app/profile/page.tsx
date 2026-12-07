@@ -5,7 +5,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import pkg from "@/package.json";
 import { Card } from "@/components/v2/Card";
 import { DisplayTitle } from "@/components/v2/Type";
-import { ProfileAccount, type AccountPreview } from "@/components/parent/ProfileAccount";
+import { ProfileAccount } from "@/components/parent/ProfileAccount";
 import { ProfileChild } from "@/components/parent/ProfileChild";
 import { ProfileConnect, type ConnectPreview } from "@/components/parent/ProfileConnect";
 import { ProfileRow } from "@/components/parent/ProfileRow";
@@ -23,7 +23,7 @@ import { getUnreadCountForChild } from "@/lib/data/unread";
 import { getSessionProfile } from "@/lib/data/user";
 import { kidOptions, therapistNamesFor } from "@/lib/parent/data";
 import { THERAPIST_ENABLED } from "@/lib/therapist";
-import { METHOD_HREF } from "@/lib/v2/routes";
+import { METHOD_HREF, PRIVACY_HREF } from "@/lib/v2/routes";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("evParent.profile");
@@ -32,11 +32,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** non-production only: `?preview=therapist|none|kids` forces the therapist state, `?sheet=` opens a sheet (never reaches the database). */
 const isDev = process.env.NODE_ENV !== "production";
-type Sheet = "connect" | "connect-error" | "connect-done" | "edit" | "add" | "delete-account" | "deleted";
+type Sheet = "connect" | "connect-error" | "connect-done" | "edit" | "add";
 
 /**
- * Profil (B2C): the child (name, age, avatar; "Pridať ďalšie dieťa"), settings (look, text size, language), help
- * ("Ako to funguje", "Súkromie a údaje") and the account (sign out, delete). Nothing about therapists unless
+ * Profil (B2C): the child (name, age, avatar; "Pridať dieťa" is a row of its card), settings (look, text size, language),
+ * help ("Ako to funguje", "Súkromie a údaje") and Odhlásiť sa. The two deletions live under Súkromie a údaje, not here.
+ * Nothing about therapists unless
  * EVOLVEA_THERAPIST=on (lib/therapist.ts): then the therapist card or the "connect by code" card sits under the child.
  * No trial, price or checkout.
  */
@@ -99,7 +100,6 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
   const state = sub ? accessState(sub, now) : null;
   const connectPreview: ConnectPreview | undefined =
     sheet === "connect" ? "open" : sheet === "connect-error" ? "error" : sheet === "connect-done" ? "done" : undefined;
-  const accountPreview: AccountPreview | undefined = sheet === "delete-account" || sheet === "deleted" ? sheet : undefined;
 
   return (
     <div className="v2-pf">
@@ -135,15 +135,9 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
           <ProfileSettings childId={child.id} voice={voice} />
           <Card as="section" tone="default" className="v2-pf-card" aria-label={tp("profile.help")}>
             <ProfileRow icon="star" tint href={METHOD_HREF} label={t("nav.method")} labelId="pf-method-l" />
-            <ProfileRow icon="lock" href={`${METHOD_HREF}#sukromie`} label={tp("profile.privacy")} labelId="pf-privacy-l" />
+            <ProfileRow icon="lock" href={PRIVACY_HREF} label={tp("profile.privacy")} labelId="pf-privacy-l" />
           </Card>
-          <ProfileAccount
-            childId={child.id}
-            childName={child.first_name}
-            canCancel={billing && state === "active"}
-            therapist={withTherapist}
-            preview={accountPreview}
-          />
+          <ProfileAccount childId={child.id} canCancel={billing && state === "active"} />
           <div className="v2-cap v2-pf-foot">
             <p>{tp("profile.disclaimer")}</p>
             <p>{tp("profile.version", { version: pkg.version })}</p>

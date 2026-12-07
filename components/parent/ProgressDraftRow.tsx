@@ -1,22 +1,24 @@
 "use client";
 
-import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { AreaMark, V2Icon, type AreaKey } from "@/components/v2";
+import { Button } from "@/components/ds";
+import { draftQuestionNumber } from "@/lib/conversation/session";
 import type { DraftHint } from "@/lib/conversation/draftHint";
 import { useDraftSource } from "./progressDraft";
 
 export interface DraftTitle {
   title: string;
-  area: AreaKey;
+  /** number of questions (for "otázka 2 z 6") */
+  questions: number;
   lang?: string;
 }
 
 /**
- * "Rozpracované": the unfinished conversation as the first row of the history, linking to the player where it
- * resumes (app parity; the draft itself lives on this device, REDESIGN D11). Nothing when there is no draft.
+ * "Rozpracované": the unfinished conversation as ONE neutral card at the top of Pokrok ("Rozpracované: Stratený
+ * balón · otázka 2 z 6" + "Pokračovať"), never as a row of the history (where it looked like a duplicate of the
+ * finished one). The draft itself lives on this device (REDESIGN D11). Nothing when there is no draft.
  */
-export function ProgressDraftRow({
+export function ProgressDraftCard({
   childId,
   hint,
   drafts,
@@ -27,18 +29,21 @@ export function ProgressDraftRow({
   drafts: Record<string, DraftTitle>;
   forceHint?: boolean;
 }) {
-  const tv = useTranslations("evV2.progress");
+  const tv = useTranslations("evV2.progress.draftCard");
   const source = useDraftSource(childId, hint, forceHint);
   const d = source ? drafts[source.slug] : undefined;
   if (!source || !d) return null;
+  const n = draftQuestionNumber(source.step, d.questions);
   return (
-    <Link href={`/app/play/${source.slug}`} className={`v2-pg-row v2-pg-row--draft a-${d.area}`} aria-label={tv("draftOpen", { title: d.title })}>
-      <AreaMark area={d.area} size="s" />
-      <span className="v2-pg-row__txt">
+    <section className="v2-pg-draft" aria-label={tv("label")}>
+      <div className="v2-pg-draft__txt">
+        <p className="v2-cap">{tv("label")}</p>
         <b lang={d.lang}>{d.title}</b>
-        <span>{tv("draftMeta")}</span>
-      </span>
-      <V2Icon name="chevR" size="s" />
-    </Link>
+        <span className="v2-cap">{tv("step", { n, total: d.questions })}</span>
+      </div>
+      <Button href={`/app/play/${source.slug}`} variant="secondary" size="small" block={false}>
+        {tv("action")}
+      </Button>
+    </section>
   );
 }

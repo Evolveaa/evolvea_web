@@ -92,7 +92,8 @@
     "doneTimes": "Done {n}×",
     "inProgress": "In progress",
     "notStarted": "Not tried yet",
-    "agesValue": "{min}–{max} years"
+    "agesValue": "{min}–{max} years",
+    "doneMeta": "Done · {date}"
   },
   "area": {
     "label": "Area",
@@ -161,6 +162,10 @@
     },
     "none": {
       "name": "Not recorded"
+    },
+    "skipped": {
+      "name": "Something else",
+      "short": "Something else"
     }
   },
   "detail": {
@@ -236,11 +241,14 @@
       "body": "We will save where you are. You can continue later.",
       "confirm": "End",
       "cancel": "Keep talking",
-      "discard": "Discard progress"
+      "discard": "Discard progress",
+      "doneTitle": "Finished the conversation?",
+      "doneBody": "You have been through every question. We will save it as done.",
+      "saveDone": "Save as done"
     },
     "toQuestions": "On to the questions",
     "forParent": "For you, not to read aloud",
-    "skipQuestion": "Skip this question",
+    "skipQuestion": "My child said something else",
     "whichExample": "What was your child's answer most like?",
     "showAllShort": "All",
     "allAnswers": "Example answers",

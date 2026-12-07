@@ -38,5 +38,19 @@
   "finish": "Dokončiť",
   "textSizeOpen": "Veľkosť textu",
   "wrapTitleNone": "Ďakujeme za spoločný čas.",
-  "pick": "Ktorá odpoveď bola najbližšie?"
+  "pick": "Ktorá odpoveď bola najbližšie?",
+  "record": {
+    "label": "Spustiť nahrávanie",
+    "soon": "V príprave",
+    "toast": "Nahrávanie a vyhodnotenie odpovedí pripravujeme.",
+    "aria": "Spustiť nahrávanie – v príprave"
+  },
+  "done": {
+    "title": "Hotovo",
+    "at": "{title} · {date}",
+    "back": "Späť na cvičenia",
+    "answers": "Pozrieť odpovede",
+    "reflectTitle": "Ešte 5 minút?",
+    "reflectBody": "Krátke zamyslenie"
+  }
 }

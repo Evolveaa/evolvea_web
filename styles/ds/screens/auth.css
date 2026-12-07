@@ -289,3 +289,43 @@
     }
   }
 }
+
+/* ==========================================================================
+   v2 look of the auth screens (the layout renders DsRoot with `ev-v2`): the app's paper ground, the serif headline,
+   the app icon instead of a text wordmark, a subtle language switcher and a trust line at the foot, so the way from
+   sign-in into the app does not feel like switching products. Higher specificity than the nested DS rules above.
+   ========================================================================== */
+.ev.ev-v2 .au-title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 380;
+  font-size: 34px;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.ev.ev-v2 .au-lead { color: var(--ink-2); }
+.ev.ev-v2 .au-wordmark .v2-brand { font-size: 18px; }
+.ev.ev-v2 .au-aside { background: var(--paper-2); box-shadow: inset -1px 0 0 var(--rule); }
+.ev.ev-v2 .au-aside__title {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 32px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.ev.ev-v2 .au-trust .icon { color: var(--accent); }
+/* the language switcher: a quiet text control, not a pill */
+.ev.ev-v2 .au-lang { background: transparent; box-shadow: none; color: var(--ink-3); font-size: 13px; padding: 0 4px 0 8px; }
+.ev.ev-v2 .au-lang .icon { color: var(--ink-3); }
+.ev.ev-v2 .au-trustline {
+  display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; padding: 18px 28px calc(22px + var(--safe-bottom));
+  font-size: 13px; line-height: 1.4; color: var(--ink-3); text-align: center;
+}
+.ev.ev-v2 .au-main { flex: 1 0 auto; }
+@media (min-width: 768px) {
+  .ev.ev-v2 .au-title { font-size: 40px; }
+}
+.ev.ev-v2 .sc-title { font-family: var(--font-display); font-optical-sizing: auto; font-weight: 380; font-size: 30px; line-height: 1.1; letter-spacing: -0.022em; color: var(--ink); }

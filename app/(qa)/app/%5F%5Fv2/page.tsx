@@ -130,7 +130,7 @@ function Primitives({ wide }: { wide: boolean }) {
       <SectionLabel>Print stack, frame, exercise card</SectionLabel>
       <PrintFrame area="logic" pictures={PICS[15]} pill="6 pictures" />
       <div className="g-grid2">
-        <ExerciseCard href="#" n={15} pictures={PICS[15]} title="What does not belong here?" meta="Sorting · 8–12 min" />
+        <ExerciseCard href="#" n={15} title="What does not belong here?" meta="Sorting · 8–12 min" />
         <ExerciseCard href="#" n={17} title="The broken mug and a very long title that clamps after two lines" meta="Story · 10–15 min" />
       </div>
       <PrintStack pictures={PICS[6]} />

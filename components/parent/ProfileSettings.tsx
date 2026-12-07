@@ -3,18 +3,16 @@
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useSyncExternalStore, useTransition } from "react";
-import { OptionList, Sheet, Switch, showToast, useTextScale } from "@/components/ds";
+import { OptionList, Sheet, Switch, showToast } from "@/components/ds";
 import { ProfileRow } from "@/components/parent/ProfileRow";
 import { Card } from "@/components/v2/Card";
 import { Segmented } from "@/components/v2/Segmented";
+import { TextSizeSegmented } from "@/components/v2/TextSizeSegmented";
 import { setSpeechConsentAction } from "@/lib/parent/actions";
 import { applyTheme, readThemeSetting, type ThemeSetting } from "@/lib/ui/theme";
-import { TEXT_SCALES, textScaleIndex } from "@/lib/ui/textScale";
 
-/* The three text sizes of the Profil control (the fourth, 1.3, is still honoured when a cookie holds it). */
 /* mockup order: Svetlý · Tmavý · Auto */
 const THEME_ORDER: readonly ThemeSetting[] = ["light", "dark", "system"];
-const SIZE_STEPS = [0, 1, 2] as const;
 const LOCALES = ["sk", "en", "de"] as const;
 type Locale = (typeof LOCALES)[number];
 const ONE_YEAR = 60 * 60 * 24 * 365;
@@ -38,11 +36,8 @@ export function ProfileSettings({ childId, voice }: { childId: string; voice: { 
   const t = useTranslations("evParent.profile.set");
   const te = useTranslations("ev");
   const theme = useSyncExternalStore(subscribeTheme, readThemeSetting, () => "system" as ThemeSetting);
-  const { scale, setScale } = useTextScale();
-  const sizeIndex = Math.min(2, textScaleIndex(scale));
 
   const themeLabel = (v: ThemeSetting) => (v === "system" ? t("themeAuto") : te(`settings.theme.${v}`));
-  const sizeNames = ["small", "normal", "large"] as const;
 
   return (
     <Card as="section" tone="default" className="v2-pf-card v2-pf-card--set" aria-labelledby="pf-set-h">
@@ -69,26 +64,7 @@ export function ProfileSettings({ childId, voice }: { childId: string; voice: { 
       <ProfileRow
         icon="textsize"
         label={t("textSize")}
-        control={() => (
-          <Segmented<string>
-            variant="compact"
-            label={t("textSize")}
-            value={String(sizeIndex)}
-            options={SIZE_STEPS.map((i) => ({
-              value: String(i),
-              label: (
-                <>
-                  <span aria-hidden="true" className="v2-pf-a" data-step={i}>
-                    A
-                  </span>
-                  <span className="visually-hidden">{te(`settings.textSize.${sizeNames[i]}`)}</span>
-                </>
-              ),
-            }))}
-            onChange={(v) => setScale(TEXT_SCALES[Number(v)])}
-            className="v2-pf-seg"
-          />
-        )}
+        control={() => <TextSizeSegmented className="v2-pf-seg" />}
       />
       <LanguageRow />
       {voice.show && <VoiceRow childId={childId} initial={voice.on} />}

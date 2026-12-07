@@ -20,8 +20,6 @@ export interface CatalogItem {
   format: string;
   /** "10–15 min" */
   time: string;
-  /** the conversation's own pictures (cv 6, 9, 13, 15, 18, 19 show the first one as cover) */
-  pictures: string[];
   lang?: string;
   /** the family did it already: its last day, "28. 11." (undefined = not done yet) */
   doneAt?: string;
@@ -47,16 +45,18 @@ function Chapter({ area, items }: { area: AreaKey; items: CatalogItem[] }) {
               title={it.title}
               n={it.n}
               area={area}
-              pictures={it.pictures}
               done={it.doneAt !== undefined}
+              doneLabel={t("exercise.done")}
               meta={
                 it.doneAt !== undefined ? (
-                  <span>{t("exercise.doneOn", { date: it.doneAt })}</span>
+                  <>
+                    <V2Icon name="check" size="xs" />
+                    <span>{t("exercise.doneMeta", { date: it.doneAt })}</span>
+                  </>
                 ) : (
                   <>
-                    <span>{it.format}</span>
-                    <i className="v2-dotsep" />
-                    <span>{it.time}</span>
+                    <span className="v2-xcard__part">{it.format}</span>
+                    <span className="v2-xcard__part v2-xcard__part--next">{it.time}</span>
                   </>
                 )
               }
@@ -69,9 +69,9 @@ function Chapter({ area, items }: { area: AreaKey; items: CatalogItem[] }) {
 }
 
 /**
- * "Rozhovory" (SPEC §4 "Area chapter"): Fraunces title + the age chip, the area filter chips and the
- * 20 conversations as ExerciseCard grids by area. The age chip opens a sheet; the choice is remembered per child
- * (cookie) and goes to `?age=`. The area chips only narrow what is shown here (no tried marks anywhere).
+ * "Rozhovory" (SPEC §4 "Area chapter"): Fraunces title + the small age chip, then the conversations by area (the area
+ * headings are the only navigation: no filter chips). Phone: calm full-width rows; desktop: a 4-column grid. The age
+ * chip opens a sheet; the choice is remembered per child (cookie) and goes to `?age=`.
  */
 export function CatalogSection({
   childId,
@@ -89,11 +89,9 @@ export function CatalogSection({
 }) {
   const t = useTranslations("ev");
   const tv = useTranslations("evV2.home");
-  const ta = useTranslations("evV2.areas");
   const router = useRouter();
   const pathname = usePathname() ?? "/app";
   const [open, setOpen] = useState(false);
-  const [area, setArea] = useState<AreaKey | "all">("all");
   const [pending, startTransition] = useTransition();
 
   const ageLabel = filter === "all" ? tv("ageAll") : tv("ageChip", { n: filter });
@@ -110,7 +108,6 @@ export function CatalogSection({
     startTransition(() => router.replace(`${pathname}?age=${v}`, { scroll: false }));
   };
   const shownAreas = areas.filter((a) => items.some((i) => i.area === a));
-  const selected = area !== "all" && shownAreas.includes(area) ? area : "all";
 
   return (
     <section className="v2-sec v2h-catalog" aria-labelledby="home-convs">
@@ -134,32 +131,10 @@ export function CatalogSection({
         </button>
       </div>
 
-      {items.length > 0 && (
-        <div className="v2h-filters" role="group" aria-label={tv("areaFilter")}>
-          <button type="button" className="v2-chip v2h-chip" aria-pressed={selected === "all"} onClick={() => setArea("all")}>
-            {tv("allChip")}
-          </button>
-          {shownAreas.map((a) => (
-            <button
-              key={a}
-              type="button"
-              className={`v2-chip v2-chip--area v2h-chip a-${a}`}
-              aria-pressed={selected === a}
-              onClick={() => setArea(selected === a ? "all" : a)}
-            >
-              <i className="v2-chip__dot" />
-              {ta(a)}
-            </button>
-          ))}
-        </div>
-      )}
-
       {items.length === 0 ? (
         <p className="v2-body v2h-none">{tv("emptyFilter")}</p>
       ) : (
-        shownAreas
-          .filter((a) => selected === "all" || selected === a)
-          .map((a) => <Chapter key={a} area={a} items={items.filter((i) => i.area === a)} />)
+        shownAreas.map((a) => <Chapter key={a} area={a} items={items.filter((i) => i.area === a)} />)
       )}
 
       {filter !== "all" && hiddenByAge > 0 && (

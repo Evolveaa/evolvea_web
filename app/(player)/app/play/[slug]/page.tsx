@@ -42,6 +42,8 @@ export default async function PlayConversationPage({ params, searchParams }: { p
     getLocale(),
     searchParams,
   ]);
+  // the player marks its done screen with ?done=1 (history.replaceState); a reload or "back" onto it must not restart a run
+  if (sp.done) redirect(`/app/conversation/${slug}`);
   if (!(await canPractiseHere(sub))) redirect("/app/checkout");
 
   const row = rows.get(slug);

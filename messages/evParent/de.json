@@ -265,7 +265,9 @@
     "statExercises": "{n, plural, one {# Übung} other {# Übungen}}",
     "ageLabel": "Alter des Kindes",
     "deleteBodySolo": "Das Profil des Kindes und alle Gesprächsprotokolle werden endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
-    "help": "Hilfe"
+    "help": "Hilfe",
+    "yourData": "Ihre Daten",
+    "privacyPolicy": "Vollständige Datenschutzerklärung"
   },
   "about": {
     "intro": "Wie die Übungen funktionieren, auf welcher Forschung sie beruhen und was gut zu wissen ist.",

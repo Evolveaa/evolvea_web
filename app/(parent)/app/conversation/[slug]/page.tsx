@@ -6,7 +6,7 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { DetailActions } from "@/components/parent/DetailActions";
 import { DetailBefore, DetailMaterials, type BeforeStep } from "@/components/parent/DetailSections";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
-import { AreaTag, Cover, DisplayTitle, FactTiles, PrintFrame, V2Icon, areaClass } from "@/components/v2";
+import { AreaTag, Cover, DisplayTitle, V2Icon, areaClass } from "@/components/v2";
 import { contentLangFor, loadConversation, loadConversationCatalog } from "@/lib/conversation/content";
 import { isReflection, materialsOf, minutesOf } from "@/lib/conversation/meta";
 import { getConversationProgress, getConversationRows } from "@/lib/data/conversation";
@@ -25,11 +25,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 const NOTHING = /^\s*(žiadne|nič netreba|nothing|none|no materials)/i;
 
 /**
- * Conversation detail (Design v2 SPEC §3 and §4 "Detail", no tab bar): back link, the exercise's own prints (or its
- * generated cover) on the area tint, the area tag (one label: the format is not repeated next to it), Fraunces title, one-sentence lede, three fact tiles, the one
- * `.btn` (a sticky dock on mobile, directly under the facts on desktop), "Pred začiatkom" as three
- * pictogram tiles. No research block (that is Profil > Ako to funguje). No billing UI (lib/billing.ts).
- * Opened from Pokrok (`?from=progress`), the back link returns there; otherwise to Cvičenia.
+ * Conversation detail (Design v2 SPEC §3 and §4 "Detail", no tab bar): back link, the plain area cover (the same tile as
+ * on the card), the area tag, Fraunces title, one-sentence lede, ONE meta line ("6–8 rokov · 10–15 min · 8 otázok"),
+ * "Rozvíja: …" from the content, "Pred začiatkom" as a plain three-line list and the one `.btn` LAST (a sticky dock on
+ * mobile). A done conversation says "Hotové 4. decembra" with the text link "Pozrieť odpovede" (its record in Pokrok).
+ * No research block (that is Profil > Ako to funguje). No billing UI (lib/billing.ts). Opened from Pokrok
+ * (`?from=progress`), the back link returns there; otherwise to Cvičenia.
  */
 export default async function ConversationDetailPage({ params, searchParams }: Params & { searchParams: SearchParams }) {
   const [{ slug }, sp] = await Promise.all([params, searchParams]);
@@ -53,7 +54,6 @@ export default async function ConversationDetailPage({ params, searchParams }: P
   const contentLang = ex.lang !== locale ? ex.lang : undefined;
   const titles = Object.fromEntries(catalog.map((c) => [c.slug, c.title]));
   const materials = materialsOf(ex);
-  const pictures = (ex.pictures ?? []).map((p) => ({ src: p.src, alt: "" }));
   const steps: BeforeStep[] = [
     { icon: "people", key: "sit" },
     reflection ? { icon: "clock", key: "after" } : ex.stimulusKind === "pictures" ? { icon: "phone", key: "pictures" } : { icon: "phone", key: "hold" },
@@ -62,6 +62,12 @@ export default async function ConversationDetailPage({ params, searchParams }: P
   const last = progress.get(ex.slug)?.lastAt;
   const doneOn = last ? format.dateTime(new Date(last), { day: "numeric", month: "long", timeZone: "Europe/Bratislava" }) : null;
   const ages = ex.ageMin === ex.ageMax ? `${ex.ageMin}` : `${ex.ageMin}–${ex.ageMax}`;
+  const meta = [
+    `${ages} ${tv("detail.ageUnit")}`,
+    t("common.minutes", { n: minutesOf(ex) }),
+    tv("detail.questionsCount", { n: ex.questions.length }),
+  ].join(t("common.separator"));
+  const develops = ex.skills.slice(0, 3).join(t("common.separator"));
 
   return (
     <div className={`v2d ${areaClass(ex.area)}`}>
@@ -71,43 +77,14 @@ export default async function ConversationDetailPage({ params, searchParams }: P
       </Link>
 
       <div className="v2d-left">
-        {pictures.length > 0 ? (
-          <PrintFrame
-            pictures={pictures.slice(0, 3)}
-            area={ex.area}
-            pill={
-              <>
-                <V2Icon name="image" size="xs" />
-                {tv("cover.pictures", { n: pictures.length })}
-              </>
-            }
-          />
-        ) : (
-          <div className="v2d-gen">
-            <Cover n={ex.n} area={ex.area} mode="gen" />
-          </div>
-        )}
-        {pictures.length > 1 && (
-          <ul className="v2d-thumbs" aria-hidden="true">
-            {pictures.map((p) => (
-              <li key={p.src}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- static SVG illustrations from /public */}
-                <img src={p.src} alt="" />
-              </li>
-            ))}
-          </ul>
-        )}
+        <div className="v2d-gen">
+          <Cover n={ex.n} area={ex.area} />
+        </div>
       </div>
 
       <div className="v2d-info">
         <div className="v2-row v2d-meta">
           <AreaTag area={ex.area} />
-          {doneOn && (
-            <span className="v2d-done">
-              <V2Icon name="check" size="xs" />
-              {t("exercise.doneOn", { date: doneOn })}
-            </span>
-          )}
         </div>
         <DisplayTitle as="h1" size={ex.title.length > 30 ? "l" : "xl"} lang={contentLang}>
           {ex.title}
@@ -115,19 +92,28 @@ export default async function ConversationDetailPage({ params, searchParams }: P
         <p className="v2-body v2d-lede">{tv(`detail.lede.${reflection ? "reflection" : ex.stimulusKind}`)}</p>
         {contentLang && <p className="v2-cap v2d-last">{tp("detail.deNote")}</p>}
 
-        <FactTiles
-          area={ex.area}
-          facts={[
-            { icon: "child", value: ages, unit: tv("detail.ageUnit") },
-            { icon: "clock", value: minutesOf(ex), unit: tv("detail.minutesUnit") },
-            { icon: "qbubble", value: ex.questions.length, unit: tv("detail.questionsUnit", { n: ex.questions.length }) },
-          ]}
-        />
-
-        <DetailActions slug={ex.slug} childId={child.id} titles={titles} title={ex.title} done={doneOn !== null} />
+        <p className="v2d-facts">{meta}</p>
+        {develops && (
+          <p className="v2-small v2d-develops" lang={contentLang}>
+            {tv("detail.develops", { what: develops })}
+          </p>
+        )}
+        {doneOn && (
+          <p className="v2d-done">
+            <span className="v2d-done__text">
+              <V2Icon name="check" size="xs" />
+              {t("exercise.doneOn", { date: doneOn })}
+            </span>
+            <Link href={`/app/progress?open=${ex.slug}`} className="v2-link v2d-done__link">
+              {tv("detail.viewAnswers")}
+            </Link>
+          </p>
+        )}
 
         <DetailBefore steps={steps} />
         {materials && !NOTHING.test(materials) && <DetailMaterials text={materials} lang={contentLang} />}
+
+        <DetailActions slug={ex.slug} childId={child.id} titles={titles} title={ex.title} done={doneOn !== null} />
       </div>
     </div>
   );

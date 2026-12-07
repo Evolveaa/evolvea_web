@@ -34,7 +34,8 @@
     "submitting": "Anmeldung läuft…",
     "noAccount": "Noch kein Konto?",
     "goRegister": "Registrieren",
-    "confirmNotice": "Wenn Sie auf den Bestätigungslink in der E-Mail geklickt haben, ist Ihr Konto bereits bestätigt. Melden Sie sich einfach an."
+    "confirmNotice": "Wenn Sie auf den Bestätigungslink in der E-Mail geklickt haben, ist Ihr Konto bereits bestätigt. Melden Sie sich einfach an.",
+    "heading": "Willkommen zurück"
   },
   "register": {
     "title": "Registrieren",
@@ -112,5 +113,6 @@
       "title": "Seite nicht gefunden",
       "body": "Diese Seite existiert nicht oder wurde verschoben."
     }
-  }
+  },
+  "trust": "Daten in der EU"
 }

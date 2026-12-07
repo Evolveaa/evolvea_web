@@ -34,7 +34,8 @@
     "submitting": "Prihlasujem…",
     "noAccount": "Ešte nemáte účet?",
     "goRegister": "Zaregistrujte sa",
-    "confirmNotice": "Ak ste klikli na potvrdzovací odkaz v e-maile, váš účet je už potvrdený. Stačí sa prihlásiť."
+    "confirmNotice": "Ak ste klikli na potvrdzovací odkaz v e-maile, váš účet je už potvrdený. Stačí sa prihlásiť.",
+    "heading": "Vitajte späť"
   },
   "register": {
     "title": "Registrácia",
@@ -112,5 +113,6 @@
       "title": "Stránka sa nenašla",
       "body": "Táto stránka neexistuje alebo bola presunutá."
     }
-  }
+  },
+  "trust": "Údaje uložené v EÚ"
 }

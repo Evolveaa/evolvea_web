@@ -5,17 +5,15 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button, ConfirmDialog } from "@/components/ds";
-import { AreaSpot, AreaTag, Card, Cover, PositionLine, PrintFrame, V2Icon } from "@/components/v2";
+import { Card, Cover, PositionLine, V2Icon } from "@/components/v2";
 import { useDraftSource } from "@/components/parent/progressDraft";
 import type { DraftHint } from "@/lib/conversation/draftHint";
-import { areaFamily, isDomainKey, type AreaOrDomain } from "@/lib/v2/areas";
+import type { AreaOrDomain } from "@/lib/v2/areas";
 
-/** What the hero art needs: the conversation number (cover mark), its area or legacy domain, its own pictures. */
+/** What the hero art needs: the conversation number and its area or legacy domain (the cover is the plain area tile). */
 export interface HeroArtData {
   n: number;
   area: AreaOrDomain;
-  /** public paths of the conversation's own pictures (the first three are used); empty = generated cover */
-  pictures: string[];
 }
 
 /** What the server picked for the hero (priority 2-4; the local draft, priority 1, is the client's). */
@@ -23,7 +21,7 @@ export type CardData =
   | {
       kind: "start";
       art: HeroArtData;
-      /** small caption next to the area tag ("Od logopéda", "Na dnes odporúčame") */
+      /** the one eyebrow above the title ("Na dnes", "Začnite týmto", "Od logopéda"); the area is not repeated as a chip */
       caption: string;
       title: string;
       /** one line under the title: "Príbeh · 10–15 min" */
@@ -46,20 +44,9 @@ export interface DraftTitle {
   lang?: string;
 }
 
-/** The picture side of the hero (SPEC §4 "Hero Pokračovať"): print stack, else the generated cover, else the area spot. */
+/** The picture side of the hero: the same plain area-tint cover as every card (one icon, no dots, no inset frame). */
 function HeroArt({ art }: { art: HeroArtData }) {
-  if (isDomainKey(art.area)) {
-    // a therapist's plan item (no pictures, no cover mark): the same anatomy as a generated cover, i.e. a dot
-    // field fading from the corner and the area's monoline spot
-    return (
-      <div className="v2h-hero__legacy">
-        <span className="v2-cover__dots" />
-        <AreaSpot area={areaFamily(art.area)} className="v2h-hero__spot" />
-      </div>
-    );
-  }
-  if (art.pictures.length > 0) return <PrintFrame pictures={art.pictures.slice(0, 3)} area={art.area} />;
-  return <Cover n={art.n} area={art.area} mode="gen" />;
+  return <Cover n={art.n} area={art.area} />;
 }
 
 /**
@@ -102,10 +89,7 @@ export function RecommendedCard({
           <HeroArt art={resume.art} />
         </div>
         <div className="v2h-hero__body">
-          <div className="v2-row">
-            <AreaTag area={area} />
-            <span className="v2-cap">{tv("tagResume")}</span>
-          </div>
+          <p className="v2-kicker v2-kicker--plain">{tv("tagResume")}</p>
           <h2 id="home-card-title" className="v2-d-l v2h-hero__title" lang={resume.lang}>
             <Link className="v2h-hero__link" href={`/app/conversation/${resume.slug}`}>
               {resume.title}
@@ -158,10 +142,7 @@ export function RecommendedCard({
         <HeroArt art={card.art} />
       </div>
       <div className="v2h-hero__body">
-        <div className="v2-row">
-          <AreaTag area={card.art.area} />
-          <span className="v2-cap">{card.caption}</span>
-        </div>
+        <p className="v2-kicker v2-kicker--plain">{card.caption}</p>
         <h2 id="home-card-title" className="v2-d-l v2h-hero__title" lang={card.lang}>
           {card.detailHref ? (
             <Link className="v2h-hero__link" href={card.detailHref}>

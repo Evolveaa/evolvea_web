@@ -5,7 +5,9 @@ import { useEffect, useRef, useState, useTransition, type KeyboardEvent } from "
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button, FieldError, IconButton, TextField, showToast } from "@/components/ds";
-import { AuthorChips, BrandMark, BrandPanel, MethodPictogram, V2Icon, type MethodArtName } from "@/components/v2";
+import { TrustLine } from "@/components/parent/Trust";
+import { BrandMark, MethodPictogram, V2Icon, type MethodArtName } from "@/components/v2";
+import { OnboardingScene } from "./Scene";
 import RedeemInviteForm from "@/components/app/RedeemInviteForm";
 import { signOutAction } from "@/lib/auth/actions";
 import { MAX_NAME_LENGTH, ONBOARDING_AGES, birthYearForAge, normalizeChildName } from "@/lib/onboarding/child";
@@ -21,16 +23,12 @@ const PICTOGRAMS: { art: MethodArtName; key: "stepRead" | "stepAsk" | "stepTap" 
   { art: "say", key: "stepSay" },
 ];
 const ERRORS: Record<string, true> = { too_many_children: true, only_parent: true, unknown: true };
-const SOURCES = [
-  { author: "Whitehurst", year: 1988 },
-  { author: "Wood a kol.", year: 1976 },
-  { author: "Flavell", year: 1979 },
-];
 
 /**
- * Onboarding of a signed-in parent without any child (Design v2 SPEC §4 Onboarding, mockup f=onb). Three steps on
- * the brand panel layout: 1 what Evolvea is · 2 how an evening goes (4 pictograms) · 3 the child (first name,
- * optional; age 6–12) → `create_own_child` (addOwnChildAction, shared with Profil), then home. A speech therapist is
+ * Onboarding of a signed-in parent without any child (Design v2 SPEC §4 Onboarding, mockup f=onb). Three steps next to
+ * one calm picture of a parent and a child: 1 what Evolvea is (headline, one sentence, the trust line) · 2 how an
+ * evening goes (4 pictograms) · 3 the child (first name, optional, "napr. Miško"; age 6–12 as one row of seven equal
+ * pills; "Začať" stays enabled and points at the age when it is missing) → `create_own_child` (addOwnChildAction, shared with Profil), then home. A speech therapist is
  * optional (B2C), so the secondary path "Mám kód od logopéda" (the therapist's code creates the child, `redeem_invite`)
  * is ONE quiet link on step 3 only, where the child would otherwise be created. Nothing moves by itself; every step
  * is the parent's tap. `initialView` and `dry` are only for the QA preview route: `dry` calls nothing.
@@ -52,6 +50,8 @@ export function Onboarding({
   const [name, setName] = useState("");
   const [age, setAge] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [needAge, setNeedAge] = useState(false);
+  const agesRef = useRef<HTMLDivElement>(null);
   const [pending, startTransition] = useTransition();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
@@ -74,7 +74,12 @@ export function Onboarding({
 
   const create = () => {
     const birthYear = birthYearForAge(age);
-    if (birthYear === null) return;
+    if (birthYear === null) {
+      // nothing picked: say what is missing and bring the parent to the ages, instead of a silent grey button
+      setNeedAge(true);
+      (agesRef.current?.firstElementChild as HTMLElement | null)?.focus();
+      return;
+    }
     setError(null);
     if (dry) {
       showToast("QA preview: nothing was saved.");
@@ -87,8 +92,9 @@ export function Onboarding({
     });
   };
 
-  const signOut = (className: string) => (
-    <form action={signOutAction} className={className}>
+  /** a small footer link (never the top-right action of a brand-new account) */
+  const signOut = (
+    <form action={signOutAction} className="v2-onb__so-wrap">
       <button type="submit" className="v2-onb__so">
         {t("signOut")}
       </button>
@@ -109,20 +115,13 @@ export function Onboarding({
 
   return (
     <div className="v2-onb" data-view={view}>
-      <div className="v2-onb__panel">
-        <BrandPanel
-          brand={<BrandMark name={ta("name")} onBlue />}
-          action={signOut("v2-onb__so-wrap v2-onb__so-wrap--blue")}
-          questions={[t("questions.0"), t("questions.1")]}
-          say={{ kicker: t("sayKicker"), text: t("sayText") }}
-          example={{ src: "/illustrations/cv/ex15-1.svg", title: t("exampleTitle"), meta: t("exampleMeta"), area: "logic" }}
-        />
+      <div className="v2-onb__panel" aria-hidden="true">
+        <OnboardingScene className="v2-onb__scene" />
       </div>
 
       <div className="v2-onb__side">
         <div className="v2-onb__top">
-          {view !== 1 ? <IconButton icon="chevron-left" label={t("back")} onClick={back} /> : <span />}
-          {signOut("v2-onb__so-wrap")}
+          {view !== 1 ? <IconButton icon="chevron-left" label={t("back")} onClick={back} /> : <BrandMark name={ta("name")} />}
         </div>
 
         <main id="onb-main" className="v2-onb__copy">
@@ -135,21 +134,7 @@ export function Onboarding({
           </h1>
           <p className="v2-onb__lede">{view === 1 ? t("lead1") : t(leadKey)}</p>
 
-          {view === 1 && (
-            <>
-              <div className="v2-onb__stats">
-                <div>
-                  <span className="v2-num">{t("statMinutes")}</span>
-                  <span className="v2-onb__cap">{t("statMinutesLabel")}</span>
-                </div>
-                <div>
-                  <span className="v2-num">13</span>
-                  <span className="v2-onb__cap">{t("statSources")}</span>
-                </div>
-              </div>
-              <AuthorChips className="v2-onb__authors" items={SOURCES} />
-            </>
-          )}
+          {view === 1 && <TrustLine className="v2-onb__trust" />}
 
           {view === 2 && (
             <ol className="v2-onb__steps">
@@ -174,11 +159,11 @@ export function Onboarding({
                 autoComplete="off"
                 enterKeyHint="done"
               />
-              <div role="radiogroup" aria-labelledby="onb-age-label" className="v2-onb__agegroup">
+              <div role="radiogroup" aria-labelledby="onb-age-label" className={["v2-onb__agegroup", needAge && age === null && "v2-onb__agegroup--need"].filter(Boolean).join(" ")}>
                 <p id="onb-age-label" className="v2-onb__fieldlabel">
                   {t("ageLabel")}
                 </p>
-                <div className="v2-onb__ages">
+                <div className="v2-onb__ages" ref={agesRef}>
                   {ONBOARDING_AGES.map((a, i) => (
                     <button
                       key={a}
@@ -188,7 +173,10 @@ export function Onboarding({
                       aria-label={t("ageOption", { n: a })}
                       tabIndex={age === a || (age === null && i === 0) ? 0 : -1}
                       className={["v2-chip", "v2-onb__age", age === a && "v2-chip--on"].filter(Boolean).join(" ")}
-                      onClick={() => setAge(a)}
+                      onClick={() => {
+                        setAge(a);
+                        setNeedAge(false);
+                      }}
                       onKeyDown={(e) => ageKeys(e, i)}
                     >
                       <span className="v2-num" aria-hidden="true">
@@ -198,6 +186,7 @@ export function Onboarding({
                   ))}
                 </div>
               </div>
+              {needAge && age === null && <FieldError>{t("ageNeeded")}</FieldError>}
               {error && <FieldError>{t(`errors.${error}` as "errors.unknown")}</FieldError>}
             </div>
           )}
@@ -219,7 +208,7 @@ export function Onboarding({
         {view !== "code" && (
           <div className="v2-onb__foot">
             {view === 3 ? (
-              <Button onClick={create} disabled={age === null} busy={pending}>
+              <Button onClick={create} busy={pending}>
                 {pending ? t("starting") : t("start")}
               </Button>
             ) : (
@@ -234,10 +223,12 @@ export function Onboarding({
                 ))}
                 <span className="v2-onb__cap">{t("stepOf", { n: step })}</span>
               </div>
-              <p className="v2-onb__safe">
-                <V2Icon name="lock" size="xs" />
-                {t("privacy")}
-              </p>
+              {view !== 1 && (
+                <p className="v2-onb__safe">
+                  <V2Icon name="lock" size="xs" />
+                  {t("privacy")}
+                </p>
+              )}
             </div>
             {view === 3 && therapistCode && (
               <button type="button" className="v2-onb__textbtn" onClick={() => setView("code")}>
@@ -246,6 +237,8 @@ export function Onboarding({
             )}
           </div>
         )}
+
+        <div className="v2-onb__bottom">{signOut}</div>
       </div>
     </div>
   );

@@ -37,6 +37,8 @@
   --strong-tint: #e2ebe2;  --strong-ink: #38634a;  --strong-mark: #4b8a70;
   --partial-tint: #f2e9d3; --partial-ink: #73551a; --partial-mark: #a07224;
   --needs-tint: #e8e5f2;   --needs-ink: #544c8a;   --needs-mark: #7b78b6;
+  /* done = one calm green in every area (a finished conversation is never an area colour, never a warning colour) */
+  --done: #2f7a58;  --done-on: #ffffff;  --done-ink: #276a4a;
 
   --shadow-card: 0 1px 2px rgba(22, 31, 51, 0.04), 0 6px 20px rgba(22, 31, 51, 0.05);
   --shadow-thumb: 0 1px 2px rgba(22, 31, 51, 0.1);
@@ -202,6 +204,7 @@
   --strong-tint: #182a25;  --strong-ink: #a3cbae;  --strong-mark: #6fb597;
   --partial-tint: #2b2516; --partial-ink: #dcc184; --partial-mark: #c99a4a;
   --needs-tint: #22213b;   --needs-ink: #bbb5e6;   --needs-mark: #928fd6;
+  --done: #5db98c;  --done-on: #0d2219;  --done-ink: #86d0a9;
 
   --shadow-card: none;
   --shadow-thumb: none;
@@ -232,6 +235,7 @@
     --strong-tint: #182a25;  --strong-ink: #a3cbae;  --strong-mark: #6fb597;
     --partial-tint: #2b2516; --partial-ink: #dcc184; --partial-mark: #c99a4a;
     --needs-tint: #22213b;   --needs-ink: #bbb5e6;   --needs-mark: #928fd6;
+    --done: #5db98c;  --done-on: #0d2219;  --done-ink: #86d0a9;
 
     --shadow-card: none;
     --shadow-thumb: none;

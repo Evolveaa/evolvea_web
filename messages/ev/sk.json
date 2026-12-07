@@ -92,7 +92,8 @@
     "doneTimes": "Hotové {n}×",
     "inProgress": "Rozpracované",
     "notStarted": "Zatiaľ neskúšané",
-    "agesValue": "{min}–{max} rokov"
+    "agesValue": "{min}–{max} rokov",
+    "doneMeta": "Hotové · {date}"
   },
   "area": {
     "label": "Oblasť",
@@ -161,6 +162,10 @@
     },
     "none": {
       "name": "Bez záznamu"
+    },
+    "skipped": {
+      "name": "Iná odpoveď",
+      "short": "Iná odpoveď"
     }
   },
   "detail": {
@@ -236,11 +241,14 @@
       "body": "Uložíme, kde ste skončili. Pokračovať môžete neskôr.",
       "confirm": "Ukončiť",
       "cancel": "Pokračovať v rozhovore",
-      "discard": "Zahodiť rozpracované"
+      "discard": "Zahodiť rozpracované",
+      "doneTitle": "Rozhovor je hotový?",
+      "doneBody": "Všetky otázky máte za sebou. Uložíme ho medzi hotové.",
+      "saveDone": "Uložiť ako hotové"
     },
     "toQuestions": "Ďalej k otázkam",
     "forParent": "Pre vás, nečítajte nahlas",
-    "skipQuestion": "Preskočiť otázku",
+    "skipQuestion": "Dieťa povedalo niečo iné",
     "whichExample": "Čomu sa odpoveď dieťaťa najviac podobala?",
     "showAllShort": "Všetky",
     "allAnswers": "Príklady odpovedí",

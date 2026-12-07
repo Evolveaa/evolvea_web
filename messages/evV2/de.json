@@ -50,9 +50,6 @@
     "kicker": "Für Eltern von Kindern von 6 bis 12 Jahren",
     "title1": "Ein kurzes Gespräch, das Sprache und Denken fördert.",
     "lead1": "Sie lesen und fragen, Ihr Kind spricht. Zu jeder Antwort bekommen Sie den nächsten Satz.",
-    "statEvening": "pro Abend",
-    "statSources": "wissenschaftliche Quellen",
-    "minUnit": "Min.",
     "continue": "Weiter",
     "start": "Los geht's",
     "starting": "Wird eingerichtet…",
@@ -62,14 +59,6 @@
     "privacy": "Daten in der EU · nur Vorname und Alter",
     "haveCode": "Ich habe einen Code vom Logopäden",
     "signOut": "Abmelden",
-    "questions": [
-      "Warum denkst du das?",
-      "Woher weißt du das?"
-    ],
-    "sayKicker": "Sagen Sie",
-    "sayText": "„Gute Idee! So kann man auch sortieren. Würde das Auto hierher gehören?“",
-    "exampleTitle": "Was gehört nicht dazu?",
-    "exampleMeta": "Logik · 8–12 Min.",
     "title2": "So sieht ein Abend aus",
     "lead2": "Sie halten das Telefon. Ihrem Kind zeigen Sie nur das Bild.",
     "stepRead": "Sie lesen die Einleitung",
@@ -79,8 +68,8 @@
     "title3": "Wer übt?",
     "lead3": "Vorname und Alter genügen. Beides ändern Sie später im Profil.",
     "nameLabel": "Vorname",
-    "namePlaceholder": "Kind",
-    "defaultName": "Kind",
+    "namePlaceholder": "z. B. Max",
+    "defaultName": "Ihr Kind",
     "ageLabel": "Alter des Kindes",
     "ageOption": "{n} Jahre",
     "errors": {
@@ -91,15 +80,14 @@
     "codeBack": "Ohne Code weiter",
     "codeTitle": "Code vom Logopäden",
     "codeLead": "Er stand in Ihrer Einladung. Er verbindet Sie mit dem Logopäden.",
-    "statMinutes": "10–20",
-    "statMinutesLabel": "Minuten"
+    "ageNeeded": "Bitte wählen Sie das Alter Ihres Kindes."
   },
   "home": {
     "greetingName": "{greeting}, {name}.",
     "greeting": "{greeting}.",
     "tagResume": "Angefangen",
     "tagPlan": "Vom Logopäden",
-    "tagToday": "Für heute empfohlen",
+    "tagToday": "Für heute",
     "tagFirst": "Hier beginnen",
     "position": "Frage {n} von {total}",
     "positionShort": "Frage {n} von {total}",
@@ -155,7 +143,8 @@
       "deleted": "Eintrag gelöscht.",
       "deleteError": "Der Eintrag konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.",
       "open": "Eintrag anzeigen: {title}",
-      "repeatExercise": "Übung wiederholen"
+      "repeatExercise": "Übung wiederholen",
+      "skipped": "Etwas anderes"
     },
     "therapist": {
       "title": "Vom Logopäden",
@@ -189,7 +178,14 @@
       "19": "neunzehn Gespräche",
       "20": "zwanzig Gespräche"
     },
-    "convCount": "{n, plural, one {# Gespräch} other {# Gespräche}}"
+    "convCount": "{n, plural, one {# Gespräch} other {# Gespräche}}",
+    "draftCard": {
+      "label": "Begonnen",
+      "action": "Weiter",
+      "step": "Frage {n} von {total}"
+    },
+    "doneTitle": "Abgeschlossene Gespräche",
+    "nothingYet": "Noch nichts"
   },
   "detail": {
     "lede": {
@@ -226,7 +222,10 @@
     "continue": "Weiter",
     "restart": "Neu beginnen",
     "cancel": "Abbrechen",
-    "repeat": "Noch einmal machen"
+    "repeat": "Noch einmal machen",
+    "questionsCount": "{n, plural, one {# Frage} other {# Fragen}}",
+    "develops": "Fördert: {what}",
+    "viewAnswers": "Antworten ansehen"
   },
   "plan": {
     "title": "Der ganze Plan",
@@ -284,6 +283,14 @@
     "principlesMore": "Mehr zu diesen Grundsätzen",
     "whyAll": "Warum diese Methoden wirken",
     "sourcesAll": "Quellen und Methoden",
-    "privacyLine": "Die Daten liegen in der EU und nur Sie sehen sie. Sie können sie jederzeit im Profil löschen."
+    "privacyLine": "Die Daten liegen in der EU. Sie können sie jederzeit im Profil löschen."
+  },
+  "trust": {
+    "line": "Auf Forschung gestützt · Daten in der EU",
+    "whoTitle": "Wer hinter Evolvea steht",
+    "whoBody": "Die Gespräche beruhen auf veröffentlichter Forschung zur Sprach- und Denkentwicklung. Sie ersetzen weder Logopäden noch Psychologen.",
+    "contact": "Kontakt:",
+    "aboutTitle": "Über Evolvea",
+    "aboutBody": "Die Gespräche beruhen auf veröffentlichter Forschung zur Sprach- und Denkentwicklung."
   }
 }

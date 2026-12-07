@@ -2,12 +2,12 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { IconButton, TextSizeControl } from "@/components/ds";
-import { AreaTag, PositionLine, type AreaKey } from "@/components/v2";
+import { IconButton } from "@/components/ds";
+import { AreaTag, PositionLine, TextSizeSegmented, type AreaKey } from "@/components/v2";
 
 /**
- * "Aa": one 44 px button that opens the text-size control under it (the spoken text scales, DESIGN §3).
- * Closes on Escape and on a tap outside.
+ * "Aa": one 44 px button that opens the SAME three-step control as Profil (Menší · Bežný · Väčší, the selected one
+ * visibly marked) under it (the spoken text scales, DESIGN §3). Closes on Escape and on a tap outside.
  */
 function TextSizeMenu() {
   const t = useTranslations("evPlayer");
@@ -37,7 +37,7 @@ function TextSizeMenu() {
       </button>
       {open && (
         <div className="cvp-aamenu__pop">
-          <TextSizeControl tone="raised" />
+          <TextSizeSegmented labels />
         </div>
       )}
     </div>

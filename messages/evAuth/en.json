@@ -34,7 +34,8 @@
     "submitting": "Signing in…",
     "noAccount": "Don't have an account yet?",
     "goRegister": "Sign up",
-    "confirmNotice": "If you clicked the confirmation link in the email, your account is already confirmed. Just sign in."
+    "confirmNotice": "If you clicked the confirmation link in the email, your account is already confirmed. Just sign in.",
+    "heading": "Welcome back"
   },
   "register": {
     "title": "Sign up",
@@ -112,5 +113,6 @@
       "title": "Page not found",
       "body": "This page does not exist or has been moved."
     }
-  }
+  },
+  "trust": "Data stored in the EU"
 }

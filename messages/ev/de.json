@@ -92,7 +92,8 @@
     "doneTimes": "{n}× erledigt",
     "inProgress": "Begonnen",
     "notStarted": "Noch nicht ausprobiert",
-    "agesValue": "{min}–{max} Jahre"
+    "agesValue": "{min}–{max} Jahre",
+    "doneMeta": "Erledigt · {date}"
   },
   "area": {
     "label": "Bereich",
@@ -161,6 +162,10 @@
     },
     "none": {
       "name": "Nicht erfasst"
+    },
+    "skipped": {
+      "name": "Etwas anderes",
+      "short": "Etwas anderes"
     }
   },
   "detail": {
@@ -236,11 +241,14 @@
       "body": "Wir merken uns, wo Sie aufgehört haben. Sie können später weitermachen.",
       "confirm": "Beenden",
       "cancel": "Weiter im Gespräch",
-      "discard": "Begonnene Übung verwerfen"
+      "discard": "Begonnene Übung verwerfen",
+      "doneTitle": "Gespräch abgeschlossen?",
+      "doneBody": "Sie haben alle Fragen besprochen. Wir speichern es als erledigt.",
+      "saveDone": "Als erledigt speichern"
     },
     "toQuestions": "Weiter zu den Fragen",
     "forParent": "Für Sie, nicht vorlesen",
-    "skipQuestion": "Frage überspringen",
+    "skipQuestion": "Mein Kind hat etwas anderes gesagt",
     "whichExample": "Welcher Antwort ähnelte die Antwort Ihres Kindes am meisten?",
     "showAllShort": "Alle",
     "allAnswers": "Beispielantworten",

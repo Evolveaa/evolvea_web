@@ -23,10 +23,9 @@ import {
   Sheet,
   TextArea,
   isModalOpen,
-  showToast,
   useIsClient,
 } from "@/components/ds";
-import { Sphere, V2Icon, V2Screen, areaClass } from "@/components/v2";
+import { Cover, V2Icon, V2Screen, areaClass } from "@/components/v2";
 import { completeConversationSessionAction } from "@/lib/conversation/actions";
 import {
   PREVIEW_SCOPE,
@@ -38,13 +37,14 @@ import {
 } from "@/lib/conversation/draft";
 import { pickableAnswers, type ExampleIndex } from "@/lib/conversation/session";
 import type { ConversationExercise, Tier } from "@/lib/conversation/types";
+import { DoneScreen } from "./DoneScreen";
 import { PictureCarousel, PictureDescription, PictureViewer, QuestionPicture } from "./Pictures";
 import { PlayerTop } from "./PlayerTop";
 import { QuestionStep } from "./QuestionStep";
 import type { ReviewQuery } from "./review";
 import { haptic, keepAwake } from "@/lib/native/bridge";
 import { RichText } from "./RichText";
-import { pictureOfQuestion, prepareOf, quote, splitPictureText, stimulusKey } from "./text";
+import { pictureOfQuestion, prepareOf, quote, splitDialogue, splitPictureText, stimulusKey } from "./text";
 
 export interface ConversationPlayerProps {
   /** already localized (server-loaded in `contentLangFor(locale)`) */
@@ -65,7 +65,7 @@ export interface ConversationPlayerProps {
   restart?: boolean;
   /** review helpers (preview / development only, see review.ts) */
   review?: ReviewQuery | null;
-  /** live only: offer "Pokračovať krátkym zamyslením" on the wrap-up (the reflection's play URL) */
+  /** live only: offer "Ešte 5 minút? Krátke zamyslenie" on the done screen (the reflection's play URL) */
   reflectionHref?: string | null;
   /** slug → title of the conversation exercises (names the other exercise in the conflict dialog) */
   titles?: Readonly<Record<string, string>>;
@@ -143,6 +143,12 @@ function PlayerFor({
   const [note, setNote] = useState("");
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<SaveError | null>(null);
+  /** the conversation is saved: the done screen replaces the player (the answers, kept for its tally) */
+  const [done, setDone] = useState<{ answers: (Tier | null)[]; at: number } | null>(null);
+
+  /** the question that explains the three marks: the first one shown in this session (a resumed draft included) */
+  const [legendAt, setLegendAt] = useState<number | null>(null);
+  if (kind === "question" && legendAt === null) setLegendAt(qIndex);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const liveRef = useRef<HTMLParagraphElement>(null);
@@ -282,6 +288,9 @@ function PlayerFor({
     router.replace(href);
   };
 
+  /** every question answered: ✕ offers to save the conversation as done instead of parking it as a draft */
+  const wrapDone = live && kind === "wrapup";
+
   const requestClose = () => {
     if (leaving) return;
     const s = getConversationDraft(scope);
@@ -309,11 +318,11 @@ function PlayerFor({
     goTo(step + 1);
   };
 
-  /** save the finished conversation (live) and go on to `next` */
-  const save = async (next: string) => {
+  /** save the finished conversation (live): the done screen follows; a preview just closes */
+  const save = async () => {
     if (leaving || saving || !session) return;
     if (!live || !childId) {
-      leave(next, true);
+      leave(closeHref, true);
       return;
     }
     setSaving(true);
@@ -340,8 +349,9 @@ function PlayerFor({
       setLeaving(true);
       setFrozen(session);
       actions.discard();
-      showToast(t("summary.saved"));
-      router.replace(next);
+      setDone({ answers: [...answers], at: Date.now() });
+      // the done screen is not the start of a fresh run: a reload or "back" onto this entry must not reopen the intro
+      window.history.replaceState(window.history.state, "", `${pathname}?done=1`);
       return;
     }
     if (result.error === "access") {
@@ -364,7 +374,7 @@ function PlayerFor({
               run: () => goTo(step + 1),
               disabled: tier == null, // before a tier is chosen the button is off
             }
-          : { label: saveError ? tp("retry") : t("player.done"), run: () => void save(closeHref) };
+          : { label: saveError ? tp("retry") : t("player.done"), run: () => void save() };
 
   /* ---------------------------------------------------------------- on every step change: top, focus, announce */
   const ready = hydrated && !!session && !conflict;
@@ -372,6 +382,7 @@ function PlayerFor({
   const onStepChange = useEffectEvent(() => {
     if (!ready) return;
     window.scrollTo({ top: 0, behavior: "instant" });
+    document.querySelector<HTMLElement>(".cvp-col")?.scrollTo({ top: 0, behavior: "instant" });
     headingRef.current?.focus({ preventScroll: true });
     if (firstStep.current) {
       firstStep.current = false;
@@ -544,10 +555,25 @@ function PlayerFor({
     );
   }
 
+  /* ---------------------------------------------------------------- saved: the done screen */
+  if (done) {
+    return (
+      <DoneScreen
+        title={ex.title}
+        lang={lang}
+        area={ex.area}
+        answers={done.answers}
+        at={done.at}
+        closeHref={closeHref}
+        answersHref={`/app/progress?open=${ex.slug}`}
+        reflectionHref={reflectionHref}
+      />
+    );
+  }
+
   /* ---------------------------------------------------------------- render */
   // the wrap-up names what was talked through, never how it went (no tallies, minutes or skips: trust rules)
   const answered = answers.filter((a) => a != null).length;
-  const offerReflection = kind === "wrapup" && live && !!reflectionHref;
   const position = kind === "question" ? qIndex + 1 : kind === "wrapup" ? qCount + 1 : 0;
 
   let pane: ReactNode = null;
@@ -596,7 +622,7 @@ function PlayerFor({
             {ex.title}
           </span>
         </h1>
-        <RichText text={ex.stimulus} className="v2-read cvp-read" lang={lang} />
+        <RichText text={splitDialogue(ex.stimulus)} className="v2-read cvp-read cvp-story-text" lang={lang} />
       </>
     );
   } else if (kind === "question" && question) {
@@ -615,15 +641,16 @@ function PlayerFor({
         onSkip={skip}
         headingRef={headingRef}
         reference={reference}
+        first={qIndex === (legendAt ?? qIndex)}
       />
     );
   } else {
-    // wrap-up: calm static art (the one place the sphere may appear), never during questions
+    // wrap-up: the conversation's own cover (the same plain area tile as on its card), never during questions
     pane = (
       <div className="cvp-pics cvp-pics--art">
         <div className="cvp-frame">
-          <div className="cvp-art cvp-art--sphere">
-            <Sphere lit={[ex.area]} />
+          <div className="cvp-art cvp-art--cover">
+            <Cover n={ex.n} area={ex.area} />
           </div>
         </div>
       </div>
@@ -661,11 +688,6 @@ function PlayerFor({
               />
             </Disclosure>
           </Group>
-        )}
-        {offerReflection && (
-          <Button variant="text" className="cvp-reflect" onClick={() => void save(reflectionHref)} disabled={saving}>
-            {t("player.reflectNext")}
-          </Button>
         )}
       </>
     );
@@ -735,7 +757,7 @@ function PlayerFor({
         {(ex.stimulusKind === "read" || ex.stimulusKind === "parent") && kind === "question" && (
           <Sheet open={storyOpen} onClose={() => setStoryOpen(false)} title={ex.title} size="full">
             {ex.stimulusKind === "read" ? (
-              <RichText text={ex.stimulus} className="v2-read cvp-read cvp-story" lang={lang} />
+              <RichText text={splitDialogue(ex.stimulus)} className="v2-read cvp-read cvp-story cvp-story-text" lang={lang} />
             ) : (
               <>
                 <p className="cvp-eyebrow cvp-story__over">{t("player.forParent")}</p>
@@ -760,15 +782,16 @@ function PlayerFor({
 
         <ConfirmDialog
           open={exitOpen}
-          title={t("player.exit.title")}
-          body={live ? t("player.exit.body") : tp("preview.exitBody")}
-          primary="cancel"
+          title={wrapDone ? t("player.exit.doneTitle") : t("player.exit.title")}
+          body={wrapDone ? t("player.exit.doneBody") : live ? t("player.exit.body") : tp("preview.exitBody")}
+          primary={wrapDone ? "confirm" : "cancel"}
           cancelLabel={t("player.exit.cancel")}
-          confirmLabel={t("player.exit.confirm")}
+          confirmLabel={wrapDone ? t("player.exit.saveDone") : t("player.exit.confirm")}
           onCancel={() => setExitOpen(false)}
           onConfirm={() => {
             setExitOpen(false);
-            leave(closeHref, !live);
+            if (wrapDone) void save();
+            else leave(closeHref, !live);
           }}
           extra={
             live

@@ -1,10 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { sliverStyle } from "@/lib/v2/art";
-import { areaOfConversation, PICTURE_COVERS, type AreaKey } from "@/lib/v2/areas";
-import { coverMark } from "./Art";
+import { areaIcon, areaOfConversation, isDomainKey, type AreaKey, type AreaOrDomain } from "@/lib/v2/areas";
+import type { V2IconName } from "@/lib/v2/art";
 import { areaClass } from "./Area";
-import { SphereRef } from "./Sphere";
+import { ArtSvg, coverMark } from "./Art";
 import { V2Icon } from "./V2Icon";
 
 /** A conversation picture: its public path (`/illustrations/cv/ex15-1.svg`) or `{ src, alt }`. */
@@ -46,15 +45,17 @@ export function PrintFrame({ pictures, area, pill, className }: { pictures: read
 export type CoverMode = "auto" | "pic" | "gen" | "stack";
 
 export interface CoverProps {
-  /** conversation number 1–20 (`cv-07` → 7): picks the cover mark and the sphere sliver */
+  /** conversation number 1–20 (`cv-07` → 7): only names the area when `area` is omitted */
   n: number;
-  /** defaults to the conversation's area */
-  area?: AreaKey;
-  /** the conversation's own pictures (first = the cover picture) */
+  /** defaults to the conversation's area (a therapist's legacy domain keeps its own icon) */
+  area?: AreaOrDomain;
+  /** the conversation's own pictures: used only by the explicit `pic` / `stack` modes */
   pictures?: readonly CoverPicture[];
   /**
-   * auto (default): the conversations that have their own picture as cover (cv 6, 9, 13, 15, 18, 19) show it inset
-   * on the area tint; all others get the generated monoline cover. `stack` forces a print stack on the tint.
+   * auto / gen (default): THE cover of every conversation, one plain area-tint tile with a single centred area icon
+   * (no dots, no inset frame, no sphere), until every conversation has its own scene in one flat style; scenes and
+   * tones of different families are never mixed in a row. `pic` (one picture edge to edge) and `stack` are kept for
+   * explicit uses only.
    */
   mode?: CoverMode;
   /** 1:1 instead of 4:3 (small list thumbnails) */
@@ -63,27 +64,22 @@ export interface CoverProps {
 }
 
 /**
- * Per-conversation cover (SPEC §4 "Cover", ASSETS §3): always the area tint.
- * - pic: the conversation's own illustration, inset 9 px, r10, 1 px ink ring at 10 %;
- * - gen: dot field + a sphere sliver in the area mark (position from n % 5) + the conversation's monoline
- *   cover mark (46 % width, one fill touch). Marks are `aria-hidden`; the card title is the name.
- * Needs a `V2Screen` ancestor (shared sphere sprite). Dark mode dims pictures, no extra files.
+ * Per-conversation cover (SPEC §4 "Cover"): always the area tint with ONE icon in the area ink, edge to edge with the
+ * radius of the card. Marks are `aria-hidden`; the card title is the name.
  */
 export function Cover({ n, area, pictures, mode = "auto", square, className }: CoverProps) {
   const a = area ?? areaOfConversation(n) ?? "stories";
   const first = pictures?.[0];
-  const effective: CoverMode = mode === "auto" ? (first && PICTURE_COVERS.includes(n) ? "pic" : "gen") : mode;
   const cls = ["v2-cover", square && "v2-cover--square", areaClass(a), className];
 
-  if (effective === "stack" && pictures && pictures.length > 0) {
+  if (mode === "stack" && pictures && pictures.length > 0) {
     return (
       <div className={[...cls, "v2-cover--stack"].filter(Boolean).join(" ")}>
-        <span className="v2-cover__dots" />
         <PrintStack pictures={pictures} />
       </div>
     );
   }
-  if (effective === "pic" && first) {
+  if (mode === "pic" && first) {
     /* eslint-disable @next/next/no-img-element -- static SVG illustrations from /public */
     return (
       <div className={[...cls, "v2-cover--pic"].filter(Boolean).join(" ")}>
@@ -92,50 +88,37 @@ export function Cover({ n, area, pictures, mode = "auto", square, className }: C
     );
     /* eslint-enable @next/next/no-img-element */
   }
-  const mark = coverMark(n);
+  // one monoline pictogram per conversation in the area ink (falls back to the area icon for a legacy domain / unknown n)
+  const mark = isDomainKey(a) ? undefined : coverMark(n);
   return (
-    <div className={[...cls, "v2-cover--gen"].filter(Boolean).join(" ")}>
-      <span className="v2-cover__dots" />
-      <SphereRef symbol="s" className="v2-cover__arc" style={parseSliver(sliverStyle(n))} />
-      {mark && (
-        <svg
-          className="v2-cover__mark"
-          viewBox={mark.vb}
-          aria-hidden="true"
-          focusable="false"
-          dangerouslySetInnerHTML={{ __html: mark.inner }}
-        />
+    <div className={[...cls, "v2-cover--plain"].filter(Boolean).join(" ")}>
+      {mark ? (
+        <ArtSvg art={mark} className="v2-cover__icon v2-cover__mark" />
+      ) : (
+        <V2Icon name={areaIcon(a) as V2IconName} size="xl" className="v2-cover__icon" />
       )}
     </div>
   );
 }
 
-/** "right:-26%;bottom:-48%;width:92%" → style object */
-function parseSliver(s: string) {
-  const out: Record<string, string> = {};
-  for (const part of s.split(";")) {
-    const [k, v] = part.split(":");
-    if (k && v) out[k.trim()] = v.trim();
-  }
-  return out;
-}
-
-export interface ExerciseCardProps extends Omit<CoverProps, "className" | "square"> {
+export interface ExerciseCardProps extends Omit<CoverProps, "className" | "square" | "pictures" | "mode"> {
   href: string;
   title: string;
-  /** one line: "Príbeh · 10–15 min" (compose it from messages) */
+  /** the line directly under the title: "Príbeh · 10–15 min", or the done line */
   meta: ReactNode;
   className?: string;
-  /** the family already did it: a filled check badge on the cover and a calmer card (the meta line says when) */
+  /** the family already did it: a solid check badge in the cover corner (one colour in every area), the card keeps its full colour */
   done?: boolean;
+  /** accessible name of the badge ("Hotové") */
+  doneLabel?: string;
 }
 
 /**
- * Catalogue card (SPEC §4 `.xcard`): card r20, 8 px padding, cover 4:3, title clamped to 2 lines with its rows
- * reserved (all cards in a row share a height), meta line. `done` = a filled check badge on the cover, a quieter
- * cover and no shadow (still a link: it can be done again). Pressed = scale .98.
+ * Catalogue card (SPEC §4 `.xcard`). Phone: a calm full-width row (72 px cover, title clamped to 2 lines, the meta
+ * line directly under it). Desktop: a card in a grid (cover 4:3, title up to 3 lines, meta under it). `done` = the
+ * same card in full colour plus one solid check badge on the cover; still a link (it can be done again).
  */
-export function ExerciseCard({ href, title, meta, className, done, ...cover }: ExerciseCardProps) {
+export function ExerciseCard({ href, title, meta, className, done, doneLabel, ...cover }: ExerciseCardProps) {
   const a = cover.area ?? areaOfConversation(cover.n) ?? "stories";
   return (
     <Link href={href} className={["v2-xcard", done && "v2-xcard--done", areaClass(a), className].filter(Boolean).join(" ")}>

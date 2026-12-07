@@ -2,32 +2,34 @@ import "@/styles/ds/screens/progress-v2.css";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import { useTranslations } from "next-intl";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Button, Group, Row } from "@/components/ds";
 import ConversationSessionDetail from "@/components/parent/ConversationSessionDetail";
-import { ProgressDraftRow, type DraftTitle } from "@/components/parent/ProgressDraftRow";
-import { ProgressMap } from "@/components/parent/ProgressMap";
+import { ProgressDraftCard, type DraftTitle } from "@/components/parent/ProgressDraftRow";
 import { FIXTURE_DRAFT, fixtureGoals, fixtureSessions, previewOf } from "@/components/parent/ProgressPreview";
 import { ProgressSheetRow } from "@/components/parent/ProgressSheetRow";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
 import {
+  AREAS_V2,
+  AreaMark,
   Card,
   CardHeader,
   Cover,
   DisplayTitle,
-  GhostMap,
   SectionLabel,
-  Sphere,
+  TierTally,
   V2Icon,
   areaFamily,
-  conversationNumber,
+  useAreaName,
   type AreaKey,
-  type NodeState,
 } from "@/components/v2";
 import { childAge, defaultAgeFilter, recommendedNext } from "@/lib/conversation/age";
 import { draftHintCookie, parseDraftHint } from "@/lib/conversation/draftHint";
 import { formatKind, minutesOf } from "@/lib/conversation/meta";
-import { parseConversationDetail } from "@/lib/conversation/session";
+import { loadConversation } from "@/lib/conversation/content";
+import { parseConversationDetail, savedQuote } from "@/lib/conversation/session";
+import type { ContentLang } from "@/lib/conversation/types";
 import { getGoals } from "@/lib/data/clinical";
 import { getActiveChild, getActivePlan, getExercisesByIds, getRecentSessions, localDayKey, type SessionRow } from "@/lib/data/parent";
 import { conversationCatalog } from "@/lib/parent/data";
@@ -41,8 +43,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Rows of the "Naposledy" card before "Všetky". */
 const RECENT = 6;
-/** The sphere lights at most this many dots (one per finished conversation). */
-const MAX_LIT = 48;
 
 const DAY_MS = 86_400_000;
 const daysBetween = (laterKey: string, earlierKey: string) =>
@@ -63,13 +63,13 @@ function metacognitionOf(detail: SessionRow["detail"]): {
 }
 
 /**
- * Pokrok (design v2 SPEC §4): a sphere header with one lit dot per finished conversation and a headline that counts
- * what the family really did (conversations and/or exercises from the therapist's plan), the map of the 20
- * conversations, the week, the latest records with an unfinished one on top, and the privacy line. No streaks,
- * scores, ratios, per-answer tallies or percentages (§0). With a connected speech therapist one card lists the goals
- * ("Na čom pracujeme"). A plan exercise's record shows only when, how long, the parent's note and the child's own
- * plan and self-evaluation: never per-item grades. Empty = a faint sphere with one amber seed and the recommended
- * first conversation.
+ * Pokrok (design v2 SPEC §4): a headline that counts what the family really did (conversations and/or exercises from
+ * the therapist's plan), ONE neutral card for the unfinished conversation ("Rozpracované: … · otázka 2 z 6" +
+ * "Pokračovať"), what is finished by area (icon + the titles of finished conversations, or "Zatiaľ nič"; never a
+ * placeholder per catalogue item), "Naposledy" (finished conversations only) and the privacy line. No streaks,
+ * scores, ratios, per-answer tallies or percentages (§0), no orb. With a connected speech therapist one card lists
+ * the goals ("Na čom pracujeme"). Empty = the headline "Prvý rozhovor vás čaká." and the recommended conversation.
+ * `?open=<slug>` opens the latest record of that conversation (the detail's and the done screen's "Pozrieť odpovede").
  */
 export default async function ProgressPage({
   searchParams,
@@ -77,6 +77,7 @@ export default async function ProgressPage({
   searchParams: Promise<{
     history?: string | string[];
     preview?: string | string[];
+    open?: string | string[];
   }>;
 }) {
   const { child } = await getActiveChild();
@@ -84,6 +85,7 @@ export default async function ProgressPage({
 
   const sp = await searchParams;
   const preview = previewOf(sp.preview);
+  const openSlug = typeof sp.open === "string" ? sp.open : undefined;
   const [t, tv, tp, td, tl, tpl, format, catalog, realSessions] = await Promise.all([
     getTranslations("ev"),
     getTranslations("evV2.progress"),
@@ -112,7 +114,7 @@ export default async function ProgressPage({
   const hint = fixture || preview === "draft" ? FIXTURE_DRAFT : cookieHint;
   const forceHint = fixture || preview === "draft";
   const drafts: Record<string, DraftTitle> = Object.fromEntries(
-    [...catalog.bySlug.values()].map((c) => [c.slug, { title: c.title, area: c.area, lang: langAttr }]),
+    [...catalog.bySlug.values()].map((c) => [c.slug, { title: c.title, questions: c.questionCount, lang: langAttr }]),
   );
 
   /* ---------------- per session: conversation or legacy exercise */
@@ -138,10 +140,6 @@ export default async function ProgressPage({
     .filter((r) => THERAPIST_ENABLED || r.ref !== null);
   const doneSlugs = new Set(recs.flatMap((r) => (r.ref ? [r.ref.slug] : [])));
   const convCount = doneSlugs.size;
-  const states: Partial<Record<number, NodeState>> = Object.fromEntries(
-    [...doneSlugs].map((slug) => [conversationNumber(slug), "done" as const]),
-  );
-  const titles: Partial<Record<number, string>> = Object.fromEntries([...catalog.bySlug.values()].map((c) => [c.n, c.title]));
   /* distinct exercises from the therapist's plan (records that are not one of the 20 conversations) */
   const exCount = new Set(recs.flatMap((r) => (r.ref ? [] : [r.s.exercise_id]))).size;
 
@@ -166,47 +164,35 @@ export default async function ProgressPage({
       : null;
     return (
       <div className="v2-pg v2-pg-empty">
-        <div className="v2-pg-empty__orb" aria-hidden="true">
-          <Sphere seed faint N={360} rotY={1.2} tilt={-0.35} />
+        <div className="v2-pg-empty__txt">
+          <SectionLabel>{tv("kicker", { name: child.first_name })}</SectionLabel>
+          <DisplayTitle size="l" as="h1">
+            {tv("empty.title")}
+          </DisplayTitle>
         </div>
-        <div className="v2-pg-empty__left">
-          <div className="v2-pg-empty__txt">
-            <SectionLabel>{tv("kicker", { name: child.first_name })}</SectionLabel>
-            <DisplayTitle size="l" as="h1">
-              {tv("empty.title")}
-            </DisplayTitle>
-          </div>
-          <ProgressDraftRow childId={child.id} hint={hint} drafts={drafts} forceHint={forceHint} />
-          {rec && (
-            <Card href={`/app/conversation/${rec.slug}`} area={rec.area} className="v2-pg-start" aria-label={rec.title}>
-              <Cover n={rec.n} area={rec.area} square />
-              <span className="v2-pg-start__b">
-                <span className="v2-cap">{tv("empty.kicker")}</span>
-                <b className="v2-title" lang={langAttr}>
-                  {rec.title}
-                </b>
-                <span className="v2-cap">{recMeta}</span>
-              </span>
-            </Card>
-          )}
-          {rec && (
-            <Button href={`/app/play/${rec.slug}`} block className="v2-pg-empty__btn">
-              {tv("empty.action")}
-            </Button>
-          )}
-          <div className="v2-pg-ghost">
-            <GhostMap />
-          </div>
-        </div>
+        <ProgressDraftCard childId={child.id} hint={hint} drafts={drafts} forceHint={forceHint} />
+        {rec && (
+          <Card href={`/app/conversation/${rec.slug}`} area={rec.area} className="v2-pg-start" aria-label={rec.title}>
+            <Cover n={rec.n} area={rec.area} square />
+            <span className="v2-pg-start__b">
+              <span className="v2-cap">{tv("empty.kicker")}</span>
+              <b className="v2-title" lang={langAttr}>
+                {rec.title}
+              </b>
+              <span className="v2-cap">{recMeta}</span>
+            </span>
+          </Card>
+        )}
+        {rec && (
+          <Button href={`/app/play/${rec.slug}`} block className="v2-pg-empty__btn">
+            {tv("empty.action")}
+          </Button>
+        )}
       </div>
     );
   }
 
   /* ================================================================ FILLED */
-  /* one lit dot per distinct finished conversation, in its area: the same number as the map and as Profil.
-     Exercises from a therapist's plan are counted in the headline and listed in the history. */
-  const areaBySlug = new Map(recs.flatMap((r) => (r.ref ? [[r.ref.slug, r.ref.area] as const] : [])));
-  const lit: AreaKey[] = [...areaBySlug.values()].slice(0, MAX_LIT);
   const convWords = () => (convCount <= 20 ? tv(`words.${convCount}`) : tv("convCount", { n: convCount }));
   const title =
     convCount > 0 && exCount > 0
@@ -225,8 +211,27 @@ export default async function ProgressPage({
 
   /* ---------------- history */
   const pages = sp.history === undefined ? 0 : historyPages(sp.history);
-  const limit = pages === 0 ? RECENT : pages * HISTORY_PAGE;
+  const openAt = openSlug ? recs.findIndex((r) => r.ref?.slug === openSlug) : -1;
+  const limit = Math.max(pages === 0 ? RECENT : pages * HISTORY_PAGE, openAt + 1);
   const shown = recs.slice(0, limit);
+  const openId = openAt >= 0 ? recs[openAt].s.id : undefined;
+  /* the saved answers' quotes: the picked example, else the first example of the level (older records) */
+  const bundles = new Map(
+    await Promise.all(
+      [...new Set(shown.flatMap((r) => (r.conv ? [`${r.conv.slug}|${r.conv.lang}`] : [])))].map(
+        async (k) => [k, await loadConversation(k.split("|")[0], k.split("|")[1] as ContentLang)] as const,
+      ),
+    ),
+  );
+  const quotesOf = (conv: NonNullable<Rec["conv"]>): (string | null)[] => {
+    const ex = bundles.get(`${conv.slug}|${conv.lang}`);
+    return conv.answers.map((a) => savedQuote(ex?.questions[a.i], a));
+  };
+  // finished conversations by the conversation's own area (a conversation added later lands in its area automatically)
+  const areaGroups = AREAS_V2.map((a) => ({
+    key: a.key,
+    items: catalog.list.filter((c) => c.area === a.key && doneSlugs.has(c.slug)).map((c) => ({ slug: c.slug, title: c.title })),
+  }));
   const hasMore = recs.length > shown.length;
   const dayLabel = (iso: string) => {
     const diff = daysBetween(todayKey, appDayKey(iso));
@@ -287,6 +292,7 @@ export default async function ProgressPage({
         sessionId={s.id}
         therapist={hasTherapist}
         preview={!!preview}
+        defaultOpen={s.id === openId}
       >
         <p className="v2-cap">
           {tv("sheet.when", {
@@ -308,9 +314,15 @@ export default async function ProgressPage({
           </section>
         )}
         {conv && (
+          <TierTally
+            answers={conv.answers.map((a) => a.tier)}
+            label={t("summary.tiers", { strong: conv.counts.strong, partial: conv.counts.partial, needs: conv.counts.needs })}
+          />
+        )}
+        {conv && (
           <section>
             <h3 className="v2-label">{tv("sheet.answers")}</h3>
-            <ConversationSessionDetail detail={conv} />
+            <ConversationSessionDetail detail={conv} quotes={quotesOf(conv)} />
           </section>
         )}
         {mc && (mc.strategy || mc.selfEval) && (
@@ -341,22 +353,32 @@ export default async function ProgressPage({
   return (
     <div className="v2-pg">
       <header className="v2-pg-head">
-        <Sphere className="v2-pg-head__orb" lit={lit} N={300} rotY={0.5} tilt={-0.3} dim={0.85} />
         <SectionLabel>{tv("kicker", { name: child.first_name })}</SectionLabel>
         <DisplayTitle size="l" as="h1">
           {title}
         </DisplayTitle>
       </header>
 
+      <ProgressDraftCard childId={child.id} hint={hint} drafts={drafts} forceHint={forceHint} />
+
       <div className="v2-pg-grid">
         <div className="v2-pg-col">
-          <Card as="section" pad aria-labelledby="pg-map" className="v2-pg-mapcard">
+          <Card as="section" pad aria-labelledby="pg-done" className="v2-pg-donecard">
             <CardHeader>
-              <h2 id="pg-map" className="v2-title">
-                {tv("mapTitle")}
+              <h2 id="pg-done" className="v2-title">
+                {tv("doneTitle")}
               </h2>
             </CardHeader>
-            <ProgressMap states={states} titles={titles} childId={child.id} hint={hint} forceHint={forceHint} />
+            <ul className="v2-pg-areas">
+              {areaGroups
+                .filter((g) => g.items.length > 0)
+                .map((g) => (
+                  <DoneArea key={g.key} area={g.key} items={g.items} lang={langAttr} />
+                ))}
+            </ul>
+            {areaGroups.some((g) => g.items.length === 0) && (
+              <NoneAreas areas={areaGroups.filter((g) => g.items.length === 0).map((g) => g.key)} empty={tv("nothingYet")} locale={catalog.locale} />
+            )}
           </Card>
         </div>
 
@@ -427,7 +449,6 @@ export default async function ProgressPage({
             )}
           </CardHeader>
           <div className="v2-pg-list v2-pg-list--hist">
-            <ProgressDraftRow childId={child.id} hint={hint} drafts={drafts} forceHint={forceHint} />
             {shown.map(recordRow)}
           </div>
           {hasMore && pages > 0 && (
@@ -440,5 +461,37 @@ export default async function ProgressPage({
 
       {privacy}
     </div>
+  );
+}
+
+/** Areas with nothing finished yet, in one muted line: "Pocity · Hlásky a slová: zatiaľ nič". */
+function NoneAreas({ areas, empty, locale }: { areas: AreaKey[]; empty: string; locale: string }) {
+  const ta = useTranslations("evV2");
+  const names = areas.map((a) => ta(`areas.${a}`));
+  return (
+    <p className="v2-cap v2-pg-areas__none">
+      {names.join(" · ")}: {empty.toLocaleLowerCase(locale)}
+    </p>
+  );
+}
+
+/** One area of "Hotové rozhovory": its icon and name, then the titles of the finished conversations. */
+function DoneArea({ area, items, lang }: { area: AreaKey; items: { slug: string; title: string }[]; lang?: string }) {
+  const name = useAreaName(area);
+  return (
+    <li className={`v2-pg-area a-${area}`}>
+      <span className="v2-pg-area__head">
+        <AreaMark area={area} size="s" />
+        <b>{name}</b>
+      </span>
+      <span className="v2-pg-area__items">
+        {items.map((it) => (
+          <Link key={it.slug} href={`/app/conversation/${it.slug}?from=progress`} className="v2-pg-area__item" lang={lang}>
+            <V2Icon name="check" size="xs" />
+            {it.title}
+          </Link>
+        ))}
+      </span>
+    </li>
   );
 }

@@ -10,7 +10,6 @@ import { AgeChips, ProfileAddChild, ageChipOf, appYear } from "@/components/pare
 import { ProfileAvatarPicker } from "@/components/parent/ProfileAvatarPicker";
 import { ChildAvatar } from "@/components/v2/Avatars";
 import { Card } from "@/components/v2/Card";
-import { SphereRef } from "@/components/v2/Sphere";
 import { V2Icon } from "@/components/v2/V2Icon";
 import { avatarKey, childAvatarVariant } from "@/lib/parent/avatar";
 import { updateChildAction } from "@/lib/parent/actions";
@@ -27,7 +26,7 @@ export interface ProfileChildData {
  * The child card of Profil (SPEC §4): the illustrated avatar, the first name in Fraunces, the age and one quiet line
  * of what was done together ("2 rozhovory · 14 cvičení"; nothing yet → a link to pick the first conversation), with a
  * faint sphere in the corner. The pencil opens ONE sheet for picture, name and age (chips 6–12). With several
- * children a "Prepnúť dieťa" link opens the child switcher. Under the card, one quiet "Pridať ďalšie dieťa".
+ * children a "Prepnúť dieťa" link opens the child switcher. "Pridať dieťa" is the last row of the card.
  */
 export function ProfileChild({
   child,
@@ -111,7 +110,6 @@ export function ProfileChild({
   return (
     <>
       <Card as="section" tone="default" pad className="v2-pf-child" aria-label={child.name}>
-        <SphereRef symbol="s" className="v2-sphere--faint v2-pf-child__orb" />
         <div className="v2-pf-child__top">
           <ChildAvatar variant={shown} size="l" className="v2-pf-child__av" />
           <div className="v2-pf-child__who">
@@ -140,6 +138,10 @@ export function ProfileChild({
             <ChildSheet kids={kids} activeId={child.id} variant="switch" />
           </div>
         )}
+        <button type="button" className="v2-pf-addchild" onClick={() => setAdding(true)}>
+          <V2Icon name="people" size="s" />
+          {t("addChild")}
+        </button>
 
         <Sheet
           open={open}
@@ -168,10 +170,6 @@ export function ProfileChild({
         </Sheet>
       </Card>
 
-      <button type="button" className="v2-pf-addchild" onClick={() => setAdding(true)}>
-        <V2Icon name="people" size="s" />
-        {t("addChild")}
-      </button>
       <Sheet open={adding} onClose={() => setAdding(false)} title={t("addChild")}>
         <ProfileAddChild onDone={() => setAdding(false)} dry={!!preview} />
       </Sheet>

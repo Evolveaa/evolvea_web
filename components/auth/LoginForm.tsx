@@ -27,7 +27,7 @@ export default function LoginForm({
 
   return (
     <div className="au-card">
-      <h1 className="t-large au-title">{t("login.title")}</h1>
+      <h1 className="au-title">{t("login.heading")}</h1>
       <p className="t-body au-lead">{t("login.lead")}</p>
 
       <form action={action} className="au-form">

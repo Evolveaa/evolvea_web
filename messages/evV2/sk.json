@@ -50,9 +50,6 @@
     "kicker": "Pre rodičov detí od 6 do 12 rokov",
     "title1": "Krátky rozhovor, ktorý rozvíja reč aj myslenie.",
     "lead1": "Vy čítate a pýtate sa, dieťa rozpráva. Ku každej odpovedi dostanete ďalšiu vetu.",
-    "statEvening": "na večer",
-    "statSources": "vedeckých zdrojov",
-    "minUnit": "min",
     "continue": "Pokračovať",
     "start": "Začať",
     "starting": "Vytvárame…",
@@ -62,14 +59,6 @@
     "privacy": "Údaje v EÚ · len krstné meno a vek",
     "haveCode": "Mám kód od logopéda",
     "signOut": "Odhlásiť sa",
-    "questions": [
-      "Prečo si to myslíš?",
-      "Ako to vieš?"
-    ],
-    "sayKicker": "Povedzte",
-    "sayText": "„Dobrý nápad! Aj takto sa dá triediť. Patrilo by sem auto?“",
-    "exampleTitle": "Čo sem nepatrí?",
-    "exampleMeta": "Logika · 8–12 min",
     "title2": "Ako vyzerá jeden večer",
     "lead2": "Telefón držíte vy. Dieťaťu ukážete len obrázok.",
     "stepRead": "Prečítate úvod",
@@ -79,8 +68,8 @@
     "title3": "Kto bude cvičiť?",
     "lead3": "Stačí krstné meno a vek. Oboje zmeníte neskôr v Profile.",
     "nameLabel": "Krstné meno",
-    "namePlaceholder": "Dieťa",
-    "defaultName": "Dieťa",
+    "namePlaceholder": "napr. Miško",
+    "defaultName": "Vaše dieťa",
     "ageLabel": "Vek dieťaťa",
     "ageOption": "{n} rokov",
     "errors": {
@@ -91,15 +80,14 @@
     "codeBack": "Pokračovať bez kódu",
     "codeTitle": "Kód od logopéda",
     "codeLead": "Dostali ste ho v pozvánke. Prepojí vás s logopédom.",
-    "statMinutes": "10–20",
-    "statMinutesLabel": "minút"
+    "ageNeeded": "Vyberte vek dieťaťa."
   },
   "home": {
     "greetingName": "{greeting}, {name}.",
     "greeting": "{greeting}.",
     "tagResume": "Rozpracované",
     "tagPlan": "Od logopéda",
-    "tagToday": "Na dnes odporúčame",
+    "tagToday": "Na dnes",
     "tagFirst": "Začnite týmto",
     "position": "Otázka {n} z {total}",
     "positionShort": "Otázka {n} z {total}",
@@ -155,7 +143,8 @@
       "deleted": "Záznam je vymazaný.",
       "deleteError": "Záznam sa nepodarilo vymazať. Skúste to znova.",
       "open": "Zobraziť záznam: {title}",
-      "repeatExercise": "Zopakovať cvičenie"
+      "repeatExercise": "Zopakovať cvičenie",
+      "skipped": "Iná odpoveď"
     },
     "therapist": {
       "title": "Od logopéda",
@@ -189,7 +178,14 @@
       "19": "devätnásť rozhovorov",
       "20": "dvadsať rozhovorov"
     },
-    "convCount": "{n, plural, one {# rozhovor} few {# rozhovory} other {# rozhovorov}}"
+    "convCount": "{n, plural, one {# rozhovor} few {# rozhovory} other {# rozhovorov}}",
+    "draftCard": {
+      "label": "Rozpracované",
+      "action": "Pokračovať",
+      "step": "Otázka {n} z {total}"
+    },
+    "doneTitle": "Hotové rozhovory",
+    "nothingYet": "Zatiaľ nič"
   },
   "detail": {
     "lede": {
@@ -226,7 +222,10 @@
     "continue": "Pokračovať",
     "restart": "Začať odznova",
     "cancel": "Zrušiť",
-    "repeat": "Zopakovať rozhovor"
+    "repeat": "Zopakovať rozhovor",
+    "questionsCount": "{n, plural, one {# otázka} few {# otázky} other {# otázok}}",
+    "develops": "Rozvíja: {what}",
+    "viewAnswers": "Pozrieť odpovede"
   },
   "plan": {
     "title": "Celý plán",
@@ -284,6 +283,14 @@
     "principlesMore": "Viac o týchto zásadách",
     "whyAll": "Prečo tieto metódy fungujú",
     "sourcesAll": "Zdroje a metódy",
-    "privacyLine": "Údaje sú v EÚ a vidíte ich len vy. Vymazať ich môžete kedykoľvek v Profile."
+    "privacyLine": "Údaje sú uložené v EÚ. Vymazať ich môžete kedykoľvek v Profile."
+  },
+  "trust": {
+    "line": "Postavené na výskume · Údaje v EÚ",
+    "whoTitle": "Kto stojí za Evolveou",
+    "whoBody": "Rozhovory vychádzajú z publikovaného výskumu o rozvoji reči a myslenia. Nenahrádzajú logopéda ani psychológa.",
+    "contact": "Kontakt:",
+    "aboutTitle": "O Evolvei",
+    "aboutBody": "Rozhovory vychádzajú z publikovaného výskumu o rozvoji reči a myslenia."
   }
 }

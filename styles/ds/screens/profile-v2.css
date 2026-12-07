@@ -14,8 +14,6 @@
 
 /* ---------- child card ---------- */
 .ev .v2-pf-child { position: relative; overflow: hidden; }
-.ev .v2-pf-child > :not(.v2-pf-child__orb) { position: relative; }
-.ev .v2-pf-child__orb { position: absolute; width: 230px; right: -84px; top: -96px; color: var(--brand); pointer-events: none; }
 .ev .v2-pf-child__top { display: flex; align-items: center; gap: 16px; }
 .ev .v2-pf-child__who { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .ev .v2-pf-child__who .v2-d-m { overflow-wrap: anywhere; }
@@ -28,12 +26,12 @@
 .ev .v2-pf-child__stat { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--rule); }
 .ev .v2-pf-child__stat .v2-small { margin: 0; color: var(--ink-2); }
 .ev .v2-pf-child__stat .v2-link, .ev .v2-pf-switch { min-height: 44px; }
-/* "Pridať ďalšie dieťa": a quiet text button under the child card */
+/* "Pridať dieťa": the last row inside the child card */
 .ev .v2-pf-addchild {
-  justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: -4px; padding: 0 4px;
-  border: 0; background: none; font: inherit; font-size: 15px; font-weight: 500; color: var(--ink-2); cursor: pointer;
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 6px; padding: 0; border: 0; border-top: 1px solid var(--rule);
+  background: none; font: inherit; font-size: 15px; font-weight: 500; color: var(--accent); cursor: pointer; text-align: left;
 }
-.ev .v2-pf-addchild .v2-ic { color: var(--ink-3); }
+.ev .v2-pf-addchild .v2-ic { color: var(--accent); }
 .ev .v2-pf-addchild:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
 .ev .v2-pf-child__switch { margin-top: 4px; border-top: 1px solid var(--rule); padding-top: 4px; }
 .ev .v2-pf-switch { background: none; padding: 0; }
@@ -146,3 +144,10 @@
 }
 .ev .v2-pf-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .ev .v2-pf-sheet-text { margin: 0 0 20px; font-size: 16px; line-height: 1.55; color: var(--ink); }
+
+/* ---------- Súkromie a údaje ---------- */
+.ev .v2-priv { display: grid; gap: 18px; max-width: 640px; }
+.ev .v2-priv__head { display: grid; gap: 12px; }
+.ev .v2-priv__links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.ev .v2-priv__links li { display: flex; align-items: center; min-height: 44px; }
+.ev .v2-priv .v2-pf-card { margin-top: 12px; }

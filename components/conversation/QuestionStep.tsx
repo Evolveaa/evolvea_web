@@ -2,9 +2,14 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, type ReactNode, type Ref } from "react";
+import { showToast } from "@/components/ds";
 import { V2Icon, V2TierGlyph } from "@/components/v2";
 import { pickableAnswers, type ExampleIndex } from "@/lib/conversation/session";
-import type { ContentLang, ConversationQuestion, Tier } from "@/lib/conversation/types";
+import type {
+  ContentLang,
+  ConversationQuestion,
+  Tier,
+} from "@/lib/conversation/types";
 import { quote } from "./text";
 
 export interface QuestionStepProps {
@@ -22,6 +27,31 @@ export interface QuestionStepProps {
   headingRef: Ref<HTMLHeadingElement>;
   /** "Zobraziť príbeh" / "Zobraziť zadanie" (story and parent exercises); picture exercises show the picture pane instead */
   reference?: ReactNode;
+  /** the first question: it alone explains the three marks (later questions keep just the marks on the rows) */
+  first?: boolean;
+}
+
+/**
+ * "Nahrávanie · čoskoro": a quiet muted text line at the foot of the question (no button chrome, no imperative), says so with one short line when tapped, and does nothing else: no microphone access,
+ * no recording, no data leaves the device.
+ */
+function RecordingPlaceholder() {
+  const tp = useTranslations("evPlayer.record");
+  return (
+    <div className="cvp-rec">
+      <button
+        type="button"
+        className="cvp-rec__btn"
+        aria-disabled="true"
+        aria-label={tp("aria")}
+        onClick={() => showToast(tp("toast"), { duration: 2500 })}
+      >
+        <V2Icon name="mic" size="s" />
+        <span>{tp("label")}</span>
+        <span className="cvp-rec__badge">{tp("soon")}</span>
+      </button>
+    </div>
+  );
 }
 
 /**
@@ -40,11 +70,14 @@ export function QuestionStep({
   onSkip,
   headingRef,
   reference,
+  first: isFirst = false,
 }: QuestionStepProps) {
   const t = useTranslations("ev");
   const tp = useTranslations("evPlayer");
   const answers = useMemo(() => pickableAnswers(question), [question]);
-  const chosen = tier ? (answers.find((a) => a.tier === tier && a.example === example) ?? null) : null;
+  const chosen = tier
+    ? (answers.find((a) => a.tier === tier && a.example === example) ?? null)
+    : null;
 
   // a tapped answer brings its "Povedzte" card above the dock (not on first render: going back just shows the screen)
   const sayRef = useRef<HTMLElement>(null);
@@ -55,7 +88,37 @@ export function QuestionStep({
       first.current = false;
       return;
     }
-    if (key) sayRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (!key) return;
+    const say = sayRef.current;
+    if (!say) return;
+    const head =
+      say.closest(".cvp-q")?.querySelector<HTMLElement>(".cvp-q__read") ?? null;
+    const col = say.closest<HTMLElement>(".cvp-col");
+    const pinned =
+      !!head &&
+      !!col &&
+      getComputedStyle(head).position === "sticky" &&
+      col.scrollHeight > col.clientHeight;
+    if (!pinned || !head || !col) {
+      say.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      return;
+    }
+    // desktop: the question is pinned at the top of the scrolling column. Bring the Povedzte card fully into view, but
+    // never so far that the picked row slides under the pinned question: both stay visible.
+    const row = col.querySelector<HTMLElement>(".cvp-ans__row.is-on");
+    const c = col.getBoundingClientRect();
+    const pad = 12;
+    const dockClear = 96;
+    let delta = Math.max(
+      0,
+      say.getBoundingClientRect().bottom - (c.bottom - dockClear),
+    );
+    if (row)
+      delta = Math.min(
+        delta,
+        row.getBoundingClientRect().top - (c.top + head.offsetHeight + pad),
+      );
+    if (delta > 0) col.scrollBy({ top: delta, behavior: "smooth" });
   }, [key]);
 
   return (
@@ -76,25 +139,31 @@ export function QuestionStep({
         <p className="v2-label cvp-q__label" id="cvp-ans-label">
           {tp("pick")}
         </p>
-        <p className="cvp-legend" aria-hidden="true">
-          {(["strong", "partial", "needs"] as const).map((x) => (
-            <span key={x}>
-              <V2TierGlyph tier={x} size={12} />
-              {t(`tier.${x}.short`)}
-            </span>
-          ))}
-        </p>
+        {isFirst && (
+          <p className="cvp-legend" aria-hidden="true">
+            {(["strong", "partial", "needs"] as const).map((x) => (
+              <span key={x}>
+                <V2TierGlyph tier={x} size={12} />
+                {t(`tier.${x}.short`)}
+              </span>
+            ))}
+          </p>
+        )}
         <div
           className="cvp-ans"
           role="radiogroup"
           aria-labelledby="cvp-ans-label"
           onKeyDown={(e) => {
             if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-            const rows = Array.from(e.currentTarget.querySelectorAll<HTMLElement>(".cvp-ans__row"));
+            const rows = Array.from(
+              e.currentTarget.querySelectorAll<HTMLElement>(".cvp-ans__row"),
+            );
             const at = rows.indexOf(document.activeElement as HTMLElement);
             if (at < 0) return;
             e.preventDefault();
-            rows[(at + (e.key === "ArrowDown" ? 1 : rows.length - 1)) % rows.length]?.focus();
+            rows[
+              (at + (e.key === "ArrowDown" ? 1 : rows.length - 1)) % rows.length
+            ]?.focus();
           }}
         >
           {answers.map((a, i) => {
@@ -117,7 +186,9 @@ export function QuestionStep({
                 <span className="cvp-ans__mark" aria-hidden="true">
                   {on && <V2Icon name="check" size="xs" />}
                 </span>
-                <span className="visually-hidden">{t(`tier.${a.tier}.short`)}</span>
+                <span className="visually-hidden">
+                  {t(`tier.${a.tier}.short`)}
+                </span>
               </button>
             );
           })}
@@ -125,7 +196,11 @@ export function QuestionStep({
       </div>
 
       {chosen && (
-        <section ref={sayRef} className="cvp-say cvp-fade" aria-label={t("player.sayNext")}>
+        <section
+          ref={sayRef}
+          className="cvp-say cvp-fade"
+          aria-label={t("player.sayNext")}
+        >
           <div className="cvp-say__head">
             <p className="cvp-say__kicker" aria-hidden="true">
               <V2Icon name="qbubble" size="xs" />
@@ -136,15 +211,28 @@ export function QuestionStep({
               {t(`tier.${chosen.tier}.short`)}
             </span>
           </div>
-          <p key={`${chosen.tier}-${chosen.example}`} className="v2-read v2-read--lg cvp-say__text cvp-fade" lang={lang}>
+          <p
+            key={`${chosen.tier}-${chosen.example}`}
+            className="v2-read v2-read--lg cvp-say__text cvp-fade"
+            lang={lang}
+          >
             {quote(contentLang, chosen.answer.next)}
           </p>
         </section>
       )}
 
-      <button type="button" className="v2-link cvp-q__skip" onClick={onSkip}>
-        {t("player.skipQuestion")}
-      </button>
+      <div className="cvp-q__foot">
+        <RecordingPlaceholder />
+        {!chosen && (
+          <button
+            type="button"
+            className="v2-link cvp-q__skip"
+            onClick={onSkip}
+          >
+            {t("player.skipQuestion")}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

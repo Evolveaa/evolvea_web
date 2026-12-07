@@ -3,48 +3,23 @@
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
-import { Button, ConfirmDialog, Sheet, TextField, showToast } from "@/components/ds";
+import { ConfirmDialog, showToast } from "@/components/ds";
 import { ProfileRow } from "@/components/parent/ProfileRow";
-import { StateArt } from "@/components/v2/Art";
 import { Card } from "@/components/v2/Card";
-import { V2Icon } from "@/components/v2/V2Icon";
 import { signOutAction } from "@/lib/auth/actions";
-import { cancelSubscriptionAction, deleteChildAction } from "@/lib/parent/actions";
-import { deleteAccountAction } from "@/lib/parent/profile-actions";
-import { clearAllDrafts } from "@/lib/conversation/draft";
-import { appHome } from "@/lib/native/bridge";
+import { cancelSubscriptionAction } from "@/lib/parent/actions";
 
-type Dialog = "cancel" | "child" | null;
-export type AccountPreview = "delete-account" | "deleted";
+type Dialog = "cancel" | null;
 
 /**
- * The account box of Profil (outline card): Odhlásiť sa, Vymazať údaje dieťaťa and — last and strongest — Vymazať
- * účet. Data of one child is confirmed in a dialog whose safe "Ponechať údaje" is the filled, focused button; the
- * whole account in a sheet that lists what goes and wants the word typed. `canCancel` is false while billing is
- * paused (nothing about subscriptions shows). "Pridať ďalšie dieťa" lives under the child card, not here.
+ * The account box of Profil (outline card): Odhlásiť sa and, only while billing is on, Zrušiť predplatné. The two
+ * deletions moved to Súkromie a údaje (components/parent/PrivacyData.tsx). `canCancel` is false while billing is
+ * paused (nothing about subscriptions shows). "Pridať dieťa" is a row of the child card.
  */
-export function ProfileAccount({
-  childId,
-  childName,
-  canCancel,
-  therapist = false,
-  preview,
-}: {
-  childId: string;
-  childName: string;
-  canCancel: boolean;
-  /** therapist features on (lib/therapist.ts): the deletion texts then mention plan and messages */
-  therapist?: boolean;
-  preview?: AccountPreview;
-}) {
+export function ProfileAccount({ canCancel, childId }: { canCancel: boolean; childId: string }) {
   const t = useTranslations("evParent.profile");
-  const ta = useTranslations("evParent.profile.acct");
   const router = useRouter();
   const [dialog, setDialog] = useState<Dialog>(null);
-  const [wiping, setWiping] = useState(preview === "delete-account" || preview === "deleted");
-  const [wiped, setWiped] = useState(preview === "deleted");
-  const [typed, setTyped] = useState("");
-  const [wipeError, setWipeError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const [signing, startSigning] = useTransition();
 
@@ -53,42 +28,12 @@ export function ProfileAccount({
     fd.set("child_id", childId);
     return fd;
   };
-  const word = ta("deleteWord");
-  const typedOk = typed.trim().toLocaleUpperCase() === word.toLocaleUpperCase();
-
-  const closeWipe = () => {
-    setWiping(false);
-    setTyped("");
-    setWipeError(null);
-  };
-  const wipe = () => {
-    if (!typedOk || pending) return;
-    if (preview) {
-      setWiped(true);
-      return;
-    }
-    startTransition(async () => {
-      try {
-        const res = await deleteAccountAction();
-        if (res.ok) {
-          // nothing of the deleted family stays in this browser: drafts (the child's answers) and per-child cookies
-          clearAllDrafts();
-          setWiped(true);
-        }
-        else setWipeError(res.error === "only_parent" ? ta("deleteOnlyParent") : ta("deleteError"));
-      } catch {
-        setWipeError(ta("deleteError"));
-      }
-    });
-  };
 
   return (
     <>
       <Card as="section" tone="outline" className="v2-pf-card v2-pf-card--acct" aria-label={t("account")}>
         <ProfileRow icon="logout" label={t("signOut")} onClick={() => startSigning(() => signOutAction())} busy={signing} />
         {canCancel && <ProfileRow icon="clock" label={t("cancelSub")} onClick={() => setDialog("cancel")} />}
-        <ProfileRow icon="trash" label={t("deleteChild")} onClick={() => setDialog("child")} tone="danger" />
-        <ProfileRow icon="x" label={ta("delete")} caption={ta("deleteCaption")} onClick={() => setWiping(true)} tone="danger" />
       </Card>
 
       <ConfirmDialog
@@ -113,90 +58,6 @@ export function ProfileAccount({
           })
         }
       />
-      <ConfirmDialog
-        open={dialog === "child"}
-        title={t("deleteTitle", { value: childName })}
-        body={t(therapist ? "deleteBody" : "deleteBodySolo")}
-        confirmLabel={t("deleteConfirm")}
-        cancelLabel={t("deleteKeep")}
-        primary="cancel"
-        busy={pending}
-        onCancel={() => setDialog(null)}
-        onConfirm={() =>
-          startTransition(async () => {
-            try {
-              await deleteChildAction(childForm());
-              setDialog(null);
-              router.replace("/app");
-              router.refresh();
-            } catch {
-              showToast(t("deleteError"));
-            }
-          })
-        }
-      />
-
-      <Sheet
-        open={wiping}
-        onClose={wiped ? () => window.location.assign(appHome()) : closeWipe}
-        title={wiped ? ta("deletedTitle") : ta("deleteTitle")}
-        footer={
-          wiped ? (
-            <Button onClick={() => window.location.assign(appHome())}>{ta("deletedAction")}</Button>
-          ) : (
-            <div className="v2-pf-foot-acts">
-              <Button
-                type="submit"
-                form="pf-wipe-form"
-                busy={pending}
-                disabled={!typedOk}
-                className="v2-pf-danger-btn"
-              >
-                {pending ? ta("deleting") : ta("deleteConfirm")}
-              </Button>
-              <Button variant="secondary" onClick={closeWipe}>
-                {ta("keep")}
-              </Button>
-            </div>
-          )
-        }
-      >
-        {wiped ? (
-          <div className="v2-pf-done" role="status">
-            <StateArt name="account-deleted" />
-            <p className="v2-small">{ta("deletedLead")}</p>
-          </div>
-        ) : (
-          <form
-            id="pf-wipe-form"
-            className="v2-pf-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              wipe();
-            }}
-            noValidate
-          >
-            <ul className="v2-pf-lose">
-              {(["a", therapist ? "b" : "bSolo", "c"] as const).map((k) => (
-                <li key={k}>
-                  <V2Icon name="trash" size="s" />
-                  <span>{ta(`lose.${k}`)}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="v2-small">{ta("irreversible")}</p>
-            <TextField
-              label={ta("typeLabel", { word })}
-              value={typed}
-              onChange={(e) => setTyped(e.target.value)}
-              autoComplete="off"
-              autoCapitalize="characters"
-              spellCheck={false}
-              error={wipeError ?? undefined}
-            />
-          </form>
-        )}
-      </Sheet>
     </>
   );
 }
