@@ -106,10 +106,10 @@ Okrem **20 rozhovorov rodič – dieťa** (pre deti od 6 do 12 rokov, po slovens
 
 | Rola | E-mail | Heslo |
 |---|---|---|
-| Logopéd | `stuodstrelovaci+logoped@gmail.com` | `EvolveaDemo2026` |
-| Rodič — **test, všetky cvičenia priradené** | `stuodstrelovaci+test@gmail.com` | `EvolveaDemo2026` |
-| Rodič (platí, 3 týždne cvičení) | `stuodstrelovaci+rodic1@gmail.com` | `EvolveaDemo2026` |
-| Rodič (čerstvé skúšobné obdobie) | `stuodstrelovaci+rodic2@gmail.com` | `EvolveaDemo2026` |
+| Logopéd | `stuodstrelovaci+logoped@gmail.com` | (heslo mimo repozitára) |
+| Rodič — **test, všetky cvičenia priradené** | `stuodstrelovaci+test@gmail.com` | (heslo mimo repozitára) |
+| Rodič (platí, 3 týždne cvičení) | `stuodstrelovaci+rodic1@gmail.com` | (heslo mimo repozitára) |
+| Rodič (čerstvé skúšobné obdobie) | `stuodstrelovaci+rodic2@gmail.com` | (heslo mimo repozitára) |
 
 - **Účet na vyskúšanie celého toku:** `+test` (dieťa Miško) má priradené všetky
   cvičenia a aktívne predplatné — cez **Celý plán** sa vieš prekliknúť do

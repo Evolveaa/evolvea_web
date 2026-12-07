@@ -9,7 +9,8 @@
  *   SHOTS         screenshot folder (default ./e2e-shots, git-ignored)
  *   E2E_PARENT    parent account (default the +test demo parent: active subscription, plan)
  *   E2E_THERAPIST therapist account (default the +logoped demo therapist)
- *   E2E_PASSWORD  password of both (default the README demo password)
+ *   E2E_PASSWORD  password of the demo accounts (required; not stored in the repo)
+ *   E2E_ADMIN / E2E_ADMIN_PASSWORD  a dedicated QA admin (optional; enables the "admin signs in" step)
  *   E2E_SAVE=1    also press "Hotovo" at the end of the conversation run, which WRITES
  *                 one session. Use only with the +test parent (docs/REDESIGN.md §6.1).
  *                 Without it the run stops on the wrap-up and nothing is written.
@@ -29,7 +30,11 @@ import { mkdirSync } from "node:fs";
 
 const BASE = (process.env.BASE_URL ?? "http://localhost:3100").replace(/\/$/, "");
 const SHOTS = process.env.SHOTS ?? "./e2e-shots";
-const PASSWORD = process.env.E2E_PASSWORD ?? "EvolveaDemo2026";
+const PASSWORD = process.env.E2E_PASSWORD;
+if (!PASSWORD) {
+  console.error("Set E2E_PASSWORD (the demo accounts' password is not stored in the repo).");
+  process.exit(2);
+}
 const PARENT = process.env.E2E_PARENT ?? "stuodstrelovaci+test@gmail.com";
 const THERAPIST = process.env.E2E_THERAPIST ?? "stuodstrelovaci+logoped@gmail.com";
 const SAVE = process.env.E2E_SAVE === "1";
@@ -560,6 +565,48 @@ let cvSeeded = true;
   });
 
   await page.context().close();
+}
+
+/* ------------------------------------------------------------------ admin console */
+{
+  const NON_ADMIN = process.env.E2E_NON_ADMIN ?? "stuodstrelovaci+rodic1@gmail.com";
+  const ADMIN = process.env.E2E_ADMIN;
+  const ADMIN_PASSWORD = process.env.E2E_ADMIN_PASSWORD;
+  if (ADMIN && ADMIN_PASSWORD) {
+    const page = await newPage({ width: 1280, height: 800 });
+    await step("admin: the dedicated QA admin signs in to the console (/admin)", async () => {
+      await go(page, "/login?next=%2Fadmin");
+      await page.fill("#email", ADMIN);
+      await page.fill("#password", ADMIN_PASSWORD);
+      await Promise.all([page.waitForURL((u) => u.pathname.startsWith("/admin"), { timeout: 60_000 }), page.press("#password", "Enter")]);
+      await seen(heading(page, "Prehľad"), "console heading");
+      await seen(page.getByText("Konzola").first(), "top bar title");
+      await seen(page.getByRole("link", { name: "Čakacia listina" }).first(), "waiting-list nav");
+      await go(page, "/admin/cakacia-listina");
+      await seen(heading(page, "Čakacia listina"), "waiting-list heading");
+      await seen(page.getByRole("button", { name: "Kopírovať e-maily" }), "copy button");
+      await go(page, "/admin/pouzivatelia");
+      await seen(heading(page, "Účty"), "accounts heading");
+      assertClean(page, "admin console");
+    });
+    await page.context().close();
+  } else {
+    await step("admin: the dedicated QA admin signs in to the console (/admin)", async () => skip("set E2E_ADMIN and E2E_ADMIN_PASSWORD"));
+  }
+  // accounts whose password is public must never be admins (the repo is public)
+  for (const [label, email] of [["the public-password QA parent", PARENT], ["a non-admin parent", NON_ADMIN]]) {
+    const page2 = await newPage({ width: 1280, height: 800 });
+    await step(`admin: ${label} gets 404 on /admin`, async () => {
+      await login(page2, email);
+      for (const path of ["/admin", "/admin/cakacia-listina", "/admin/pouzivatelia", "/admin/cakacia-listina/export"]) {
+        const res = await page2.goto(`${BASE}${path}`, { waitUntil: "networkidle", timeout: 120_000 });
+        expect(res && res.status() === 404, `${path} answered ${res && res.status()} (this account must NOT be in public.admins)`);
+      }
+      expect((await page2.getByText("Konzola").count()) === 0, "console visible to a non-admin");
+      expect(!/Konzola/.test(await page2.title()), "tab title reveals the console");
+    });
+    await page2.context().close();
+  }
 }
 
 await browser.close();

@@ -21,7 +21,7 @@ export type AuthState = {
 } | null;
 
 function safeNext(next: unknown): string | null {
-  return typeof next === "string" && /^\/(app|therapist)(\/|$)/.test(next) ? next : null;
+  return typeof next === "string" && /^\/(app|therapist|admin)(\/|$)/.test(next) ? next : null;
 }
 
 export async function loginAction(_prev: AuthState, formData: FormData): Promise<AuthState> {
@@ -46,8 +46,15 @@ export async function loginAction(_prev: AuthState, formData: FormData): Promise
     .eq("id", data.user.id)
     .single();
 
-  const home = profile?.role === "therapist" ? "/therapist" : "/app";
   const next = safeNext(formData.get("next"));
+
+  // Admins (public.admins, checked by the is_admin() RPC) land on the console; they can still open /app.
+  const { data: isAdmin } = await (supabase as unknown as {
+    rpc: (fn: string) => PromiseLike<{ data: unknown }>;
+  }).rpc("is_admin");
+  if (isAdmin === true) redirect(next ?? "/admin");
+
+  const home = profile?.role === "therapist" ? "/therapist" : "/app";
   redirect(next && next.startsWith(home) ? next : home);
 }
 

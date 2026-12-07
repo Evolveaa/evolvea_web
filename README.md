@@ -34,7 +34,7 @@ cp .env.example .env.local   # doplňte URL + publishable key projektu
 npm run dev                  # http://localhost:3000
 ```
 
-Demo účty (heslo pre všetky: `EvolveaDemo2026`):
+Demo účty (heslo si pýtaj od vlastníka a nastav ho ako `E2E_PASSWORD`; v repozitári nie je):
 
 | Rola | E-mail |
 |---|---|

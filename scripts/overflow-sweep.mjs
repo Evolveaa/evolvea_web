@@ -10,7 +10,11 @@
 import { chromium } from "playwright";
 
 const BASE = (process.env.BASE_URL ?? "http://localhost:3100").replace(/\/$/, "");
-const PASSWORD = process.env.E2E_PASSWORD ?? "EvolveaDemo2026";
+const PASSWORD = process.env.E2E_PASSWORD;
+if (!PASSWORD) {
+  console.error("Set E2E_PASSWORD (the demo accounts' password is not stored in the repo).");
+  process.exit(2);
+}
 // Set EVOLVEA_BILLING=on here only when the server under test runs with billing on;
 // otherwise the checkout and referrals pages redirect and are skipped.
 const BILLING_ON = process.env.EVOLVEA_BILLING === "on";

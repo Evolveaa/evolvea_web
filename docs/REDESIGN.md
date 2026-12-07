@@ -680,7 +680,7 @@ Workflow for every package:
 - Commit messages in Slovak, as the repo does. No Claude attribution lines (owner rule).
 - Merge back into `novy-dizajn` only after the acceptance checks pass. Never push or deploy without the owner's go-ahead.
 
-Demo accounts (README; password `EvolveaDemo2026`):
+Demo accounts (README; password: not in the repo, pass it as E2E_PASSWORD):
 - therapist `stuodstrelovaci+logoped@gmail.com`;
 - parent with every exercise and an active subscription `+test` (Miško);
 - parent with three weeks of data `+rodic1`;

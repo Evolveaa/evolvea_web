@@ -6,7 +6,7 @@ const AUTH_PAGES = ["/login", "/register"];
 /**
  * Session-refreshing proxy (Next 16 replacement for middleware).
  *  - keeps Supabase auth cookies fresh on app routes
- *  - gates /app and /therapist behind authentication (role gating lives in
+ *  - gates /app, /therapist and /admin behind authentication (role gating lives in
  *    the section layouts — RLS is the actual security boundary)
  *  - bounces already-authenticated users away from /login and /register
  */
@@ -75,11 +75,15 @@ export async function proxy(request: NextRequest) {
   }
 
   const isProtected =
-    pathname.startsWith("/app") || pathname.startsWith("/therapist");
+    pathname.startsWith("/app") || pathname.startsWith("/therapist") || pathname.startsWith("/admin");
   const isAuthPage = AUTH_PAGES.some((page) => pathname.startsWith(page));
 
   if (!user && isProtected) return redirectTo("/login", pathname);
-  if (user && isAuthPage) return redirectTo("/app");
+  if (user && isAuthPage) {
+    // honour the same safe `next` as the login action (a signed-in admin opening /login?next=/admin)
+    const next = request.nextUrl.searchParams.get("next");
+    return redirectTo(next && /^\/(app|therapist|admin)(\/|$)/.test(next) ? next : "/app");
+  }
 
   return supabaseResponse;
 }
@@ -89,6 +93,7 @@ export const config = {
     "/",
     "/app/:path*",
     "/therapist/:path*",
+    "/admin/:path*",
     "/login",
     "/register",
     "/auth/:path*",
