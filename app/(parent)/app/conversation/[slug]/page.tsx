@@ -1,12 +1,10 @@
-import "@/styles/ds/screens/v2-detail.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { Ic, AreaSquare } from "@/components/ios/ui";
 import { DetailActions } from "@/components/parent/DetailActions";
-import { DetailBefore, DetailMaterials, type BeforeStep } from "@/components/parent/DetailSections";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
-import { AreaTag, Cover, DisplayTitle, V2Icon, areaClass } from "@/components/v2";
 import { contentLangFor, loadConversation, loadConversationCatalog } from "@/lib/conversation/content";
 import { isReflection, materialsOf, minutesOf } from "@/lib/conversation/meta";
 import { getConversationProgress, getConversationRows } from "@/lib/data/conversation";
@@ -21,16 +19,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return ex ? { title: `${ex.title} · Evolvea` } : {};
 }
 
-/** "Žiadne" / "Nič netreba …": nothing to prepare, so no materials card. */
-const NOTHING = /^\s*(žiadne|nič netreba|nothing|none|no materials)/i;
-
 /**
- * Conversation detail (Design v2 SPEC §3 and §4 "Detail", no tab bar): back link, the plain area cover (the same tile as
- * on the card), the area tag, Fraunces title, one-sentence lede, ONE meta line ("6–8 rokov · 10–15 min · 8 otázok"),
- * "Rozvíja: …" from the content, "Pred začiatkom" as a plain three-line list and the one `.btn` LAST (a sticky dock on
- * mobile). A done conversation says "Hotové 4. decembra" with the text link "Pozrieť odpovede" (its record in Pokrok).
- * No research block (that is Profil > Ako to funguje). No billing UI (lib/billing.ts). Opened from Pokrok
- * (`?from=progress`), the back link returns there; otherwise to Cvičenia.
+ * Conversation detail (no tab bar): back to the screen it was opened from, the area square, the title as a large
+ * title (once), the format, three facts (age · minutes · questions), "Pred začiatkom" (three plain rows), the
+ * materials when something is needed, and ONE "Začať" at the bottom. A done conversation says "Naposledy 7. 12."
+ * and offers "Zopakovať rozhovor". Opened from Pokrok (`?from=progress`) the back link returns there.
  */
 export default async function ConversationDetailPage({ params, searchParams }: Params & { searchParams: SearchParams }) {
   const [{ slug }, sp] = await Promise.all([params, searchParams]);
@@ -54,67 +47,77 @@ export default async function ConversationDetailPage({ params, searchParams }: P
   const contentLang = ex.lang !== locale ? ex.lang : undefined;
   const titles = Object.fromEntries(catalog.map((c) => [c.slug, c.title]));
   const materials = materialsOf(ex);
-  const steps: BeforeStep[] = [
-    { icon: "people", key: "sit" },
-    reflection ? { icon: "clock", key: "after" } : ex.stimulusKind === "pictures" ? { icon: "phone", key: "pictures" } : { icon: "phone", key: "hold" },
-    { icon: "speaker", key: "read" },
+  const steps: { key: "sit" | "pictures" | "hold" | "read" | "after"; icon: React.ReactNode }[] = [
+    { key: "sit", icon: <Ic.people /> },
+    reflection
+      ? { key: "after", icon: <Ic.clock /> }
+      : { key: ex.stimulusKind === "pictures" ? "pictures" : "hold", icon: <Ic.phone /> },
+    { key: "read", icon: <Ic.speaker size={22} /> },
   ];
   const last = progress.get(ex.slug)?.lastAt;
-  const doneOn = last ? format.dateTime(new Date(last), { day: "numeric", month: "long", timeZone: "Europe/Bratislava" }) : null;
+  const doneOn = last ? format.dateTime(new Date(last), { day: "numeric", month: "numeric", timeZone: "Europe/Bratislava" }) : null;
   const ages = ex.ageMin === ex.ageMax ? `${ex.ageMin}` : `${ex.ageMin}–${ex.ageMax}`;
-  const meta = [
-    `${ages} ${tv("detail.ageUnit")}`,
-    t("common.minutes", { n: minutesOf(ex) }),
-    tv("detail.questionsCount", { n: ex.questions.length }),
-  ].join(t("common.separator"));
-  const develops = ex.skills.slice(0, 3).join(t("common.separator"));
+  const stats: [string, string][] = [
+    [ages, tv("detail.ageUnit")],
+    [minutesOf(ex), tv("detail.minutesUnit")],
+    [String(ex.questions.length), tv("detail.questionsUnit", { n: ex.questions.length })],
+  ];
 
   return (
-    <div className={`v2d ${areaClass(ex.area)}`}>
-      <Link href={fromProgress ? "/app/progress" : "/app"} className="v2d-back">
-        <V2Icon name="arrowL" size="s" />
-        {fromProgress ? t("tabs.progress") : tp("back.exercises")}
-      </Link>
+    <div className="ap-page ap-page--bar">
+      <div className="ap-top" />
+      <nav className="ap-nav" aria-label={fromProgress ? t("tabs.progress") : tp("back.exercises")}>
+        <Link href={fromProgress ? "/app/progress" : "/app"} className="ap-back">
+          <Ic.chevL />
+          {fromProgress ? t("tabs.progress") : tp("back.exercises")}
+        </Link>
+      </nav>
 
-      <div className="v2d-left">
-        <div className="v2d-gen">
-          <Cover n={ex.n} area={ex.area} />
-        </div>
-      </div>
-
-      <div className="v2d-info">
-        <div className="v2-row v2d-meta">
-          <AreaTag area={ex.area} />
-        </div>
-        <DisplayTitle as="h1" size={ex.title.length > 30 ? "l" : "xl"} lang={contentLang}>
+      <div style={{ paddingTop: 6 }}>
+        <AreaSquare area={ex.area} size={60} />
+        <h1 className="ap-large" style={{ marginTop: 14 }} lang={contentLang}>
           {ex.title}
-        </DisplayTitle>
-        <p className="v2-body v2d-lede">{tv(`detail.lede.${reflection ? "reflection" : ex.stimulusKind}`)}</p>
-        {contentLang && <p className="v2-cap v2d-last">{tp("detail.deNote")}</p>}
-
-        <p className="v2d-facts">{meta}</p>
-        {develops && (
-          <p className="v2-small v2d-develops" lang={contentLang}>
-            {tv("detail.develops", { what: develops })}
-          </p>
-        )}
-        {doneOn && (
-          <p className="v2d-done">
-            <span className="v2d-done__text">
-              <V2Icon name="check" size="xs" />
-              {t("exercise.doneOn", { date: doneOn })}
-            </span>
-            <Link href={`/app/progress?open=${ex.slug}`} className="v2-link v2d-done__link">
-              {tv("detail.viewAnswers")}
-            </Link>
-          </p>
-        )}
-
-        <DetailBefore steps={steps} />
-        {materials && !NOTHING.test(materials) && <DetailMaterials text={materials} lang={contentLang} />}
-
-        <DetailActions slug={ex.slug} childId={child.id} titles={titles} title={ex.title} done={doneOn !== null} />
+        </h1>
+        <p className="ap-body ap-sec" style={{ marginTop: 2 }} lang={contentLang}>
+          {ex.format}
+        </p>
+        {contentLang && <p className="ap-foot ap-sec">{tp("detail.deNote")}</p>}
       </div>
+
+      <div className="ap-group ap-stats" style={{ marginTop: 22 }}>
+        {stats.map(([v, l]) => (
+          <div key={l} className="ap-stat">
+            <div className="ap-title3">{v}</div>
+            <div className="ap-foot ap-sec">{l}</div>
+          </div>
+        ))}
+      </div>
+      {doneOn && <p className="ap-gf">{tv("detail.lastDone", { date: doneOn })}</p>}
+
+      <div className="ap-sp" />
+      <h2 className="ap-gh">{tv("detail.before")}</h2>
+      <ul className="ap-group">
+        {steps.map((s) => (
+          <li key={s.key} className="ap-row ap-row--static" style={{ ["--inset" as string]: "52px" }}>
+            <span className="ap-row__ic">{s.icon}</span>
+            <span className="ap-grow">{tv(`detail.steps.${s.key}`)}</span>
+          </li>
+        ))}
+      </ul>
+
+      {materials && (
+        <>
+          <div className="ap-sp" />
+          <h2 className="ap-gh">{tv("detail.materials")}</h2>
+          <div className="ap-group">
+            <p className="ap-row ap-row--static" lang={contentLang}>
+              {materials}
+            </p>
+          </div>
+        </>
+      )}
+
+      <DetailActions slug={ex.slug} childId={child.id} titles={titles} title={ex.title} done={doneOn !== null} />
     </div>
   );
 }

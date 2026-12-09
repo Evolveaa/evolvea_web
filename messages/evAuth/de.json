@@ -1,14 +1,4 @@
 {
-  "panel": {
-    "headline": "Logopädische Therapie, die zu Hause weitergeht",
-    "point1": "Übungen nach Maß von Ihrer Logopädin oder Ihrem Logopäden.",
-    "point2": "Abendgespräche, die Sprache und Denken fördern.",
-    "point3": "Privat und sicher. Die Daten werden in der EU gespeichert.",
-    "disclaimer": "Evolvea ersetzt keine fachliche Betreuung.",
-    "headlineSolo": "Gespräche, die Sprache und Denken fördern",
-    "point1Solo": "Ein paar Minuten am Abend, ohne Vorbereitung.",
-    "point2Solo": "Zu jeder Antwort Ihres Kindes bekommen Sie einen Satz zum Anknüpfen."
-  },
   "brandLabel": "Evolvea, Startseite",
   "language": {
     "label": "Sprache"
@@ -26,7 +16,6 @@
   },
   "login": {
     "title": "Anmelden",
-    "lead": "Machen Sie dort weiter, wo Sie aufgehört haben.",
     "email": "E-Mail",
     "password": "Passwort",
     "forgot": "Passwort vergessen?",
@@ -35,16 +24,15 @@
     "noAccount": "Noch kein Konto?",
     "goRegister": "Registrieren",
     "confirmNotice": "Wenn Sie auf den Bestätigungslink in der E-Mail geklickt haben, ist Ihr Konto bereits bestätigt. Melden Sie sich einfach an.",
-    "heading": "Willkommen zurück"
+    "goWaitlist": "Warteliste",
+    "emailHint": "name@email.de",
+    "required": "Erforderlich"
   },
   "register": {
     "title": "Registrieren",
-    "lead": "Wählen Sie, wer Sie sind.",
     "roleLabel": "Wer sind Sie?",
     "roleParent": "Elternteil",
-    "roleParentHint": "Ich übe zu Hause mit meinem Kind.",
     "roleTherapist": "Logopäde / Logopädin",
-    "roleTherapistHint": "Ich leite Therapien und empfehle Familien Übungen.",
     "fullName": "Vor- und Nachname",
     "email": "E-Mail",
     "password": "Passwort",
@@ -57,11 +45,15 @@
     "sentTitle": "Prüfen Sie Ihre E-Mails",
     "sentLead": "Wir haben einen Bestätigungslink an {value} geschickt. Klicken Sie darauf, dann ist Ihr Konto bereit.",
     "backToLogin": "Zurück zur Anmeldung",
-    "closedKicker": "Früher Zugang",
-    "closedTitle": "Eltern tragen sich vorerst in die Warteliste ein",
-    "closedLead": "Evolvea für Eltern ist noch nicht geöffnet. Tragen Sie sich in die Liste ein, und wir melden uns als Erste bei Ihnen.",
-    "closedCta": "In die Warteliste eintragen",
-    "closedNote": "Logopäden können sich sofort registrieren: Wählen Sie oben Logopäde."
+    "waitTitle": "Warteliste",
+    "waitLead": "Evolvea für Eltern ist noch nicht geöffnet. Wir melden uns als Erste bei Ihnen.",
+    "waitSubmit": "Eintragen",
+    "waitPrivacy": "Datenschutz",
+    "waitSubmitting": "Wird eingetragen…",
+    "waitInvalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
+    "waitDone": "Sie sind auf der Liste",
+    "waitDoneLead": "Wir melden uns als Erste bei Ihnen.",
+    "back": "Anmelden"
   },
   "resend": {
     "action": "Bestätigung erneut senden",
@@ -71,7 +63,7 @@
   "forgot": {
     "back": "Anmelden",
     "title": "Passwort vergessen",
-    "lead": "Geben Sie die E-Mail-Adresse ein, mit der Sie sich registriert haben. Wir schicken Ihnen einen Link zum Festlegen eines neuen Passworts.",
+    "lead": "Wir schicken Ihnen einen Link für ein neues Passwort.",
     "email": "E-Mail",
     "send": "Link senden",
     "sendAgain": "Link erneut senden",
@@ -81,11 +73,11 @@
       "fields": "Geben Sie eine gültige E-Mail-Adresse ein.",
       "rate_limit": "Zu viele Versuche. Bitte versuchen Sie es gleich noch einmal.",
       "unknown": "Etwas ist schiefgelaufen. Bitte versuchen Sie es noch einmal."
-    }
+    },
+    "sentTitle": "Prüfen Sie Ihre E-Mails"
   },
   "reset": {
     "title": "Neues Passwort",
-    "lead": "Wählen Sie ein neues Passwort. Nach dem Speichern sind Sie direkt angemeldet.",
     "password": "Neues Passwort",
     "passwordHint": "Mindestens 8 Zeichen.",
     "confirm": "Neues Passwort wiederholen",
@@ -104,6 +96,7 @@
   },
   "state": {
     "home": "Zurück zum Anfang",
+    "toApp": "Zurück zu den Übungen",
     "error": {
       "title": "Etwas ist schiefgelaufen",
       "body": "Entschuldigung, diese Seite konnte nicht geladen werden. Bitte versuchen Sie es noch einmal.",

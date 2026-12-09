@@ -21,7 +21,10 @@ export function TextScaleProvider({ initial, children }: { initial: TextScale; c
     if (!TEXT_SCALES.includes(next)) return;
     setState(next);
     document.cookie = textScaleCookie(next);
-    document.querySelectorAll<HTMLElement>(".ev").forEach((el) => el.style.setProperty("--text-scale", String(next)));
+    document.querySelectorAll<HTMLElement>(".ev, .ap").forEach((el) => {
+      el.style.setProperty("--text-scale", String(next));
+      el.style.setProperty("--ts", String(next));
+    });
   }, []);
   const value = useMemo(() => ({ scale, setScale }), [scale, setScale]);
   return <TextScaleCtx.Provider value={value}>{children}</TextScaleCtx.Provider>;

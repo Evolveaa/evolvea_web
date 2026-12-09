@@ -1,18 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { Button, ConfirmDialog } from "@/components/ds";
+import { ApAlert } from "@/components/ios/Overlays";
 import { draftActions, hasDraftProgress, useConversationDraft } from "@/lib/conversation/draft";
 
 /**
- * Detail dock (Design v2 SPEC §4 "Detail"): the screen's one `.btn`, the pause caption and the guards.
- * - nothing in progress: "Začať rozhovor" (done before: "Zopakovať rozhovor");
- * - this conversation in progress: "Pokračovať" with the quiet "Začať odznova" above it (asks first);
- * - ANOTHER conversation in progress: the start asks before it replaces it (the app's start guard, same
- *   three choices as the player's dialog: continue the one in progress / discard and start / back).
- * Reads the draft after mount (null on the server, so the first paint is always "Začať rozhovor").
+ * The detail's one primary button, in the clear toolbar at the bottom:
+ * - nothing in progress: "Začať" (done before: "Zopakovať rozhovor");
+ * - this conversation in progress: "Pokračovať" with a plain "Začať odznova" above it (asks first);
+ * - ANOTHER conversation in progress: the start asks before it replaces it (continue that one / discard and start / back).
+ * Reads the draft after mount (null on the server, so the first paint is always "Začať").
  */
 export function DetailActions({
   slug,
@@ -25,10 +25,10 @@ export function DetailActions({
   childId: string;
   titles: Record<string, string>;
   title: string;
-  /** the child already did this conversation: the one button says "Zopakovať rozhovor" */
   done?: boolean;
 }) {
   const t = useTranslations("evV2.detail");
+  const ti = useTranslations("evV2.ios");
   const router = useRouter();
   const draft = useConversationDraft(childId);
   const [restartOpen, setRestartOpen] = useState(false);
@@ -39,46 +39,50 @@ export function DetailActions({
   const otherTitle = other ? titles[other.slug] : undefined;
 
   return (
-    <div className="v2d-dock">
-      <div className="v2d-dock__inner">
+    <div className="ap-toolbar ap-toolbar--clear">
+      <div className="ap-toolbar__in">
         {mine ? (
           <>
-            <button type="button" className="v2d-restart" onClick={() => setRestartOpen(true)}>
+            <button type="button" className="ap-btn ap-btn--plain ap-btn--wide" onClick={() => setRestartOpen(true)}>
               {t("restart")}
             </button>
-            <Button href={play}>{t("continue")}</Button>
+            <Link href={play} className="ap-btn ap-btn--wide">
+              {t("continue")}
+            </Link>
           </>
         ) : (
-          <Button
+          <Link
             href={play}
+            className="ap-btn ap-btn--wide"
             onClick={(e) => {
               if (!other) return;
               e.preventDefault();
               setOtherOpen(true);
             }}
           >
-            {done ? t("repeat") : t("start")}
-          </Button>
+            {done ? t("repeat") : ti("start")}
+          </Link>
         )}
       </div>
 
-      <ConfirmDialog
+      <ApAlert
+        variant="alert"
         open={restartOpen}
         title={t("restartTitle")}
         body={t("restartBody")}
         confirmLabel={t("restartConfirm")}
         cancelLabel={t("cancel")}
+        destructive
         onCancel={() => setRestartOpen(false)}
         onConfirm={() => {
           setRestartOpen(false);
           router.push(`${play}?restart=1`);
         }}
       />
-      <ConfirmDialog
+      <ApAlert
         open={otherOpen && !!other}
         title={t("dialog.title")}
         body={otherTitle ? t("dialog.body", { title: otherTitle, next: title }) : t("dialog.bodyNoTitle", { next: title })}
-        primary="confirm"
         confirmLabel={t("dialog.keep")}
         cancelLabel={t("dialog.back")}
         onCancel={() => setOtherOpen(false)}

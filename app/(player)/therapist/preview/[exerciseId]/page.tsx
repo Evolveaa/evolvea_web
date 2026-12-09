@@ -70,7 +70,6 @@ export default async function ExercisePreviewPage({
       exercise={bundle}
       mode="preview"
       closeHref="/therapist/library"
-      hasTherapist={false}
       review={parseReviewQuery(sp)}
       titles={titles}
     />

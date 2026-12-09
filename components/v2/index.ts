@@ -11,16 +11,9 @@ export { AreaMark, AreaTag, AreaChip, AreaCount, areaClass, useAreaName } from "
 export { ArtSvg, AreaSpot, StateArt, MethodPictogram, coverMark, STATE_ART_NAMES, METHOD_ART_NAMES, type StateArtName, type MethodArtName } from "./Art";
 export { Cover, PrintStack, PrintFrame, ExerciseCard, type CoverProps, type CoverMode, type CoverPicture, type ExerciseCardProps } from "./Cover";
 export { FactTiles, type Fact } from "./Facts";
-export { AuthorChip, AuthorChips } from "./AuthorChip";
 export { TierTiles, TierTally, V2TierGlyph, V2SkippedGlyph, type TierCountsProp } from "./Tier";
-export { WeekStrip, type WeekDay } from "./WeekStrip";
-export { ConversationMap, GhostMap, type ConversationMapProps, type NodeState } from "./ConversationMap";
-export { PositionLine } from "./PositionLine";
-export { BrandPanel, type BrandPanelProps } from "./BrandPanel";
 export { BrandMark } from "./BrandMark";
-export { PrivacyTiles } from "./PrivacyTiles";
 export { ChildAvatar, InitialsAvatar, type AvatarSize } from "./Avatars";
-export { TextSizeSegmented } from "./TextSizeSegmented";
 export { Segmented, type SegmentedOption, type SegmentedProps } from "./Segmented";
 export { CodeBoxes } from "./CodeBoxes";
 export { AREAS_V2, AREA_KEYS, DOMAIN_KEYS, areaFamily, areaOfConversation, conversationNumber, type AreaKey, type DomainKey, type AreaOrDomain } from "@/lib/v2/areas";

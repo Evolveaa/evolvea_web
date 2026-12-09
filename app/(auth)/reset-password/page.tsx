@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { Button } from "@/components/ds";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import ResetPasswordForm from "@/components/auth/ResetPasswordForm";
 
@@ -23,15 +23,15 @@ export default async function ResetPasswordPage() {
 
   if (!user) {
     return (
-      <div className="au-card">
-        <h1 className="t-large au-title">{t("expiredTitle")}</h1>
-        <p className="t-body au-lead">{t("expiredLead")}</p>
-        <div className="au-form">
-          <Button href="/forgot-password">{t("goForgot")}</Button>
-          <Button variant="text" href="/login" block className="au-extra">
-            {t("backToLogin")}
-          </Button>
-        </div>
+      <div className="ap-state-view">
+        <h1 className="ap-title1">{t("expiredTitle")}</h1>
+        <p className="ap-sec">{t("expiredLead")}</p>
+        <Link href="/forgot-password" className="ap-btn ap-btn--wide">
+          {t("goForgot")}
+        </Link>
+        <Link href="/login" className="ap-btn ap-btn--plain ap-btn--wide">
+          {t("backToLogin")}
+        </Link>
       </div>
     );
   }

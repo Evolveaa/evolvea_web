@@ -28,9 +28,9 @@ export function CopyEmails({ q, count }: { q: string; count: number }) {
   }
 
   return (
-    <button type="button" className="adm-btn" onClick={copy} disabled={state === "busy" || count === 0}>
+    <button type="button" className="ap-adm-btn" onClick={copy} disabled={state === "busy" || count === 0}>
       {state === "done" ? `Skopírované (${count})` : state === "fail" ? "Kopírovanie zlyhalo" : "Kopírovať e-maily"}
-      <span className="adm-sr" role="status" aria-live="polite">{state === "done" ? "E-maily sú v schránke" : ""}</span>
+      <span className="ap-adm-sr" role="status" aria-live="polite">{state === "done" ? "E-maily sú v schránke" : ""}</span>
     </button>
   );
 }

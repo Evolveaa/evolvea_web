@@ -13,6 +13,10 @@ import localFont from "next/font/local";
  * no 650. Local fonts get their own family names, so the DS faces never mix
  * with the landing's.
  *
+ * `preload: false`: the root layout carries these faces for the legacy CSS (--font-inter / --font-fraunces), but the parent
+ * app (styles/ios.css) uses the system font and must not download any web font. Pages that really use them preload
+ * the copies in app/fontsPreload.ts (imported by DsRoot); the files are fetched on use only.
+ *
  * Each font is split like Google/Fontsource into a `latin` and a `latin-ext`
  * file; they are two families listed one after the other in the tokens
  * (`--font-ui`, `--font-read`), so the browser takes Slovak letters (č, ď, ľ,
@@ -25,6 +29,7 @@ export const evInterLatin = localFont({
   weight: "100 900",
   style: "normal",
   display: "swap",
+  preload: false,
   adjustFontFallback: false,
   fallback: [],
   variable: "--ev-font-ui-latin",
@@ -35,6 +40,7 @@ export const evInterExt = localFont({
   weight: "100 900",
   style: "normal",
   display: "swap",
+  preload: false,
   adjustFontFallback: false,
   fallback: [],
   variable: "--ev-font-ui-ext",
@@ -45,6 +51,7 @@ export const evFrauncesLatin = localFont({
   weight: "100 900",
   style: "normal",
   display: "swap",
+  preload: false,
   adjustFontFallback: false,
   fallback: [],
   variable: "--ev-font-read-latin",
@@ -55,6 +62,7 @@ export const evFrauncesExt = localFont({
   weight: "100 900",
   style: "normal",
   display: "swap",
+  preload: false,
   adjustFontFallback: false,
   fallback: [],
   variable: "--ev-font-read-ext",

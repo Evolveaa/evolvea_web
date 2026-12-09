@@ -1,11 +1,10 @@
 /**
  * Speech-therapist features of the PARENT area. Off by default: the parent app is purely B2C (a parent does the
  * conversations with the child, nobody else is involved), for EVERY parent, including ones whose child is already
- * linked to a therapist. Off hides, never deletes: the link, the plan and the messages stay in the database.
- * Hidden when off: the therapist card and "Prepojiť kódom" in Profil, Správy, "Celý plán" (/app/plan), "Od logopéda"
- * on Cvičenia and Pokrok, the plan (legacy) exercises everywhere, the therapist-code step of onboarding and the
- * therapist wording of the privacy lines and of the sign-in panel. Turn on with EVOLVEA_THERAPIST=on (and redeploy).
- * The /therapist portal is not affected. Server-side: pass it down to client components as a prop.
+ * linked to a therapist. Nothing is deleted: the link, the plan and the messages stay in the database.
+ * The parent app has no therapist surface at all (plan, Správy, "Od logopéda", therapist code in onboarding): /app/plan,
+ * /app/messages and /app/profile/messages always redirect, whatever this flag says. The flag only gates the remaining
+ * server-side therapist plumbing (legacy plan data, wording of the privacy lines). The /therapist portal is not affected. Server-side: pass it down to client components as a prop.
  */
 export const THERAPIST_ENABLED = therapistEnabledFrom(process.env.EVOLVEA_THERAPIST);
 

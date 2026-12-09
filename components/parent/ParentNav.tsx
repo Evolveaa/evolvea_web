@@ -4,50 +4,23 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { MouseEvent, ReactNode } from "react";
-import { ChildSheet, type KidOption } from "@/components/parent/ChildSheet";
-import { BrandMark } from "@/components/v2/BrandMark";
-import { ChildAvatar } from "@/components/v2/Avatars";
-import { V2Icon } from "@/components/v2/V2Icon";
-import { V2Screen } from "@/components/v2/Screen";
-import type { V2IconName } from "@/lib/v2/art";
+import { ChildProvider, type KidOption, type NavChild } from "@/components/parent/ChildSwitch";
+import { Ic } from "@/components/ios/ui";
 import { activeTabIndex, isUnder } from "@/lib/ui/nav";
-import { childAvatarVariant } from "@/lib/parent/avatar";
 
-/** Sub-screens without navigation (exercise detail, checkout). */
+/** Sub-screens without the tab bar (conversation detail, checkout). */
 const BARE = ["/app/conversation", "/app/checkout"];
 /** "Ako to funguje" (the method page), under Profil. Lives in lib/v2/routes.ts (server + client). */
 export { METHOD_HREF } from "@/lib/v2/routes";
-
-export interface NavChild {
-  id: string;
-  name: string;
-  /** "7 rokov" (second line of the rail chip); omitted when the age is unknown */
-  meta?: string;
-  /** stored `children.avatar` ("a1".."a6", or an old emoji); without it the avatar is derived from the id */
-  avatar?: string | null;
-}
+export type { NavChild } from "@/components/parent/ChildSwitch";
 
 export interface ParentNavProps {
-  /**
-   * Profil shows an unread dot: the linked therapist has unread messages for this family. Always false when the
-   * active child has no therapist (the messages entry points are hidden then).
-   */
-  unread: number;
-  /** no linked child yet: no navigation at all (first login, invite-code screen) */
+  /** no linked child yet: no navigation at all (first login, onboarding) */
   bare?: boolean;
-  /** the active child (chip in the top bar and the rail foot) */
+  /** the active child (the initial at the right of the large titles) */
   child?: NavChild | null;
-  /** more than one child: the chip opens the switch sheet */
   kids?: KidOption[];
   children: ReactNode;
-}
-
-interface Tab {
-  href: string;
-  label: string;
-  icon: V2IconName;
-  activeFor?: string[];
-  dot?: boolean;
 }
 
 /** Move focus to <main> without touching the URL hash. */
@@ -58,112 +31,58 @@ function skipToMain(e: MouseEvent<HTMLAnchorElement>) {
   main?.scrollIntoView({ block: "start" });
 }
 
-function ChildChip({ child, kids, variant }: { child: NavChild; kids?: KidOption[]; variant: "chip" | "rail" }) {
-  const t = useTranslations("evV2.nav");
-  if (kids && kids.length > 1) return <ChildSheet kids={kids} activeId={child.id} variant={variant} chipMeta={child.meta} />;
-  return (
-    <Link href="/app/profile" className={variant === "rail" ? "v2-who v2-who--flat" : "v2-who"} aria-label={t("childLink", { name: child.name })}>
-      <ChildAvatar variant={childAvatarVariant(child.avatar, child.id)} />
-      <span className="v2-who__txt">
-        <b>{child.name}</b>
-        {child.meta && <i>{child.meta}</i>}
-      </span>
-    </Link>
-  );
-}
-
 /**
- * Parent shell (Design v2 SPEC §3, owner decision 2026-12-05): THREE tabs Cvičenia · Pokrok · Profil.
- * Mobile (container < 900): top bar 56 (brand mark + child chip), content, sticky tab bar (90 % paper, 14 px blur).
- * Desktop (container ≥ 900): a full-height sticky 256 px rail with the brand mark, the 3 tabs and the child chip in
- * the foot ("Ako to funguje" is reached from Profil). There is no Správy tab: the therapist is optional and her messages live
- * inside Profil (`/app/profile/messages`); Profil carries an accent dot while they are unread.
- * `bare` (no linked child) hides the navigation everywhere. Also the container for the v2 container query.
+ * Parent shell: the content and ONE floating tab bar with three tabs, Cvičenia · Pokrok · Profil (a translucent
+ * capsule: line icons, the active one filled on a grey pill). Sub-screens without it: the conversation detail.
+ * Without a linked child (`bare`, the onboarding) there is no navigation at all.
  */
-export function ParentNav({ unread, bare, child, kids, children }: ParentNavProps) {
+export function ParentNav({ bare, child, kids, children }: ParentNavProps) {
   const t = useTranslations("ev");
-  const tv = useTranslations("evV2.nav");
   const tp = useTranslations("evParent");
   const pathname = usePathname() ?? "/app";
 
   const skip = (
-    <a className="skip-link" href="#main" onClick={skipToMain}>
+    <a className="ap-skip skip-link" href="#main" onClick={skipToMain}>
       {t("common.skipToContent")}
     </a>
   );
 
-  if (bare || BARE.some((p) => isUnder(pathname, p))) {
+  if (bare) {
     return (
-      <V2Screen>
-        <div className="shell shell--bare v2-bare">
-          {skip}
-          <main id="main" className="shell-bare" tabIndex={-1}>
-            {children}
-          </main>
-        </div>
-      </V2Screen>
+      <>
+        {skip}
+        {children}
+      </>
     );
   }
 
-  const tabs: Tab[] = [
-    { href: "/app", label: t("tabs.exercises"), icon: "grid", activeFor: ["/app/plan", "/app/conversation"] },
-    { href: "/app/progress", label: t("tabs.progress"), icon: "path" },
-    { href: "/app/profile", label: t("tabs.profile"), icon: "user", activeFor: ["/app/checkout"], dot: unread > 0 },
+  const tabs = [
+    { href: "/app", label: t("tabs.exercises"), icon: Ic.tabTalk, activeFor: ["/app/plan", "/app/conversation"] },
+    { href: "/app/progress", label: t("tabs.progress"), icon: Ic.tabChart },
+    { href: "/app/profile", label: t("tabs.profile"), icon: Ic.tabPerson, activeFor: ["/app/checkout"] },
   ];
   const active = activeTabIndex(tabs, pathname);
-  const unreadLabel = unread > 0 ? t("nav.unread", { n: unread }) : undefined;
-
-  const items = (current: number) =>
-    tabs.map((tab, i) => (
-      <Link key={tab.href} href={tab.href} aria-current={i === current ? "page" : undefined}>
-        <span className="v2-tabbar__ic">
-          <V2Icon name={tab.icon} />
-          {tab.dot && <i className="v2-dot" aria-hidden="true" />}
-        </span>
-        {tab.label}
-        {tab.dot && unreadLabel && <span className="visually-hidden">, {unreadLabel}</span>}
-      </Link>
-    ));
-
-  const brand = (
-    <Link href="/app" aria-label={tv("home")}>
-      <BrandMark name={t("app.name")} />
-    </Link>
-  );
+  const showTabs = !BARE.some((p) => isUnder(pathname, p));
 
   return (
-    <V2Screen>
-      <div className="v2-shell">
-        {skip}
-        <aside className="v2-rail">
-          {brand}
-          <nav className="v2-rail__nav" aria-label={tp("nav.label")}>
+    <ChildProvider value={{ child: child ?? null, kids: kids ?? [] }}>
+      {skip}
+      <main id="main" tabIndex={-1} style={{ outline: "none" }}>
+        {children}
+      </main>
+      {showTabs && (
+        <>
+          <div className="ap-tabfade" aria-hidden="true" />
+          <nav className="ap-tabbar" aria-label={tp("nav.label")}>
             {tabs.map((tab, i) => (
-              <Link key={tab.href} href={tab.href} aria-current={i === active ? "page" : undefined}>
-                <V2Icon name={tab.icon} />
+              <Link key={tab.href} href={tab.href} className="ap-tab" aria-current={i === active ? "page" : undefined}>
+                <tab.icon on={i === active} />
                 {tab.label}
-                {tab.dot && <i className="v2-rail__dot" aria-hidden="true" />}
-                {tab.dot && unreadLabel && <span className="visually-hidden">, {unreadLabel}</span>}
               </Link>
             ))}
           </nav>
-          <div className="v2-rail__foot">
-            {child && <ChildChip child={child} kids={kids} variant="rail" />}
-          </div>
-        </aside>
-        <div className="v2-col">
-          <main id="main" className="v2-main" tabIndex={-1}>
-            <div className="v2-mtop">
-              {brand}
-              {child && <ChildChip child={child} kids={kids} variant="chip" />}
-            </div>
-            {children}
-          </main>
-          <nav className="v2-tabbar" aria-label={tp("nav.label")}>
-            {items(active)}
-          </nav>
-        </div>
-      </div>
-    </V2Screen>
+        </>
+      )}
+    </ChildProvider>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import LoginForm from "@/components/auth/LoginForm";
+import { PARENT_SIGNUP_OPEN } from "@/lib/signup";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("evAuth.login");
@@ -18,6 +19,7 @@ export default async function LoginPage({
       next={next}
       calloutError={error === "auth_callback"}
       confirmNotice={confirm === "1"}
+      signupOpen={PARENT_SIGNUP_OPEN}
     />
   );
 }

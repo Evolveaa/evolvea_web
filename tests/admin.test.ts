@@ -5,6 +5,7 @@ import {
   buildCsv,
   csvCell,
   formatDate,
+  formatDateRel,
   formatDateTime,
   formatDayShort,
   formatSource,
@@ -24,6 +25,15 @@ test("formatDateTime uses Bratislava time (winter and summer)", () => {
   assert.equal(formatDate("2026-12-07T13:05:00Z"), "7. 12. 2026");
   assert.equal(formatDateTime(null), "—");
   assert.equal(formatDateTime("nonsense"), "—");
+});
+
+test("formatDateRel: today, yesterday, this year, older", () => {
+  const now = new Date("2026-12-09T10:00:00Z");
+  assert.equal(formatDateRel("2026-12-09T08:42:00Z", now), "Dnes 09:42");
+  assert.equal(formatDateRel("2026-12-08T20:13:00Z", now), "Včera 21:13");
+  assert.equal(formatDateRel("2026-12-07T19:37:00Z", now), "7. 12. 20:37");
+  assert.equal(formatDateRel("2025-12-07T19:37:00Z", now), "7. 12. 2025 20:37");
+  assert.equal(formatDateRel(null, now), "—");
 });
 
 test("formatDayShort", () => {

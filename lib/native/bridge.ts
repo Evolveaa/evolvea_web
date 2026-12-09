@@ -127,16 +127,11 @@ export function appHome(): string {
 }
 
 /**
- * Android hardware back, in this order: close the open "Aa" menu, let the page handle a cancelable Escape (open sheet /
+ * Android hardware back, in this order: let the page handle a cancelable Escape (open sheet /
  * dialog, the conversation player's own leave-confirmation), else history back, else — on a deep page that is the
  * first history entry — go to the app home, else exit on the app root.
  */
 export function handleBack(canGoBack: boolean | undefined, exitApp: () => void, goHome: () => void = () => location.replace("/app")): void {
-  const menu = document.querySelector<HTMLElement>('.cvp-aa[aria-expanded="true"]');
-  if (menu) {
-    menu.click();
-    return;
-  }
   const esc = new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
   document.dispatchEvent(esc);
   if (esc.defaultPrevented) return;

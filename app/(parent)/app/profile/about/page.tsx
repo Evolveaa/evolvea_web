@@ -1,17 +1,10 @@
-import "@/styles/ds/screens/about.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { MethodCollapse } from "@/components/parent/MethodCollapse";
-import { MethodologySources, ReferencesBadge } from "@/components/parent/MethodSources";
-import { TrustLine, WhoBlock } from "@/components/parent/Trust";
-import { AreaMark, DisplayTitle, MethodPictogram, SectionHead, SectionLabel, V2Icon, V2TierGlyph, type MethodArtName } from "@/components/v2";
+import { Chevron, Ic, Mark } from "@/components/ios/ui";
 import { loadConversationAbout } from "@/lib/conversation/content";
 import { TIERS } from "@/lib/conversation/types";
-import { getActiveChild } from "@/lib/data/parent";
-import { DOMAIN_METHOD, METHODOLOGY_SOURCES } from "@/lib/exercises/methodology";
-import { DOMAINS } from "@/lib/exercises/types";
-import { THERAPIST_ENABLED } from "@/lib/therapist";
+import { CONTACT_EMAIL } from "@/lib/trust";
 import { PRIVACY_HREF } from "@/lib/v2/routes";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,166 +12,116 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: `${t("nav.method")} · Evolvea` };
 }
 
-/** non-production only: `?preview=therapist|none` forces the therapist state (never reaches the database). */
-const isDev = process.env.NODE_ENV !== "production";
-
-const STEP_ART: readonly MethodArtName[] = ["read", "ask", "tap", "say"];
-
 /** Year of a reference ("Whitehurst … (1988). …"): the first (YYYY) in the citation. */
 const refYear = (ref: string) => /\((\d{4})\)/.exec(ref)?.[1] ?? "";
 
 /**
- * "Ako to funguje": what a parent needs. The quiet trust line, hero, four pictogram steps, the three answer levels (the
- * same names and marks as in the player, one ink colour, no tinted cards) and "Zdroje a metódy": ONE short, quiet fold
- * with the key sources (author, year, one line of what they are for). Then privacy (one line, the full policy and the
- * contact) and "Kto stojí za Evolveou". The old Metodika (#metodika, plan exercises from a speech therapist) only exists
- * with the therapist flag and a linked child.
+ * Ako to funguje: a sub-page of Profil in plain inset groups. The four steps of a question, the three answer levels
+ * (the same marks and names as in the player), what the method stands on (the key sources: author, year, what they are
+ * for), the privacy line and the contact. No illustrations, no accordions.
  */
-export default async function MethodPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function MethodPage() {
   const locale = await getLocale();
-  const [t, tv, tp, td, about, { child }] = await Promise.all([
+  const [t, tv, tp, about] = await Promise.all([
     getTranslations("ev"),
     getTranslations("evV2"),
     getTranslations("evParent"),
-    getTranslations("evV2.domains"),
     loadConversationAbout(locale),
-    getActiveChild(),
   ]);
-  const sp = await searchParams;
-  const preview = isDev && typeof sp.preview === "string" ? sp.preview : undefined;
-  const hasTherapist = THERAPIST_ENABLED && (preview === "therapist" ? true : preview === "none" ? false : Boolean(child?.therapist_id));
-
-  // the methodology canon is written in Slovak (citations kept verbatim across locales)
-  const skLang = locale === "sk" ? undefined : "sk";
-  const methodDomains = DOMAINS.filter((d) => DOMAIN_METHOD[d]);
-  /* the key sources: the first reference of each method (author, year) and what the method is for */
   const keySources = about.pillars.flatMap((p, i) => {
     const r = p.refs[0];
-    return r ? [{ author: tv(`method.src.${r}`), year: refYear(about.references[r - 1] ?? ""), topic: tv(`method.pillar${i + 1}`), name: tv(`method.pillarName${i + 1}`) }] : [];
+    return r ? [{ n: i + 1, author: tv(`method.src.${r}`), year: refYear(about.references[r - 1] ?? ""), name: tv(`method.pillarName${i + 1}`), topic: tv(`method.pillar${i + 1}`) }] : [];
   });
 
   return (
-    <article className="v2-m">
-      <Link href="/app/profile" className="v2-link v2-m-back">
-        <V2Icon name="arrowL" size="s" />
-        {tp("back.profile")}
-      </Link>
-
-      <header className="v2-m-hero">
-        <TrustLine />
-        <SectionLabel>{tv("method.kicker")}</SectionLabel>
-        <DisplayTitle size="xxl" as="h1">
-          {tv("method.title")}
-        </DisplayTitle>
-        <div className="v2-m-lede">
-          <p className="v2-body">{tv("method.lede")}</p>
-        </div>
-      </header>
-
-      <section className="v2-sec" aria-labelledby="m-steps">
-        <SectionHead label={tv("method.stepsLabel")} title={<span id="m-steps">{tv("method.stepsTitle")}</span>} />
-        <ol className="v2-m-flow">
-          {about.howItWorks.slice(0, 4).map((s, i) => (
-            <li key={i} className="v2-m-step">
-              <MethodPictogram name={STEP_ART[i]} />
-              <div>
-                <span className="v2-m-step__n">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{s.title}</h3>
-                <p className="v2-small">{tv(`method.step${i + 1}`)}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="v2-sec" aria-labelledby="m-tiers">
-        <SectionHead label={t("about.tiersLabel")} title={<span id="m-tiers">{tv("method.tiersTitle")}</span>} />
-        <ul className="v2-m-tiers">
-          {TIERS.map((k) => (
-            <li key={k} className="v2-m-tier">
-              <V2TierGlyph tier={k} size={20} />
-              <div>
-                <b>{t(`tier.${k}.short`)}</b>
-                <span className="v2-small">{t(`tier.${k}.hint`)}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className="v2-cap v2-note">
-          <V2Icon name="info" size="xs" />
-          {tv("tiers.caption")}
-        </p>
-      </section>
-
-      <section className="v2-sec" id="vyskum">
-        <MethodCollapse anchor="vyskum" summary={tv("method.sourcesAll")}>
-          <ul className="v2-m-srclist">
-            {keySources.map((k) => (
-              <li key={k.name}>
-                <span className="v2-m-srclist__who">
-                  <b>{k.author}</b> <span className="v2-cap">{k.year}</span>
-                </span>
-                <span className="v2-small">{k.topic}</span>
-              </li>
-            ))}
-          </ul>
-          <ReferencesBadge references={about.references} label={tv("method.sourcesOpen")} />
-        </MethodCollapse>
-      </section>
-
-      {hasTherapist && (
-        <section className="v2-sec v2-m-anchor" id="metodika" aria-labelledby="m-metodika">
-          <SectionHead title={<span id="m-metodika">{tp("about.metodika")}</span>} />
-          <MethodCollapse anchor="metodika" summary={tv("method.metodikaOpen")}>
-            <p className="v2-small">{tp("about.metodikaLead")}</p>
-            <ul className="v2-m-domains">
-              {methodDomains.map((d) => (
-                <li key={d}>
-                  <AreaMark area={d} size="s" />
-                  <div>
-                    <b>{td(d)}</b>
-                    <span className="v2-small" lang={skLang}>
-                      {DOMAIN_METHOD[d].work}
-                    </span>
-                    <span className="v2-cap" lang={skLang}>
-                      {DOMAIN_METHOD[d].authors}
-                    </span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <MethodologySources label={tp("about.metodikaSources")} sources={METHODOLOGY_SOURCES} lang={skLang} />
-          </MethodCollapse>
-        </section>
-      )}
-
-      <section className="v2-sec v2-m-anchor" id="sukromie" aria-labelledby="m-privacy">
-        <SectionHead title={<span id="m-privacy">{tp("about.privacy")}</span>} />
-        <p className="v2-body">{tv("method.privacyLine")}</p>
-        <ul className="v2-m-privlinks">
-          <li>
-            <Link href="/sukromie" className="v2-link">
-              {tp("profile.privacyPolicy")}
-              <V2Icon name="chevR" size="xs" />
-            </Link>
-          </li>
-          <li>
-            <Link href={PRIVACY_HREF} className="v2-link">
-              {tp("profile.yourData")}
-              <V2Icon name="chevR" size="xs" />
-            </Link>
-          </li>
-        </ul>
-      </section>
-
-      <div className="v2-sec">
-        <WhoBlock />
-      </div>
-
-      <p className="v2-cap v2-note v2-m-disclaimer">
-        <V2Icon name="info" size="xs" />
-        {about.disclaimer}
+    <div className="ap-page ap-page--tabs">
+      <div className="ap-top" />
+      <nav className="ap-nav" aria-label={tp("back.profile")}>
+        <Link href="/app/profile" className="ap-back">
+          <Ic.chevL />
+          {tp("back.profile")}
+        </Link>
+      </nav>
+      <h1 className="ap-large" style={{ padding: "4px 4px 8px" }}>
+        {tv("nav.method")}
+      </h1>
+      <p className="ap-body ap-sec" style={{ padding: "0 4px" }}>
+        {tv("method.lede")}
       </p>
-    </article>
+
+      <div className="ap-sp" />
+      <h2 className="ap-gh">{tv("method.stepsLabel")}</h2>
+      <ol className="ap-group">
+        {about.howItWorks.slice(0, 4).map((s, i) => (
+          <li key={i} className="ap-row ap-row--static" style={{ ["--inset" as string]: "52px" }}>
+            <span className="ap-state ap-state--todo ap-foot" style={{ fontWeight: 600, color: "var(--accent)", borderColor: "var(--accent-tint)", background: "var(--accent-tint)" }} aria-hidden="true">
+              {i + 1}
+            </span>
+            <span className="ap-grow">
+              <span className="ap-headline" style={{ display: "block" }}>
+                {s.title}
+              </span>
+              <span className="ap-sub ap-sec" style={{ display: "block" }}>
+                {tv(`method.step${i + 1}`)}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ol>
+
+      <div className="ap-sp" />
+      <h2 className="ap-gh">{t("about.tiersLabel")}</h2>
+      <ul className="ap-group">
+        {TIERS.map((k) => (
+          <li key={k} className="ap-row ap-row--static" style={{ ["--inset" as string]: "42px" }}>
+            <Mark tier={k} />
+            <span className="ap-grow">
+              <span className="ap-headline" style={{ display: "block" }}>
+                {t(`tier.${k}.short`)}
+              </span>
+              <span className="ap-sub ap-sec" style={{ display: "block" }}>
+                {t(`tier.${k}.hint`)}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="ap-gf">{tv("tiers.caption")}</p>
+
+      <div className="ap-sp" />
+      <h2 className="ap-gh" id="vyskum">
+        {tv("ios.sourcesTitle")}
+      </h2>
+      <ul className="ap-group">
+        {keySources.map((k) => (
+          <li key={k.n} className="ap-row ap-row--static">
+            <span className="ap-grow">
+              <span className="ap-headline" style={{ display: "block" }}>
+                {k.name}
+              </span>
+              <span className="ap-sub ap-sec" style={{ display: "block" }}>
+                {k.topic} · {k.author} {k.year}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="ap-gf">{tv("trust.line")}</p>
+
+      <div className="ap-sp" />
+      <h2 className="ap-gh">{tv("trust.aboutTitle")}</h2>
+      <div className="ap-group">
+        <p className="ap-row ap-row--static ap-body">{tv("trust.aboutBody")}</p>
+        <Link href={PRIVACY_HREF} className="ap-row">
+          <span className="ap-grow">{tv("ios.myData")}</span>
+          <Chevron />
+        </Link>
+        <a href={`mailto:${CONTACT_EMAIL}`} className="ap-row">
+          <span className="ap-grow">{tv("trust.contact")}</span>
+          <span className="ap-val">{CONTACT_EMAIL}</span>
+        </a>
+      </div>
+      <p className="ap-gf">{about.disclaimer}</p>
+    </div>
   );
 }

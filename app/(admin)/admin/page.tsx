@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { requireAdmin, loadOverview, loadWaitlist, loadAllUsers } from "@/lib/admin/data";
-import { formatDateTime, formatSource, isTestEmail } from "@/lib/admin/format";
+import { formatDateRel, formatSource, isTestEmail } from "@/lib/admin/format";
 import { SignupChart } from "@/components/admin/SignupChart";
 
 export const dynamic = "force-dynamic";
 
 function Tile({ label, value, hint }: { label: string; value: number; hint?: string }) {
   return (
-    <div className="adm-tile">
-      <span className="adm-tile__v">{value.toLocaleString("sk-SK")}</span>
-      <span className="adm-tile__l">{label}</span>
-      {hint ? <span className="adm-tile__h">{hint}</span> : null}
+    <div className="ap-adm-tile">
+      <span className="ap-adm-tile__v">{value.toLocaleString("sk-SK")}</span>
+      <span className="ap-adm-tile__l">{label}</span>
+      {hint ? <span className="ap-adm-tile__h">{hint}</span> : null}
     </div>
   );
 }
@@ -28,11 +28,11 @@ export default async function AdminOverviewPage() {
 
   return (
     <>
-      <h1 className="adm-h1">Prehľad</h1>
+      <h1 className="ap-adm-h1">Prehľad</h1>
 
-      <section aria-labelledby="adm-wl">
-        <h2 id="adm-wl" className="adm-h2">Čakacia listina</h2>
-        <div className="adm-tiles">
+      <section aria-labelledby="ap-adm-wl">
+        <h2 id="ap-adm-wl" className="ap-adm-h2">Čakacia listina</h2>
+        <div className="ap-adm-tiles">
           <Tile label="Spolu" value={o.waitlist_total} />
           <Tile label="Dnes" value={o.waitlist_today} />
           <Tile label="Za 7 dní" value={o.waitlist_7d} />
@@ -40,41 +40,41 @@ export default async function AdminOverviewPage() {
         </div>
       </section>
 
-      <section aria-labelledby="adm-chart" className="adm-card">
-        <h2 id="adm-chart" className="adm-h2">Zápisy do čakacej listiny za 30 dní</h2>
+      <section aria-labelledby="ap-adm-chart" className="ap-adm-card">
+        <h2 id="ap-adm-chart" className="ap-adm-h2">Zápisy do čakacej listiny za 30 dní</h2>
         <SignupChart data={o.waitlist_by_day ?? []} />
       </section>
 
-      <section aria-labelledby="adm-acc">
-        <h2 id="adm-acc" className="adm-h2">Účty a rozhovory</h2>
-        <div className="adm-tiles">
+      <section aria-labelledby="ap-adm-acc">
+        <h2 id="ap-adm-acc" className="ap-adm-h2">Účty a rozhovory</h2>
+        <div className="ap-adm-tiles">
           <Tile label="Rodičia" value={o.parents} />
           <Tile label="Deti" value={o.children} />
           <Tile label="Dokončené rozhovory spolu" value={o.sessions_done} />
           <Tile label="Dokončené rozhovory za 7 dní" value={o.sessions_7d} />
         </div>
-        <p className="adm-cap">
+        <p className="ap-adm-cap">
           Čísla zahŕňajú testovacie účty: rodičia {testParents} z {o.parents}, deti {testChildren} z {o.children}, dokončené rozhovory {testSessions} z {o.sessions_done}.
         </p>
-        {o.therapists > 0 ? <p className="adm-cap">Logopédi: {o.therapists}</p> : null}
+        {o.therapists > 0 ? <p className="ap-adm-cap">Logopédi: {o.therapists}</p> : null}
       </section>
 
-      <section aria-labelledby="adm-last" className="adm-card">
-        <div className="adm-card__h">
-          <h2 id="adm-last" className="adm-h2">Najnovšie zápisy do čakacej listiny</h2>
-          <Link href="/admin/cakacia-listina" className="adm-link">Celá čakacia listina →</Link>
+      <section aria-labelledby="ap-adm-last" className="ap-adm-card">
+        <div className="ap-adm-card__h">
+          <h2 id="ap-adm-last" className="ap-adm-h2">Najnovšie zápisy do čakacej listiny</h2>
+          <Link href="/admin/cakacia-listina" className="ap-adm-link">Celá čakacia listina →</Link>
         </div>
         {latest.rows.length === 0 ? (
-          <p className="adm-empty">Zatiaľ sa nikto nezapísal.</p>
+          <p className="ap-adm-empty">Zatiaľ sa nikto nezapísal.</p>
         ) : (
-          <ul className="adm-list">
+          <ul className="ap-adm-list">
             {latest.rows.map((r) => (
-              <li key={r.email} className="adm-list__i">
-                <span className="adm-list__main">
+              <li key={r.email} className="ap-adm-list__i">
+                <span className="ap-adm-list__main">
                   {r.email}
-                  {isTestEmail(r.email) ? <span className="adm-chip">test</span> : null}
+                  {isTestEmail(r.email) ? <span className="ap-adm-chip">test</span> : null}
                 </span>
-                <span className="adm-list__sub">{formatDateTime(r.created_at)} · {formatSource(r.source)}</span>
+                <span className="ap-adm-list__sub">{formatDateRel(r.created_at)} · {formatSource(r.source)}</span>
               </li>
             ))}
           </ul>

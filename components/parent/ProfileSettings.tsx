@@ -2,17 +2,16 @@
 
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { useState, useSyncExternalStore, useTransition } from "react";
-import { OptionList, Sheet, Switch, showToast } from "@/components/ds";
-import { ProfileRow } from "@/components/parent/ProfileRow";
-import { Card } from "@/components/v2/Card";
-import { Segmented } from "@/components/v2/Segmented";
-import { TextSizeSegmented } from "@/components/v2/TextSizeSegmented";
+import { useState, useSyncExternalStore, useTransition, type ReactNode } from "react";
+import { showToast } from "@/components/ds/Toasts";
+import { useTextScale } from "@/components/ds/TextScale";
+import { ApSheet } from "@/components/ios/Overlays";
+import { Chevron, Ic } from "@/components/ios/ui";
 import { setSpeechConsentAction } from "@/lib/parent/actions";
+import { TEXT_SCALES, TEXT_SCALE_NAMES, textScaleIndex } from "@/lib/ui/textScale";
 import { applyTheme, readThemeSetting, type ThemeSetting } from "@/lib/ui/theme";
 
-/* mockup order: Svetlý · Tmavý · Auto */
-const THEME_ORDER: readonly ThemeSetting[] = ["light", "dark", "system"];
+const THEMES: readonly ThemeSetting[] = ["light", "dark", "system"];
 const LOCALES = ["sk", "en", "de"] as const;
 type Locale = (typeof LOCALES)[number];
 const ONE_YEAR = 60 * 60 * 24 * 365;
@@ -27,80 +26,130 @@ const subscribeTheme = (l: () => void) => {
   };
 };
 
+/** A settings row that pushes a list of options (a sheet) with a check on the current one. */
+function ChoiceRow<T extends string | number>({
+  label,
+  value,
+  valueLang,
+  options,
+  current,
+  onChoose,
+  footer,
+  busy,
+  keepOpen,
+}: {
+  label: string;
+  value: string;
+  valueLang?: string;
+  options: { value: T; label: string; lang?: string; hint?: string }[];
+  current: T;
+  onChoose: (v: T) => void;
+  footer?: ReactNode;
+  busy?: boolean;
+  /** keep the sheet open after a choice (the text-size preview must be seen) */
+  keepOpen?: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" className="ap-row" aria-haspopup="dialog" onClick={() => setOpen(true)} aria-busy={busy || undefined}>
+        <span className="ap-grow">{label}</span>
+        <span className="ap-val" lang={valueLang}>
+          {value}
+        </span>
+        <Chevron />
+      </button>
+      <ApSheet open={open} onClose={() => setOpen(false)} title={label}>
+        <div className="ap-group" role="radiogroup" aria-label={label}>
+          {options.map((o) => (
+            <button
+              key={String(o.value)}
+              type="button"
+              role="radio"
+              aria-checked={o.value === current}
+              className="ap-row"
+              lang={o.lang}
+              onClick={() => {
+                if (!keepOpen) setOpen(false);
+                onChoose(o.value);
+              }}
+            >
+              <span className="ap-grow">
+                {o.label}
+                {o.hint && (
+                  <span className="ap-foot ap-sec" style={{ display: "block" }}>
+                    {o.hint}
+                  </span>
+                )}
+              </span>
+              {o.value === current && (
+                <span className="ap-check" aria-hidden="true">
+                  <Ic.check size={18} strokeWidth={2.6} />
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+        {footer}
+      </ApSheet>
+    </>
+  );
+}
+
 /**
- * The settings card of Profil (SPEC §4): Vzhľad and Veľkosť textu as segmented controls, Jazyk opening a sheet, and
- * "Nahrávať odpovede" as a switch (off by default) — shown only when it is relevant: a therapist is connected, or
- * the consent is already on and must be withdrawable.
+ * Nastavenia: three rows (Jazyk, Vzhľad, Veľkosť textu), each pushing a short list with a check, plus, only when it is
+ * relevant (the consent is already on and must be withdrawable), "Nahrávať odpovede" as a switch. The text size scales
+ * only what the parent reads aloud, with a live preview line in its list.
  */
 export function ProfileSettings({ childId, voice }: { childId: string; voice: { show: boolean; on: boolean } }) {
   const t = useTranslations("evParent.profile.set");
   const te = useTranslations("ev");
+  const ti = useTranslations("evV2.ios");
   const theme = useSyncExternalStore(subscribeTheme, readThemeSetting, () => "system" as ThemeSetting);
-
-  const themeLabel = (v: ThemeSetting) => (v === "system" ? t("themeAuto") : te(`settings.theme.${v}`));
-
-  return (
-    <Card as="section" tone="default" className="v2-pf-card v2-pf-card--set" aria-labelledby="pf-set-h">
-      <h2 className="v2-pf-card__h" id="pf-set-h">
-        {t("title")}
-      </h2>
-      <ProfileRow
-        icon="contrast"
-        label={t("theme")}
-        control={() => (
-          <Segmented<ThemeSetting>
-            variant="compact"
-            label={t("theme")}
-            value={theme}
-            options={THEME_ORDER.map((v) => ({ value: v, label: themeLabel(v) }))}
-            onChange={(v) => {
-              applyTheme(v, true);
-              themeListeners.forEach((l) => l());
-            }}
-            className="v2-pf-seg"
-          />
-        )}
-      />
-      <ProfileRow
-        icon="textsize"
-        label={t("textSize")}
-        control={() => <TextSizeSegmented className="v2-pf-seg" />}
-      />
-      <LanguageRow />
-      {voice.show && <VoiceRow childId={childId} initial={voice.on} />}
-    </Card>
-  );
-}
-
-function LanguageRow() {
-  const t = useTranslations("evParent.profile.set");
-  const te = useTranslations("ev");
   const locale = useLocale() as Locale;
   const router = useRouter();
-  const [open, setOpen] = useState(false);
   const [pending, startTransition] = useTransition();
-  const choose = (next: Locale) => {
-    setOpen(false);
-    if (next === locale) return;
-    document.cookie = `NEXT_LOCALE=${next};path=/;max-age=${ONE_YEAR};samesite=lax`;
-    startTransition(() => router.refresh());
-  };
+  const { scale, setScale } = useTextScale();
+  const sizeIndex = textScaleIndex(scale);
+
+  const themeLabel = (v: ThemeSetting) => (v === "system" ? t("themeAuto") : te(`settings.theme.${v}`));
+  const sizeLabel = (i: number) => ti(`textSize.${TEXT_SCALE_NAMES[i]}`);
+
   return (
     <>
-      <ProfileRow icon="globe" label={t("language")} value={<span lang={locale}>{te(`settings.language.${locale}`)}</span>} onClick={() => setOpen(true)} busy={pending} />
-      <Sheet open={open} onClose={() => setOpen(false)} title={t("language")}>
-        <OptionList<Locale>
-          label={t("language")}
-          value={locale}
-          onChange={choose}
-          options={LOCALES.map((l) => ({
-            value: l,
-            label: te(`settings.language.${l}`),
-            lang: l,
-            hint: l === "de" ? te("settings.language.deHint") : undefined,
-          }))}
-        />
-      </Sheet>
+      <ChoiceRow<Locale>
+        label={t("language")}
+        value={te(`settings.language.${locale}`)}
+        valueLang={locale}
+        current={locale}
+        busy={pending}
+        options={LOCALES.map((l) => ({ value: l, label: te(`settings.language.${l}`), lang: l, hint: l === "de" ? te("settings.language.deHint") : undefined }))}
+        onChoose={(next) => {
+          if (next === locale) return;
+          document.cookie = `NEXT_LOCALE=${next};path=/;max-age=${ONE_YEAR};samesite=lax`;
+          startTransition(() => router.refresh());
+        }}
+      />
+      <ChoiceRow<ThemeSetting>
+        label={t("theme")}
+        value={themeLabel(theme)}
+        current={theme}
+        options={THEMES.map((v) => ({ value: v, label: themeLabel(v) }))}
+        onChoose={(v) => {
+          applyTheme(v, true);
+          themeListeners.forEach((l) => l());
+        }}
+      />
+      <ChoiceRow<number>
+        label={t("textSize")}
+        value={sizeLabel(sizeIndex)}
+        current={sizeIndex}
+        options={TEXT_SCALES.map((_, i) => ({ value: i, label: sizeLabel(i) }))}
+        onChoose={(i) => setScale(TEXT_SCALES[i])}
+        keepOpen
+        footer={<p className="ap-gf ap-ts-preview">{te("settings.textSize.preview")}</p>}
+      />
+      {voice.show && <VoiceRow childId={childId} initial={voice.on} />}
     </>
   );
 }
@@ -110,7 +159,6 @@ function VoiceRow({ childId, initial }: { childId: string; initial: boolean }) {
   const t = useTranslations("evParent.profile");
   const router = useRouter();
   const [on, setOn] = useState(initial);
-  const [info, setInfo] = useState(false);
   const [pending, startTransition] = useTransition();
   const change = (next: boolean) => {
     setOn(next);
@@ -129,24 +177,9 @@ function VoiceRow({ childId, initial }: { childId: string; initial: boolean }) {
     });
   };
   return (
-    <>
-      <ProfileRow
-        icon="mic"
-        label={t("set.voice")}
-        caption={
-          <>
-            {t("set.voiceCaption")}{" "}
-            <button type="button" className="v2-pf-more" onClick={() => setInfo(true)}>
-              {t("set.voiceMore")}
-            </button>
-          </>
-        }
-        labelId="pf-voice-l"
-        control={(id) => <Switch labelledBy={id} checked={on} disabled={pending} onChange={(e) => change(e.target.checked)} />}
-      />
-      <Sheet open={info} onClose={() => setInfo(false)} title={t("voice")}>
-        <p className="v2-pf-sheet-text">{t("voiceHint")}</p>
-      </Sheet>
-    </>
+    <button type="button" role="switch" aria-checked={on} className="ap-row" disabled={pending} onClick={() => change(!on)}>
+      <span className="ap-grow">{t("set.voice")}</span>
+      <span className="ap-switch" aria-hidden="true" data-on={on} />
+    </button>
   );
 }

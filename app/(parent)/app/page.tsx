@@ -1,217 +1,101 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { cookies } from "next/headers";
-import { getFormatter, getTranslations } from "next-intl/server";
-import { EmptyState } from "@/components/ds";
-import { CatalogSection, type CatalogItem } from "@/components/home-v2/CatalogSection";
-import { ageCookieName } from "@/components/home-v2/ageCookie";
-import { HomeTherapistCard, type PlanTile } from "@/components/home-v2/TherapistCard";
-import { RecommendedCard, type CardData, type DraftTitle, type HeroArtData } from "@/components/parent/RecommendedCard";
+import { getTranslations } from "next-intl/server";
+import { LargeTitle } from "@/components/ios/LargeTitle";
+import { Chevron, Ic, StateCircle } from "@/components/ios/ui";
+import { ChildAvatarButton } from "@/components/parent/ChildSwitch";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
-import { childAge, defaultAgeFilter, fitsAge, parseAgeFilter, recommendedNext } from "@/lib/conversation/age";
+import { TodayCard, type TodayData } from "@/components/parent/TodayCard";
+import { childAge, defaultAgeFilter, fitsAge, recommendedNext } from "@/lib/conversation/age";
 import { draftHintCookie, parseDraftHint } from "@/lib/conversation/draftHint";
-import { formatKind, minutesOf } from "@/lib/conversation/meta";
-import type { ConversationSummary } from "@/lib/conversation/types";
 import { getConversationProgress } from "@/lib/data/conversation";
-import { getUnreadCountForChild } from "@/lib/data/unread";
-import { getActiveChild, getActivePlan, getRecentSessions, planProgress, todayQueue, type PlanEntry } from "@/lib/data/parent";
-import { getSessionProfile } from "@/lib/data/user";
-import { THERAPIST_ENABLED } from "@/lib/therapist";
-import { conversationCatalog, therapistNamesFor } from "@/lib/parent/data";
-import { conversationRef } from "@/lib/parent/view";
-import { TrustFoot } from "@/components/parent/Trust";
-import { AREA_KEYS, type AreaOrDomain } from "@/lib/v2/areas";
-import "@/styles/ds/screens/home-v2.css";
+import { getActiveChild } from "@/lib/data/parent";
+import { conversationCatalog } from "@/lib/parent/data";
+import { AREA_KEYS } from "@/lib/v2/areas";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("ev");
   return { title: `${t("tabs.exercises")} · Evolvea` };
 }
 
-const slugOf = (n: number) => `cv-${String(n).padStart(2, "0")}`;
-
-/** The whole session history (the same window as Pokrok): a plan item done in July is still done. */
-const FULL_HISTORY_DAYS = 3650;
-
 /**
- * Cvičenia (B2C): ONE hero (resume the local draft, else the next conversation the child has not done; no greeting,
- * the account holder's name is never used) → "Rozhovory": the small age chip and the conversations by area (phone: calm
- * rows, desktop: a grid); a done one keeps its colour, carries one check badge and "Hotové · date" → one quiet trust line. The therapist's plan card and plan hero exist only with EVOLVEA_THERAPIST=on (lib/therapist.ts) and a linked
- * therapist. Billing is paused: no trial, price or checkout is ever shown here.
+ * Cvičenia: the large title with the child's initial, ONE "Na dnes" card, then a plain list per area: the title and a
+ * status circle (green check = done, a faint ring = not yet). No minutes, ages or counts on the rows (the catalogue
+ * grows). The conversations are those that suit the child's age; if none does, all of them. Billing is paused.
  */
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ age?: string | string[]; preview?: string }> }) {
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ preview?: string }> }) {
   const { child } = await getActiveChild();
   if (!child) return <RedeemScreen />;
 
-  /* non-production preview of states that need write flows (the same names on every parent screen):
-     ?preview=none (shown as a family without a therapist), ?preview=resume (an unfinished conversation) */
   const preview = process.env.NODE_ENV !== "production" ? (await searchParams).preview : undefined;
-  const linked = THERAPIST_ENABLED && !!child.therapist_id && preview !== "none";
-  const [sp, jar, t, tv, tp, format, catalog, progress, session] = await Promise.all([
-    searchParams,
+  const [jar, t, tv, catalog, progress] = await Promise.all([
     cookies(),
     getTranslations("ev"),
-    getTranslations("evV2.home"),
-    getTranslations("evParent"),
-    getFormatter(),
+    getTranslations("evV2"),
     conversationCatalog(),
     getConversationProgress(child.id),
-    getSessionProfile(),
-  ]);
-  const [plan, sessions, therapists, unread] = await Promise.all([
-    linked ? getActivePlan(child.id) : Promise.resolve(null),
-    linked ? getRecentSessions(child.id, FULL_HISTORY_DAYS) : Promise.resolve([]),
-    linked ? therapistNamesFor([child]) : Promise.resolve(new Map<string, string>()),
-    session && linked ? getUnreadCountForChild(child.id, session.profile.id) : Promise.resolve(0),
   ]);
 
-  const now = new Date();
   const contentLang = catalog.list[0]?.lang;
   const langAttr = contentLang && contentLang !== catalog.locale ? contentLang : undefined;
-  const therapistName = linked && child.therapist_id ? (therapists.get(child.therapist_id) ?? tv("therapistFallback")) : undefined;
+  const filter = defaultAgeFilter(childAge(child.birth_year));
+  const fitting = catalog.list.filter((c) => fitsAge(c, filter));
+  const visible = fitting.length > 0 ? fitting : catalog.list;
 
-  /* ---------------- age filter: the chosen age (?age=, else the per-child cookie), else from the birth year */
-  const age = childAge(child.birth_year, now);
-  const stored = parseAgeFilter(jar.get(ageCookieName(child.id))?.value, defaultAgeFilter(age));
-  const filter = parseAgeFilter(sp.age, stored);
-  const visible = catalog.list.filter((c) => fitsAge(c, filter));
-
-  const shortFormat = (c: ConversationSummary) => {
-    const k = formatKind(c);
-    return k ? t(`format.${k}`) : c.format;
-  };
-  const timeOf = (c: ConversationSummary) => t("common.minutes", { n: minutesOf(c) });
-  const metaOf = (c: ConversationSummary) => `${shortFormat(c)}${t("common.separator")}${timeOf(c)}`;
-  const artOf = (c: ConversationSummary): HeroArtData => ({ n: c.n, area: c.area });
-
-  const items: CatalogItem[] = visible.map((c) => ({
-    slug: c.slug,
-    n: c.n,
-    area: c.area,
-    title: c.title,
-    href: `/app/conversation/${c.slug}`,
-    format: shortFormat(c),
-    time: timeOf(c),
-    lang: langAttr,
-    doneAt: progress.has(c.slug)
-      ? format.dateTime(new Date(progress.get(c.slug)!.lastAt), { day: "numeric", month: "numeric", timeZone: "Europe/Bratislava" })
-      : undefined,
-  }));
-
-  /* ---------------- therapist plan (only with a linked therapist): every item is done once, DAILY_DOSE a day */
-  const planned = planProgress(linked ? plan : null, sessions, now);
-  const queue = todayQueue(planned);
-  const entryConv = (e: PlanEntry) => {
-    const ref = conversationRef(e.item.exercises);
-    return ref ? { ref, summary: catalog.bySlug.get(ref.slug) } : null;
-  };
-  const entryTitle = (e: PlanEntry) => entryConv(e)?.summary?.title ?? e.item.exercises.title;
-  const entryArea = (e: PlanEntry): AreaOrDomain => entryConv(e)?.ref.area ?? e.item.exercises.domain;
-  /* an unfinished conversation takes the hero (the draft's cookie mirror says so on the server): the next plan item
-     then waits among the tiles instead of disappearing from the screen */
+  const rec = recommendedNext(catalog.list, filter, progress);
+  const toToday = (c: (typeof catalog.list)[number]): TodayData => ({ slug: c.slug, title: c.title, area: c.area, questions: c.questionCount, lang: langAttr });
+  const drafts: Record<string, TodayData> = Object.fromEntries(catalog.list.map((c) => [c.slug, toToday(c)]));
   const draftHint = preview === "resume" ? { slug: "cv-15", step: 3 } : parseDraftHint(jar.get(draftHintCookie(child.id))?.value);
-  const resumes = !!draftHint && catalog.list.some((c) => c.slug === draftHint.slug);
-  const tileEntries =
-    resumes && queue.hero ? [queue.hero, ...queue.tiles].sort((a, b) => a.item.sort_order - b.item.sort_order) : queue.tiles;
-  const tiles: PlanTile[] = tileEntries.map((e) => {
-    const c = entryConv(e)?.summary;
-    return {
-      id: e.item.id,
-      href: `/app/exercise/${e.item.id}`,
-      title: entryTitle(e),
-      area: entryArea(e),
-      // the icon already says the area: the duration only, worded as on the hero and on Celý plán ("asi 5 min")
-      meta: c ? timeOf(c) : tp("home.dose.minutes", { n: e.item.exercises.duration_minutes }),
-      done: e.doneToday,
-      lang: entryConv(e) ? langAttr : undefined,
-    };
-  });
-  const therapistStatus = !linked
-    ? undefined
-    : !plan || planned.entries.length === 0
-      ? tv("therapistNoPlan")
-      : planned.allDone
-        ? tp("home.dose.allDone")
-        : queue.dayDone
-          ? tp("home.dose.dayDone")
-          : undefined;
-
-  /* ---------------- hero (priority 2-4; the draft, priority 1, is the client's) */
-  const firstRun = progress.size === 0 && sessions.length === 0;
-  let card: CardData | null = null;
-  const hero = linked ? queue.hero : null;
-  if (hero) {
-    const conv = entryConv(hero);
-    card = {
-      kind: "start",
-      art: conv?.summary ? artOf(conv.summary) : { n: 0, area: entryArea(hero) },
-      caption: tv("tagPlan"),
-      title: entryTitle(hero),
-      meta: conv?.summary ? metaOf(conv.summary) : tp("home.dose.minutes", { n: hero.item.exercises.duration_minutes }),
-      action: t("home.recommended.action"),
-      href: `/app/exercise/${hero.item.id}`,
-      detailHref: conv ? `/app/conversation/${conv.ref.slug}` : undefined,
-      lang: conv ? langAttr : undefined,
-    };
-  } else {
-    const rec = recommendedNext(catalog.list, filter, progress);
-    if (rec) {
-      card = {
-        kind: "start",
-        art: artOf(rec),
-        caption: firstRun ? tv("tagFirst") : tv("tagToday"),
-        title: rec.title,
-        meta: metaOf(rec),
-        action: t("home.recommended.action"),
-        href: `/app/play/${rec.slug}`,
-        detailHref: `/app/conversation/${rec.slug}`,
-        lang: langAttr,
-      };
-    } else if (visible.length > 0) {
-      card = { kind: "info", title: t("home.allDone.title"), body: t("home.allDone.body") };
-    }
-  }
-  /* the recommended conversation is the hero: its card goes to the end of its shelf, so it never shows twice above
-     the fold (it stays in the catalogue) */
-  const heroSlug = card?.kind === "start" && card.detailHref ? card.detailHref.split("/").pop() : undefined;
-  const shelfItems = heroSlug ? [...items.filter((i) => i.slug !== heroSlug), ...items.filter((i) => i.slug === heroSlug)] : items;
-  const drafts: Record<string, DraftTitle> = Object.fromEntries(
-    catalog.list.map((c) => [c.slug, { title: c.title, questions: c.questionCount, art: artOf(c), minutes: minutesOf(c), lang: langAttr }]),
-  );
-
-  const nothingYet = catalog.list.length === 0;
-  const hiddenByAge = catalog.list.length - visible.length;
-
-  const therapistCard = therapistName ? (
-    <HomeTherapistCard
-      name={therapistName}
-      tiles={tiles}
-      status={therapistStatus}
-      unread={unread}
-      unreadLabel={unread > 0 ? t("nav.unread", { n: unread }) : undefined}
-    />
-  ) : null;
 
   return (
-    <div className="v2h">
-      <h1 className="visually-hidden">{t("tabs.exercises")}</h1>
+    <div className="ap-page ap-page--tabs">
+      <LargeTitle title={t("tabs.exercises")} trailing={<ChildAvatarButton />} />
 
-      {nothingYet ? (
-        <>
-          <EmptyState className="v2h-empty" icon="book-open" title={tv("noCatalog")} />
-          {therapistCard}
-        </>
-      ) : (
-        <div className={["v2h-top", therapistCard && "v2h-top--ther"].filter(Boolean).join(" ")}>
-          <RecommendedCard card={card} childId={child.id} drafts={drafts} hint={draftHint} pinned={preview === "resume"} alone={!therapistCard} />
-          {therapistCard}
+      {catalog.list.length === 0 ? (
+        <div className="ap-empty">
+          <Ic.list size={48} />
+          <h2 className="ap-title3">{tv("home.noCatalog")}</h2>
         </div>
+      ) : (
+        <>
+          <div style={{ paddingTop: 8 }}>
+            <TodayCard childId={child.id} suggestion={rec ? toToday(rec) : null} drafts={drafts} hint={draftHint} />
+          </div>
+          {AREA_KEYS.map((area) => {
+            const items = visible.filter((c) => c.area === area);
+            if (items.length === 0) return null;
+            return (
+              <section key={area} aria-labelledby={`ap-area-${area}`}>
+                <div className="ap-sp" />
+                <h2 id={`ap-area-${area}`} className="ap-gh-big">
+                  {tv(`areas.${area}`)}
+                </h2>
+                <div className="ap-group">
+                  {items.map((c) => {
+                    const done = progress.has(c.slug);
+                    return (
+                      <Link
+                        key={c.slug}
+                        href={`/app/conversation/${c.slug}`}
+                        className="ap-row"
+                        style={{ ["--inset" as string]: "52px" }}
+                        aria-label={done ? tv("ios.doneAria", { title: c.title }) : undefined}
+                      >
+                        <StateCircle done={done} />
+                        <span className="ap-grow" lang={langAttr}>
+                          {c.title}
+                        </span>
+                        <Chevron />
+                      </Link>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
+        </>
       )}
-
-      {!nothingYet && (
-        <CatalogSection childId={child.id} items={shelfItems} areas={AREA_KEYS} filter={filter} hiddenByAge={hiddenByAge} />
-      )}
-
-      <TrustFoot />
     </div>
   );
 }

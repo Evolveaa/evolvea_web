@@ -1,14 +1,4 @@
 {
-  "panel": {
-    "headline": "Speech therapy that continues at home",
-    "point1": "Exercises tailored by your speech therapist.",
-    "point2": "Evening conversations that build language and thinking.",
-    "point3": "Private and secure. Your data is stored in the EU.",
-    "disclaimer": "Evolvea does not replace professional care.",
-    "headlineSolo": "Conversations that build language and thinking",
-    "point1Solo": "A few minutes in the evening, no preparation.",
-    "point2Solo": "For every answer your child gives, you get a sentence to say next."
-  },
   "brandLabel": "Evolvea, home page",
   "language": {
     "label": "Language"
@@ -26,7 +16,6 @@
   },
   "login": {
     "title": "Sign in",
-    "lead": "Pick up where you left off.",
     "email": "Email",
     "password": "Password",
     "forgot": "Forgot your password?",
@@ -35,16 +24,15 @@
     "noAccount": "Don't have an account yet?",
     "goRegister": "Sign up",
     "confirmNotice": "If you clicked the confirmation link in the email, your account is already confirmed. Just sign in.",
-    "heading": "Welcome back"
+    "goWaitlist": "Waiting list",
+    "emailHint": "name@email.com",
+    "required": "Required"
   },
   "register": {
     "title": "Sign up",
-    "lead": "Choose who you are.",
     "roleLabel": "Who are you?",
     "roleParent": "Parent",
-    "roleParentHint": "I will practise with my child at home.",
     "roleTherapist": "Speech therapist",
-    "roleTherapistHint": "I run therapy and recommend exercises.",
     "fullName": "Full name",
     "email": "Email",
     "password": "Password",
@@ -57,11 +45,15 @@
     "sentTitle": "Check your email",
     "sentLead": "We sent a confirmation link to {value}. Click it and your account will be ready.",
     "backToLogin": "Back to sign in",
-    "closedKicker": "Early access",
-    "closedTitle": "Parents are joining the waiting list for now",
-    "closedLead": "Evolvea for parents is not open yet. Join the list and we will get in touch with you among the first.",
-    "closedCta": "Join the waiting list",
-    "closedNote": "Speech therapists can register right away: choose Speech therapist above."
+    "waitTitle": "Waiting list",
+    "waitLead": "Evolvea for parents is not open yet. We will be in touch among the first.",
+    "waitSubmit": "Join",
+    "waitPrivacy": "Privacy",
+    "waitSubmitting": "Joining…",
+    "waitInvalid": "Enter a valid email.",
+    "waitDone": "You are on the list",
+    "waitDoneLead": "We will be in touch among the first.",
+    "back": "Sign in"
   },
   "resend": {
     "action": "Send confirmation again",
@@ -71,7 +63,7 @@
   "forgot": {
     "back": "Sign in",
     "title": "Forgot your password",
-    "lead": "Enter the email you signed up with. We will send you a link to set a new password.",
+    "lead": "We will send you a link to set a new password.",
     "email": "Email",
     "send": "Send link",
     "sendAgain": "Send link again",
@@ -81,11 +73,11 @@
       "fields": "Enter a valid email.",
       "rate_limit": "Too many attempts. Please try again in a moment.",
       "unknown": "Something went wrong. Please try again."
-    }
+    },
+    "sentTitle": "Check your email"
   },
   "reset": {
     "title": "New password",
-    "lead": "Choose a new password. Once it is saved you will be signed in.",
     "password": "New password",
     "passwordHint": "At least 8 characters.",
     "confirm": "Repeat the new password",
@@ -104,6 +96,7 @@
   },
   "state": {
     "home": "Back to the start",
+    "toApp": "Back to exercises",
     "error": {
       "title": "Something went wrong",
       "body": "Sorry, this page could not be loaded. Please try again.",

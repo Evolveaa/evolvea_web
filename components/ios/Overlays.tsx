@@ -1,0 +1,176 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useCallback, useId, useRef, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { useIsClient, useModal, usePresence } from "@/components/ds/useModal";
+import { getPortalRoot } from "@/lib/ui/portal";
+import { Ic } from "./ui";
+
+/* =========================================================================================================
+   Sheet and alerts in the iOS look (styles/ios.css). Behaviour (focus trap, Esc, inert page, scroll lock) is the
+   design system's useModal; only the markup is new.
+   ========================================================================================================= */
+
+/** Portalled content sits outside the app root when the player runs inside a design-system root (therapist preview): it brings its own tokens. */
+const wrap = (node: ReactNode) => createPortal(<div className="ap ap-portal">{node}</div>, getPortalRoot());
+
+const EXIT_MS = 200;
+const DISMISS_PX = 80;
+
+export interface ApSheetProps {
+  open: boolean;
+  onClose: () => void;
+  title?: ReactNode;
+  children: ReactNode;
+  footer?: ReactNode;
+  className?: string;
+}
+
+/** A real, draggable bottom sheet (child switcher, record, forms): grabber, title, close circle, scrolling body. */
+export function ApSheet({ open, onClose, title, children, footer, className }: ApSheetProps) {
+  const t = useTranslations("ev");
+  const client = useIsClient();
+  const { mounted } = usePresence(open, EXIT_MS);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  useModal({ open: open && mounted && client, onClose, panelRef, initialFocusRef: panelRef });
+
+  const drag = useRef<{ y: number; dy: number; id: number } | null>(null);
+  const onDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" || (e.target as HTMLElement).closest("button")) return;
+    drag.current = { y: e.clientY, dy: 0, id: e.pointerId };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    panelRef.current?.classList.add("is-dragging");
+  };
+  const onMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId || !panelRef.current) return;
+    d.dy = Math.max(0, e.clientY - d.y);
+    panelRef.current.style.transform = `translateY(${d.dy}px)`;
+  };
+  const onUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    drag.current = null;
+    const panel = panelRef.current;
+    if (panel) {
+      panel.classList.remove("is-dragging");
+      panel.style.transform = "";
+    }
+    if (d.dy > DISMISS_PX) onClose();
+  };
+  const bodyRef = useCallback((el: HTMLDivElement | null) => {
+    if (el) el.scrollTop = 0;
+  }, []);
+
+  if (!mounted || !client) return null;
+  return wrap(
+    <>
+      <div className="ap-scrim" onClick={onClose} aria-hidden="true" style={open ? undefined : { opacity: 0, transition: "opacity .18s" }} />
+      <div
+        ref={panelRef}
+        className={["ap-sheet", className].filter(Boolean).join(" ")}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={title ? titleId : undefined}
+        tabIndex={-1}
+        style={open ? undefined : { transform: "translateY(100%)", transition: "transform .2s" }}
+      >
+        <div className="ap-sheet__handle" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+          <div className="ap-sheet__grab" aria-hidden="true" />
+          <div className="ap-sheet__bar">
+            <h2 id={titleId} className="ap-sheet__title">
+              {title}
+            </h2>
+            <button type="button" className="ap-circle" aria-label={t("common.close")} onClick={onClose}>
+              <Ic.x size={13} />
+            </button>
+          </div>
+        </div>
+        <div ref={bodyRef} className="ap-sheet__body">
+          {children}
+        </div>
+        {footer != null && <div className="ap-sheet__foot">{footer}</div>}
+      </div>
+    </>,
+  );
+}
+
+export interface ApAlertProps {
+  open: boolean;
+  title: ReactNode;
+  body?: ReactNode;
+  confirmLabel: string;
+  cancelLabel: string;
+  onConfirm: () => void;
+  /** also called on Esc and a tap on the scrim */
+  onCancel: () => void;
+  /** `sheet` (default) = iOS action sheet at the bottom, `alert` = small centred alert */
+  variant?: "sheet" | "alert";
+  /** the confirm action is red (a deletion) */
+  destructive?: boolean;
+  /** bold, accent confirm in an alert ("Zrušiť" is then the plain one) */
+  extra?: { label: string; onClick: () => void; destructive?: boolean };
+  busy?: boolean;
+}
+
+/**
+ * Action sheet (default) or alert. Cancel is the safe action: it gets the focus and, on the action sheet, the
+ * separate white button at the bottom. Props mirror the old ConfirmDialog.
+ */
+export function ApAlert({ open, title, body, confirmLabel, cancelLabel, onConfirm, onCancel, variant = "sheet", destructive, extra, busy }: ApAlertProps) {
+  const client = useIsClient();
+  const { mounted } = usePresence(open, EXIT_MS);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  useModal({ open: open && mounted && client, onClose: onCancel, panelRef, initialFocusRef: cancelRef });
+  if (!mounted || !client) return null;
+  const hide = open ? undefined : ({ opacity: 0, transition: "opacity .18s" } as const);
+
+  const confirmBtn = (cls: string) => (
+    <button key="c" type="button" className={cls} aria-busy={busy || undefined} onClick={busy ? undefined : onConfirm}>
+      {confirmLabel}
+    </button>
+  );
+  const extraBtn = (cls: string) =>
+    extra && (
+      <button key="e" type="button" className={cls} onClick={extra.onClick}>
+        {extra.label}
+      </button>
+    );
+
+  return wrap(
+    <>
+      <div className={variant === "sheet" ? "ap-scrim" : "ap-scrim ap-scrim--alert"} onClick={onCancel} aria-hidden="true" style={hide} />
+      {variant === "sheet" ? (
+        <div ref={panelRef} className="ap-actions" role="alertdialog" aria-modal="true" aria-labelledby={`${id}-t`} aria-describedby={body != null ? `${id}-b` : undefined} tabIndex={-1} style={hide}>
+          <div className="ap-actions__grp">
+            <div className="ap-actions__head">
+              <b id={`${id}-t`}>{title}</b>
+              {body != null && <span id={`${id}-b`}>{body}</span>}
+            </div>
+            {confirmBtn(`ap-actions__a${destructive ? " ap-actions__a--red" : ""}`)}
+            {extraBtn(`ap-actions__a${extra?.destructive === false ? "" : " ap-actions__a--red"}`)}
+          </div>
+          <button ref={cancelRef} type="button" className="ap-actions__a ap-actions__a--cancel" onClick={onCancel}>
+            {cancelLabel}
+          </button>
+        </div>
+      ) : (
+        <div ref={panelRef} className="ap-alert" role="alertdialog" aria-modal="true" aria-labelledby={`${id}-t`} aria-describedby={body != null ? `${id}-b` : undefined} tabIndex={-1} style={hide}>
+          <div className="ap-alert__body">
+            <b id={`${id}-t`}>{title}</b>
+            {body != null && <p id={`${id}-b`}>{body}</p>}
+          </div>
+          {confirmBtn(`ap-alert__a${destructive ? " ap-alert__a--red" : ""}`)}
+          {extraBtn("ap-alert__a")}
+          <button ref={cancelRef} type="button" className="ap-alert__a ap-alert__a--bold" onClick={onCancel}>
+            {cancelLabel}
+          </button>
+        </div>
+      )}
+    </>,
+  );
+}

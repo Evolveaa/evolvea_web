@@ -1,14 +1,4 @@
 {
-  "panel": {
-    "headline": "Logopedická terapia, ktorá pokračuje aj doma",
-    "point1": "Cvičenia na mieru od vášho logopéda.",
-    "point2": "Večerné rozhovory, ktoré rozvíjajú reč a myslenie.",
-    "point3": "Súkromne a bezpečne. Údaje sú uložené v EÚ.",
-    "disclaimer": "Evolvea nenahrádza odbornú starostlivosť.",
-    "headlineSolo": "Rozhovory, ktoré rozvíjajú reč a myslenie",
-    "point1Solo": "Pár minút večer, bez prípravy.",
-    "point2Solo": "Ku každej odpovedi dieťaťa dostanete vetu, ktorou nadviažete."
-  },
   "brandLabel": "Evolvea, úvodná stránka",
   "language": {
     "label": "Jazyk"
@@ -26,7 +16,6 @@
   },
   "login": {
     "title": "Prihlásenie",
-    "lead": "Pokračujte tam, kde ste skončili.",
     "email": "E-mail",
     "password": "Heslo",
     "forgot": "Zabudnuté heslo?",
@@ -35,16 +24,15 @@
     "noAccount": "Ešte nemáte účet?",
     "goRegister": "Zaregistrujte sa",
     "confirmNotice": "Ak ste klikli na potvrdzovací odkaz v e-maile, váš účet je už potvrdený. Stačí sa prihlásiť.",
-    "heading": "Vitajte späť"
+    "goWaitlist": "Čakacia listina",
+    "emailHint": "meno@email.sk",
+    "required": "Povinné"
   },
   "register": {
     "title": "Registrácia",
-    "lead": "Vyberte, kto ste.",
     "roleLabel": "Kto ste?",
     "roleParent": "Rodič",
-    "roleParentHint": "Budem cvičiť s dieťaťom doma.",
     "roleTherapist": "Logopéd",
-    "roleTherapistHint": "Vediem terapie a odporúčam cvičenia.",
     "fullName": "Meno a priezvisko",
     "email": "E-mail",
     "password": "Heslo",
@@ -57,11 +45,15 @@
     "sentTitle": "Skontrolujte si e-mail",
     "sentLead": "Na {value} sme poslali potvrdzovací odkaz. Kliknite naň a účet bude pripravený.",
     "backToLogin": "Späť na prihlásenie",
-    "closedKicker": "Skorý prístup",
-    "closedTitle": "Rodičia sa zatiaľ pridávajú na čakaciu listinu",
-    "closedLead": "Evolvea pre rodičov ešte nie je otvorená. Zapíšte sa na zoznam a ozveme sa vám medzi prvými.",
-    "closedCta": "Pridať sa na čakaciu listinu",
-    "closedNote": "Logopédi sa môžu registrovať hneď: vyberte vyššie možnosť Logopéd."
+    "waitTitle": "Čakacia listina",
+    "waitLead": "Evolvea pre rodičov ešte nie je otvorená. Ozveme sa vám medzi prvými.",
+    "waitSubmit": "Pridať sa",
+    "waitPrivacy": "Ochrana súkromia",
+    "waitSubmitting": "Pridávam…",
+    "waitInvalid": "Zadajte platný e-mail.",
+    "waitDone": "Ste na zozname",
+    "waitDoneLead": "Ozveme sa vám medzi prvými.",
+    "back": "Prihlásenie"
   },
   "resend": {
     "action": "Poslať potvrdenie znova",
@@ -71,7 +63,7 @@
   "forgot": {
     "back": "Prihlásenie",
     "title": "Zabudnuté heslo",
-    "lead": "Zadajte e-mail, s ktorým ste sa registrovali. Pošleme vám odkaz na nastavenie nového hesla.",
+    "lead": "Pošleme vám odkaz na nové heslo.",
     "email": "E-mail",
     "send": "Poslať odkaz",
     "sendAgain": "Poslať odkaz znova",
@@ -81,11 +73,11 @@
       "fields": "Zadajte platný e-mail.",
       "rate_limit": "Príliš veľa pokusov. Skúste to, prosím, o chvíľu.",
       "unknown": "Niečo sa pokazilo. Skúste to prosím znova."
-    }
+    },
+    "sentTitle": "Skontrolujte si e-mail"
   },
   "reset": {
     "title": "Nové heslo",
-    "lead": "Zvoľte si nové heslo. Po uložení budete rovno prihlásení.",
     "password": "Nové heslo",
     "passwordHint": "Aspoň 8 znakov.",
     "confirm": "Zopakujte nové heslo",
@@ -104,6 +96,7 @@
   },
   "state": {
     "home": "Späť na začiatok",
+    "toApp": "Späť na cvičenia",
     "error": {
       "title": "Niečo sa nepodarilo",
       "body": "Prepáčte, túto stránku sa nepodarilo načítať. Skúste to prosím znova.",

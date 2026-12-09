@@ -4,17 +4,17 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
-import { Disclosure, Group, IconButton, reducedMotion, useIsClient, useModal, usePresence } from "@/components/ds";
-import { V2Icon } from "@/components/v2";
+import { reducedMotion, useIsClient, useModal, usePresence } from "@/components/ds/useModal";
+import { Ic } from "@/components/ios/ui";
 import type { ConversationPicture } from "@/lib/conversation/types";
 import { getPortalRoot } from "@/lib/ui/portal";
 import { RichText } from "./RichText";
 
-/** The illustrations are 800 × 600 SVGs with their own light ground (kept in dark mode, dimmed by `v2-pic`). */
+/** The illustrations are 800 × 600 SVGs with their own light ground (kept as they are in dark mode). */
 function Picture({ src, alt = "", eager }: { src: string; alt?: string; eager?: boolean }) {
   return (
     <Image
-      className="v2-pic"
+      className="ap-pic__img"
       src={src}
       alt={alt}
       width={800}
@@ -26,23 +26,13 @@ function Picture({ src, alt = "", eager }: { src: string; alt?: string; eager?: 
   );
 }
 
-/**
- * Pager dots under the picture frame: one button per picture (visual 6 px, 44 px tall hit area). The parent
- * taps; nothing moves by itself.
- */
+/** Pager dots under the picture: one button per picture (visual 6 px, 44 px tall hit area). Nothing moves by itself. */
 function Dots({ pictures, index, onGo }: { pictures: ConversationPicture[]; index: number; onGo: (i: number) => void }) {
   const t = useTranslations("evPlayer");
   return (
-    <span className="cvp-dots">
+    <span className="ap-dots">
       {pictures.map((p, i) => (
-        <button
-          key={p.src}
-          type="button"
-          className={i === index ? "cvp-dots__dot is-on" : "cvp-dots__dot"}
-          aria-label={t("showPictureN", { n: i + 1 })}
-          aria-current={i === index ? "true" : undefined}
-          onClick={() => onGo(i)}
-        >
+        <button key={p.src} type="button" className={i === index ? "on" : undefined} aria-label={t("showPictureN", { n: i + 1 })} aria-current={i === index ? "true" : undefined} onClick={() => onGo(i)}>
           <i />
         </button>
       ))}
@@ -53,7 +43,7 @@ function Dots({ pictures, index, onGo }: { pictures: ConversationPicture[]; inde
 function Caption({ index, total }: { index: number; total: number }) {
   const t = useTranslations("evPlayer");
   return (
-    <p className="cvp-cap__text ds-num" aria-live="polite">
+    <p className="ap-cap" aria-live="polite">
       {total > 1 ? t("pictureCaption", { n: index + 1, total }) : t("pictureCaptionOne")}
     </p>
   );
@@ -62,8 +52,8 @@ function Caption({ index, total }: { index: number; total: number }) {
 function ExpandButton({ onClick }: { onClick: () => void }) {
   const t = useTranslations("evPlayer");
   return (
-    <button type="button" className="cvp-expand" onClick={onClick} aria-label={t("expandPicture")} aria-haspopup="dialog">
-      <V2Icon name="image" size="s" />
+    <button type="button" className="ap-pic__expand" onClick={onClick} aria-label={t("expandPicture")} aria-haspopup="dialog">
+      <Ic.expand size={15} />
     </button>
   );
 }
@@ -166,11 +156,11 @@ export function PictureCarousel({
   };
 
   return (
-    <div className="cvp-pics">
-      <div className="cvp-frame">
+    <div className="ap-pics">
+      <div className="ap-pic">
         <div
           ref={scroller}
-          className={many ? "cvp-pics__scroller" : "cvp-pics__scroller cvp-pics__scroller--single"}
+          className="ap-pics__track"
           onScroll={onScroll}
           onKeyDown={onKey}
           role="group"
@@ -181,7 +171,7 @@ export function PictureCarousel({
             <button
               key={p.src}
               type="button"
-              className="cvp-pics__panel"
+              className="ap-pics__slide"
               onClick={() => {
                 onIndex(i);
                 onOpen(i);
@@ -191,55 +181,25 @@ export function PictureCarousel({
               tabIndex={i === index ? 0 : -1}
               lang={lang}
             >
-              <span className="cvp-mat">
-                <Picture src={p.src} eager={i === index} />
-              </span>
+              <Picture src={p.src} eager={i === index} />
             </button>
           ))}
         </div>
         <ExpandButton onClick={() => onOpen(index)} />
       </div>
-
-      <div className="cvp-cap">
-        <Caption index={index} total={n} />
-        {many && (
-          <>
-            <Dots pictures={pictures} index={index} onGo={(i) => go(i)} />
-            <span className="cvp-cap__arrows">
-              <IconButton
-                icon="chevron-left"
-                look="round"
-                label={t("player.picturePrev")}
-                disabled={index === 0}
-                onClick={() => go(index - 1)}
-              />
-              <IconButton
-                icon="chevron-right"
-                look="round"
-                label={t("player.pictureNext")}
-                disabled={index === n - 1}
-                onClick={() => go(index + 1)}
-              />
-            </span>
-          </>
-        )}
-      </div>
+      <Caption index={index} total={n} />
+      {many && <Dots pictures={pictures} index={index} onGo={(i) => go(i)} />}
     </div>
   );
 }
 
-/** "Opis obrázka" of the picture on show (parent only), collapsed. Lives under the title in the read column. */
+/** The description of the picture on show (for the parent only), in 15 pt secondary under the picture. */
 export function PictureDescription({ text, general, lang }: { text: string; general: string; lang?: string }) {
-  const t = useTranslations("ev");
   return (
-    <Group className="cvp-pics__desc">
-      <Disclosure title={t("player.pictureDescription")} level={2}>
-        <div lang={lang}>
-          <RichText text={text} />
-          {general && <RichText text={general} />}
-        </div>
-      </Disclosure>
-    </Group>
+    <div className="ap-sub ap-sec" style={{ marginTop: 14 }} lang={lang}>
+      <RichText text={text} />
+      {general && <RichText text={general} />}
+    </div>
   );
 }
 
@@ -264,25 +224,15 @@ export function QuestionPicture({
   const [shown, setShown] = useState(Math.min(current, n - 1));
   const p = pictures[shown];
   return (
-    <div className="cvp-pics">
-      <div className="cvp-frame">
-        <button
-          type="button"
-          className="cvp-pics__panel cvp-pics__panel--one"
-          onClick={() => onOpen(shown)}
-          aria-label={`${t("player.openPicture")}: ${p.alt}`}
-          lang={lang}
-        >
-          <span className="cvp-mat">
-            <Picture key={p.src} src={p.src} eager />
-          </span>
+    <div className="ap-pics">
+      <div className="ap-pic">
+        <button type="button" className="ap-pics__slide" style={{ width: "100%" }} onClick={() => onOpen(shown)} aria-label={`${t("player.openPicture")}: ${p.alt}`} lang={lang}>
+          <Picture key={p.src} src={p.src} eager />
         </button>
         <ExpandButton onClick={() => onOpen(shown)} />
       </div>
-      <div className="cvp-cap">
-        <Caption index={shown} total={n} />
-        {n > 1 && <Dots pictures={pictures} index={shown} onGo={setShown} />}
-      </div>
+      <Caption index={shown} total={n} />
+      {n > 1 && <Dots pictures={pictures} index={shown} onGo={setShown} />}
     </div>
   );
 }
@@ -324,44 +274,21 @@ export function PictureViewer({
     e.stopPropagation();
   };
   return createPortal(
-    <div
-      ref={panelRef}
-      className={open ? "cvp-viewer" : "cvp-viewer is-leaving"}
-      role="dialog"
-      aria-modal="true"
-      aria-label={t("player.pictureViewer")}
-      tabIndex={-1}
-      onKeyDown={onKey}
-    >
-      <div className="cvp-viewer__bar">
-        <IconButton icon="close" label={t("common.close")} onClick={onClose} />
+    <div ref={panelRef} className={open ? "ap ap-viewer" : "ap ap-viewer is-leaving"} role="dialog" aria-modal="true" aria-label={t("player.pictureViewer")} tabIndex={-1} onKeyDown={onKey}>
+      <div className="ap-viewer__bar">
+        <button type="button" className="ap-circle" aria-label={t("common.close")} onClick={onClose}>
+          <Ic.x size={13} />
+        </button>
         {n > 1 && (
-          <p className="cvp-viewer__count t-foot t-soft ds-num" aria-live="polite">
+          <p className="ap-foot ap-sec" aria-live="polite">
             {t("player.pictureOf", { n: index + 1, total: n })}
           </p>
         )}
       </div>
-      <div className="cvp-viewer__stage" lang={lang}>
+      <div className="ap-viewer__stage" lang={lang}>
         <Picture key={p.src} src={p.src} alt={p.alt} eager />
       </div>
-      {n > 1 && (
-        <div className="cvp-viewer__pager">
-          <IconButton
-            icon="chevron-left"
-            look="round"
-            label={t("player.picturePrev")}
-            disabled={index === 0}
-            onClick={() => onIndex(index - 1)}
-          />
-          <IconButton
-            icon="chevron-right"
-            look="round"
-            label={t("player.pictureNext")}
-            disabled={index === n - 1}
-            onClick={() => onIndex(index + 1)}
-          />
-        </div>
-      )}
+      {n > 1 && <Dots pictures={pictures} index={index} onGo={onIndex} />}
     </div>,
     getPortalRoot(),
   );

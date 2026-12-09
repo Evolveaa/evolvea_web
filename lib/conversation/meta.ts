@@ -45,7 +45,7 @@ export function formatKind(ex: WithFormat): FormatKind | null {
 /** "10–15 min" → "10–15" (for `{n} min` style labels). */
 export const minutesOf = (ex: WithTime): string => ex.time.replace(/\s*min\.?\s*$/i, "").trim();
 
-const NO_MATERIALS = /^\s*(žiadne|none|nothing|no materials needed)\.?\s*$/i;
+const NO_MATERIALS = /^\s*(žiadne|none|nothing|no materials needed)\.?\s*$|^\s*(nič netreba|nothing needed|nichts nötig|nichts benötigt|keine)\b/i;
 
 /** Materials text, or null when the exercise needs none. */
 export function materialsOf(ex: WithMaterials): string | null {

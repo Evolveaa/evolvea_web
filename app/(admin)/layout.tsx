@@ -1,11 +1,11 @@
-import "@/styles/ds/screens/admin.css";
+import "@/styles/ios-admin.css";
 import type { Metadata } from "next";
-import DsRoot from "@/components/ds/DsRoot";
-import { dsViewportV2 } from "@/components/ds";
+import IosRoot from "@/components/ios/IosRoot";
+import { iosViewport } from "@/components/ios/viewport";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { getAdmin, requireAdmin } from "@/lib/admin/data";
 
-export const viewport = dsViewportV2;
+export const viewport = iosViewport;
 export const dynamic = "force-dynamic";
 /** The title is only set for a real admin: a non-admin sees the ordinary 404, whose tab must not reveal the console. */
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,8 +20,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AdminLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const admin = await requireAdmin();
   return (
-    <DsRoot className="ev-v2">
+    <IosRoot>
       <AdminShell email={admin.email}>{children}</AdminShell>
-    </DsRoot>
+    </IosRoot>
   );
 }

@@ -1,66 +1,60 @@
-import "@/styles/ds/screens/profile-v2.css";
-import "@/styles/ds/screens/about.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { PrivacyData } from "@/components/parent/PrivacyData";
+import { Chevron, Ic } from "@/components/ios/ui";
+import { DeleteChildData } from "@/components/parent/PrivacyData";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
-import { DisplayTitle, V2Icon } from "@/components/v2";
 import { getActiveChild } from "@/lib/data/parent";
-import { THERAPIST_ENABLED } from "@/lib/therapist";
 import { CONTACT_EMAIL } from "@/lib/trust";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("evParent.profile");
-  return { title: `${t("privacy")} · Evolvea` };
+  const t = await getTranslations("evV2.ios");
+  return { title: `${t("myData")} · Evolvea` };
 }
 
-/** non-production only: `?sheet=delete-account|deleted` opens the account-deletion sheet (never reaches the database). */
-const isDev = process.env.NODE_ENV !== "production";
-
 /**
- * Súkromie a údaje (B2C): what is stored in one calm line, the full privacy policy (/sukromie), the contact, and under
- * "Vaše údaje" the two deletions (the child's data, the whole account) that used to sit as red rows on Profil.
+ * Moje údaje: what is stored in one calm line ("Údaje sú uložené v EÚ. Vymazať ich môžete kedykoľvek"), the full privacy
+ * policy, the contact and, in its own group, the red "Vymazať údaje dieťaťa". (The whole account is deleted from Profil.)
  */
-export default async function PrivacyPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function PrivacyPage() {
   const { child } = await getActiveChild();
   if (!child) return <RedeemScreen />;
   const [tp, tv] = await Promise.all([getTranslations("evParent"), getTranslations("evV2")]);
-  const sp = isDev ? await searchParams : {};
-  const sheet = typeof sp.sheet === "string" ? sp.sheet : undefined;
-  const preview = sheet === "delete-account" || sheet === "deleted" ? sheet : undefined;
 
   return (
-    <article className="v2-m v2-priv">
-      <Link href="/app/profile" className="v2-link v2-m-back">
-        <V2Icon name="arrowL" size="s" />
-        {tp("back.profile")}
-      </Link>
-      <header className="v2-priv__head">
-        <DisplayTitle size="l" as="h1">
-          {tp("profile.privacy")}
-        </DisplayTitle>
-        <p className="v2-body">{tv("method.privacyLine")}</p>
-      </header>
+    <div className="ap-page ap-page--tabs">
+      <div className="ap-top" />
+      <nav className="ap-nav" aria-label={tp("back.profile")}>
+        <Link href="/app/profile" className="ap-back">
+          <Ic.chevL />
+          {tp("back.profile")}
+        </Link>
+      </nav>
+      <h1 className="ap-large" style={{ padding: "4px 4px 8px" }}>
+        {tv("ios.myData")}
+      </h1>
+      <p className="ap-body ap-sec" style={{ padding: "0 4px" }}>
+        {tv("method.privacyLine")}
+      </p>
 
-      <ul className="v2-priv__links">
-        <li>
-          <Link href="/sukromie" className="v2-link">
-            {tp("profile.privacyPolicy")}
-            <V2Icon name="chevR" size="xs" />
-          </Link>
-        </li>
-        <li>
-          <span className="v2-small">
-            {tv("trust.contact")}{" "}
-            <a className="v2-link v2-who-block__mail" href={`mailto:${CONTACT_EMAIL}`}>
-              {CONTACT_EMAIL}
-            </a>
-          </span>
-        </li>
-      </ul>
+      <div className="ap-sp" />
+      <div className="ap-group">
+        <Link href="/sukromie" className="ap-row">
+          <span className="ap-grow">{tp("profile.privacyPolicy")}</span>
+          <Chevron />
+        </Link>
+        <a href={`mailto:${CONTACT_EMAIL}`} className="ap-row">
+          <span className="ap-grow">{tv("trust.contact")}</span>
+          <span className="ap-val">{CONTACT_EMAIL}</span>
+        </a>
+      </div>
 
-      <PrivacyData childId={child.id} childName={child.first_name} therapist={THERAPIST_ENABLED} preview={preview} />
-    </article>
+      <div className="ap-sp" />
+      <h2 className="ap-gh">{tp("profile.yourData")}</h2>
+      <div className="ap-group">
+        <DeleteChildData childId={child.id} childName={child.first_name} />
+      </div>
+      <p className="ap-gf">{tv("ios.deleteChildFoot")}</p>
+    </div>
   );
 }

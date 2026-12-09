@@ -3,56 +3,54 @@
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
-import { ConfirmDialog, showToast } from "@/components/ds";
-import { ProfileRow } from "@/components/parent/ProfileRow";
-import { Card } from "@/components/v2/Card";
+import { showToast } from "@/components/ds/Toasts";
+import { ApAlert } from "@/components/ios/Overlays";
 import { signOutAction } from "@/lib/auth/actions";
 import { cancelSubscriptionAction } from "@/lib/parent/actions";
 
-type Dialog = "cancel" | null;
-
 /**
- * The account box of Profil (outline card): Odhlásiť sa and, only while billing is on, Zrušiť predplatné. The two
- * deletions moved to Súkromie a údaje (components/parent/PrivacyData.tsx). `canCancel` is false while billing is
- * paused (nothing about subscriptions shows). "Pridať dieťa" is a row of the child card.
+ * The sign-out group of Profil: one centred red "Odhlásiť sa". Only while billing is on (`canCancel`) a plain
+ * "Zrušiť predplatné" row precedes it (billing is paused: nothing about subscriptions shows).
  */
 export function ProfileAccount({ canCancel, childId }: { canCancel: boolean; childId: string }) {
   const t = useTranslations("evParent.profile");
   const router = useRouter();
-  const [dialog, setDialog] = useState<Dialog>(null);
+  const [cancelOpen, setCancelOpen] = useState(false);
   const [pending, startTransition] = useTransition();
   const [signing, startSigning] = useTransition();
 
-  const childForm = () => {
-    const fd = new FormData();
-    fd.set("child_id", childId);
-    return fd;
-  };
-
   return (
     <>
-      <Card as="section" tone="outline" className="v2-pf-card v2-pf-card--acct" aria-label={t("account")}>
-        <ProfileRow icon="logout" label={t("signOut")} onClick={() => startSigning(() => signOutAction())} busy={signing} />
-        {canCancel && <ProfileRow icon="clock" label={t("cancelSub")} onClick={() => setDialog("cancel")} />}
-      </Card>
-
-      <ConfirmDialog
-        open={dialog === "cancel"}
+      <div className="ap-group">
+        {canCancel && (
+          <button type="button" className="ap-row" onClick={() => setCancelOpen(true)}>
+            {t("cancelSub")}
+          </button>
+        )}
+        <button type="button" className="ap-row ap-red" style={{ justifyContent: "center" }} onClick={() => startSigning(() => signOutAction())} aria-busy={signing || undefined}>
+          {t("signOut")}
+        </button>
+      </div>
+      <ApAlert
+        variant="alert"
+        open={cancelOpen}
         title={t("cancelSubTitle")}
         body={t("cancelSubBody")}
         confirmLabel={t("cancelSubConfirm")}
         cancelLabel={t("cancelSubKeep")}
-        primary="cancel"
+        destructive
         busy={pending}
-        onCancel={() => setDialog(null)}
+        onCancel={() => setCancelOpen(false)}
         onConfirm={() =>
           startTransition(async () => {
             try {
-              await cancelSubscriptionAction(childForm());
-              setDialog(null);
+              const fd = new FormData();
+              fd.set("child_id", childId);
+              await cancelSubscriptionAction(fd);
+              setCancelOpen(false);
               router.refresh();
             } catch {
-              setDialog(null);
+              setCancelOpen(false);
               showToast(t("saveError"));
             }
           })

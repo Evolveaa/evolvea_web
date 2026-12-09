@@ -1,12 +1,12 @@
 /**
- * In-app text size (DESIGN.md §3): small / normal / large / xlarge.
- * Only the Fraunces (spoken) roles scale with it, through `--text-scale` on
- * the `.ev` root. Stored in a cookie so the server renders the right size
+ * In-app text size (Profil → Veľkosť textu): Štandardná 1 · Väčšia 1.12 · Najväčšia 1.24.
+ * Only the text the parent reads aloud (the player and the story) scales with it, through `--ts` on the `.ap`
+ * root (the legacy DS root keeps `--text-scale`). Stored in a cookie so the server renders the right size
  * on the first paint (no hydration flash). Pure + isomorphic (unit-tested).
  */
-export const TEXT_SCALES = [0.9, 1, 1.15, 1.3] as const;
+export const TEXT_SCALES = [1, 1.12, 1.24] as const;
 export type TextScale = (typeof TEXT_SCALES)[number];
-export const TEXT_SCALE_NAMES = ["small", "normal", "large", "xlarge"] as const;
+export const TEXT_SCALE_NAMES = ["normal", "large", "xlarge"] as const;
 export type TextScaleName = (typeof TEXT_SCALE_NAMES)[number];
 
 export const TEXT_SCALE_COOKIE = "ev_text_scale";

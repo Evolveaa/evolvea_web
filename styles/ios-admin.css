@@ -1,0 +1,548 @@
+/* =====================================================================
+   Admin console (/admin), macOS look: a sidebar, a white content area, plain tables with hairlines, restrained tiles.
+   Internal, read-only. Everything lives under `.ap-adm` (inside the app root `.ap`, styles/ios.css) with `ap-adm-` names.
+   ===================================================================== */
+.ap .ap-adm {
+  --adm-side: #f3f3f5;
+  --adm-tile: #f5f5f7;
+  --adm-zebra: #f7f7f9;
+  --adm-hover: rgba(0, 0, 0, 0.04);
+  --adm-line: rgba(60, 60, 67, 0.18);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  background: var(--bg-plain);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.15px;
+}
+[data-theme="dark"] .ap-adm {
+  --adm-side: #1c1c1e;
+  --adm-tile: #1c1c1e;
+  --adm-zebra: rgba(255, 255, 255, 0.04);
+  --adm-hover: rgba(255, 255, 255, 0.06);
+  --adm-line: rgba(84, 84, 88, 0.55);
+}
+.ap .ap-adm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* sidebar */
+.ap .ap-adm-side {
+  width: 232px;
+  flex: none;
+  background: var(--adm-side);
+  border-right: 0.5px solid var(--sep);
+  padding: 20px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+}
+.ap .ap-adm-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+}
+.ap .ap-adm-brand .ap-appicon {
+  margin: 0;
+  flex: none;
+}
+.ap .ap-adm-brand span {
+  display: flex;
+  flex-direction: column;
+  line-height: 18px;
+}
+.ap .ap-adm-brand b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.ap .ap-adm-brand small {
+  font-size: 13px;
+  color: var(--label2);
+}
+.ap .ap-adm-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ap .ap-adm-nav__a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.ap .ap-adm-nav__a svg {
+  color: var(--accent);
+  flex: none;
+}
+.ap .ap-adm-nav__a:hover {
+  background: var(--adm-hover);
+}
+.ap .ap-adm-nav__a.is-on {
+  background: rgba(0, 0, 0, 0.07);
+  font-weight: 600;
+}
+[data-theme="dark"] .ap-adm-nav__a.is-on {
+  background: rgba(255, 255, 255, 0.1);
+}
+.ap .ap-adm-who {
+  margin-top: auto;
+  padding: 0 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+.ap .ap-adm-who__mail {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--label2);
+}
+.ap .ap-adm-quiet {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+/* content */
+.ap .ap-adm-main {
+  flex: 1;
+  min-width: 0;
+  padding: 36px 40px 72px;
+  max-width: 1280px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-content: start;
+  outline: none;
+}
+.ap .ap-adm-h1 {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: 0.36px;
+}
+.ap .ap-adm-h2 {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: -0.43px;
+  margin: 0 0 12px;
+}
+.ap .ap-adm-cap {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--label2);
+  margin: 6px 0 0;
+  letter-spacing: -0.08px;
+}
+.ap .ap-adm-link {
+  color: var(--accent);
+  font-size: 14px;
+}
+.ap .ap-adm-link:hover {
+  text-decoration: underline;
+}
+.ap .ap-adm-card {
+  border: 0.5px solid var(--adm-line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 0;
+}
+.ap .ap-adm-card__h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.ap .ap-adm-empty {
+  color: var(--label2);
+  margin: 0;
+  text-align: center;
+  padding: 36px 22px;
+}
+
+/* controls */
+.ap .ap-adm-btn {
+  height: 32px;
+  border-radius: 8px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.15px;
+  background: var(--fill);
+  color: var(--label);
+  white-space: nowrap;
+}
+.ap .ap-adm-btn:hover {
+  background: var(--fill2);
+}
+.ap .ap-adm-btn:disabled,
+.ap .ap-adm-btn.is-off {
+  color: var(--label3);
+  pointer-events: none;
+}
+.ap .ap-adm-btn--primary {
+  background: var(--accent-fill);
+  color: #fff;
+}
+.ap .ap-adm-btn--primary:hover {
+  background: var(--accent-fill);
+  opacity: 0.9;
+}
+.ap .ap-adm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.ap .ap-adm-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ap .ap-adm-search {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ap .ap-adm-field {
+  flex: 1;
+  min-width: 200px;
+  max-width: 360px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--fill);
+  color: var(--label2);
+}
+.ap .ap-adm-input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  color: var(--label);
+}
+.ap .ap-adm-input::placeholder {
+  color: var(--label3);
+}
+.ap .ap-adm-field:focus-within {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.ap .ap-adm :is(.ap-adm-btn, .ap-adm-nav__a, .ap-adm-link, .ap-adm-quiet):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* tiles */
+.ap .ap-adm-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.ap .ap-adm-tile {
+  background: var(--adm-tile);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-content: start;
+  min-height: 76px;
+}
+.ap .ap-adm-tile__v {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: 0.36px;
+  font-variant-numeric: tabular-nums;
+}
+.ap .ap-adm-tile__l {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--label2);
+}
+.ap .ap-adm-tile__h {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--label3);
+  margin-top: 2px;
+}
+
+/* chart */
+.ap .ap-adm-chart {
+  margin: 0;
+  min-width: 0;
+}
+.ap .ap-adm-chart__scroll {
+  overflow-x: auto;
+}
+.ap .ap-adm-chart svg {
+  display: block;
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+}
+@media (max-width: 640px) {
+  .ap .ap-adm-chart__scroll {
+    display: flex;
+    flex-direction: row-reverse;
+  }
+}
+.ap .ap-adm-chart__axis {
+  stroke: var(--adm-line);
+  stroke-width: 0.5;
+}
+.ap .ap-adm-chart__grid {
+  stroke: var(--adm-line);
+  stroke-width: 0.5;
+  opacity: 0.7;
+}
+.ap .ap-adm-chart__bar {
+  fill: var(--accent-fill);
+}
+.ap .ap-adm-chart__col:hover .ap-adm-chart__bar {
+  fill: var(--accent);
+}
+.ap .ap-adm-chart__lbl {
+  font-size: 12px;
+  fill: var(--label2);
+  font-family: var(--font);
+}
+
+/* lists and chips */
+.ap .ap-adm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ap .ap-adm-list__i {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  border-top: 0.5px solid var(--adm-line);
+}
+.ap .ap-adm-list__i:first-child {
+  border-top: 0;
+}
+.ap .ap-adm-list__sub {
+  color: var(--label2);
+  font-size: 13px;
+}
+.ap .ap-adm-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 7px;
+  margin-left: 8px;
+  border-radius: 9px;
+  background: var(--fill);
+  color: var(--label2);
+  font-size: 11px;
+  font-weight: 500;
+  vertical-align: 1px;
+}
+.ap .ap-adm-chip--admin {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* tables: header with a hairline, 34 pt rows, zebra stripes, numbers right-aligned */
+.ap .ap-adm-tablewrap {
+  overflow-x: auto;
+}
+.ap .ap-adm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.ap .ap-adm-table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--label2);
+  padding: 0 10px 8px;
+  border-bottom: 0.5px solid var(--sep);
+  vertical-align: bottom;
+  line-height: 16px;
+}
+.ap .ap-adm-table td {
+  padding: 0 10px;
+  height: 34px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.ap .ap-adm-table th:first-child,
+.ap .ap-adm-table td:first-child {
+  padding-left: 12px;
+}
+.ap .ap-adm-table tbody tr:nth-child(even) td {
+  background: var(--adm-zebra);
+}
+.ap .ap-adm-table tbody tr:hover td {
+  background: var(--adm-hover);
+}
+.ap .ap-adm-table .is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ap .ap-adm-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--label2);
+}
+
+/* narrow screens: each row is a card */
+.ap .ap-adm-cards {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 10px;
+}
+.ap .ap-adm-rc {
+  padding: 14px 16px;
+}
+.ap .ap-adm-rc__t {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  margin-bottom: 8px;
+}
+.ap .ap-adm-rc__d {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+.ap .ap-adm-rc__d > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+}
+.ap .ap-adm-rc__d dt {
+  color: var(--label2);
+  flex: none;
+}
+.ap .ap-adm-rc__d dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.ap .ap-adm-pager {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--label2);
+  font-size: 13px;
+}
+.ap .ap-adm-pager__range {
+  margin-right: auto;
+}
+.ap .ap-adm-pager__btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .ap .ap-adm {
+    flex-direction: column;
+  }
+  .ap .ap-adm-side {
+    position: static;
+    width: auto;
+    height: auto;
+    border-right: 0;
+    border-bottom: 0.5px solid var(--sep);
+    padding: calc(var(--safe-top) + 12px) 12px 8px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+    align-items: center;
+  }
+  .ap .ap-adm-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .ap .ap-adm-nav__a {
+    min-height: 44px;
+  }
+  .ap .ap-adm-who {
+    margin-top: 0;
+    align-items: flex-end;
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .ap .ap-adm-who__mail {
+    max-width: 180px;
+  }
+  .ap .ap-adm-quiet {
+    min-height: 44px;
+  }
+  .ap .ap-adm-main {
+    padding: 24px 16px 56px;
+    gap: 22px;
+  }
+  .ap .ap-adm-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ap .ap-adm-tablewrap {
+    display: none;
+  }
+  .ap .ap-adm-cards {
+    display: grid;
+  }
+  .ap .ap-adm-btn {
+    height: 44px;
+  }
+  .ap .ap-adm-field,
+  .ap .ap-adm-input {
+    height: 44px;
+  }
+}
+@media (max-width: 640px) {
+  .ap .ap-adm-h1 {
+    font-size: 28px;
+  }
+  .ap .ap-adm-field {
+    max-width: none;
+  }
+}

@@ -106,7 +106,7 @@ export type JoinError = "invalid" | "rate" | "unknown";
 export type JoinResult = { status: "joined"; code: string } | { error: JoinError };
 
 const SOURCE_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;
-const PLACEMENTS = ["hero", "closing"];
+const PLACEMENTS = ["hero", "closing", "register"];
 
 const clip = (v: unknown, max: number): string | undefined => {
   if (typeof v !== "string") return undefined;

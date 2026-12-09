@@ -1,6 +1,9 @@
-import { ScreenSkeleton } from "@/components/ds";
-
-/** Static placeholder while a parent screen loads (no shimmer, DESIGN rule 4). */
+/** Parent tabs while the server renders: a calm grey page with one cell, no spinner. */
 export default function Loading() {
-  return <ScreenSkeleton />;
+  return (
+    <div className="ap-skeleton" aria-busy="true">
+      <i />
+      <i />
+    </div>
+  );
 }

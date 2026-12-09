@@ -12,7 +12,7 @@ import { getConversationRows } from "@/lib/data/conversation";
 import { getActivePlan, getRecentSessions, getSubscription, nextAfter, planProgress } from "@/lib/data/parent";
 import { conversationRef } from "@/lib/parent/view";
 import { requireRole } from "@/lib/data/user";
-import { THERAPIST_ENABLED, therapistVisible } from "@/lib/therapist";
+import { THERAPIST_ENABLED } from "@/lib/therapist";
 import { createClient } from "@/lib/supabase/server";
 import { asSupportLevel, tryParseExerciseContent, type ExerciseRow } from "@/lib/exercises/types";
 
@@ -91,7 +91,6 @@ export default async function ExercisePage({
         childId={childId}
         planItemId={item.id}
         closeHref={closeHref}
-        hasTherapist={therapistVisible(childRow)}
         restart={wantsRestart(sp)}
         review={reviewAllowed("live") ? parseReviewQuery(sp) : null}
         reflectionHref={reflectionHrefFor(content.slug, childRow?.birth_year, rows)}

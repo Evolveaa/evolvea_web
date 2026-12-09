@@ -1,18 +1,12 @@
 import { notFound } from "next/navigation";
-import { Onboarding, type OnboardingView } from "@/components/onboarding/Onboarding";
-import { V2Screen } from "@/components/v2";
+import { Onboarding } from "@/components/onboarding/Onboarding";
 
 /**
- * QA preview of the onboarding (never in production): `?view=1|2|3|code`. The component runs `dry`: its final
- * buttons (create the child, link by a code) call nothing and only show a toast.
+ * QA preview of the onboarding (never in production): `?view=welcome|child`. The component runs `dry`: its final
+ * button (create the child) calls nothing and only shows a toast.
  */
 export default async function OnboardingPreview({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   if (process.env.NODE_ENV === "production") notFound();
   const { view } = await searchParams;
-  const initial: OnboardingView = view === "2" ? 2 : view === "3" ? 3 : view === "code" ? "code" : 1;
-  return (
-    <V2Screen>
-      <Onboarding initialView={initial} dry />
-    </V2Screen>
-  );
+  return <Onboarding initialView={view === "child" || view === "3" ? "child" : "welcome"} dry />;
 }

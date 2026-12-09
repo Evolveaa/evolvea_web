@@ -41,9 +41,7 @@ const SAVE = process.env.E2E_SAVE === "1";
 // Set EVOLVEA_BILLING=on here only when the server under test runs with billing on;
 // otherwise the checkout and referrals pages redirect and are skipped.
 const BILLING_ON = process.env.EVOLVEA_BILLING === "on";
-// The parent app is B2C-only unless the server runs with EVOLVEA_THERAPIST=on (lib/therapist.ts):
-// then plan, messages and the therapist card come back. Set it here to match the server under test.
-const THERAPIST_ON = process.env.EVOLVEA_THERAPIST === "on";
+// The parent app is B2C-only whatever EVOLVEA_THERAPIST says (lib/therapist.ts): no plan, no messages, no therapist card.
 const CV = "cv-15";
 mkdirSync(SHOTS, { recursive: true });
 
@@ -132,7 +130,11 @@ async function assertCalm(page, where) {
   expect(!/\d\s?%/.test(text), `${where}: shows a percentage`);
   expect(!/🔥/.test(text), `${where}: shows a streak emoji`);
 }
-const stepName = (page) => page.locator(".cvp-top__step").first().innerText();
+/** "Otázka 3 z 8" (or the title on the story screen, "Na záver" on the wrap-up): the player has no step label in its top bar. */
+const stepName = async (page) => {
+  if (await page.locator(".ap-answer, .ap-answer__q").count()) return (await page.locator("main p.ap-foot").first().innerText()).trim();
+  return (await page.locator("main h1").first().innerText()).trim();
+};
 
 /* ------------------------------------------------------------------ landing */
 {
@@ -155,13 +157,28 @@ const stepName = (page) => page.locator(".cvp-top__step").first().innerText();
   });
   await step("login screen", async () => {
     await go(page, "/login");
-    await seen(page.getByRole("heading", { name: "Vitajte späť" }), "v2 login heading");
+    await seen(page.getByRole("heading", { name: "Prihlásenie" }), "login heading");
     await seen(page.locator("#email"), "e-mail field");
     await seen(page.locator("#password"), "password field");
-    await seen(page.getByText("Údaje uložené v EÚ"), "trust line under the login");
+    await seen(page.getByRole("link", { name: "Zabudnuté heslo?" }), "forgot-password link");
+    const family = await page.locator("h1").first().evaluate((el) => getComputedStyle(el).fontFamily);
+    expect(!/fraunces|inter\b/i.test(family), `login still uses a web font: ${family}`);
     expect((await page.getByText(/vidíte ich len vy/i).count()) === 0, "login claims only the family sees the data");
     await shot(page, "01-login", false);
     assertClean(page, "login");
+  });
+  await step("register (waiting list) and forgot-password screens", async () => {
+    await go(page, "/register");
+    await seen(page.locator("main h1").first(), "register heading");
+    await seen(page.locator("#email"), "e-mail field on /register");
+    assertClean(page, "register");
+    await go(page, "/forgot-password");
+    await seen(page.getByRole("heading", { name: "Zabudnuté heslo" }), "forgot-password heading");
+    await seen(page.locator("#email"), "e-mail field on /forgot-password");
+    assertClean(page, "forgot-password");
+    await go(page, "/reset-password");
+    await seen(page.getByRole("heading", { name: "Odkaz už nie je platný" }), "expired reset link");
+    assertClean(page, "reset-password");
   });
   await page.context().close();
 }
@@ -184,49 +201,33 @@ let cvSeeded = true;
     for (const tab of ["Cvičenia", "Pokrok", "Profil"]) await seen(nav.getByRole("link", { name: new RegExp(`^${tab}`) }), `tab ${tab}`);
     expect((await nav.getByRole("link").count()) === 3, "the tab bar has exactly 3 links");
     expect((await nav.getByRole("link", { name: /^Správy/ }).count()) === 0, "no Správy tab");
-    if (THERAPIST_ON) {
-      if (await page.getByText("Od logopéda dnes").count()) await seen(page.getByText("Od logopéda dnes").first(), "dose section");
-      else console.log("  (no plan for this child: dose section omitted)");
-    } else {
-      expect((await page.getByText("Od logopéda").count()) === 0, "B2C home shows no therapist card");
-    }
+    expect((await page.getByText("Od logopéda").count()) === 0, "B2C home shows no therapist card");
     const areas = await page.getByRole("heading", { name: "Príbehy", exact: true }).count();
     if (!areas) {
       cvSeeded = false;
       console.log("  (no conversation rows yet: area sections omitted)");
     } else {
-      await seen(page.getByText("Na dnes", { exact: true }).first(), "hero eyebrow 'Na dnes'");
-      expect((await page.locator(".v2h-hero .v2-tag").count()) === 0, "hero repeats the area chip");
-      expect((await page.locator(".v2-xcard").count()) > 0, "no conversation rows");
-      const done = page.locator(".v2-xcard--done");
-      if (await done.count()) {
-        await seen(done.first().locator(".v2-xcard__badge"), "done badge");
-        expect(/Hotové · /.test(await done.first().innerText()), "done card meta is 'Hotové · date'");
-      }
-      await seen(page.getByRole("link", { name: /Postavené na výskume/ }), "trust line at the foot of Cvičenia");
+      // the "Na dnes" card with ONE "Začať", then a plain list per area: title + a status circle, nothing else
+      await seen(page.getByText(/^(Na dnes|Rozpracované)$/i).first(), "card eyebrow");
+      expect((await page.locator(".ap-today .ap-btn").count()) === 1, "the Na dnes card has exactly one button");
+      expect((await page.locator('main a.ap-row[href^="/app/conversation/"]').count()) > 0, "no conversation rows");
+      const rowText = await page.locator('main a.ap-row[href^="/app/conversation/"]').first().innerText();
+      expect(!/min|rokov|\d/.test(rowText), `a row carries more than the title: ${rowText}`);
+      expect((await page.locator(".ap-state").count()) > 0, "rows have no status circle");
+      expect((await page.getByText(/rozhovorov|rozhovory/).count()) === 0, "the home shows a catalogue count");
     }
     await shot(page, "10-parent-home");
     await assertCalm(page, "home");
     assertClean(page, "home");
   });
 
-  await step(THERAPIST_ON ? "Celý plán" : "plan redirects to /app (B2C)", async () => {
-    if (!THERAPIST_ON) {
-      await go(page, "/app/plan");
-      expect(new URL(page.url()).pathname === "/app", `/app/plan should redirect to /app, got ${page.url()}`);
-      assertClean(page, "plan redirect");
-      // the legacy plan player is gated too (old links / bookmarks)
-      await go(page, "/app/exercise/00000000-0000-0000-0000-000000000000");
-      expect(new URL(page.url()).pathname === "/app", `/app/exercise/<id> should redirect to /app, got ${page.url()}`);
-      return;
-    }
+  await step("plan redirects to /app (B2C)", async () => {
     await go(page, "/app/plan");
-    await seen(page.getByRole("link", { name: /Cvičenia/ }).first(), "back link");
-    const empty = await page.getByText("Logopéd zatiaľ nepripravil plán").count();
-    if (!empty) await seen(page.locator('a[href^="/app/exercise/"]').first(), "plan item link");
-    await shot(page, "11-parent-plan");
-    await assertCalm(page, "plan");
-    assertClean(page, "plan");
+    expect(new URL(page.url()).pathname === "/app", `/app/plan should redirect to /app, got ${page.url()}`);
+    assertClean(page, "plan redirect");
+    // the legacy plan player is gated too (old links / bookmarks)
+    await go(page, "/app/exercise/00000000-0000-0000-0000-000000000000");
+    expect(new URL(page.url()).pathname === "/app", `/app/exercise/<id> should redirect to /app, got ${page.url()}`);
   });
 
   await step("Pokrok", async () => {
@@ -238,29 +239,12 @@ let cvSeeded = true;
     assertClean(page, "progress");
   });
 
-  await step("Správy are inside Profil (no tab)", async () => {
-    // the old route is a redirect: with a therapist it lands on the thread under Profil, without one on Profil itself
+  await step("messages redirect to /app (B2C)", async () => {
     await go(page, "/app/messages");
-    const path = new URL(page.url()).pathname;
-    if (!THERAPIST_ON) {
-      expect(path === "/app", `/app/messages should redirect to /app in B2C, got ${path}`);
-      await go(page, "/app/profile/messages");
-      expect(new URL(page.url()).pathname === "/app/profile", `/app/profile/messages should redirect to /app/profile, got ${page.url()}`);
-      expect((await page.getByRole("link", { name: /Napísať správu|Prepojiť kódom/ }).count()) === 0, "no therapist rows in B2C");
-      return;
-    }
-    expect(path === "/app/profile" || path === "/app/profile/messages", `/app/messages landed on ${path}`);
-    if (path === "/app/profile/messages") {
-      await seen(page.locator(".msgs-who h1"), "therapist name heading");
-      await seen(page.getByRole("log"), "message thread");
-      await seen(page.locator("textarea").first(), "composer");
-      await shot(page, "13-parent-messages", false);
-      await assertCalm(page, "messages");
-      assertClean(page, "profile/messages");
-    } else {
-      console.log("  (no therapist linked: /app/messages sent the parent to /app/profile)");
-      expect((await page.getByRole("link", { name: /Napísať správu/ }).count()) === 0, "no message row without a therapist");
-    }
+    expect(new URL(page.url()).pathname === "/app", `/app/messages should redirect to /app, got ${page.url()}`);
+    await go(page, "/app/profile/messages");
+    expect(new URL(page.url()).pathname === "/app/profile", `/app/profile/messages should redirect to /app/profile, got ${page.url()}`);
+    expect((await page.getByRole("link", { name: /Napísať správu|Prepojiť kódom/ }).count()) === 0, "no therapist rows in B2C");
   });
 
   await step("Profil + Ako to funguje (#metodika)", async () => {
@@ -269,13 +253,15 @@ let cvSeeded = true;
     await seen(page.getByText("Nastavenia", { exact: true }).first(), "settings group");
     await seen(page.locator('main a[href="/app/profile/about"]').first(), "Ako to funguje row");
     await seen(page.getByText("Odhlásiť sa").first(), "sign-out row");
-    expect((await page.getByText("Vymazať účet").count()) === 0 && (await page.getByText("Vymazať údaje dieťaťa").count()) === 0, "Profil still shows the delete rows");
-    await seen(page.getByRole("button", { name: /Pridať ďalšie dieťa/ }), "Pridať dieťa row in the child card");
+    expect((await page.getByText("Vymazať údaje dieťaťa").count()) === 0, "Profil shows the child-data deletion (it lives under Moje údaje)");
+    await seen(page.getByText("Vymazať účet a údaje").first(), "delete account row");
+    await seen(page.getByText("Údaje sú uložené v EÚ.").first(), "EU line");
+    await seen(page.getByRole("button", { name: /Pridať ďalšie dieťa/ }), "Pridať dieťa row in the child group");
     await shot(page, "14-parent-profile");
     // the deletions live under Súkromie a údaje > Vaše údaje
     await go(page, "/app/profile/privacy");
     await seen(page.getByRole("heading", { name: "Vaše údaje" }), "Vaše údaje section");
-    await seen(page.getByText("Vymazať účet").first(), "delete account row");
+    await seen(page.getByText("Vymazať údaje dieťaťa").first(), "delete child data row");
     await seen(page.getByRole("link", { name: /Celé zásady ochrany súkromia/ }), "link to the full policy");
     await seen(page.getByRole("link", { name: "info@evolvea.sk" }).first(), "contact");
     await shot(page, "14b-parent-privacy");
@@ -284,11 +270,7 @@ let cvSeeded = true;
     await seen(page.getByText(/Postavené na výskume · Údaje v EÚ/).first(), "trust line on Ako to funguje");
     await seen(page.getByRole("heading", { name: "O Evolvei" }), "About Evolvea block (no names yet)");
     expect((await page.locator(".v2-m-qt").count()) === 0, "question-type grid is back");
-    if (THERAPIST_ON) await seen(page.locator("#metodika"), "#metodika section");
-    else {
-      await seen(page.locator("#vyskum"), "#vyskum section");
-      expect((await page.locator("#metodika").count()) === 0, "no therapist-plan section (#metodika) in B2C");
-    }
+    await seen(page.locator("#vyskum"), "#vyskum section");
     await shot(page, "15-parent-about");
     assertClean(page, "profile/about");
   });
@@ -319,14 +301,17 @@ let cvSeeded = true;
     await shot(page, "20-cv-detail");
     // "Začať" (or "Pokračovať" when a draft exists: start over for a deterministic run)
     await go(page, `/app/play/${CV}?restart=1`);
-    await seen(page.locator(".cvp-top__step"), "player top bar");
-    expect((await stepName(page)) === "Úvod", `starts at ${await stepName(page)}`);
+    await seen(page.locator(".ap-ptop"), "player top bar");
+    // ONE story screen: the title, "Najprv povedzte", the pictures and ONE "Ďalej"
+    expect((await stepName(page)) === "Čo sem nepatrí?", `starts at ${await stepName(page)}`);
+    await seen(page.getByText("Najprv povedzte", { exact: true }), "setup card");
+    await seen(page.getByText("Ukážte dieťaťu", { exact: true }).first(), "pictures kicker");
     await shot(page, "21-cv-intro", false);
     // intro → pictures → questions, by keyboard (Enter = primary action)
-    for (let i = 0; i < 12 && !(await stepName(page)).startsWith("Otázka"); i++) {
+    await shot(page, "22-cv-pictures", false);
+    for (let i = 0; i < 4 && !(await stepName(page)).startsWith("Otázka"); i++) {
       await page.keyboard.press("Enter");
       await page.waitForTimeout(250);
-      if (i === 0) await shot(page, "22-cv-pictures", false);
     }
     const first = await stepName(page);
     const m = /^Otázka 1 z (\d+)$/.exec(first);
@@ -335,23 +320,23 @@ let cvSeeded = true;
     for (let q = 1; q <= total; q++) {
       expect((await stepName(page)) === `Otázka ${q} z ${total}`, `expected question ${q}, got ${await stepName(page)}`);
       // every new question starts with nothing selected, and the primary button is disabled
-      expect((await page.locator(".cvp-ans__row.is-on").count()) === 0, `question ${q} starts with a selection`);
-      expect((await page.locator(".cvp-say").count()) === 0, `question ${q} shows a "Povedzte" card before a pick`);
-      // the legend of the three marks only on question 1; the recording placeholder is calm, disabled and says "V príprave"
-      expect((await page.locator(".cvp-legend").count()) === (q === 1 ? 1 : 0), `legend count on question ${q}`);
-      expect((await page.locator('.cvp-rec__btn[aria-disabled="true"]').count()) === 1, `recording placeholder missing on question ${q}`);
-      await seen(page.locator(".cvp-rec__btn").getByText("Spustiť nahrávanie", { exact: true }), "recording placeholder label");
-      await seen(page.locator(".cvp-rec__badge").getByText("V príprave", { exact: true }), "recording badge");
-      await seen(page.getByRole("button", { name: "Dieťa povedalo niečo iné" }), `skip button before a pick on question ${q}`);
-      expect(await page.locator(".cvp-dock button").last().isDisabled(), `primary enabled on question ${q} before a pick`);
-      // tap a model answer: it stays marked, the "Povedzte" card appears
-      const rows = page.locator(".cvp-ans__row");
+      expect((await page.locator(".ap-answer--on").count()) === 0, `question ${q} starts with a selection`);
+      expect((await page.locator(".ap-say").count()) === 0, `question ${q} shows a "Povedzte" card before a pick`);
+      // the legend of the three marks is always there; the recording placeholder is one quiet line that says "V príprave"
+      expect((await page.locator(".ap-legend").count()) === 1, `legend count on question ${q}`);
+      expect((await page.locator('.ap-rec[aria-disabled="true"]').count()) === 1, `recording placeholder missing on question ${q}`);
+      await seen(page.locator(".ap-rec").getByText("Nahrávanie · V príprave", { exact: true }), "recording placeholder line");
+      await seen(page.getByRole("button", { name: "Dieťa povedalo niečo iné" }), `skip link before a pick on question ${q}`);
+      expect(await page.locator(".ap-btns button").last().isDisabled(), `primary enabled on question ${q} before a pick`);
+      // tap a model answer: the row tints, then the other five disappear and "Povedzte" shows
+      const rows = page.locator(".ap-answer[role=radio]");
       expect((await rows.count()) === 6, `question ${q} has ${await rows.count()} model answers`);
       await rows.nth((q - 1) % 6).click();
-      await page.waitForTimeout(200);
-      expect((await page.locator(".cvp-ans__row.is-on").count()) === 1, `exactly one row is marked on question ${q}`);
-      await seen(page.locator(".cvp-say"), `"Povedzte" card on question ${q}`);
-      expect((await page.getByRole("button", { name: "Dieťa povedalo niečo iné" }).count()) === 0, `skip stays visible after a pick on question ${q}`);
+      await page.waitForTimeout(500);
+      expect((await rows.count()) === 0, `the other answers stay after a pick on question ${q}`);
+      await seen(page.locator(".ap-answer--picked"), `picked answer on question ${q}`);
+      await seen(page.locator(".ap-say"), `"Povedzte" card on question ${q}`);
+      expect((await page.getByRole("button", { name: "Dieťa povedalo niečo iné" }).count()) === 0, `skip link stays after a pick on question ${q}`);
       if (q === 1) {
         // the recording placeholder must not touch the microphone nor send anything
         await page.evaluate(() => {
@@ -362,7 +347,7 @@ let cvSeeded = true;
         const writes = [];
         const onReq = (r) => { if (r.method() !== "GET" && r.method() !== "HEAD" && r.method() !== "OPTIONS") writes.push(`${r.method()} ${r.url()}`); };
         page.on("request", onReq);
-        await page.locator(".cvp-rec__btn").dispatchEvent("click"); // it sits behind the sticky dock on a short screen
+        await page.locator(".ap-rec").dispatchEvent("click");
         await page.waitForTimeout(400);
         page.off("request", onReq);
         expect((await page.evaluate(() => window.__mic)) === 0, "recording placeholder asked for the microphone");
@@ -370,58 +355,63 @@ let cvSeeded = true;
         await seen(page.getByText("Nahrávanie a vyhodnotenie odpovedí pripravujeme."), "recording toast");
         await shot(page, "23a-cv-question-picked", false);
       }
-      // another tap switches the pick, tapping the marked row clears it
+      // "Zmeniť" brings the six back; another tap switches the pick, tapping the marked row clears it
+      await page.getByRole("button", { name: "Zmeniť", exact: true }).click();
+      await page.waitForTimeout(200);
+      expect((await rows.count()) === 6, "Zmeniť did not reopen the answers");
       await rows.nth(q % 6).click();
+      await page.waitForTimeout(500);
+      await page.getByRole("button", { name: "Zmeniť", exact: true }).click();
       expect((await rows.nth(q % 6).getAttribute("aria-checked")) === "true", "second tap switches the pick");
       expect((await rows.nth((q - 1) % 6).getAttribute("aria-checked")) !== "true", "the old pick is released");
       await rows.nth(q % 6).click();
-      expect((await page.locator(".cvp-ans__row.is-on").count()) === 0, "tap on the marked row clears it");
+      expect((await page.locator(".ap-answer--on").count()) === 0, "tap on the marked row clears it");
       // keys 1-6 act only while focus is inside the answer list (WCAG 2.1.4)
       await rows.first().focus();
       await page.keyboard.press(String(((q - 1) % 6) + 1));
-      await page.waitForTimeout(200);
+      await page.waitForTimeout(500);
+      await page.getByRole("button", { name: "Zmeniť", exact: true }).click();
       expect((await rows.nth((q - 1) % 6).getAttribute("aria-checked")) === "true", `key ${((q - 1) % 6) + 1} picks row ${(q - 1) % 6 + 1}`);
+      await page.locator(".ap-answer--on").click();
+      await page.waitForTimeout(100);
+      await rows.nth((q - 1) % 6).click();
+      await page.waitForTimeout(500);
       if (q === 3) {
         await shot(page, "23-cv-question-needs", false);
         // back to the previous question: its pick is kept; going forward again starts the next one clean
-        const prev = (q - 2) % 6;
         await page.getByRole("button", { name: "Späť", exact: true }).click();
         await page.waitForTimeout(300);
         expect((await stepName(page)) === `Otázka ${q - 1} z ${total}`, `back went to ${await stepName(page)}`);
-        expect((await rows.nth(prev).getAttribute("aria-checked")) === "true", "previous question keeps its pick after going back");
+        await seen(page.locator(".ap-answer--picked"), "previous question keeps its pick after going back");
         await shot(page, "23b-cv-after-back", false);
         await page.keyboard.press("Enter");
         await page.waitForTimeout(300);
         expect((await stepName(page)) === `Otázka ${q} z ${total}`, `forward went to ${await stepName(page)}`);
-        expect((await rows.nth((q - 1) % 6).getAttribute("aria-checked")) === "true", "later question keeps its pick when coming forward again");
+        await seen(page.locator(".ap-answer--picked"), "later question keeps its pick when coming forward again");
       }
       await page.keyboard.press("Enter");
       await page.waitForTimeout(250);
     }
-    expect((await stepName(page)) === "Na záver spolu", `wrap-up not reached (${await stepName(page)})`);
+    expect((await stepName(page)) === "Na záver", `wrap-up not reached (${await stepName(page)})`);
     await shot(page, "24-cv-wrapup", false);
-    // the wrap-up keeps ONE primary "Hotovo" plus "Späť"; the reflection is offered after saving
+    // the wrap-up keeps ONE primary "Dokončiť" plus "Späť"; the reflection is offered after saving
     expect((await page.getByText(/krátkym zamyslením/).count()) === 0, "wrap-up still offers the reflection");
-    expect((await page.locator(".cvp-dock").getByRole("button").count()) === 2, "wrap-up must have exactly Späť + Hotovo");
-    if (!THERAPIST_ON) {
-      const wrapText = await page.locator("main, body").first().innerText();
-      expect(!/logop/i.test(wrapText), "B2C wrap-up mentions a therapist");
-    }
+    expect((await page.locator(".ap-btns").getByRole("button").count()) === 2, "wrap-up must have exactly Späť + Dokončiť");
+    const wrapText = await page.locator("main, body").first().innerText();
+    expect(!/logop/i.test(wrapText), "B2C wrap-up mentions a therapist");
     assertClean(page, "conversation player");
     if (!SAVE) return;
-    await page.getByRole("button", { name: "Hotovo", exact: true }).click();
-    // the done screen: a check, "Hotovo", the title, a tally of dots, ONE primary and the link to the saved answers
+    await page.getByRole("button", { name: "Dokončiť", exact: true }).click();
+    // the done screen: a green disc with a check, "Hotovo", the title, ONE primary and the link to the saved answers
     await seen(page.getByRole("heading", { name: "Hotovo", exact: true }), "done screen heading");
-    await seen(page.locator(".cvp-done__check"), "check in a solid circle");
-    await seen(page.locator(".cvp-done .v2-tally"), "tally dots");
-    await seen(page.getByText("Uložené do Pokroku.").first(), "saved line");
+    await seen(page.locator(".ap-done__disc"), "check in a solid circle");
+    expect((await page.locator(".ap-done").innerText()).includes("%") === false, "done screen shows a percentage");
     await seen(page.getByRole("link", { name: "Späť na cvičenia" }), "primary back to the exercises");
     await shot(page, "25a-cv-done", false);
     await page.getByRole("link", { name: "Pozrieť odpovede" }).click();
     await page.waitForURL((u) => u.pathname === "/app/progress", { timeout: 60_000 });
     await seen(page.getByRole("dialog"), "the record's sheet opened by ?open=");
-    await seen(page.locator(".v2-pg-sheet .v2-tally"), "dot tally under the date");
-    const sheetText = await page.locator(".v2-pg-sheet").first().innerText();
+    const sheetText = await page.getByRole("dialog").first().innerText();
     expect(sheetText.includes("„") && /Silná|Čiastočná|Potrebuje oporu|Iná odpoveď/.test(sheetText), "sheet rows show the chosen quote and a tier label");
     await shot(page, "25-cv-progress-row", false);
     assertClean(page, "progress after save");
@@ -429,31 +419,26 @@ let cvSeeded = true;
 
   await step("Pokrok history: a conversation row opens its answers", async () => {
     await go(page, "/app/progress");
-    if (!(await page.locator(".v2-pg-list--hist").count())) skip("no history yet");
-    const rows = page.locator(".v2-pg-list--hist button.v2-pg-row");
+    const rows = page.locator('main button.ap-row[aria-haspopup="dialog"]');
     if (!(await rows.count())) skip("no session in the history yet");
     await rows.first().click();
     await seen(page.getByRole("dialog"), "session sheet");
-    await seen(page.locator(".v2-pg-sheet").first(), "session details in the sheet");
-    if (!(await page.locator(".v2-pg-answers").count())) console.log("  (first history row is not a conversation: no answer list)");
-    else {
-      const t = await page.locator(".v2-pg-answers").first().innerText();
-      expect(/Silná|Čiastočná|Potrebuje oporu|Iná odpoveď/.test(t), "answer rows carry a tier label");
-    }
+    const t = await page.getByRole("dialog").first().innerText();
+    expect(/Silná|Čiastočná|Potrebuje oporu|Iná odpoveď/.test(t), "answer rows carry a tier label");
+    await seen(page.getByRole("button", { name: "Vymazať záznam" }), "delete row in the record");
     await shot(page, "26-progress-sheet", false);
     assertClean(page, "progress sheet");
   });
 
   await step("legacy player intro → strategy → play → quit", async () => {
-    if (!THERAPIST_ON) skip("B2C mode: no therapist plan, so no legacy exercise");
+    skip("B2C mode: no therapist plan, so no legacy exercise");
     await go(page, "/app/plan");
     const hrefs = await page.locator('a[href^="/app/exercise/"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href")))]);
-    if (!THERAPIST_ON) skip("B2C mode: no therapist plan, so no legacy exercise");
     if (!hrefs.length) skip("no plan items");
     let found = false;
     for (const href of hrefs) {
       await go(page, href);
-      if (await page.locator(".cvp").count()) continue; // a conversation item
+      if (await page.locator(".ap-ptop").count()) continue; // a conversation item
       found = true;
       break;
     }
@@ -533,7 +518,7 @@ let cvSeeded = true;
     if (!(await group.count())) skip("conversation rows are not seeded");
     await group.getByRole("link", { name: "Náhľad" }).first().click();
     await page.waitForURL((u) => u.pathname.startsWith("/therapist/preview/"), { timeout: 60_000 });
-    await seen(page.locator(".cvp"), "conversation player in preview");
+    await seen(page.locator(".ap-ptop"), "conversation player in preview");
     await seen(page.getByRole("button", { name: "Zavrieť náhľad" }), "preview close button");
     await shot(page, "44-preview", false);
     assertClean(page, "library + preview");

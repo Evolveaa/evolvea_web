@@ -23,7 +23,6 @@ export default function Error({
       title={t("state.error.title")}
       lead={t("state.error.body")}
       action={{ label: t("state.error.retry"), onClick: () => reset() }}
-      brandLabel={t("brandLabel")}
     />
   );
 }

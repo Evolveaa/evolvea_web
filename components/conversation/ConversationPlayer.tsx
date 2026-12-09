@@ -1,6 +1,6 @@
 "use client";
 
-import "@/styles/ds/screens/conversation-player.css";
+import "@/styles/ios.css";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -13,19 +13,9 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import {
-  Button,
-  ConfirmDialog,
-  Disclosure,
-  Group,
-  Note,
-  PlayerSkeleton,
-  Sheet,
-  TextArea,
-  isModalOpen,
-  useIsClient,
-} from "@/components/ds";
-import { Cover, V2Icon, V2Screen, areaClass } from "@/components/v2";
+import { isModalOpen, useIsClient } from "@/components/ds/useModal";
+import { ApAlert, ApSheet } from "@/components/ios/Overlays";
+import { Ic } from "@/components/ios/ui";
 import { completeConversationSessionAction } from "@/lib/conversation/actions";
 import {
   PREVIEW_SCOPE,
@@ -40,11 +30,11 @@ import type { ConversationExercise, Tier } from "@/lib/conversation/types";
 import { DoneScreen } from "./DoneScreen";
 import { PictureCarousel, PictureDescription, PictureViewer, QuestionPicture } from "./Pictures";
 import { PlayerTop } from "./PlayerTop";
-import { QuestionStep } from "./QuestionStep";
+import { QuestionStep, RecordingLine } from "./QuestionStep";
 import type { ReviewQuery } from "./review";
 import { haptic, keepAwake } from "@/lib/native/bridge";
 import { RichText } from "./RichText";
-import { pictureOfQuestion, prepareOf, quote, splitDialogue, splitPictureText, stimulusKey } from "./text";
+import { pictureOfQuestion, quote, splitDialogue, splitPictureText } from "./text";
 
 export interface ConversationPlayerProps {
   /** already localized (server-loaded in `contentLangFor(locale)`) */
@@ -59,8 +49,6 @@ export interface ConversationPlayerProps {
   closeHref: string;
   /** "Späť" in the "another exercise is in progress" dialog (default closeHref) */
   backHref?: string;
-  /** the child is linked to a therapist: offer the optional parent note on the wrap-up */
-  hasTherapist: boolean;
   /** `?restart=1`: discard the draft of this exercise and start over */
   restart?: boolean;
   /** review helpers (preview / development only, see review.ts) */
@@ -83,7 +71,7 @@ export default function ConversationPlayer(props: ConversationPlayerProps) {
   return <PlayerFor key={props.exercise.slug} {...props} />;
 }
 
-type Kind = "intro" | "stimulus" | "question" | "wrapup";
+type Kind = "story" | "question" | "wrapup";
 type SaveError = "unknown" | "invalid";
 
 function PlayerFor({
@@ -93,7 +81,6 @@ function PlayerFor({
   planItemId = null,
   closeHref,
   backHref,
-  hasTherapist,
   restart = false,
   review = null,
   reflectionHref = null,
@@ -101,6 +88,7 @@ function PlayerFor({
 }: ConversationPlayerProps) {
   const t = useTranslations("ev");
   const tp = useTranslations("evPlayer");
+  const ti = useTranslations("evV2.ios");
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
@@ -125,7 +113,8 @@ function PlayerFor({
   const total = qCount + 3;
   const step = Math.min(Math.max(session?.step ?? 0, 0), total - 1);
   const qIndex = step >= 2 && step < total - 1 ? step - 2 : -1;
-  const kind: Kind = step === 0 ? "intro" : step === 1 ? "stimulus" : qIndex >= 0 ? "question" : "wrapup";
+  /* steps 0 (intro) and 1 (stimulus) are ONE screen now; a draft saved on step 1 resumes on it */
+  const kind: Kind = step <= 1 ? "story" : qIndex >= 0 ? "question" : "wrapup";
   const question = qIndex >= 0 ? ex.questions[qIndex] : null;
   // one entry per question, whatever the stored draft holds (content may have changed since)
   const answers = useMemo(
@@ -140,15 +129,10 @@ function PlayerFor({
   // full-bleed picture viewer, opened from the stimulus carousel or the question strip
   const [viewer, setViewer] = useState({ open: false, index: 0 });
   const [picIndex, setPicIndex] = useState(0);
-  const [note, setNote] = useState("");
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<SaveError | null>(null);
   /** the conversation is saved: the done screen replaces the player (the answers, kept for its tally) */
   const [done, setDone] = useState<{ answers: (Tier | null)[]; at: number } | null>(null);
-
-  /** the question that explains the three marks: the first one shown in this session (a resumed draft included) */
-  const [legendAt, setLegendAt] = useState<number | null>(null);
-  if (kind === "question" && legendAt === null) setLegendAt(qIndex);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const liveRef = useRef<HTMLParagraphElement>(null);
@@ -258,13 +242,7 @@ function PlayerFor({
 
   /* ---------------------------------------------------------------- step names */
   const stepName =
-    kind === "intro"
-      ? t("player.intro")
-      : kind === "stimulus"
-        ? t(stimulusKey(ex))
-        : kind === "question"
-          ? t("player.questionOf", { n: qIndex + 1, total: qCount })
-          : t("player.wrapUp");
+    kind === "story" ? ex.title : kind === "question" ? t("player.questionOf", { n: qIndex + 1, total: qCount }) : ti("wrapTitle");
 
   /* ---------------------------------------------------------------- navigation */
   const goTo = (n: number) => {
@@ -300,7 +278,8 @@ function PlayerFor({
   };
 
   const goBack = () => {
-    if (step > 0) goTo(step - 1);
+    if (step > 2) goTo(step - 1);
+    else if (step === 2) goTo(0);
     else requestClose();
   };
 
@@ -339,7 +318,6 @@ function PlayerFor({
         activeMs: session.activeMs,
         answers,
         examples,
-        parentNote: hasTherapist && note.trim() ? note.trim() : undefined,
         planItemId,
       });
     } catch {
@@ -364,17 +342,15 @@ function PlayerFor({
   };
 
   const primary: { label: string; run: () => void; disabled?: boolean } =
-    kind === "intro"
-      ? { label: t("player.next"), run: () => goTo(1) }
-      : kind === "stimulus"
-        ? { label: t("player.toQuestions"), run: () => goTo(2) }
-        : kind === "question"
-          ? {
-              label: qIndex === qCount - 1 ? tp("finish") : tp("nextQuestion"),
-              run: () => goTo(step + 1),
-              disabled: tier == null, // before a tier is chosen the button is off
-            }
-          : { label: saveError ? tp("retry") : t("player.done"), run: () => void save() };
+    kind === "story"
+      ? { label: t("player.next"), run: () => goTo(2) }
+      : kind === "question"
+        ? {
+            label: qIndex === qCount - 1 ? t("player.toWrapUp") : tp("nextQuestion"),
+            run: () => goTo(step + 1),
+            disabled: tier == null, // before a tier is chosen the button is off
+          }
+        : { label: saveError ? tp("retry") : tp("finish"), run: () => void save() };
 
   /* ---------------------------------------------------------------- on every step change: top, focus, announce */
   const ready = hydrated && !!session && !conflict;
@@ -382,8 +358,7 @@ function PlayerFor({
   const onStepChange = useEffectEvent(() => {
     if (!ready) return;
     window.scrollTo({ top: 0, behavior: "instant" });
-    document.querySelector<HTMLElement>(".cvp-col")?.scrollTo({ top: 0, behavior: "instant" });
-    headingRef.current?.focus({ preventScroll: true });
+        headingRef.current?.focus({ preventScroll: true });
     if (firstStep.current) {
       firstStep.current = false;
       return;
@@ -412,17 +387,17 @@ function PlayerFor({
       e.preventDefault();
       requestClose();
     } else if (e.key === "ArrowLeft") {
-      if (el?.closest('.cvp-pics')) return;
+      if (el?.closest(".ap-pics")) return;
       e.preventDefault();
       goBack();
     } else if (
       kind === "question" &&
       /^[1-6]$/.test(e.key) &&
-      el?.closest(".cvp-ans") // WCAG 2.1.4: digits act only while focus is in the answers list
+      el?.closest(".ap-ans") // WCAG 2.1.4: digits act only while focus is in the answers list
     ) {
       e.preventDefault();
       const i = Number(e.key) - 1;
-      const rows = document.querySelectorAll<HTMLElement>(".cvp-ans__row");
+      const rows = document.querySelectorAll<HTMLElement>(".ap-answer");
       rows[i]?.click();
       // keyboard focus follows the tapped row, otherwise Enter would re-activate the stale one
       rows[i]?.focus({ preventScroll: true });
@@ -430,7 +405,7 @@ function PlayerFor({
       // Enter on a control activates that control; elsewhere it is the dock button
       // (an already-selected tier / example radio has nothing left to activate, so there
       // Enter moves on: "1/2/3, Enter" works without leaving the keyboard)
-      const onChecked = !!el?.closest('.cvp-ans__row[aria-checked="true"]');
+      const onChecked = !!el?.closest('.ap-answer[aria-checked="true"]');
       if (!onChecked && el && el !== document.body && el.closest('button, a, [role="radio"], summary')) return;
       e.preventDefault();
       primary.run();
@@ -448,63 +423,61 @@ function PlayerFor({
   const openViewer = useCallback((i: number) => setViewer({ open: true, index: i }), []);
   const onViewerIndex = (i: number) => {
     setViewer((v) => ({ ...v, index: i }));
-    if (kind === "stimulus") setPicIndex(i); // the carousel follows the viewer
+    if (kind === "story") setPicIndex(i); // the carousel follows the viewer
   };
   // the picture the question talks about ("na druhom obrázku" → 2), never just the last one swiped
   const qPicture = question && pictures.length > 1 ? pictureOfQuestion(question.text, pictures.length) : 0;
-  /** "Zobraziť príbeh" / "Zobraziť zadanie" during the questions of story and parent exercises (no picture pane there) */
-  const reference =
-    kind === "question" && ex.stimulusKind !== "pictures" ? (
-      <Button
-        variant="secondary"
-        size="compact"
-        icon={ex.stimulusKind === "read" ? "book-open" : "info"}
-        className="cvp-q__refbtn"
-        onClick={() => setStoryOpen(true)}
-        aria-haspopup="dialog"
-      >
-        {t(ex.stimulusKind === "read" ? "player.showStory" : "player.showInstructions")}
-      </Button>
-    ) : undefined;
+  const hasPictures = ex.stimulusKind === "pictures" && pictures.length > 0;
 
-  /* ---------------------------------------------------------------- intro (also the backdrop of the conflict dialog) */
-  const prep = prepareOf(ex.materials);
-  const prepare = prep ? ("text" in prep ? prep.text : t("player.prepare", { materials: prep.materials })) : null;
-  const intro = (withRef: boolean) => (
-    <>
-      {mode === "preview" && (
-        <Note icon="eye" className="cvp-notice">
-          {tp("preview.note")}
-        </Note>
-      )}
-      {lang && (
-        <Note icon="globe" className="cvp-notice">
-          {tp("contentLangNote")}
-        </Note>
-      )}
-      <h1 ref={withRef ? headingRef : undefined} tabIndex={-1} className="cvp-heading">
-        <span className="v2-d-m cvp-title" lang={lang}>
+  /* ---------------------------------------------------------------- the story screen: setup + stimulus in one */
+  const story = (withRef: boolean) => {
+    const at = hasPictures ? Math.min(picIndex, pictures.length - 1) : 0;
+    return (
+      <>
+        {mode === "preview" && <p className="ap-note">{tp("preview.note")}</p>}
+        {lang && <p className="ap-note">{tp("contentLangNote")}</p>}
+        <h1 ref={withRef ? headingRef : undefined} tabIndex={-1} className="ap-title1" lang={lang} style={{ outline: "none" }}>
           {ex.title}
-        </span>
-      </h1>
-      {prepare && (
-        <Note className="cvp-prepare">
-          <RichText text={prepare} labels lang={lang} />
-        </Note>
-      )}
-      <p className="cvp-eyebrow">
-        <V2Icon name="speaker" size="xs" />
-        {t("player.sayToChild")}
-      </p>
-      <RichText text={ex.setup} className="v2-read cvp-read" lang={lang} />
-    </>
-  );
-
-  /* Trust rule §0.5: the child sees only the exercise's own picture. The intro and the reading steps have no
-     picture pane (no area art, no cover); the only static art is the wrap-up sphere. */
+        </h1>
+        <section className={`ap-say ap-say--small`} style={{ marginTop: 18 }} aria-label={ti("sayFirst")}>
+          <p className="ap-say__k">
+            <Ic.quote size={14} />
+            {ti("sayFirst")}
+          </p>
+          <RichText text={ex.setup} className="ap-say__t" lang={lang} />
+        </section>
+        {hasPictures ? (
+          <>
+            <p className="ap-read-k">{ti("showToChild")}</p>
+            <PictureCarousel pictures={pictures} index={at} onIndex={setPicIndex} onOpen={openViewer} lang={lang} />
+            <PictureDescription text={picText.panels[at] ?? picText.panels[0] ?? ""} general={picText.general} lang={lang} />
+          </>
+        ) : ex.stimulusKind === "parent" ? (
+          <>
+            <p className="ap-read-k">{t("player.forParent")}</p>
+            <RichText text={ex.stimulus} labels className="ap-read ap-read--parent" lang={lang} />
+          </>
+        ) : (
+          <>
+            <p className="ap-read-k">
+              <Ic.speaker size={14} />
+              {t("player.readAloud")}
+            </p>
+            <RichText text={splitDialogue(ex.stimulus)} className="ap-read" lang={lang} />
+          </>
+        )}
+      </>
+    );
+  };
 
   /* ---------------------------------------------------------------- not ready yet (SSR, hydration, draft init) */
-  if (!hydrated || (!session && !conflict)) return <PlayerSkeleton />;
+  if (!hydrated || (!session && !conflict)) {
+    return (
+      <div className="ap ap-skeleton" aria-busy="true">
+        <i />
+      </div>
+    );
+  }
 
   const closeLabel = mode === "preview" ? tp("preview.close") : t("player.close");
 
@@ -512,46 +485,31 @@ function PlayerFor({
   if (conflict) {
     const startHere = () => actions.start(ex.slug, qCount);
     return (
-      <V2Screen className="cvp-screen">
-        <div className={`cvp cvp--intro cvp--conflict cvp--solo ${areaClass(ex.area)}`}>
-          {/* the exercise the parent asked for, inert behind the question */}
-          <div className="cvp-backdrop" inert aria-hidden="true">
-            <PlayerTop
-              title={ex.title}
-              area={ex.area}
-              stepName={t("player.intro")}
-              questions={qCount}
-              position={0}
-              onClose={() => {}}
-              closeLabel={closeLabel}
-            />
-            <div className="cvp-stage">
-              <main className="cvp-col">
-                <div className="cvp-step">{intro(false)}</div>
-              </main>
-            </div>
-          </div>
-          <ConfirmDialog
-            open
-            title={
-              <span ref={conflictTitleRef} tabIndex={-1} className="cvp-dialog-title">
-                {t("player.other.title")}
-              </span>
-            }
-            body={
-              titles?.[conflict.slug]
-                ? t("player.other.body", { title: titles[conflict.slug], next: ex.title })
-                : tp("otherBody", { next: ex.title })
-            }
-            primary="confirm"
-            confirmLabel={t("player.other.keep")}
-            cancelLabel={t("common.back")}
-            onConfirm={() => leave(`/app/play/${conflict.slug}`)}
-            onCancel={() => leave(backHref ?? closeHref)}
-            extra={{ label: t("player.other.discard"), onClick: startHere }}
-          />
+      <div className="ap ap-plain">
+        <div className="ap-page" style={{ paddingTop: "calc(var(--safe-top) + 24px)" }}>
+          <h1 className="ap-title1" lang={lang}>
+            {ex.title}
+          </h1>
         </div>
-      </V2Screen>
+        <ApAlert
+          open
+          title={
+            <span ref={conflictTitleRef} tabIndex={-1} style={{ outline: "none" }}>
+              {t("player.other.title")}
+            </span>
+          }
+          body={
+            titles?.[conflict.slug]
+              ? t("player.other.body", { title: titles[conflict.slug], next: ex.title })
+              : tp("otherBody", { next: ex.title })
+          }
+          confirmLabel={t("player.other.keep")}
+          cancelLabel={t("common.back")}
+          onConfirm={() => leave(`/app/play/${conflict.slug}`)}
+          onCancel={() => leave(backHref ?? closeHref)}
+          extra={{ label: t("player.other.discard"), onClick: startHere }}
+        />
+      </div>
     );
   }
 
@@ -561,9 +519,6 @@ function PlayerFor({
       <DoneScreen
         title={ex.title}
         lang={lang}
-        area={ex.area}
-        answers={done.answers}
-        at={done.at}
         closeHref={closeHref}
         answersHref={`/app/progress?open=${ex.slug}`}
         reflectionHref={reflectionHref}
@@ -572,67 +527,18 @@ function PlayerFor({
   }
 
   /* ---------------------------------------------------------------- render */
-  // the wrap-up names what was talked through, never how it went (no tallies, minutes or skips: trust rules)
-  const answered = answers.filter((a) => a != null).length;
-  const position = kind === "question" ? qIndex + 1 : kind === "wrapup" ? qCount + 1 : 0;
+  const position = kind === "question" ? qIndex + 1 : kind === "wrapup" ? qCount : 0;
+  const plain = kind === "story";
 
-  let pane: ReactNode = null;
   let body: ReactNode;
-  if (kind === "intro") {
-    body = intro(true);
-  } else if (kind === "stimulus" && ex.stimulusKind === "pictures" && pictures.length > 0) {
-    const at = Math.min(picIndex, pictures.length - 1);
-    pane = (
-      <PictureCarousel pictures={pictures} index={at} onIndex={setPicIndex} onOpen={openViewer} lang={lang} />
-    );
-    // no "Ukážte dieťaťu obrázok" eyebrow: the picture's own caption already says "· ukážte dieťaťu"
-    body = (
-      <>
-        <h1 ref={headingRef} tabIndex={-1} className="cvp-heading">
-          <span className="v2-d-m cvp-title" lang={lang}>
-            {ex.title}
-          </span>
-        </h1>
-        <PictureDescription text={picText.panels[at] ?? picText.panels[0] ?? ""} general={picText.general} lang={lang} />
-      </>
-    );
-  } else if (kind === "stimulus" && ex.stimulusKind === "parent") {
-    body = (
-      <>
-        <h1 ref={headingRef} tabIndex={-1} className="cvp-heading">
-          <span className="cvp-eyebrow">{t("player.forParent")}</span>
-          <span className="v2-d-m cvp-title" lang={lang}>
-            {ex.title}
-          </span>
-        </h1>
-        <Note>
-          <RichText text={ex.stimulus} labels className="cvp-parent" lang={lang} />
-        </Note>
-      </>
-    );
-  } else if (kind === "stimulus") {
-    body = (
-      <>
-        <h1 ref={headingRef} tabIndex={-1} className="cvp-heading">
-          <span className="cvp-eyebrow">
-            <V2Icon name="speaker" size="xs" />
-            {t("player.readAloud")}
-          </span>
-          <span className="v2-d-m cvp-title" lang={lang}>
-            {ex.title}
-          </span>
-        </h1>
-        <RichText text={splitDialogue(ex.stimulus)} className="v2-read cvp-read cvp-story-text" lang={lang} />
-      </>
-    );
+  if (kind === "story") {
+    body = story(true);
   } else if (kind === "question" && question) {
-    if (ex.stimulusKind === "pictures" && pictures.length > 0) {
-      pane = <QuestionPicture key={qIndex} pictures={pictures} current={qPicture} onOpen={openViewer} lang={lang} />;
-    }
     body = (
       <QuestionStep
         key={qIndex}
         question={question}
+        position={stepName}
         contentLang={ex.lang}
         lang={lang}
         tier={tier}
@@ -640,172 +546,139 @@ function PlayerFor({
         onPick={pick}
         onSkip={skip}
         headingRef={headingRef}
-        reference={reference}
-        first={qIndex === (legendAt ?? qIndex)}
+        picture={hasPictures ? <QuestionPicture key={qIndex} pictures={pictures} current={qPicture} onOpen={openViewer} lang={lang} /> : undefined}
       />
     );
   } else {
-    // wrap-up: the conversation's own cover (the same plain area tile as on its card), never during questions
-    pane = (
-      <div className="cvp-pics cvp-pics--art">
-        <div className="cvp-frame">
-          <div className="cvp-art cvp-art--cover">
-            <Cover n={ex.n} area={ex.area} />
-          </div>
-        </div>
-      </div>
-    );
+    // wrap-up: the line to say at the end, never how it went (no tallies, minutes or skips: trust rules)
     body = (
       <>
-        <h1 ref={headingRef} tabIndex={-1} className="cvp-heading">
-          <span className="v2-d-m cvp-title">
-            {answered > 0 ? tp("wrapTitle", { n: answered }) : tp("wrapTitleNone")}
-          </span>
+        <h1 ref={headingRef} tabIndex={-1} className="ap-q" style={{ outline: "none" }}>
+          {ti("wrapTitle")}
         </h1>
-        <section className="cvp-say cvp-say--wrap" aria-label={t("player.sayToChild")}>
-          <div className="cvp-say__head">
-            <p className="cvp-say__kicker">
-              <V2Icon name="qbubble" size="xs" />
-              {t("player.sayToChild")}
-            </p>
-          </div>
-          <p className="v2-read v2-read--lg cvp-say__text" lang={lang}>
+        <section className="ap-say" style={{ marginTop: 18 }} aria-label={t("player.sayToChild")}>
+          <p className="ap-say__k">
+            <Ic.quote size={14} />
+            {t("player.sayNext")}
+          </p>
+          <p className="ap-say__t ap-say__t--m" lang={lang}>
             {quote(ex.lang, ex.wrapup)}
           </p>
         </section>
-        {mode === "preview" && <p className="v2-cap cvp-wrap__note">{tp("preview.summaryNote")}</p>}
-        {live && hasTherapist && (
-          <Group className="cvp-note">
-            <Disclosure title={tp("note.title")} level={2} body="plain">
-              <TextArea
-                label={tp("note.label")}
-                hideLabel
-                hint={tp("note.hint")}
-                value={note}
-                maxLength={2000}
-                onChange={(e) => setNote(e.target.value)}
-                fieldClassName="cvp-note__field"
-              />
-            </Disclosure>
-          </Group>
-        )}
+        {mode === "preview" && <p className="ap-gf">{tp("preview.summaryNote")}</p>}
       </>
     );
   }
 
+  /* the story / the pictures again, from the top bar of a question */
+  const aside =
+    kind === "question" ? (
+      hasPictures ? (
+        <button type="button" className="ap-circle ap-circle--acc" aria-label={t("player.showPictures")} onClick={() => openViewer(qPicture)} aria-haspopup="dialog">
+          <Ic.photo size={17} />
+        </button>
+      ) : (
+        <button
+          type="button"
+          className="ap-circle ap-circle--acc"
+          aria-label={t(ex.stimulusKind === "read" ? "player.showStory" : "player.showInstructions")}
+          onClick={() => setStoryOpen(true)}
+          aria-haspopup="dialog"
+        >
+          <Ic.book size={17} />
+        </button>
+      )
+    ) : undefined;
+
   return (
-    <V2Screen className="cvp-screen">
-      <div
-        className={["cvp", `cvp--${kind}`, pane ? "cvp--pane" : "cvp--solo", areaClass(ex.area)].join(" ")}
-      >
-        <PlayerTop
-          title={ex.title}
-          area={ex.area}
-          stepName={stepName}
-          questions={qCount}
-          position={position}
-          onClose={requestClose}
-          closeLabel={closeLabel}
-        />
-        <div className="cvp-stage">
-          {pane && (
-            <aside className="cvp-pane" aria-label={t("player.pictures")}>
-              {pane}
-            </aside>
-          )}
-          <main id="main" className="cvp-col">
-            <div key={step} className="cvp-step">
-              {body}
-            </div>
-
-            <div className="cvp-dockwrap">
-              {kind === "wrapup" && saveError && (
-                <p className="v2-cap cvp-save-error" role="alert">
-                  <V2Icon name="info" size="s" />
-                  <span>{tp(saveError === "invalid" ? "saveError.invalid" : "saveError.unknown")}</span>
-                </p>
-              )}
-              <div className={step > 0 ? "cvp-dock" : "cvp-dock cvp-dock--single"}>
-                {step > 0 && (
-                  <Button
-                    variant="secondary"
-                    icon="chevron-left"
-                    className="cvp-dock__back"
-                    onClick={goBack}
-                    disabled={saving}
-                    aria-keyshortcuts="ArrowLeft"
-                  >
-                    {t("player.back")}
-                  </Button>
-                )}
-                <Button
-                  onClick={primary.run}
-                  disabled={primary.disabled}
-                  aria-keyshortcuts={primary.disabled ? undefined : "Enter"}
-                  busy={saving}
-                >
-                  {saving ? tp("saving") : primary.label}
-                  {!saving && kind !== "wrapup" && <V2Icon name="arrowR" size="s" />}
-                </Button>
-              </div>
-            </div>
-          </main>
+    <div className={plain ? "ap ap-plain" : "ap"}>
+      <PlayerTop onClose={requestClose} closeLabel={closeLabel} questions={kind === "story" ? 0 : qCount} position={position} aside={aside} plain={plain} />
+      <main id="main" className="ap-page ap-page--bar" style={{ paddingTop: 10 }}>
+        <div key={step <= 1 ? 0 : step} className="ap-fade">
+          {body}
         </div>
+      </main>
 
-        <p ref={liveRef} className="visually-hidden" role="status" aria-live="polite" aria-atomic="true" />
-
-        {(ex.stimulusKind === "read" || ex.stimulusKind === "parent") && kind === "question" && (
-          <Sheet open={storyOpen} onClose={() => setStoryOpen(false)} title={ex.title} size="full">
-            {ex.stimulusKind === "read" ? (
-              <RichText text={splitDialogue(ex.stimulus)} className="v2-read cvp-read cvp-story cvp-story-text" lang={lang} />
-            ) : (
-              <>
-                <p className="cvp-eyebrow cvp-story__over">{t("player.forParent")}</p>
-                <Note>
-                  <RichText text={ex.stimulus} labels className="cvp-parent" lang={lang} />
-                </Note>
-              </>
+      <div className={`ap-toolbar${plain ? " ap-toolbar--clear ap-toolbar--plain" : ""}`}>
+        <div className="ap-toolbar__in">
+          {kind === "wrapup" && saveError && (
+            <p className="ap-err" role="alert">
+              {tp(saveError === "invalid" ? "saveError.invalid" : "saveError.unknown")}
+            </p>
+          )}
+          {kind === "question" && <RecordingLine />}
+          <div className="ap-btns">
+            {step > 0 && (
+              <button type="button" className="ap-btn ap-btn--grey" onClick={goBack} disabled={saving} aria-keyshortcuts="ArrowLeft">
+                {t("player.back")}
+              </button>
             )}
-          </Sheet>
-        )}
-
-        {pictures.length > 0 && (kind === "question" || kind === "stimulus") && (
-          <PictureViewer
-            open={viewer.open}
-            pictures={pictures}
-            index={Math.min(viewer.index, pictures.length - 1)}
-            onIndex={onViewerIndex}
-            onClose={() => setViewer((v) => ({ ...v, open: false }))}
-            lang={lang}
-          />
-        )}
-
-        <ConfirmDialog
-          open={exitOpen}
-          title={wrapDone ? t("player.exit.doneTitle") : t("player.exit.title")}
-          body={wrapDone ? t("player.exit.doneBody") : live ? t("player.exit.body") : tp("preview.exitBody")}
-          primary={wrapDone ? "confirm" : "cancel"}
-          cancelLabel={t("player.exit.cancel")}
-          confirmLabel={wrapDone ? t("player.exit.saveDone") : t("player.exit.confirm")}
-          onCancel={() => setExitOpen(false)}
-          onConfirm={() => {
-            setExitOpen(false);
-            if (wrapDone) void save();
-            else leave(closeHref, !live);
-          }}
-          extra={
-            live
-              ? {
-                  label: t("player.exit.discard"),
-                  onClick: () => {
-                    setExitOpen(false);
-                    leave(closeHref, true);
-                  },
-                }
-              : undefined
-          }
-        />
+            <button
+              type="button"
+              className="ap-btn ap-btn--grow"
+              onClick={primary.run}
+              disabled={primary.disabled || saving}
+              aria-keyshortcuts={primary.disabled ? undefined : "Enter"}
+              aria-busy={saving || undefined}
+            >
+              {saving ? tp("saving") : primary.label}
+            </button>
+          </div>
+        </div>
       </div>
-    </V2Screen>
+
+      <p ref={liveRef} className="ap-vh" role="status" aria-live="polite" aria-atomic="true" />
+
+      {(ex.stimulusKind === "read" || ex.stimulusKind === "parent") && kind === "question" && (
+        <ApSheet open={storyOpen} onClose={() => setStoryOpen(false)} title={<span lang={lang}>{ex.title}</span>}>
+          {ex.stimulusKind === "read" ? (
+            <RichText text={splitDialogue(ex.stimulus)} className="ap-read" lang={lang} />
+          ) : (
+            <>
+              <p className="ap-read-k" style={{ marginTop: 0 }}>
+                {t("player.forParent")}
+              </p>
+              <RichText text={ex.stimulus} labels className="ap-read ap-read--parent" lang={lang} />
+            </>
+          )}
+        </ApSheet>
+      )}
+
+      {pictures.length > 0 && (kind === "question" || kind === "story") && (
+        <PictureViewer
+          open={viewer.open}
+          pictures={pictures}
+          index={Math.min(viewer.index, pictures.length - 1)}
+          onIndex={onViewerIndex}
+          onClose={() => setViewer((v) => ({ ...v, open: false }))}
+          lang={lang}
+        />
+      )}
+
+      <ApAlert
+        open={exitOpen}
+        title={wrapDone ? t("player.exit.doneTitle") : t("player.exit.title")}
+        body={wrapDone ? t("player.exit.doneBody") : live ? ti("exitMessage") : tp("preview.exitBody")}
+        cancelLabel={t("player.exit.cancel")}
+        confirmLabel={wrapDone ? t("player.exit.saveDone") : t("player.exit.confirm")}
+        onCancel={() => setExitOpen(false)}
+        onConfirm={() => {
+          setExitOpen(false);
+          if (wrapDone) void save();
+          else leave(closeHref, !live);
+        }}
+        extra={
+          live
+            ? {
+                label: t("player.exit.discard"),
+                onClick: () => {
+                  setExitOpen(false);
+                  leave(closeHref, true);
+                },
+              }
+            : undefined
+        }
+      />
+    </div>
   );
 }

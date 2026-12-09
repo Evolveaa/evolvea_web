@@ -1,4 +1,3 @@
-import "@/styles/ds/screens/conversation-player.css";
 import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/ds";
 
@@ -11,7 +10,7 @@ export default async function PlayerUnavailable({ preview = false, href }: { pre
   const t = await getTranslations("evPlayer");
   return (
     <div className="l-screen">
-      <main id="main" className="l-column cvp-unavailable">
+      <main id="main" className="l-column" style={{ flex: "1 0 auto", display: "grid", placeItems: "center", padding: "calc(var(--safe-top) + 48px) 0 calc(var(--safe-bottom) + 48px)" }}>
         <EmptyState
           icon="info"
           level={1}

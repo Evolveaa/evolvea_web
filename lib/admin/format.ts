@@ -24,6 +24,26 @@ export function formatDateTime(value: string | null | undefined): string {
   return `${p("day")}. ${p("month")}. ${p("year")} ${p("hour")}:${p("minute")}`;
 }
 
+/** Day key (yyyy-mm-dd) of an instant in Bratislava time. */
+function dayKey(d: Date): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: ADMIN_TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+}
+
+/** "Dnes 18:42", "Včera 21:13", "7. 12. 20:37" (with the year when it is not this year); "—" for a missing value. */
+export function formatDateRel(value: string | null | undefined, now: Date = new Date()): string {
+  const full = formatDateTime(value);
+  if (full === "—") return full;
+  const d = new Date(value as string);
+  const time = full.split(" ").pop() as string;
+  const key = dayKey(d);
+  if (key === dayKey(now)) return `Dnes ${time}`;
+  if (key === dayKey(new Date(now.getTime() - 24 * 3600 * 1000))) return `Včera ${time}`;
+  const [day, month, year] = full.split(" ");
+  void year;
+  const sameYear = key.slice(0, 4) === dayKey(now).slice(0, 4);
+  return sameYear ? `${day} ${month} ${time}` : full;
+}
+
 /** "7. 12. 2026" in Bratislava time. */
 export function formatDate(value: string | null | undefined): string {
   const s = formatDateTime(value);

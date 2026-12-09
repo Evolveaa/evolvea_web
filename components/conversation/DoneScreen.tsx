@@ -1,86 +1,70 @@
 "use client";
 
+import "@/styles/ios.css";
 import Link from "next/link";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
-import { Button } from "@/components/ds";
-import { TierTally, V2Icon, V2Screen, areaClass, type AreaKey } from "@/components/v2";
-import type { Tier } from "@/lib/conversation/types";
+import { Ic } from "@/components/ios/ui";
+import { haptic } from "@/lib/native/bridge";
 
 /**
- * The screen after "Hotovo" has saved the conversation: a large check in a solid circle, "Hotovo", the conversation's
- * title and day, a quiet tally of the answers (one dot per question, no numbers), ONE primary "Späť na cvičenia" and
- * the text link "Pozrieť odpovede" (opens the record in Pokrok). The optional five-minute reflection is offered here,
- * afterwards, as a quiet secondary card; never on the wrap-up itself.
+ * The screen after the conversation was saved: a 96 pt green disc with a check, "Hotovo" as a large title, the
+ * conversation's title, ONE primary "Späť na cvičenia" and the plain link "Pozrieť odpovede" (the record in Pokrok).
+ * No counts, no score, no streak. The optional five-minute reflection is a quiet link, offered only here.
  */
 export function DoneScreen({
   title,
   lang,
-  area,
-  answers,
-  at,
   closeHref,
   answersHref,
   reflectionHref,
 }: {
   title: string;
   lang?: string;
-  area: AreaKey;
-  answers: readonly (Tier | null)[];
-  at: number;
   closeHref: string;
   answersHref: string;
   reflectionHref?: string | null;
 }) {
   const t = useTranslations("evPlayer.done");
   const te = useTranslations("ev");
-  const format = useFormatter();
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
     heading.current?.focus({ preventScroll: true });
+    haptic();
   }, []);
-  const date = format.dateTime(new Date(at), { day: "numeric", month: "long", timeZone: "Europe/Bratislava" });
-  const count = (tier: Tier) => answers.filter((a) => a === tier).length;
-  const label = te("summary.tiers", { strong: count("strong"), partial: count("partial"), needs: count("needs") });
 
   return (
-    <V2Screen className="cvp-screen">
-      <div className={`cvp cvp--done ${areaClass(area)}`}>
-        <main id="main" className="cvp-done" tabIndex={-1}>
-          <span className="cvp-done__check" aria-hidden="true">
-            <V2Icon name="check" size="xl" />
-          </span>
-          <h1 ref={heading} tabIndex={-1} className="v2-d-l cvp-done__title">
-            {t("title")}
-          </h1>
-          <p className="cvp-done__what">
-            <span lang={lang}>{title}</span>
-            <span aria-hidden="true"> · </span>
-            <span className="visually-hidden">, </span>
-            {date}
-          </p>
-          <TierTally answers={answers} label={label} />
-          <p className="v2-cap" role="status">
-            {te("summary.saved")}
-          </p>
-          <div className="cvp-done__actions">
-            <Button href={closeHref}>{t("back")}</Button>
-            <Link href={answersHref} className="v2-link">
-              {t("answers")}
-            </Link>
-          </div>
-          {reflectionHref && (
-            <Link href={reflectionHref} className="cvp-done__reflect">
-              <span>
-                <b>{t("reflectTitle")}</b>
-                <span className="v2-cap">{t("reflectBody")}</span>
-              </span>
-              <V2Icon name="chevR" size="s" />
-            </Link>
-          )}
-        </main>
+    <div className="ap ap-plain">
+      <main id="main" className="ap-done" tabIndex={-1} style={{ outline: "none" }}>
+        <span className="ap-done__disc" aria-hidden="true">
+          <Ic.check size={50} strokeWidth={2.6} />
+        </span>
+        <h1 ref={heading} tabIndex={-1} className="ap-large" style={{ outline: "none" }}>
+          {t("title")}
+        </h1>
+        <p className="ap-body ap-sec" style={{ marginTop: 4 }} lang={lang}>
+          {title}
+        </p>
+        <p className="ap-vh" role="status">
+          {te("summary.saved")}
+        </p>
+        {reflectionHref && (
+          <Link href={reflectionHref} className="ap-link" style={{ marginTop: 18 }}>
+            {t("reflectTitle")} {t("reflectBody")}
+          </Link>
+        )}
+      </main>
+      <div className="ap-toolbar ap-toolbar--clear ap-toolbar--plain">
+        <div className="ap-toolbar__in">
+          <Link href={closeHref} className="ap-btn ap-btn--wide">
+            {t("back")}
+          </Link>
+          <Link href={answersHref} className="ap-btn ap-btn--plain ap-btn--wide" style={{ marginTop: 4 }}>
+            {t("answers")}
+          </Link>
+        </div>
       </div>
-    </V2Screen>
+    </div>
   );
 }

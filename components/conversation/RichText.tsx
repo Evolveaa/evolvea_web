@@ -8,7 +8,7 @@ function withLabel(line: string, labels: boolean): ReactNode {
   if (!parts) return line;
   return (
     <>
-      <b className="cvp-rich__label">{parts[0]}:</b> {parts[1]}
+      <b className="ap-rich__label">{parts[0]}:</b> {parts[1]}
     </>
   );
 }
@@ -34,12 +34,12 @@ export function RichText({
 }) {
   const blocks = parseRich(text);
   return (
-    <div className={["cvp-rich", className].filter(Boolean).join(" ")} lang={lang}>
+    <div className={["ap-rich", className].filter(Boolean).join(" ")} lang={lang}>
       {blocks.map((b, i) => {
         switch (b.kind) {
           case "h":
             return (
-              <p key={i} className="cvp-rich__h">
+              <p key={i} className="ap-rich__h">
                 {b.text}
               </p>
             );
@@ -47,7 +47,7 @@ export function RichText({
           case "ol": {
             const L = b.kind;
             return (
-              <L key={i} className={`cvp-rich__list cvp-rich__list--${b.kind}`}>
+              <L key={i} className={`ap-rich__list ap-rich__list--${b.kind}`}>
                 {b.items.map((it, j) => (
                   <li key={j}>{withLabel(it, labels)}</li>
                 ))}
@@ -58,7 +58,7 @@ export function RichText({
             return (
               <p key={i}>
                 {b.lines.map((l, j) => (
-                  <span key={j} className="cvp-rich__line">
+                  <span key={j} className="ap-rich__line">
                     {withLabel(l, labels)}
                   </span>
                 ))}

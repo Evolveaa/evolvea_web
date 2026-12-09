@@ -1,41 +1,44 @@
 "use client";
 
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState, useTransition, type ReactNode } from "react";
-import { ConfirmDialog, Sheet, showToast } from "@/components/ds";
-import { AreaMark, V2Icon, type AreaOrDomain } from "@/components/v2";
+import { showToast } from "@/components/ds/Toasts";
+import { ApAlert, ApSheet } from "@/components/ios/Overlays";
+import { AreaSquare, Chevron, Mark, type AreaKind } from "@/components/ios/ui";
 import { deleteSessionAction } from "@/lib/parent/session-actions";
 
 /**
- * A Pokrok history record (design v2): area tile, title, "day · minutes", chevron. Opens a sheet whose body is
- * rendered by the server and passed in as `children`; a record also offers "Vymazať záznam", a small muted text link at
- * the very bottom (confirm dialog, then the server action). `preview` (non-production preview switch only) closes without calling the action.
+ * A Pokrok record row: the area square, the title, the time (today, yesterday) or the day (older), a chevron. It opens
+ * the record as a sheet whose body is rendered by the server and passed in as `children`: header, legend, the answers,
+ * "Zopakovať rozhovor" and, in its own group, the red "Vymazať záznam" (an alert asks first, then the server action).
+ * `preview` (non-production preview switch only) closes without calling the action.
  */
 export function ProgressSheetRow({
   area,
   title,
-  meta,
-  sheetTitle,
+  when,
   label,
   sessionId,
-  therapist,
-  preview,
+  repeatHref,
+  header,
   lang,
+  preview,
   defaultOpen = false,
   children,
 }: {
-  area: AreaOrDomain;
+  area: AreaKind;
   title: string;
-  meta: string;
-  sheetTitle: string;
+  /** trailing text of the row: "19:42", "Št", "28. 11." */
+  when: string;
   /** accessible name of the row button */
   label: string;
-  /** the session to delete; omitted for rows that cannot be deleted */
-  sessionId?: string;
-  /** a therapist is connected: the confirm text says it disappears for them too */
-  therapist?: boolean;
-  preview?: boolean;
+  sessionId: string;
+  repeatHref: string | null;
+  /** "Dnes 19:42 · 12 min" */
+  header: string;
   lang?: string;
+  preview?: boolean;
   /** `?open=<slug>`: the sheet is open on arrival */
   defaultOpen?: boolean;
   children: ReactNode;
@@ -47,7 +50,6 @@ export function ProgressSheetRow({
   const [pending, start] = useTransition();
 
   const remove = () => {
-    if (!sessionId) return;
     start(async () => {
       if (preview) {
         setConfirm(false);
@@ -59,40 +61,58 @@ export function ProgressSheetRow({
       if (res.ok) {
         setOpen(false);
         showToast(tv("deleted"));
-      } else {
-        showToast(tv("deleteError"), { error: true });
-      }
+      } else showToast(tv("deleteError"), { error: true });
     });
   };
 
   return (
     <>
-      <button type="button" className={`v2-pg-row a-${area}`} onClick={() => setOpen(true)} aria-label={label} aria-haspopup="dialog">
-        <AreaMark area={area} size="s" />
-        <span className="v2-pg-row__txt">
-          <b lang={lang}>{title}</b>
-          <span>{meta}</span>
+      <button type="button" className="ap-row" style={{ ["--inset" as string]: "58px" }} onClick={() => setOpen(true)} aria-label={label} aria-haspopup="dialog">
+        <AreaSquare area={area} size={30} />
+        <span className="ap-grow" lang={lang}>
+          {title}
         </span>
-        <V2Icon name="chevR" size="s" />
+        <span className="ap-val ap-sub">{when}</span>
+        <Chevron />
       </button>
-      <Sheet open={open} onClose={() => setOpen(false)} title={<span lang={lang}>{sheetTitle}</span>}>
-        <div className="v2-pg-sheet">
-          {children}
-          {sessionId && (
-            <div className="v2-pg-sheet__foot">
-              <button type="button" className="v2-pg-delete" onClick={() => setConfirm(true)}>
-                {tv("delete")}
-              </button>
-            </div>
-          )}
+      <ApSheet open={open} onClose={() => setOpen(false)} title={<span className="ap-vh">{title}</span>}>
+        <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
+          <AreaSquare area={area} size={44} />
+          <div style={{ minWidth: 0 }}>
+            <h3 className="ap-title2" lang={lang}>
+              {title}
+            </h3>
+            <p className="ap-sub ap-sec">{header}</p>
+          </div>
         </div>
-      </Sheet>
-      <ConfirmDialog
+        <div className="ap-legend" style={{ padding: "18px 4px 8px" }} aria-hidden="true">
+          {(["strong", "partial", "needs"] as const).map((x) => (
+            <span key={x}>
+              <Mark tier={x} small />
+              {t(`tier.${x}.short`)}
+            </span>
+          ))}
+        </div>
+        {children}
+        {repeatHref && (
+          <Link href={repeatHref} className="ap-btn ap-btn--wide" style={{ marginTop: 20 }}>
+            {tv("repeat")}
+          </Link>
+        )}
+        <div className="ap-group" style={{ marginTop: 20 }}>
+          <button type="button" className="ap-row ap-red" style={{ justifyContent: "center" }} onClick={() => setConfirm(true)}>
+            {tv("delete")}
+          </button>
+        </div>
+      </ApSheet>
+      <ApAlert
+        variant="alert"
         open={confirm}
         title={tv("deleteTitle")}
-        body={therapist ? tv("deleteBodyTherapist") : tv("deleteBody")}
+        body={tv("deleteBody")}
         confirmLabel={tv("deleteConfirm")}
         cancelLabel={t("common.cancel")}
+        destructive
         onCancel={() => setConfirm(false)}
         onConfirm={remove}
         busy={pending}

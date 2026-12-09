@@ -1,5 +1,5 @@
 import { requireAdmin, loadWaitlist } from "@/lib/admin/data";
-import { formatDateTime, formatSource, isTestEmail, parsePage, parseQuery, pageCount } from "@/lib/admin/format";
+import { formatDateRel, formatSource, isTestEmail, parsePage, parseQuery, pageCount } from "@/lib/admin/format";
 import { CopyEmails } from "@/components/admin/CopyEmails";
 import { Pager } from "@/components/admin/Pager";
 import { SearchForm } from "@/components/admin/SearchForm";
@@ -21,31 +21,31 @@ export default async function WaitlistPage({ searchParams }: { searchParams: Pro
 
   return (
     <>
-      <div className="adm-head">
+      <div className="ap-adm-head">
         <div>
-          <h1 className="adm-h1">Čakacia listina</h1>
-          <p className="adm-cap">
-            {q ? `Nájdených ${total} pre „${q}“` : `Spolu ${total}`}
+          <h1 className="ap-adm-h1">Čakacia listina</h1>
+          <p className="ap-adm-cap">
+            {q ? `Nájdených ${total} pre „${q}“` : `${total} e-mailov`}
           </p>
         </div>
-        <div className="adm-actions">
+        <div className="ap-adm-actions">
           <CopyEmails q={q} count={total} />
-          <a className="adm-btn" href={`${BASE}/export${exportQs}`} download>Stiahnuť CSV</a>
+          <a className="ap-adm-btn ap-adm-btn--primary" href={`${BASE}/export${exportQs}`} download>Stiahnuť CSV</a>
         </div>
       </div>
 
       <SearchForm action={BASE} q={q} placeholder="Hľadať podľa e-mailu" label="Hľadať v čakacej listine podľa e-mailu" />
 
       {rows.length === 0 ? (
-        <p className="adm-empty adm-card">{q ? "Nič sme nenašli." : "Čakacia listina je zatiaľ prázdna."}</p>
+        <p className="ap-adm-empty ap-adm-card">{q ? "Nič sme nenašli." : "Čakacia listina je zatiaľ prázdna."}</p>
       ) : (
         <>
-          <div className="adm-tablewrap">
-            <table className="adm-table">
+          <div className="ap-adm-tablewrap">
+            <table className="ap-adm-table">
               <thead>
                 <tr>
                   <th scope="col">E-mail</th>
-                  <th scope="col">Dátum a čas</th>
+                  <th scope="col">Pridaný</th>
                   <th scope="col">Jazyk</th>
                   <th scope="col">Odkiaľ</th>
                   <th scope="col">Pozval ho</th>
@@ -58,34 +58,34 @@ export default async function WaitlistPage({ searchParams }: { searchParams: Pro
                   <tr key={r.email}>
                     <td className="is-email">
                       {r.email}
-                      {isTestEmail(r.email) ? <span className="adm-chip">test</span> : null}
+                      {isTestEmail(r.email) ? <span className="ap-adm-chip">test</span> : null}
                     </td>
-                    <td className="is-nowrap">{formatDateTime(r.created_at)}</td>
+                    <td className="is-nowrap">{formatDateRel(r.created_at)}</td>
                     <td>{r.locale ?? "—"}</td>
                     <td>{formatSource(r.source)}</td>
                     <td>{r.referrer_email ?? "—"}</td>
                     <td className="is-num">{r.referrals}</td>
-                    <td className="adm-mono">{r.code ?? "—"}</td>
+                    <td className="ap-adm-mono">{r.code ?? "—"}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          <ul className="adm-cards">
+          <ul className="ap-adm-cards">
             {rows.map((r) => (
-              <li key={r.email} className="adm-card adm-rc">
-                <div className="adm-rc__t">
+              <li key={r.email} className="ap-adm-card ap-adm-rc">
+                <div className="ap-adm-rc__t">
                   {r.email}
-                  {isTestEmail(r.email) ? <span className="adm-chip">test</span> : null}
+                  {isTestEmail(r.email) ? <span className="ap-adm-chip">test</span> : null}
                 </div>
-                <dl className="adm-rc__d">
-                  <div><dt>Dátum a čas</dt><dd>{formatDateTime(r.created_at)}</dd></div>
+                <dl className="ap-adm-rc__d">
+                  <div><dt>Pridaný</dt><dd>{formatDateRel(r.created_at)}</dd></div>
                   <div><dt>Jazyk</dt><dd>{r.locale ?? "—"}</dd></div>
                   <div><dt>Odkiaľ</dt><dd>{formatSource(r.source)}</dd></div>
                   <div><dt>Pozval ho</dt><dd>{r.referrer_email ?? "—"}</dd></div>
                   <div><dt>Pozvaní</dt><dd>{r.referrals}</dd></div>
-                  <div><dt>Kód</dt><dd className="adm-mono">{r.code ?? "—"}</dd></div>
+                  <div><dt>Kód</dt><dd className="ap-adm-mono">{r.code ?? "—"}</dd></div>
                 </dl>
               </li>
             ))}

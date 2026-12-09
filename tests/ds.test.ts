@@ -18,10 +18,11 @@ import { initialOf } from "../components/ds/Avatar";
 
 /* ------------------------------------------------------------------ text scale */
 
-test("textScale: parse accepts only the four steps", () => {
-  assert.equal(parseTextScale("1.15"), 1.15);
-  assert.equal(parseTextScale("0.9"), 0.9);
-  assert.equal(parseTextScale("1.3"), 1.3);
+test("textScale: parse accepts only the three steps", () => {
+  assert.equal(parseTextScale("1"), 1);
+  assert.equal(parseTextScale("1.12"), 1.12);
+  assert.equal(parseTextScale("1.24"), 1.24);
+  assert.equal(parseTextScale("0.9"), DEFAULT_TEXT_SCALE); // an old four-step cookie falls back to the standard size
   assert.equal(parseTextScale(undefined), DEFAULT_TEXT_SCALE);
   assert.equal(parseTextScale(""), DEFAULT_TEXT_SCALE);
   assert.equal(parseTextScale("2"), DEFAULT_TEXT_SCALE);
@@ -30,16 +31,16 @@ test("textScale: parse accepts only the four steps", () => {
 });
 
 test("textScale: nearest step index and names", () => {
-  assert.equal(textScaleIndex(1), 1);
+  assert.equal(textScaleIndex(1), 0);
   assert.equal(textScaleIndex(1.2), 2);
   assert.equal(textScaleIndex(5), TEXT_SCALES.length - 1);
-  assert.equal(textScaleName(0.9), "small");
-  assert.equal(textScaleName(1.3), "xlarge");
+  assert.equal(textScaleName(1), "normal");
+  assert.equal(textScaleName(1.24), "xlarge");
 });
 
 test("textScale: cookie string", () => {
-  const c = textScaleCookie(1.15);
-  assert.ok(c.startsWith(`${TEXT_SCALE_COOKIE}=1.15;`));
+  const c = textScaleCookie(1.12);
+  assert.ok(c.startsWith(`${TEXT_SCALE_COOKIE}=1.12;`));
   assert.match(c, /path=\//);
   assert.match(c, /samesite=lax/);
 });

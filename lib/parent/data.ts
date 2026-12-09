@@ -7,7 +7,7 @@ import { contentLangFor, loadConversationCatalog } from "@/lib/conversation/cont
 import type { ConversationSummary } from "@/lib/conversation/types";
 import { getConversationRows } from "@/lib/data/conversation";
 import type { Child } from "@/lib/data/parent";
-import type { KidOption } from "@/components/parent/ChildSheet";
+import type { KidOption } from "@/components/parent/ChildSwitch";
 
 /**
  * Server helpers shared by the parent screens (REDESIGN §1). Read-only queries;
@@ -33,16 +33,15 @@ export function therapistNamesFor(children: readonly Child[]) {
 
 /** Options of the child sheet (DESIGN-WEB §2.10): "{age} · {therapist}". */
 export async function kidOptions(children: readonly Child[]): Promise<KidOption[]> {
-  const [t, ev, names] = await Promise.all([getTranslations("evParent.child"), getTranslations("ev"), therapistNamesFor(children)]);
+  const t = await getTranslations("evParent.child");
   return children.map((c) => {
     const age = childAge(c.birth_year);
     const ageText = age === null ? t("ageUnknown") : t("age", { n: age });
-    const therapist = c.therapist_id ? names.get(c.therapist_id) : undefined;
     return {
       id: c.id,
       name: c.first_name,
       avatar: c.avatar ?? undefined,
-      meta: therapist ? `${ageText}${ev("common.separator")}${therapist}` : ageText,
+      meta: ageText,
     };
   });
 }

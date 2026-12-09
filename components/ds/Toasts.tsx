@@ -79,7 +79,7 @@ const subscribeHosts = (l: () => void) => {
 
 /* --------------------------------------------------------------------------- */
 
-function ToastView({ item, onClose, closeLabel }: { item: ToastItem; onClose: () => void; closeLabel: string }) {
+function ToastView({ item, onClose, closeLabel, ios }: { item: ToastItem; onClose: () => void; closeLabel: string; ios?: boolean }) {
   // errors and toasts with an action must stay until closed; only plain info auto-dismisses
   const duration = item.duration ?? (item.action || item.error ? 0 : 5000);
   const paused = useRef(false);
@@ -117,6 +117,33 @@ function ToastView({ item, onClose, closeLabel }: { item: ToastItem; onClose: ()
       document.removeEventListener("visibilitychange", onVis);
     };
   }, [duration, item.leaving]);
+  if (ios) {
+    return (
+      <div
+        className={["ap-toast", item.error && "ap-toast--error", item.leaving && "is-leaving"].filter(Boolean).join(" ")}
+        onPointerEnter={() => { hovered.current = true; sync(); }}
+        onPointerLeave={() => { hovered.current = false; sync(); }}
+      >
+        <span>{item.text}</span>
+        {item.action && (
+          <button
+            type="button"
+            onClick={() => {
+              item.action!.onClick();
+              onClose();
+            }}
+          >
+            {item.action.label}
+          </button>
+        )}
+        {duration === 0 && (
+          <button type="button" aria-label={closeLabel} onClick={onClose}>
+            ×
+          </button>
+        )}
+      </div>
+    );
+  }
   return (
     <div
       className={item.leaving ? "toast is-leaving" : "toast"}
@@ -150,7 +177,7 @@ function ToastView({ item, onClose, closeLabel }: { item: ToastItem; onClose: ()
  * showToast(). Sits 12px above the phone tab bar / bottom dock, else 16px above
  * the safe area (components.css).
  */
-export function Toasts() {
+export function Toasts({ ios = false }: { ios?: boolean } = {}) {
   const t = useTranslations("ev");
   const hostId = useId();
   const list = useSyncExternalStore(subscribe, () => items, () => EMPTY);
@@ -165,9 +192,9 @@ export function Toasts() {
   }, [hostId]);
   if (primary !== hostId) return null;
   return (
-    <div className="toasts" role="status" aria-live="polite" aria-atomic="false">
+    <div className={ios ? "ap-toasts" : "toasts"} role="status" aria-live="polite" aria-atomic="false">
       {list.map((item) => (
-        <ToastView key={item.id} item={item} onClose={() => dismissToast(item.id)} closeLabel={t("toast.dismiss")} />
+        <ToastView key={item.id} item={item} ios={ios} onClose={() => dismissToast(item.id)} closeLabel={t("toast.dismiss")} />
       ))}
     </div>
   );

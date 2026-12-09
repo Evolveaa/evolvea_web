@@ -1,7 +1,7 @@
 import "@/styles/ds/index.css";
 import { cookies } from "next/headers";
 import type { CSSProperties, ReactNode } from "react";
-import { dsFontVariables } from "@/app/fonts";
+import { dsFontVariables } from "@/app/fontsPreload";
 import { APP_ROOT_ID, PORTAL_ID } from "@/lib/ui/portal";
 import { TEXT_SCALE_COOKIE, parseTextScale } from "@/lib/ui/textScale";
 import { TextScaleProvider } from "./TextScale";

@@ -9,7 +9,7 @@ export default async function NotFound() {
       title={t("state.notFound.title")}
       lead={t("state.notFound.body")}
       action={{ label: t("state.home"), href: "/" }}
-      brandLabel={t("brandLabel")}
+      appAction={{ label: t("state.toApp"), href: "/app" }}
     />
   );
 }
