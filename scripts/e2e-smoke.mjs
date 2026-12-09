@@ -207,13 +207,15 @@ let cvSeeded = true;
       cvSeeded = false;
       console.log("  (no conversation rows yet: area sections omitted)");
     } else {
-      // the "Na dnes" card with ONE "Začať", then a plain list per area: title + a status circle, nothing else
+      // the "Na dnes" card with ONE "Začať", then a plain list per area: title, plus a green "Hotovo" tag on finished rows, nothing else
       await seen(page.getByText(/^(Na dnes|Rozpracované)$/i).first(), "card eyebrow");
       expect((await page.locator(".ap-today .ap-btn").count()) === 1, "the Na dnes card has exactly one button");
       expect((await page.locator('main a.ap-row[href^="/app/conversation/"]').count()) > 0, "no conversation rows");
       const rowText = await page.locator('main a.ap-row[href^="/app/conversation/"]').first().innerText();
       expect(!/min|rokov|\d/.test(rowText), `a row carries more than the title: ${rowText}`);
-      expect((await page.locator(".ap-state").count()) > 0, "rows have no status circle");
+      // nothing on a row may look like a checkbox the parent could tick: only finished rows carry a "Hotovo" tag
+      expect((await page.locator("main a.ap-row .ap-state, main a.ap-row input").count()) === 0, "a row has a checkbox-like control");
+      for (const tag of await page.locator("main a.ap-row .ap-donetag").allInnerTexts()) expect(/Hotovo/.test(tag), `done tag reads ${tag}`);
       expect((await page.getByText(/rozhovorov|rozhovory/).count()) === 0, "the home shows a catalogue count");
     }
     await shot(page, "10-parent-home");

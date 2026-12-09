@@ -104,11 +104,13 @@ export function Mark({ tier, small }: { tier: TierKey; small?: boolean }) {
   return <span className={`ap-mark ap-mark--${tier}${small ? " ap-mark--sm" : ""}`} aria-hidden="true" />;
 }
 
-/** The status circle of a list row: green check = done, faint ring = not done. */
-export function StateCircle({ done }: { done: boolean }) {
+/** Trailing "done" tag of a list row: a small green check and a word. A status, never a control: rows that are
+ *  not done carry nothing, so nothing in the list looks like a checkbox the parent could tick. */
+export function DoneTag({ label }: { label: string }) {
   return (
-    <span className={`ap-state ap-state--${done ? "done" : "todo"}`} aria-hidden="true">
-      {done && <Ic.check size={13} strokeWidth={3.2} />}
+    <span className="ap-donetag">
+      <Ic.check size={14} strokeWidth={3} />
+      {label}
     </span>
   );
 }

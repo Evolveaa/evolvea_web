@@ -30,6 +30,7 @@
   --say-bg: #e6f0fc;
   --on-accent: #ffffff;
   --done: #34c759;
+  --done-text: #248a3d;
   --red: #d70015;
 
   --tier-strong: #2e9d5b;
@@ -84,6 +85,7 @@
   --accent-tint: rgba(77, 154, 255, 0.16);
   --say-bg: #13263d;
   --done: #30d158;
+  --done-text: #30d158;
   --red: #ff453a;
   --tier-strong: #40c979;
   --tier-partial: #ffb340;
@@ -426,20 +428,27 @@ body:has(.ap) {
   color: var(--label2);
   letter-spacing: -0.08px;
 }
-.ap-state {
+.ap-stepnum {
   width: 24px;
   height: 24px;
   border-radius: 50%;
   flex: none;
   display: grid;
   place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-tint);
 }
-.ap-state--todo {
-  border: 1.5px solid var(--label4);
-}
-.ap-state--done {
-  background: var(--done);
-  color: #fff;
+.ap-donetag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.23px;
+  color: var(--done-text);
 }
 .ap-area {
   display: grid;

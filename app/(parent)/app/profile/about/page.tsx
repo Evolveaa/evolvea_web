@@ -54,7 +54,7 @@ export default async function MethodPage() {
       <ol className="ap-group">
         {about.howItWorks.slice(0, 4).map((s, i) => (
           <li key={i} className="ap-row ap-row--static" style={{ ["--inset" as string]: "52px" }}>
-            <span className="ap-state ap-state--todo ap-foot" style={{ fontWeight: 600, color: "var(--accent)", borderColor: "var(--accent-tint)", background: "var(--accent-tint)" }} aria-hidden="true">
+            <span className="ap-stepnum" aria-hidden="true">
               {i + 1}
             </span>
             <span className="ap-grow">

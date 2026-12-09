@@ -321,6 +321,7 @@
     "sourcesTitle": "What it is built on",
     "dataStored": "What we store",
     "deleteChildFoot": "Permanently, with the child's data.",
-    "kids": "Which child is practising?"
+    "kids": "Which child is practising?",
+    "doneTag": "Done"
   }
 }

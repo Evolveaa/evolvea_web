@@ -3,7 +3,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { LargeTitle } from "@/components/ios/LargeTitle";
-import { Chevron, Ic, StateCircle } from "@/components/ios/ui";
+import { Chevron, DoneTag, Ic } from "@/components/ios/ui";
 import { ChildAvatarButton } from "@/components/parent/ChildSwitch";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
 import { TodayCard, type TodayData } from "@/components/parent/TodayCard";
@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Cvičenia: the large title with the child's initial, ONE "Na dnes" card, then a plain list per area: the title and a
- * status circle (green check = done, a faint ring = not yet). No minutes, ages or counts on the rows (the catalogue
+ * trailing green "Hotovo" tag on finished rows (nothing on the others, so no row looks like a checkbox). No minutes, ages or counts on the rows (the catalogue
  * grows). The conversations are those that suit the child's age; if none does, all of them. Billing is paused.
  */
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ preview?: string }> }) {
@@ -79,13 +79,12 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                         key={c.slug}
                         href={`/app/conversation/${c.slug}`}
                         className="ap-row"
-                        style={{ ["--inset" as string]: "52px" }}
                         aria-label={done ? tv("ios.doneAria", { title: c.title }) : undefined}
                       >
-                        <StateCircle done={done} />
                         <span className="ap-grow" lang={langAttr}>
                           {c.title}
                         </span>
+                        {done && <DoneTag label={tv("ios.doneTag")} />}
                         <Chevron />
                       </Link>
                     );

@@ -321,6 +321,7 @@
     "sourcesTitle": "Worauf es beruht",
     "dataStored": "Was wir speichern",
     "deleteChildFoot": "Endgültig, samt den Daten des Kindes.",
-    "kids": "Welches Kind übt?"
+    "kids": "Welches Kind übt?",
+    "doneTag": "Fertig"
   }
 }
