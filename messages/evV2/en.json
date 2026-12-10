@@ -2,7 +2,7 @@
   "nav": {
     "method": "How it works",
     "methodSources": "{n, plural, one {# scientific source} other {# scientific sources}}",
-    "methodLink": "How the conversations work",
+    "methodLink": "How it works",
     "home": "Evolvea, home",
     "childLink": "{name}, child profile"
   },
@@ -124,11 +124,11 @@
       "when": "{date} · {min} min",
       "answers": "Your child's answers",
       "note": "Your note",
-      "repeat": "Repeat the conversation",
+      "repeat": "Repeat",
       "noDetail": "No detailed record is kept for this exercise.",
       "delete": "Delete record",
       "deleteTitle": "Delete this record?",
-      "deleteBody": "The record is removed from Progress for good. This cannot be undone.",
+      "deleteBody": "This can’t be undone.",
       "deleteBodyTherapist": "The record is removed for good, from Progress and for your speech therapist. This cannot be undone.",
       "deleteConfirm": "Delete",
       "deleted": "Record deleted.",
@@ -200,12 +200,12 @@
     },
     "materials": "What you need",
     "dialog": {
-      "title": "You have another exercise in progress",
-      "body": "You have not finished “{title}”. If you start “{next}”, the unfinished one is discarded.",
-      "bodyNoTitle": "You have not finished another exercise. If you start “{next}”, the unfinished one is discarded.",
-      "keep": "Continue the one in progress",
-      "discard": "Discard and start the new one",
-      "back": "Back"
+      "title": "Another conversation is in progress",
+      "body": "“{title}” is not finished.",
+      "bodyNoTitle": "Another conversation is not finished.",
+      "keep": "Finish it",
+      "discard": "Discard and start this one",
+      "back": "Cancel"
     },
     "restartTitle": "Start over?",
     "restartBody": "The answers you have already recorded will be discarded.",
@@ -216,7 +216,8 @@
     "repeat": "Do it again",
     "questionsCount": "{n, plural, one {# question} other {# questions}}",
     "develops": "Builds: {what}",
-    "viewAnswers": "View answers"
+    "viewAnswers": "View answers",
+    "progress": "In progress · question {n} of {total}"
   },
   "plan": {
     "title": "The full plan",
@@ -274,7 +275,7 @@
     "principlesMore": "More about these principles",
     "whyAll": "Why these methods work",
     "sourcesAll": "Sources and methods",
-    "privacyLine": "Your data is stored in the EU. You can delete it any time in Profile."
+    "privacyLine": "Stored in the EU."
   },
   "trust": {
     "line": "Built on research · Data stored in the EU",
@@ -282,7 +283,11 @@
     "whoBody": "The conversations are based on published research on language and thinking development. They do not replace a speech therapist or a psychologist.",
     "contact": "Contact:",
     "aboutTitle": "About Evolvea",
-    "aboutBody": "The conversations are based on published research on speech and thinking development."
+    "aboutBody": "The conversations are based on published research on speech and thinking development.",
+    "contactRow": "Contact",
+    "writeEmail": "Write an e-mail",
+    "copy": "Copy address",
+    "copied": "Address copied."
   },
   "ios": {
     "start": "Start",
@@ -297,8 +302,7 @@
     "answerHeader": "What did the child say?",
     "childSaid": "The child said",
     "change": "Change",
-    "recLine": "Recording · Coming soon",
-    "exitMessage": "We will save where you stopped.",
+    "exitMessage": "You can continue later.",
     "wrapTitle": "To finish",
     "when": "{day} {time} · {min} min",
     "pickConversation": "Pick a conversation",
@@ -320,8 +324,12 @@
     "stepsTitle": "How it goes",
     "sourcesTitle": "What it is built on",
     "dataStored": "What we store",
-    "deleteChildFoot": "Permanently, with the child's data.",
-    "kids": "Which child is practising?",
-    "doneTag": "Done"
+    "deleteChildFoot": "Removes the child’s profile and all of its records.",
+    "kids": "Which child?",
+    "doneTag": "Done",
+    "dataChild": "Child’s name and age",
+    "dataAnswers": "Answers from conversations",
+    "dataEmail": "Your e-mail",
+    "tiersCaption": "A level describes the answer, not the child."
   }
 }

@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { AuthField, BackLink, FieldFoot } from "@/components/ios/auth";
+import { AuthField, BackLink, FieldFoot, shake, SubmitButton, useFormError } from "@/components/ios/auth";
 import { registerAction, type AuthState } from "@/lib/auth/actions";
 import ParentWaitlistPanel from "./ParentWaitlistPanel";
 import ResendButton from "./ResendButton";
@@ -22,6 +22,38 @@ export default function RegisterForm({
   const t = useTranslations("evAuth");
   const [role, setRole] = useState<Role>("parent");
   const [state, action, pending] = useActionState<AuthState, FormData>(registerAction, null);
+  const { error, onInput, setClientError } = useFormError(state, state?.error ? t(`errors.${state.error}`) : undefined);
+  const groupRef = useRef<HTMLDivElement>(null);
+  const consentRef = useRef<HTMLInputElement>(null);
+  const [consentMissing, setConsentMissing] = useState(false);
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    const f = e.currentTarget.elements;
+    const val = (n: string) => (f.namedItem(n) as HTMLInputElement | null)?.value ?? "";
+    const email = val("email").trim();
+    const checks: [boolean, string, string][] = [
+      [!val("full_name").trim(), "required", "full_name"],
+      [!email || !email.includes("@"), "errors.emailInvalid", "email"],
+      [val("password").length < 8, "errors.weak_password", "password"],
+    ];
+    const bad = checks.find((c) => c[0]);
+    const noConsent = !consentRef.current?.checked;
+    setConsentMissing(false);
+    if (!bad && !noConsent) {
+      setClientError(undefined);
+      return;
+    }
+    e.preventDefault();
+    if (bad) {
+      setClientError(t(bad[1] === "required" ? "errors.required" : (bad[1] as "errors.emailInvalid")));
+      shake(groupRef.current);
+      (f.namedItem(bad[2]) as HTMLInputElement | null)?.focus();
+    } else {
+      setClientError(undefined);
+      setConsentMissing(true);
+      shake(consentRef.current?.closest(".ap-group") as HTMLElement | null);
+      consentRef.current?.focus();
+    }
+  }
   const parentClosed = role === "parent" && !parentSignupOpen;
 
   if (state?.sentTo && !state.error) {
@@ -45,9 +77,6 @@ export default function RegisterForm({
     );
   }
 
-  // Field-specific failures sit under the group, the rest too (one red line).
-  const error = state?.error ? t(`errors.${state.error}`) : undefined;
-
   return (
     <>
       <BackLink href="/login">{t("register.back")}</BackLink>
@@ -69,25 +98,26 @@ export default function RegisterForm({
           <ParentWaitlistPanel />
         </>
       ) : (
-        <form action={action} style={{ marginTop: 16 }}>
+        <form action={action} onSubmit={onSubmit} onInput={(e) => { onInput(); if (e.target === consentRef.current) setConsentMissing(false); }} noValidate style={{ marginTop: 16 }}>
           <input type="hidden" name="role" value={role} />
-          <div className="ap-group">
-            <AuthField id="full_name" name="full_name" label={t("register.fullName")} autoComplete="name" maxLength={120} defaultValue={state?.values?.fullName} required />
-            <AuthField id="email" name="email" type="email" label={t("register.email")} autoComplete="email" defaultValue={state?.values?.email} error={state?.error === "exists"} required />
-            <AuthField id="password" name="password" type="password" label={t("register.password")} autoComplete="new-password" minLength={8} error={state?.error === "weak_password"} required />
+          <div className="ap-group" ref={groupRef}>
+            <AuthField id="full_name" name="full_name" label={t("register.fullName")} autoComplete="name" autoCapitalize="words" enterKeyHint="next" maxLength={120} defaultValue={state?.values?.fullName} />
+            <AuthField id="email" name="email" type="email" label={t("register.email")} autoComplete="email" inputMode="email" enterKeyHint="next" defaultValue={state?.values?.email} error={!!error} />
+            <AuthField id="password" name="password" type="password" label={t("register.password")} autoComplete="new-password" enterKeyHint="go" showLabel={t("login.showPassword")} hideLabel={t("login.hidePassword")} error={!!error} />
           </div>
           {error ? <FieldFoot>{error}</FieldFoot> : <p className="ap-gf">{t("register.passwordHint")}</p>}
           <div className="ap-sp-s" />
           <div className="ap-group">
             <label className="ap-row ap-consent">
-              <input type="checkbox" name="consent" required className="ap-tick" />
+              <input ref={consentRef} type="checkbox" name="consent" className="ap-tick" aria-invalid={consentMissing || undefined} />
               <span>{t("register.consent")}</span>
             </label>
           </div>
+          {consentMissing && <FieldFoot>{t("errors.consentRequired")}</FieldFoot>}
           <div className="ap-sp-s" />
-          <button type="submit" className="ap-btn" disabled={pending}>
-            {pending ? t("register.submitting") : t("register.submit")}
-          </button>
+          <SubmitButton pending={pending} busyLabel={t("register.submitting")}>
+            {t("register.submit")}
+          </SubmitButton>
         </form>
       )}
 

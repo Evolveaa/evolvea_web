@@ -1,11 +1,10 @@
+import { NavBack } from "@/components/ios/NavBack";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Chevron, Ic, Mark } from "@/components/ios/ui";
+import { Mark } from "@/components/ios/ui";
+import { ContactRow } from "@/components/parent/ContactRow";
 import { loadConversationAbout } from "@/lib/conversation/content";
 import { TIERS } from "@/lib/conversation/types";
-import { CONTACT_EMAIL } from "@/lib/trust";
-import { PRIVACY_HREF } from "@/lib/v2/routes";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("evV2");
@@ -35,17 +34,11 @@ export default async function MethodPage() {
 
   return (
     <div className="ap-page ap-page--tabs">
-      <div className="ap-top" />
-      <nav className="ap-nav" aria-label={tp("back.profile")}>
-        <Link href="/app/profile" className="ap-back">
-          <Ic.chevL />
-          {tp("back.profile")}
-        </Link>
-      </nav>
-      <h1 className="ap-large" style={{ padding: "4px 4px 8px" }}>
+      <NavBack href="/app/profile" label={tp("back.profile")} title={tv("nav.method")} />
+      <h1 className="ap-large ap-page-title">
         {tv("nav.method")}
       </h1>
-      <p className="ap-body ap-sec" style={{ padding: "0 4px" }}>
+      <p className="ap-body ap-sec ap-lede-line">
         {tv("method.lede")}
       </p>
 
@@ -86,7 +79,7 @@ export default async function MethodPage() {
           </li>
         ))}
       </ul>
-      <p className="ap-gf">{tv("tiers.caption")}</p>
+      <p className="ap-gf">{tv("ios.tiersCaption")}</p>
 
       <div className="ap-sp" />
       <h2 className="ap-gh" id="vyskum">
@@ -106,22 +99,12 @@ export default async function MethodPage() {
           </li>
         ))}
       </ul>
-      <p className="ap-gf">{tv("trust.line")}</p>
 
       <div className="ap-sp" />
-      <h2 className="ap-gh">{tv("trust.aboutTitle")}</h2>
       <div className="ap-group">
-        <p className="ap-row ap-row--static ap-body">{tv("trust.aboutBody")}</p>
-        <Link href={PRIVACY_HREF} className="ap-row">
-          <span className="ap-grow">{tv("ios.myData")}</span>
-          <Chevron />
-        </Link>
-        <a href={`mailto:${CONTACT_EMAIL}`} className="ap-row">
-          <span className="ap-grow">{tv("trust.contact")}</span>
-          <span className="ap-val">{CONTACT_EMAIL}</span>
-        </a>
+        <ContactRow label={tv("trust.contactRow")} value />
       </div>
-      <p className="ap-gf">{about.disclaimer}</p>
+      <p className="ap-gf">{tp("profile.disclaimer")}</p>
     </div>
   );
 }

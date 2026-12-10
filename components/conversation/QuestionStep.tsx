@@ -1,12 +1,17 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type Ref } from "react";
+import { flushSync } from "react-dom";
+import { reducedMotion } from "@/components/ds/useModal";
 import { showToast } from "@/components/ds/Toasts";
 import { Ic, Mark } from "@/components/ios/ui";
 import { pickableAnswers, type ExampleIndex } from "@/lib/conversation/session";
 import type { ContentLang, ConversationQuestion, Tier } from "@/lib/conversation/types";
 import { quote } from "./text";
+
+/** a "Povedzte" text longer than this is set as body text (ap-say--long) */
+export const LONG_SAY = 180;
 
 export interface QuestionStepProps {
   question: ConversationQuestion;
@@ -21,22 +26,29 @@ export interface QuestionStepProps {
   example: ExampleIndex;
   /** tap a row: choose it, switch to it, or (the chosen row again) clear */
   onPick: (tier: Tier, example: ExampleIndex) => void;
-  onSkip: () => void;
+  /** the child said something else: no tier is recorded, the question still counts as answered */
+  other: boolean;
+  /** tap "Niečo iné": choose it, or (already chosen) clear */
+  onOther: () => void;
   headingRef: Ref<HTMLHeadingElement>;
   /** the picture of a picture conversation: it sits between the question and the answers, so nothing moves */
   picture?: ReactNode;
+  /** the tier legend: shown on the first question of a run only (a parent reads it once) */
+  showLegend?: boolean;
 }
 
-/** The recording placeholder: one quiet line above the buttons. It says so with one short toast and does nothing else:
- *  no microphone access, no recording, no data leaves the device. */
-export function RecordingLine() {
+/** The recording placeholder (owner's wish: "možnosť spustiť nahrávanie a nálepka, že je to v príprave"): a small
+ *  quiet pill above the buttons. Tapping it only shows a short toast: no microphone access, nothing is recorded. */
+export function RecordingButton() {
   const tp = useTranslations("evPlayer.record");
-  const ti = useTranslations("evV2.ios");
   return (
-    <button type="button" className="ap-rec" aria-disabled="true" aria-label={tp("aria")} onClick={() => showToast(tp("toast"), { duration: 2500 })}>
-      <Ic.mic size={13} />
-      <span>{ti("recLine")}</span>
-    </button>
+    <div className="ap-recwrap">
+      <button type="button" className="ap-recpill" aria-disabled="true" aria-label={tp("aria")} onClick={() => showToast(tp("toast"), { duration: 2500 })}>
+        <Ic.mic size={14} />
+        <span>{tp("label")}</span>
+        <span className="ap-recpill__badge">{tp("soon")}</span>
+      </button>
+    </div>
   );
 }
 
@@ -47,35 +59,42 @@ export function RecordingLine() {
  * brings the six back; tapping the chosen row again clears the choice. Keyed per question by the player, so every
  * question starts with nothing chosen.
  */
-export function QuestionStep({ question, position, contentLang, lang, tier, example, onPick, onSkip, headingRef, picture }: QuestionStepProps) {
+export function QuestionStep({ question, position, contentLang, lang, tier, example, onPick, other, onOther, headingRef, picture, showLegend = false }: QuestionStepProps) {
   const t = useTranslations("ev");
   const ti = useTranslations("evV2.ios");
   const answers = useMemo(() => pickableAnswers(question), [question]);
   const chosen = tier ? (answers.find((a) => a.tier === tier && a.example === example) ?? null) : null;
+  const isOther = other && !chosen;
+  const selected = chosen ?? (isOther ? "other" : null);
   /* the list is open until a pick has been shown for 250 ms; "Zmeniť" opens it again */
-  const [open, setOpen] = useState(!chosen);
-  const [prev, setPrev] = useState(chosen);
-  if (prev !== chosen) {
-    setPrev(chosen);
-    if (!chosen) setOpen(true);
+  const [open, setOpen] = useState(!selected);
+  const [prev, setPrev] = useState(selected);
+  if (prev !== selected) {
+    setPrev(selected);
+    if (!selected) setOpen(true);
   }
   const moveFocus = useRef<"say" | "list" | null>(null);
   const timer = useRef(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
-  const pick = (a: (typeof answers)[number]) => {
+  const pick = (a: (typeof answers)[number] | "other") => {
     window.clearTimeout(timer.current);
-    onPick(a.tier, a.example);
-    if (!(chosen === a))
+    if (a === "other") onOther();
+    else onPick(a.tier, a.example);
+    if (!(a === "other" ? isOther : chosen === a))
       timer.current = window.setTimeout(() => {
         /* the focused row is about to unmount: remember that focus was in the list, then move it (WCAG 2.4.3) */
         const el = document.activeElement;
         moveFocus.current = !el || el === document.body || !!el.closest(".ap-ans") ? "say" : null;
-        setOpen(false);
+        const apply = () => flushSync(() => setOpen(false));
+        const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+        // the other rows fade, the chosen one glides into place (View Transitions; a plain swap without them / with reduced motion)
+        if (doc.startViewTransition && !reducedMotion()) doc.startViewTransition(apply);
+        else setOpen(false);
       }, 250);
   };
 
   const sayRef = useRef<HTMLElement>(null);
-  const key = chosen ? `${chosen.tier}-${chosen.example}` : "";
+  const key = chosen ? `${chosen.tier}-${chosen.example}` : isOther ? "other" : "";
   const first = useRef(true);
   useEffect(() => {
     if (first.current) {
@@ -93,45 +112,55 @@ export function QuestionStep({ question, position, contentLang, lang, tier, exam
     if (m === "list" && open) listRef.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
   }, [open]);
 
-  const collapsed = !!chosen && !open;
-  const long = question.text.length > 70;
+  const collapsed = !!selected && !open;
+  const pickedName = { viewTransitionName: "ap-picked" } as CSSProperties;
   return (
     <div>
       <p className="ap-foot ap-sec" style={{ padding: "0 4px" }}>
         {position}
       </p>
-      <h1 ref={headingRef} tabIndex={-1} className={long || collapsed ? "ap-q ap-q--s" : "ap-q"} lang={lang} style={{ outline: "none" }}>
+      <h1 ref={headingRef} tabIndex={-1} className="ap-q" lang={lang} style={{ outline: "none" }}>
         {question.text}
       </h1>
       {picture && <div style={{ marginTop: 16 }}>{picture}</div>}
 
-      {collapsed && chosen ? (
+      {collapsed && selected ? (
         <>
-          <h2 className="ap-gh" style={{ paddingTop: 22 }}>
-            {ti("childSaid")}
-          </h2>
+          <div className="ap-gh-row">
+            <h2 className="ap-gh">{ti("childSaid")}</h2>
+            <button
+              type="button"
+              className="ap-gh-btn"
+              onClick={() => {
+                moveFocus.current = "list";
+                setOpen(true);
+              }}
+            >
+              {ti("change")}
+            </button>
+          </div>
           <div className="ap-group">
-            <div className="ap-answer ap-answer--picked">
-              <Mark tier={chosen.tier} />
-              <span className="ap-answer__q" lang={lang}>
-                <span className="ap-vh">{t(`tier.${chosen.tier}.name`)}: </span>
-                {quote(contentLang, chosen.answer.quote)}
+            <div className="ap-answer ap-answer--picked" style={pickedName}>
+              {chosen ? <Mark tier={chosen.tier} /> : <span className="ap-mark ap-mark--other" aria-hidden="true" />}
+              <span className="ap-answer__q" lang={chosen ? lang : undefined}>
+                {chosen ? (
+                  <>
+                    <span className="ap-vh">{t(`tier.${chosen.tier}.name`)}: </span>
+                    {quote(contentLang, chosen.answer.quote)}
+                  </>
+                ) : (
+                  t("player.skipQuestion")
+                )}
               </span>
-              <button type="button" className="ap-answer__change" onClick={() => {
-                  moveFocus.current = "list";
-                  setOpen(true);
-                }}>
-                {ti("change")}
-              </button>
             </div>
           </div>
-          <section ref={sayRef} tabIndex={-1} className="ap-say ap-fade" style={{ marginTop: 24, outline: "none" }} aria-label={t("player.sayNext")}>
+          <section ref={sayRef} tabIndex={-1} className={`ap-say ap-fade${chosen && chosen.answer.next.length > LONG_SAY ? " ap-say--long" : ""}`} style={{ marginTop: 24, outline: "none" }} aria-label={t("player.sayNext")}>
             <p className="ap-say__k" aria-hidden="true">
               <Ic.quote size={14} />
               {t("player.sayNext")}
             </p>
-            <p key={key} className="ap-say__t ap-fade" lang={lang}>
-              {quote(contentLang, chosen.answer.next)}
+            <p key={key} className={`ap-say__t ap-fade`} lang={chosen ? lang : undefined}>
+              {chosen ? quote(contentLang, chosen.answer.next) : t("player.otherFollowUp")}
             </p>
           </section>
         </>
@@ -166,6 +195,7 @@ export function QuestionStep({ question, position, contentLang, lang, tier, exam
                   className={on ? "ap-answer ap-answer--on" : "ap-answer"}
                   aria-keyshortcuts={String(i + 1)}
                   onClick={() => pick(a)}
+                  style={on ? pickedName : undefined}
                 >
                   <Mark tier={a.tier} />
                   <span className="ap-answer__q" lang={lang}>
@@ -180,19 +210,34 @@ export function QuestionStep({ question, position, contentLang, lang, tier, exam
                 </button>
               );
             })}
-          </div>
-          <div className="ap-legend" aria-hidden="true" style={{ padding: "10px 16px 0" }}>
-            {(["strong", "partial", "needs"] as const).map((x) => (
-              <span key={x}>
-                <Mark tier={x} small />
-                {t(`tier.${x}.short`)}
-              </span>
-            ))}
-          </div>
-          {!chosen && (
-            <button type="button" className="ap-link" style={{ marginTop: 4 }} onClick={onSkip}>
-              {t("player.skipQuestion")}
+            <button
+              type="button"
+              role="radio"
+              aria-checked={isOther}
+              tabIndex={isOther ? 0 : -1}
+              className={isOther ? "ap-answer ap-answer--other ap-answer--on" : "ap-answer ap-answer--other"}
+              aria-keyshortcuts="7"
+              onClick={() => pick("other")}
+              style={isOther ? pickedName : undefined}
+            >
+              <span className="ap-mark ap-mark--other" aria-hidden="true" />
+              <span className="ap-answer__q">{t("player.skipQuestion")}</span>
+              {isOther && (
+                <span className="ap-answer__tick" aria-hidden="true">
+                  <Ic.check size={16} strokeWidth={2.6} />
+                </span>
+              )}
             </button>
+          </div>
+          {showLegend && (
+            <div className="ap-legend" aria-hidden="true" style={{ padding: "10px 16px 0" }}>
+              {(["strong", "partial", "needs"] as const).map((x) => (
+                <span key={x}>
+                  <Mark tier={x} small />
+                  {t(`tier.${x}.short`)}
+                </span>
+              ))}
+            </div>
           )}
         </>
       )}

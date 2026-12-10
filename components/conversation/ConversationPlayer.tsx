@@ -15,7 +15,7 @@ import {
 } from "react";
 import { isModalOpen, useIsClient } from "@/components/ds/useModal";
 import { ApAlert, ApSheet } from "@/components/ios/Overlays";
-import { Ic } from "@/components/ios/ui";
+import { AreaSquare, Ic } from "@/components/ios/ui";
 import { completeConversationSessionAction } from "@/lib/conversation/actions";
 import {
   PREVIEW_SCOPE,
@@ -30,11 +30,12 @@ import type { ConversationExercise, Tier } from "@/lib/conversation/types";
 import { DoneScreen } from "./DoneScreen";
 import { PictureCarousel, PictureDescription, PictureViewer, QuestionPicture } from "./Pictures";
 import { PlayerTop } from "./PlayerTop";
-import { QuestionStep, RecordingLine } from "./QuestionStep";
+import { LONG_SAY, QuestionStep, RecordingButton } from "./QuestionStep";
+import { reducedMotion } from "@/components/ds/useModal";
 import type { ReviewQuery } from "./review";
 import { haptic, keepAwake } from "@/lib/native/bridge";
 import { RichText } from "./RichText";
-import { pictureOfQuestion, quote, splitDialogue, splitPictureText } from "./text";
+import { nbspShort, pictureOfQuestion, quote, splitDialogue, splitPictureText } from "./text";
 
 export interface ConversationPlayerProps {
   /** already localized (server-loaded in `contentLangFor(locale)`) */
@@ -89,6 +90,7 @@ function PlayerFor({
   const t = useTranslations("ev");
   const tp = useTranslations("evPlayer");
   const ti = useTranslations("evV2.ios");
+  const td = useTranslations("evV2.detail");
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
@@ -122,6 +124,7 @@ function PlayerFor({
     [session?.answers, qCount],
   );
   const tier: Tier | null = qIndex >= 0 ? answers[qIndex] : null;
+  const isOther = qIndex >= 0 && tier == null && !!session?.others?.includes(qIndex);
   const example: ExampleIndex = qIndex >= 0 ? (session?.examples[qIndex] ?? 0) : 0;
 
   const [storyOpen, setStoryOpen] = useState(false);
@@ -291,10 +294,11 @@ function PlayerFor({
     else actions.pick(qIndex, k, i);
   };
 
-  /** the child said something else: no answer recorded, on to the next question */
-  const skip = () => {
-    if (qIndex >= 0) actions.pick(qIndex, null);
-    goTo(step + 1);
+  /** "Niečo iné": no tier is recorded (the saved record says "Iná odpoveď"), but the question counts as answered; again clears it */
+  const pickOther = () => {
+    if (qIndex < 0) return;
+    haptic();
+    actions.other(qIndex, !isOther);
   };
 
   /** save the finished conversation (live): the done screen follows; a preview just closes */
@@ -341,14 +345,25 @@ function PlayerFor({
     setSaveError(result.error);
   };
 
+  /** the primary is "off" until an answer is chosen, but it still answers a tap: the list shakes, scrolls into view and a haptic tick says where to tap */
+  const nudge = () => {
+    haptic();
+    const el = document.querySelector<HTMLElement>(".ap-ans");
+    if (!el) return;
+    el.classList.remove("ap-shake");
+    void el.offsetWidth;
+    el.classList.add("ap-shake");
+    window.setTimeout(() => el.classList.remove("ap-shake"), 400);
+    el.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
+  };
   const primary: { label: string; run: () => void; disabled?: boolean } =
     kind === "story"
-      ? { label: t("player.next"), run: () => goTo(2) }
+      ? { label: t("player.toQuestions"), run: () => goTo(2) }
       : kind === "question"
         ? {
             label: qIndex === qCount - 1 ? t("player.toWrapUp") : tp("nextQuestion"),
             run: () => goTo(step + 1),
-            disabled: tier == null, // before a tier is chosen the button is off
+            disabled: tier == null && !isOther, // before an answer is chosen the button is off
           }
         : { label: saveError ? tp("retry") : tp("finish"), run: () => void save() };
 
@@ -370,7 +385,7 @@ function PlayerFor({
   }, [step, ready]);
 
   /* tier chosen / switched or example swapped: announce the new "Povedzte" line */
-  const sayLine = question && tier ? pickableAnswers(question).find((a) => a.tier === tier && a.example === example)?.answer.next : undefined;
+  const sayLine = question && tier ? pickableAnswers(question).find((a) => a.tier === tier && a.example === example)?.answer.next : isOther ? t("player.otherFollowUp") : undefined;
   const onSayLine = useEffectEvent(() => {
     if (sayLine) announce(`${t("player.sayNext")}: ${sayLine}`);
   });
@@ -392,7 +407,7 @@ function PlayerFor({
       goBack();
     } else if (
       kind === "question" &&
-      /^[1-6]$/.test(e.key) &&
+      /^[1-7]$/.test(e.key) &&
       el?.closest(".ap-ans") // WCAG 2.1.4: digits act only while focus is in the answers list
     ) {
       e.preventDefault();
@@ -437,7 +452,7 @@ function PlayerFor({
         {mode === "preview" && <p className="ap-note">{tp("preview.note")}</p>}
         {lang && <p className="ap-note">{tp("contentLangNote")}</p>}
         <h1 ref={withRef ? headingRef : undefined} tabIndex={-1} className="ap-title1" lang={lang} style={{ outline: "none" }}>
-          {ex.title}
+          {nbspShort(ex.title)}
         </h1>
         <section className={`ap-say ap-say--small`} style={{ marginTop: 18 }} aria-label={ti("sayFirst")}>
           <p className="ap-say__k">
@@ -473,8 +488,14 @@ function PlayerFor({
   /* ---------------------------------------------------------------- not ready yet (SSR, hydration, draft init) */
   if (!hydrated || (!session && !conflict)) {
     return (
-      <div className="ap ap-skeleton" aria-busy="true">
-        <i />
+      <div className="ap" aria-busy="true" style={{ minHeight: "100dvh" }}>
+        <header className="ap-ptop">
+          <div className="ap-ptop__in">
+            <span className="ap-circle">
+              <Ic.x size={13} />
+            </span>
+          </div>
+        </header>
       </div>
     );
   }
@@ -485,10 +506,11 @@ function PlayerFor({
   if (conflict) {
     const startHere = () => actions.start(ex.slug, qCount);
     return (
-      <div className="ap ap-plain">
+      <div className="ap" style={{ minHeight: "100dvh" }}>
         <div className="ap-page" style={{ paddingTop: "calc(var(--safe-top) + 24px)" }}>
-          <h1 className="ap-title1" lang={lang}>
-            {ex.title}
+          <AreaSquare area={ex.area} size={60} />
+          <h1 className="ap-large" style={{ marginTop: 14 }} lang={lang}>
+            {nbspShort(ex.title)}
           </h1>
         </div>
         <ApAlert
@@ -500,11 +522,11 @@ function PlayerFor({
           }
           body={
             titles?.[conflict.slug]
-              ? t("player.other.body", { title: titles[conflict.slug], next: ex.title })
-              : tp("otherBody", { next: ex.title })
+              ? t("player.other.body", { title: titles[conflict.slug] })
+              : tp("otherBody")
           }
           confirmLabel={t("player.other.keep")}
-          cancelLabel={t("common.back")}
+          cancelLabel={td("dialog.back")}
           onConfirm={() => leave(`/app/play/${conflict.slug}`)}
           onCancel={() => leave(backHref ?? closeHref)}
           extra={{ label: t("player.other.discard"), onClick: startHere }}
@@ -528,7 +550,6 @@ function PlayerFor({
 
   /* ---------------------------------------------------------------- render */
   const position = kind === "question" ? qIndex + 1 : kind === "wrapup" ? qCount : 0;
-  const plain = kind === "story";
 
   let body: ReactNode;
   if (kind === "story") {
@@ -544,8 +565,10 @@ function PlayerFor({
         tier={tier}
         example={example}
         onPick={pick}
-        onSkip={skip}
+        other={isOther}
+        onOther={pickOther}
         headingRef={headingRef}
+        showLegend={qIndex === 0}
         picture={hasPictures ? <QuestionPicture key={qIndex} pictures={pictures} current={qPicture} onOpen={openViewer} lang={lang} /> : undefined}
       />
     );
@@ -556,7 +579,7 @@ function PlayerFor({
         <h1 ref={headingRef} tabIndex={-1} className="ap-q" style={{ outline: "none" }}>
           {ti("wrapTitle")}
         </h1>
-        <section className="ap-say" style={{ marginTop: 18 }} aria-label={t("player.sayToChild")}>
+        <section className={`ap-say${ex.wrapup.length > LONG_SAY ? " ap-say--long" : ""}`} style={{ marginTop: 18 }} aria-label={t("player.sayToChild")}>
           <p className="ap-say__k">
             <Ic.quote size={14} />
             {t("player.sayNext")}
@@ -573,11 +596,7 @@ function PlayerFor({
   /* the story / the pictures again, from the top bar of a question */
   const aside =
     kind === "question" ? (
-      hasPictures ? (
-        <button type="button" className="ap-circle ap-circle--acc" aria-label={t("player.showPictures")} onClick={() => openViewer(qPicture)} aria-haspopup="dialog">
-          <Ic.photo size={17} />
-        </button>
-      ) : (
+      hasPictures ? undefined : (
         <button
           type="button"
           className="ap-circle ap-circle--acc"
@@ -591,36 +610,37 @@ function PlayerFor({
     ) : undefined;
 
   return (
-    <div className={plain ? "ap ap-plain" : "ap"}>
-      <PlayerTop onClose={requestClose} closeLabel={closeLabel} questions={kind === "story" ? 0 : qCount} position={position} aside={aside} plain={plain} />
+    <div className="ap">
+      <PlayerTop onClose={requestClose} closeLabel={closeLabel} questions={kind === "story" ? 0 : qCount} position={position} aside={aside} title={kind === "story" ? ex.title : undefined} titleLang={lang} />
       <main id="main" className="ap-page ap-page--bar" style={{ paddingTop: 10 }}>
         <div key={step <= 1 ? 0 : step} className="ap-fade">
           {body}
         </div>
       </main>
 
-      <div className={`ap-toolbar${plain ? " ap-toolbar--clear ap-toolbar--plain" : ""}`}>
+      <div className="ap-toolbar">
         <div className="ap-toolbar__in">
           {kind === "wrapup" && saveError && (
             <p className="ap-err" role="alert">
               {tp(saveError === "invalid" ? "saveError.invalid" : "saveError.unknown")}
             </p>
           )}
-          {kind === "question" && <RecordingLine />}
+          {kind === "question" && <RecordingButton />}
           <div className="ap-btns">
             {step > 0 && (
-              <button type="button" className="ap-btn ap-btn--grey" onClick={goBack} disabled={saving} aria-keyshortcuts="ArrowLeft">
+              <button type="button" className="ap-btn ap-btn--grey" onClick={saving ? undefined : goBack} aria-keyshortcuts="ArrowLeft">
                 {t("player.back")}
               </button>
             )}
             <button
               type="button"
               className="ap-btn ap-btn--grow"
-              onClick={primary.run}
-              disabled={primary.disabled || saving}
+              onClick={saving ? undefined : primary.disabled ? nudge : primary.run}
+              aria-disabled={primary.disabled || undefined}
               aria-keyshortcuts={primary.disabled ? undefined : "Enter"}
               aria-busy={saving || undefined}
             >
+              {saving && <span className="ap-spin" aria-hidden="true" />}
               {saving ? tp("saving") : primary.label}
             </button>
           </div>
@@ -658,7 +678,7 @@ function PlayerFor({
       <ApAlert
         open={exitOpen}
         title={wrapDone ? t("player.exit.doneTitle") : t("player.exit.title")}
-        body={wrapDone ? t("player.exit.doneBody") : live ? ti("exitMessage") : tp("preview.exitBody")}
+        body={wrapDone ? undefined : live ? ti("exitMessage") : tp("preview.exitBody")}
         cancelLabel={t("player.exit.cancel")}
         confirmLabel={wrapDone ? t("player.exit.saveDone") : t("player.exit.confirm")}
         onCancel={() => setExitOpen(false)}

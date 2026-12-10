@@ -2,7 +2,7 @@
   "nav": {
     "method": "So funktioniert es",
     "methodSources": "{n, plural, one {# wissenschaftliche Quelle} other {# wissenschaftliche Quellen}}",
-    "methodLink": "So funktionieren die Gespräche",
+    "methodLink": "So funktioniert es",
     "home": "Evolvea, Startseite",
     "childLink": "Profil von {name}"
   },
@@ -124,11 +124,11 @@
       "when": "{date} · {min} Min.",
       "answers": "Antworten des Kindes",
       "note": "Ihre Notiz",
-      "repeat": "Gespräch wiederholen",
+      "repeat": "Wiederholen",
       "noDetail": "Für diese Übung wird kein detaillierter Eintrag gespeichert.",
       "delete": "Eintrag löschen",
       "deleteTitle": "Diesen Eintrag löschen?",
-      "deleteBody": "Der Eintrag wird endgültig aus dem Fortschritt entfernt. Das lässt sich nicht rückgängig machen.",
+      "deleteBody": "Das lässt sich nicht rückgängig machen.",
       "deleteBodyTherapist": "Der Eintrag wird endgültig aus dem Fortschritt und bei der Logopädie entfernt. Das lässt sich nicht rückgängig machen.",
       "deleteConfirm": "Löschen",
       "deleted": "Eintrag gelöscht.",
@@ -200,12 +200,12 @@
     },
     "materials": "Was Sie brauchen",
     "dialog": {
-      "title": "Sie haben eine andere Übung begonnen",
-      "body": "Sie haben „{title}“ nicht beendet. Wenn Sie „{next}“ beginnen, wird die angefangene Übung verworfen.",
-      "bodyNoTitle": "Sie haben eine andere Übung nicht beendet. Wenn Sie „{next}“ beginnen, wird die angefangene Übung verworfen.",
-      "keep": "Mit der angefangenen weitermachen",
-      "discard": "Verwerfen und neu beginnen",
-      "back": "Zurück"
+      "title": "Ein anderes Gespräch ist offen",
+      "body": "„{title}“ ist nicht beendet.",
+      "bodyNoTitle": "Ein anderes Gespräch ist nicht beendet.",
+      "keep": "Fertig machen",
+      "discard": "Verwerfen und dieses beginnen",
+      "back": "Abbrechen"
     },
     "restartTitle": "Neu beginnen?",
     "restartBody": "Bereits erfasste Antworten werden verworfen.",
@@ -216,7 +216,8 @@
     "repeat": "Noch einmal machen",
     "questionsCount": "{n, plural, one {# Frage} other {# Fragen}}",
     "develops": "Fördert: {what}",
-    "viewAnswers": "Antworten ansehen"
+    "viewAnswers": "Antworten ansehen",
+    "progress": "Angefangen · Frage {n} von {total}"
   },
   "plan": {
     "title": "Der ganze Plan",
@@ -274,7 +275,7 @@
     "principlesMore": "Mehr zu diesen Grundsätzen",
     "whyAll": "Warum diese Methoden wirken",
     "sourcesAll": "Quellen und Methoden",
-    "privacyLine": "Die Daten liegen in der EU. Sie können sie jederzeit im Profil löschen."
+    "privacyLine": "In der EU gespeichert."
   },
   "trust": {
     "line": "Auf Forschung gestützt · Daten in der EU",
@@ -282,7 +283,11 @@
     "whoBody": "Die Gespräche beruhen auf veröffentlichter Forschung zur Sprach- und Denkentwicklung. Sie ersetzen weder Logopäden noch Psychologen.",
     "contact": "Kontakt:",
     "aboutTitle": "Über Evolvea",
-    "aboutBody": "Die Gespräche beruhen auf veröffentlichter Forschung zur Sprach- und Denkentwicklung."
+    "aboutBody": "Die Gespräche beruhen auf veröffentlichter Forschung zur Sprach- und Denkentwicklung.",
+    "contactRow": "Kontakt",
+    "writeEmail": "E-Mail schreiben",
+    "copy": "Adresse kopieren",
+    "copied": "Adresse kopiert."
   },
   "ios": {
     "start": "Starten",
@@ -297,8 +302,7 @@
     "answerHeader": "Was hat das Kind gesagt?",
     "childSaid": "Das Kind sagte",
     "change": "Ändern",
-    "recLine": "Aufnahme · In Vorbereitung",
-    "exitMessage": "Wir speichern, wo Sie aufgehört haben.",
+    "exitMessage": "Sie können später weitermachen.",
     "wrapTitle": "Zum Schluss",
     "when": "{day} {time} · {min} Min.",
     "pickConversation": "Gespräch wählen",
@@ -320,8 +324,12 @@
     "stepsTitle": "So geht es",
     "sourcesTitle": "Worauf es beruht",
     "dataStored": "Was wir speichern",
-    "deleteChildFoot": "Endgültig, samt den Daten des Kindes.",
-    "kids": "Welches Kind übt?",
-    "doneTag": "Fertig"
+    "deleteChildFoot": "Entfernt das Profil des Kindes und alle seine Einträge.",
+    "kids": "Welches Kind?",
+    "doneTag": "Fertig",
+    "dataChild": "Name und Alter des Kindes",
+    "dataAnswers": "Antworten aus den Gesprächen",
+    "dataEmail": "Ihre E-Mail",
+    "tiersCaption": "Die Stufe beschreibt die Antwort, nicht das Kind."
   }
 }

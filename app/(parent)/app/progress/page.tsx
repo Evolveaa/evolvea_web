@@ -50,7 +50,6 @@ export default async function ProgressPage({
     getRecentSessions(child.id, 3650),
   ]);
   const now = new Date();
-  const langAttr = catalog.list[0] && catalog.list[0].lang !== catalog.locale ? catalog.list[0].lang : undefined;
   const fixture = preview === "filled" || preview === "therapist";
   const sessions: SessionRow[] =
     preview === "empty" ? [] : fixture ? fixtureSessions(child.id, (slug) => catalog.bySlug.get(slug)?.title ?? slug, now) : realSessions;
@@ -142,8 +141,10 @@ export default async function ProgressPage({
             </h2>
             <div className="ap-group">
               {g.items.map(({ s, conv }) => {
-                const rowTitle = catalog.bySlug.get(conv.slug)?.title ?? "—";
+                /* a record played in another language than the app's: the sheet says so (and marks the text's language) */
+                const recLang = conv.lang !== catalog.locale ? conv.lang : undefined;
                 const ex = bundles.get(`${conv.slug}|${conv.lang}`);
+                const rowTitle = (recLang ? ex?.title : undefined) ?? catalog.bySlug.get(conv.slug)?.title ?? "—";
                 const quotes = conv.answers.map((a) => savedQuote(ex?.questions[a.i], a));
                 const iso = s.started_at;
                 const day = groupOf(iso).key;
@@ -156,10 +157,11 @@ export default async function ProgressPage({
                     title={rowTitle}
                     when={whenOf(iso)}
                     label={tv("progress.sheet.open", { title: rowTitle })}
-                    lang={langAttr}
+                    lang={recLang}
+                    langBadge={recLang?.toUpperCase()}
                     sessionId={s.id}
                     repeatHref={`/app/conversation/${conv.slug}?from=progress`}
-                    header={tv("ios.when", { day: dayWord, time, min: sessionMinutes(s) })}
+                    header={tv("ios.when", { day: dayWord, time, min: sessionMinutes(s) }) + (recLang ? ` · ${t(`settings.language.${recLang}`)}` : "")}
                     preview={!!preview}
                     defaultOpen={s.id === openId}
                   >
@@ -175,7 +177,6 @@ export default async function ProgressPage({
             {tv("progress.older")}
           </Link>
         )}
-        <p className="ap-gf">{tv("progress.privacyOwn")}</p>
       </div>
     </div>
   );

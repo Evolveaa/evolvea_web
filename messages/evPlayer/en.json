@@ -1,11 +1,11 @@
 {
-  "otherBody": "You have not finished another exercise. If you start “{next}”, that progress will be discarded.",
-  "contentLangNote": "The exercise content is in Slovak.",
+  "otherBody": "Another conversation is not finished.",
+  "contentLangNote": "The conversation is in Slovak.",
   "saving": "Saving…",
   "retry": "Try again",
   "saveError": {
-    "unknown": "The exercise could not be saved. Check your connection and try again. Your answers stay on this device.",
-    "invalid": "The exercise cannot be saved right now. Your answers stay on this device, please try again later."
+    "unknown": "The conversation was not saved. Check your connection.",
+    "invalid": "The conversation cannot be saved right now. Try again later."
   },
   "note": {
     "title": "Note for your speech therapist (optional)",
@@ -30,8 +30,7 @@
     "needs": "A small hint"
   },
   "expandPicture": "Show the picture full screen",
-  "pictureCaption": "Picture {n} of {total} · show it to the child",
-  "pictureCaptionOne": "Show it to the child",
+  "pictureCaption": "{n} of {total}",
   "showPictureN": "Show picture {n}",
   "wrapTitle": "Today you went through {n, plural, =1 {one question} =2 {two questions} =3 {three questions} =4 {four questions} =5 {five questions} =6 {six questions} =7 {seven questions} =8 {eight questions} =9 {nine questions} =10 {ten questions} =11 {eleven questions} =12 {twelve questions} =13 {thirteen questions} =14 {fourteen questions} =15 {fifteen questions} other {# questions}} together",
   "nextQuestion": "Next question",
@@ -39,18 +38,17 @@
   "textSizeOpen": "Text size",
   "wrapTitleNone": "Thank you for the time together.",
   "pick": "Which answer was closest?",
-  "record": {
-    "label": "Start recording",
-    "soon": "Coming soon",
-    "toast": "We are preparing recording and evaluation of the answers.",
-    "aria": "Start recording – coming soon"
-  },
   "done": {
     "title": "Done",
     "at": "{title} · {date}",
     "back": "Back to exercises",
     "answers": "View answers",
-    "reflectTitle": "5 more minutes?",
-    "reflectBody": "A short reflection"
+    "reflectTitle": "Short reflection · 5 min"
+  },
+  "record": {
+    "label": "Start recording",
+    "soon": "Coming soon",
+    "toast": "We are preparing recording and evaluation of the answers.",
+    "aria": "Start recording – coming soon"
   }
 }

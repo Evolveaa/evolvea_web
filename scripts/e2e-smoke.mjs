@@ -255,21 +255,20 @@ let cvSeeded = true;
     await seen(page.getByText("Nastavenia", { exact: true }).first(), "settings group");
     await seen(page.locator('main a[href="/app/profile/about"]').first(), "Ako to funguje row");
     await seen(page.getByText("Odhlásiť sa").first(), "sign-out row");
-    expect((await page.getByText("Vymazať údaje dieťaťa").count()) === 0, "Profil shows the child-data deletion (it lives under Moje údaje)");
-    await seen(page.getByText("Vymazať účet a údaje").first(), "delete account row");
+    expect((await page.getByText("Vymazať údaje dieťaťa").count()) === 0, "Profil shows the child-data deletion (it lives in Upraviť dieťa)");
+    expect((await page.getByText("Vymazať účet a údaje").count()) === 0, "Profil shows the account deletion (it lives at the bottom of Moje údaje)");
     await seen(page.getByText("Údaje sú uložené v EÚ.").first(), "EU line");
     await seen(page.getByRole("button", { name: /Pridať ďalšie dieťa/ }), "Pridať dieťa row in the child group");
     await shot(page, "14-parent-profile");
-    // the deletions live under Súkromie a údaje > Vaše údaje
+    // Moje údaje: what is stored, the policy and the contact (deleting the child lives in "Upraviť dieťa")
     await go(page, "/app/profile/privacy");
-    await seen(page.getByRole("heading", { name: "Vaše údaje" }), "Vaše údaje section");
-    await seen(page.getByText("Vymazať údaje dieťaťa").first(), "delete child data row");
-    await seen(page.getByRole("link", { name: /Celé zásady ochrany súkromia/ }), "link to the full policy");
-    await seen(page.getByRole("link", { name: "info@evolvea.sk" }).first(), "contact");
+    await seen(page.getByRole("heading", { name: "Čo ukladáme" }), "Čo ukladáme section");
+    await seen(page.getByRole("link", { name: /Zásady ochrany súkromia/ }), "link to the full policy");
+    await seen(page.getByRole("button", { name: /Kontakt/ }).first(), "contact");
+    await seen(page.getByText("Vymazať účet a údaje").first(), "delete account row");
     await shot(page, "14b-parent-privacy");
     await assertCalm(page, "profile");
     await go(page, "/app/profile/about");
-    await seen(page.getByText(/Postavené na výskume · Údaje v EÚ/).first(), "trust line on Ako to funguje");
     await seen(page.getByRole("heading", { name: "O Evolvei" }), "About Evolvea block (no names yet)");
     expect((await page.locator(".v2-m-qt").count()) === 0, "question-type grid is back");
     await seen(page.locator("#vyskum"), "#vyskum section");
@@ -304,7 +303,7 @@ let cvSeeded = true;
     // "Začať" (or "Pokračovať" when a draft exists: start over for a deterministic run)
     await go(page, `/app/play/${CV}?restart=1`);
     await seen(page.locator(".ap-ptop"), "player top bar");
-    // ONE story screen: the title, "Najprv povedzte", the pictures and ONE "Ďalej"
+    // ONE story screen: the title, "Najprv povedzte", the pictures and ONE "Na otázky"
     expect((await stepName(page)) === "Čo sem nepatrí?", `starts at ${await stepName(page)}`);
     await seen(page.getByText("Najprv povedzte", { exact: true }), "setup card");
     await seen(page.getByText("Ukážte dieťaťu", { exact: true }).first(), "pictures kicker");
@@ -324,37 +323,21 @@ let cvSeeded = true;
       // every new question starts with nothing selected, and the primary button is disabled
       expect((await page.locator(".ap-answer--on").count()) === 0, `question ${q} starts with a selection`);
       expect((await page.locator(".ap-say").count()) === 0, `question ${q} shows a "Povedzte" card before a pick`);
-      // the legend of the three marks is always there; the recording placeholder is one quiet line that says "V príprave"
-      expect((await page.locator(".ap-legend").count()) === 1, `legend count on question ${q}`);
-      expect((await page.locator('.ap-rec[aria-disabled="true"]').count()) === 1, `recording placeholder missing on question ${q}`);
-      await seen(page.locator(".ap-rec").getByText("Nahrávanie · V príprave", { exact: true }), "recording placeholder line");
-      await seen(page.getByRole("button", { name: "Dieťa povedalo niečo iné" }), `skip link before a pick on question ${q}`);
-      expect(await page.locator(".ap-btns button").last().isDisabled(), `primary enabled on question ${q} before a pick`);
+      // the legend of the three marks is shown once, on the first question; there is no recording teaser in the flow
+      expect((await page.locator(".ap-legend").count()) === (q === 1 ? 1 : 0), `legend count on question ${q}`);
+      expect((await page.locator(".ap-rec").count()) === 0, `recording teaser still present on question ${q}`);
+      await seen(page.getByRole("radio", { name: "Niečo iné" }), `"Niečo iné" row before a pick on question ${q}`);
+      expect((await page.locator(".ap-btns button").last().getAttribute("aria-disabled")) === "true", `primary enabled on question ${q} before a pick`);
       // tap a model answer: the row tints, then the other five disappear and "Povedzte" shows
-      const rows = page.locator(".ap-answer[role=radio]");
+      const rows = page.locator(".ap-answer[role=radio]:not(.ap-answer--other)");
       expect((await rows.count()) === 6, `question ${q} has ${await rows.count()} model answers`);
       await rows.nth((q - 1) % 6).click();
       await page.waitForTimeout(500);
       expect((await rows.count()) === 0, `the other answers stay after a pick on question ${q}`);
       await seen(page.locator(".ap-answer--picked"), `picked answer on question ${q}`);
       await seen(page.locator(".ap-say"), `"Povedzte" card on question ${q}`);
-      expect((await page.getByRole("button", { name: "Dieťa povedalo niečo iné" }).count()) === 0, `skip link stays after a pick on question ${q}`);
+      expect((await page.getByRole("radio", { name: "Niečo iné" }).count()) === 0, `"Niečo iné" row stays after a pick on question ${q}`);
       if (q === 1) {
-        // the recording placeholder must not touch the microphone nor send anything
-        await page.evaluate(() => {
-          window.__mic = 0;
-          const md = navigator.mediaDevices;
-          if (md) md.getUserMedia = async () => { window.__mic++; throw new Error("blocked"); };
-        });
-        const writes = [];
-        const onReq = (r) => { if (r.method() !== "GET" && r.method() !== "HEAD" && r.method() !== "OPTIONS") writes.push(`${r.method()} ${r.url()}`); };
-        page.on("request", onReq);
-        await page.locator(".ap-rec").dispatchEvent("click");
-        await page.waitForTimeout(400);
-        page.off("request", onReq);
-        expect((await page.evaluate(() => window.__mic)) === 0, "recording placeholder asked for the microphone");
-        expect(writes.length === 0, `recording placeholder sent a request: ${writes.join(", ")}`);
-        await seen(page.getByText("Nahrávanie a vyhodnotenie odpovedí pripravujeme."), "recording toast");
         await shot(page, "23a-cv-question-picked", false);
       }
       // "Zmeniť" brings the six back; another tap switches the pick, tapping the marked row clears it
@@ -458,7 +441,7 @@ let cvSeeded = true;
     await shot(page, "32-legacy-play", false);
     await page.getByRole("button", { name: "Zavrieť cvičenie" }).click();
     await seen(page.getByRole("alertdialog"), "quit dialog");
-    await page.getByRole("button", { name: "Ukončiť", exact: true }).click();
+    await page.getByRole("button", { name: "Prerušiť", exact: true }).click();
     // opened from the plan (?from=plan), so closing returns there
     await page.waitForURL((u) => u.pathname === "/app/plan", { timeout: 60_000 });
     assertClean(page, "legacy player");

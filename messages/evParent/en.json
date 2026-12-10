@@ -71,7 +71,7 @@
     "linked": "Your child is linked with the therapist."
   },
   "detail": {
-    "deNote": "The exercise content is in Slovak.",
+    "deNote": "The conversation is in Slovak.",
     "activate": "Activate subscription"
   },
   "plan": {
@@ -174,8 +174,8 @@
     "cancelSubBody": "Access to the exercises ends. Your plan, history and messages stay saved, and you can renew the subscription at any time.",
     "cancelSubConfirm": "Cancel subscription",
     "cancelSubKeep": "Keep subscription",
-    "deleteChild": "Delete child’s data",
-    "deleteTitle": "Delete all of {value}’s data?",
+    "deleteChild": "Delete child",
+    "deleteTitle": "Delete the child’s data?",
     "deleteBody": "This permanently removes the child’s profile, plan, every exercise record and the messages with the therapist. It cannot be undone.",
     "deleteConfirm": "Delete permanently",
     "deleteKeep": "Keep data",
@@ -248,8 +248,8 @@
         "c": "Your sign-in account",
         "bSolo": "Any recorded answers"
       },
-      "irreversible": "This cannot be undone. We cannot restore any of it.",
-      "typeLabel": "To confirm, type {word}",
+      "irreversible": "This can’t be undone.",
+      "typeLabel": "To confirm, type {word}.",
       "deleteWord": "DELETE",
       "deleteConfirm": "Delete account for good",
       "deleting": "Deleting…",
@@ -264,10 +264,12 @@
     "statConversations": "{n, plural, one {# conversation} other {# conversations}}",
     "statExercises": "{n, plural, one {# exercise} other {# exercises}}",
     "ageLabel": "Child's age",
-    "deleteBodySolo": "The child's profile and all conversation records will be permanently deleted. This cannot be undone.",
+    "deleteBodySolo": "{name}: the profile and all records will be removed. This can’t be undone.",
     "help": "Help",
     "yourData": "Your data",
-    "privacyPolicy": "Full privacy policy"
+    "privacyPolicy": "Privacy policy",
+    "signOutTitle": "Sign out?",
+    "signingOut": "Signing out…"
   },
   "about": {
     "intro": "How the exercises work, the research behind them and what is good to know.",

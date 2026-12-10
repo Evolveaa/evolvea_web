@@ -1,13 +1,28 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useRef, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { AuthField, BackLink, FieldFoot } from "@/components/ios/auth";
+import { AuthField, BackLink, FieldFoot, shake, SubmitButton, useFormError } from "@/components/ios/auth";
 import { requestPasswordResetAction, type ResetRequestState } from "@/lib/auth/reset-actions";
 
 export default function ForgotPasswordForm() {
   const t = useTranslations("evAuth");
   const [state, action, pending] = useActionState<ResetRequestState, FormData>(requestPasswordResetAction, null);
+
+  const { error, onInput, setClientError } = useFormError(state, state?.error ? t(`forgot.errors.${state.error}`) : undefined);
+  const groupRef = useRef<HTMLDivElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    const email = emailRef.current?.value.trim() ?? "";
+    if (email.includes("@")) {
+      setClientError(undefined);
+      return;
+    }
+    e.preventDefault();
+    setClientError(t(email ? "errors.emailInvalid" : "errors.required"));
+    shake(groupRef.current);
+    emailRef.current?.focus();
+  }
 
   if (state?.sent) {
     return (
@@ -24,9 +39,9 @@ export default function ForgotPasswordForm() {
         </div>
         <form action={action}>
           <input type="hidden" name="email" value={state.values?.email ?? ""} />
-          <button type="submit" className="ap-btn ap-btn--plain" disabled={pending}>
-            {pending ? t("forgot.sending") : t("forgot.sendAgain")}
-          </button>
+          <SubmitButton className="ap-btn ap-btn--plain" pending={pending} busyLabel={t("forgot.sending")}>
+            {t("forgot.sendAgain")}
+          </SubmitButton>
         </form>
       </>
     );
@@ -38,15 +53,14 @@ export default function ForgotPasswordForm() {
       <h1 className="ap-large ap-auth-title">{t("forgot.title")}</h1>
       <p className="ap-auth-lead">{t("forgot.lead")}</p>
 
-      <form action={action}>
-        <div className="ap-group">
-          <AuthField id="email" name="email" type="email" label={t("forgot.email")} placeholder={t("login.emailHint")} autoComplete="email" defaultValue={state?.values?.email} error={!!state?.error} required />
+      <form action={action} onSubmit={onSubmit} onInput={onInput} noValidate>
+        <div className="ap-group" ref={groupRef}>
+          <AuthField ref={emailRef} id="email" name="email" type="email" label={t("forgot.email")} autoComplete="email" inputMode="email" enterKeyHint="send" defaultValue={state?.values?.email} error={!!error} />
         </div>
-        {state?.error && <FieldFoot>{t(`forgot.errors.${state.error}`)}</FieldFoot>}
-        <div className="ap-sp-s" />
-        <button type="submit" className="ap-btn" disabled={pending}>
-          {pending ? t("forgot.sending") : t("forgot.send")}
-        </button>
+        <div className="ap-errslot">{error && <FieldFoot>{error}</FieldFoot>}</div>
+        <SubmitButton pending={pending} busyLabel={t("forgot.sending")}>
+          {t("forgot.send")}
+        </SubmitButton>
       </form>
     </>
   );

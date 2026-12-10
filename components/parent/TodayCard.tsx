@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { AreaSquare, type AreaKind } from "@/components/ios/ui";
+import { AreaSquare, Chevron, type AreaKind } from "@/components/ios/ui";
+import { nbspShort } from "@/components/conversation/text";
 import { useDraftSource } from "@/components/parent/progressDraft";
 import { draftQuestionNumber } from "@/lib/conversation/session";
 import type { DraftHint } from "@/lib/conversation/draftHint";
@@ -41,16 +42,17 @@ export function TodayCard({
   const n = resume ? draftQuestionNumber(resume.step, resume.questions) : 0;
   return (
     <section className="ap-today" aria-labelledby="ap-today-t">
-      <div className="ap-today__head">
+      <Link href={`/app/conversation/${card.slug}`} className="ap-today__head" aria-labelledby="ap-today-t">
         <AreaSquare area={card.area} size={44} />
-        <div style={{ minWidth: 0 }}>
+        <div style={{ minWidth: 0, flex: 1 }}>
           <p className="ap-kicker">{resume ? t("resumeKicker") : t("todayKicker")}</p>
           <h2 id="ap-today-t" className="ap-title3" style={{ marginTop: 1 }} lang={card.lang}>
-            <Link href={`/app/conversation/${card.slug}`}>{card.title}</Link>
+            {nbspShort(card.title)}
           </h2>
           {resume && <p className="ap-sub ap-sec">{tv("position", { n, total: card.questions })}</p>}
         </div>
-      </div>
+        <Chevron />
+      </Link>
       <Link href={`/app/play/${card.slug}`} className="ap-btn ap-btn--wide">
         {resume ? t("continue") : t("start")}
       </Link>

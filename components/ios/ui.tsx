@@ -41,6 +41,11 @@ export const Ic = {
       <path d="M1.5 1.5L6.5 7l-5 5.5" />
     </svg>
   ),
+  search: ({ size = 48 }: P) => stroke(<><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L21 21" /></>, size, 1.4),
+  /** arrow.up.right: a row that leaves the app (the browser, the mail app) */
+  external: ({ size = 13 }: P) => stroke(<path d="M8 6h10v10M18 6L6 18" />, size, 2.4),
+  eye: ({ size = 22 }: P) => stroke(<><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" /><circle cx="12" cy="12" r="3.2" /></>, size, 1.7),
+  eyeOff: ({ size = 22 }: P) => stroke(<><path d="M9.9 5.7A10 10 0 0112 5.5c6.4 0 10 6.5 10 6.5a17 17 0 01-3.2 3.9M6.3 7.3A16.6 16.6 0 002 12s3.6 6.5 10 6.5c1.5 0 2.9-.4 4.1-.9" /><path d="M9.9 9.9a3.2 3.2 0 004.2 4.2M3 3l18 18" /></>, size, 1.7),
   chevL: () => (
     <svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M10 2L2 10l8 8" />
@@ -74,10 +79,22 @@ export const Ic = {
       : stroke(<><circle cx="12" cy="12" r="9.6" /><circle cx="12" cy="9.8" r="3.4" /><path d="M5.9 18.6c1.4-2.2 3.6-3.4 6.1-3.4s4.7 1.2 6.1 3.4" /></>, 26, 1.7),
 };
 
+/** The activity indicator inside a busy button: spins, and says what is going on to screen readers. */
+export function Spinner({ label }: { label: string }) {
+  return (
+    <>
+      <span className="ap-spin" aria-hidden="true" />
+      <span className="ap-vh" role="status">
+        {label}
+      </span>
+    </>
+  );
+}
+
 export type AreaKind = "stories" | "logic" | "feelings" | "sounds" | "thinking";
 const GLYPH: Record<AreaKind, (s: number) => ReactNode> = {
   stories: (s) => fill(<><path d="M2.8 5.6c3.1-1 6.3-.7 8.5 1.1v12.8c-2.3-1.5-5.4-1.8-8.5-1z" /><path d="M21.2 5.6c-3.1-1-6.3-.7-8.5 1.1v12.8c2.3-1.5 5.4-1.8 8.5-1z" /></>, s),
-  logic: (s) => fill(<path transform="translate(.6 .7)" d="M4.5 8.2h3.4a2.45 2.45 0 114.9 0h3.4v3.4a2.45 2.45 0 110 4.9v3.4H12.8a2.45 2.45 0 00-4.9 0H4.5z" />, s),
+  logic: (s) => fill(<path d="M10 3.5a2.5 2.5 0 015 0V5h4a1 1 0 011 1v4h-1.5a2.5 2.5 0 000 5H20v4a1 1 0 01-1 1h-4v-1.5a2.5 2.5 0 00-5 0V20H6a1 1 0 01-1-1v-4h1.5a2.5 2.5 0 000-5H5V6a1 1 0 011-1h4z" />, s),
   feelings: (s) => fill(<path d="M12 20.6c-.3 0-.6-.1-.8-.3C8.6 18.3 3 14.3 3 9.4 3 6.6 5.1 4.4 7.8 4.4c1.8 0 3.3 1 4.2 2.4.9-1.4 2.4-2.4 4.2-2.4 2.7 0 4.8 2.2 4.8 5 0 4.9-5.6 8.9-8.2 10.9-.2.2-.5.3-.8.3z" />, s),
   sounds: (s) => stroke(<path d="M4 10.5v3M8 7v10M12 3.8v16.4M16 7.8v8.4M20 10v4" />, s, 2.4),
   thinking: (s) => (
@@ -119,6 +136,15 @@ export function Chevron() {
   return (
     <span className="ap-chev" aria-hidden="true">
       <Ic.chevR />
+    </span>
+  );
+}
+
+/** Trailing mark of a row that leaves the app (instead of the push chevron). */
+export function External() {
+  return (
+    <span className="ap-chev" aria-hidden="true">
+      <Ic.external />
     </span>
   );
 }

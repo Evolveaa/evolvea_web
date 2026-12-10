@@ -1,11 +1,11 @@
 {
-  "otherBody": "Sie haben eine andere Übung nicht beendet. Wenn Sie „{next}“ beginnen, geht der bisherige Stand verloren.",
-  "contentLangNote": "Die Übungsinhalte sind auf Slowakisch.",
+  "otherBody": "Ein anderes Gespräch ist nicht beendet.",
+  "contentLangNote": "Das Gespräch ist auf Slowakisch.",
   "saving": "Wird gespeichert…",
   "retry": "Erneut versuchen",
   "saveError": {
-    "unknown": "Die Übung konnte nicht gespeichert werden. Prüfen Sie die Verbindung und versuchen Sie es erneut. Die Antworten bleiben auf diesem Gerät.",
-    "invalid": "Die Übung lässt sich gerade nicht speichern. Die Antworten bleiben auf diesem Gerät, versuchen Sie es später noch einmal."
+    "unknown": "Das Gespräch wurde nicht gespeichert. Prüfen Sie die Verbindung.",
+    "invalid": "Das Gespräch lässt sich gerade nicht speichern. Versuchen Sie es später noch einmal."
   },
   "note": {
     "title": "Notiz für den Logopäden (optional)",
@@ -30,8 +30,7 @@
     "needs": "Kleiner Hinweis"
   },
   "expandPicture": "Bild im Vollbild anzeigen",
-  "pictureCaption": "Bild {n} von {total} · dem Kind zeigen",
-  "pictureCaptionOne": "Dem Kind zeigen",
+  "pictureCaption": "{n} von {total}",
   "showPictureN": "Bild {n} anzeigen",
   "wrapTitle": "Heute haben Sie zusammen {n, plural, =1 {eine Frage} =2 {zwei Fragen} =3 {drei Fragen} =4 {vier Fragen} =5 {fünf Fragen} =6 {sechs Fragen} =7 {sieben Fragen} =8 {acht Fragen} =9 {neun Fragen} =10 {zehn Fragen} =11 {elf Fragen} =12 {zwölf Fragen} =13 {dreizehn Fragen} =14 {vierzehn Fragen} =15 {fünfzehn Fragen} other {# Fragen}} geschafft",
   "nextQuestion": "Nächste Frage",
@@ -39,18 +38,17 @@
   "textSizeOpen": "Textgröße",
   "wrapTitleNone": "Danke für die gemeinsame Zeit.",
   "pick": "Welche Antwort kam am nächsten?",
-  "record": {
-    "label": "Aufnahme starten",
-    "soon": "In Vorbereitung",
-    "toast": "Aufnahme und Auswertung der Antworten sind in Vorbereitung.",
-    "aria": "Aufnahme starten – in Vorbereitung"
-  },
   "done": {
     "title": "Fertig",
     "at": "{title} · {date}",
     "back": "Zurück zu den Übungen",
     "answers": "Antworten ansehen",
-    "reflectTitle": "Noch 5 Minuten?",
-    "reflectBody": "Eine kurze Reflexion"
+    "reflectTitle": "Kurze Reflexion · 5 Min."
+  },
+  "record": {
+    "label": "Aufnahme starten",
+    "soon": "In Vorbereitung",
+    "toast": "Aufnahme und Auswertung der Antworten sind in Vorbereitung.",
+    "aria": "Aufnahme starten – in Vorbereitung"
   }
 }

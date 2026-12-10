@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { reducedMotion, useIsClient, useModal, usePresence } from "@/components/ds/useModal";
 import { Ic } from "@/components/ios/ui";
@@ -42,9 +42,10 @@ function Dots({ pictures, index, onGo }: { pictures: ConversationPicture[]; inde
 
 function Caption({ index, total }: { index: number; total: number }) {
   const t = useTranslations("evPlayer");
+  if (total < 2) return null;
   return (
     <p className="ap-cap" aria-live="polite">
-      {total > 1 ? t("pictureCaption", { n: index + 1, total }) : t("pictureCaptionOne")}
+      {t("pictureCaption", { n: index + 1, total })}
     </p>
   );
 }
@@ -196,7 +197,7 @@ export function PictureCarousel({
 /** The description of the picture on show (for the parent only), in 15 pt secondary under the picture. */
 export function PictureDescription({ text, general, lang }: { text: string; general: string; lang?: string }) {
   return (
-    <div className="ap-sub ap-sec" style={{ marginTop: 14 }} lang={lang}>
+    <div className="ap-gf" style={{ padding: "12px 4px 0" }} lang={lang}>
       <RichText text={text} />
       {general && <RichText text={general} />}
     </div>
@@ -221,18 +222,17 @@ export function QuestionPicture({
 }) {
   const t = useTranslations("ev");
   const n = pictures.length;
-  const [shown, setShown] = useState(Math.min(current, n - 1));
+  const shown = Math.min(current, n - 1);
   const p = pictures[shown];
   return (
-    <div className="ap-pics">
-      <div className="ap-pic">
-        <button type="button" className="ap-pics__slide" style={{ width: "100%" }} onClick={() => onOpen(shown)} aria-label={`${t("player.openPicture")}: ${p.alt}`} lang={lang}>
+    <div className="ap-group">
+      <button type="button" className="ap-row ap-pstrip" onClick={() => onOpen(shown)} aria-label={`${t("player.openPicture")}: ${p.alt}`} aria-haspopup="dialog" lang={lang}>
+        <span className="ap-pic ap-pic--thumb">
           <Picture key={p.src} src={p.src} eager />
-        </button>
-        <ExpandButton onClick={() => onOpen(shown)} />
-      </div>
-      <Caption index={shown} total={n} />
-      {n > 1 && <Dots pictures={pictures} index={shown} onGo={setShown} />}
+        </span>
+        <span className="ap-grow">{t("player.pictureOf", { n: shown + 1, total: n })}</span>
+        <Ic.expand size={16} />
+      </button>
     </div>
   );
 }

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import type { MouseEvent, ReactNode } from "react";
+import { useState, type MouseEvent, type ReactNode } from "react";
 import { ChildProvider, type KidOption, type NavChild } from "@/components/parent/ChildSwitch";
 import { Ic } from "@/components/ios/ui";
 import { activeTabIndex, isUnder } from "@/lib/ui/nav";
@@ -40,6 +40,8 @@ export function ParentNav({ bare, child, kids, children }: ParentNavProps) {
   const t = useTranslations("ev");
   const tp = useTranslations("evParent");
   const pathname = usePathname() ?? "/app";
+  // the tapped tab lights up at once; the server answer (and the new pathname) only confirms it
+  const [tapped, setTapped] = useState<{ from: string; i: number } | null>(null);
 
   const skip = (
     <a className="ap-skip skip-link" href="#main" onClick={skipToMain}>
@@ -61,7 +63,8 @@ export function ParentNav({ bare, child, kids, children }: ParentNavProps) {
     { href: "/app/progress", label: t("tabs.progress"), icon: Ic.tabChart },
     { href: "/app/profile", label: t("tabs.profile"), icon: Ic.tabPerson, activeFor: ["/app/checkout"] },
   ];
-  const active = activeTabIndex(tabs, pathname);
+  const routeActive = activeTabIndex(tabs, pathname);
+  const active = tapped && tapped.from === pathname ? tapped.i : routeActive;
   const showTabs = !BARE.some((p) => isUnder(pathname, p));
 
   return (
@@ -75,7 +78,7 @@ export function ParentNav({ bare, child, kids, children }: ParentNavProps) {
           <div className="ap-tabfade" aria-hidden="true" />
           <nav className="ap-tabbar" aria-label={tp("nav.label")}>
             {tabs.map((tab, i) => (
-              <Link key={tab.href} href={tab.href} className="ap-tab" aria-current={i === active ? "page" : undefined}>
+              <Link key={tab.href} href={tab.href} className="ap-tab" aria-current={i === active ? "page" : undefined} onClick={() => i !== routeActive && setTapped({ from: pathname, i })}>
                 <tab.icon on={i === active} />
                 {tab.label}
               </Link>

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { showToast } from "@/components/ds/Toasts";
 import { ApAlert, ApSheet } from "@/components/ios/Overlays";
-import { Ic } from "@/components/ios/ui";
+import { Ic, Spinner } from "@/components/ios/ui";
 import { clearAllDrafts } from "@/lib/conversation/draft";
 import { appHome } from "@/lib/native/bridge";
 import { deleteChildAction } from "@/lib/parent/actions";
@@ -19,14 +19,14 @@ export function DeleteChildData({ childId, childName }: { childId: string; child
   const [pending, startTransition] = useTransition();
   return (
     <>
-      <button type="button" className="ap-row ap-red" style={{ justifyContent: "center" }} onClick={() => setOpen(true)}>
+      <button type="button" className="ap-row ap-row--center ap-red" onClick={() => setOpen(true)}>
         {t("deleteChild")}
       </button>
       <ApAlert
         variant="alert"
         open={open}
-        title={t("deleteTitle", { value: childName })}
-        body={t("deleteBodySolo")}
+        title={t("deleteTitle")}
+        body={t("deleteBodySolo", { name: childName })}
         confirmLabel={t("deleteConfirm")}
         cancelLabel={t("deleteKeep")}
         destructive
@@ -64,7 +64,11 @@ export function DeleteAccount({ preview }: { preview?: "delete-account" | "delet
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const word = ta("deleteWord");
-  const typedOk = typed.trim().toLocaleUpperCase() === word.toLocaleUpperCase();
+  /* compared without diacritics: "VYMAZAT" works on a keyboard where "Ť" needs a long press */
+  const norm = (x: string) => x.normalize("NFD").replace(/\p{M}/gu, "").trim().toLocaleUpperCase();
+  const typedOk = norm(typed) === norm(word);
+
+  const typeParts = ta("typeLabel", { word }).split(word);
 
   const close = () => {
     setOpen(false);
@@ -94,11 +98,8 @@ export function DeleteAccount({ preview }: { preview?: "delete-account" | "delet
 
   return (
     <>
-      <button type="button" className="ap-row" aria-haspopup="dialog" onClick={() => setOpen(true)}>
-        <span className="ap-grow">{t("deleteAccount")}</span>
-        <span className="ap-chev" aria-hidden="true">
-          <Ic.chevR />
-        </span>
+      <button type="button" className="ap-row ap-row--center ap-red" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        {t("deleteAccount")}
       </button>
       <ApSheet open={open} onClose={wiped ? leave : close} title={wiped ? ta("deletedTitle") : ta("deleteTitle")}>
         {wiped ? (
@@ -128,16 +129,20 @@ export function DeleteAccount({ preview }: { preview?: "delete-account" | "delet
             </ul>
             <p className="ap-gf">{ta("irreversible")}</p>
             <div className="ap-sp-s" />
-            <div className="ap-gh">{ta("typeLabel", { word })}</div>
             <div className="ap-group">
               <label className="ap-field">
                 <span className="ap-vh">{ta("typeLabel", { word })}</span>
-                <input value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" autoCapitalize="characters" spellCheck={false} />
+                <input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={word} enterKeyHint="done" autoComplete="off" autoCapitalize="characters" spellCheck={false} />
               </label>
             </div>
+            <p className="ap-gf" aria-hidden="true">
+              {typeParts[0]}
+              <b>{word}</b>
+              {typeParts.slice(1).join(word)}
+            </p>
             {error && <p className="ap-gf ap-red">{error}</p>}
-            <button type="submit" className="ap-btn ap-btn--red ap-btn--wide" style={{ marginTop: 20 }} disabled={!typedOk || pending}>
-              {pending ? ta("deleting") : ta("deleteConfirm")}
+            <button type="submit" className="ap-btn ap-btn--red ap-btn--wide" style={{ marginTop: 20 }} disabled={!typedOk} aria-busy={pending || undefined}>
+              {pending ? <Spinner label={ta("deleting")} /> : ta("deleteConfirm")}
             </button>
           </form>
         )}

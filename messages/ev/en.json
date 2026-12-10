@@ -237,18 +237,17 @@
     "textSmaller": "Smaller text",
     "textLarger": "Larger text",
     "exit": {
-      "title": "Leave the conversation?",
+      "title": "Pause the conversation?",
       "body": "We will save where you are. You can continue later.",
-      "confirm": "End",
-      "cancel": "Keep talking",
-      "discard": "Discard progress",
-      "doneTitle": "Finished the conversation?",
-      "doneBody": "You have been through every question. We will save it as done.",
-      "saveDone": "Save as done"
+      "confirm": "Pause",
+      "cancel": "Keep going",
+      "discard": "Discard",
+      "doneTitle": "Save the conversation?",
+      "saveDone": "Save"
     },
-    "toQuestions": "On to the questions",
+    "toQuestions": "To the questions",
     "forParent": "For you, not to read aloud",
-    "skipQuestion": "My child said something else",
+    "skipQuestion": "Something else",
     "whichExample": "What was your child's answer most like?",
     "showAllShort": "All",
     "allAnswers": "Example answers",
@@ -259,16 +258,17 @@
     "openPicture": "Enlarge picture",
     "pictureViewer": "Full-screen picture",
     "other": {
-      "title": "Another exercise is in progress",
-      "body": "You have not finished “{title}”. If you start “{next}”, that progress will be discarded.",
-      "keep": "Continue that exercise",
-      "discard": "Discard and start new"
+      "title": "Another conversation is in progress",
+      "body": "“{title}” is not finished.",
+      "keep": "Finish it",
+      "discard": "Discard and start this one"
     },
     "showStory": "Show the story",
     "showInstructions": "Show instructions",
     "showPictures": "Show pictures",
     "prepare": "Get ready: {materials}",
-    "reflectNext": "Continue with a short reflection (5 min)"
+    "reflectNext": "Continue with a short reflection (5 min)",
+    "otherFollowUp": "Interesting. Can you tell me more?"
   },
   "summary": {
     "title": "Exercise complete",
@@ -353,7 +353,7 @@
       "sk": "Slovenčina",
       "en": "English",
       "de": "Deutsch",
-      "deHint": "Exercise content stays in Slovak."
+      "deHint": "Conversations stay in Slovak."
     },
     "themeLabel": "Appearance",
     "theme": {

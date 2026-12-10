@@ -36,6 +36,8 @@ export interface ConversationDraft {
   answers: (Tier | null)[];
   /** Examples the parent actively picked ("Ktorej odpovedi sa podobala?"), by question index. */
   examples: ExamplePicks;
+  /** Questions where the parent chose "Niečo iné": no tier is recorded (the answer stays null), but the question counts as handled. */
+  others?: number[];
 }
 
 export const PREVIEW_SCOPE = "preview";
@@ -49,7 +51,7 @@ const isRecord = (v: unknown): v is Record<string, unknown> =>
 /** A stored draft is used only if the player can render it; anything else is dropped. */
 function validDraft(v: unknown): ConversationDraft | null {
   if (!isRecord(v)) return null;
-  const { slug, startedAt, step, answers, examples, sessionId, activeMs, lastActiveAt } = v;
+  const { slug, startedAt, step, answers, examples, others, sessionId, activeMs, lastActiveAt } = v;
   if (!isConversationSlug(slug)) return null;
   if (typeof startedAt !== "string" || !Number.isFinite(Date.parse(startedAt))) return null;
   if (typeof step !== "number" || !Number.isInteger(step) || step < 0 || step > 100) return null;
@@ -63,6 +65,9 @@ function validDraft(v: unknown): ConversationDraft | null {
         picks[i] = x;
     }
   }
+  const otherPicks = Array.isArray(others)
+    ? [...new Set(others.filter((i): i is number => Number.isInteger(i) && i >= 0 && i < answers.length && answers[i] === null))]
+    : [];
   const timing =
     typeof activeMs === "number" && Number.isFinite(activeMs) && activeMs >= 0 && typeof lastActiveAt === "string" && Number.isFinite(Date.parse(lastActiveAt))
       ? { activeMs, lastActiveAt }
@@ -76,6 +81,7 @@ function validDraft(v: unknown): ConversationDraft | null {
     step,
     answers: answers as (Tier | null)[],
     examples: picks,
+    ...(otherPicks.length ? { others: otherPicks } : {}),
   };
 }
 
@@ -230,10 +236,18 @@ export interface DraftActions {
   answer(i: number, tier: Tier | null): void;
   /** Pick a model answer in one write: tier + its index within the tier (null tier clears both). */
   pick(i: number, tier: Tier | null, example?: ExampleIndex): void;
+  /** Mark (or unmark) question `i` as "Niečo iné": clears its tier and example pick. */
+  other(i: number, on: boolean): void;
   /** The parent actively picked example 0/1 of the chosen tier (null clears the pick). */
   setExample(i: number, example: ExampleIndex | null): void;
   /** Drop the draft (after saving, "Zahodiť rozpracované", `?restart=1`). */
   discard(): void;
+}
+
+/** `others` without question `i` (undefined when none is left, so drafts without "Niečo iné" stay as they were). */
+function without(others: number[] | undefined, i: number): number[] | undefined {
+  const rest = (others ?? []).filter((x) => x !== i);
+  return rest.length ? rest : undefined;
 }
 
 /** Mutations of the scope's draft. All no-ops when there is no draft (except `start`). */
@@ -280,7 +294,7 @@ export function draftActions(scope: string): DraftActions {
         answers[i] = tier;
         const examples = { ...d.examples };
         delete examples[i];
-        return { ...d, answers, examples };
+        return { ...d, answers, examples, others: without(d.others, i) };
       });
     },
     pick(i, tier, example = 0) {
@@ -291,7 +305,18 @@ export function draftActions(scope: string): DraftActions {
         const examples = { ...d.examples };
         if (tier && (example === 0 || example === 1)) examples[i] = example;
         else delete examples[i];
-        return { ...d, answers, examples };
+        return { ...d, answers, examples, others: without(d.others, i) };
+      });
+    },
+    other(i, on) {
+      update((d) => {
+        if (!Number.isInteger(i) || i < 0 || i >= d.answers.length) return d;
+        const answers = d.answers.slice();
+        answers[i] = null;
+        const examples = { ...d.examples };
+        delete examples[i];
+        const others = on ? [...(without(d.others, i) ?? []), i] : without(d.others, i);
+        return { ...d, answers, examples, others };
       });
     },
     setExample(i, example) {

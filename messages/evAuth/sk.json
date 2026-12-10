@@ -12,7 +12,10 @@
     "rate_limit": "Príliš veľa pokusov. Skúste to, prosím, o chvíľu.",
     "unknown": "Niečo sa pokazilo. Skúste to znova.",
     "callback": "Odkaz už nie je platný. Prihláste sa alebo si nechajte poslať nový.",
-    "closed": "Rodičia sa zatiaľ pridávajú na čakaciu listinu. Zapíšte sa na úvodnej stránke."
+    "closed": "Rodičia sa zatiaľ pridávajú na čakaciu listinu. Zapíšte sa na úvodnej stránke.",
+    "emailInvalid": "Zadajte platný e-mail.",
+    "required": "Vyplňte toto pole.",
+    "consentRequired": "Potvrďte súhlas, aby sme mohli účet vytvoriť."
   },
   "login": {
     "title": "Prihlásenie",
@@ -21,12 +24,12 @@
     "forgot": "Zabudnuté heslo?",
     "submit": "Prihlásiť sa",
     "submitting": "Prihlasujem…",
-    "noAccount": "Ešte nemáte účet?",
+    "noAccount": "Nemáte účet?",
     "goRegister": "Zaregistrujte sa",
     "confirmNotice": "Ak ste klikli na potvrdzovací odkaz v e-maile, váš účet je už potvrdený. Stačí sa prihlásiť.",
-    "goWaitlist": "Čakacia listina",
-    "emailHint": "meno@email.sk",
-    "required": "Povinné"
+    "goWaitlist": "Pridajte sa na čakaciu listinu",
+    "showPassword": "Zobraziť heslo",
+    "hidePassword": "Skryť heslo"
   },
   "register": {
     "title": "Registrácia",

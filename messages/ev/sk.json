@@ -237,18 +237,17 @@
     "textSmaller": "Zmenšiť text",
     "textLarger": "Zväčšiť text",
     "exit": {
-      "title": "Ukončiť rozhovor?",
+      "title": "Prerušiť rozhovor?",
       "body": "Uložíme, kde ste skončili. Pokračovať môžete neskôr.",
-      "confirm": "Ukončiť",
-      "cancel": "Pokračovať v rozhovore",
-      "discard": "Zahodiť rozpracované",
-      "doneTitle": "Rozhovor je hotový?",
-      "doneBody": "Všetky otázky máte za sebou. Uložíme ho medzi hotové.",
-      "saveDone": "Uložiť ako hotové"
+      "confirm": "Prerušiť",
+      "cancel": "Pokračovať",
+      "discard": "Zahodiť",
+      "doneTitle": "Uložiť rozhovor?",
+      "saveDone": "Uložiť"
     },
-    "toQuestions": "Ďalej k otázkam",
+    "toQuestions": "Na otázky",
     "forParent": "Pre vás, nečítajte nahlas",
-    "skipQuestion": "Dieťa povedalo niečo iné",
+    "skipQuestion": "Niečo iné",
     "whichExample": "Čomu sa odpoveď dieťaťa najviac podobala?",
     "showAllShort": "Všetky",
     "allAnswers": "Príklady odpovedí",
@@ -259,16 +258,17 @@
     "openPicture": "Zväčšiť obrázok",
     "pictureViewer": "Obrázok na celú obrazovku",
     "other": {
-      "title": "Máte rozpracované iné cvičenie",
-      "body": "Cvičenie „{title}“ ste nedokončili. Ak začnete „{next}“, rozpracované sa zahodí.",
-      "keep": "Pokračovať v rozpracovanom",
-      "discard": "Zahodiť a začať nové"
+      "title": "Iný rozhovor je rozpracovaný",
+      "body": "„{title}“ ste nedokončili.",
+      "keep": "Dokončiť ho",
+      "discard": "Zahodiť a začať tento"
     },
     "showStory": "Zobraziť príbeh",
     "showInstructions": "Zobraziť zadanie",
     "showPictures": "Ukázať obrázky",
     "prepare": "Pripravte si: {materials}",
-    "reflectNext": "Pokračovať krátkym zamyslením (5 min)"
+    "reflectNext": "Pokračovať krátkym zamyslením (5 min)",
+    "otherFollowUp": "Zaujímavé. Povieš mi o tom viac?"
   },
   "summary": {
     "title": "Cvičenie je hotové",
@@ -276,7 +276,7 @@
     "answered": "Spolu ste prešli {questions}.",
     "tiers": "Silná odpoveď: {strong} · Čiastočná: {partial} · Potrebuje oporu: {needs}",
     "note": "Otázky, pri ktorých dieťa potrebovalo oporu, vám napovedia, čo skúsiť nabudúce.",
-    "saved": "Uložené do Pokroku.",
+    "saved": "Uložené do Pokroku",
     "done": "Hotovo",
     "toList": "Späť na cvičenia"
   },
@@ -353,7 +353,7 @@
       "sk": "Slovenčina",
       "en": "English",
       "de": "Deutsch",
-      "deHint": "Obsah cvičení zostane v slovenčine."
+      "deHint": "Rozhovory zostanú v slovenčine."
     },
     "themeLabel": "Vzhľad",
     "theme": {

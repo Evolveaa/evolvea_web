@@ -1,11 +1,11 @@
 {
-  "otherBody": "Iné cvičenie ste nedokončili. Ak začnete „{next}“, rozpracované sa zahodí.",
-  "contentLangNote": "Obsah cvičenia je v slovenčine.",
+  "otherBody": "Iný rozhovor ste nedokončili.",
+  "contentLangNote": "Rozhovor je v slovenčine.",
   "saving": "Ukladá sa…",
   "retry": "Skúsiť znova",
   "saveError": {
-    "unknown": "Cvičenie sa nepodarilo uložiť. Skontrolujte pripojenie a skúste to znova. Odpovede zostávajú v tomto zariadení.",
-    "invalid": "Cvičenie sa teraz nedá uložiť. Odpovede zostávajú v tomto zariadení, skúste to neskôr."
+    "unknown": "Rozhovor sa neuložil. Skontrolujte pripojenie.",
+    "invalid": "Rozhovor sa teraz nedá uložiť. Skúste to neskôr."
   },
   "note": {
     "title": "Poznámka pre logopéda (nepovinné)",
@@ -30,8 +30,7 @@
     "needs": "Malá nápoveda"
   },
   "expandPicture": "Zobraziť obrázok na celú obrazovku",
-  "pictureCaption": "Obrázok {n} z {total} · ukážte dieťaťu",
-  "pictureCaptionOne": "Ukážte dieťaťu",
+  "pictureCaption": "{n} z {total}",
   "showPictureN": "Zobraziť obrázok {n}",
   "wrapTitle": "Dnes ste spolu prešli {n, plural, =1 {jednu otázku} =2 {dve otázky} =3 {tri otázky} =4 {štyri otázky} =5 {päť otázok} =6 {šesť otázok} =7 {sedem otázok} =8 {osem otázok} =9 {deväť otázok} =10 {desať otázok} =11 {jedenásť otázok} =12 {dvanásť otázok} =13 {trinásť otázok} =14 {štrnásť otázok} =15 {pätnásť otázok} other {# otázok}}",
   "nextQuestion": "Ďalšia otázka",
@@ -39,18 +38,17 @@
   "textSizeOpen": "Veľkosť textu",
   "wrapTitleNone": "Ďakujeme za spoločný čas.",
   "pick": "Ktorá odpoveď bola najbližšie?",
-  "record": {
-    "label": "Spustiť nahrávanie",
-    "soon": "V príprave",
-    "toast": "Nahrávanie a vyhodnotenie odpovedí pripravujeme.",
-    "aria": "Spustiť nahrávanie – v príprave"
-  },
   "done": {
     "title": "Hotovo",
     "at": "{title} · {date}",
     "back": "Späť na cvičenia",
     "answers": "Pozrieť odpovede",
-    "reflectTitle": "Ešte 5 minút?",
-    "reflectBody": "Krátke zamyslenie"
+    "reflectTitle": "Krátke zamyslenie · 5 min"
+  },
+  "record": {
+    "label": "Spustiť nahrávanie",
+    "soon": "V príprave",
+    "toast": "Nahrávanie a vyhodnotenie odpovedí pripravujeme.",
+    "aria": "Spustiť nahrávanie – v príprave"
   }
 }

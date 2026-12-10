@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { NavBack } from "@/components/ios/NavBack";
 import { Ic, AreaSquare } from "@/components/ios/ui";
 import { DetailActions } from "@/components/parent/DetailActions";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
 import { contentLangFor, loadConversation, loadConversationCatalog } from "@/lib/conversation/content";
+import { nbspShort } from "@/components/conversation/text";
 import { isReflection, materialsOf, minutesOf } from "@/lib/conversation/meta";
 import { getConversationProgress, getConversationRows } from "@/lib/data/conversation";
 import { getActiveChild } from "@/lib/data/parent";
@@ -54,6 +55,7 @@ export default async function ConversationDetailPage({ params, searchParams }: P
       : { key: ex.stimulusKind === "pictures" ? "pictures" : "hold", icon: <Ic.phone /> },
     { key: "read", icon: <Ic.speaker size={22} /> },
   ];
+  const ledeKind = reflection ? "reflection" : ex.stimulusKind === "pictures" ? "pictures" : ex.stimulusKind === "parent" ? "parent" : "read";
   const last = progress.get(ex.slug)?.lastAt;
   const doneOn = last ? format.dateTime(new Date(last), { day: "numeric", month: "numeric", timeZone: "Europe/Bratislava" }) : null;
   const ages = ex.ageMin === ex.ageMax ? `${ex.ageMin}` : `${ex.ageMin}–${ex.ageMax}`;
@@ -65,21 +67,18 @@ export default async function ConversationDetailPage({ params, searchParams }: P
 
   return (
     <div className="ap-page ap-page--bar">
-      <div className="ap-top" />
-      <nav className="ap-nav" aria-label={fromProgress ? t("tabs.progress") : tp("back.exercises")}>
-        <Link href={fromProgress ? "/app/progress" : "/app"} className="ap-back">
-          <Ic.chevL />
-          {fromProgress ? t("tabs.progress") : tp("back.exercises")}
-        </Link>
-      </nav>
+      <NavBack href={fromProgress ? "/app/progress" : "/app"} label={fromProgress ? t("tabs.progress") : tp("back.exercises")} title={ex.title} />
 
       <div style={{ paddingTop: 6 }}>
         <AreaSquare area={ex.area} size={60} />
         <h1 className="ap-large" style={{ marginTop: 14 }} lang={contentLang}>
-          {ex.title}
+          {nbspShort(ex.title)}
         </h1>
         <p className="ap-body ap-sec" style={{ marginTop: 2 }} lang={contentLang}>
           {ex.format}
+        </p>
+        <p className="ap-sub ap-sec ap-lede">
+          {tv(`detail.lede.${ledeKind}`)}
         </p>
         {contentLang && <p className="ap-foot ap-sec">{tp("detail.deNote")}</p>}
       </div>
@@ -117,7 +116,7 @@ export default async function ConversationDetailPage({ params, searchParams }: P
         </>
       )}
 
-      <DetailActions slug={ex.slug} childId={child.id} titles={titles} title={ex.title} done={doneOn !== null} />
+      <DetailActions slug={ex.slug} childId={child.id} titles={titles} title={ex.title} done={doneOn !== null} total={ex.questions.length} />
     </div>
   );
 }

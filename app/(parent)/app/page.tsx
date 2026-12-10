@@ -3,7 +3,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { LargeTitle } from "@/components/ios/LargeTitle";
-import { Chevron, DoneTag, Ic } from "@/components/ios/ui";
+import { AreaSquare, Chevron, DoneTag, Ic, type AreaKind } from "@/components/ios/ui";
 import { ChildAvatarButton } from "@/components/parent/ChildSwitch";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
 import { TodayCard, type TodayData } from "@/components/parent/TodayCard";
@@ -11,6 +11,8 @@ import { childAge, defaultAgeFilter, fitsAge, recommendedNext } from "@/lib/conv
 import { draftHintCookie, parseDraftHint } from "@/lib/conversation/draftHint";
 import { getConversationProgress } from "@/lib/data/conversation";
 import { getActiveChild } from "@/lib/data/parent";
+import { isReflection } from "@/lib/conversation/meta";
+import { nbspShort } from "@/components/conversation/text";
 import { conversationCatalog } from "@/lib/parent/data";
 import { AREA_KEYS } from "@/lib/v2/areas";
 
@@ -41,7 +43,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const langAttr = contentLang && contentLang !== catalog.locale ? contentLang : undefined;
   const filter = defaultAgeFilter(childAge(child.birth_year));
   const fitting = catalog.list.filter((c) => fitsAge(c, filter));
-  const visible = fitting.length > 0 ? fitting : catalog.list;
+  // the reflection is offered after another conversation (Hotovo), never as a cold start from the list
+  const visible = (fitting.length > 0 ? fitting : catalog.list).filter((c) => !isReflection(c));
 
   const rec = recommendedNext(catalog.list, filter, progress);
   const toToday = (c: (typeof catalog.list)[number]): TodayData => ({ slug: c.slug, title: c.title, area: c.area, questions: c.questionCount, lang: langAttr });
@@ -79,10 +82,12 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                         key={c.slug}
                         href={`/app/conversation/${c.slug}`}
                         className="ap-row"
+                        style={{ ["--inset" as string]: "58px" }}
                         aria-label={done ? tv("ios.doneAria", { title: c.title }) : undefined}
                       >
+                        <AreaSquare area={area as AreaKind} size={30} />
                         <span className="ap-grow" lang={langAttr}>
-                          {c.title}
+                          {nbspShort(c.title)}
                         </span>
                         {done && <DoneTag label={tv("ios.doneTag")} />}
                         <Chevron />

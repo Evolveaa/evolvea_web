@@ -35,7 +35,7 @@ export function DoneScreen({
   }, []);
 
   return (
-    <div className="ap ap-plain">
+    <div className="ap">
       <main id="main" className="ap-done" tabIndex={-1} style={{ outline: "none" }}>
         <span className="ap-done__disc" aria-hidden="true">
           <Ic.check size={50} strokeWidth={2.6} />
@@ -46,21 +46,22 @@ export function DoneScreen({
         <p className="ap-body ap-sec" style={{ marginTop: 4 }} lang={lang}>
           {title}
         </p>
-        <p className="ap-vh" role="status">
+        <p className="ap-saved" role="status">
+          <Ic.check size={15} strokeWidth={2.6} />
           {te("summary.saved")}
         </p>
-        {reflectionHref && (
-          <Link href={reflectionHref} className="ap-link" style={{ marginTop: 18 }}>
-            {t("reflectTitle")} {t("reflectBody")}
-          </Link>
-        )}
       </main>
-      <div className="ap-toolbar ap-toolbar--clear ap-toolbar--plain">
+      <div className="ap-toolbar ap-toolbar--clear">
         <div className="ap-toolbar__in">
           <Link href={closeHref} className="ap-btn ap-btn--wide">
             {t("back")}
           </Link>
-          <Link href={answersHref} className="ap-btn ap-btn--plain ap-btn--wide" style={{ marginTop: 4 }}>
+          {reflectionHref && (
+            <Link href={reflectionHref} className="ap-btn ap-btn--plain ap-btn--wide" style={{ marginTop: 4 }}>
+              {t("reflectTitle")}
+            </Link>
+          )}
+          <Link href={answersHref} className="ap-btn ap-btn--plain ap-btn--wide" style={{ marginTop: reflectionHref ? 0 : 4 }}>
             {t("answers")}
           </Link>
         </div>

@@ -4,9 +4,9 @@ import { getTranslations } from "next-intl/server";
 import pkg from "@/package.json";
 import { LargeTitle } from "@/components/ios/LargeTitle";
 import { Chevron } from "@/components/ios/ui";
+import { ContactRow } from "@/components/parent/ContactRow";
 import { ProfileAccount } from "@/components/parent/ProfileAccount";
 import { ProfileChild } from "@/components/parent/ProfileChild";
-import { DeleteAccount } from "@/components/parent/PrivacyData";
 import { ProfileSettings } from "@/components/parent/ProfileSettings";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
 import { accessState } from "@/lib/billing";
@@ -15,7 +15,6 @@ import { childAge } from "@/lib/conversation/age";
 import { getActiveChild, getSubscription } from "@/lib/data/parent";
 import { getSessionProfile } from "@/lib/data/user";
 import { VOICE_ENABLED } from "@/lib/voice";
-import { CONTACT_EMAIL } from "@/lib/trust";
 import { METHOD_HREF, PRIVACY_HREF } from "@/lib/v2/routes";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,22 +22,15 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: `${t("title")} · Evolvea` };
 }
 
-/** non-production only: `?sheet=delete-account|deleted` opens the account-deletion sheet (never reaches the database). */
-const isDev = process.env.NODE_ENV !== "production";
-
 /**
  * Profil: plain rows only, in inset groups: the child (and "Pridať ďalšie dieťa"), Nastavenia (Jazyk, Vzhľad, Veľkosť
- * textu), Pomoc (Ako rozhovory fungujú, Napísať nám), Súkromie (Moje údaje, Vymazať účet a údaje), the red Odhlásiť sa,
+ * textu), Pomoc (Ako rozhovory fungujú, Napísať nám), Súkromie (Moje údaje), the red Odhlásiť sa,
  * the e-mail and the version. No colour, no icons, no counts. B2C: nothing about therapists, no trial, price or checkout.
  */
-export default async function ProfilePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function ProfilePage() {
   const session = await getSessionProfile();
   const { child } = await getActiveChild();
   if (!child || !session) return <RedeemScreen />;
-
-  const sp = isDev ? await searchParams : {};
-  const sheet = typeof sp.sheet === "string" ? sp.sheet : undefined;
-  const preview = sheet === "delete-account" || sheet === "deleted" ? sheet : undefined;
 
   const billing = await billingOn();
   const [t, tp, tv, sub] = await Promise.all([
@@ -73,10 +65,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
             <span className="ap-grow">{t("nav.methodLink")}</span>
             <Chevron />
           </Link>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="ap-row">
-            <span className="ap-grow">{t("ios.writeUs")}</span>
-            <Chevron />
-          </a>
+          <ContactRow label={t("ios.writeUs")} />
         </div>
 
         <div className="ap-sp" />
@@ -86,7 +75,6 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
             <span className="ap-grow">{t("ios.myData")}</span>
             <Chevron />
           </Link>
-          <DeleteAccount preview={preview} />
         </div>
         <p className="ap-gf">{t("ios.euStored")}</p>
 

@@ -138,7 +138,7 @@ export function splitLabel(line: string): [string, string] | null {
 /* ------------------------------------------------------------------ picture descriptions */
 
 const MARKER = /(^|\s)(Obrázok|Picture|Panel|Image|Frame|SADA|Sada|SET|Set)\s+(\d+)\s*[:.]\s*/g;
-const STRIP = /^(Obrázok|Picture|Panel|Image|Frame)$/;
+const STRIP = /^(Obrázok|Picture|Panel|Image|Frame|SADA|Sada|SET|Set)$/i;
 
 /**
  * Split the parent's picture description into one text per panel ("Obrázok 1: …", "Panel 2: …",
@@ -225,4 +225,11 @@ export function prepareOf(materials: string): null | { text: string } | { materi
   if (!m || NO_MATERIALS.test(m)) return null;
   if (NOTHING_NEEDED.test(m)) return { text: m };
   return { materials: m };
+}
+
+/* ------------------------------------------------------------------ typography */
+
+/** A single-letter Slovak preposition / conjunction never ends a line: "Slovná hra: rýmy a slabiky" → "… a\u00a0slabiky". */
+export function nbspShort(s: string): string {
+  return s.replace(/(^|\s)([aiksvzouAIKSVZOU])\s+(?=\S)/g, "$1$2\u00a0");
 }

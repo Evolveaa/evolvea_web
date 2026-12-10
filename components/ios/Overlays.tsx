@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useCallback, useId, useRef, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useCallback, useId, useRef, type PointerEvent as ReactPointerEvent, type ReactNode, type UIEvent } from "react";
 import { createPortal } from "react-dom";
 import { useIsClient, useModal, usePresence } from "@/components/ds/useModal";
 import { getPortalRoot } from "@/lib/ui/portal";
@@ -25,10 +25,12 @@ export interface ApSheetProps {
   children: ReactNode;
   footer?: ReactNode;
   className?: string;
+  /** no title row: the close circle floats top right and the body starts right under the grabber (the body brings its own heading) */
+  floatingClose?: boolean;
 }
 
 /** A real, draggable bottom sheet (child switcher, record, forms): grabber, title, close circle, scrolling body. */
-export function ApSheet({ open, onClose, title, children, footer, className }: ApSheetProps) {
+export function ApSheet({ open, onClose, title, children, footer, className, floatingClose }: ApSheetProps) {
   const t = useTranslations("ev");
   const client = useIsClient();
   const { mounted } = usePresence(open, EXIT_MS);
@@ -56,39 +58,57 @@ export function ApSheet({ open, onClose, title, children, footer, className }: A
     const panel = panelRef.current;
     if (panel) {
       panel.classList.remove("is-dragging");
-      panel.style.transform = "";
+      /* closing: the exit animation starts from where the finger let go (--drag); otherwise it springs back */
+      if (d.dy > DISMISS_PX) panel.style.setProperty("--drag", `${d.dy}px`);
+      else panel.style.transform = "";
     }
     if (d.dy > DISMISS_PX) onClose();
   };
   const bodyRef = useCallback((el: HTMLDivElement | null) => {
     if (el) el.scrollTop = 0;
   }, []);
+  /* once the body scrolls, the grabber/title band gets a hairline so lines are not cut off against nothing */
+  const onBodyScroll = (e: UIEvent<HTMLDivElement>) => {
+    const on = e.currentTarget.scrollTop > 2;
+    const p = panelRef.current;
+    if (p && (p.dataset.scrolled === "true") !== on) p.dataset.scrolled = String(on);
+  };
 
   if (!mounted || !client) return null;
   return wrap(
     <>
-      <div className="ap-scrim" onClick={onClose} aria-hidden="true" style={open ? undefined : { opacity: 0, transition: "opacity .18s" }} />
+      <div className={open ? "ap-scrim" : "ap-scrim is-leaving"} onClick={onClose} aria-hidden="true" />
       <div
         ref={panelRef}
-        className={["ap-sheet", className].filter(Boolean).join(" ")}
+        className={["ap-sheet", floatingClose && "ap-sheet--float", !open && "is-leaving", className].filter(Boolean).join(" ")}
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         tabIndex={-1}
-        style={open ? undefined : { transform: "translateY(100%)", transition: "transform .2s" }}
       >
         <div className="ap-sheet__handle" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
           <div className="ap-sheet__grab" aria-hidden="true" />
-          <div className="ap-sheet__bar">
-            <h2 id={titleId} className="ap-sheet__title">
-              {title}
-            </h2>
-            <button type="button" className="ap-circle" aria-label={t("common.close")} onClick={onClose}>
-              <Ic.x size={13} />
-            </button>
-          </div>
+          {floatingClose ? (
+            <>
+              <span id={titleId} className="ap-vh">
+                {title}
+              </span>
+              <button type="button" className="ap-circle" aria-label={t("common.close")} onClick={onClose}>
+                <Ic.x size={13} />
+              </button>
+            </>
+          ) : (
+            <div className="ap-sheet__bar">
+              <h2 id={titleId} className="ap-sheet__title">
+                {title}
+              </h2>
+              <button type="button" className="ap-circle" aria-label={t("common.close")} onClick={onClose}>
+                <Ic.x size={13} />
+              </button>
+            </div>
+          )}
         </div>
-        <div ref={bodyRef} className="ap-sheet__body">
+        <div ref={bodyRef} className="ap-sheet__body" onScroll={onBodyScroll}>
           {children}
         </div>
         {footer != null && <div className="ap-sheet__foot">{footer}</div>}
@@ -127,11 +147,11 @@ export function ApAlert({ open, title, body, confirmLabel, cancelLabel, onConfir
   const id = useId();
   useModal({ open: open && mounted && client, onClose: onCancel, panelRef, initialFocusRef: cancelRef });
   if (!mounted || !client) return null;
-  const hide = open ? undefined : ({ opacity: 0, transition: "opacity .18s" } as const);
+  const leaving = open ? "" : " is-leaving";
 
   const confirmBtn = (cls: string) => (
     <button key="c" type="button" className={cls} aria-busy={busy || undefined} onClick={busy ? undefined : onConfirm}>
-      {confirmLabel}
+      {busy ? <span className="ap-spin" role="status" aria-label={confirmLabel} /> : confirmLabel}
     </button>
   );
   const extraBtn = (cls: string) =>
@@ -143,9 +163,9 @@ export function ApAlert({ open, title, body, confirmLabel, cancelLabel, onConfir
 
   return wrap(
     <>
-      <div className={variant === "sheet" ? "ap-scrim" : "ap-scrim ap-scrim--alert"} onClick={onCancel} aria-hidden="true" style={hide} />
+      <div className={`${variant === "sheet" ? "ap-scrim" : "ap-scrim ap-scrim--alert"} ap-scrim--over${leaving}`} onClick={onCancel} aria-hidden="true" />
       {variant === "sheet" ? (
-        <div ref={panelRef} className="ap-actions" role="alertdialog" aria-modal="true" aria-labelledby={`${id}-t`} aria-describedby={body != null ? `${id}-b` : undefined} tabIndex={-1} style={hide}>
+        <div ref={panelRef} className={`ap-actions${leaving}`} role="alertdialog" aria-modal="true" aria-labelledby={`${id}-t`} aria-describedby={body != null ? `${id}-b` : undefined} tabIndex={-1}>
           <div className="ap-actions__grp">
             <div className="ap-actions__head">
               <b id={`${id}-t`}>{title}</b>
@@ -159,16 +179,27 @@ export function ApAlert({ open, title, body, confirmLabel, cancelLabel, onConfir
           </button>
         </div>
       ) : (
-        <div ref={panelRef} className="ap-alert" role="alertdialog" aria-modal="true" aria-labelledby={`${id}-t`} aria-describedby={body != null ? `${id}-b` : undefined} tabIndex={-1} style={hide}>
+        <div ref={panelRef} className={`ap-alert${leaving}`} role="alertdialog" aria-modal="true" aria-labelledby={`${id}-t`} aria-describedby={body != null ? `${id}-b` : undefined} tabIndex={-1}>
           <div className="ap-alert__body">
             <b id={`${id}-t`}>{title}</b>
             {body != null && <p id={`${id}-b`}>{body}</p>}
           </div>
-          {confirmBtn(`ap-alert__a${destructive ? " ap-alert__a--red" : ""}`)}
-          {extraBtn("ap-alert__a")}
-          <button ref={cancelRef} type="button" className="ap-alert__a ap-alert__a--bold" onClick={onCancel}>
-            {cancelLabel}
-          </button>
+          {extra ? (
+            <>
+              {confirmBtn(`ap-alert__a${destructive ? " ap-alert__a--red" : ""}`)}
+              {extraBtn("ap-alert__a")}
+              <button ref={cancelRef} type="button" className="ap-alert__a ap-alert__a--bold" onClick={onCancel}>
+                {cancelLabel}
+              </button>
+            </>
+          ) : (
+            <div className="ap-alert__acts">
+              <button ref={cancelRef} type="button" className="ap-alert__a ap-alert__a--bold" onClick={onCancel}>
+                {cancelLabel}
+              </button>
+              {confirmBtn(`ap-alert__a${destructive ? " ap-alert__a--red" : ""}`)}
+            </div>
+          )}
         </div>
       )}
     </>,

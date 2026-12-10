@@ -1,5 +1,4 @@
 import { useLocale, useTranslations } from "next-intl";
-import { quote } from "@/components/conversation/text";
 import { Mark } from "@/components/ios/ui";
 import type { ConversationDetail } from "@/lib/conversation/types";
 
@@ -26,7 +25,7 @@ export default function ConversationSessionDetail({ detail, quotes }: { detail: 
               {a.tier ? <Mark tier={a.tier} /> : null}
               <span className={a.tier ? "ap-body" : "ap-body ap-sec"} style={{ flex: 1, minWidth: 0, paddingRight: 0 }}>
                 {a.tier && <span className="ap-vh">{t(`tier.${a.tier}.name`)}: </span>}
-                {a.tier ? (said ? quote(detail.lang, said) : t(`tier.${a.tier}.short`)) : t("tier.skipped.name")}
+                {a.tier ? (said ? said : t(`tier.${a.tier}.short`)) : t("tier.skipped.name")}
               </span>
             </span>
           </li>

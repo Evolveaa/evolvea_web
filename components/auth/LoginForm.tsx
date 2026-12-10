@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef, type FormEvent, type KeyboardEvent } from "react";
 import { useTranslations } from "next-intl";
-import { AppIcon, AuthField, FieldFoot } from "@/components/ios/auth";
+import { AppIcon, AuthField, FieldFoot, shake, SubmitButton, useFormError } from "@/components/ios/auth";
 import { loginAction, type AuthState } from "@/lib/auth/actions";
 import ResendButton from "./ResendButton";
 
@@ -22,8 +22,37 @@ export default function LoginForm({
   const t = useTranslations("evAuth");
   const [state, action, pending] = useActionState<AuthState, FormData>(loginAction, null);
 
-  // Wrong credentials sit under the group; every other failure is one more line there.
-  const error = state?.error ? t(`errors.${state.error}`) : undefined;
+  // Wrong credentials sit under the group; every other failure is one more line there. Typing again clears it.
+  const { error, onInput, setClientError } = useFormError(state, state?.error ? t(`errors.${state.error}`) : undefined);
+  const groupRef = useRef<HTMLDivElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
+  // A failed sign-in: the (cleared) password gets focus back and the group gives a short "no" shake.
+  useEffect(() => {
+    if (!state?.error) return;
+    passwordRef.current?.focus();
+    shake(groupRef.current);
+  }, [state]);
+
+  // Checked here first, so a missing field never shows the browser's own (English) bubble.
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    const email = emailRef.current?.value.trim() ?? "";
+    const password = passwordRef.current?.value ?? "";
+    const bad = !email || !email.includes("@") ? "email" : !password ? "password" : null;
+    if (!bad) {
+      setClientError(undefined);
+      return;
+    }
+    e.preventDefault();
+    setClientError(t(bad === "email" ? "errors.emailInvalid" : "errors.required"));
+    shake(groupRef.current);
+    (bad === "email" ? emailRef : passwordRef).current?.focus();
+  }
+  function onEmailKey(e: KeyboardEvent<HTMLInputElement>) {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    passwordRef.current?.focus();
+  }
   const pageNotice = !state ? (confirmNotice ? "confirm" : calloutError ? "callback" : null) : null;
 
   return (
@@ -40,17 +69,16 @@ export default function LoginForm({
       )}
       {pageNotice === "callback" && <FieldFoot>{t("errors.callback")}</FieldFoot>}
 
-      <form action={action}>
+      <form action={action} onSubmit={onSubmit} onInput={onInput} noValidate>
         {next && <input type="hidden" name="next" value={next} />}
-        <div className="ap-group">
-          <AuthField id="email" name="email" type="email" label={t("login.email")} placeholder={t("login.emailHint")} autoComplete="email" defaultValue={state?.values?.email} required />
-          <AuthField id="password" name="password" type="password" label={t("login.password")} placeholder={t("login.required")} autoComplete="current-password" error={!!error} required />
+        <div className="ap-group" ref={groupRef}>
+          <AuthField ref={emailRef} onKeyDown={onEmailKey} id="email" name="email" type="email" label={t("login.email")} autoComplete="email" inputMode="email" enterKeyHint="next" defaultValue={state?.values?.email} error={!!error} />
+          <AuthField ref={passwordRef} id="password" name="password" type="password" label={t("login.password")} autoComplete="current-password" enterKeyHint="go" error={!!error} showLabel={t("login.showPassword")} hideLabel={t("login.hidePassword")} />
         </div>
-        {error && <FieldFoot>{error}</FieldFoot>}
-        <div className="ap-sp-s" />
-        <button type="submit" className="ap-btn" disabled={pending}>
-          {pending ? t("login.submitting") : t("login.submit")}
-        </button>
+        <div className="ap-errslot">{error && <FieldFoot>{error}</FieldFoot>}</div>
+        <SubmitButton pending={pending} busyLabel={t("login.submitting")}>
+          {t("login.submit")}
+        </SubmitButton>
       </form>
       <Link href="/forgot-password" className="ap-btn ap-btn--plain">
         {t("login.forgot")}

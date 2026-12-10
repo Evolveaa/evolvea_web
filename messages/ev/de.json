@@ -237,18 +237,17 @@
     "textSmaller": "Text verkleinern",
     "textLarger": "Text vergrößern",
     "exit": {
-      "title": "Gespräch beenden?",
+      "title": "Gespräch unterbrechen?",
       "body": "Wir merken uns, wo Sie aufgehört haben. Sie können später weitermachen.",
-      "confirm": "Beenden",
-      "cancel": "Weiter im Gespräch",
-      "discard": "Begonnene Übung verwerfen",
-      "doneTitle": "Gespräch abgeschlossen?",
-      "doneBody": "Sie haben alle Fragen besprochen. Wir speichern es als erledigt.",
-      "saveDone": "Als erledigt speichern"
+      "confirm": "Unterbrechen",
+      "cancel": "Weitermachen",
+      "discard": "Verwerfen",
+      "doneTitle": "Gespräch speichern?",
+      "saveDone": "Speichern"
     },
-    "toQuestions": "Weiter zu den Fragen",
+    "toQuestions": "Zu den Fragen",
     "forParent": "Für Sie, nicht vorlesen",
-    "skipQuestion": "Mein Kind hat etwas anderes gesagt",
+    "skipQuestion": "Etwas anderes",
     "whichExample": "Welcher Antwort ähnelte die Antwort Ihres Kindes am meisten?",
     "showAllShort": "Alle",
     "allAnswers": "Beispielantworten",
@@ -259,16 +258,17 @@
     "openPicture": "Bild vergrößern",
     "pictureViewer": "Bild im Vollbild",
     "other": {
-      "title": "Eine andere Übung ist noch offen",
-      "body": "Sie haben „{title}“ nicht beendet. Wenn Sie „{next}“ beginnen, geht der bisherige Stand verloren.",
-      "keep": "Mit der offenen Übung weitermachen",
-      "discard": "Verwerfen und neu beginnen"
+      "title": "Ein anderes Gespräch ist offen",
+      "body": "„{title}“ ist nicht beendet.",
+      "keep": "Fertig machen",
+      "discard": "Verwerfen und dieses beginnen"
     },
     "showStory": "Geschichte anzeigen",
     "showInstructions": "Aufgabe anzeigen",
     "showPictures": "Bilder zeigen",
     "prepare": "Legen Sie bereit: {materials}",
-    "reflectNext": "Mit kurzem Nachdenken weitermachen (5 Min.)"
+    "reflectNext": "Mit kurzem Nachdenken weitermachen (5 Min.)",
+    "otherFollowUp": "Interessant. Erzählst du mir mehr davon?"
   },
   "summary": {
     "title": "Die Übung ist fertig",
@@ -353,7 +353,7 @@
       "sk": "Slovenčina",
       "en": "English",
       "de": "Deutsch",
-      "deHint": "Die Übungen selbst bleiben auf Slowakisch."
+      "deHint": "Die Gespräche bleiben auf Slowakisch."
     },
     "themeLabel": "Darstellung",
     "theme": {

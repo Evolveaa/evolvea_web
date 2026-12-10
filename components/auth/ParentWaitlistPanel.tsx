@@ -3,7 +3,7 @@
 import { useState, useTransition, type FormEvent } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { AuthField, FieldFoot } from "@/components/ios/auth";
+import { AuthField, FieldFoot, SubmitButton } from "@/components/ios/auth";
 import { Ic } from "@/components/ios/ui";
 import { joinWaitlist } from "@/lib/waitlist/actions";
 import { buildJoinInput, isValidEmail, normalizeEmail, type JoinResult } from "@/lib/waitlist/core";
@@ -56,7 +56,7 @@ export default function ParentWaitlistPanel() {
   return (
     <form onSubmit={submit} noValidate>
       <div className="ap-group">
-        <AuthField id="email" name="email" type="email" label={t("register.email")} placeholder={t("login.emailHint")} autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} error={!!error} required />
+        <AuthField id="email" name="email" type="email" label={t("register.email")} autoComplete="email" inputMode="email" enterKeyHint="send" value={email} onChange={(e) => setEmail(e.target.value)} error={!!error} required />
       </div>
       {/* honeypot: people leave it empty */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
@@ -67,9 +67,9 @@ export default function ParentWaitlistPanel() {
         </Link>
       </p>
       <div className="ap-sp-s" />
-      <button type="submit" className="ap-btn" disabled={pending}>
-        {pending ? t("register.waitSubmitting") : t("register.waitSubmit")}
-      </button>
+      <SubmitButton pending={pending} busyLabel={t("register.waitSubmitting")}>
+        {t("register.waitSubmit")}
+      </SubmitButton>
     </form>
   );
 }

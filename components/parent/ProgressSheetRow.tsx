@@ -23,6 +23,7 @@ export function ProgressSheetRow({
   repeatHref,
   header,
   lang,
+  langBadge,
   preview,
   defaultOpen = false,
   children,
@@ -38,6 +39,8 @@ export function ProgressSheetRow({
   /** "Dnes 19:42 · 12 min" */
   header: string;
   lang?: string;
+  /** "EN": the record was played in another language than the app's; shown before the time */
+  langBadge?: string;
   preview?: boolean;
   /** `?open=<slug>`: the sheet is open on arrival */
   defaultOpen?: boolean;
@@ -67,40 +70,46 @@ export function ProgressSheetRow({
 
   return (
     <>
-      <button type="button" className="ap-row" style={{ ["--inset" as string]: "58px" }} onClick={() => setOpen(true)} aria-label={label} aria-haspopup="dialog">
+      <button type="button" className="ap-row ap-row--one" style={{ ["--inset" as string]: "58px" }} onClick={() => setOpen(true)} aria-label={label} aria-haspopup="dialog">
         <AreaSquare area={area} size={30} />
         <span className="ap-grow" lang={lang}>
           {title}
         </span>
+        {langBadge && (
+          <span className="ap-langbadge" aria-hidden="true">
+            {langBadge}
+          </span>
+        )}
         <span className="ap-val ap-sub">{when}</span>
         <Chevron />
       </button>
-      <ApSheet open={open} onClose={() => setOpen(false)} title={<span className="ap-vh">{title}</span>}>
-        <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
+      <ApSheet open={open} onClose={() => setOpen(false)} title={title} floatingClose>
+        <div style={{ display: "flex", gap: 14, alignItems: "center", paddingRight: 44, paddingTop: 4 }}>
           <AreaSquare area={area} size={44} />
           <div style={{ minWidth: 0 }}>
-            <h3 className="ap-title2" lang={lang}>
+            <h3 className="ap-title2" lang={lang} aria-hidden="true">
               {title}
             </h3>
             <p className="ap-sub ap-sec">{header}</p>
           </div>
         </div>
-        <div className="ap-legend" style={{ padding: "18px 4px 8px" }} aria-hidden="true">
+        <div className="ap-sp-s" />
+        {children}
+        <p className="ap-gf ap-legend" aria-hidden="true">
           {(["strong", "partial", "needs"] as const).map((x) => (
             <span key={x}>
               <Mark tier={x} small />
               {t(`tier.${x}.short`)}
             </span>
           ))}
-        </div>
-        {children}
+        </p>
         {repeatHref && (
           <Link href={repeatHref} className="ap-btn ap-btn--wide" style={{ marginTop: 20 }}>
             {tv("repeat")}
           </Link>
         )}
         <div className="ap-group" style={{ marginTop: 20 }}>
-          <button type="button" className="ap-row ap-red" style={{ justifyContent: "center" }} onClick={() => setConfirm(true)}>
+          <button type="button" className="ap-row ap-row--center ap-red" onClick={() => setConfirm(true)}>
             {tv("delete")}
           </button>
         </div>

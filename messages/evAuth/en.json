@@ -12,7 +12,10 @@
     "rate_limit": "Too many attempts. Please try again in a moment.",
     "unknown": "Something went wrong. Please try again.",
     "callback": "This link is no longer valid. Sign in, or request a new one.",
-    "closed": "Parents are joining the waiting list for now. Please sign up on the homepage."
+    "closed": "Parents are joining the waiting list for now. Please sign up on the homepage.",
+    "emailInvalid": "Enter a valid e-mail.",
+    "required": "Fill in this field.",
+    "consentRequired": "Please agree so we can create your account."
   },
   "login": {
     "title": "Sign in",
@@ -21,12 +24,12 @@
     "forgot": "Forgot your password?",
     "submit": "Sign in",
     "submitting": "Signing in…",
-    "noAccount": "Don't have an account yet?",
+    "noAccount": "Don't have an account?",
     "goRegister": "Sign up",
     "confirmNotice": "If you clicked the confirmation link in the email, your account is already confirmed. Just sign in.",
-    "goWaitlist": "Waiting list",
-    "emailHint": "name@email.com",
-    "required": "Required"
+    "goWaitlist": "Join the waiting list",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "register": {
     "title": "Sign up",

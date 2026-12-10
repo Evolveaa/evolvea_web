@@ -5,13 +5,12 @@ import { externalTarget, isBareRoot } from "../bridge";
 const base = "https://www.evolvea.sk/app";
 
 test("app routes stay inside the app", () => {
-  for (const p of ["/app", "/app/plan", "/login", "/forgot-password", "/reset-password", "/auth/callback", "/therapist"]) {
+  for (const p of ["/app", "/app/plan", "/login", "/forgot-password", "/reset-password", "/register", "/auth/callback", "/therapist"]) {
     assert.equal(externalTarget(p, base), null, p);
   }
 });
 
 test("marketing paths and other hosts open externally", () => {
-  assert.equal(externalTarget("/register", base), "https://www.evolvea.sk/register");
   assert.equal(externalTarget("/#zoznam", base), "https://www.evolvea.sk/#zoznam");
   assert.equal(externalTarget("/", base), "https://www.evolvea.sk/");
   assert.equal(externalTarget("/sukromie", base), "https://www.evolvea.sk/sukromie");

@@ -18,6 +18,8 @@ export function ProfileAccount({ canCancel, childId }: { canCancel: boolean; chi
   const [cancelOpen, setCancelOpen] = useState(false);
   const [pending, startTransition] = useTransition();
   const [signing, startSigning] = useTransition();
+  const [signOutOpen, setSignOutOpen] = useState(false);
+  const te = useTranslations("ev");
 
   return (
     <>
@@ -27,10 +29,22 @@ export function ProfileAccount({ canCancel, childId }: { canCancel: boolean; chi
             {t("cancelSub")}
           </button>
         )}
-        <button type="button" className="ap-row ap-red" style={{ justifyContent: "center" }} onClick={() => startSigning(() => signOutAction())} aria-busy={signing || undefined}>
-          {t("signOut")}
+        <button type="button" className="ap-row ap-row--center ap-red" onClick={() => setSignOutOpen(true)} aria-busy={signing || undefined}>
+          {signing ? t("signingOut") : t("signOut")}
         </button>
       </div>
+      <ApAlert
+        open={signOutOpen}
+        title={t("signOutTitle")}
+        confirmLabel={t("signOut")}
+        cancelLabel={te("common.cancel")}
+        destructive
+        onCancel={() => setSignOutOpen(false)}
+        onConfirm={() => {
+          setSignOutOpen(false);
+          startSigning(() => signOutAction());
+        }}
+      />
       <ApAlert
         variant="alert"
         open={cancelOpen}

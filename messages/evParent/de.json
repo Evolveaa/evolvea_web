@@ -71,7 +71,7 @@
     "linked": "Ihr Kind ist mit dem Logopäden verbunden."
   },
   "detail": {
-    "deNote": "Der Inhalt der Übung ist auf Slowakisch.",
+    "deNote": "Das Gespräch ist auf Slowakisch.",
     "activate": "Abo aktivieren"
   },
   "plan": {
@@ -174,8 +174,8 @@
     "cancelSubBody": "Der Zugang zu den Übungen endet. Plan, Verlauf und Nachrichten bleiben gespeichert, und Sie können das Abo jederzeit erneuern.",
     "cancelSubConfirm": "Abo kündigen",
     "cancelSubKeep": "Abo behalten",
-    "deleteChild": "Daten des Kindes löschen",
-    "deleteTitle": "Alle Daten von {value} löschen?",
+    "deleteChild": "Kind löschen",
+    "deleteTitle": "Daten des Kindes löschen?",
     "deleteBody": "Damit werden das Profil des Kindes, der Plan, alle Übungseinträge und die Nachrichten mit dem Logopäden endgültig entfernt. Das lässt sich nicht rückgängig machen.",
     "deleteConfirm": "Endgültig löschen",
     "deleteKeep": "Daten behalten",
@@ -248,8 +248,8 @@
         "c": "Ihr Anmeldekonto",
         "bSolo": "Eventuelle Aufnahmen von Antworten"
       },
-      "irreversible": "Das lässt sich nicht rückgängig machen. Wir können nichts davon wiederherstellen.",
-      "typeLabel": "Zur Bestätigung tippen Sie {word}",
+      "irreversible": "Das lässt sich nicht rückgängig machen.",
+      "typeLabel": "Zur Bestätigung tippen Sie {word}.",
       "deleteWord": "LÖSCHEN",
       "deleteConfirm": "Konto endgültig löschen",
       "deleting": "Wird gelöscht…",
@@ -257,17 +257,19 @@
       "deleteError": "Das Konto konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.",
       "deleteOnlyParent": "Dieses Konto kann nur ein Elternteil löschen.",
       "deletedTitle": "Konto gelöscht",
-      "deletedLead": "Alle Daten sind weg. Danke, dass Sie bei uns waren.",
+      "deletedLead": "Alle Daten sind gelöscht. Danke, dass Sie bei uns waren.",
       "deletedAction": "Fertig"
     },
     "disclaimer": "Evolvea unterstützt Sprache und Denken zu Hause und ersetzt keinen Logopäden.",
     "statConversations": "{n, plural, one {# Gespräch} other {# Gespräche}}",
     "statExercises": "{n, plural, one {# Übung} other {# Übungen}}",
     "ageLabel": "Alter des Kindes",
-    "deleteBodySolo": "Das Profil des Kindes und alle Gesprächsprotokolle werden endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
+    "deleteBodySolo": "{name}: Profil und alle Einträge werden entfernt. Das lässt sich nicht rückgängig machen.",
     "help": "Hilfe",
     "yourData": "Ihre Daten",
-    "privacyPolicy": "Vollständige Datenschutzerklärung"
+    "privacyPolicy": "Datenschutzerklärung",
+    "signOutTitle": "Abmelden?",
+    "signingOut": "Abmelden…"
   },
   "about": {
     "intro": "Wie die Übungen funktionieren, auf welcher Forschung sie beruhen und was gut zu wissen ist.",

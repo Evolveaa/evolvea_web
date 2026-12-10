@@ -4,9 +4,11 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useId, useState, useTransition, type FormEvent, type KeyboardEvent } from "react";
 import { showToast } from "@/components/ds/Toasts";
+import { Spinner } from "@/components/ios/ui";
 import { ONBOARDING_AGES } from "@/lib/onboarding/child";
 import { avatarKey, childAvatarVariant } from "@/lib/parent/avatar";
 import { updateChildAction } from "@/lib/parent/actions";
+import { DeleteChildData } from "@/components/parent/PrivacyData";
 import { addOwnChildAction } from "@/lib/parent/profile-actions";
 
 /** The calendar year in the app's timezone (the age ↔ year of birth arithmetic of the child forms). */
@@ -93,21 +95,21 @@ export function AddChildForm({ onDone }: { onDone: () => void }) {
       <div className="ap-group">
         <label className="ap-field">
           <span className="ap-vh">{t("name")}</span>
-          <input name="first_name" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} autoComplete="off" placeholder={t("name")} />
+          <input name="first_name" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} autoComplete="off" placeholder={t("name")} autoFocus />
         </label>
       </div>
       {error && <p className="ap-gf ap-red">{error}</p>}
       <div className="ap-sp-s" />
       <AgeSegmented value={age} onChange={setAge} />
       <div className="ap-sp-s" />
-      <button type="submit" className="ap-btn ap-btn--wide" disabled={age === null || pending}>
-        {pending ? t("saving") : t("add.submit")}
+      <button type="submit" className="ap-btn ap-btn--wide" disabled={age === null || !name.trim()} aria-busy={pending || undefined}>
+        {pending ? <Spinner label={t("saving")} /> : t("add.submit")}
       </button>
     </form>
   );
 }
 
-/** "Upraviť dieťa": name + age. Deleting the child's data lives in Súkromie (Moje údaje). */
+/** "Upraviť dieťa": name + age. The red delete row is the last group. */
 export function EditChildForm({
   child,
   onDone,
@@ -116,6 +118,7 @@ export function EditChildForm({
   onDone: () => void;
 }) {
   const t = useTranslations("evParent.profile");
+  const tv = useTranslations("evV2");
   const router = useRouter();
   const [name, setName] = useState(child.name);
   const [age, setAge] = useState<number | null>(ageChipOf(child.birthYear, appYear()));
@@ -123,6 +126,7 @@ export function EditChildForm({
   const [pending, start] = useTransition();
   /* a stored year outside 6–12 stays as it is unless a segment is chosen; with no year at all the age is required */
   const ageMissing = age === null && child.birthYear === null;
+  const unchanged = name.trim() === child.name && age === ageChipOf(child.birthYear, appYear());
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (pending || ageMissing) return;
@@ -151,20 +155,24 @@ export function EditChildForm({
   };
   return (
     <form onSubmit={submit} noValidate>
-      <div className="ap-gh">{t("name")}</div>
       <div className="ap-group">
         <label className="ap-field">
           <span className="ap-vh">{t("name")}</span>
-          <input name="first_name" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} autoComplete="off" />
+          <input name="first_name" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} autoComplete="off" placeholder={t("name")} />
         </label>
       </div>
       {error && <p className="ap-gf ap-red">{error}</p>}
       <div className="ap-sp-s" />
       <AgeSegmented value={age} onChange={setAge} />
       <div className="ap-sp-s" />
-      <button type="submit" className="ap-btn ap-btn--wide" disabled={ageMissing || pending}>
-        {pending ? t("saving") : t("save")}
+      <button type="submit" className="ap-btn ap-btn--wide" disabled={ageMissing || !name.trim() || unchanged} aria-busy={pending || undefined}>
+        {pending ? <Spinner label={t("saving")} /> : t("save")}
       </button>
+      <div className="ap-sp" />
+      <div className="ap-group">
+        <DeleteChildData childId={child.id} childName={child.name} />
+      </div>
+      <p className="ap-gf">{tv("ios.deleteChildFoot")}</p>
     </form>
   );
 }

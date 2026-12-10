@@ -95,7 +95,7 @@ export function openExternal(url: string): void {
 /* ---------------------------------------------------------------- navigation rules */
 
 /** Paths that belong to the app itself; every other path of this site is marketing and opens in the system browser. */
-const IN_APP = [/^\/app(\/|$)/, /^\/login(\/|$)/, /^\/forgot-password(\/|$)/, /^\/reset-password(\/|$)/, /^\/auth(\/|$)/, /^\/therapist(\/|$)/];
+const IN_APP = [/^\/app(\/|$)/, /^\/login(\/|$)/, /^\/forgot-password(\/|$)/, /^\/register(\/|$)/, /^\/reset-password(\/|$)/, /^\/auth(\/|$)/, /^\/therapist(\/|$)/];
 
 /** URL to hand to the system browser, or null when the link stays inside the app. */
 export function externalTarget(href: string, base: string = typeof location === "undefined" ? "http://localhost" : location.href): string | null {
@@ -152,6 +152,8 @@ export function installNativeBridge(): () => void {
   html.classList.add("native", `native-${nativePlatform()}`);
   // pinch zoom is switched off natively (WKWebView pinch recogniser, Android WebSettings); touch-action in native.css stops double-tap zoom
   hideKeyboardAccessoryBar();
+  // WKWebView only applies :active (press feedback) when the page has a touch listener
+  document.addEventListener("touchstart", () => {}, { passive: true });
   // the page has mounted: lift the splash after the first paint
   const raf = requestAnimationFrame(() => requestAnimationFrame(hideSplash));
 

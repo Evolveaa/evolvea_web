@@ -71,7 +71,7 @@
     "linked": "Dieťa je prepojené s logopédom."
   },
   "detail": {
-    "deNote": "Obsah cvičenia je v slovenčine.",
+    "deNote": "Rozhovor je v slovenčine.",
     "activate": "Aktivovať predplatné"
   },
   "plan": {
@@ -174,8 +174,8 @@
     "cancelSubBody": "Prístup k cvičeniam sa skončí. Plán, história aj správy zostanú uložené a predplatné môžete kedykoľvek obnoviť.",
     "cancelSubConfirm": "Zrušiť predplatné",
     "cancelSubKeep": "Ponechať predplatné",
-    "deleteChild": "Vymazať údaje dieťaťa",
-    "deleteTitle": "Vymazať všetky údaje dieťaťa {value}?",
+    "deleteChild": "Vymazať dieťa",
+    "deleteTitle": "Vymazať údaje dieťaťa?",
     "deleteBody": "Natrvalo sa odstráni profil dieťaťa, plán, všetky záznamy z cvičení a správy s logopédom. Toto sa nedá vrátiť späť.",
     "deleteConfirm": "Vymazať natrvalo",
     "deleteKeep": "Ponechať údaje",
@@ -248,8 +248,8 @@
         "c": "Váš prihlasovací účet",
         "bSolo": "Prípadné nahrávky odpovedí"
       },
-      "irreversible": "Toto sa nedá vrátiť späť. Nič z toho nevieme obnoviť.",
-      "typeLabel": "Na potvrdenie napíšte {word}",
+      "irreversible": "Nedá sa to vrátiť.",
+      "typeLabel": "Na potvrdenie napíšte {word}.",
       "deleteWord": "VYMAZAŤ",
       "deleteConfirm": "Vymazať účet natrvalo",
       "deleting": "Maže sa…",
@@ -257,17 +257,19 @@
       "deleteError": "Účet sa nepodarilo vymazať. Skúste to znova.",
       "deleteOnlyParent": "Tento účet môže vymazať len rodič.",
       "deletedTitle": "Účet je vymazaný",
-      "deletedLead": "Všetky údaje sú preč. Ďakujeme, že ste s nami boli.",
+      "deletedLead": "Všetky údaje sme vymazali. Ďakujeme, že ste boli s nami.",
       "deletedAction": "Hotovo"
     },
     "disclaimer": "Evolvea podporuje rozvoj reči a myslenia doma, nenahrádza logopéda.",
     "statConversations": "{n, plural, one {# rozhovor} few {# rozhovory} other {# rozhovorov}}",
     "statExercises": "{n, plural, one {# cvičenie} few {# cvičenia} other {# cvičení}}",
     "ageLabel": "Vek dieťaťa",
-    "deleteBodySolo": "Natrvalo sa odstráni profil dieťaťa a všetky záznamy z rozhovorov. Toto sa nedá vrátiť späť.",
+    "deleteBodySolo": "{name}: profil a všetky záznamy sa odstránia. Nedá sa to vrátiť.",
     "help": "Pomoc",
     "yourData": "Vaše údaje",
-    "privacyPolicy": "Celé zásady ochrany súkromia"
+    "privacyPolicy": "Zásady ochrany súkromia",
+    "signOutTitle": "Odhlásiť sa?",
+    "signingOut": "Odhlasuje sa…"
   },
   "about": {
     "intro": "Ako fungujú cvičenia, z akého výskumu vychádzajú a čo je dobré vedieť.",

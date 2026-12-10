@@ -12,7 +12,10 @@
     "rate_limit": "Zu viele Versuche. Bitte versuchen Sie es gleich noch einmal.",
     "unknown": "Etwas ist schiefgelaufen. Bitte versuchen Sie es noch einmal.",
     "callback": "Der Link ist nicht mehr gültig. Melden Sie sich an oder fordern Sie einen neuen an.",
-    "closed": "Eltern tragen sich vorerst in die Warteliste ein. Bitte melden Sie sich auf der Startseite an."
+    "closed": "Eltern tragen sich vorerst in die Warteliste ein. Bitte melden Sie sich auf der Startseite an.",
+    "emailInvalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
+    "required": "Bitte füllen Sie dieses Feld aus.",
+    "consentRequired": "Bitte stimmen Sie zu, damit wir Ihr Konto erstellen können."
   },
   "login": {
     "title": "Anmelden",
@@ -24,9 +27,9 @@
     "noAccount": "Noch kein Konto?",
     "goRegister": "Registrieren",
     "confirmNotice": "Wenn Sie auf den Bestätigungslink in der E-Mail geklickt haben, ist Ihr Konto bereits bestätigt. Melden Sie sich einfach an.",
-    "goWaitlist": "Warteliste",
-    "emailHint": "name@email.de",
-    "required": "Erforderlich"
+    "goWaitlist": "Auf die Warteliste",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen"
   },
   "register": {
     "title": "Registrieren",

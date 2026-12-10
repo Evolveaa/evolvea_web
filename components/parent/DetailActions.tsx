@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { ApAlert } from "@/components/ios/Overlays";
 import { draftActions, hasDraftProgress, useConversationDraft } from "@/lib/conversation/draft";
+import { draftQuestionNumber } from "@/lib/conversation/session";
 
 /**
  * The detail's one primary button, in the clear toolbar at the bottom:
@@ -20,12 +21,14 @@ export function DetailActions({
   titles,
   title,
   done = false,
+  total,
 }: {
   slug: string;
   childId: string;
   titles: Record<string, string>;
   title: string;
   done?: boolean;
+  total: number;
 }) {
   const t = useTranslations("evV2.detail");
   const ti = useTranslations("evV2.ios");
@@ -43,12 +46,15 @@ export function DetailActions({
       <div className="ap-toolbar__in">
         {mine ? (
           <>
-            <button type="button" className="ap-btn ap-btn--plain ap-btn--wide" onClick={() => setRestartOpen(true)}>
-              {t("restart")}
-            </button>
+            <p className="ap-foot ap-sec ap-center" style={{ paddingBottom: 8 }}>
+              {t("progress", { n: draftQuestionNumber(draft?.step ?? 0, total), total })}
+            </p>
             <Link href={play} className="ap-btn ap-btn--wide">
               {t("continue")}
             </Link>
+            <button type="button" className="ap-btn ap-btn--plain ap-btn--wide" style={{ height: 44, fontSize: 15, marginTop: 2 }} onClick={() => setRestartOpen(true)}>
+              {t("restart")}
+            </button>
           </>
         ) : (
           <Link
@@ -82,7 +88,7 @@ export function DetailActions({
       <ApAlert
         open={otherOpen && !!other}
         title={t("dialog.title")}
-        body={otherTitle ? t("dialog.body", { title: otherTitle, next: title }) : t("dialog.bodyNoTitle", { next: title })}
+        body={otherTitle ? t("dialog.body", { title: otherTitle }) : t("dialog.bodyNoTitle")}
         confirmLabel={t("dialog.keep")}
         cancelLabel={t("dialog.back")}
         onCancel={() => setOtherOpen(false)}

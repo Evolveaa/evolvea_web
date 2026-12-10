@@ -4,13 +4,11 @@
    adjusted: no marketing links, no rubber-band / long-press chrome, tight top.
    ========================================================================== */
 html.native {
-  overscroll-behavior: none;
   -webkit-touch-callout: none;
   -webkit-text-size-adjust: 100%;
   touch-action: manipulation;
 }
 html.native body {
-  overscroll-behavior: none;
   -webkit-user-select: none;
   user-select: none;
 }

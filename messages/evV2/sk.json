@@ -2,7 +2,7 @@
   "nav": {
     "method": "Ako to funguje",
     "methodSources": "{n, plural, one {# vedecký zdroj} few {# vedecké zdroje} other {# vedeckých zdrojov}}",
-    "methodLink": "Ako rozhovory fungujú",
+    "methodLink": "Ako to funguje",
     "home": "Evolvea, domov",
     "childLink": "Profil dieťaťa {name}"
   },
@@ -124,11 +124,11 @@
       "when": "{date} · {min} min",
       "answers": "Odpovede dieťaťa",
       "note": "Vaša poznámka",
-      "repeat": "Zopakovať rozhovor",
+      "repeat": "Zopakovať",
       "noDetail": "Pri tomto cvičení sa podrobný záznam neukladá.",
       "delete": "Vymazať záznam",
       "deleteTitle": "Vymazať tento záznam?",
-      "deleteBody": "Záznam sa natrvalo odstráni z Pokroku. Nedá sa vrátiť.",
+      "deleteBody": "Nedá sa to vrátiť.",
       "deleteBodyTherapist": "Záznam sa natrvalo odstráni z Pokroku aj u vášho logopéda. Nedá sa vrátiť.",
       "deleteConfirm": "Vymazať",
       "deleted": "Záznam je vymazaný.",
@@ -200,12 +200,12 @@
     },
     "materials": "Pomôcky",
     "dialog": {
-      "title": "Máte rozpracované iné cvičenie",
-      "body": "Cvičenie „{title}“ ste nedokončili. Ak začnete „{next}“, rozpracované sa zahodí.",
-      "bodyNoTitle": "Iné cvičenie ste nedokončili. Ak začnete „{next}“, rozpracované sa zahodí.",
-      "keep": "Pokračovať v rozpracovanom",
-      "discard": "Zahodiť a začať nové",
-      "back": "Späť"
+      "title": "Iný rozhovor je rozpracovaný",
+      "body": "„{title}“ ste nedokončili.",
+      "bodyNoTitle": "Iný rozhovor ste nedokončili.",
+      "keep": "Dokončiť ho",
+      "discard": "Zahodiť a začať tento",
+      "back": "Zrušiť"
     },
     "restartTitle": "Začať odznova?",
     "restartBody": "Odpovede, ktoré ste už zaznamenali, sa zahodia.",
@@ -213,10 +213,11 @@
     "continue": "Pokračovať",
     "restart": "Začať odznova",
     "cancel": "Zrušiť",
-    "repeat": "Zopakovať rozhovor",
+    "repeat": "Zopakovať",
     "questionsCount": "{n, plural, one {# otázka} few {# otázky} other {# otázok}}",
     "develops": "Rozvíja: {what}",
-    "viewAnswers": "Pozrieť odpovede"
+    "viewAnswers": "Pozrieť odpovede",
+    "progress": "Rozpracované · otázka {n} z {total}"
   },
   "plan": {
     "title": "Celý plán",
@@ -274,7 +275,7 @@
     "principlesMore": "Viac o týchto zásadách",
     "whyAll": "Prečo tieto metódy fungujú",
     "sourcesAll": "Zdroje a metódy",
-    "privacyLine": "Údaje sú uložené v EÚ. Vymazať ich môžete kedykoľvek v Profile."
+    "privacyLine": "Uložené v EÚ."
   },
   "trust": {
     "line": "Postavené na výskume · Údaje v EÚ",
@@ -282,7 +283,11 @@
     "whoBody": "Rozhovory vychádzajú z publikovaného výskumu o rozvoji reči a myslenia. Nenahrádzajú logopéda ani psychológa.",
     "contact": "Kontakt:",
     "aboutTitle": "O Evolvei",
-    "aboutBody": "Rozhovory vychádzajú z publikovaného výskumu o rozvoji reči a myslenia."
+    "aboutBody": "Rozhovory vychádzajú z publikovaného výskumu o rozvoji reči a myslenia.",
+    "contactRow": "Kontakt",
+    "writeEmail": "Napísať e-mail",
+    "copy": "Kopírovať adresu",
+    "copied": "Adresa je skopírovaná."
   },
   "ios": {
     "start": "Začať",
@@ -297,8 +302,7 @@
     "answerHeader": "Čo povedalo dieťa?",
     "childSaid": "Dieťa povedalo",
     "change": "Zmeniť",
-    "recLine": "Nahrávanie · V príprave",
-    "exitMessage": "Uložíme, kde ste skončili.",
+    "exitMessage": "Pokračovať môžete neskôr.",
     "wrapTitle": "Na záver",
     "when": "{day} {time} · {min} min",
     "pickConversation": "Vybrať rozhovor",
@@ -320,8 +324,12 @@
     "stepsTitle": "Ako to ide",
     "sourcesTitle": "Na čom stojí",
     "dataStored": "Čo ukladáme",
-    "deleteChildFoot": "Natrvalo, aj s údajmi dieťaťa.",
-    "kids": "Ktoré dieťa cvičí?",
-    "doneTag": "Hotovo"
+    "deleteChildFoot": "Odstráni profil dieťaťa a všetky jeho záznamy.",
+    "kids": "Ktoré dieťa?",
+    "doneTag": "Hotovo",
+    "dataChild": "Meno a vek dieťaťa",
+    "dataAnswers": "Odpovede z rozhovorov",
+    "dataEmail": "Váš e-mail",
+    "tiersCaption": "Úroveň opisuje odpoveď, nie dieťa."
   }
 }

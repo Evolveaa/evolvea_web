@@ -34,7 +34,7 @@ function ChoiceRow<T extends string | number>({
   options,
   current,
   onChoose,
-  footer,
+  header,
   busy,
   keepOpen,
 }: {
@@ -44,7 +44,7 @@ function ChoiceRow<T extends string | number>({
   options: { value: T; label: string; lang?: string; hint?: string }[];
   current: T;
   onChoose: (v: T) => void;
-  footer?: ReactNode;
+  header?: ReactNode;
   busy?: boolean;
   /** keep the sheet open after a choice (the text-size preview must be seen) */
   keepOpen?: boolean;
@@ -57,9 +57,10 @@ function ChoiceRow<T extends string | number>({
         <span className="ap-val" lang={valueLang}>
           {value}
         </span>
-        <Chevron />
+        {busy ? <span className="ap-spin ap-spin--row" aria-hidden="true" /> : <Chevron />}
       </button>
       <ApSheet open={open} onClose={() => setOpen(false)} title={label}>
+        {header}
         <div className="ap-group" role="radiogroup" aria-label={label}>
           {options.map((o) => (
             <button
@@ -90,7 +91,6 @@ function ChoiceRow<T extends string | number>({
             </button>
           ))}
         </div>
-        {footer}
       </ApSheet>
     </>
   );
@@ -147,7 +147,14 @@ export function ProfileSettings({ childId, voice }: { childId: string; voice: { 
         options={TEXT_SCALES.map((_, i) => ({ value: i, label: sizeLabel(i) }))}
         onChoose={(i) => setScale(TEXT_SCALES[i])}
         keepOpen
-        footer={<p className="ap-gf ap-ts-preview">{te("settings.textSize.preview")}</p>}
+        header={
+          <>
+            <div className="ap-group">
+              <p className="ap-prev">{te("settings.textSize.preview")}</p>
+            </div>
+            <div className="ap-sp-s" />
+          </>
+        }
       />
       {voice.show && <VoiceRow childId={childId} initial={voice.on} />}
     </>
