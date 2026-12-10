@@ -1877,8 +1877,10 @@ html.native .ap :where(input, textarea, [contenteditable]) {
   -webkit-user-select: text;
   user-select: text;
 }
+/* the app offers sign-in only (App Review): no language pill, no skip link, no waiting-list / sign-up link */
 html.native .ap-lang,
-html.native .ap-skip {
+html.native .ap-skip,
+html.native .ap-auth-foot--signup {
   display: none !important;
 }
 
