@@ -148,7 +148,7 @@ function Scaffold({ t }: { t: T }) {
 const MEMORY = [
   { key: "metaD1", n: 8 },
   { key: "metaD2", n: 5 },
-  { key: "metaD3", n: 8 },
+  { key: "metaD3", n: 7 },
 ] as const;
 
 function Memory({ t }: { t: T }) {

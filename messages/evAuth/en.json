@@ -72,7 +72,7 @@
     "send": "Send link",
     "sendAgain": "Send link again",
     "sending": "Sending…",
-    "sentNotice": "If an account exists, we sent a link to it. Check your inbox and your spam folder.",
+    "sentNotice": "If there is an account with this email, we have sent you a link. Check your inbox and your spam folder.",
     "errors": {
       "fields": "Enter a valid email.",
       "rate_limit": "Too many attempts. Please try again in a moment.",

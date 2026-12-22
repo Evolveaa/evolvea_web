@@ -72,7 +72,7 @@
     "send": "Link senden",
     "sendAgain": "Link erneut senden",
     "sending": "Wird gesendet…",
-    "sentNotice": "Falls ein Konto existiert, haben wir einen Link dorthin geschickt. Prüfen Sie Ihr Postfach und den Spam-Ordner.",
+    "sentNotice": "Falls es ein Konto mit dieser E-Mail-Adresse gibt, haben wir Ihnen einen Link geschickt. Prüfen Sie Ihr Postfach und den Spam-Ordner.",
     "errors": {
       "fields": "Geben Sie eine gültige E-Mail-Adresse ein.",
       "rate_limit": "Zu viele Versuche. Bitte versuchen Sie es gleich noch einmal.",

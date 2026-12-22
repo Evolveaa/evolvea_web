@@ -72,7 +72,7 @@
     "send": "Poslať odkaz",
     "sendAgain": "Poslať odkaz znova",
     "sending": "Posielam…",
-    "sentNotice": "Ak účet existuje, poslali sme naň odkaz. Skontrolujte si schránku aj spam.",
+    "sentNotice": "Ak s týmto e-mailom existuje účet, poslali sme vám odkaz. Skontrolujte si schránku aj spam.",
     "errors": {
       "fields": "Zadajte platný e-mail.",
       "rate_limit": "Príliš veľa pokusov. Skúste to, prosím, o chvíľu.",

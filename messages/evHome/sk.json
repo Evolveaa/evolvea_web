@@ -104,11 +104,11 @@
     "s4b": "Vetu, ktorá napovie, no neprezradí."
   },
   "res": {
-    "kicker": "Prečo to funguje",
-    "h2": "Postavené na overených postupoch.",
+    "kicker": "Z čoho vychádzame",
+    "h2": "Postavené na výskume.",
     "dialogicK": "Dialogické čítanie",
     "dialogicT": "Rodič sa pýta. Dieťa rozpráva.",
-    "dialogicB": "Tak sa reč malých detí rozvíja rýchlejšie.",
+    "dialogicB": "Postup overený u predškolákov. My ho používame so školákmi.",
     "cycleLabel": "Kruh rozhovoru: opýtate sa, všimnete si odpoveď, trochu ju rozšírite, dieťa ju zopakuje",
     "cyc1": "Opýtate sa",
     "cyc2a": "Všimnete si",
@@ -128,7 +128,7 @@
     "scaffoldD1b": "pomocou",
     "scaffoldD2": "samo",
     "metaT": "Dieťa zistí, ako samo premýšľa.",
-    "metaB": "Najprv odhadne, potom vyskúša a nakoniec porovná. Tak spozná, čo naozaj vie a čo mu pomáha.",
+    "metaB": "Najprv odhadne, potom vyskúša a nakoniec porovná. Tak si všíma, čo už vie a čo mu pomáha.",
     "soundsT": "Hlásky, ktoré dieťa „vidí“",
     "soundsB": "Za každú hlásku žetón. Podľa Eľkonina, po slovensky.",
     "soundsWord": "pes",

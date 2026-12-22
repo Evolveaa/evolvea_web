@@ -301,6 +301,11 @@ function PlayerFor({
     actions.other(qIndex, !isOther);
   };
 
+  // no deps on purpose: the router commit after the save writes its own URL back, and a reload would reopen the intro
+  useEffect(() => {
+    if (done && !window.location.search.includes("done=1")) window.history.replaceState(window.history.state, "", `${pathname}?done=1`);
+  });
+
   /** save the finished conversation (live): the done screen follows; a preview just closes */
   const save = async () => {
     if (leaving || saving || !session) return;

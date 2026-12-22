@@ -18,9 +18,9 @@
     "Kontrola výsledku"
   ],
   "materials": "Voliteľne papier a ceruzka alebo dvanásť gombíkov",
-  "setup": "Dnes budeme detektívi chýb. Nebudeme hľadať, kto sa pomýlil, ale ako sa tá chyba narodila. Chyby totiž majú svoj dôvod.",
+  "setup": "Dnes budeme hľadať chybu ako detektívi. Nepôjde nám len o to, kto má pravdu, ale hlavne o to, ako chyba vznikla. Každá chyba má totiž svoj dôvod.",
   "stimulusLabel": "Hádanka",
-  "stimulus": "Dvanásť detí ide na výlet autami. Do jedného auta sa zmestí päť detí. Koľko áut potrebujú?\n\nTomáš povedal: „Dvanásť delené piatimi sú dva a dve deti zvýšia. Takže dve autá.“\n\nEma povedala: „Tri autá.“",
+  "stimulus": "Dvanásť detí ide na výlet autami. Do jedného veľkého auta sa okrem vodiča zmestí päť detí. Koľko áut potrebujú?\n\nTomáš povedal: „Dvanásť delené piatimi sú dva a dve deti zvýšia. Takže dve autá.“\n\nEma povedala: „Tri autá.“",
   "questions": [
     {
       "type": "open",
@@ -43,7 +43,7 @@
           "tier": "partial",
           "quote": "Ema.",
           "why": "Rozhodnutie je správne, chýba dôvod.",
-          "next": "Dobre, Ema. Ako by si o tom presvedčil Tomáša? Čo by si mu nakreslil?"
+          "next": "Dobre, Ema. Ako sa dá o tom presvedčiť Tomáš? Skús mu to nakresliť."
         },
         {
           "tier": "partial",
@@ -61,20 +61,20 @@
           "tier": "needs",
           "quote": "Neviem, delenie sme nemali.",
           "why": "Dieťa odradilo slovo „delenie“.",
-          "next": "Delenie na to netreba. Zober si dvanásť gombíkov a dávaj ich do škatúľ po päť. Koľko škatúľ budeš potrebovať?"
+          "next": "Delenie na to netreba. Zober si dvanásť gombíkov, to sú deti. Ukladaj ich na kôpky po päť, každá kôpka je jedno auto. Koľko áut to bude?"
         }
       ]
     },
     {
       "type": "wh",
-      "text": "Tomáš nie je hlúpy, jeho odpoveď má dôvod. Čo urobil dobre a kde sa to pokazilo?",
+      "text": "Tomášova odpoveď má svoj dôvod. Čo urobil dobre a na ktorom mieste sa to pokazilo?",
       "purpose": "Rozlíšiť správnu časť postupu od miesta chyby",
       "answers": [
         {
           "tier": "strong",
           "quote": "Počítal dobre, ale zabudol, že tie dve deti tiež musia ísť.",
           "why": "Dieťa ocenilo správnu časť a presne určilo miesto chyby.",
-          "next": "To je práca skutočného detektíva: našiel si presné miesto. Bola to chyba v počítaní, alebo v rozmýšľaní o deťoch?"
+          "next": "To je práca skutočného detektíva, toto je presné miesto chyby. Čím to asi je, že sa na tie dve deti dá tak ľahko zabudnúť?"
         },
         {
           "tier": "strong",
@@ -86,7 +86,7 @@
           "tier": "partial",
           "quote": "Zle to vypočítal.",
           "why": "Dieťa vie, že je tam chyba, ale hľadá ju na inom mieste.",
-          "next": "Skontrolujme to: dvakrát päť je desať a do dvanásť chýbajú dva. Počítal teda zle? Tak čo mu ušlo?"
+          "next": "Skontrolujme to: dve autá po päť detí, to je desať. A dve deti zvýšili, to povedal aj Tomáš. Počítal teda zle? Čo mu ušlo?"
         },
         {
           "tier": "partial",
@@ -98,24 +98,24 @@
           "tier": "needs",
           "quote": "Nedával pozor.",
           "why": "Vysvetlenie je všeobecné, hovorí o Tomášovi, nie o postupe.",
-          "next": "Možno. Ale delil správne, takže pozor dával. Na ktorom mieste jeho postupu by si dal červenú bodku?"
+          "next": "Pri delení pozor dával, to mu vyšlo správne. Skúsme nájsť presné miesto: čo povedal ako posledné a na čo pritom zabudol?"
         },
         {
           "tier": "needs",
           "quote": "Všetko urobil zle.",
           "why": "Dieťa vidí chybu ako celok, nie ako jedno miesto.",
-          "next": "Pozrime sa bližšie. Koľko detí má v dvoch autách? To je predsa správne. Čo príde potom?"
+          "next": "Pozrime sa bližšie: v dvoch autách má desať detí a to je správne. A čo urobil s tými zvyšnými?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Ako by si Tomášovi pomohol, aby na chybu prišiel sám? Nesmieš mu prezradiť výsledok.",
+      "text": "Aká nápoveda by Tomášovi pomohla, aby na chybu prišiel sám? Výsledok mu prezradiť nesmieš.",
       "purpose": "Vymyslieť nápovedu, ktorá vedie k premýšľaniu",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Spýtal by som sa ho: „A kde budú sedieť tie dve deti, čo zvýšili?“",
+          "quote": "Spýtala by som sa ho: „A kde budú sedieť tie dve deti, čo zvýšili?“",
           "why": "Dieťa vymyslelo otázku, ktorá mieri presne na miesto chyby.",
           "next": "Skvelá otázka, nič neprezradí, a predsa ukáže smer. Čo by asi Tomáš odpovedal?"
         },
@@ -129,11 +129,11 @@
           "tier": "partial",
           "quote": "Povedal by som mu, že to má zle.",
           "why": "Informácia je pravdivá, ale nepomôže nájsť cestu.",
-          "next": "Tak by vedel, že je niekde chyba. Akou otázkou by si mu naznačil, kde ju má hľadať?"
+          "next": "Tak by vedel, že je niekde chyba. Aká otázka by mu naznačila, kde ju má hľadať?"
         },
         {
           "tier": "partial",
-          "quote": "Nech to prepočíta.",
+          "quote": "Povedala by som mu, nech to prepočíta.",
           "why": "Kontrola je dobrý nápad, výpočet však bol správny.",
           "next": "Kontrola sa hodí vždy. Čo keď mu výpočet vyjde znova rovnako? Na čo sa má pozrieť okrem čísel?"
         },
@@ -141,13 +141,13 @@
           "tier": "needs",
           "quote": "Povedal by som mu, že sú tri.",
           "why": "Dieťa chce pomôcť rýchlo.",
-          "next": "Tým by si mu pomohol hneď, nabudúce by však bol zasa sám. Akú malú nápovedu by si mu dal namiesto toho?"
+          "next": "To by mu pomohlo hneď, nabudúce by však bol zasa bez pomoci. Aká malá nápoveda by ho naviedla?"
         },
         {
           "tier": "needs",
           "quote": "Nepomohol by som mu.",
           "why": "Dieťa možno nevie ako alebo sa s Tomášom nestotožnilo.",
-          "next": "A keby si bol na jeho mieste ty? Čo by si chcel, aby ti kamarát povedal?"
+          "next": "A keby sa to stalo tebe? Čo by ti mal kamarát povedať?"
         }
       ]
     },
@@ -160,7 +160,7 @@
           "tier": "strong",
           "quote": "Keby išlo desať detí, tak by stačili dve autá a nikto by nezvýšil.",
           "why": "Zmenilo zadanie tak, aby delenie vyšlo bez zvyšku.",
-          "next": "Výborne, stačilo zmeniť jedno číslo! A koľko najviac detí by sa zmestilo do dvoch áut?"
+          "next": "Výborne, stačilo zmeniť jedno číslo! A od koľkých detí by už dve autá nestačili?"
         },
         {
           "tier": "strong",
@@ -221,7 +221,7 @@
           "tier": "partial",
           "quote": "Koľko je dvadsať delené piatimi?",
           "why": "Úloha je správna, pasca v nej však nie je.",
-          "next": "Tá vyjde presne. Čo zmeniť, aby niekto zvýšil?"
+          "next": "Tá vyjde presne. Aké číslo dáme namiesto dvadsať, aby niečo zvýšilo?"
         },
         {
           "tier": "needs",
@@ -233,18 +233,18 @@
           "tier": "needs",
           "quote": "Koľko je tisíc krát tisíc?",
           "why": "Dieťa si pod pascou predstavuje ťažký výpočet.",
-          "next": "To je poriadne číslo! Naša pasca je iná: počítanie je ľahké a chyba sa schová inde. Skúsme niečo s lístkami do kina."
+          "next": "To je poriadne číslo! Naša pasca je iná: počítanie je ľahké a chyba sa schová inde. Na jednu tácku sa zmestí šesť pohárov. Koľko pohárov zvolíš, aby jedna tácka nestačila?"
         }
       ]
     },
     {
       "type": "distancing",
-      "text": "Spomeň si na chybu, ktorú si urobil tento týždeň. Čo ti prezradila?",
+      "text": "Aj ja sa občas pomýlim. Napadne ti nejaká tvoja chyba z posledných dní? Čo ti prezradila?",
       "purpose": "Vnímať vlastnú chybu ako informáciu",
       "answers": [
         {
           "tier": "strong",
-          "quote": "V diktáte som mal chybu v „bicykel“. Už viem, že si mám dávať pozor na y a i, keď píšem rýchlo.",
+          "quote": "V diktáte som mala chybu v „bicykel“. Už viem, že si mám dávať pozor na y a i, keď píšem rýchlo.",
           "why": "Dieťa pozná chybu, príčinu aj to, čo s ňou.",
           "next": "Tá chyba ti dala presnú radu. Čo urobíš pri ďalšom diktáte ako prvé?"
         },
@@ -252,36 +252,36 @@
           "tier": "strong",
           "quote": "Dal som gól do vlastnej brány. Musím sa najprv pozrieť, kde som.",
           "why": "Dieťa vie o chybe hovoriť s nadhľadom a poučilo sa z nej.",
-          "next": "To chce odvahu povedať to nahlas. Pomohlo by ti pozrieť sa pred každou prihrávkou?"
+          "next": "Povedať to nahlas chce odvahu. A už vieš, čo s tým: najprv sa pozrieť. Kedy je na to pri hre najlepšia chvíľa?"
         },
         {
           "tier": "partial",
           "quote": "V matike.",
           "why": "Oblasť je jasná, chyba ešte nie.",
-          "next": "V matike, dobre. Bola to chyba v počítaní, alebo v tom, čo sa vlastne pýtali?"
+          "next": "V matike, dobre. Bola to chyba v počítaní, alebo v tom, na čo sa úloha vlastne pýtala?"
         },
         {
           "tier": "partial",
           "quote": "Zabudol som si desiatu.",
           "why": "Ide skôr o zabudnutie, ale aj z neho sa dá poučiť.",
-          "next": "Aj to sa počíta! Kedy presne si na ňu zabudol? Kde by mohla ležať, aby si ju nabudúce zbadal?"
+          "next": "Aj to sa počíta! V ktorej chvíli ti vypadla z hlavy? Kam ju nabudúce položiť, aby neostala doma?"
         },
         {
           "tier": "needs",
           "quote": "Nerobím chyby.",
           "why": "Dieťa si chráni dobrý obraz o sebe.",
-          "next": "Ja áno, a dosť. Dnes sa mi napríklad pripálila cibuľa, lebo ma vyrušil telefón. Čo by ma to malo naučiť?"
+          "next": "Ja áno, a dosť. Keď pri varení telefonujem, občas mi niečo prihorí. Čo by ma to malo naučiť?"
         },
         {
           "tier": "needs",
           "quote": "Nechcem o tom hovoriť.",
           "why": "Chyba dieťa ešte bolí.",
-          "next": "Dobre, nemusíš. Povedzme si radšej o Tomášovi: čo by si mu povedal, keby bol smutný, že sa pomýlil?"
+          "next": "Dobre, nemusíš. Povedzme si radšej o Tomášovi: čo by mu pomohlo počuť, keby bol smutný, že sa pomýlil?"
         }
       ]
     }
   ],
-  "wrapup": "Dnes sme nehľadali vinníka, ale miesto, kde chyba vznikla. Keď sa niečo nepodarí, skús sa spýtať: „Čo sa mi podarilo a kde presne sa to pokazilo?“ Potom je z chyby nápoveda.",
+  "wrapup": "Dnes sme nehľadali vinníka, ale miesto, kde chyba vznikla. Keď sa niečo nepodarí, skús sa spýtať: „Čo sa mi podarilo a kde presne sa to pokazilo?“ Potom ti aj chyba poradí.",
   "research": "B. Rittle-Johnsonová (2006) skúmala 85 detí vo veku 8 až 11 rokov. Tie, ktoré vysvetľovali, prečo je jedna odpoveď správna a iná nesprávna, neskôr lepšie riešili aj nové typy úloh a rozdiel vydržal približne dva týždne. Preto dieťa vysvetľuje cudziu chybu a až potom hovorí o vlastnej.",
   "stimulusKind": "read"
 }

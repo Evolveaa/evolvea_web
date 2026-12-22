@@ -18,9 +18,9 @@
     "Vysvetľovanie rozporu"
   ],
   "materials": "Žiadne",
-  "setup": "Prečítam ti príbeh, v ktorom sa schválne skrýva niekoľko nezmyslov. Neprezradím ti koľko. Keď sa ti niečo nebude zdať, zdvihni ruku a povedz: „Stop, niečo tu nesedí!“",
+  "setup": "Prečítam ti príbeh, v ktorom sa schválne skrýva niekoľko nezmyslov. Neprezradím ti koľko. Keď sa ti niečo nebude zdať, ticho zdvihni ruku. Po príbehu mi povieš, čo ti nesedelo.",
   "stimulusLabel": "Príbeh na čítanie nahlas",
-  "stimulus": "Bola hlboká zima a rybník za dedinou zamrzol až na dno. Oliver si obul korčule, zabalil si do batoha čaj a išiel sa korčuľovať so sesterničkou Hankou.\n\nNa ľade nebol nikto, celý rybník mali len pre seba. Hanka sa rozbehla, potiahla Olivera za šál a obaja sa zasmiali. Potom sa museli chvíľu vyhýbať ostatným korčuliarom, lebo ich tam bola plná plocha.\n\nKeď vyhladli, sadli si na breh. Oliver vytiahol z batoha čaj. Bol taký horúci, že sa z neho parilo. „Dávaj pozor, nech sa nepopáliš,“ povedala Hanka a Oliver ho na jeden dúšok vypil celý, lebo bol ľadový.\n\nVtom sa pri brehu niečo pohlo. V rybníku si veselo plávala kačka a za ňou päť malých káčatiek. Hanka im hodila kúsok rožka.\n\nDomov sa vrátili, až keď sa zotmelo. Mama im otvorila dvere a spýtala sa: „Tak čo, aké bolo korčuľovanie?“ – „Skvelé,“ povedal Oliver. „Celý rybník sme mali len pre seba!“",
+  "stimulus": "Bola tuhá zima a rybník za dedinou zamrzol až na dno. Oliver si zabalil do batoha korčule a čaj a išiel sa s ockom a sesterničkou Hankou korčuľovať.\n\nNa ľade nebol nikto, celý rybník mali len pre seba. Hanka sa rozbehla, potiahla Olivera za rukáv a obaja sa zasmiali. Potom sa museli chvíľu vyhýbať ostatným korčuliarom, lebo ich tam bola plná plocha.\n\nKeď sa unavili, sadli si na breh. Oliver vytiahol z batoha čaj. Bol taký horúci, že sa z neho parilo. „Dávaj pozor, nech sa nepopáliš,“ povedala Hanka a Oliver ho na jeden dúšok vypil celý, lebo bol ľadový.\n\nVtom sa pri brehu niečo pohlo. V rybníku si veselo plávala kačka a za ňou päť malých káčatiek. Hanka im zamávala.\n\nDomov sa vrátili, až keď sa zotmelo. Mama im otvorila dvere a spýtala sa: „Tak čo, aké bolo korčuľovanie?“ – „Skvelé,“ povedal Oliver. „Celý rybník sme mali len pre seba!“",
   "questions": [
     {
       "type": "recall",
@@ -31,7 +31,7 @@
           "tier": "strong",
           "quote": "Najprv tam nikto nebol a potom sa museli vyhýbať korčuliarom. To nemôže byť naraz.",
           "why": "Dieťa našlo rozpor a postavilo vedľa seba obe vety, ktoré si odporujú.",
-          "next": "Presne tak, tieto dve vety si odporujú. Ako si na to prišiel tvoj mozog? Bolo to hneď, alebo až o chvíľu?"
+          "next": "Presne tak, tieto dve vety si odporujú. Ako na to prišla tvoja hlava? Hneď, alebo až o chvíľu?"
         },
         {
           "tier": "strong",
@@ -55,7 +55,7 @@
           "tier": "needs",
           "quote": "Nič, všetko bolo v poriadku.",
           "why": "Dieťa počúvalo dej, ale nekontrolovalo, či vety patria k sebe. Je to v tomto veku bežné.",
-          "next": "Nezmysly sa vedia dobre schovať, nevšimnú si ich ani mnohí dospelí. Prečítam ti jeden kúsok ešte raz a ty strieľaj očami po všetkom podozrivom: odsek o čaji."
+          "next": "Nezmysly sa vedia dobre schovať, často si ich nevšimnú ani dospelí. Prečítam ti ešte raz len kúsok o čaji a ty zdvihni ruku, keď ti niečo nebude sedieť."
         },
         {
           "tier": "needs",
@@ -80,7 +80,7 @@
           "tier": "strong",
           "quote": "Na začiatku tam nikto nebol, ale potom sa vyhýbali ostatným. A na konci zase hovorí, že boli sami!",
           "why": "Presne pomenovalo rozpor a všimlo si, že sa v príbehu vracia.",
-          "next": "Všimol si si to dokonca dvakrát, na začiatku aj na konci! Čo by sme museli v príbehu zmeniť, aby to sedelo?"
+          "next": "Výborne, je to tam dokonca dvakrát, na začiatku aj na konci! Čo by sme museli v príbehu zmeniť, aby to sedelo?"
         },
         {
           "tier": "partial",
@@ -91,7 +91,7 @@
         {
           "tier": "partial",
           "quote": "Káčatká bývajú na jar, nie v zime.",
-          "why": "Výborne využilo vlastné vedomosti, no hlavný rozpor je priamo v texte.",
+          "why": "Dieťa našlo skutočný nezmysel podľa toho, čo vie o svete. Ďalší krok je nájsť dve vety v príbehu, ktoré si odporujú.",
           "next": "To je veľmi bystré, káčatká sú naozaj na jar! A je tam ešte jedna vec: v čom tá kačka plávala, keď bol rybník zamrznutý až na dno?"
         },
         {
@@ -104,7 +104,7 @@
           "tier": "needs",
           "quote": "Neviem, veľa toho bolo.",
           "why": "Text je na jedno počúvanie dlhý. Treba ho rozdeliť.",
-          "next": "Máš pravdu, je toho veľa. Prečítam ti len dve vety a ty mi povieš, či k sebe pasujú."
+          "next": "Máš pravdu, je toho veľa. Tak len dve vety: „Rybník zamrzol až na dno.“ a „V rybníku si plávala kačka.“ Môžu platiť obe naraz?"
         }
       ]
     },
@@ -117,7 +117,7 @@
           "tier": "strong",
           "quote": "Lebo keď sa z neho parí, je horúci a o minútu nemôže byť ľadový. To by musel dlho stáť vonku.",
           "why": "Dieťa vysvetľuje rozpor a samo ponúka podmienku, za ktorej by to platilo.",
-          "next": "Super úvaha! Dokonca vieš, čo by v príbehu muselo byť, aby to sedelo. Ako by si tú vetu opravil ty, keby si bol spisovateľ?"
+          "next": "Super úvaha! Dokonca vieš, čo by v príbehu muselo byť, aby to sedelo. Ako by mala tá veta znieť, aby bola v poriadku?"
         },
         {
           "tier": "strong",
@@ -133,13 +133,13 @@
         },
         {
           "tier": "partial",
-          "quote": "Lebo to je blbosť.",
+          "quote": "Lebo je to hlúposť.",
           "why": "Dieťa vie, že to nesedí, ale dôvod ešte nepovedalo.",
           "next": "Aj mne to príde čudné! Pomôž mi povedať prečo. Aký je čaj, keď sa z neho parí?"
         },
         {
           "tier": "needs",
-          "quote": "Čaj môže byť aj ľadový, ja mám rád ľadový čaj.",
+          "quote": "Čaj môže byť aj ľadový, ja mám rada ľadový čaj.",
           "why": "Dieťa vychádza z vlastnej skúsenosti a prehliadlo, že v príbehu ide o ten istý čaj.",
           "next": "Máš pravdu, ľadový čaj existuje. Ale v Oliverovom batohu bol jeden čaj. Z akého čaju sa parí?"
         },
@@ -153,12 +153,12 @@
     },
     {
       "type": "wh",
-      "text": "Kedy si si uvedomil, že niečo nesedí? Čo sa ti vtedy stalo v hlave?",
+      "text": "Spomeň si na chvíľu, keď ti v príbehu niečo prestalo sedieť. Čo ti vtedy prebehlo hlavou?",
       "purpose": "Všimnúť si vlastný signál „nerozumiem“",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Najprv som počúval normálne a potom som si povedal: počkať, veď tam predsa nikto nebol. A musel som sa vrátiť.",
+          "quote": "Najprv som počúvala normálne a potom som si povedala: počkať, veď tam predsa nikto nebol. A musela som sa vrátiť.",
           "why": "Dieťa opisuje okamih, keď si všimlo problém, aj to, čo urobilo.",
           "next": "To „počkať“ je veľmi dôležitý hlas. Volá sa kontrola porozumenia. Kde inde by sa ti mohol zísť?"
         },
@@ -166,17 +166,17 @@
           "tier": "strong",
           "quote": "Predstavil som si to a na obrázku mi to nešlo dokopy.",
           "why": "Dieťa opisuje stratégiu: predstavu, ktorou si text overuje.",
-          "next": "Film v hlave, ktorý sa zasekne! To je skvelý spôsob, ako si všimnúť chybu. Ktorá časť sa zasekla najviac?"
+          "next": "Film v hlave, ktorý sa zasekne! To je skvelý spôsob, ako si všimnúť chybu. Na ktorom mieste sa zasekol?"
         },
         {
           "tier": "partial",
           "quote": "Bolo mi to divné.",
           "why": "Dieťa zachytilo pocit, ale nevie ho bližšie opísať.",
-          "next": "„Divné“ je presne ten signál, ktorý hľadáme. Na čo bol ten pocit podobný: na otáznik, na zastavenie, alebo na niečo iné?"
+          "next": "„Divné“ je presne ten signál, ktorý hľadáme. Čomu sa ten pocit podobal: otázniku, červenej na semafore, alebo niečomu inému?"
         },
         {
           "tier": "partial",
-          "quote": "Keď si čítal o kačke.",
+          "quote": "Keď tam bola tá kačka.",
           "why": "Dieťa vie kedy, ešte nehovorí, čo sa dialo v jeho hlave.",
           "next": "Pri kačke, dobre. A čo ti v tej chvíli napadlo? Skús mi povedať tú vetu z hlavy nahlas."
         },
@@ -188,9 +188,9 @@
         },
         {
           "tier": "needs",
-          "quote": "Ty si mi to povedal.",
+          "quote": "To viem od teba.",
           "why": "Dieťa pripisuje objav rodičovi, nie vlastnému mysleniu.",
-          "next": "Odo mňa boli len slová, premýšľala tvoja hlava. Skúsme to ešte raz s jednou vetou a sleduj, kedy sa ozve „počkať“."
+          "next": "Odo mňa boli len slová, premýšľala tvoja hlava. Skúsme to ešte raz: „Z čaju sa parilo. Oliver ho vypil na jeden dúšok, lebo bol ľadový.“ Kedy sa v tebe ozvalo „počkať“?"
         }
       ]
     },
@@ -203,7 +203,7 @@
           "tier": "strong",
           "quote": "Lebo počúvajú ďalej a nerozmýšľajú, či to ide dokopy s tým, čo bolo predtým.",
           "why": "Dieťa vystihlo podstatu: treba porovnávať novú informáciu so starou.",
-          "next": "Presne na to prišli aj vedci. Čo by si poradil niekomu, kto si chce chybu všimnúť?"
+          "next": "Presne na to prišli aj vedci. Čo poradíš niekomu, kto si chce chybu všimnúť?"
         },
         {
           "tier": "strong",
@@ -233,13 +233,13 @@
           "tier": "needs",
           "quote": "Neviem, ja si všimnem všetko.",
           "why": "Dieťa si verí, ale o dôvode zatiaľ nepremýšľa.",
-          "next": "Tak to ma zaujíma! Vyskúšajme to: koľko detí bolo na konci na rybníku podľa Olivera? A sedí to s tým, čo bolo v strede?"
+          "next": "Tak to ma zaujíma! Vyskúšajme to: čo povedal Oliver mame, keď prišli domov? A sedí to s tým, čo sa dialo uprostred príbehu?"
         }
       ]
     },
     {
       "type": "distancing",
-      "text": "Stalo sa ti niekedy v škole, že si počúval, ale nerozumel? Čo môžeš v takej chvíli urobiť?",
+      "text": "Stáva sa ti niekedy v škole, že počúvaš, ale nerozumieš? Čo môžeš v takej chvíli urobiť?",
       "purpose": "Preniesť zručnosť do školy: všimnúť si nepochopenie a konať",
       "answers": [
         {
@@ -258,30 +258,30 @@
           "tier": "partial",
           "quote": "Áno, na slovenčine.",
           "why": "Dieťa si spomenulo na situáciu, chýba, čo s tým.",
-          "next": "Ďakujem, že mi to hovoríš. Čo ti vtedy najviac chýbalo: jedno slovo, alebo celé zadanie?"
+          "next": "Ďakujem, že mi to hovoríš. Čo ti vtedy nebolo jasné: jedno slovo, alebo celé zadanie?"
         },
         {
           "tier": "partial",
           "quote": "Spýtam sa.",
           "why": "Krok je dobrý, dá sa spresniť.",
-          "next": "Spýtať sa je odvážne. Koho by si sa spýtal a aká by bola prvá veta?"
+          "next": "Spýtať sa je odvážne. Koho sa spýtaš a aká bude tvoja prvá veta?"
         },
         {
           "tier": "needs",
           "quote": "Nie, ja vždy rozumiem.",
-          "why": "Dieťa si možno chráni dobrý dojem alebo si nepochopenie nevšimlo.",
-          "next": "Mne sa to stáva často, aj dnes v práci. Vtedy si poviem: „Počkať, toto mi vysvetlite ešte raz.“ Čo by si mi poradil ty?"
+          "why": "Dieťa možno nechce priznať, že niečomu nerozumelo, alebo si to nevšimlo.",
+          "next": "Mne sa to občas stane aj v dospelosti. Vtedy poviem: „Prosím, vysvetlite mi to ešte raz.“ Čo by mohlo pomôcť v škole?"
         },
         {
           "tier": "needs",
           "quote": "Nič, počkám, kým to skončí.",
           "why": "Dieťa zatiaľ nemá stratégiu a čaká.",
-          "next": "Aj to sa stáva. Vymyslime jednu malú vec, ktorú by si mohol skúsiť zajtra. Zdvihnúť ruku, alebo si nakresliť otáznik na okraj zošita?"
+          "next": "Aj to sa stáva. Vymyslime jednu malú vec, ktorú skúsiš nabudúce v škole. Zdvihnúť ruku, alebo si nakresliť otáznik na okraj zošita?"
         }
       ]
     }
   ],
-  "wrapup": "Dnes sme trénovali hlas v hlave, ktorý povie: „Počkať, toto nesedí.“ Majú ho všetci dobrí čitatelia. Keď sa ti ozve, nie je to chyba, je to znak, že tvoja hlava pracuje. Zajtra mi povedz, či sa ti ozval aj v škole.",
-  "research": "Cvičenie vychádza z výskumu E. Markmanovej (1979): školáci prehliadli aj zjavné rozpory v texte, hoci všetky informácie poznali. Keď vopred vedeli, že v texte môže byť problém, darilo sa im lepšie. Preto dieťaťu vopred poviete, že v príbehu niečo nesedí, a otázky potom vedú od nájdenia rozporu k tomu, ako si ho všimlo.",
+  "wrapup": "Dnes sme trénovali vnútorný signál, ktorý povie: „Počkať, toto nesedí.“ Pomáha všetkým dobrým čitateľom. Keď sa ti ozve, nie je to chyba, je to znak, že tvoja hlava pracuje. Zajtra mi povedz, či sa ti ozval aj v škole.",
+  "research": "Cvičenie vychádza z výskumu E. Markmanovej (1979): školáci prehliadli aj zjavné rozpory v texte, hoci všetky informácie poznali. Keď ich vopred upozornili, že v texte môže byť problém, rozpor si všimlo viac detí, najmä šiestaci. Aj vy preto dieťaťu vopred poviete, že v príbehu niečo nesedí. Mladším deťom pomáhajú kratšie úseky a návrat k textu.",
   "stimulusKind": "read"
 }

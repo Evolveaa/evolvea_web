@@ -20,7 +20,7 @@
   "materials": "Žiadne",
   "setup": "Prečítam ti príbeh, v ktorom každý vie niečo iné. Sleduj, kto čo vie a kto čo nevie. Budeme čítať myšlienky postáv.",
   "stimulusLabel": "Príbeh na čítanie nahlas",
-  "stimulus": "Babka mala mať v sobotu narodeniny. Nina s bratom Filipom jej tajne piekli tortu. „Hlavne to neprezraď,“ šepkala Nina. Tortu schovali do pivnice, kam babka nikdy nechodí.\n\nV piatok večer babka hľadala starý fotoalbum a zišla do pivnice. Uvidela tortu s nápisom „Babke“. Usmiala sa, ticho zavrela dvere a nikomu nič nepovedala.\n\nKeď sa vracala, stretla na schodoch Filipa. Všimol si, že babka má na rukáve trošku krému. Babka naňho žmurkla a položila si prst na pery. Filip prikývol.\n\nV sobotu ráno Nina priniesla tortu a zvolala: „Prekvapenie!“ Babka sa chytila za srdce: „Jéj! Tak toto by mi ani vo sne nenapadlo!“ Nina žiarila od radosti. Filip sa pozeral do zeme a hrýzol si peru, aby sa nerozosmial.",
+  "stimulus": "Babka mala mať v sobotu narodeniny. Nina s bratom Filipom jej tajne upiekli tortu. „Hlavne to neprezraď,“ šepkala Nina. Tortu schovali do pivnice, kam babka nikdy nechodí.\n\nV piatok večer babka hľadala starý fotoalbum a zišla do pivnice. Uvidela tortu s nápisom „Babke“. Naklonila sa nad ňu, usmiala sa, ticho zavrela dvere a nikomu nič nepovedala.\n\nKeď sa vracala, stretla na schodoch Filipa. Všimol si, že babka má na rukáve trošku krému. Babka naňho žmurkla a položila si prst na pery. Filip prikývol.\n\nV sobotu ráno Nina priniesla tortu a zvolala: „Prekvapenie!“ Babka sa chytila za srdce: „Jéj! Tak toto by mi ani vo sne nenapadlo!“ Nina žiarila od radosti. Filip sa pozeral do zeme a hrýzol si peru.",
   "questions": [
     {
       "type": "recall",
@@ -31,13 +31,13 @@
           "tier": "strong",
           "quote": "Vie to babka a Filip, lebo videl krém na rukáve. Nina to nevie.",
           "why": "Dieťa rozlíšilo vedomosti všetkých troch postáv a uviedlo dôkaz.",
-          "next": "Presne. Každý má v hlave iný príbeh. Podľa čoho Filip pochopil, čo sa stalo?"
+          "next": "Presne, babku prezradil krém. A čo povedala Filipovi bez slov, keď si položila prst na pery?"
         },
         {
           "tier": "strong",
-          "quote": "Nina nevie nič, preto sa tak teší.",
-          "why": "Dieťa spojilo nevedomosť s pocitom.",
-          "next": "Výborné spojenie. A čo vie Filip, čo Nina nevie?"
+          "quote": "Babka a Filip to vedia. Nina nevie nič, preto sa tak teší.",
+          "why": "Dieťa spojilo to, čo Nina nevie, s tým, ako sa cíti.",
+          "next": "Výborné spojenie. Podľa čoho to zistil Filip?"
         },
         {
           "tier": "partial",
@@ -55,7 +55,7 @@
           "tier": "needs",
           "quote": "Všetci to vedia.",
           "why": "Dieťa pripisuje postavám to, čo vie samo ako poslucháč.",
-          "next": "My dvaja to vieme, lebo sme počuli celý príbeh. Bola však Nina pri tom, keď babka zišla do pivnice?"
+          "next": "My to vieme, lebo sme počuli celý príbeh. Bola však Nina pri tom, keď babka zišla do pivnice?"
         },
         {
           "tier": "needs",
@@ -67,7 +67,7 @@
     },
     {
       "type": "open",
-      "text": "Čo si Nina myslí, že si babka myslí, keď zvolá „Prekvapenie!“?",
+      "text": "Vráťme sa k Nine, keď zvolala: „Prekvapenie!“ Čo si podľa nej babka v tej chvíli myslela?",
       "purpose": "Predstaviť si myšlienku o myšlienke iného",
       "answers": [
         {
@@ -117,12 +117,12 @@
           "tier": "strong",
           "quote": "Nechcela Nine pokaziť radosť, lebo sa tak snažila.",
           "why": "Dieťa vysvetľuje správanie babky ohľadom na Ninu.",
-          "next": "Babka myslela na Ninine pocity viac ako na svoje. Ako by sa Nina cítila, keby povedala: „To už viem“?"
+          "next": "Babka myslela na Ninine pocity viac ako na svoje. Ako by sa Nina cítila, keby babka povedala: „Tú tortu som už videla“?"
         },
         {
           "tier": "strong",
           "quote": "Aby si Nina myslela, že prekvapenie vyšlo. To je také dobré klamstvo.",
-          "why": "Dieťa vidí zámer aj zložitosť situácie.",
+          "why": "Dieťa vidí zámer aj zložitosť situácie. Pomôcka pre vás: prekvapenie sa čoskoro prezradí a nikomu neublíži.",
           "next": "„Dobré klamstvo“, nad tým sa oplatí premýšľať. Kedy je také niečo v poriadku a kedy už nie?"
         },
         {
@@ -141,7 +141,7 @@
           "tier": "needs",
           "quote": "Lebo zabudla, že ju videla.",
           "why": "Dieťa hľadá vysvetlenie bez predstierania.",
-          "next": "To by sa mohlo stať. Ale pamätáš, ako Filipovi položila prst na pery? Čo tým chcela povedať?"
+          "next": "To by sa mohlo stať. Ale pamätáš si, čo urobila na schodoch? Žmurkla na Filipa a položila si prst na pery. Čo tým chcela povedať?"
         },
         {
           "tier": "needs",
@@ -160,13 +160,13 @@
           "tier": "strong",
           "quote": "Chcelo sa mu smiať, ale zároveň sa bál, že to prezradí.",
           "why": "Dieťa vidí dva pocity naraz.",
-          "next": "Dva pocity v jednom bruchu! Stáva sa ti aj tebe, že cítiš dve veci naraz?"
+          "next": "Dva pocity v jednom bruchu! Stáva sa aj tebe, že cítiš dve veci naraz?"
         },
         {
           "tier": "strong",
           "quote": "Bol hrdý, že má s babkou tajomstvo.",
           "why": "Dieťa dopĺňa pravdepodobný pocit zo vzťahu postáv.",
-          "next": "Na to sa dá pekne prísť z toho žmurknutia. Bolo to tajomstvo podľa teba ľahké, alebo ťažké?"
+          "next": "Prezradilo ti to babkino žmurknutie, však? Bolo to tajomstvo podľa teba ľahké, alebo ťažké?"
         },
         {
           "tier": "partial",
@@ -184,13 +184,13 @@
           "tier": "needs",
           "quote": "Bol smutný.",
           "why": "Dieťa číta len jedno znamenie, pohľad do zeme.",
-          "next": "Pri pohľade do zeme by to tak mohlo byť. V príbehu je však napísané, prečo si hrýzol peru: aby sa nero… čo?"
+          "next": "Pri pohľade do zeme by to tak mohlo byť. Spomeň si však na schody: čo Filip vedel a Nina nie? Čo sa mu asi chcelo urobiť, keď babka zvolala „Jéj!“?"
         },
         {
           "tier": "needs",
           "quote": "Bolela ho pera.",
           "why": "Dieťa chápe opis doslova.",
-          "next": "To by ho teda bolelo! Skús si zahryznúť do pery aj ty, akoby si sa nesmel zasmiať. Kedy to robíme?"
+          "next": "Možno trochu aj bolela! Skús sa zatváriť ako on: oči do zeme a peru jemne medzi zuby. Kedy sa takto tvárime?"
         }
       ]
     },
@@ -203,7 +203,7 @@
           "tier": "strong",
           "quote": "Nie, lebo Nina by bola smutná a babka chcela, aby mala radosť. Možno by jej to mohol povedať potom.",
           "why": "Dieťa zvážilo pocity Niny aj zámer babky a našlo vhodný čas.",
-          "next": "Myslel si na Ninu aj na babku naraz, to je ťažké. Prečo by to potom už mohlo byť v poriadku?"
+          "next": "Myslíš na Ninu aj na babku naraz, to nie je ľahké. Prečo by to potom už mohlo byť v poriadku?"
         },
         {
           "tier": "strong",
@@ -225,9 +225,9 @@
         },
         {
           "tier": "needs",
-          "quote": "Neviem, ja by som tortu zjedol.",
+          "quote": "Neviem, ja by som tortu zjedla.",
           "why": "Odbočilo od otázky. Vráťte sa k jednej postave.",
-          "next": "Aj ja by som si dal! A teraz si predstav Ninu, celý týždeň sa teší. Filip jej povie: „Babka to už vie.“ Ako sa bude tváriť?"
+          "next": "Aj mne by chutila! A teraz si predstav Ninu, ako sa od rána teší. Filip jej povie: „Babka to už vie.“ Ako sa bude tváriť?"
         },
         {
           "tier": "needs",
@@ -239,19 +239,19 @@
     },
     {
       "type": "distancing",
-      "text": "Stalo sa ti niekedy, že si vedel niečo, čo iní nevedeli? Aké to bolo a čo si s tým urobil?",
+      "text": "Spomeň si na chvíľu, keď iní nevedeli niečo, čo ty áno. Aké to bolo a ako to dopadlo?",
       "purpose": "Prepojiť príbeh s vlastnou skúsenosťou",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Vedel som, čo dostane sestra na Vianoce. Bolo to ťažké, ale nepovedal som to, lebo by nemala prekvapenie.",
+          "quote": "Vedela som, čo dostane brat na Vianoce. Bolo to ťažké, ale nepovedala som to, lebo by nemal prekvapenie.",
           "why": "Dieťa opisuje pocit, rozhodnutie aj ohľad na druhého.",
-          "next": "Myslel si na jej radosť, ako babka na Ninu. Čo ti pomohlo vydržať?"
+          "next": "Dôležitá bola pre teba jeho radosť, ako pre babku Ninina. Čo ti pomohlo vydržať?"
         },
         {
           "tier": "strong",
           "quote": "Kamarát mi povedal, že sa bojí tmy. Nikomu som to nepovedal.",
-          "why": "Dieťa rozumie dôvere.",
+          "why": "Dieťa rozumie dôvere. Pripomeňte mu, že tajomstvo, pri ktorom sa niekto bojí, niekto mu ubližuje alebo je v nebezpečenstve, treba vždy povedať dospelému.",
           "next": "To je veľký dar, vedieť niečo ochrániť. Je aj nejaké tajomstvo, ktoré si nemáme nechať pre seba?"
         },
         {
@@ -264,24 +264,24 @@
           "tier": "partial",
           "quote": "Áno, ale nepoviem ti to.",
           "why": "Dieťa vie, čo je tajomstvo, a chráni ho.",
-          "next": "To rešpektujem. Len keby ťa to tajomstvo trápilo alebo bolelo, mne ho môžeš povedať vždy. Aké bolo, veselé?"
+          "next": "To rešpektujem. Len keby ťa to tajomstvo trápilo alebo bolelo, mne ho môžeš povedať vždy. Je to skôr veselé tajomstvo, alebo ťa trápi?"
         },
         {
           "tier": "needs",
           "quote": "Nie.",
           "why": "Dieťa si nič nevybavilo.",
-          "next": "Mne raz prekvapenie na oslavu skoro vykĺzlo z úst. Čo by si mi vtedy poradil?"
+          "next": "Predstav si, že mi skoro vykĺzne z úst prekvapenie na oslavu. Čo mi poradíš?"
         },
         {
           "tier": "needs",
           "quote": "Ja všetko hneď poviem.",
           "why": "Dieťa je k sebe úprimné.",
-          "next": "To je úprimné! Keby si chystal prekvapenie pre babku, čo by ti pomohlo vydržať do soboty?"
+          "next": "To je úprimné! Keby sme chystali prekvapenie pre babku, čo by ti pomohlo vydržať do soboty?"
         }
       ]
     }
   ],
   "wrapup": "Dnes sa nám podarilo pozrieť do troch hláv naraz: babkinej, Nininej a Filipovej. Každý vedel niečo iné, a preto sa každý správal inak. Keď ťa niekedy niekto prekvapí alebo nahnevá, skús sa spýtať: „Čo vie on a čo viem ja?“",
-  "research": "Cvičenie vychádza z programu S. Lecceovej a kolegov (2014): 91 deväť- a desaťročných detí sa rozprávalo o príbehoch, v ktorých si postavy myslia rôzne veci. Deti, ktoré viedli rozhovory o myšlienkach a pocitoch, sa zlepšili v chápaní druhých viac než porovnávacia skupina a rozdiel vydržal aj o dva mesiace. Rozhodujúci bol rozhovor, nie samotné čítanie.",
+  "research": "Cvičenie vychádza z programu S. Lecceovej a kolegov (2014) pre deväť- a desaťročné deti. 45 detí sa rozprávalo o tom, čo si postavy príbehov myslia a cítia, 46 detí malo porovnávací program. Prvá skupina sa v chápaní druhých zlepšila viac a rozdiel vydržal aj o dva mesiace. Preto sa pri príbehu pýtate hlavne na myšlienky postáv.",
   "stimulusKind": "read"
 }

@@ -28,14 +28,17 @@ export function coveredHeight(layoutHeight: number, visualHeight: number, offset
 
 /** Finger travel (px) that counts as a drag, not as a shaky tap. */
 const DRAG = 10;
+/** A finger that rests this long (ms) in a field is moving the caret. */
+const HOLD = 300;
 /** A tap on one of these does its own thing (submit, eye, link): closing the keyboard first would move it from under the finger. */
 const CONTROL = "a, button, input, textarea, select, label, [role='button'], [role='radio'], [contenteditable='true']";
 
 export function installKeyboard(hideNative: () => void = () => {}): () => void {
   const html = document.documentElement;
   const vv = window.visualViewport;
-  let start: { x: number; y: number; inField: boolean; control: boolean } | null = null;
+  let start: { x: number; y: number; at: number; inField: boolean; control: boolean } | null = null;
   let coarse = false;
+  let mouseDown = false;
 
   const field = () => (opensKeyboard(document.activeElement) ? (document.activeElement as HTMLElement) : null);
   const dismiss = () => {
@@ -45,6 +48,7 @@ export function installKeyboard(hideNative: () => void = () => {}): () => void {
     hideNative();
   };
   const sync = () => {
+    if (mouseDown) return; // a layout change between mousedown and mouseup would swallow the click
     const open = coarse && !!field();
     html.toggleAttribute("data-kb", open);
     const kb = open && vv ? coveredHeight(window.innerHeight, vv.height, vv.offsetTop) : 0;
@@ -57,17 +61,24 @@ export function installKeyboard(hideNative: () => void = () => {}): () => void {
     raf = requestAnimationFrame(sync);
   };
 
+  // the last pointer decides: a mouse after a touch (touch laptop, iPad with a trackpad) is a mouse again
+  const onPointer = (e: PointerEvent) => {
+    const down = e.type === "pointerdown";
+    if (down) coarse = e.pointerType !== "mouse";
+    mouseDown = down && e.pointerType === "mouse";
+    if (!down) later();
+  };
   const onStart = (e: TouchEvent) => {
-    coarse = true;
     const t = e.touches[0];
     const el = e.target instanceof Element ? e.target : null;
-    start = e.touches.length === 1 && t ? { x: t.clientX, y: t.clientY, inField: opensKeyboard(el), control: !!el?.closest(CONTROL) } : null;
+    start = e.touches.length === 1 && t ? { x: t.clientX, y: t.clientY, at: e.timeStamp, inField: opensKeyboard(el), control: !!el?.closest(CONTROL) } : null;
   };
   const onMove = (e: TouchEvent) => {
     const t = e.touches[0];
     if (!start || !t || !field()) return;
     const dy = t.clientY - start.y;
-    // inside a field a horizontal drag moves the caret; a clearly vertical one is a scroll
+    // a long press inside a field moves the caret (or selects) and may drift: only a quick vertical drag is a scroll
+    if (start.inField && e.timeStamp - start.at > HOLD) return;
     if (Math.abs(dy) > (start.inField ? DRAG * 2 : DRAG) && Math.abs(dy) > Math.abs(t.clientX - start.x)) {
       start = null;
       dismiss();
@@ -81,6 +92,9 @@ export function installKeyboard(hideNative: () => void = () => {}): () => void {
     start = null;
   };
 
+  document.addEventListener("pointerdown", onPointer, true);
+  document.addEventListener("pointerup", onPointer, true);
+  document.addEventListener("pointercancel", onPointer, true);
   document.addEventListener("touchstart", onStart, { passive: true });
   document.addEventListener("touchmove", onMove, { passive: true });
   document.addEventListener("touchend", onEnd, { passive: true });
@@ -91,6 +105,9 @@ export function installKeyboard(hideNative: () => void = () => {}): () => void {
   vv?.addEventListener("scroll", later);
   return () => {
     cancelAnimationFrame(raf);
+    document.removeEventListener("pointerdown", onPointer, true);
+    document.removeEventListener("pointerup", onPointer, true);
+    document.removeEventListener("pointercancel", onPointer, true);
     document.removeEventListener("touchstart", onStart);
     document.removeEventListener("touchmove", onMove);
     document.removeEventListener("touchend", onEnd);

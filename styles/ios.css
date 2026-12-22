@@ -164,6 +164,14 @@ body:has(.ap) {
 .ap :where(input, textarea):focus-visible {
   outline: none;
 }
+.ap .ap-today__head:focus-visible {
+  outline-color: #fff;
+  border-radius: 16px;
+}
+.ap .ap-card:focus-visible {
+  outline-offset: 2px;
+  border-radius: 16px;
+}
 .ap-vh {
   position: absolute !important;
   width: 1px;
@@ -804,6 +812,7 @@ body:has(.ap) {
   flex: none;
 }
 .ap-recpill {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -815,6 +824,11 @@ body:has(.ap) {
   font-size: 13px;
   font-weight: 600;
   letter-spacing: -0.08px;
+}
+.ap-recpill::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
 }
 .ap-recpill__badge {
   display: inline-flex;
@@ -1111,6 +1125,7 @@ body:has(.ap) {
   padding: 0 4px;
 }
 .ap-card__t {
+  -webkit-line-clamp: 3;
   margin-top: 9px;
   font-size: 16px;
   line-height: 20px;
@@ -1569,7 +1584,8 @@ body:has(.ap) {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 24px 16px 150px;
+  /* room for the toolbar with three actions, so the closing question can always scroll clear of it */
+  padding: 24px 16px calc(224px + var(--safe-bottom));
 }
 .ap-done__disc {
   width: 96px;
@@ -2569,7 +2585,7 @@ html[data-theme="dark"]:has(.ap-plain) {
   flex: 1;
   padding: 11px 4px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.12);
   text-align: center;
   font-size: 15px;
   line-height: 20px;

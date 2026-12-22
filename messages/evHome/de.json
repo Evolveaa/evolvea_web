@@ -104,11 +104,11 @@
     "s4b": "Ein Satz, der hilft, aber nichts verrät."
   },
   "res": {
-    "kicker": "Warum es funktioniert",
-    "h2": "Auf bewährten Methoden aufgebaut.",
+    "kicker": "Worauf es beruht",
+    "h2": "Auf Forschung aufgebaut.",
     "dialogicK": "Dialogisches Lesen",
     "dialogicT": "Das Elternteil fragt. Das Kind erzählt.",
-    "dialogicB": "So entwickelt sich die Sprache kleiner Kinder schneller.",
+    "dialogicB": "Erprobt mit Vorschulkindern. Wir nutzen ihn mit Schulkindern.",
     "cycleLabel": "Der Gesprächskreislauf: Sie fragen, bemerken die Antwort, erweitern sie ein wenig, das Kind wiederholt sie",
     "cyc1": "Sie fragen",
     "cyc2a": "Sie bemerken",
@@ -128,7 +128,7 @@
     "scaffoldD1b": "Hilfe",
     "scaffoldD2": "allein",
     "metaT": "Kinder entdecken, wie sie denken.",
-    "metaB": "Erst schätzen, dann ausprobieren, dann vergleichen. So merken sie, was sie wirklich wissen und was ihnen hilft.",
+    "metaB": "Erst schätzen, dann ausprobieren, dann vergleichen. So achten sie darauf, was sie schon wissen und was ihnen hilft.",
     "soundsT": "Laute, die das Kind „sieht“",
     "soundsB": "Ein Plättchen pro Laut. Nach Elkonin, auf Slowakisch.",
     "soundsWord": "Hut",

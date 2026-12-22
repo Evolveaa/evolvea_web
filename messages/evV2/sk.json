@@ -51,7 +51,7 @@
     "start": "Začať",
     "starting": "Vytvárame…",
     "back": "Späť",
-    "privacy": "Údaje v EÚ · len krstné meno a vek",
+    "privacy": "Údaje v EÚ · meno, vek a priebeh rozhovorov",
     "signOut": "Odhlásiť sa",
     "title3": "Kto bude cvičiť?",
     "nameLabel": "Krstné meno",
@@ -66,11 +66,11 @@
     "welcome": "Vitajte v Evolvea",
     "w1": "Prečítate príbeh alebo ukážete obrázok",
     "w2": "Položíte otázku a počúvate",
-    "w3": "Ťuknete, čo dieťa povedalo",
-    "w4": "Poviete ponúknutú vetu",
+    "w3": "Ťuknete na odpoveď, ktorá je najbližšie",
+    "w4": "Prečítate vetu, ktorou nadviažete",
     "nameHeader": "Krstné meno",
     "ageHeader": "Vek",
-    "foot3": "Oboje zmeníte neskôr v Profile."
+    "foot3": "Oboje môžete neskôr zmeniť v Profile."
   },
   "home": {
     "greetingName": "{greeting}, {name}.",
@@ -249,7 +249,7 @@
     "researchLabel": "Na čom stojí",
     "researchTitle": "Overené metódy",
     "sourcesOpen": "Zobraziť všetky zdroje",
-    "why": "Prečo to funguje",
+    "why": "Z čoho vychádza",
     "pillar1": "Dieťa rozpráva, vy sa pýtate.",
     "pillar2": "Otázky idú ako príbeh, od začiatku po koniec.",
     "pillar3": "Nápoveda len tam, kde treba.",
@@ -286,7 +286,7 @@
     "privacyLine": "Uložené v EÚ.",
     "allSources": "Všetky zdroje",
     "core": "Jadro Evolvey",
-    "coreTitle": "Dieťa sa učí, ako samo premýšľa.",
+    "coreTitle": "Dieťa spoznáva, ako premýšľa.",
     "cycle1": "Odhadne",
     "cycle2": "Vyskúša",
     "cycle3": "Porovná"

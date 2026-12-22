@@ -51,7 +51,7 @@
     "start": "Los geht's",
     "starting": "Wird eingerichtet…",
     "back": "Zurück",
-    "privacy": "Daten in der EU · nur Vorname und Alter",
+    "privacy": "Daten in der EU · Name, Alter, Gesprächsverlauf",
     "signOut": "Abmelden",
     "title3": "Wer übt?",
     "nameLabel": "Vorname",
@@ -66,11 +66,11 @@
     "welcome": "Willkommen bei Evolvea",
     "w1": "Eine Geschichte lesen oder ein Bild zeigen",
     "w2": "Eine Frage stellen und zuhören",
-    "w3": "Antippen, was das Kind gesagt hat",
-    "w4": "Den Vorschlagssatz sagen",
+    "w3": "Die ähnlichste Antwort antippen",
+    "w4": "Den Satz zum Anknüpfen vorlesen",
     "nameHeader": "Vorname",
     "ageHeader": "Alter",
-    "foot3": "Beides ändern Sie später im Profil."
+    "foot3": "Beides können Sie später im Profil ändern."
   },
   "home": {
     "greetingName": "{greeting}, {name}.",
@@ -249,7 +249,7 @@
     "researchLabel": "Worauf es beruht",
     "researchTitle": "Bewährte Methoden",
     "sourcesOpen": "Alle Quellen anzeigen",
-    "why": "Warum es wirkt",
+    "why": "Worauf es beruht",
     "pillar1": "Das Kind erzählt, Sie fragen.",
     "pillar2": "Die Fragen folgen der Geschichte vom Anfang bis zum Ende.",
     "pillar3": "Ein Hinweis nur dort, wo er nötig ist.",
@@ -286,7 +286,7 @@
     "privacyLine": "In der EU gespeichert.",
     "allSources": "Alle Quellen",
     "core": "Der Kern von Evolvea",
-    "coreTitle": "Kinder lernen, wie sie denken.",
+    "coreTitle": "Kinder entdecken, wie sie denken.",
     "cycle1": "Schätzen",
     "cycle2": "Ausprobieren",
     "cycle3": "Vergleichen"

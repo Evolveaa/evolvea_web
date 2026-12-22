@@ -20,11 +20,11 @@
   "materials": "Žiadne",
   "setup": "Dnes budeme skúmať tvoju pamäť. Nie je to skúška. Budeme ako vedci, ktorí chcú zistiť, aký trik pomáha hlave pamätať si viac.",
   "stimulusLabel": "Hra",
-  "stimulus": "ZOZNAM 1 (prečítajte pri otázke 2, pomaly, jedno slovo za sekundu)\njablko, pes, stolička, hruška, mačka, stôl, slivka, kôň, posteľ\n\nZOZNAM 2 (prečítajte pri otázke 5)\nmrkva, vlak, čiapka, uhorka, auto, šál, paprika, lietadlo, rukavice\n\nSlová dieťaťu neukazujte, len ich čítajte. V každom zozname sa skrývajú tri skupiny po troch. Neprezrádzajte to, dieťa na to príde samo.",
+  "stimulus": "ZOZNAM 1 (prečítajte pri otázke 2, pomaly, jedno slovo za sekundu)\njablko, pes, stolička, hruška, mačka, stôl, slivka, kôň, posteľ\n\nZOZNAM 2 (prečítajte pri otázke 5)\nmrkva, vlak, čiapka, uhorka, auto, šál, paprika, lietadlo, rukavice\n\nSlová dieťaťu neukazujte, len ich čítajte. V každom zozname sa skrývajú tri skupiny po troch. Neprezrádzajte to hneď, pri otázke 4 ich budete hľadať spolu.",
   "questions": [
     {
       "type": "open",
-      "text": "Poviem ti deväť slov. Koľko z nich si podľa teba zapamätáš? Povedz číslo a aj prečo práve toľko.",
+      "text": "Poviem ti deväť slov. Koľko z nich si podľa teba zapamätáš? Povedz číslo a aj to, prečo práve toľko.",
       "purpose": "Odhadnúť vlastnú pamäť ešte pred úlohou",
       "answers": [
         {
@@ -35,7 +35,7 @@
         },
         {
           "tier": "strong",
-          "quote": "Šesť, lebo keď sme hrali pexeso, tiež som si veľa pamätal.",
+          "quote": "Šesť, lebo keď sme hrali pexeso, tiež som si veľa pamätala.",
           "why": "Dieťa opiera odhad o vlastnú skúsenosť.",
           "next": "Výborne, pomohla ti spomienka na pexeso. Uvidíme, či sú slová ľahšie, alebo ťažšie ako obrázky."
         },
@@ -49,19 +49,19 @@
           "tier": "partial",
           "quote": "Veľa!",
           "why": "Dieťa má predstavu, ale nevyjadrilo ju číslom.",
-          "next": "Veľa sa mi páči. Vedci však potrebujú číslo. Ukáž mi ho na prstoch."
+          "next": "„Veľa“ je smelý tip! Vedci však potrebujú číslo. Ukáž mi ho na prstoch."
         },
         {
           "tier": "needs",
           "quote": "Všetky!",
-          "why": "Deti v tomto veku svoju pamäť často preceňujú, je to prirodzené.",
-          "next": "Odvážny odhad! Zapíšme si deväť. Potom uvidíme, ako blízko sme boli, a nič sa nestane, ak to bude inak."
+          "why": "Deti v tomto veku svoju pamäť často preceňujú. Je to prirodzené a dodáva im to chuť skúšať.",
+          "next": "Odvážny odhad! Zapamätajme si deväť. Potom to porovnáme a dozvieme sa o pamäti niečo nové."
         },
         {
           "tier": "needs",
           "quote": "Ja si nič nepamätám.",
           "why": "Dieťa sa podceňuje alebo sa bojí neúspechu.",
-          "next": "Nejde o známku, skúmame trik. Čo si mal dnes na obed? Vidíš, niečo si pamätáš! Tak koľko slov skúsime?"
+          "next": "Nejde o známku, skúmame trik. Spomenieš si, čo bolo dnes na raňajky? Pamäť máš a pracuje. Tak koľko slov si tipneme?"
         }
       ]
     },
@@ -74,12 +74,12 @@
           "tier": "strong",
           "quote": "Mám šesť a hovoril som päť. Takže som bol skoro presný.",
           "why": "Dieťa porovnalo výsledok s odhadom.",
-          "next": "Rozdiel len jedno slovo, tvoj odhad bol veľmi blízko. Ktoré slová sa ti vybavili prvé?"
+          "next": "Rozdiel je len jedno slovo, tvoj odhad bol veľmi blízko. Ktoré slová sa ti vybavili prvé?"
         },
         {
           "tier": "strong",
           "quote": "Pamätám si štyri. Myslel som, že ich bude viac.",
-          "why": "Dieťa si úprimne všimlo, že sa preceňovalo.",
+          "why": "Dieťa si úprimne všimlo, že svoju pamäť precenilo.",
           "next": "Dobre, že si to všímaš. Teraz vieš o svojej pamäti viac ako pred minútou. Nájdeme trik, ktorý jej pomôže?"
         },
         {
@@ -98,30 +98,30 @@
           "tier": "needs",
           "quote": "Zabudol som všetko.",
           "why": "Dieťa je zahltené alebo sa vzdalo.",
-          "next": "Nič sa nestalo. Poviem ti malú nápovedu: bolo tam niečo, čo rastie na strome. Čo to mohlo byť?"
+          "next": "Nič sa nestalo, bolo ich veľa naraz. Poviem ti ich ešte raz pomaly. Stačí, keď mi potom povieš hoci len jedno."
         },
         {
           "tier": "needs",
           "quote": "Mačka, dom, slnko, mama.",
           "why": "Dieťa dopĺňa slová, ktoré v zozname neboli.",
-          "next": "Mačka tam naozaj bola! Ostatné ti možno pridala fantázia. Zavri oči a spomeň si: boli tam ešte nejaké zvieratá?"
+          "next": "Mačka tam naozaj bola! Ostatné možno pridala tvoja fantázia, to sa pamäti stáva. Zavri oči: ktoré slovo zaznelo úplne prvé?"
         }
       ]
     },
     {
       "type": "wh",
-      "text": "Čo si robil v hlave, aby si si slová zapamätal?",
+      "text": "Čo ti pomáhalo udržať slová v hlave?",
       "purpose": "Pomenovať vlastnú stratégiu",
       "answers": [
         {
           "tier": "strong",
           "quote": "Hovoril som si ich stále dookola.",
           "why": "Dieťa pomenovalo opakovanie, prvú stratégiu, ktorú deti objavujú.",
-          "next": "Opakovanie je dobrý trik. Čo sa stalo, keď pribudli ďalšie slová? Stíhal si ich opakovať všetky?"
+          "next": "Opakovanie je dobrý trik. Čo sa stalo, keď pribudli ďalšie slová? Dalo sa ich ešte stihnúť zopakovať všetky?"
         },
         {
           "tier": "strong",
-          "quote": "Predstavil som si psa, ako sedí na stoličke a je jablko.",
+          "quote": "Predstavila som si psa, ako sedí na stoličke a je jablko.",
           "why": "Dieťa slová spojilo do jedného obrazu.",
           "next": "To je kúzelný trik! Tri slová v jednom obrázku. Vošiel by sa tam ešte aj kôň?"
         },
@@ -141,7 +141,7 @@
           "tier": "needs",
           "quote": "Nič.",
           "why": "Dieťa si stratégiu neuvedomuje.",
-          "next": "Hlava niekedy pracuje potichu. Povedz mi jedno slovo, ktoré si pamätáš. Videl si ho, počul, alebo si si ho opakoval?"
+          "next": "Hlava niekedy pracuje potichu. Povedz mi jedno slovo, ktoré si pamätáš. Keď naň pomyslíš, vidíš obrázok, alebo skôr počuješ, ako ho hovorím?"
         },
         {
           "tier": "needs",
@@ -166,13 +166,13 @@
           "tier": "strong",
           "quote": "Pes, mačka a kôň sú zvieratá. A stôl, stolička, posteľ sú doma.",
           "why": "Dieťa našlo dve skupiny a vie ich pomenovať.",
-          "next": "Dve skupiny máš. Zostali nám tri slová. Čo majú spoločné ony?"
+          "next": "Dve skupiny máš. Zostali nám jablko, hruška a slivka. Čo majú spoločné?"
         },
         {
           "tier": "partial",
           "quote": "Pes a mačka.",
           "why": "Dieťa začalo dobrou dvojicou, skupina ešte nie je celá.",
-          "next": "Pes a mačka, správne. Prečo práve títo dvaja? A pridal by si k nim ešte niekoho?"
+          "next": "Pes a mačka, správne. Prečo práve títo dvaja? Patrí k nim ešte niekto?"
         },
         {
           "tier": "partial",
@@ -184,32 +184,32 @@
           "tier": "needs",
           "quote": "Všetky idú k sebe.",
           "why": "Dieťa zatiaľ nevidí rozdiely.",
-          "next": "Predstav si tri škatule. Do prvej dám jablko. Čo ešte by si tam dal a čo určite nie?"
+          "next": "Predstav si tri škatule. Do prvej dám jablko. Čo tam ešte patrí a čo určite nie?"
         },
         {
           "tier": "needs",
           "quote": "Neviem.",
           "why": "Úloha je pre dieťa zatiaľ príliš otvorená.",
-          "next": "Začnime spolu. Pes, mačka, stolička. Ktoré jedno medzi ne nepatrí?"
+          "next": "Začnime spolu. Pes, mačka, stolička. Ktoré slovo medzi ne nepatrí?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Teraz nový zoznam. Skús pri počúvaní hľadať kôpky. (Prečítajte zoznam 2.) Koľko slov máš a čím to bolo iné?",
-      "purpose": "Vyskúšať stratégiu a posúdiť, či pomohla",
+      "text": "Máme trik: slová, ktoré patria k sebe, dávaj v hlave na jednu kôpku. Koľko z deviatich nových slov si tipneš? (Prečítajte zoznam 2.) Koľko ich máš a pomohli kôpky?",
+      "purpose": "Znova odhadnúť, vyskúšať trik a posúdiť, či pomohol",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Osem! Zelenina, veci, čo jazdia, a oblečenie do zimy. Keď som vedel kôpku, slová prišli samé.",
+          "quote": "Osem, viac, než bol môj tip! Zelenina, veci, čo jazdia a lietajú, a oblečenie do zimy. Keď som vedela kôpku, slová prišli samé.",
           "why": "Dieťa použilo stratégiu a vie povedať, ako pomohla.",
-          "next": "Presne toto je na triku najlepšie: kôpka zavolá svoje slová. Kedy ho použiješ nabudúce?"
+          "next": "Presne toto je na triku najlepšie: kôpka zavolá svoje slová. Ktorá kôpka sa ti vybavila prvá?"
         },
         {
           "tier": "strong",
           "quote": "Sedem. Bolo to ľahšie, lebo som nemusel myslieť na každé zvlášť.",
           "why": "Dieťa porovnáva námahu pri dvoch spôsoboch.",
-          "next": "Pekne si to porovnal. Pomohol trik viac na začiatku, alebo na konci zoznamu?"
+          "next": "To je dobré porovnanie. Ktorá kôpka sa ti pamätala najľahšie?"
         },
         {
           "tier": "partial",
@@ -219,21 +219,21 @@
         },
         {
           "tier": "partial",
-          "quote": "Mrkva, uhorka, paprika. To je zelenina.",
-          "why": "Jedna kôpka funguje, ďalšie ešte hľadá.",
-          "next": "Celá kôpka zeleniny! Teraz si predstav, že je vonku zima. Čo si oblečieš?"
+          "quote": "Rovnako, nepomohlo to.",
+          "why": "Dieťa úprimne porovnalo oba pokusy, chýba len vysvetlenie. Nový trik spočiatku zaberá pozornosť a počet slov sa hneď zvýšiť nemusí.",
+          "next": "Dobre, že to hovoríš úprimne. Nový trik býva spočiatku ťažký. Čo bolo ťažšie: nájsť kôpky, alebo si pri tom pamätať slová?"
         },
         {
           "tier": "needs",
-          "quote": "Rovnako, nepomohlo to.",
-          "why": "Trik nie je pri prvom použití ľahký, zaberá časť pozornosti.",
-          "next": "Je dobré povedať to úprimne. Nový trik býva spočiatku ťažký. Povedz mi, čo išlo na kolesách alebo lietalo?"
+          "quote": "Mrkva, uhorka, paprika. To je zelenina.",
+          "why": "Dieťa využilo jednu kôpku, výsledok však s odhadom ani s prvým pokusom ešte neporovnalo.",
+          "next": "Celá kôpka zeleniny! Teraz si predstav, že je vonku zima. Čo si oblečieš? A čo jazdí alebo lieta?"
         },
         {
           "tier": "needs",
           "quote": "Už sa mi nechce.",
           "why": "Dieťa je unavené.",
-          "next": "Tvoja pamäť dnes pracovala dosť. Povedz mi už len jedno slovo, ktoré ti zostalo, a druhý zoznam si necháme na zajtra."
+          "next": "Tvoja pamäť sa dnes už napracovala. Povedz mi už len jedno slovo, ktoré ti zostalo, a druhý zoznam si necháme na zajtra."
         }
       ]
     },
@@ -274,14 +274,14 @@
         },
         {
           "tier": "needs",
-          "quote": "Netreba, mama mi všetko povie.",
+          "quote": "Netreba, ty mi všetko pripomenieš.",
           "why": "Dieťa sa spolieha na pamäť dospelého.",
-          "next": "Áno, všetko ti pripomeniem. A čo ak raz zabudnem aj ja? Čo by bola prvá vec, ktorú si chceš pamätať sám?"
+          "next": "Pripomínam, to je pravda. A čo ak raz zabudnem aj ja? Ktorú prvú vec si chceš pamätať bez pomoci?"
         }
       ]
     }
   ],
   "wrapup": "Dnes sa podarilo niečo dôležité: najprv odhadnúť, čo si zapamätáš, potom to vyskúšať a nakoniec nájsť trik. Pamäť nie je len to, s čím sa narodíme. Dá sa jej pomôcť. Keď bude vecí veľa, hľadaj kôpky.",
-  "research": "Deti v mladšom školskom veku často odhadujú, že si zapamätajú viac, než sa im naozaj podarí. Pomáha im odhad porovnať so skutočnosťou (van Loon a Roebers, 2017). Vybavovanie slov z hlavy namiesto opakovaného počúvania zlepšilo neskoršie spomínanie u desaťročných detí (Karpicke, Blunt a Smith, 2016). Cvičenie obe veci spája s triedením do skupín.",
+  "research": "Deti v mladšom školskom veku často odhadujú, že si zapamätajú viac, než sa im naozaj podarí. Žiaci okolo 10 a 12 rokov hodnotili svoje odpovede presnejšie, keď ich mohli porovnať so správnym riešením (van Loon a Roebers, 2017). Desaťročné deti si zapamätali viac slov, keď si ich s nápovedou vybavovali, než keď ich znova študovali (Karpicke, Blunt a Smith, 2016). Dieťa preto najprv odhadne, potom si slová vybaví a výsledok porovná. Triedenie do skupín hľadáte spolu, lebo mladšie deti ho samy od seba často nepoužijú.",
   "stimulusKind": "parent"
 }

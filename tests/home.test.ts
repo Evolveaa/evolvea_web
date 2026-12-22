@@ -140,6 +140,8 @@ test("why it works: five ideas that cite every source once, with the corrected w
   assert.deepEqual(meta, [
     "Flavell 1979",
     "Markman 1979",
+    "Rittle-Johnson 2006",
+    "Yuill 2009",
     "Duckworth a kol. 2013",
     "van Loon a kol. 2014",
     "Ruggeri a Lombrozo 2015",
@@ -150,7 +152,7 @@ test("why it works: five ideas that cite every source once, with the corrected w
     "EEF 2025",
   ]);
   const sounds = cards.find((c) => c.topic === "sounds")!.cites.map((c) => `${c.label} ${c.year}`);
-  assert.deepEqual(sounds, ["Eľkonin 1973", "Adams a kol. 1998", "Yuill 2009", "Mikulajová a kol. 2023"]);
+  assert.deepEqual(sounds, ["Eľkonin 1973", "Adams a kol. 1998", "Mikulajová a kol. 2023"]);
   for (const c of cards.flatMap((x) => x.cites)) assert.match(c.url ?? "", /^https:\/\//, c.key);
   const en = whyCards(homeSources(raw, "en"), "en").flatMap((x) => x.cites.map((c) => c.label));
   assert.ok(en.includes("Mikulajová et al.") && en.includes("Vygotsky"), en.join(", "));
@@ -162,7 +164,7 @@ test("an unverified source is shown without a link, and a missing one is left ou
   assert.equal(toHomeSource(sample, "sk").url, null);
   const all = homeSources(raw.map((r) => (r.key === "wwc2007" ? { ...r, verified: false } : r)), "sk");
   const dialogic = whyCards(all, "sk")[0].cites.map((c) => c.key);
-  assert.deepEqual(dialogic, ["whitehurst1988", "zevenbergen2003", "urban2023"]);
+  assert.deepEqual(dialogic, ["whitehurst1988", "zevenbergen2003", "lecce2014", "urban2023"]);
 });
 
 test("the evening screens come from one real question of a story", () => {

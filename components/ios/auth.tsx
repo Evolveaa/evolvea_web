@@ -12,7 +12,8 @@ export function AppIcon({ size = 76 }: { size?: number }) {
 
 /**
  * One cell of an inset group, the Apple ID sheet pattern: the field fills the whole cell and says what it is in its
- * placeholder (the label stays for screen readers). Passwords get a show/hide eye.
+ * placeholder (the label stays for screen readers). Passwords get a show/hide eye; tapping it keeps the
+ * focus (and the keyboard) in the field.
  */
 export const AuthField = forwardRef<HTMLInputElement, { label: string; error?: boolean; showLabel?: string; hideLabel?: string } & InputHTMLAttributes<HTMLInputElement>>(
   function AuthField({ label, error, showLabel, hideLabel, placeholder, type, ...input }, ref) {
@@ -23,7 +24,7 @@ export const AuthField = forwardRef<HTMLInputElement, { label: string; error?: b
         <span id={`${input.id}-l`} className="ap-vh">{label}</span>
         <input {...input} ref={ref} aria-labelledby={`${input.id}-l`} type={secret && shown ? "text" : type} placeholder={placeholder ?? label} aria-invalid={error || undefined} autoCapitalize={input.autoCapitalize ?? "none"} spellCheck={input.spellCheck ?? false} />
         {secret && (
-          <button type="button" className="ap-eye" aria-label={shown ? hideLabel : showLabel} aria-pressed={shown} onClick={() => setShown((v) => !v)}>
+          <button type="button" className="ap-eye" onMouseDown={(e) => e.preventDefault()} aria-label={shown ? hideLabel : showLabel} aria-pressed={shown} onClick={() => setShown((v) => !v)}>
             {shown ? <Ic.eyeOff /> : <Ic.eye />}
           </button>
         )}

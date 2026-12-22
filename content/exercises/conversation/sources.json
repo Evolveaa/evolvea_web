@@ -9,9 +9,9 @@
     "kind": "article",
     "verified": true,
     "claim": {
-      "sk": "Otázky rodiča pri čítaní urýchlili vývin reči detí.",
-      "en": "Parents' questions during reading sped up children's language.",
-      "de": "Fragen der Eltern beim Vorlesen beschleunigten die Sprachentwicklung."
+      "sk": "Otázky rodiča pri čítaní urýchlili vývin reči dvoj- a trojročných detí.",
+      "en": "Parents' questions during reading sped up language in two- and three-year-olds.",
+      "de": "Fragen der Eltern beim Vorlesen beschleunigten die Sprachentwicklung Zwei- bis Dreijähriger."
     }
   },
   {
@@ -39,9 +39,9 @@
     "kind": "report",
     "verified": true,
     "claim": {
-      "sk": "Nezávislé hodnotenie: pozitívny vplyv na reč predškolákov.",
-      "en": "Independent review: positive effects on preschoolers' oral language.",
-      "de": "Unabhängige Prüfung: positive Wirkung auf die Sprache von Vorschulkindern."
+      "sk": "Nezávislé hodnotenie programov v škôlkach: pozitívny vplyv na reč predškolákov.",
+      "en": "Independent review of preschool programmes (not home reading): positive effects on oral language.",
+      "de": "Unabhängige Prüfung von Programmen in Kitas (nicht zu Hause): positive Wirkung auf die Sprache."
     }
   },
   {
@@ -103,9 +103,9 @@
     "kind": "article",
     "verified": true,
     "claim": {
-      "sk": "Doplnenie príčin a následkov zlepšilo odhad vlastného porozumenia.",
-      "en": "Filling in causes and effects improved judging one's own understanding.",
-      "de": "Ursachen und Folgen zu ergänzen verbesserte die Einschätzung des eigenen Verständnisses."
+      "sk": "Žiaci okolo 15 rokov lepšie odhadli, čomu rozumejú, keď s odstupom doplnili príčiny a následky.",
+      "en": "Pupils aged about 15 judged their understanding better after filling in causes and effects with a delay.",
+      "de": "Jugendliche um 15 schätzten ihr Verständnis besser ein, wenn sie Ursachen und Folgen mit Abstand ergänzten."
     }
   },
   {
@@ -127,7 +127,7 @@
     "key": "eef2025",
     "authors": "Education Endowment Foundation",
     "year": 2025,
-    "title": "Metacognition and Self-Regulated Learning: Guidance Report (2nd ed.)",
+    "title": "Metacognition and Self-Regulated Learning: Guidance Report",
     "venue": "London: EEF",
     "url": "https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition",
     "kind": "report",
@@ -178,7 +178,7 @@
     },
     "year": 1973,
     "title": "U.S.S.R.",
-    "venue": "In J. Downing (Ed.), Comparative reading: Cross-national studies of behavior and processes in reading and writing (pp. 551–579). Macmillan",
+    "venue": "In J. Downing (Ed.), Comparative reading: Cross-national studies of behavior and processes in reading and writing (pp. 551–580). Macmillan",
     "url": "https://books.google.com/books?id=_K8cAAAAMAAJ",
     "kind": "chapter",
     "verified": true,
@@ -208,14 +208,14 @@
     "authors": "Markman",
     "year": 1979,
     "title": "Realizing that you don't understand: Elementary school children's awareness of inconsistencies",
-    "venue": "Child Development, 50, 643–655",
-    "url": "https://www.readingrockets.org/resources/resource-library/realizing-you-dont-understand-elementary-school-childrens-awareness",
+    "venue": "Child Development, 50(3), 643–655",
+    "url": "https://doi.org/10.2307/1128929",
     "kind": "article",
     "verified": true,
     "claim": {
-      "sk": "Školáci často prehliadnu rozpor v texte, ak ich naň nikto neupozorní.",
-      "en": "Schoolchildren often miss a contradiction in a text unless someone warns them.",
-      "de": "Schulkinder übersehen Widersprüche im Text oft, wenn niemand sie darauf hinweist."
+      "sk": "Aj dvanásťročné deti často prehliadli zjavný rozpor v texte.",
+      "en": "Even 12-year-olds often missed an obvious contradiction in a text.",
+      "de": "Selbst Zwölfjährige übersahen oft einen offensichtlichen Widerspruch im Text."
     }
   },
   {
@@ -228,9 +228,9 @@
     "kind": "article",
     "verified": true,
     "claim": {
-      "sk": "Kto vysvetlí, prečo je odpoveď správna alebo nesprávna, lepšie zvládne aj novú úlohu.",
-      "en": "Explaining why an answer is right or wrong helps children with new problems.",
-      "de": "Wer erklärt, warum eine Antwort richtig oder falsch ist, löst auch neue Aufgaben besser."
+      "sk": "Kto v matematike vysvetlí, prečo je odpoveď správna alebo nesprávna, lepšie zvládne aj novú úlohu.",
+      "en": "In maths, explaining why an answer is right or wrong helps children with new problems.",
+      "de": "Wer in Mathematik erklärt, warum eine Antwort richtig oder falsch ist, löst auch neue Aufgaben besser."
     }
   },
   {
@@ -258,9 +258,9 @@
     "kind": "article",
     "verified": true,
     "claim": {
-      "sk": "Plán „keď – tak“ pomohol piatakom premeniť predsavzatie na činy.",
-      "en": "If–then plans helped fifth graders turn intentions into action.",
-      "de": "Wenn-dann-Pläne halfen Fünftklässlern, Vorsätze umzusetzen."
+      "sk": "Predstava cieľa, prekážky a plán „keď – tak“ zlepšili piatakom známky na jeden štvrťrok.",
+      "en": "Picturing a goal and its obstacle plus an if–then plan improved fifth graders' grades for one quarter.",
+      "de": "Ziel und Hindernis vorstellen plus Wenn-dann-Plan verbesserte die Noten von Fünftklässlern für ein Quartal."
     }
   },
   {
@@ -333,9 +333,9 @@
     "kind": "article",
     "verified": true,
     "claim": {
-      "sk": "Prehľad 48 programov: nácvik metakognície pomáha a účinok pretrváva.",
-      "en": "A review of 48 programmes: metacognitive training helps, and the effect lasts.",
-      "de": "Übersicht über 48 Programme: Metakognitives Training hilft, und die Wirkung hält an."
+      "sk": "Prehľad 48 školských programov: nácvik metakognície zlepšil výsledky aj s odstupom času.",
+      "en": "A review of 48 school programmes: metacognitive training improved results, also at follow-up.",
+      "de": "Übersicht über 48 Schulprogramme: Metakognitives Training verbesserte die Leistungen, auch später noch."
     }
   },
   {
@@ -344,13 +344,13 @@
     "year": 2023,
     "title": "Development of Key Literacy Skills in Early Childhood Education",
     "venue": "Peter Lang",
-    "url": "https://www.sav.sk/uploads/monography/25/313/fulltext/11151355Kamila%20Urban_introduction_fin%20sk.pdf",
+    "url": "https://www.peterlang.com/document/1309184",
     "kind": "book",
     "verified": true,
     "claim": {
-      "sk": "Slovenská publikácia o spoločnom čítaní a premýšľaní o texte.",
-      "en": "A Slovak volume on shared reading and thinking about texts.",
-      "de": "Slowakischer Band über gemeinsames Lesen und Nachdenken über Texte."
+      "sk": "Slovenský výskum spoločného čítania a gramotnosti u predškolákov.",
+      "en": "Slovak research on shared reading and early literacy in preschoolers.",
+      "de": "Slowakische Forschung zu gemeinsamem Lesen und früher Literalität bei Vorschulkindern."
     }
   }
 ]

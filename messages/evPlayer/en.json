@@ -20,7 +20,7 @@
   },
   "broken": {
     "title": "This exercise can’t be opened",
-    "lead": "The exercise content could not be loaded. Please let your speech therapist know.",
+    "lead": "The exercise content could not be loaded. Please try again in a moment. If that does not help, write to us.",
     "back": "Back to exercises",
     "closePreview": "Close preview"
   },

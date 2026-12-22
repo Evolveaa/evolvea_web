@@ -83,7 +83,7 @@ export function suggestToday<T extends Recommendable & { area: (typeof AREA_PRIO
   filter: AgeFilter,
   done: ReadonlySet<string> | ReadonlyMap<string, unknown>,
 ): T | null {
-  const doneIn = (area: string) => catalog.filter((ex) => ex.area === area && done.has(ex.slug)).length;
+  const doneIn = (area: string) => catalog.filter((ex) => ex.area === area && !isReflection(ex) && done.has(ex.slug)).length;
   const next = AREA_PRIORITY.flatMap((area) => {
     const ex = recommendedNext(
       catalog.filter((c) => c.area === area),

@@ -21,20 +21,20 @@
   "pillars": [
     {
       "title": "Dialogisches Lesen",
-      "body": "Der Elternteil wird zum Zuhörer und das Kind zum Erzähler. Die Forschung hat gezeigt: Wenn Eltern beim Vorlesen Fragen stellen und das Kind erzählen lassen, verbessert sich sein sprachlicher Ausdruck messbar. Deshalb ist jede Übung ein Gespräch: Sie stellen eine Frage, achten auf die Antwort, erweitern sie ein wenig, und Ihr Kind wiederholt sie.",
+      "body": "Der Elternteil wird zum Zuhörer und das Kind zum Erzähler. Studien mit Zwei- und Dreijährigen zeigten: Wenn Eltern beim Vorlesen fragen und das Kind erzählen lassen, verbessert sich sein sprachlicher Ausdruck. Bei älteren Kindern war die Wirkung kleiner. Deshalb ist jede Übung ein Gespräch: Sie stellen eine Frage, achten auf die Antwort, erweitern sie ein wenig, und Ihr Kind wiederholt sie.",
       "refs": [
         1,
         2,
         3,
-        23
+        23,
+        18
       ]
     },
     {
       "title": "Geschichtengrammatik",
-      "body": "Kinder verstehen und behalten Geschichten besser, wenn sie deren Aufbau kennen: wo die Handlung spielt, welches Problem entsteht, wie die Figuren es zu lösen versuchen und wie es ausgeht. Die Fragen folgen deshalb dieser Reihenfolge, von „Was passiert hier?“ bis „Wie wurde es gelöst, und wie haben sich alle gefühlt?“.",
+      "body": "Kinder merken sich am besten die Teile, die das Gerüst einer Geschichte bilden: wer vorkommt, was geschah und wie es ausging. Die Fragen folgen deshalb dieser Reihenfolge, von „Was passiert hier?“ bis „Wie wurde es gelöst, und wie haben sich alle gefühlt?“.",
       "refs": [
-        4,
-        18
+        4
       ]
     },
     {
@@ -42,24 +42,25 @@
       "body": "Zwischen dem, was ein Kind allein schafft, und dem, was es mit ein wenig Hilfe schafft, liegt der Bereich, in dem es am meisten lernt. Deshalb hat jede Frage mehrere Beispielantworten statt einer richtigen. Braucht Ihr Kind Unterstützung, geben Sie ihm einen kleineren Hinweis, nicht die fertige Antwort.",
       "refs": [
         5,
-        6,
-        15
+        6
       ]
     },
     {
       "title": "Metakognition (Nachdenken über das eigene Denken)",
-      "body": "Metakognition bedeutet, über das eigene Denken nachzudenken: einschätzen, was man weiß, merken, wenn man etwas nicht versteht, und das Vorgehen ändern. Die Forschung zeigt, dass Kinder das lernen können und dass die Wirkung anhält. Deshalb schätzt das Kind in den Übungen zuerst, probiert es dann aus und vergleicht am Ende, wie es gelaufen ist.",
+      "body": "Metakognition bedeutet, über das eigene Denken nachzudenken: einschätzen, was man weiß, merken, wenn man etwas nicht versteht, und das Vorgehen ändern. Forschung in Schulen zeigt, dass Kinder das lernen können und dass ein Teil der Wirkung nach dem Programm anhalten kann. Deshalb schätzt das Kind in den Übungen zuerst, probiert es dann aus und vergleicht am Ende, wie es gelaufen ist.",
       "refs": [
-        7,
-        8,
-        9,
         10,
+        9,
+        22,
+        8,
+        21,
         14,
         17,
         19,
         20,
-        21,
-        22
+        15,
+        16,
+        7
       ]
     },
     {
@@ -68,8 +69,7 @@
       "refs": [
         11,
         12,
-        13,
-        16
+        13
       ]
     }
   ],
@@ -87,12 +87,12 @@
     "Wood, D., Bruner, J. S., & Ross, G. (1976). The role of tutoring in problem solving. Journal of Child Psychology and Psychiatry, 17(2), 89–100.",
     "van Loon, M. H., de Bruin, A. B. H., van Gog, T., van Merriënboer, J. J. G., & Dunlosky, J. (2014). Can students evaluate their understanding of cause-and-effect relations? The effects of diagram completion on monitoring accuracy. Acta Psychologica, 151, 143–154.",
     "Roebers, C. M. (2017). Executive function and metacognition: Towards a unifying framework of cognitive self-regulation. Developmental Review, 45, 31–51.",
-    "Education Endowment Foundation. (2025). Metacognition and Self-Regulated Learning: Guidance Report (2nd ed.). London: EEF.",
+    "Education Endowment Foundation. (2025). Metacognition and Self-Regulated Learning: Guidance Report. London: EEF.",
     "Flavell, J. H. (1979). Metacognition and cognitive monitoring: A new area of cognitive–developmental inquiry. American Psychologist, 34(10), 906–911.",
     "Mikulajová, M., Tokárová, O., & Sümegiová, Z. (2023). Tréning fonematického uvedomovania podľa D. B. Eľkonina: Predgrafémová a grafémová etapa – metodická príručka (2. prepracované a doplnené vydanie). Bratislava: Intelligent Solutions.",
-    "Elkonin, D. B. (1973). U.S.S.R. In J. Downing (Ed.), Comparative reading: Cross-national studies of behavior and processes in reading and writing (pp. 551–579). Macmillan.",
+    "Elkonin, D. B. (1973). U.S.S.R. In J. Downing (Ed.), Comparative reading: Cross-national studies of behavior and processes in reading and writing (pp. 551–580). Macmillan.",
     "Adams, M. J., Foorman, B. R., Lundberg, I., & Beeler, T. (1998). Phonemic awareness in young children: A classroom curriculum. Baltimore: Paul H. Brookes.",
-    "Markman, E. M. (1979). Realizing that you don't understand: Elementary school children's awareness of inconsistencies. Child Development, 50, 643–655.",
+    "Markman, E. M. (1979). Realizing that you don't understand: Elementary school children's awareness of inconsistencies. Child Development, 50(3), 643–655.",
     "Rittle-Johnson, B. (2006). Promoting transfer: Effects of self-explanation and direct instruction. Child Development, 77(1), 1–15.",
     "Yuill, N. (2009). The relation between ambiguity understanding and metalinguistic discussion of joking riddles in good and poor comprehenders: Potential for intervention and possible processes of change. First Language, 29(1), 65–79.",
     "Duckworth, A. L., Kirby, T. A., Gollwitzer, A., & Oettingen, G. (2013). From fantasy to action: Mental contrasting with implementation intentions (MCII) improves academic performance in children. Social Psychological and Personality Science, 4(6), 745–753.",

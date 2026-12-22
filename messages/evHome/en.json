@@ -104,11 +104,11 @@
     "s4b": "A line that hints, not the answer."
   },
   "res": {
-    "kicker": "Why it works",
-    "h2": "Built on proven methods.",
+    "kicker": "What it is based on",
+    "h2": "Built on research.",
     "dialogicK": "Dialogic reading",
     "dialogicT": "The parent asks. The child tells.",
-    "dialogicB": "That’s how young children’s language grows faster.",
+    "dialogicB": "Tested with preschoolers. We use it with school-age children.",
     "cycleLabel": "The conversation cycle: you ask, notice the answer, expand it a little, your child repeats it",
     "cyc1": "You ask",
     "cyc2a": "You notice",
@@ -128,7 +128,7 @@
     "scaffoldD1b": "little help",
     "scaffoldD2": "alone",
     "metaT": "Children discover how they think.",
-    "metaB": "First they guess, then they try, then they compare. That is how they learn what they really know and what helps.",
+    "metaB": "First they guess, then they try, then they compare. That way they start to notice what they know and what helps.",
     "soundsT": "Sounds a child can “see”",
     "soundsB": "One token per sound. Elkonin’s method, in Slovak.",
     "soundsWord": "dog",

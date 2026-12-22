@@ -9,6 +9,7 @@ import { ChildAvatarButton } from "@/components/parent/ChildSwitch";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
 import { TodayCard, type TodayData } from "@/components/parent/TodayCard";
 import { childAge, defaultAgeFilter, fitsAge, suggestToday, AREA_PRIORITY } from "@/lib/conversation/age";
+import { contentLangFor } from "@/lib/conversation/lang";
 import { draftHintCookie, parseDraftHint } from "@/lib/conversation/draftHint";
 import { getConversationProgress } from "@/lib/data/conversation";
 import { getActiveChild } from "@/lib/data/parent";
@@ -50,7 +51,10 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   // the reflection is offered after another conversation (Hotovo), never as a cold start from the list
   const visible = (fitting.length > 0 ? fitting : catalog.list).filter((c) => !isReflection(c));
 
-  const rec = suggestToday(catalog.list, filter, progress);
+  // newer conversations exist in Slovak only: the ones in the parent's own language come first
+  const ownLang = contentLangFor(catalog.locale);
+  const own = catalog.list.filter((c) => c.lang === ownLang);
+  const rec = suggestToday(own, filter, progress) ?? suggestToday(catalog.list, filter, progress);
   const toToday = (c: (typeof catalog.list)[number]): TodayData => ({
     slug: c.slug,
     n: c.n,
@@ -78,7 +82,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             <TodayCard childId={child.id} suggestion={rec ? toToday(rec) : null} drafts={drafts} hint={draftHint} />
           </div>
           {AREA_PRIORITY.map((area) => {
-            const items = visible.filter((c) => c.area === area);
+            const items = visible.filter((c) => c.area === area).sort((a, b) => Number(b.lang === ownLang) - Number(a.lang === ownLang));
             if (items.length === 0) return null;
             return (
               <section key={area} aria-labelledby={`ap-area-${area}`} className="ap-shelf">
