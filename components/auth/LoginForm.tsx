@@ -60,6 +60,7 @@ export default function LoginForm({
       <div className="ap-auth-head">
         <AppIcon />
         <h1 className="ap-title1">{t("login.title")}</h1>
+        <p className="ap-body ap-sec">{t("login.lead")}</p>
       </div>
 
       {pageNotice === "confirm" && (

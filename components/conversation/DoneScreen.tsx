@@ -2,31 +2,36 @@
 
 import "@/styles/ios.css";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { Ic } from "@/components/ios/ui";
 import { haptic } from "@/lib/native/bridge";
+import { quote } from "./text";
 
 /**
  * The screen after the conversation was saved: a 96 pt green disc with a check, "Hotovo" as a large title, the
- * conversation's title, ONE primary "Späť na cvičenia" and the plain link "Pozrieť odpovede" (the record in Pokrok).
+ * conversation's title, one short question about thinking to ask the child (metacognition in every evening), ONE primary "Späť na cvičenia" and the plain link "Pozrieť odpovede" (the record in Pokrok).
  * No counts, no score, no streak. The optional five-minute reflection is a quiet link, offered only here.
  */
 export function DoneScreen({
   title,
   lang,
+  n,
   closeHref,
   answersHref,
   reflectionHref,
 }: {
   title: string;
   lang?: string;
+  /** exercise number: picks one of the closing questions */
+  n: number;
   closeHref: string;
   answersHref: string;
   reflectionHref?: string | null;
 }) {
   const t = useTranslations("evPlayer.done");
   const te = useTranslations("ev");
+  const locale = useLocale();
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -50,6 +55,13 @@ export function DoneScreen({
           <Ic.check size={15} strokeWidth={2.6} />
           {te("summary.saved")}
         </p>
+        <section className="ap-say ap-done__ask" aria-label={t("askLabel")}>
+          <p className="ap-say__k">
+            <Ic.quote size={14} />
+            {t("askLabel")}
+          </p>
+          <p className="ap-say__t ap-say__t--m">{quote(locale === "en" ? "en" : "sk", t(`ask.a${((n - 1) % 5) + 1}`))}</p>
+        </section>
       </main>
       <div className="ap-toolbar ap-toolbar--clear">
         <div className="ap-toolbar__in">

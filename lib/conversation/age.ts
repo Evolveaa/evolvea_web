@@ -70,3 +70,28 @@ export function recommendedNext<T extends Recommendable>(
       .find((ex) => fitsAge(ex, filter) && !isReflection(ex) && !done.has(ex.slug)) ?? null
   );
 }
+
+/** Order in which untouched areas are offered: thinking about thinking is what Evolvea is about. */
+export const AREA_PRIORITY = ["thinking", "stories", "feelings", "logic", "sounds"] as const;
+
+/**
+ * "Na dnes": the first undone fitting exercise of the area the child has practised least, so an evening of stories is
+ * followed by something else. Ties go by AREA_PRIORITY. null = everything fitting is done.
+ */
+export function suggestToday<T extends Recommendable & { area: (typeof AREA_PRIORITY)[number] }>(
+  catalog: readonly T[],
+  filter: AgeFilter,
+  done: ReadonlySet<string> | ReadonlyMap<string, unknown>,
+): T | null {
+  const doneIn = (area: string) => catalog.filter((ex) => ex.area === area && done.has(ex.slug)).length;
+  const next = AREA_PRIORITY.flatMap((area) => {
+    const ex = recommendedNext(
+      catalog.filter((c) => c.area === area),
+      filter,
+      done,
+    );
+    return ex ? [{ ex, count: doneIn(area) }] : [];
+  });
+  // sort is stable: equal counts keep the priority order
+  return next.sort((a, b) => a.count - b.count)[0]?.ex ?? null;
+}

@@ -79,9 +79,14 @@ export function hideSplash(): void {
   void call("SplashScreen", "hide", { fadeOutDuration: 250 });
 }
 
-/** iOS: no web-style "‹ › Done" accessory bar above the keyboard. */
+/** iOS: no web-style "‹ › Done" accessory bar above the keyboard; tapping outside or dragging closes it (lib/ui/keyboard.ts). */
 export function hideKeyboardAccessoryBar(): void {
   if (nativePlatform() === "ios") void call("Keyboard", "setAccessoryBarVisible", { isVisible: false });
+}
+
+/** Close the on-screen keyboard natively too (a blur alone is ignored by some Android web views). */
+export function hideKeyboard(): void {
+  void call("Keyboard", "hide");
 }
 
 /** Open a URL in the system browser (or mail app). Falls back to window.open outside the shell. */

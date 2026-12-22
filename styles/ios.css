@@ -44,6 +44,14 @@
   --area-sounds: #1fa5b5;
   --area-thinking: #a35fd0;
 
+  /* the same hues, dark enough for white text (hero cards) and for line drawings on the soft tiles */
+  --deep-stories: #b9520c;
+  --deep-logic: #4350bd;
+  --deep-feelings: #b52d4d;
+  --deep-sounds: #0c7480;
+  --deep-thinking: #7a3fb0;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
   --shadow-bar: 0 8px 28px rgba(0, 0, 0, 0.1), 0 0 0 0.5px var(--bar-border);
   --r-group: 12px;
   --r-card: 16px;
@@ -97,6 +105,7 @@
   --area-feelings: #e0627e;
   --area-sounds: #2ba9b8;
   --area-thinking: #a56ed3;
+  --shadow-card: none;
   --shadow-bar: 0 8px 28px rgba(0, 0, 0, 0.5), 0 0 0 0.5px var(--bar-border);
 }
 html:has(.ap) {
@@ -781,11 +790,18 @@ body:has(.ap) {
   display: flex;
   gap: 10px;
 }
-/* recording placeholder: a quiet pill above the buttons */
+.ap-btn--round {
+  width: 50px;
+  padding: 0;
+  flex: none;
+}
+.ap-btn--round svg {
+  margin-left: -2px;
+}
+/* recording placeholder: a quiet pill next to the answers' title */
 .ap-recwrap {
   display: flex;
-  justify-content: center;
-  padding-bottom: 10px;
+  flex: none;
 }
 .ap-recpill {
   display: inline-flex;
@@ -914,22 +930,116 @@ body:has(.ap) {
   gap: 5px;
 }
 
+/* ---------- the drawing of a conversation ---------- */
+.ap-cover {
+  --c: var(--area-stories);
+  --d: var(--deep-stories);
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  color: var(--d);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--c) 13%, var(--cell)), color-mix(in srgb, var(--c) 27%, var(--cell)));
+}
+[data-theme="dark"] .ap-cover:not(.ap-cover--solid) {
+  color: color-mix(in srgb, var(--c) 55%, #fff);
+}
+.ap-cover--stories,
+.ap-today--stories {
+  --c: var(--area-stories);
+  --d: var(--deep-stories);
+}
+.ap-cover--logic,
+.ap-today--logic {
+  --c: var(--area-logic);
+  --d: var(--deep-logic);
+}
+.ap-cover--feelings,
+.ap-today--feelings {
+  --c: var(--area-feelings);
+  --d: var(--deep-feelings);
+}
+.ap-cover--sounds,
+.ap-today--sounds {
+  --c: var(--area-sounds);
+  --d: var(--deep-sounds);
+}
+.ap-cover--thinking,
+.ap-today--thinking {
+  --c: var(--area-thinking);
+  --d: var(--deep-thinking);
+}
+.ap-cover__art {
+  width: 56%;
+  max-width: 132px;
+  height: auto;
+  display: block;
+}
+.ap-cover--solid {
+  color: #fff;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--d) 82%, var(--c)), var(--d));
+}
+.ap-cover--hero {
+  aspect-ratio: auto;
+  height: 176px;
+  border-radius: 24px;
+}
+.ap-cover--hero .ap-cover__art {
+  width: 112px;
+}
+
 /* ---------- Today card ---------- */
 .ap-today {
-  background: var(--cell);
-  border-radius: var(--r-card);
-  padding: 16px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 0 20px 20px;
+  color: #fff;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--d) 80%, var(--c)), var(--d) 70%);
+  box-shadow: 0 14px 34px -14px color-mix(in srgb, var(--d) 70%, transparent);
+}
+[data-theme="dark"] .ap-today {
+  box-shadow: none;
 }
 .ap-today__head {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  margin: -6px -8px;
-  padding: 6px 8px;
-  border-radius: 12px;
+  display: block;
+  transition: opacity 0.25s;
 }
 .ap-today__head:active {
-  background: var(--fill);
+  opacity: 0.7;
+  transition: none;
+}
+.ap-today .ap-cover {
+  aspect-ratio: auto;
+  height: 168px;
+  background: none;
+  border-radius: 0;
+}
+.ap-today .ap-cover__art {
+  width: 120px;
+}
+.ap-today__k,
+.ap-today__s {
+  display: block;
+}
+.ap-today__k {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.ap-today__s {
+  margin-top: 4px;
+  font-size: 17px;
+  line-height: 22px;
+}
+.ap-btn--white {
+  margin-top: 18px;
+  background: #fff;
+  color: var(--d);
 }
 .ap-kicker {
   font-size: 13px;
@@ -939,8 +1049,90 @@ body:has(.ap) {
   text-transform: uppercase;
   color: var(--accent);
 }
-.ap-today .ap-btn {
-  margin-top: 16px;
+
+/* ---------- a shelf of cards per area ---------- */
+.ap-shelf {
+  padding-top: 34px;
+}
+.ap-shelf .ap-title2,
+.ap-shelf__line {
+  padding: 0 4px;
+}
+.ap-shelf__line {
+  margin-top: 1px;
+}
+.ap-shelf__row {
+  display: flex;
+  gap: 12px;
+  margin: 10px -16px 0;
+  padding: 4px 16px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 16px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.ap-shelf__row::-webkit-scrollbar {
+  display: none;
+}
+.ap-shelf__row li {
+  flex: 0 0 158px;
+  scroll-snap-align: start;
+}
+.ap-card {
+  display: block;
+  border-radius: 16px;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ap-card:active {
+  transform: scale(0.97);
+}
+.ap-card__pic {
+  position: relative;
+  display: block;
+}
+.ap-card__pic .ap-donetag {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  height: 24px;
+  padding: 0 9px 0 7px;
+  border-radius: 12px;
+  background: var(--cell);
+  font-size: 13px;
+}
+.ap-card__t,
+.ap-card__s {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  padding: 0 4px;
+}
+.ap-card__t {
+  margin-top: 9px;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.31px;
+}
+.ap-card__s {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 17px;
+  letter-spacing: -0.08px;
+  color: var(--label2);
+}
+@media (min-width: 700px) {
+  .ap-shelf__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+    gap: 20px 14px;
+    margin: 10px 0 0;
+    padding: 4px 0 0;
+    overflow: visible;
+  }
 }
 
 /* ---------- detail ---------- */
@@ -960,6 +1152,49 @@ body:has(.ap) {
   top: 14px;
   bottom: 14px;
   border-left: 0.5px solid var(--sep);
+}
+.ap-dot {
+  width: 10px;
+  height: 10px;
+  margin: 0 2px;
+  border-radius: 50%;
+  flex: none;
+}
+.ap-dot--stories {
+  background: var(--area-stories);
+}
+.ap-dot--logic {
+  background: var(--area-logic);
+}
+.ap-dot--feelings {
+  background: var(--area-feelings);
+}
+.ap-dot--sounds {
+  background: var(--area-sounds);
+}
+.ap-dot--thinking {
+  background: var(--area-thinking);
+}
+/* "Prečo to funguje": closed until asked for */
+.ap-more summary {
+  cursor: pointer;
+  list-style: none;
+}
+.ap-more summary::-webkit-details-marker {
+  display: none;
+}
+.ap-more .ap-chev {
+  transition: transform 0.25s;
+}
+.ap-more[open] .ap-chev {
+  transform: rotate(90deg);
+}
+.ap-more__b {
+  padding: 2px 16px 16px;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: -0.23px;
+  color: var(--label2);
 }
 .ap-row__ic {
   display: flex;
@@ -1095,6 +1330,38 @@ body:has(.ap) {
   color: var(--accent);
   display: flex;
   margin-top: 3px;
+}
+.ap-goal {
+  padding: 6px 4px 0;
+}
+.ap-ans-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 24px 4px 0;
+}
+.ap-tier + .ap-tier,
+.ap-tier + .ap-group {
+  margin-top: 16px;
+}
+.ap-tier__h {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 4px 7px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: -0.08px;
+  color: var(--label2);
+}
+.ap-ans {
+  padding-top: 18px;
+}
+.ap-ans .ap-answer + .ap-answer::before {
+  left: 16px;
 }
 .ap-say {
   scroll-margin-bottom: calc(130px + env(safe-area-inset-bottom, 0px));
@@ -1677,10 +1944,7 @@ body:has(.ap) {
   transition: box-shadow 0.15s;
 }
 .ap-group:has(.ap-field input:focus-visible, .ap-field textarea:focus-visible) {
-  box-shadow: 0 0 0 1.5px var(--accent), 0 0 0 5px var(--accent-tint);
-}
-.ap-field:focus-within {
-  background: color-mix(in srgb, var(--accent) 6%, var(--cell));
+  box-shadow: 0 0 0 1.5px var(--accent);
 }
 .ap-field:first-child {
   border-top-left-radius: inherit;
@@ -2049,6 +2313,42 @@ html[data-theme="dark"]:has(.ap-plain) {
 .ap-auth-head .ap-title1 {
   margin-top: 18px;
 }
+.ap-auth-head .ap-body {
+  margin-top: 4px;
+}
+.ap-auth-main .ap-group {
+  border-radius: 16px;
+}
+.ap-auth-main .ap-field,
+.ap-auth-main .ap-field input {
+  min-height: 56px;
+}
+/* the keyboard is up (lib/ui/keyboard.ts): the header tightens so the fields and the button stay above it */
+.ap-appicon,
+.ap-auth-head {
+  transition: padding 0.25s, width 0.25s, height 0.25s;
+}
+[data-kb] .ap-auth-head {
+  padding: 0 0 16px;
+}
+[data-kb] .ap-auth-head .ap-appicon {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 12px !important;
+}
+[data-kb] .ap-auth-head .ap-title1 {
+  margin-top: 8px;
+}
+[data-kb] .ap-auth-head .ap-body,
+[data-kb] .ap-auth-foot,
+[data-kb] .ap-tabbar,
+[data-kb] .ap-tabfade {
+  display: none;
+}
+[data-kb] .ap-sheet {
+  bottom: var(--kb, 0px);
+  max-height: calc(92dvh - var(--kb, 0px));
+}
 .ap-auth-foot {
   margin-top: auto;
   padding-top: 32px;
@@ -2235,4 +2535,53 @@ html[data-theme="dark"]:has(.ap-plain) {
 }
 .ap-pstrip svg {
   color: var(--label2);
+}
+
+/* ---------- the closing question on the done screen ---------- */
+.ap-done__ask {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 28px;
+  text-align: left;
+}
+
+/* ---------- "Ako to funguje": the core idea ---------- */
+.ap-core {
+  margin-top: 22px;
+  padding: 20px;
+  border-radius: 24px;
+  color: #fff;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--deep-thinking) 80%, var(--area-thinking)), var(--deep-thinking) 70%);
+}
+.ap-core__k {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+.ap-core__cycle {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+.ap-core__cycle li {
+  flex: 1;
+  padding: 11px 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  text-align: center;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.ap-more__refs {
+  padding: 0 16px 16px;
+}
+.ap-more__refs li {
+  padding: 8px 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--label2);
+  overflow-wrap: anywhere;
 }

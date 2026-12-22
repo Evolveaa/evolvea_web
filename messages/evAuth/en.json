@@ -18,7 +18,7 @@
     "consentRequired": "Please agree so we can create your account."
   },
   "login": {
-    "title": "Sign in",
+    "title": "Welcome back",
     "email": "Email",
     "password": "Password",
     "forgot": "Forgot your password?",
@@ -29,7 +29,8 @@
     "confirmNotice": "If you clicked the confirmation link in the email, your account is already confirmed. Just sign in.",
     "goWaitlist": "Join the waiting list",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "lead": "Sign in and carry on with your child."
   },
   "register": {
     "title": "Sign up",

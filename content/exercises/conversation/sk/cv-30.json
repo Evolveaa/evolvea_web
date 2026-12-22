@@ -1,0 +1,287 @@
+{
+  "slug": "cv-30",
+  "n": 30,
+  "lang": "sk",
+  "area": "thinking",
+  "title": "Raňajky pre mamu",
+  "format": "Metakognitívne plánovanie",
+  "ageMin": 6,
+  "ageMax": 8,
+  "time": "8–12 min",
+  "frameworks": [
+    "Metakognitívne reflexívne otázky",
+    "Zóna najbližšieho vývinu a postupná opora"
+  ],
+  "skills": [
+    "Plánovanie krokov",
+    "Riešenie prekážok",
+    "Zhodnotenie vlastného postupu"
+  ],
+  "materials": "Žiadne",
+  "setup": "Kubko a Elenka chceli prekvapiť mamu raňajkami. Trochu sa im to zamotalo. Počúvaj, čo sa stalo, a potom im pomôžeme urobiť lepší plán.",
+  "stimulusLabel": "Príbeh na čítanie nahlas",
+  "stimulus": "V nedeľu ráno chceli Kubko s Elenkou pripraviť mame raňajky do postele.\n\n„Ja nalejem kakao!“ zvolal Kubko a hneď nalial. Potom otvoril chladničku: maslo nikde. Elenka zatiaľ hľadala tácku a nevedela ju nájsť.\n\nKeď konečne našli maslo aj tácku, kakao bolo studené. Elenka rýchlo položila na tácku chlieb, ale zabudla na tanierik. Omrvinky boli všade.\n\n„Mali sme si to najprv premyslieť,“ povedala Elenka.\n\n„Ale mama sa aj tak poteší,“ povedal Kubko. A mal pravdu.",
+  "questions": [
+    {
+      "type": "recall",
+      "text": "Čo sa Kubkovi a Elenke zamotalo?",
+      "purpose": "Všimnúť si, kde sa postup pokazil",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Kakao naliali prvé a vychladlo, lebo ešte nemali maslo ani tácku.",
+          "why": "Dieťa našlo problém aj jeho príčinu.",
+          "next": "Presne, všetko bolo v zlom poradí! Kedy sa malo kakao naliať?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Všetko hľadali a zabudli na tanierik.",
+          "why": "Dieťa našlo dva rôzne problémy.",
+          "next": "Dva problémy naraz si našiel. Čo mohli urobiť ešte predtým, ako začali?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Kakao bolo studené.",
+          "why": "Problém je určený, príčina chýba.",
+          "next": "Studené kakao, fuj. A prečo vychladlo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nenašli maslo.",
+          "why": "Jeden problém je určený správne.",
+          "next": "Maslo sa schovalo. Čo sa medzitým dialo s kakaom?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nič, mama sa potešila.",
+          "why": "Dieťa si pamätá dobrý koniec.",
+          "next": "Áno, to je najkrajšie! A keby si im mohol pomôcť, čo by išlo ľahšie?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mama bola nahnevaná.",
+          "why": "Dieťa si domyslelo koniec, ktorý v príbehu nie je.",
+          "next": "Kubko povedal, že sa aj tak poteší. Ale trochu neporiadku tam bolo. Čo bolo všade po tácke?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Čo by mali urobiť úplne ako prvé, ešte predtým, ako sa niečoho dotknú?",
+      "purpose": "Pochopiť, že plán prichádza pred konaním",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Povedať si, čo všetko treba, a dať to na stôl.",
+          "why": "Dieťa navrhuje prípravu pred činnosťou.",
+          "next": "Najprv všetko na stôl, tak to robia aj kuchári! Čo by na tom stole malo byť?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Rozdeliť sa, kto čo urobí.",
+          "why": "Dieťa myslí na spoluprácu.",
+          "next": "Dohodnúť sa vopred, výborne. Čo by si dal Kubkovi a čo Elenke?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nájsť maslo.",
+          "why": "Dobrý krok, plán však potrebuje viac.",
+          "next": "Maslo treba. Čo ešte by si k nemu prichystal, aby si už nemusel hľadať?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Rozmýšľať.",
+          "why": "Smer je správny, chýba, o čom.",
+          "next": "Áno! O čom presne by mali rozmýšľať? Skús mi povedať jednu ich myšlienku."
+        },
+        {
+          "tier": "needs",
+          "quote": "Naliať kakao.",
+          "why": "Dieťa začína tým, čo je najzaujímavejšie.",
+          "next": "Tak to urobil Kubko. Čo sa s kakaom stalo, kým hľadali maslo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Zobudiť mamu.",
+          "why": "Dieťa zabudlo na prekvapenie.",
+          "next": "Potom by už nebolo prekvapenie! Čo môžu urobiť potichu, kým mama spí?"
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Ukazuj na prstoch a povedz mi plán: najprv, potom, nakoniec.",
+      "purpose": "Zoradiť kroky do správneho poradia",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Najprv dám na tácku tanierik a chlieb, potom ho natriem a nakoniec nalejem kakao, aby bolo teplé.",
+          "why": "Poradie je správne a dieťa vie, prečo je kakao posledné.",
+          "next": "Kakao posledné, aby bolo teplé, na to si prišiel sám! Chýba nám ešte niečo na tácke?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Najprv vyberiem veci, potom urobím chlieb, potom kakao a nakoniec idem k mame.",
+          "why": "Dieťa má plán od začiatku do konca.",
+          "next": "Kompletný plán, dokonca aj s cestou k mame. Ktorý krok je najťažší?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Najprv chlieb a potom kakao.",
+          "why": "Dva kroky sú v dobrom poradí, ďalšie chýbajú.",
+          "next": "Dobré poradie. Na čom ten chlieb ponesieš? A čo si natrieš?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Chlieb, maslo, kakao, tácka.",
+          "why": "Dieťa vymenovalo veci, nie kroky.",
+          "next": "Máš všetky veci! Teraz z nich urobme kroky. Čo urobíš rukami ako prvé?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Donesiem to mame.",
+          "why": "Dieťa vidí len koniec.",
+          "next": "To je posledný prst. A čo bude na prvom? Predstav si, že stojíš v prázdnej kuchyni."
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem.",
+          "why": "Naplánovať celok naraz je veľa.",
+          "next": "Pomôžem ti s prvým prstom: „Najprv vyberiem chlieb.“ Čo bude na druhom?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Kubko otvorí chladničku a maslo nikde. Čo môže urobiť?",
+      "purpose": "Upraviť plán, keď sa objaví prekážka",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Môže dať na chlieb džem alebo syr. Mama má rada aj to.",
+          "why": "Dieťa plán pružne zmenilo a cieľ zachovalo.",
+          "next": "Plán sa zmenil, a mama aj tak dostane raňajky. Čo by tam chutilo tvojej mame?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Pozrieť sa ešte raz a potom sa spýtať ocka.",
+          "why": "Dieťa má dva kroky v dobrom poradí.",
+          "next": "Najprv sám a potom poprosiť o pomoc, výborné poradie. Ako by sa spýtal, aby nezobudil mamu?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hľadať.",
+          "why": "Prvý krok je dobrý, chýba, čo keď nenájde.",
+          "next": "Hľadať sa oplatí. A čo ak ho naozaj niet?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Ísť do obchodu.",
+          "why": "Riešenie by fungovalo, ale nie je jednoduché.",
+          "next": "Tam by maslo mali! V nedeľu ráno to však potrvá dlho. Čo by sa našlo bližšie?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nebudú raňajky.",
+          "why": "Dieťa pri prekážke plán vzdalo.",
+          "next": "To by bola škoda. Mama nečaká maslo, čaká raňajky. Čo iné by sa dalo dať na chlieb?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Bude plakať.",
+          "why": "Dieťa pomenovalo pocit, riešenie ešte nie.",
+          "next": "Možno by mu bolo do plaču. Čo by si mu povedal, aby mohol pokračovať?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Podľa čoho Kubko s Elenkou spoznajú, že sa im raňajky podarili?",
+      "purpose": "Určiť, podľa čoho zhodnotíme výsledok",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Kakao bude teplé, nič nebude rozsypané a mama sa usmeje.",
+          "why": "Dieťa vymenovalo viac znakov, ktoré sa dajú overiť.",
+          "next": "To je dobrý zoznam. Ktorá z tých vecí je podľa teba najdôležitejšia?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Že nabudúce už nezabudnú na tanierik. A že mama všetko zje.",
+          "why": "Porovnáva výsledok s minulou chybou.",
+          "next": "Áno, poučili sa! Čo ešte by mohli nabudúce urobiť inak?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Že mama bude rada.",
+          "why": "Pekný cieľ, chýba, ako ho deti dosiahnu.",
+          "next": "Áno, o to im išlo. A čo na tácke spraví mame najväčšiu radosť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Že to bude hotové.",
+          "why": "Vie, že hotové je dôležité, chýba kvalita.",
+          "next": "Hotové je dobrý začiatok. Minule to bolo tiež hotové, ale čo nebolo také, ako chceli?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem.",
+          "why": "Otázka je veľká. Pomôže porovnať dva obrazy.",
+          "next": "Predstav si dve tácky. Na jednej je teplé kakao a chlieb na tanieriku. Na druhej studené kakao a omrvinky. Ktorá sa podarila? Prečo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Lebo sú to raňajky.",
+          "why": "Dieťa opisuje úlohu, nie jej výsledok.",
+          "next": "Áno, raňajky. A keď ich mama uvidí, čo má byť na tácke v poriadku, aby si povedala: „To je krásne!“"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Čo by si chcel pripraviť alebo urobiť ty? Povedzme si plán na zajtra.",
+      "purpose": "Použiť plánovanie vo vlastnom živote",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Chcem si sám zbaliť tašku. Najprv pozriem rozvrh, potom dám knihy a nakoniec desiatu.",
+          "why": "Dieťa má vlastný cieľ a kroky v správnom poradí.",
+          "next": "Taký plán si od teba požičiam aj ja! Čo by sa mohlo zamotať a čo potom urobíš?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Postavím z kociek garáž. Najprv spočítam, koľko mám aut.",
+          "why": "Dieťa plánuje podľa toho, čo potrebuje vedieť.",
+          "next": "Najprv spočítať autá, to je dobrý nápad! Čo bude druhý krok?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Upečiem tortu.",
+          "why": "Cieľ je krásny a veľký, chýbajú kroky.",
+          "next": "Torta! S tou ti pomôžem. Čo budeme musieť mať na stole, skôr než začneme?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Obliecť sa.",
+          "why": "Cieľ je splniteľný, plán sa dá doplniť.",
+          "next": "Dobrý cieľ na ráno. Čo si môžeme prichystať už dnes večer?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nič.",
+          "why": "Dieťaťu nič nenapadlo alebo je unavené.",
+          "next": "Tak naplánujme niečo malé: ako si zajtra umyjeme zuby. Čo je prvé?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ty to naplánuj.",
+          "why": "Dieťa sa spolieha na dospelého.",
+          "next": "Urobíme to na polovicu. Ja poviem prvý krok: ráno vstaneme. Ty povedz druhý."
+        }
+      ]
+    }
+  ],
+  "wrapup": "Dnes si pomohol Kubkovi a Elenke s plánom: najprv, potom, nakoniec. A keď sa niečo zamotalo, plán sme zmenili. Zajtra si jeden taký vyskúšame naozaj a večer si povieme, ako to dopadlo.",
+  "research": "Cyklus naplánuj, sleduj, zhodnoť je základom výučby metakognície (EEF, 2025). Prehľad 48 programov (de Boer a kol., 2018) zistil, že deti a študenti, ktorí sa učili takto riadiť svoje učenie, mali lepšie výsledky a rozdiel pretrval aj po skončení programu. Cvičenie ten istý cyklus prenáša do bežného nedeľného rána.",
+  "stimulusKind": "read"
+}

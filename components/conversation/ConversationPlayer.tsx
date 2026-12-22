@@ -30,7 +30,7 @@ import type { ConversationExercise, Tier } from "@/lib/conversation/types";
 import { DoneScreen } from "./DoneScreen";
 import { PictureCarousel, PictureDescription, PictureViewer, QuestionPicture } from "./Pictures";
 import { PlayerTop } from "./PlayerTop";
-import { LONG_SAY, QuestionStep, RecordingButton } from "./QuestionStep";
+import { LONG_SAY, QuestionStep } from "./QuestionStep";
 import { reducedMotion } from "@/components/ds/useModal";
 import type { ReviewQuery } from "./review";
 import { haptic, keepAwake } from "@/lib/native/bridge";
@@ -541,6 +541,7 @@ function PlayerFor({
       <DoneScreen
         title={ex.title}
         lang={lang}
+        n={ex.n}
         closeHref={closeHref}
         answersHref={`/app/progress?open=${ex.slug}`}
         reflectionHref={reflectionHref}
@@ -568,7 +569,6 @@ function PlayerFor({
         other={isOther}
         onOther={pickOther}
         headingRef={headingRef}
-        showLegend={qIndex === 0}
         picture={hasPictures ? <QuestionPicture key={qIndex} pictures={pictures} current={qPicture} onOpen={openViewer} lang={lang} /> : undefined}
       />
     );
@@ -625,11 +625,10 @@ function PlayerFor({
               {tp(saveError === "invalid" ? "saveError.invalid" : "saveError.unknown")}
             </p>
           )}
-          {kind === "question" && <RecordingButton />}
           <div className="ap-btns">
             {step > 0 && (
-              <button type="button" className="ap-btn ap-btn--grey" onClick={saving ? undefined : goBack} aria-keyshortcuts="ArrowLeft">
-                {t("player.back")}
+              <button type="button" className="ap-btn ap-btn--grey ap-btn--round" onClick={saving ? undefined : goBack} aria-keyshortcuts="ArrowLeft" aria-label={t("player.back")}>
+                <Ic.chevL />
               </button>
             )}
             <button

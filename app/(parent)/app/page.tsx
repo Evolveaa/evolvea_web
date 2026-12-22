@@ -3,28 +3,32 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { LargeTitle } from "@/components/ios/LargeTitle";
-import { AreaSquare, Chevron, DoneTag, Ic, type AreaKind } from "@/components/ios/ui";
+import { ApCover } from "@/components/ios/Cover";
+import { DoneTag, Ic } from "@/components/ios/ui";
 import { ChildAvatarButton } from "@/components/parent/ChildSwitch";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
 import { TodayCard, type TodayData } from "@/components/parent/TodayCard";
-import { childAge, defaultAgeFilter, fitsAge, recommendedNext } from "@/lib/conversation/age";
+import { childAge, defaultAgeFilter, fitsAge, suggestToday, AREA_PRIORITY } from "@/lib/conversation/age";
 import { draftHintCookie, parseDraftHint } from "@/lib/conversation/draftHint";
 import { getConversationProgress } from "@/lib/data/conversation";
 import { getActiveChild } from "@/lib/data/parent";
 import { isReflection } from "@/lib/conversation/meta";
 import { nbspShort } from "@/components/conversation/text";
 import { conversationCatalog } from "@/lib/parent/data";
-import { AREA_KEYS } from "@/lib/v2/areas";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("ev");
   return { title: `${t("tabs.exercises")} · Evolvea` };
 }
 
+/** "chápanie pohľadu druhého" → "Chápanie pohľadu druhého" (a few skills are written in lower case) */
+const cap = (s: string) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
+
 /**
- * Cvičenia: the large title with the child's initial, ONE "Na dnes" card, then a plain list per area: the title and a
- * trailing green "Hotovo" tag on finished rows (nothing on the others, so no row looks like a checkbox). No minutes, ages or counts on the rows (the catalogue
- * grows). The conversations are those that suit the child's age; if none does, all of them. Billing is paused.
+ * Cvičenia: the large title with the child's initial, ONE "Na dnes" card, then a shelf per area (what the area is for in
+ * one line, cards that scroll sideways on a phone and wrap into a grid on a wide screen). A card is the drawing, the
+ * title and the first skill it builds; a finished one carries a green "Hotovo" on the drawing, the others nothing, so
+ * no card looks like a checkbox. No minutes, ages or counts (the catalogue grows). The conversations are those that suit the child's age; if none does, all of them. Billing is paused.
  */
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ preview?: string }> }) {
   const { child } = await getActiveChild();
@@ -39,15 +43,23 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     getConversationProgress(child.id),
   ]);
 
-  const contentLang = catalog.list[0]?.lang;
-  const langAttr = contentLang && contentLang !== catalog.locale ? contentLang : undefined;
+  /** `lang` attribute of a conversation whose text is in another language than the app (newer ones are Slovak only) */
+  const langOf = (c: (typeof catalog.list)[number]) => (c.lang !== catalog.locale ? c.lang : undefined);
   const filter = defaultAgeFilter(childAge(child.birth_year));
   const fitting = catalog.list.filter((c) => fitsAge(c, filter));
   // the reflection is offered after another conversation (Hotovo), never as a cold start from the list
   const visible = (fitting.length > 0 ? fitting : catalog.list).filter((c) => !isReflection(c));
 
-  const rec = recommendedNext(catalog.list, filter, progress);
-  const toToday = (c: (typeof catalog.list)[number]): TodayData => ({ slug: c.slug, title: c.title, area: c.area, questions: c.questionCount, lang: langAttr });
+  const rec = suggestToday(catalog.list, filter, progress);
+  const toToday = (c: (typeof catalog.list)[number]): TodayData => ({
+    slug: c.slug,
+    n: c.n,
+    title: c.title,
+    area: c.area,
+    skill: cap(c.skills[0] ?? c.format),
+    questions: c.questionCount,
+    lang: langOf(c),
+  });
   const drafts: Record<string, TodayData> = Object.fromEntries(catalog.list.map((c) => [c.slug, toToday(c)]));
   const draftHint = preview === "resume" ? { slug: "cv-15", step: 3 } : parseDraftHint(jar.get(draftHintCookie(child.id))?.value);
 
@@ -65,36 +77,36 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           <div style={{ paddingTop: 8 }}>
             <TodayCard childId={child.id} suggestion={rec ? toToday(rec) : null} drafts={drafts} hint={draftHint} />
           </div>
-          {AREA_KEYS.map((area) => {
+          {AREA_PRIORITY.map((area) => {
             const items = visible.filter((c) => c.area === area);
             if (items.length === 0) return null;
             return (
-              <section key={area} aria-labelledby={`ap-area-${area}`}>
-                <div className="ap-sp" />
-                <h2 id={`ap-area-${area}`} className="ap-gh-big">
+              <section key={area} aria-labelledby={`ap-area-${area}`} className="ap-shelf">
+                <h2 id={`ap-area-${area}`} className="ap-title2">
                   {tv(`areas.${area}`)}
                 </h2>
-                <div className="ap-group">
+                <p className="ap-sub ap-sec ap-shelf__line">{tv(`home.areaLine.${area}`)}</p>
+                <ul className="ap-shelf__row">
                   {items.map((c) => {
                     const done = progress.has(c.slug);
                     return (
-                      <Link
-                        key={c.slug}
-                        href={`/app/conversation/${c.slug}`}
-                        className="ap-row"
-                        style={{ ["--inset" as string]: "58px" }}
-                        aria-label={done ? tv("ios.doneAria", { title: c.title }) : undefined}
-                      >
-                        <AreaSquare area={area as AreaKind} size={30} />
-                        <span className="ap-grow" lang={langAttr}>
-                          {nbspShort(c.title)}
-                        </span>
-                        {done && <DoneTag label={tv("ios.doneTag")} />}
-                        <Chevron />
-                      </Link>
+                      <li key={c.slug}>
+                        <Link href={`/app/conversation/${c.slug}`} className="ap-card" aria-label={done ? tv("ios.doneAria", { title: c.title }) : undefined}>
+                          <span className="ap-card__pic">
+                            <ApCover area={c.area} n={c.n} />
+                            {done && <DoneTag label={tv("ios.doneTag")} />}
+                          </span>
+                          <span className="ap-card__t" lang={langOf(c)}>
+                            {nbspShort(c.title)}
+                          </span>
+                          <span className="ap-card__s" lang={langOf(c)}>
+                            {cap(c.skills[0] ?? c.format)}
+                          </span>
+                        </Link>
+                      </li>
                     );
                   })}
-                </div>
+                </ul>
               </section>
             );
           })}

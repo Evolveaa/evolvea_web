@@ -2,7 +2,7 @@
 /**
  * Generates the idempotent seed files of the built-in exercise library:
  *   supabase/seed/exercises.sql     the 73 exercises from content/exercises/*.json
- *   supabase/seed/conversation.sql  the 20 conversation exercises (cv-NN) from
+ *   supabase/seed/conversation.sql  the conversation exercises (cv-NN) from
  *                                   content/exercises/conversation/catalog.json
  * Both use ON CONFLICT (slug) DO UPDATE, so the library stays upgradable and
  * applying the conversation file never rewrites the other 73 rows.
@@ -67,7 +67,7 @@ emit(
   rows.length,
 );
 
-/* the 20 conversation exercises */
+/* the conversation exercises */
 const catalog = JSON.parse(readFileSync(join(DIR, "conversation", "catalog.json"), "utf8"));
 const convRows = catalog.map(row);
 emit(

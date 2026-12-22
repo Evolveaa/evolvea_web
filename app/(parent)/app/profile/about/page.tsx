@@ -1,7 +1,7 @@
 import { NavBack } from "@/components/ios/NavBack";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Mark } from "@/components/ios/ui";
+import { Ic, Mark } from "@/components/ios/ui";
 import { ContactRow } from "@/components/parent/ContactRow";
 import { loadConversationAbout } from "@/lib/conversation/content";
 import { TIERS } from "@/lib/conversation/types";
@@ -15,9 +15,9 @@ export async function generateMetadata(): Promise<Metadata> {
 const refYear = (ref: string) => /\((\d{4})\)/.exec(ref)?.[1] ?? "";
 
 /**
- * Ako to funguje: a sub-page of Profil in plain inset groups. The four steps of a question, the three answer levels
+ * Ako to funguje: a sub-page of Profil. The core idea (guess, try, compare), then plain inset groups: the four steps of a question, the three answer levels
  * (the same marks and names as in the player), what the method stands on (the key sources: author, year, what they are
- * for), the privacy line and the contact. No illustrations, no accordions.
+ * for, all references behind one row) and the contact.
  */
 export default async function MethodPage() {
   const locale = await getLocale();
@@ -41,6 +41,19 @@ export default async function MethodPage() {
       <p className="ap-body ap-sec ap-lede-line">
         {tv("method.lede")}
       </p>
+
+      <section className="ap-core" aria-labelledby="ap-core-t">
+        <p className="ap-core__k">{tv("method.core")}</p>
+        <h2 id="ap-core-t" className="ap-title2">
+          {tv("method.coreTitle")}
+        </h2>
+        <ol className="ap-core__cycle">
+          {([1, 2, 3] as const).map((i) => (
+            <li key={i}>{tv(`method.cycle${i}`)}</li>
+          ))}
+        </ol>
+        <p className="ap-sub">{about.pillars[3]?.body}</p>
+      </section>
 
       <div className="ap-sp" />
       <h2 className="ap-gh">{tv("method.stepsLabel")}</h2>
@@ -99,6 +112,20 @@ export default async function MethodPage() {
           </li>
         ))}
       </ul>
+      <div className="ap-sp-s" />
+      <details className="ap-group ap-more">
+        <summary className="ap-row">
+          <span className="ap-grow">{tv("method.allSources")}</span>
+          <span className="ap-chev" aria-hidden="true">
+            <Ic.chevR />
+          </span>
+        </summary>
+        <ul className="ap-more__refs">
+          {about.references.map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ul>
+      </details>
 
       <div className="ap-sp" />
       <div className="ap-group">

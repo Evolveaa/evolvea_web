@@ -16,7 +16,7 @@ test("v2 art: files, generated module and exports are in sync and follow the ASS
 });
 
 test("v2 art: every drawing is reachable from a component", () => {
-  assert.deepEqual(Object.keys(COVER_MARKS), Array.from({ length: 20 }, (_, i) => `cv-${String(i + 1).padStart(2, "0")}`));
+  assert.deepEqual(Object.keys(COVER_MARKS), Array.from({ length: 30 }, (_, i) => `cv-${String(i + 1).padStart(2, "0")}`));
   for (const a of AREA_KEYS) assert.ok(SPOT_ART[a], `spot ${a}`);
   assert.equal(Object.keys(STATE_ART).length, 6);
   assert.equal(Object.keys(METHOD_ART).length, 7);

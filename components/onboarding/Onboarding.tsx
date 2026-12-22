@@ -143,7 +143,7 @@ export function Onboarding({ initialView = "welcome", dry = false }: { initialVi
         <div className="ap-group">
           <label className="ap-field">
             <span className="ap-vh">{t("nameLabel")}</span>
-            <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("namePlaceholder")} maxLength={MAX_NAME_LENGTH} autoComplete="off" enterKeyHint="done" />
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("namePlaceholder")} maxLength={MAX_NAME_LENGTH} autoComplete="off" enterKeyHint="done" onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()} />
           </label>
         </div>
 

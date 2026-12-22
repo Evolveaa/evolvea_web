@@ -5,7 +5,7 @@
  * (P5) and the therapist portal (P6). Isomorphic and dependency-free, so it can
  * be imported from server and client code and from `tsx` unit tests.
  *
- * The 20 exercises live in two places:
+ * The exercises live in two places:
  * - the DB `exercises` row carries only a compact descriptor
  *   (`ConversationContent`, `content.type === "conversation"`);
  * - the full bilingual text is in the repo
@@ -47,7 +47,7 @@ export const AREA_DOMAIN = {
   thinking: "guided",
 } as const satisfies Record<Area, string>;
 
-/** `cv-01` … `cv-20` */
+/** `cv-NN` */
 export const CONVERSATION_SLUG_RE = /^cv-\d{2}$/;
 export const isConversationSlug = (v: unknown): v is string =>
   typeof v === "string" && CONVERSATION_SLUG_RE.test(v);
@@ -79,7 +79,7 @@ export interface ConversationPicture {
 /** One exercise bundle in one language (`content/exercises/conversation/<lang>/<slug>.json`). */
 export interface ConversationExercise {
   slug: string;
-  /** Exercise number 1–20 ("Cvičenie 6"). */
+  /** Exercise number ("Cvičenie 6"). */
   n: number;
   lang: ContentLang;
   area: Area;

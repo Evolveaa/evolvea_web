@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { NavBack } from "@/components/ios/NavBack";
-import { Ic, AreaSquare } from "@/components/ios/ui";
+import { ApCover } from "@/components/ios/Cover";
+import { Ic } from "@/components/ios/ui";
 import { DetailActions } from "@/components/parent/DetailActions";
 import { RedeemScreen } from "@/components/parent/RedeemScreen";
 import { contentLangFor, loadConversation, loadConversationCatalog } from "@/lib/conversation/content";
@@ -21,9 +22,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 /**
- * Conversation detail (no tab bar): back to the screen it was opened from, the area square, the title as a large
- * title (once), the format, three facts (age · minutes · questions), "Pred začiatkom" (three plain rows), the
- * materials when something is needed, and ONE "Začať" at the bottom. A done conversation says "Naposledy 7. 12."
+ * Conversation detail (no tab bar): back to the screen it was opened from, the drawing on the area colour, the title as a large
+ * title (once), the format, three facts (age · minutes · questions), the skills it builds, "Pred začiatkom" (three plain rows), the
+ * materials when something is needed, the study behind it (closed), and ONE "Začať" at the bottom. A done conversation says "Naposledy 7. 12."
  * and offers "Zopakovať rozhovor". Opened from Pokrok (`?from=progress`) the back link returns there.
  */
 export default async function ConversationDetailPage({ params, searchParams }: Params & { searchParams: SearchParams }) {
@@ -70,8 +71,8 @@ export default async function ConversationDetailPage({ params, searchParams }: P
       <NavBack href={fromProgress ? "/app/progress" : "/app"} label={fromProgress ? t("tabs.progress") : tp("back.exercises")} title={ex.title} />
 
       <div style={{ paddingTop: 6 }}>
-        <AreaSquare area={ex.area} size={60} />
-        <h1 className="ap-large" style={{ marginTop: 14 }} lang={contentLang}>
+        <ApCover area={ex.area} n={ex.n} solid className="ap-cover--hero" />
+        <h1 className="ap-large" style={{ marginTop: 18 }} lang={contentLang}>
           {nbspShort(ex.title)}
         </h1>
         <p className="ap-body ap-sec" style={{ marginTop: 2 }} lang={contentLang}>
@@ -92,6 +93,17 @@ export default async function ConversationDetailPage({ params, searchParams }: P
         ))}
       </div>
       {doneOn && <p className="ap-gf">{tv("detail.lastDone", { date: doneOn })}</p>}
+
+      <div className="ap-sp" />
+      <h2 className="ap-gh">{tv("detail.skills")}</h2>
+      <ul className="ap-group" lang={contentLang}>
+        {ex.skills.slice(0, 4).map((s) => (
+          <li key={s} className="ap-row ap-row--static" style={{ ["--inset" as string]: "42px" }}>
+            <span className={`ap-dot ap-dot--${ex.area}`} aria-hidden="true" />
+            <span className="ap-grow">{s.charAt(0).toLocaleUpperCase() + s.slice(1)}</span>
+          </li>
+        ))}
+      </ul>
 
       <div className="ap-sp" />
       <h2 className="ap-gh">{tv("detail.before")}</h2>
@@ -115,6 +127,19 @@ export default async function ConversationDetailPage({ params, searchParams }: P
           </div>
         </>
       )}
+
+      <div className="ap-sp" />
+      <details className="ap-group ap-more">
+        <summary className="ap-row">
+          <span className="ap-grow">{tv("method.why")}</span>
+          <span className="ap-chev" aria-hidden="true">
+            <Ic.chevR />
+          </span>
+        </summary>
+        <p className="ap-more__b" lang={contentLang}>
+          {ex.research}
+        </p>
+      </details>
 
       <DetailActions slug={ex.slug} childId={child.id} titles={titles} title={ex.title} done={doneOn !== null} total={ex.questions.length} />
     </div>

@@ -23,7 +23,7 @@ import {
 
 export { contentLangFor };
 
-/** Slugs of the 20 exercises, in exercise order (from the committed catalog). */
+/** Slugs of the exercises, in exercise order (from the committed catalog). */
 export const CONVERSATION_SLUGS: readonly string[] = (catalogRecords as { slug: string }[]).map((r) => r.slug);
 
 const bundleCache = new Map<string, Promise<ConversationExercise | null>>();
@@ -50,7 +50,8 @@ export function loadConversation(slug: string, lang: ContentLang): Promise<Conve
   const key = `${lang}/${slug}`;
   let p = bundleCache.get(key);
   if (!p) {
-    p = importBundle(slug, lang);
+    // newer exercises exist in Slovak only: other languages show the Slovak text (its `lang` says so)
+    p = importBundle(slug, lang).then((ex) => ex ?? (lang === "sk" ? null : loadConversation(slug, "sk")));
     bundleCache.set(key, p);
   }
   return p;
@@ -58,7 +59,7 @@ export function loadConversation(slug: string, lang: ContentLang): Promise<Conve
 
 const catalogCache = new Map<ContentLang, Promise<ConversationSummary[]>>();
 
-/** All 20 exercises as light summaries (no question text), sorted by number. */
+/** All exercises as light summaries (no question text), sorted by number. */
 export function loadConversationCatalog(lang: ContentLang): Promise<ConversationSummary[]> {
   let p = catalogCache.get(lang);
   if (!p) {

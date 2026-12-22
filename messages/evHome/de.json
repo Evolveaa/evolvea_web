@@ -127,14 +127,20 @@
     "scaffoldD1": "mit kleiner",
     "scaffoldD1b": "Hilfe",
     "scaffoldD2": "allein",
-    "metaT": "Nachdenken über das Denken",
-    "metaB": "„Wie sicher bist du? Und warum?“",
+    "metaT": "Kinder entdecken, wie sie denken.",
+    "metaB": "Erst schätzen, dann ausprobieren, dann vergleichen. So merken sie, was sie wirklich wissen und was ihnen hilft.",
     "soundsT": "Laute, die das Kind „sieht“",
     "soundsB": "Ein Plättchen pro Laut. Nach Elkonin, auf Slowakisch.",
     "soundsWord": "Hut",
     "sourcesLabel": "Quellen",
     "all": "Alle Quellen ({n})",
-    "newTab": "(öffnet in neuem Tab)"
+    "newTab": "(öffnet in neuem Tab)",
+    "metaK": "Metakognition",
+    "metaQ": "Wie viele Wörter merkst du dir?",
+    "metaD1": "Schätzung",
+    "metaD2": "Ergebnis",
+    "metaD3": "Mit Trick",
+    "metaNote": "Beispiel: das Merkspiel"
   },
   "close": {
     "time": "20:00",

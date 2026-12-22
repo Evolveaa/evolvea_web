@@ -1,0 +1,287 @@
+{
+  "slug": "cv-23",
+  "n": 23,
+  "lang": "sk",
+  "area": "sounds",
+  "title": "Slová s dvoma tvárami",
+  "format": "Slovná hra",
+  "ageMin": 7,
+  "ageMax": 10,
+  "time": "8–12 min",
+  "frameworks": [
+    "Metakognitívne reflexívne otázky",
+    "Dialogické čítanie (CROWD/PEER)"
+  ],
+  "skills": [
+    "Viacvýznamové slová",
+    "Pružné myslenie",
+    "Vysvetľovanie významu"
+  ],
+  "materials": "Žiadne",
+  "setup": "Niektoré slová sú ako herci: vyzerajú rovnako, ale hrajú dve úlohy. Dnes budeme hľadať obe ich tváre a zistíme, prečo sú vtipy vtipné.",
+  "stimulusLabel": "Hra",
+  "stimulus": "SLOVÁ S DVOMA TVÁRAMI (pre vás, nech viete, čo hľadáte)\nzámok: hrad, v ktorom býval kráľ; aj vec na dverách\nlist: rastie na strome; aj posiela sa poštou\nkoruna: na hlave kráľa; aj vrch stromu\noko: vidíme ním; aj na pančuche, keď sa zatrhne\nhlava: časť tela; aj hlava kapusty\n\nDVA VTIPY\n1. Prečo išiel strom na poštu? Lebo mal veľa listov.\n2. „Pán čašník, mám v polievke vlas!“ – „Prosím potichu, lebo ho budú chcieť všetci.“",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Poviem ti slovo „zámok“. Čo všetko to môže byť?",
+      "purpose": "Uvedomiť si, že jedno slovo môže mať viac významov",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Taký hrad, kde býva princezná, a potom zámok na dverách, čo sa odomyká kľúčom.",
+          "why": "Dieťa pozná oba významy a každý opíše.",
+          "next": "Obe tváre naraz! Podľa čoho spoznáš, ktorú z nich mám na mysli, keď poviem len „zámok“?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Na bicykli mám zámok. A na výlete sme boli na zámku v Bojniciach.",
+          "why": "Dieťa oba významy ukotvilo vo vlastnej skúsenosti.",
+          "next": "Dva príklady z tvojho života! Dali by sa oba zámky povedať v jednej vete?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hrad.",
+          "why": "Jeden význam je jasný, druhý ešte čaká.",
+          "next": "Áno, zámok ako hrad. A teraz si predstav naše vchodové dvere. Kam strčíme kľúč?"
+        },
+        {
+          "tier": "partial",
+          "quote": "To, čo sa zamyká.",
+          "why": "Jeden význam je opísaný dobre.",
+          "next": "Presne, zamyká sa kľúčom. A čo veta: „V zámku býval kráľ“? Bol by to ten istý zámok?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Zámok je zámok.",
+          "why": "Dieťa slovo pozná, ale ešte sa naň nedíva zvonku.",
+          "next": "Tak si ho nakreslime do vzduchu. Ako vyzerá zámok, v ktorom môžeš tancovať? A ako ten, ktorý sa zmestí do ruky?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, čo to je.",
+          "why": "Slovo je pre dieťa nové.",
+          "next": "Nevadí, začneme ľahším: „list“. Čo padá na jeseň zo stromu? A čo ti môže prísť v obálke?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Počúvaj vetu: „Janko našiel krásny list.“ Aký list našiel? Ako to môžeme zistiť?",
+      "purpose": "Všimnúť si nejednoznačnosť a hľadať súvislosti",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Nevieme to. Mohol byť zo stromu alebo od kamaráta. Museli by sme vedieť, kde ho našiel.",
+          "why": "Dieťa vidí obe možnosti aj to, aká informácia chýba.",
+          "next": "Presne, chýba nám kúsok. Aká jedna otázka na Janka by to rozlúskla?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Asi zo stromu, lebo povedal krásny. Ale môže to byť aj pošta.",
+          "why": "Dieťa sa rozhodlo podľa náznaku a necháva otvorenú aj druhú možnosť.",
+          "next": "Páči sa mi, že vieš, prečo si myslíš to prvé, a predsa nechávaš dvere otvorené. Čo by ťa presvedčilo úplne?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Zo stromu.",
+          "why": "Dieťa zvolilo jeden význam a druhý nespomenulo.",
+          "next": "Môže byť. A dalo by sa tá istá veta povedať aj vtedy, keď Janko otvoril schránku?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Ten na čítanie.",
+          "why": "Dieťa zvolilo jeden význam.",
+          "next": "Aj to sedí. Podľa čoho si sa rozhodol? A čo keby Janko práve stál v lese?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Zelený.",
+          "why": "Dieťa si predstavilo jeden list a opisuje ho.",
+          "next": "Ty už ho vidíš pred sebou! Kde podľa teba rástol? A nemohol byť aj z papiera?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, nebol som tam.",
+          "why": "Dieťa berie otázku ako otázku na fakt.",
+          "next": "To je vlastne veľmi dobrá odpoveď, naozaj to nevieme. Aké dva rôzne listy to však mohli byť?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Prečo išiel strom na poštu? Lebo mal veľa listov. Prečo je to vtipné?",
+      "purpose": "Vysvetliť dva významy naraz",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Lebo listy má na konároch, ale na poštu sa nosia tie papierové. Je to to isté slovo.",
+          "why": "Dieťa drží v hlave oba významy a vysvetlí, ako sa stretli.",
+          "next": "Krásne vysvetlené! Vtip skočí z jednej tváre slova na druhú. Vieš vymyslieť podobný so „zámkom“?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Lebo strom si myslel, že jeho listy treba poslať.",
+          "why": "Dieťa vysvetľuje vtip cez omyl postavy.",
+          "next": "Chudák strom, poplietol si ich! Ktoré dva listy si pomýlil?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Lebo stromy nechodia na poštu.",
+          "why": "Dieťa si všimlo, čo je na tom smiešne, ale nie hru so slovom.",
+          "next": "To by bol pohľad, strom v rade na pošte! Ale vtip má ešte jedno tajomstvo, v slove „listov“. Aké listy má strom?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Lebo listy.",
+          "why": "Kľúčové slovo je správne, vysvetlenie chýba.",
+          "next": "Áno, tajomstvo je v slove listy. Aké listy patria stromu a aké pošte?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nie je to vtipné.",
+          "why": "Dieťa možno druhý význam nezachytilo.",
+          "next": "Dobre, tak ho skúsme rozobrať ako budík. Čo nosí poštár v taške?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Lebo mal veľa roboty.",
+          "why": "Dieťa hľadá dôvod v deji, nie v slove.",
+          "next": "To by mohol byť dôvod! Teraz však počúvaj len to jedno slovo: listy. Kde všade sa s nimi stretneš?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "A ešte jeden vtip: „Pán čašník, mám v polievke vlas!“ – „Prosím potichu, lebo ho budú chcieť všetci.“ Čo chcel hosť naozaj povedať a ako to pochopil čašník?",
+      "purpose": "Rozlíšiť, čo človek povedal a čo tým myslel",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Hosť sa sťažoval, lebo je to fuj. A čašník sa tváril, že sa hosť chváli, že má niečo navyše.",
+          "why": "Dieťa vidí zámer hosťa aj čašníkov iný výklad.",
+          "next": "Presne, tá istá veta a dva úplne iné významy! Ako by hosť mohol povedať tú vetu, aby bolo hneď jasné, že sa sťažuje?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Hosť chcel novú polievku. Čašník urobil, akoby bol vlas niečo dobré, čo chce každý.",
+          "why": "Rozlíšilo, čo hosť chcel, a ako čašník význam otočil.",
+          "next": "Výborne si to rozobral. Myslíš, že čašník hosťa naozaj nepochopil, alebo sa len tváril?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Že má v polievke vlas a to je nechutné.",
+          "why": "Rozumie hosťovi, čašníkov pohľad ešte chýba.",
+          "next": "Áno, hosťovi sa to nepáčilo. A teraz čašník: keď povie „budú ho chcieť všetci“, je podľa neho vlas niečo zlé, alebo niečo dobré?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Čašník si z neho robí srandu.",
+          "why": "Cíti vtip, no ešte ho nevysvetlilo.",
+          "next": "Áno, robí si žarty. Ako to robí? Čo povedal o tom vlase?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Lebo všetci chcú vlasy?",
+          "why": "Vzalo čašníkovu odpoveď doslova. Pomôže vžiť sa do hosťa.",
+          "next": "Tak to hovorí čašník. Predstav si, že ten vlas nájdeš ty vo svojej polievke. Čo by si čašníkovi chcel povedať?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nerozumiem tomu vtipu.",
+          "why": "Povedať, že nerozumiem, je cenné. Treba si situáciu zahrať.",
+          "next": "Dobre, že to hovoríš. Zahrajme si to: ja som hosť a ty čašník. „Mám v polievke vlas!“ Čo by urobil ozajstný čašník?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Teraz ty: vyber si slovo „koruna“, „oko“ alebo „hlava“ a povedz dve vety, v každej nech znamená niečo iné.",
+      "purpose": "Samostatne použiť dva významy",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Kráľ má na hlave korunu. V korune stromu má hniezdo sova.",
+          "why": "Obe vety jasne ukazujú iný význam.",
+          "next": "Dve vety, dve tváre! Ktorá z nich ti napadla prvá a ako si prišiel na druhú?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Bolí ma hlava. V obchode sme kúpili hlavu kapusty.",
+          "why": "Dieťa našlo menej zjavný druhý význam.",
+          "next": "Hlava kapusty, výborne! Čo majú tieto dve hlavy spoločné, že sa volajú rovnako?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Kráľ má korunu.",
+          "why": "Prvá veta je dobrá, druhá ešte chýba.",
+          "next": "Jedna tvár je hotová. A teraz sa pozri na strom. Ako sa volá jeho horná časť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Mám dve oči a babka má tiež oči.",
+          "why": "Vety sú dve, význam však zostal rovnaký.",
+          "next": "Dve vety máš. V oboch sú to oči na tvári. Počul si už, že niekomu „beží oko“ na pančuche?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Koruna je koruna.",
+          "why": "Úloha je zatiaľ náročná.",
+          "next": "Skúsme to spolu. Ja začnem: „Kráľ si nasadil korunu.“ Ty dokonči: „Vtáčik sedí v korune…“"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ja také slová nepoznám.",
+          "why": "Dieťa si neverí alebo pozná len jeden význam.",
+          "next": "Poznáš ich viac, než si myslíš. Čo máš na krku? A čo krája mama do kapustnice?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Stalo sa ti niekedy, že si niekomu zle rozumel, lebo slovo malo dva významy? Alebo že niekto nerozumel tebe?",
+      "purpose": "Prepojiť hru so skutočným nedorozumením",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Babka povedala, že má v zámku kľúč, a ja som rozmýšľal, v akom zámku býva.",
+          "why": "Dieťa opísalo konkrétne nedorozumenie a vie, prečo vzniklo.",
+          "next": "To je ako z nášho vtipu! Čo ti pomohlo pochopiť, ktorý zámok mala na mysli?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Áno, a vtedy som sa spýtal: „Aký myslíš?“",
+          "why": "Dieťa pozná účinný spôsob, ako nedorozumenie vyriešiť.",
+          "next": "„Aký myslíš?“ je výborná otázka. Kedy by sa ti zišla v škole?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Áno, raz.",
+          "why": "Dieťa si niečo vybavilo, ale nerozpráva o tom.",
+          "next": "To ma zaujíma. Kto to bol a o akom slove ste sa rozprávali?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Ocko niekedy hovorí veci, ktorým nerozumiem.",
+          "why": "Skúsenosť je skutočná, nie je však jasné, či ide o dva významy.",
+          "next": "Aj to sa stáva. Pamätáš si na jedno také slovo? Skúsime ho spolu rozlúsknuť."
+        },
+        {
+          "tier": "needs",
+          "quote": "Nie.",
+          "why": "Dieťa si nič nevybavilo.",
+          "next": "Tak ti poviem svoje: raz mi niekto povedal, že „kúpil hlavu“, a mne sa skoro zastavilo srdce. O akú hlavu asi išlo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ja rozumiem všetkému.",
+          "why": "Dieťa si nepochopenie možno nevšimlo.",
+          "next": "Tak ťa vyskúšam: „Na lúke bola myš, na stole tiež.“ Aké dve myši to mohli byť?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Slová nám dnes ukázali obe svoje tváre. Keď niečomu nebudeš rozumieť, skús si povedať: „Nemá to slovo ešte jeden význam?“ A zajtra mi povedz jedno slovo s dvoma tvárami, ktoré nájdeš sám.",
+  "research": "N. Yuillová (2009) nechala sedem- až deväťročné deti vo dvojiciach rozoberať hádanky a vtipy s dvojakým významom. Ich čítanie s porozumením sa zlepšilo viac než u detí bez tréningu, a to najmä u tých, ktoré vedeli vysvetliť oba významy naraz. Preto otázky vedú k vysvetleniu, prečo je vtip vtipný.",
+  "stimulusKind": "parent"
+}

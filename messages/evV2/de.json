@@ -95,7 +95,14 @@
     "noCatalog": "Die Gespräche kommen bald.",
     "emptyFilter": "Für dieses Alter gibt es hier nichts.",
     "unreadLink": "Neue Nachricht vom Logopäden",
-    "therapistFallback": "Logopäde"
+    "therapistFallback": "Logopäde",
+    "areaLine": {
+      "stories": "Was ist passiert und warum",
+      "logic": "Zusammenhänge und Gründe finden",
+      "feelings": "Sich und andere verstehen",
+      "sounds": "Mit Wörtern und Lauten spielen",
+      "thinking": "Was ich weiß, was ich rate, was mir hilft"
+    }
   },
   "progress": {
     "kicker": "Fortschritt · {name}",
@@ -217,7 +224,8 @@
     "questionsCount": "{n, plural, one {# Frage} other {# Fragen}}",
     "develops": "Fördert: {what}",
     "viewAnswers": "Antworten ansehen",
-    "progress": "Angefangen · Frage {n} von {total}"
+    "progress": "Angefangen · Frage {n} von {total}",
+    "skills": "Was Ihr Kind übt"
   },
   "plan": {
     "title": "Der ganze Plan",
@@ -275,7 +283,13 @@
     "principlesMore": "Mehr zu diesen Grundsätzen",
     "whyAll": "Warum diese Methoden wirken",
     "sourcesAll": "Quellen und Methoden",
-    "privacyLine": "In der EU gespeichert."
+    "privacyLine": "In der EU gespeichert.",
+    "allSources": "Alle Quellen",
+    "core": "Der Kern von Evolvea",
+    "coreTitle": "Kinder lernen, wie sie denken.",
+    "cycle1": "Schätzen",
+    "cycle2": "Ausprobieren",
+    "cycle3": "Vergleichen"
   },
   "trust": {
     "line": "Auf Forschung gestützt · Daten in der EU",

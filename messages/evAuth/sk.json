@@ -18,7 +18,7 @@
     "consentRequired": "Potvrďte súhlas, aby sme mohli účet vytvoriť."
   },
   "login": {
-    "title": "Prihlásenie",
+    "title": "Vitajte späť",
     "email": "E-mail",
     "password": "Heslo",
     "forgot": "Zabudnuté heslo?",
@@ -29,7 +29,8 @@
     "confirmNotice": "Ak ste klikli na potvrdzovací odkaz v e-maile, váš účet je už potvrdený. Stačí sa prihlásiť.",
     "goWaitlist": "Pridajte sa na čakaciu listinu",
     "showPassword": "Zobraziť heslo",
-    "hidePassword": "Skryť heslo"
+    "hidePassword": "Skryť heslo",
+    "lead": "Prihláste sa a pokračujte s dieťaťom."
   },
   "register": {
     "title": "Registrácia",

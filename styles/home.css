@@ -493,12 +493,33 @@
 .hm .hm-pl.hm-feat{grid-column:1 / -1}
 }
 @media (min-width:1100px){
-.hm .hm-why{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hm .hm-why{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* the four small cards share their rows (subgrid): picture, title, line and works start at the
    same height in every card, whatever wraps (DE titles take two lines) */
 .hm .hm-pl:not(.hm-feat){display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}
 }
 .hm .hm-pl{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+/* the core: thinking about thinking, on the evening blue of the waiting-list card */
+.hm .hm-pl.hm-core{background:linear-gradient(160deg,#2B4D92,#1C3468);border-color:transparent;color:#fff;box-shadow:0 30px 60px -34px rgba(28,52,104,.7)}
+.hm .hm-core .hm-pl-k{color:var(--amber)}
+.hm .hm-pl.hm-core .hm-feat-txt>p:not(.hm-pl-k){color:rgba(255,255,255,.86)}
+.hm .hm-core .hm-cites{border-top-color:rgba(255,255,255,.18)}
+.hm .hm-core .hm-cites a,.hm .hm-core .hm-cites .hm-cy{color:rgba(255,255,255,.86)}
+.hm .hm-core :focus-visible{outline-color:var(--amber)}
+.hm .hm-mem{border-radius:18px;background:#fff;color:var(--ink);padding:clamp(18px,2.4vw,28px)}
+.hm .hm-pl .hm-mem p{margin:0}
+.hm .hm-pl .hm-mem .hm-mem-q{font-family:var(--serif);font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.25;color:var(--ink)}
+.hm .hm-mem dl{margin:18px 0 0}
+.hm .hm-mem-r{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--hair)}
+.hm .hm-mem-r dt{flex:0 0 84px;font-size:14.5px;color:var(--soft)}
+.hm .hm-mem-r dd{flex:1;min-width:0;margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hm .hm-mem-r strong{font-size:1.25rem;font-weight:500;font-variant-numeric:tabular-nums;min-width:1ch;text-align:right}
+.hm .hm-mem-dots{display:flex;gap:clamp(4px,.7vw,8px)}
+.hm .hm-mem-dots i{width:clamp(11px,1.5vw,16px);aspect-ratio:1;border-radius:50%;background:var(--line)}
+.hm .hm-mem-r1 i.on{background:#A9BCDF}
+.hm .hm-mem-r2 i.on{background:var(--blue)}
+.hm .hm-mem-r3 i.on{background:var(--amber2)}
+.hm .hm-pl .hm-mem .hm-mem-n{margin-top:10px;font-size:13px;color:var(--muted)}
 .hm .hm-pl .hm-viz{height:120px;display:grid;place-items:center;border-radius:14px;background:var(--cream);margin-bottom:18px;overflow:hidden}
 .hm .hm-pl .hm-viz svg{max-width:100%;height:auto}
 .hm .hm-pl h3{font-size:1.14rem;letter-spacing:-.015em;font-weight:500;line-height:1.25}

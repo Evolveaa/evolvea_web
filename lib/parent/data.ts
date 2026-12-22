@@ -56,7 +56,7 @@ export async function monthlyPrice(): Promise<string> {
  * The conversation summaries in the content language of the UI locale (de → sk).
  * `list` holds only the exercises that have an active DB row, because only those can be
  * played (until supabase/seed/conversation.sql is applied it is empty and the parent
- * screens simply leave conversations out). `bySlug` covers all 20, for titles.
+ * screens simply leave conversations out). `bySlug` covers all of them, for titles.
  */
 export async function conversationCatalog(): Promise<{
   list: ConversationSummary[];

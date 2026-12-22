@@ -21,10 +21,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 /**
- * Free conversation play (REDESIGN §1.3, §3.1): any of the 20 conversation
+ * Free conversation play (REDESIGN §1.3, §3.1): any conversation
  * exercises, for the active child. Gated like every player route: parent →
  * child → living trial or subscription when billing is enabled (§2.8). The exercise must exist as an
- * active DB row (the session references it); until the 20 rows are seeded the
+ * active DB row (the session references it); until the rows are seeded the
  * route is a 404.
  */
 export default async function PlayConversationPage({ params, searchParams }: { params: Params; searchParams: SearchParams }) {

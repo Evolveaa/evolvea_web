@@ -43,12 +43,21 @@
     "at": "{title} · {date}",
     "back": "Back to exercises",
     "answers": "View answers",
-    "reflectTitle": "Short reflection · 5 min"
+    "reflectTitle": "Short reflection · 5 min",
+    "ask": {
+      "a1": "What helped you today when it was hard?",
+      "a2": "Which question made you think the most?",
+      "a3": "What could we try differently next time?",
+      "a4": "What new idea did you have today?",
+      "a5": "Where could you use this tomorrow?"
+    },
+    "askLabel": "One more question to ask"
   },
   "record": {
     "label": "Start recording",
     "soon": "Coming soon",
     "toast": "We are preparing recording and evaluation of the answers.",
     "aria": "Start recording – coming soon"
-  }
+  },
+  "goal": "Goal: {what}"
 }

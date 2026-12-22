@@ -1,0 +1,287 @@
+{
+  "slug": "cv-29",
+  "n": 29,
+  "lang": "sk",
+  "area": "stories",
+  "title": "Zastav a hádaj",
+  "format": "Príbeh s pokračovaním",
+  "ageMin": 6,
+  "ageMax": 8,
+  "time": "10–12 min",
+  "frameworks": [
+    "Dialogické čítanie (CROWD/PEER)",
+    "Gramatika príbehu"
+  ],
+  "skills": [
+    "Predpovedanie",
+    "Zmena názoru podľa nových informácií",
+    "Porozumenie príbehu"
+  ],
+  "materials": "Žiadne",
+  "setup": "Dnes ti prečítam len začiatok príbehu. Potom sa zastavíme a ty budeš hádať, čo bude ďalej. Nemusíš uhádnuť. Dôležité je, prečo si to myslíš.",
+  "stimulusLabel": "Začiatok príbehu na čítanie nahlas",
+  "stimulus": "Samko sa zobudil uprostred noci. V dome bolo ticho. A potom to začul: šuch… šuch… ťuk!\n\nZvuk išiel z kuchyne.\n\nSamko si pritiahol paplón až po bradu. Počúval. Šuch… šuch… ťuk! Pod dverami bolo vidno tenký pásik svetla.\n\nZobral si baterku, obul si papuče a pomaly, krok za krokom, išiel po chodbe. Dvere do kuchyne boli pootvorené. Natiahol ruku a…",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Zastavíme sa. Čo podľa teba uvidí Samko v kuchyni? Podľa čoho si to myslíš?",
+      "purpose": "Predpovedať pokračovanie podľa stôp v texte",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Mamu alebo ocka, lebo sa tam svietilo. Zlodej by nesvietil.",
+          "why": "Dieťa použilo stopu z textu a vylúčilo inú možnosť.",
+          "next": "Svetlo pod dverami, to je výborná stopa! A čo by mohol znamenať zvuk šuch, šuch, ťuk?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Psa, ako posúva misku. Šuch je miska a ťuk, keď narazí do steny.",
+          "why": "Dieťa vysvetlilo zvuky.",
+          "next": "Vysvetlil si aj zvuk! Sedí k tomu aj svetlo v kuchyni?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Strašidlo!",
+          "why": "Tip sedí k nálade príbehu, stopa z textu chýba.",
+          "next": "Uuu, nálada na to je! Ktoré slovo v príbehu ti prezradilo, že by to mohlo byť strašidlo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Myš.",
+          "why": "Tip je možný, chýba dôvod.",
+          "next": "Myš by mohla šuchotať. A kto by jej zasvietil?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, nečítal si ďalej.",
+          "why": "Dieťa čaká na správnu odpoveď.",
+          "next": "To je tá zábava, nevieme to ani jeden! Zavri oči a počúvaj: šuch, šuch, ťuk. Čo také znie u nás v kuchyni?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Išiel spať.",
+          "why": "Dieťa príbeh rýchlo ukončilo, možno ho trochu vystrašil.",
+          "next": "Možno by sa mu chcelo do postele. Ale už drží kľučku. Bál by si sa na jeho mieste? Môžeme si zasvietiť."
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Ako sa asi Samko cíti, keď stojí pred dverami do kuchyne? Podľa čoho to vieš?",
+      "purpose": "Odvodiť pocity postavy zo stôp v texte",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Bojí sa, lebo si pritiahol paplón až po bradu. Ale je aj zvedavý, lebo aj tak išiel.",
+          "why": "Dieťa našlo dva pocity naraz a každý oprelo o text.",
+          "next": "Báť sa a byť zvedavý naraz, presne tak to býva! Ktorý z tých dvoch pocitov bol nakoniec silnejší?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Je napätý. Išiel pomaly, krok za krokom, aby ho nikto nepočul.",
+          "why": "Pocit odvodilo zo spôsobu, akým sa postava pohybuje.",
+          "next": "Všimol si si, ako kráčal, to je výborná stopa. Prečo si asi zobral aj baterku?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bojí sa.",
+          "why": "Správny pocit, chýba dôkaz.",
+          "next": "Aj mne sa to tak zdá. Čo v príbehu Samko urobil, že vieš, že sa bojí?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Lebo je tma a noc.",
+          "why": "Našlo dôvod, nepomenovalo pocit.",
+          "next": "Áno, je noc a tma. A ako sa pri tom Samko cíti? Ako by si sa cítil ty?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Dobre?",
+          "why": "Pocit si ešte s textom nespojilo.",
+          "next": "Skúsme si to zahrať. Pritiahni si paplón až po bradu a počúvaj: šuch, šuch, ťuk! Akú tvár teraz máš?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, nie je tam napísané.",
+          "why": "Správne si všimlo, že to v texte nie je. Treba ukázať, že sa to dá vyčítať zo stôp.",
+          "next": "Máš pravdu, napísané to nie je. Ale máme stopy: zobral si baterku a išiel pomaly. Kto takto chodí?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Počúvaj ďalej: „Na zemi bola múka a v nej malé okrúhle stopy.“ Mení to niečo na tvojom tipe?",
+      "purpose": "Upraviť predpoveď podľa novej informácie",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Áno! Najprv som si myslel, že je to ocko, ale okrúhle stopy má mačka.",
+          "why": "Dieťa zmenilo názor a vysvetlilo prečo.",
+          "next": "Zmeniť názor pre novú stopu je presne to, čo robia dobrí detektívi. Čo tam tá mačka hľadala?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Nie, stále si myslím, že pes. Múku vysypal on a má na labkách stopy.",
+          "why": "Dieťa si tip nechalo a novú stopu doň zaradilo.",
+          "next": "Tvoj tip vydržal aj novú stopu. Čo by sa muselo stať, aby si ho zmenil?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Je tam mačka.",
+          "why": "Nový tip sedí so stopami, zmenu dieťa nevysvetlilo.",
+          "next": "Mačka by sedela! Čo si si myslel predtým a čo ťa presvedčilo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Niekto piekol.",
+          "why": "Dieťa vysvetlilo múku, stopy ešte nie.",
+          "next": "Múka k pečeniu patrí. A čie sú tie malé okrúhle stopy?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nie, je to strašidlo.",
+          "why": "Dieťa zostáva pri tipe a novú stopu nepoužilo.",
+          "next": "Tak skúsme, či to sedí. Necháva strašidlo v múke stopy? Aké nohy by muselo mať?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Aké stopy?",
+          "why": "Informácia dieťaťu ušla.",
+          "next": "Prečítam to ešte raz: „V múke boli malé okrúhle stopy.“ Nakresli mi prstom na dlaň, ako asi vyzerali."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "A teraz koniec: „Na stoličke sedela babka a pri nej kocúr celý biely od múky. ‚Nemohla som spať,‘ zašepkala, ‚tak miesim koláč. A Murko mi pomáha.‘“ Čo z tvojich tipov vyšlo a čo bolo inak?",
+      "purpose": "Porovnať predpoveď so skutočnosťou",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Mačka vyšla! Ale na babku som neprišiel, aj keď tam bolo svetlo.",
+          "why": "Dieťa porovnalo tipy a našlo stopu, ktorú prehliadlo.",
+          "next": "Vieš, čo vyšlo, aj ktorá stopa ti utiekla. Čo teda bol ten zvuk šuch, šuch, ťuk?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Nič nevyšlo, ale už viem, že šuch bolo to cesto a ťuk valček.",
+          "why": "Dieťa pokojne prijalo, že tipy nesedeli, a príbeh si spätne vysvetlilo.",
+          "next": "A pritom si teraz vysvetlil všetky zvuky! Na tipe nie je najdôležitejšie, či vyjde."
+        },
+        {
+          "tier": "partial",
+          "quote": "Vyšlo mi to.",
+          "why": "Dieťa hodnotí výsledok, nespomína čo.",
+          "next": "Čo presne vyšlo? A prekvapilo ťa aj niečo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bola tam babka.",
+          "why": "Dieťa zopakovalo koniec, porovnanie chýba.",
+          "next": "Áno, babka! Koho si tam čakal ty?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ja som to vedel celý čas.",
+          "why": "Po rozuzlení sa nám často zdá, že sme to vedeli.",
+          "next": "Aj mne sa to tak niekedy zdá, keď už poznám koniec. Čo si povedal úplne na začiatku?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mal som to zle.",
+          "why": "Dieťa vníma nevydarený tip ako neúspech.",
+          "next": "Tip nemôže byť zlý, bol to nápad podľa toho, čo sme vtedy vedeli. Ktorá stopa nám mohla napovedať babku?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Porozprávaj mi teraz celý príbeh od začiatku tak, akoby si ho hovoril niekomu, kto ho nepozná.",
+      "purpose": "Prerozprávať príbeh so začiatkom, zápletkou a koncom",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "V noci sa Samko zobudil na zvuk a bál sa. Išiel s baterkou do kuchyne a tam babka piekla koláč s kocúrom.",
+          "why": "Dieťa zachytilo začiatok, problém, cestu aj rozuzlenie.",
+          "next": "Všetko dôležité tam je, začiatok aj koniec! Na ktorom mieste by si urobil prestávku, aby bol poslucháč napätý?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Najprv šuchotalo, on sa bál, potom videl svetlo a stopy a nakoniec to bola len babka.",
+          "why": "Dieťa drží poradie udalostí a vystihlo zmenu pocitu.",
+          "next": "Najprv strach a nakoniec úľava, výborne! Čo asi Samko povedal, keď ju uvidel?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Babka piekla koláč v noci.",
+          "why": "Dieťa povedalo koniec, cesta k nemu chýba.",
+          "next": "To je veľké finále. Ako sa to však začalo? Čo zobudilo Samka?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Samko sa zobudil a bál sa.",
+          "why": "Začiatok je dobrý, príbeh treba dokončiť.",
+          "next": "Dobrý začiatok! A potom vstal. Čo si zobral so sebou a kam išiel?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem to celé.",
+          "why": "Celý príbeh naraz je veľa.",
+          "next": "Povieme ho spolu. Ja začnem: „Samko sa v noci zobudil, lebo začul…“ Teraz ty."
+        },
+        {
+          "tier": "needs",
+          "quote": "Bol tam kocúr a mal rád múku.",
+          "why": "Dieťa vybralo obľúbenú postavu, dej chýba.",
+          "next": "Murko bol celý biely, to bolo smiešne! Kto ho tam našiel a prečo tam vlastne išiel?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Stalo sa ti niekedy, že si si niečo myslel, a potom to bolo úplne inak?",
+      "purpose": "Prepojiť zmenu názoru s vlastným zážitkom",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Myslel som si, že nový trénor je prísny, a on je veľmi zábavný.",
+          "why": "Dieťa opisuje pôvodný názor aj zmenu.",
+          "next": "Čo sa stalo, že si zmenil názor? Bola to jedna vec, alebo viac?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Myslela som si, že na mňa všetci zabudli, a oni mi chystali oslavu.",
+          "why": "Dieťa rozumie tomu, že prvý dojem nemusí byť pravda.",
+          "next": "To musel byť poriadny obrat! Aké stopy ti mohli napovedať, že sa niečo chystá?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Áno, s darčekom.",
+          "why": "Dieťa má príklad, dá sa rozvinúť.",
+          "next": "S darčekom! Čo si si myslel, že v ňom bude, a čo tam bolo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "V škole.",
+          "why": "Miesto je, príbeh ešte nie.",
+          "next": "V škole. Bolo to s niekým, alebo s nejakou úlohou?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nie.",
+          "why": "Dieťa si nič nevybavilo.",
+          "next": "Mne sa raz zdalo, že niekto klope na okno, a bol to konár. Aký zvuk doma niekedy znie strašidelne?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ja mám vždy pravdu.",
+          "why": "Dieťa si chráni istotu.",
+          "next": "To musí byť príjemné! Tak ťa vyskúšam: čo asi zajtra uvidíme z okna ako prvé? Ráno sa pozrieme."
+        }
+      ]
+    }
+  ],
+  "wrapup": "Dnes si hádal ako ozajstný čitateľ. Dobrí čitatelia sa stále pýtajú: „Čo bude ďalej?“ A keď príde nová stopa, pokojne zmenia názor. Skús to zajtra pri rozprávke: zastav a hádaj.",
+  "research": "Cvičenie využíva spoločné čítanie s otázkami pred textom, počas neho a po ňom, ako ho odporúčajú slovenské výskumníčky a výskumníci v publikácii Development of Key Literacy Skills in Early Childhood Education (2023). Dieťa predpovedá, dostane novú informáciu, upraví svoj odhad a porovná ho s koncom. Predpovedanie je aj jednou zo štyroch stratégií recipročného vyučovania.",
+  "stimulusKind": "read"
+}

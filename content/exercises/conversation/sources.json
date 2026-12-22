@@ -202,5 +202,155 @@
       "en": "Short games with word sounds prepare children for reading.",
       "de": "Kurze Spiele mit Wortlauten bereiten Kinder auf das Lesen vor."
     }
+  },
+  {
+    "key": "markman1979",
+    "authors": "Markman",
+    "year": 1979,
+    "title": "Realizing that you don't understand: Elementary school children's awareness of inconsistencies",
+    "venue": "Child Development, 50, 643–655",
+    "url": "https://www.readingrockets.org/resources/resource-library/realizing-you-dont-understand-elementary-school-childrens-awareness",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Školáci často prehliadnu rozpor v texte, ak ich naň nikto neupozorní.",
+      "en": "Schoolchildren often miss a contradiction in a text unless someone warns them.",
+      "de": "Schulkinder übersehen Widersprüche im Text oft, wenn niemand sie darauf hinweist."
+    }
+  },
+  {
+    "key": "rittlejohnson2006",
+    "authors": "Rittle-Johnson",
+    "year": 2006,
+    "title": "Promoting transfer: Effects of self-explanation and direct instruction",
+    "venue": "Child Development, 77(1), 1–15",
+    "url": "https://cdn.vanderbilt.edu/vu-sub/wp-content/uploads/sites/280/2023/08/04183033/ATME_Rittle-Johnson_2006.pdf",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Kto vysvetlí, prečo je odpoveď správna alebo nesprávna, lepšie zvládne aj novú úlohu.",
+      "en": "Explaining why an answer is right or wrong helps children with new problems.",
+      "de": "Wer erklärt, warum eine Antwort richtig oder falsch ist, löst auch neue Aufgaben besser."
+    }
+  },
+  {
+    "key": "yuill2009",
+    "authors": "Yuill",
+    "year": 2009,
+    "title": "The relation between ambiguity understanding and metalinguistic discussion of joking riddles in good and poor comprehenders: Potential for intervention and possible processes of change",
+    "venue": "First Language, 29(1), 65–79",
+    "url": "https://sussex.figshare.com/articles/journal_contribution/The_relation_between_ambiguity_understanding_and_metalinguistic_discussion_of_joking_riddles_in_good_and_poor_comprehenders_potential_for_intervention_and_possible_processes_of_change/23329718",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Rozoberanie vtipov s dvojakým významom pomohlo deťom rozumieť textu.",
+      "en": "Discussing jokes with double meanings helped children understand texts.",
+      "de": "Über Witze mit doppelter Bedeutung zu sprechen half Kindern beim Textverstehen."
+    }
+  },
+  {
+    "key": "duckworth2013",
+    "authors": "Duckworth a kol.",
+    "year": 2013,
+    "title": "From fantasy to action: Mental contrasting with implementation intentions (MCII) improves academic performance in children",
+    "venue": "Social Psychological and Personality Science, 4(6), 745–753",
+    "url": "https://doi.org/10.1177/1948550613476307",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Plán „keď – tak“ pomohol piatakom premeniť predsavzatie na činy.",
+      "en": "If–then plans helped fifth graders turn intentions into action.",
+      "de": "Wenn-dann-Pläne halfen Fünftklässlern, Vorsätze umzusetzen."
+    }
+  },
+  {
+    "key": "lecce2014",
+    "authors": "Lecce a kol.",
+    "year": 2014,
+    "title": "Promoting theory of mind during middle childhood: A training program",
+    "venue": "Journal of Experimental Child Psychology, 126, 52–67",
+    "url": "https://research.birmingham.ac.uk/en/publications/promoting-theory-of-mind-during-middle-childhood-a-training-progr",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Rozhovory o myšlienkach postáv zlepšili chápanie druhých ľudí.",
+      "en": "Talking about characters' thoughts improved children's understanding of others.",
+      "de": "Gespräche über die Gedanken der Figuren verbesserten das Verständnis für andere."
+    }
+  },
+  {
+    "key": "ruggeri2015",
+    "authors": "Ruggeri a Lombrozo",
+    "year": 2015,
+    "title": "Children adapt their questions to achieve efficient search",
+    "venue": "Cognition, 143, 203–216",
+    "url": "https://collaborate.princeton.edu/en/publications/children-adapt-their-questions-to-achieve-efficient-search/",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Deti sa učia klásť otázky, ktoré vylúčia viac možností naraz.",
+      "en": "Children learn to ask questions that rule out many options at once.",
+      "de": "Kinder lernen Fragen zu stellen, die viele Möglichkeiten auf einmal ausschließen."
+    }
+  },
+  {
+    "key": "karpicke2016",
+    "authors": "Karpicke, Blunt a Smith",
+    "year": 2016,
+    "title": "Retrieval-based learning: Positive effects of retrieval practice in elementary school children",
+    "venue": "Frontiers in Psychology, 7, 350",
+    "url": "https://doi.org/10.3389/fpsyg.2016.00350",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Vybavovanie z pamäti pomáha deťom zapamätať si viac.",
+      "en": "Recalling from memory helps children remember more.",
+      "de": "Das Abrufen aus dem Gedächtnis hilft Kindern, mehr zu behalten."
+    }
+  },
+  {
+    "key": "vanloonroebers2017",
+    "authors": "van Loon a Roebers",
+    "year": 2017,
+    "title": "Effects of feedback on self-evaluations and self-regulation in elementary school",
+    "venue": "Applied Cognitive Psychology, 31(5), 508–519",
+    "url": "https://doi.org/10.1002/acp.3347",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Keď deti porovnajú svoju odpoveď so správnou, lepšie odhadnú, čo vedia.",
+      "en": "Comparing their answer with the correct one helps children judge what they know.",
+      "de": "Der Vergleich mit der richtigen Lösung hilft Kindern einzuschätzen, was sie wissen."
+    }
+  },
+  {
+    "key": "deboer2018",
+    "authors": "de Boer a kol.",
+    "year": 2018,
+    "title": "Long-term effects of metacognitive strategy instruction on student academic performance: A meta-analysis",
+    "venue": "Educational Research Review, 24, 98–115",
+    "url": "https://doi.org/10.1016/j.edurev.2018.03.002",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Prehľad 48 programov: nácvik metakognície pomáha a účinok pretrváva.",
+      "en": "A review of 48 programmes: metacognitive training helps, and the effect lasts.",
+      "de": "Übersicht über 48 Programme: Metakognitives Training hilft, und die Wirkung hält an."
+    }
+  },
+  {
+    "key": "urban2023",
+    "authors": "Urban (ed.)",
+    "year": 2023,
+    "title": "Development of Key Literacy Skills in Early Childhood Education",
+    "venue": "Peter Lang",
+    "url": "https://www.sav.sk/uploads/monography/25/313/fulltext/11151355Kamila%20Urban_introduction_fin%20sk.pdf",
+    "kind": "book",
+    "verified": true,
+    "claim": {
+      "sk": "Slovenská publikácia o spoločnom čítaní a premýšľaní o texte.",
+      "en": "A Slovak volume on shared reading and thinking about texts.",
+      "de": "Slowakischer Band über gemeinsames Lesen und Nachdenken über Texte."
+    }
   }
 ]

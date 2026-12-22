@@ -40,11 +40,11 @@ export interface AreaInfo {
 }
 
 export const AREAS_V2: readonly AreaInfo[] = [
-  { key: "stories", icon: "book", ids: [1, 6, 7, 9, 16] },
-  { key: "logic", icon: "shapes", ids: [2, 8, 13, 14, 15, 19] },
-  { key: "feelings", icon: "heart", ids: [3, 10, 12, 17] },
-  { key: "sounds", icon: "sounds", ids: [4, 11, 18] },
-  { key: "thinking", icon: "bulb", ids: [5, 20] },
+  { key: "stories", icon: "book", ids: [1, 6, 7, 9, 16, 29] },
+  { key: "logic", icon: "shapes", ids: [2, 8, 13, 14, 15, 19, 24] },
+  { key: "feelings", icon: "heart", ids: [3, 10, 12, 17, 25] },
+  { key: "sounds", icon: "sounds", ids: [4, 11, 18, 23] },
+  { key: "thinking", icon: "bulb", ids: [5, 20, 21, 22, 26, 27, 28, 30] },
 ];
 
 export const AREA_INFO: Record<AreaKey, AreaInfo> = Object.fromEntries(AREAS_V2.map((a) => [a.key, a])) as Record<
@@ -77,7 +77,7 @@ export function areaIcon(key: AreaOrDomain): AreaIcon | DomainIcon {
   return isDomainKey(key) ? DOMAIN_INFO[key].icon : AREA_INFO[key].icon;
 }
 
-/** Area of conversation number n (1–20). */
+/** Area of conversation number n. */
 export function areaOfConversation(n: number): AreaKey | undefined {
   return AREAS_V2.find((a) => a.ids.includes(n))?.key;
 }

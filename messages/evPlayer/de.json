@@ -43,12 +43,21 @@
     "at": "{title} · {date}",
     "back": "Zurück zu den Übungen",
     "answers": "Antworten ansehen",
-    "reflectTitle": "Kurze Reflexion · 5 Min."
+    "reflectTitle": "Kurze Reflexion · 5 Min.",
+    "ask": {
+      "a1": "Was hat dir heute geholfen, als es schwer war?",
+      "a2": "Bei welcher Frage musstest du am meisten nachdenken?",
+      "a3": "Was könnten wir beim nächsten Mal anders machen?",
+      "a4": "Was ist dir heute Neues eingefallen?",
+      "a5": "Wo könntest du das morgen brauchen?"
+    },
+    "askLabel": "Fragen Sie noch"
   },
   "record": {
     "label": "Aufnahme starten",
     "soon": "In Vorbereitung",
     "toast": "Aufnahme und Auswertung der Antworten sind in Vorbereitung.",
     "aria": "Aufnahme starten – in Vorbereitung"
-  }
+  },
+  "goal": "Ziel: {what}"
 }

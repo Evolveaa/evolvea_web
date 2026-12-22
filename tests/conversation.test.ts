@@ -25,6 +25,7 @@ import {
   fitsAge,
   parseAgeFilter,
   recommendedNext,
+  suggestToday,
 } from "../lib/conversation/age";
 import { formatKind, materialsOf, minutesOf, toSummary } from "../lib/conversation/meta";
 import { AREA_DOMAIN, type ConversationExercise, type Tier } from "../lib/conversation/types";
@@ -37,12 +38,14 @@ const bundle = (lang: "sk" | "en", n: number): ConversationExercise =>
 const catalog: { slug: string; domain: string; content: Json }[] = JSON.parse(
   readFileSync(join(CONTENT, "catalog.json"), "utf8"),
 );
-const ALL = Array.from({ length: 20 }, (_, i) => i + 1);
+const ALL = Array.from({ length: 30 }, (_, i) => i + 1);
+/** written in both languages; the later ones are Slovak only */
+const BOTH = ALL.slice(0, 20);
 
 /* ---------------------------------------------------------------- descriptor */
 
-test("catalog: all 20 descriptors parse and map area → domain", () => {
-  assert.equal(catalog.length, 20);
+test("catalog: all descriptors parse and map area → domain", () => {
+  assert.equal(catalog.length, ALL.length);
   for (const rec of catalog) {
     const c = parseExerciseContent(rec.content);
     assert.equal(c.type, "conversation");
@@ -138,6 +141,7 @@ test("snapshot of the largest exercise stays under 10 KB", () => {
   let max = 0;
   for (const n of ALL) {
     for (const lang of ["sk", "en"] as const) {
+      if (lang === "en" && !BOTH.includes(n)) continue;
       const ex = bundle(lang, n);
       // worst case: every question answered with the example that has the longest quote
       const answers: Tier[] = [];
@@ -170,7 +174,7 @@ test("contentLangFor: sk → sk, en → en, de and unknown → sk", () => {
 });
 
 test("bundles: sk and en share structure; pictures resolve per language", () => {
-  for (const n of ALL) {
+  for (const n of BOTH) {
     const sk = bundle("sk", n);
     const en = bundle("en", n);
     assert.equal(sk.questions.length, en.questions.length);
@@ -187,7 +191,7 @@ test("bundles: sk and en share structure; pictures resolve per language", () => 
   assert.equal(bundle("en", 13).pictures?.[0].src, "/illustrations/cv/ex13-1.en.svg");
   assert.deepEqual(
     ALL.filter((n) => bundle("sk", n).stimulusKind === "parent"),
-    [4, 5, 11],
+    [4, 5, 11, 22, 23, 28],
   );
 });
 
@@ -215,7 +219,9 @@ test("loaders: bundle by slug, catalog, about; unknown slugs → null", async ()
   const ex = await loadConversation("cv-06", "en");
   assert.equal(ex?.title, "The Lost Balloon");
   assert.equal(ex?.lang, "en");
-  assert.equal(await loadConversation("cv-21", "sk"), null);
+  assert.equal(await loadConversation("cv-99", "sk"), null);
+  // Slovak-only exercise: other languages get the Slovak text, and its `lang` says so
+  assert.equal((await loadConversation("cv-21", "en"))?.lang, "sk");
   assert.equal(await loadConversation("../catalog", "sk"), null);
   assert.equal(await loadConversation("cv-01", "de" as "sk"), null);
   const cat = await loadConversationCatalog("sk");
@@ -224,7 +230,7 @@ test("loaders: bundle by slug, catalog, about; unknown slugs → null", async ()
     ALL,
   );
   assert.equal(cat[5].title, "Stratený balón");
-  assert.equal((await loadConversationAbout("de")).references.length, 13);
+  assert.equal((await loadConversationAbout("de")).references.length, 23);
   assert.equal((await loadConversationAbout("xx")).intro, (await loadConversationAbout("sk")).intro);
 });
 
@@ -298,7 +304,7 @@ test("draft store: start, answer, example picks, discard, persistence", async ()
 
 test("pickableAnswers: six rows in content order, stored as (tier, index within tier)", () => {
   for (const lang of ["sk", "en"] as const)
-    for (const n of ALL)
+    for (const n of lang === "sk" ? ALL : BOTH)
       for (const q of bundle(lang, n).questions) {
         const rows = pickableAnswers(q);
         assert.equal(rows.length, 6, `${lang} cv-${n}`);
@@ -345,6 +351,21 @@ test("recommendedNext: first undone fitting exercise, never the reflection", () 
   const done8 = new Set(cat.filter((e) => fitsAge(e, 8) && e.slug !== "cv-05").map((e) => e.slug));
   assert.equal(recommendedNext(cat, 8, done8), null);
   assert.equal(recommendedNext(cat, "all", new Map([["cv-01", 1]]))?.slug, "cv-02");
+});
+
+test("suggestToday: starts with thinking, then the area practised least; null when all is done", () => {
+  const cat = ALL.map((n) => toSummary(bundle("sk", n)));
+  assert.equal(suggestToday(cat, 6, new Set())?.area, "thinking");
+  assert.equal(suggestToday(cat, 8, new Set())?.slug, "cv-21");
+  assert.equal(suggestToday(cat, 8, new Set(["cv-21"]))?.area, "stories");
+  assert.equal(suggestToday(cat, 8, new Set(["cv-21", "cv-01"]))?.area, "feelings");
+  const all = new Set(cat.map((e) => e.slug).filter((s) => s !== "cv-05"));
+  assert.equal(suggestToday(cat, "all", all), null, "the reflection is never suggested");
+});
+
+test("every age from 6 to 12 has exercises about thinking", () => {
+  const cat = ALL.map((n) => toSummary(bundle("sk", n))).filter((e) => e.area === "thinking" && e.slug !== "cv-05");
+  for (const age of [6, 7, 8, 9, 10, 11, 12] as const) assert.ok(cat.some((e) => fitsAge(e, age)), `age ${age}`);
 });
 
 /* ---------------------------------------------------------------- D4: tiers never become scores */

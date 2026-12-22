@@ -6,7 +6,7 @@ import { isConversationSlug } from "@/lib/conversation/types";
 /**
  * Server queries for the conversation exercises (REDESIGN §2.4).
  *
- * The 20 DB rows (`slug cv-NN`, built-in) are seeded separately
+ * The DB rows (`slug cv-NN`, built-in) are seeded separately
  * (supabase/seed/conversation.sql). Until they exist every function here
  * returns an empty map, so callers render the catalog without done states and
  * the player routes return 404.

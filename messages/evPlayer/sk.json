@@ -43,12 +43,21 @@
     "at": "{title} · {date}",
     "back": "Späť na cvičenia",
     "answers": "Pozrieť odpovede",
-    "reflectTitle": "Krátke zamyslenie · 5 min"
+    "reflectTitle": "Krátke zamyslenie · 5 min",
+    "ask": {
+      "a1": "Čo ti dnes pomohlo, keď to bolo ťažké?",
+      "a2": "Pri ktorej otázke bolo treba najviac rozmýšľať?",
+      "a3": "Čo by sme nabudúce skúsili inak?",
+      "a4": "Čo nové ti dnes napadlo?",
+      "a5": "Kde by sa ti to mohlo zajtra hodiť?"
+    },
+    "askLabel": "Opýtajte sa ešte"
   },
   "record": {
     "label": "Spustiť nahrávanie",
     "soon": "V príprave",
     "toast": "Nahrávanie a vyhodnotenie odpovedí pripravujeme.",
     "aria": "Spustiť nahrávanie – v príprave"
-  }
+  },
+  "goal": "Cieľ: {what}"
 }

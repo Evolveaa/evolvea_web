@@ -7,7 +7,7 @@ import { reducedMotion } from "@/components/ds/useModal";
 import { showToast } from "@/components/ds/Toasts";
 import { Ic, Mark } from "@/components/ios/ui";
 import { pickableAnswers, type ExampleIndex } from "@/lib/conversation/session";
-import type { ContentLang, ConversationQuestion, Tier } from "@/lib/conversation/types";
+import { TIERS, type ContentLang, type ConversationQuestion, type Tier } from "@/lib/conversation/types";
 import { quote } from "./text";
 
 /** a "Povedzte" text longer than this is set as body text (ap-say--long) */
@@ -33,12 +33,10 @@ export interface QuestionStepProps {
   headingRef: Ref<HTMLHeadingElement>;
   /** the picture of a picture conversation: it sits between the question and the answers, so nothing moves */
   picture?: ReactNode;
-  /** the tier legend: shown on the first question of a run only (a parent reads it once) */
-  showLegend?: boolean;
 }
 
 /** The recording placeholder (owner's wish: "možnosť spustiť nahrávanie a nálepka, že je to v príprave"): a small
- *  quiet pill above the buttons. Tapping it only shows a short toast: no microphone access, nothing is recorded. */
+ *  quiet pill next to "Čo povedalo dieťa?". Tapping it only shows a short toast: no microphone access, nothing is recorded. */
 export function RecordingButton() {
   const tp = useTranslations("evPlayer.record");
   return (
@@ -53,15 +51,16 @@ export function RecordingButton() {
 }
 
 /**
- * Question step: the question to read aloud, then the six model answers in ONE list, each with its tier mark. The
+ * Question step: the question to read aloud and its goal, then the six model answers, two under each tier name. The
  * parent LISTENS and taps the answer closest to what the child said; the row tints for a moment, the other five
- * disappear and what is left is the chosen answer ("Dieťa povedalo" + "Zmeniť") and the "Povedzte" card. "Zmeniť"
+ * disappear and what is left is the chosen answer ("Dieťa povedalo" + "Zmeniť"), what it shows and the "Povedzte" card. "Zmeniť"
  * brings the six back; tapping the chosen row again clears the choice. Keyed per question by the player, so every
  * question starts with nothing chosen.
  */
-export function QuestionStep({ question, position, contentLang, lang, tier, example, onPick, other, onOther, headingRef, picture, showLegend = false }: QuestionStepProps) {
+export function QuestionStep({ question, position, contentLang, lang, tier, example, onPick, other, onOther, headingRef, picture }: QuestionStepProps) {
   const t = useTranslations("ev");
   const ti = useTranslations("evV2.ios");
+  const tp = useTranslations("evPlayer");
   const answers = useMemo(() => pickableAnswers(question), [question]);
   const chosen = tier ? (answers.find((a) => a.tier === tier && a.example === example) ?? null) : null;
   const isOther = other && !chosen;
@@ -122,6 +121,9 @@ export function QuestionStep({ question, position, contentLang, lang, tier, exam
       <h1 ref={headingRef} tabIndex={-1} className="ap-q" lang={lang} style={{ outline: "none" }}>
         {question.text}
       </h1>
+      <p className="ap-sub ap-sec ap-goal" lang={lang}>
+        {tp("goal", { what: question.purpose.charAt(0).toLocaleLowerCase() + question.purpose.slice(1) })}
+      </p>
       {picture && <div style={{ marginTop: 16 }}>{picture}</div>}
 
       {collapsed && selected ? (
@@ -154,6 +156,11 @@ export function QuestionStep({ question, position, contentLang, lang, tier, exam
               </span>
             </div>
           </div>
+          {chosen && (
+            <p className="ap-gf ap-fade" lang={lang}>
+              {chosen.answer.why}
+            </p>
+          )}
           <section ref={sayRef} tabIndex={-1} className={`ap-say ap-fade${chosen && chosen.answer.next.length > LONG_SAY ? " ap-say--long" : ""}`} style={{ marginTop: 24, outline: "none" }} aria-label={t("player.sayNext")}>
             <p className="ap-say__k" aria-hidden="true">
               <Ic.quote size={14} />
@@ -166,12 +173,15 @@ export function QuestionStep({ question, position, contentLang, lang, tier, exam
         </>
       ) : (
         <>
-          <h2 className="ap-gh" id="ap-ans-label" style={{ paddingTop: picture ? 18 : 22 }}>
-            {ti("answerHeader")}
-          </h2>
+          <div className="ap-ans-head">
+            <h2 className="ap-title3" id="ap-ans-label">
+              {ti("answerHeader")}
+            </h2>
+            <RecordingButton />
+          </div>
           <div
             ref={listRef}
-            className="ap-group ap-ans"
+            className="ap-ans"
             role="radiogroup"
             aria-labelledby="ap-ans-label"
             onKeyDown={(e) => {
@@ -183,33 +193,44 @@ export function QuestionStep({ question, position, contentLang, lang, tier, exam
               rows[(at + (e.key === "ArrowDown" ? 1 : rows.length - 1)) % rows.length]?.focus();
             }}
           >
-            {answers.map((a, i) => {
-              const on = chosen === a;
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  role="radio"
-                  aria-checked={on}
-                  tabIndex={on || (!chosen && i === 0) ? 0 : -1}
-                  className={on ? "ap-answer ap-answer--on" : "ap-answer"}
-                  aria-keyshortcuts={String(i + 1)}
-                  onClick={() => pick(a)}
-                  style={on ? pickedName : undefined}
-                >
-                  <Mark tier={a.tier} />
-                  <span className="ap-answer__q" lang={lang}>
-                    <span className="ap-vh">{t(`tier.${a.tier}.name`)}: </span>
-                    {quote(contentLang, a.answer.quote)}
-                  </span>
-                  {on && (
-                    <span className="ap-answer__tick" aria-hidden="true">
-                      <Ic.check size={16} strokeWidth={2.6} />
-                    </span>
-                  )}
-                </button>
-              );
-            })}
+            {TIERS.map((k) => (
+              <div key={k} className="ap-tier">
+                <p className={`ap-tier__h ap-tier__h--${k}`} aria-hidden="true">
+                  <Mark tier={k} small />
+                  {t(`tier.${k}.name`)}
+                </p>
+                <div className="ap-group">
+                  {answers.map((a, i) => {
+                    if (a.tier !== k) return null;
+                    const on = chosen === a;
+                    return (
+                      <button
+                        key={i}
+                        type="button"
+                        role="radio"
+                        aria-checked={on}
+                        tabIndex={on || (!chosen && i === 0) ? 0 : -1}
+                        className={on ? "ap-answer ap-answer--on" : "ap-answer"}
+                        aria-keyshortcuts={String(i + 1)}
+                        onClick={() => pick(a)}
+                        style={on ? pickedName : undefined}
+                      >
+                        <span className="ap-answer__q" lang={lang}>
+                          <span className="ap-vh">{t(`tier.${k}.name`)}: </span>
+                          {quote(contentLang, a.answer.quote)}
+                        </span>
+                        {on && (
+                          <span className="ap-answer__tick" aria-hidden="true">
+                            <Ic.check size={16} strokeWidth={2.6} />
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+            <div className="ap-group">
             <button
               type="button"
               role="radio"
@@ -220,7 +241,6 @@ export function QuestionStep({ question, position, contentLang, lang, tier, exam
               onClick={() => pick("other")}
               style={isOther ? pickedName : undefined}
             >
-              <span className="ap-mark ap-mark--other" aria-hidden="true" />
               <span className="ap-answer__q">{t("player.skipQuestion")}</span>
               {isOther && (
                 <span className="ap-answer__tick" aria-hidden="true">
@@ -228,17 +248,8 @@ export function QuestionStep({ question, position, contentLang, lang, tier, exam
                 </span>
               )}
             </button>
-          </div>
-          {showLegend && (
-            <div className="ap-legend" aria-hidden="true" style={{ padding: "10px 16px 0" }}>
-              {(["strong", "partial", "needs"] as const).map((x) => (
-                <span key={x}>
-                  <Mark tier={x} small />
-                  {t(`tier.${x}.short`)}
-                </span>
-              ))}
             </div>
-          )}
+          </div>
         </>
       )}
     </div>

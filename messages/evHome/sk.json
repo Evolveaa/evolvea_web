@@ -127,14 +127,20 @@
     "scaffoldD1": "s malou",
     "scaffoldD1b": "pomocou",
     "scaffoldD2": "samo",
-    "metaT": "Premýšľanie o myslení",
-    "metaB": "„Nakoľko si si istý? A prečo?“",
+    "metaT": "Dieťa zistí, ako samo premýšľa.",
+    "metaB": "Najprv odhadne, potom vyskúša a nakoniec porovná. Tak spozná, čo naozaj vie a čo mu pomáha.",
     "soundsT": "Hlásky, ktoré dieťa „vidí“",
     "soundsB": "Za každú hlásku žetón. Podľa Eľkonina, po slovensky.",
     "soundsWord": "pes",
     "sourcesLabel": "Zdroje",
     "all": "Všetky zdroje ({n})",
-    "newTab": "(otvorí sa v novom okne)"
+    "newTab": "(otvorí sa v novom okne)",
+    "metaK": "Metakognícia",
+    "metaQ": "Koľko slov si zapamätáš?",
+    "metaD1": "Odhad",
+    "metaD2": "Naozaj",
+    "metaD3": "S trikom",
+    "metaNote": "Príklad: hra Koľko si zapamätáš?"
   },
   "close": {
     "time": "20:00",

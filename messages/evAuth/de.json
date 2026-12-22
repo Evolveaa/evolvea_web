@@ -18,7 +18,7 @@
     "consentRequired": "Bitte stimmen Sie zu, damit wir Ihr Konto erstellen können."
   },
   "login": {
-    "title": "Anmelden",
+    "title": "Willkommen zurück",
     "email": "E-Mail",
     "password": "Passwort",
     "forgot": "Passwort vergessen?",
@@ -29,7 +29,8 @@
     "confirmNotice": "Wenn Sie auf den Bestätigungslink in der E-Mail geklickt haben, ist Ihr Konto bereits bestätigt. Melden Sie sich einfach an.",
     "goWaitlist": "Auf die Warteliste",
     "showPassword": "Passwort anzeigen",
-    "hidePassword": "Passwort verbergen"
+    "hidePassword": "Passwort verbergen",
+    "lead": "Melden Sie sich an und machen Sie mit Ihrem Kind weiter."
   },
   "register": {
     "title": "Registrieren",

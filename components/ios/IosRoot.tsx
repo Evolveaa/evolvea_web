@@ -5,6 +5,7 @@ import { TextScaleProvider } from "@/components/ds/TextScale";
 import { ThemeSync } from "@/components/ds/ThemeSync";
 import { Toasts } from "@/components/ds/Toasts";
 import { NativeBridge } from "@/components/native/NativeBridge";
+import { Keyboard } from "@/components/ios/Keyboard";
 import { APP_ROOT_ID, PORTAL_ID } from "@/lib/ui/portal";
 import { TEXT_SCALE_COOKIE, parseTextScale } from "@/lib/ui/textScale";
 
@@ -29,6 +30,7 @@ export default async function IosRoot({ children }: { children: ReactNode }) {
         <Toasts ios />
         <ThemeSync />
         <NativeBridge />
+        <Keyboard />
       </TextScaleProvider>
     </div>
   );

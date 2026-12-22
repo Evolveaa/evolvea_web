@@ -4,9 +4,9 @@ import type { HomeSource, WhyCard, WhyCite, WhyTopic } from "@/lib/home/sources"
 import AllSources, { ArrowUR } from "./SourceCards";
 
 /**
- * "Why it works": the research shown as five small pictures. A large card with
- * the conversation cycle of dialogic reading, four small cards (story grammar,
- * scaffolding, thinking about thinking, sounds a child can "see"), each with one
+ * "Why it works": the research shown as five pictures. First the core, thinking
+ * about thinking (guess, try, compare), then the conversation cycle of dialogic
+ * reading and three small cards (story grammar, scaffolding, sounds a child can "see"), each with one
  * short line and the works behind it as one wrapping row of author · year links,
  * and the full list of sources below.
  * Copy: evHome res.*; the works: lib/home/sources WHY (verified entries only).
@@ -144,16 +144,34 @@ function Scaffold({ t }: { t: T }) {
   );
 }
 
-function Scale() {
+/** Guess, result, result with a trick: nine words, one dot each (the memory game of the app, cv-22). */
+const MEMORY = [
+  { key: "metaD1", n: 8 },
+  { key: "metaD2", n: 5 },
+  { key: "metaD3", n: 8 },
+] as const;
+
+function Memory({ t }: { t: T }) {
   return (
-    <svg width="220" height="64" viewBox="0 0 220 64" aria-hidden="true">
-      <rect x="12" y="26" width="196" height="8" rx="4" fill="#eae7df" />
-      <rect x="12" y="26" width="128" height="8" rx="4" fill="#345EAC" />
-      <circle cx="140" cy="30" r="14" fill="#F4C25A" />
-      <text x="140" y="35" textAnchor="middle" className="hm-num">7</text>
-      <text x="12" y="58">1</text>
-      <text x="208" y="58" textAnchor="end">10</text>
-    </svg>
+    <div className="hm-mem">
+      <p className="hm-mem-q">{t("res.metaQ")}</p>
+      <dl>
+        {MEMORY.map((row, r) => (
+          <div key={row.key} className={`hm-mem-r hm-mem-r${r + 1}`}>
+            <dt>{t(`res.${row.key}`)}</dt>
+            <dd>
+              <span className="hm-mem-dots" aria-hidden="true">
+                {Array.from({ length: 9 }, (_, i) => (
+                  <i key={i} className={i < row.n ? "on" : undefined} />
+                ))}
+              </span>
+              <strong>{row.n}</strong>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="hm-mem-n">{t("res.metaNote")}</p>
+    </div>
   );
 }
 
@@ -204,7 +222,7 @@ function Cites({ cites, label, newTab }: { cites: WhyCite[]; label: string; newT
   );
 }
 
-const SMALL: readonly Exclude<WhyTopic, "dialogic">[] = ["story", "scaffold", "meta", "sounds"];
+const SMALL: readonly Exclude<WhyTopic, "dialogic" | "meta">[] = ["story", "scaffold", "sounds"];
 
 export default async function WhyItWorks({ why, all }: { why: WhyCard[]; all: HomeSource[] }) {
   const t = await getTranslations("evHome");
@@ -215,7 +233,6 @@ export default async function WhyItWorks({ why, all }: { why: WhyCard[]; all: Ho
   const art: Record<(typeof SMALL)[number], ReactNode> = {
     story: <StoryArc t={tt} />,
     scaffold: <Scaffold t={tt} />,
-    meta: <Scale />,
     sounds: <Elkonin word={t("res.soundsWord")} />,
   };
   return (
@@ -223,6 +240,15 @@ export default async function WhyItWorks({ why, all }: { why: WhyCard[]; all: Ho
       <p className="hm-k" data-r="0">{t("res.kicker")}</p>
       <h2 className="hm-h2" id="vyskum-h" data-r="1">{t("res.h2")}</h2>
       <div className="hm-why">
+        <article className="hm-pl hm-feat hm-core" data-r="0">
+          <div className="hm-feat-txt">
+            <p className="hm-pl-k">{t("res.metaK")}</p>
+            <h3>{t("res.metaT")}</h3>
+            <p>{t("res.metaB")}</p>
+            <Cites cites={cites("meta")} label={srcLabel} newTab={newTab} />
+          </div>
+          <Memory t={tt} />
+        </article>
         <article className="hm-pl hm-feat" data-r="0">
           <div className="hm-feat-txt">
             <p className="hm-pl-k">{t("res.dialogicK")}</p>

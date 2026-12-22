@@ -127,14 +127,20 @@
     "scaffoldD1": "with a",
     "scaffoldD1b": "little help",
     "scaffoldD2": "alone",
-    "metaT": "Thinking about thinking",
-    "metaB": "“How sure are you? And why?”",
+    "metaT": "Children discover how they think.",
+    "metaB": "First they guess, then they try, then they compare. That is how they learn what they really know and what helps.",
     "soundsT": "Sounds a child can “see”",
     "soundsB": "One token per sound. Elkonin’s method, in Slovak.",
     "soundsWord": "dog",
     "sourcesLabel": "Sources",
     "all": "All sources ({n})",
-    "newTab": "(opens in a new tab)"
+    "newTab": "(opens in a new tab)",
+    "metaK": "Metacognition",
+    "metaQ": "How many words will you remember?",
+    "metaD1": "Guess",
+    "metaD2": "Result",
+    "metaD3": "With a trick",
+    "metaNote": "Example: the memory game"
   },
   "close": {
     "time": "20:00",

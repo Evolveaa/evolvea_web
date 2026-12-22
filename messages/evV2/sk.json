@@ -95,7 +95,14 @@
     "noCatalog": "Rozhovory pribudnú čoskoro.",
     "emptyFilter": "Pre tento vek tu nič nie je.",
     "unreadLink": "Nová správa od logopéda",
-    "therapistFallback": "Logopéd"
+    "therapistFallback": "Logopéd",
+    "areaLine": {
+      "stories": "Čo sa stalo a prečo",
+      "logic": "Hľadať súvislosti a dôvody",
+      "feelings": "Rozumieť sebe aj druhým",
+      "sounds": "Hrať sa so slovami a hláskami",
+      "thinking": "Čo viem, čo tipujem a čo mi pomáha"
+    }
   },
   "progress": {
     "kicker": "Pokrok · {name}",
@@ -217,7 +224,8 @@
     "questionsCount": "{n, plural, one {# otázka} few {# otázky} other {# otázok}}",
     "develops": "Rozvíja: {what}",
     "viewAnswers": "Pozrieť odpovede",
-    "progress": "Rozpracované · otázka {n} z {total}"
+    "progress": "Rozpracované · otázka {n} z {total}",
+    "skills": "Čo dieťa rozvíja"
   },
   "plan": {
     "title": "Celý plán",
@@ -275,7 +283,13 @@
     "principlesMore": "Viac o týchto zásadách",
     "whyAll": "Prečo tieto metódy fungujú",
     "sourcesAll": "Zdroje a metódy",
-    "privacyLine": "Uložené v EÚ."
+    "privacyLine": "Uložené v EÚ.",
+    "allSources": "Všetky zdroje",
+    "core": "Jadro Evolvey",
+    "coreTitle": "Dieťa sa učí, ako samo premýšľa.",
+    "cycle1": "Odhadne",
+    "cycle2": "Vyskúša",
+    "cycle3": "Porovná"
   },
   "trust": {
     "line": "Postavené na výskume · Údaje v EÚ",

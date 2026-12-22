@@ -1,0 +1,287 @@
+{
+  "slug": "cv-27",
+  "n": 27,
+  "lang": "sk",
+  "area": "thinking",
+  "title": "Plán keď – tak",
+  "format": "Metakognitívne plánovanie",
+  "ageMin": 8,
+  "ageMax": 12,
+  "time": "10–12 min",
+  "frameworks": [
+    "Metakognitívne reflexívne otázky",
+    "Zóna najbližšieho vývinu a postupná opora"
+  ],
+  "skills": [
+    "Plánovanie",
+    "Predvídanie prekážok",
+    "Sebaregulácia"
+  ],
+  "materials": "Voliteľne papier a ceruzka na zapísanie plánu",
+  "setup": "Určite to poznáš: niečo si povieš, že urobíš, a potom to akosi nevyjde. Dnes sa naučíme trik, ktorý na to vymysleli psychológovia. Volá sa plán keď – tak.",
+  "stimulusLabel": "Príbeh na čítanie nahlas",
+  "stimulus": "Adam sa chcel naučiť hrať na gitare svoju obľúbenú pesničku. Povedal si: „Každý deň budem desať minút cvičiť. Naozaj sa posnažím!“\n\nV pondelok cvičil. V utorok zazvonil kamarát Miško a išli von. V stredu si Adam sadol na gauč, zapol si video a potom ďalšie a ďalšie. Vo štvrtok si na gitaru spomenul až v posteli.\n\n„Som nemožný,“ povedal si. „Asi sa málo snažím.“\n\nSestra Lea sa nad tým zamyslela. „Podľa mňa sa snažíš dosť,“ povedala. „Len ti chýba plán na to, keď príde Miško. A na to, keď príde gauč.“",
+  "questions": [
+    {
+      "type": "recall",
+      "text": "Čo Adamovi stálo v ceste? Nájdi aspoň dve veci.",
+      "purpose": "Všimnúť si konkrétne prekážky",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Miško, keď ho zavolal von, a potom video na gauči. A ešte zabudol.",
+          "why": "Dieťa našlo všetky tri prekážky.",
+          "next": "Tri prekážky, všetky! Ktorá z nich je podľa teba najzákernejšia a prečo?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Jedna bola kamarát a druhá to, že sa mu nechcelo.",
+          "why": "Dieťa rozlišuje prekážku zvonka a prekážku vo vnútri.",
+          "next": "Jedna prišla zvonka a druhá bola v ňom. S ktorou sa ťažšie bojuje?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Miško.",
+          "why": "Jedna prekážka je určená správne.",
+          "next": "Miško, áno. A čo sa stalo v stredu, keď Miško neprišiel?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nemal čas.",
+          "why": "Dieťa zhŕňa, príbeh však ukazuje niečo presnejšie.",
+          "next": "Tak sa to mohlo zdať. Ale koľko času potreboval? A čo robil v stredu na gauči?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Gitara bola ťažká.",
+          "why": "Dôvod je možný, v príbehu však nie je.",
+          "next": "Gitara býva ťažká. V príbehu však Adam v utorok ani nezačal. Kto zazvonil?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Bol lenivý.",
+          "why": "Dieťa hodnotí Adama namiesto hľadania prekážky.",
+          "next": "Adam si to o sebe myslel tiež. Lea si myslela niečo iné. Čo podľa nej Adamovi chýbalo?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Adam si povedal: „Naozaj sa posnažím.“ Prečo mu to nestačilo?",
+      "purpose": "Pochopiť rozdiel medzi predsavzatím a plánom",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Lebo to nehovorí, čo má robiť, keď príde Miško. Je to len želanie.",
+          "why": "Dieťa presne rozlíšilo želanie a plán.",
+          "next": "Želanie a plán, to sú dve rôzne veci. Čo musí mať plán, aby to už nebolo len želanie?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Snaha sa minie, keď je na gauči dobre.",
+          "why": "Dieťa rozumie, že chuť aj vôľa sa menia.",
+          "next": "To poznám aj ja! Čo nám môže pomôcť vtedy, keď sa snaha minie?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Lebo zabudol.",
+          "why": "Jeden z dôvodov je správny.",
+          "next": "Vo štvrtok naozaj zabudol. Čo by mu mohlo gitaru pripomenúť skôr ako v posteli?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Lebo sa mu nechcelo.",
+          "why": "Dieťa opísalo stav, ešte nie to, čo s ním.",
+          "next": "To sa stáva každému. Dá sa pripraviť na chvíľu, keď sa nám nebude chcieť?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mal sa snažiť viac.",
+          "why": "Dieťa verí, že stačí väčšia snaha.",
+          "next": "Predstav si, že sa snaží dvakrát viac, a vtom zazvoní Miško. Čo presne má Adam urobiť?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem.",
+          "why": "Otázka je príliš všeobecná.",
+          "next": "Vráťme sa do utorka. Adam sa chce snažiť, zvoní Miško. Čo sa asi deje v Adamovej hlave?"
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Pomôž Adamovi. Dokonči plán: „Keď zazvoní Miško, tak…“",
+      "purpose": "Vytvoriť konkrétny plán keď – tak",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "… tak mu poviem, že prídem o desať minút, a najprv si zahrám.",
+          "why": "Plán je konkrétny, krátky a dá sa urobiť hneď.",
+          "next": "To sa dá povedať aj cez zvonček! Adam nemusí nič rozhodovať, už to má pripravené. Vymyslíme plán aj na gauč?"
+        },
+        {
+          "tier": "strong",
+          "quote": "… tak ho zavolám dnu, nech si vypočuje, čo už viem.",
+          "why": "Dieťa premenilo prekážku na pomoc.",
+          "next": "Z prekážky je publikum! Ako by znel podobný plán na gauč a video?"
+        },
+        {
+          "tier": "partial",
+          "quote": "… tak bude cvičiť.",
+          "why": "Dieťa vie, čo je cieľ, chýba, čo spraví s Miškom.",
+          "next": "Cvičenie je cieľ. Čo však povie Miškovi, ktorý stojí pri dverách?"
+        },
+        {
+          "tier": "partial",
+          "quote": "… tak mu neotvorí.",
+          "why": "Plán je jasný, ale asi by v ňom Adam dlho nevydržal.",
+          "next": "To by fungovalo, ale Miško by bol smutný. Čo keby vyhral Miško aj gitara?"
+        },
+        {
+          "tier": "needs",
+          "quote": "… tak pôjde von.",
+          "why": "Dieťa opisuje, čo sa naozaj stalo.",
+          "next": "Tak to bolo v utorok. Teraz chceme, aby v ten deň zaznela aj gitara. Kedy by sa tam zmestilo desať minút?"
+        },
+        {
+          "tier": "needs",
+          "quote": "… tak sa bude viac snažiť.",
+          "why": "Dieťa sa vracia k snahe, konkrétny krok chýba.",
+          "next": "Snahu nevidno a nepočuť. Povedz niečo, čo by sme mohli natočiť na video. Čo by Adam urobil rukami alebo povedal?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Teraz ty. Čo by si chcel tento týždeň zvládnuť? A čo na tom bude najlepšie, keď sa to podarí?",
+      "purpose": "Vybrať si vlastný cieľ a predstaviť si výsledok",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Chcem prečítať celú knihu o drakoch. Najlepšie bude, že budem vedieť, ako to skončí.",
+          "why": "Cieľ je konkrétny a dieťa vie, prečo ho chce.",
+          "next": "Už sa teším, ako mi to vyrozprávaš. Koľko strán to vychádza na jeden deň?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Naučiť sa šípku do vody. Budem na seba hrdý.",
+          "why": "Dieťa pozná cieľ aj pocit, ktorý prinesie.",
+          "next": "Ten pocit si dobre zapamätaj, pomôže ti, keď to bude ťažké. Kedy máš najbližšie plávanie?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Mať lepšie známky.",
+          "why": "Cieľ je dobrý, ale na jeden týždeň príliš veľký.",
+          "next": "To je veľký cieľ. Ktorý malý kúsok z neho by sa dal zvládnuť do piatka?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Upratať si izbu.",
+          "why": "Cieľ je konkrétny, chýba, čo je na ňom dobré.",
+          "next": "Izba, dobre. Čo bude najlepšie, keď bude hotovo? Čo sa v nej bude dať robiť?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nič.",
+          "why": "Dieťa možno unavuje slovo „cieľ“.",
+          "next": "Nemusí to byť nič do školy. Čo by bola zábava vedieť v nedeľu lepšie ako dnes?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Chcem nový mobil.",
+          "why": "Dieťa hovorí o želaní, ktoré nezávisí od neho.",
+          "next": "To je želanie a rozhodujú o ňom aj iní. Čo z toho, čo závisí len od teba, by ťa potešilo?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Čo ti v tom môže zabrániť? A aký bude tvoj plán keď – tak?",
+      "purpose": "Predvídať vlastnú prekážku a vytvoriť na ňu plán",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Keď budem večer unavený, tak si prečítam aspoň dve strany. Dve zvládnem vždy.",
+          "why": "Dieťa pozná svoju prekážku a má na ňu malý, splniteľný krok.",
+          "next": "„Dve zvládnem vždy“, to je múdre. Kam si ten plán zapíšeme, aby si ho večer videl?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Keď dostanem strach, tak sa trikrát nadýchnem a poviem trénerovi, nech stojí pri mne.",
+          "why": "Dieťa pomenovalo prekážku vo vnútri a našlo pomoc.",
+          "next": "Vieš presne, čo urobíš, keď príde strach. Skús mi tú vetu trénerovi povedať teraz."
+        },
+        {
+          "tier": "partial",
+          "quote": "Asi zabudnem.",
+          "why": "Prekážka je na svete, plán ešte nie.",
+          "next": "Zabudnúť je najčastejšia prekážka. Čo robíš každý deň úplne iste? Dalo by sa to prilepiť k tomu?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Keď sa mi nebude chcieť, tak to aj tak urobím.",
+          "why": "Tvar vety je správny, krok je však príliš veľký.",
+          "next": "Skvelý začiatok vety! Čo by bol taký malý kúsok, že ho zvládneš, aj keď sa ti nechce?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nič mi nezabráni.",
+          "why": "Dieťa si verí a prekážku zatiaľ nevidí.",
+          "next": "To je dobrý pocit! Adam ho mal v pondelok tiež. Aký bol tvoj „Miško“ alebo „gauč“ minulý týždeň?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, ako to povedať.",
+          "why": "Dieťa potrebuje začiatok vety.",
+          "next": "Začnem: „Keď prídem zo školy a zapnem si telku, tak…“ Ako by si to dokončil ty?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Podľa čoho budeš v nedeľu vedieť, že plán fungoval? A čo urobíš, ak nevyjde?",
+      "purpose": "Sledovať vlastný pokrok a vopred počítať s úpravou plánu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Dám si čiarku za každý deň. Keď budú aspoň štyri, tak fungoval. A ak nie, zmením čas.",
+          "why": "Má merateľný znak úspechu aj návrh, čo upraviť.",
+          "next": "To je plán, ktorý sa vie sám opraviť! Kam si budeš čiarky písať, aby si na ne nezabudol?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Keď to budem vedieť zahrať mame. A keď nie, tak zistím, čo mi zavadzalo, a spravím nový plán.",
+          "why": "Úspech si vie predstaviť a neúspech berie ako informáciu.",
+          "next": "Páči sa mi, že budeš hľadať, čo zavadzalo, a nie vinníka. Čo by to podľa teba mohlo byť ako prvé?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Že sa mi to podarí.",
+          "why": "Vie, že má hodnotiť, chýba podľa čoho.",
+          "next": "Jasné. A čo presne uvidím ja alebo ty, keď sa to podarí? Vymysli jeden znak."
+        },
+        {
+          "tier": "partial",
+          "quote": "Ak to nevyjde, skúsim to znova.",
+          "why": "Nevzdáva sa, no plán zostáva rovnaký.",
+          "next": "Skúsiť to znova je odvaha. A čo by si na pláne trochu zmenil, aby to druhýkrát išlo ľahšie?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ak to nevyjde, tak som na to zlý.",
+          "why": "Neúspech spája so sebou, nie s plánom.",
+          "next": "Aj Adam si to o sebe myslel, pamätáš? Čo mu vtedy povedala Lea, čo mu vlastne chýbalo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem.",
+          "why": "Otázka má dve časti. Začnite jednou.",
+          "next": "Zoberme len prvú časť. Je nedeľa večer a ty sa usmievaš, lebo to vyšlo. Čo si ten týždeň robil?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Teraz máš niečo lepšie ako predsavzatie. Máš plán. Povedzme si ho ešte raz spolu nahlas: „Keď…, tak…“ V nedeľu sa pozrieme, ako fungoval. Ak nebude fungovať, opravíme plán, nie teba.",
+  "research": "Cvičenie vychádza z postupu, ktorý spája predstavu cieľa, pomenovanie prekážky a plán „keď – tak“. A. Duckworthová a kolegovia (2013) ho vyskúšali so 77 piatakmi. Skupina s plánom mala na konci štvrťroka lepšie známky, dochádzku aj správanie, neskôr sa však rozdiel zmenšil. Preto sa k plánu treba vracať a upravovať ho.",
+  "stimulusKind": "read"
+}

@@ -1,0 +1,287 @@
+{
+  "slug": "cv-28",
+  "n": 28,
+  "lang": "sk",
+  "area": "thinking",
+  "title": "Viem, alebo tipujem?",
+  "format": "Hádanka na istotu",
+  "ageMin": 7,
+  "ageMax": 11,
+  "time": "8–10 min",
+  "frameworks": [
+    "Metakognitívne reflexívne otázky",
+    "Zóna najbližšieho vývinu a postupná opora"
+  ],
+  "skills": [
+    "Odhad vlastnej istoty",
+    "Overovanie odpovede",
+    "Reč o vlastnom myslení"
+  ],
+  "materials": "Žiadne",
+  "setup": "Položím ti tri otázky. Pri každej mi povedz odpoveď a na prstoch ukáž, ako veľmi si si istý. Jeden prst znamená „len tipujem“, päť prstov „viem to naisto“.",
+  "stimulusLabel": "Hra",
+  "stimulus": "ODPOVEDE (len pre vás)\n1. Kilo peria a kilo železa vážia rovnako.\n2. Pavúk má osem nôh.\n3. Babka má štyri deti: tri dcéry a jedného syna. Všetky dcéry majú toho istého brata.\n\nPrvá a tretia otázka lákajú k rýchlej odpovedi. O to ide: dieťa zažije, aké je byť si istý, a predsa sa pomýliť. Počet prstov si pri každej otázke zapamätajte, na konci sa k nemu vrátite.",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Čo je ťažšie: kilo peria, alebo kilo železa? A koľko prstov istoty ukazuješ?",
+      "purpose": "Odpovedať a hneď odhadnúť vlastnú istotu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Rovnako, lebo oboje je kilo. Päť prstov.",
+          "why": "Dieťa odolalo rýchlej odpovedi a vie, prečo si je isté.",
+          "next": "Istota aj dôvod sedia k sebe. Čo robí z tejto otázky takú dobrú pascu?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Najprv som chcel povedať železo, ale počkať… obe sú kilo. Štyri prsty.",
+          "why": "Dieťa zastavilo prvý nápad a skontrolovalo ho.",
+          "next": "To „počkať“ bolo zlaté. Čo ťa zastavilo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Asi rovnako. Dva prsty.",
+          "why": "Odpoveď je správna, istota je nízka.",
+          "next": "Odpoveď si zapamätáme. Čo by musel ukázať kuchynská váha, aby si mal päť prstov?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Perie, lebo ho musí byť strašne veľa.",
+          "why": "Dieťa správne vidí veľkú kopu, váhu však zamenilo s veľkosťou.",
+          "next": "Tá kopa by bola obrovská, to je pravda! Ktoré slovo zaznelo pri perí aj pri železe?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Železo! Päť prstov.",
+          "why": "Rýchla a istá odpoveď. Presne na toto je otázka pripravená.",
+          "next": "Päť prstov, dobre, zapamätám si. Teraz si otázku vypočuj ešte raz a pomaly: kilo peria, kilo železa."
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, nemám váhu.",
+          "why": "Dieťa si netrúfa odhadnúť bez overenia.",
+          "next": "Predstav si, že ju máš. Na jednu stranu dám perie, kým ukáže kilo. Čo ukáže pri kile železa?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Koľko nôh má pavúk? A koľko prstov istoty?",
+      "purpose": "Zažiť rozdiel medzi vedomosťou a tipom",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Osem, päť prstov. Mali sme to v škole.",
+          "why": "Dieťa vie a vie aj, odkiaľ to vie.",
+          "next": "Vieš aj, odkiaľ to vieš, a to je na istote najcennejšie. Bol to iný pocit ako pri perí?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Osem. Štyri prsty, lebo raz som ich počítal na obrázku.",
+          "why": "Dieťa opiera istotu o dôkaz.",
+          "next": "Spočítať ich je výborný dôkaz. Čo by ti pridalo piaty prst?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Šesť alebo osem. Dva prsty.",
+          "why": "Dieťa váha a jeho istota to presne vystihuje.",
+          "next": "Dva prsty k váhaniu presne pasujú. Ako by sme to mohli zistiť naisto?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Osem, ale len tipujem.",
+          "why": "Odpoveď je správna a dieťa úprimne priznalo tip.",
+          "next": "Dobrý tip! Je dobré vedieť, že to bol tip. Čo ti ho našepkalo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Šesť! Päť prstov.",
+          "why": "Dieťa si pomýlilo pavúka s hmyzom a je si veľmi isté.",
+          "next": "Šesť nôh má mravec, tam by to sedelo. Nájdime si obrázok pavúka a spočítajme ich spolu."
+        },
+        {
+          "tier": "needs",
+          "quote": "Fuj, pavúky nemám rád.",
+          "why": "Dieťa reaguje na pavúka, nie na otázku.",
+          "next": "Chápem, nemusí byť pri nás. Povedz mi aspoň tip a k nemu počet prstov."
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Babka má tri dcéry. Každá dcéra má jedného brata. Koľko detí má babka? A koľko prstov?",
+      "purpose": "Overiť si prvý nápad skôr, než ho vyslovím",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Štyri, lebo ten brat je pre všetky ten istý. Päť prstov.",
+          "why": "Dieťa si predstavilo rodinu a odhalilo pascu.",
+          "next": "Jeden brat pre všetky tri! Ako si si to v hlave predstavil?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Šesť… nie, počkať, štyri! Nakreslil som si to.",
+          "why": "Dieťa skontrolovalo prvý nápad pomocou predstavy.",
+          "next": "Opraviť sa je znak dobrého mysliteľa. Čo ti prezradilo, že šesť nesedí?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Štyri, ale neviem prečo.",
+          "why": "Odpoveď je správna, zdôvodnenie chýba.",
+          "next": "Štyri si necháme. Ukáž mi na prstoch dcéry a potom brata. Koľko bratov potrebujeme?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Tri a brat.",
+          "why": "Dieťa má všetky časti, ešte ich nespočítalo.",
+          "next": "Všetko dôležité máš. Koľko detí je to spolu?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Šesť! Päť prstov.",
+          "why": "Dieťa spočítalo ku každej dcére iného brata. Tak odpovie veľa ľudí.",
+          "next": "Vyzerá to tak, však? Pomenujme ich: Anna, Eva, Zuza. Ako sa volá Annin brat? A ako Evin?"
+        },
+        {
+          "tier": "needs",
+          "quote": "To je ťažké.",
+          "why": "Dieťa potrebuje oporu v obrázku.",
+          "next": "Nakreslime to. Tri dievčatá v rade. Teraz k nim dokresli brata. Je bratom len jednej z nich?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Pri ktorej otázke si mal veľa prstov, a predsa to bolo inak? Alebo málo prstov, a bolo to správne?",
+      "purpose": "Porovnať istotu s výsledkom",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Pri železe. Dal som päť prstov a bolo to zle. Bol som si istý, lebo to bolo rýchle.",
+          "why": "Dieťa porovnalo istotu s výsledkom a našlo dôvod.",
+          "next": "Veľmi presné. Rýchla odpoveď sa vie tváriť ako istá. Čo urobíš, keď ti nabudúce niečo napadne takto rýchlo?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Pri pavúkovi som dal dva a bolo to dobre. Môžem si viac veriť.",
+          "why": "Dieťa si všimlo, že sa podceňovalo.",
+          "next": "Aj to je dôležitý objav. Podľa čoho by si nabudúce spoznal, že si môžeš veriť viac?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Pri babke.",
+          "why": "Otázka je vybraná, porovnanie chýba.",
+          "next": "Pri babke, dobre. Koľko prstov si ukázal a ako to dopadlo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Všetko som mal dobre.",
+          "why": "Výsledok je pekný, istotu dieťa ešte neporovnalo.",
+          "next": "Podarilo sa! Bola tvoja istota pri všetkých troch rovnaká? Kde bola najmenšia?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Pamätám si len, že som to mal zle.",
+          "why": "Chyba dieťa zatienila.",
+          "next": "Kvôli tomu tu nie sme. Pascu v otázke o perí nájde len málokto. Koľko prstov by si ukázal teraz, keď už o nej vieš?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem.",
+          "why": "Dieťa si počet prstov nezapamätalo.",
+          "next": "Nevadí, pamätám si ich za nás oboch. Pri perí si ukázal… a výsledok bol… Sedelo to k sebe?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Predstav si, že dostaneš ešte jednu záludnú otázku. Čo urobíš skôr, než odpovieš?",
+      "purpose": "Vytvoriť si vlastné pravidlo na overenie prvého nápadu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Najprv si ju poviem ešte raz a potom sa spýtam sám seba, či v nej nie je chyták.",
+          "why": "Má jasný postup v dvoch krokoch.",
+          "next": "Výborné pravidlo! Vymyslime mu krátke meno, aby ti zišlo na um aj v škole."
+        },
+        {
+          "tier": "strong",
+          "quote": "Nakreslím si to alebo si to spočítam na prstoch, ako s tými deťmi, a až potom to poviem.",
+          "why": "Vybralo konkrétny spôsob overenia podľa vlastnej skúsenosti.",
+          "next": "Áno, pri babke by kreslenie hneď pomohlo. Pri akých úlohách v škole by sa ti to hodilo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Budem dlhšie rozmýšľať.",
+          "why": "Vie, že treba spomaliť, chýba, čo má robiť v tom čase.",
+          "next": "Dobre, spomaliť pomáha. A čo budeš v tej chvíli robiť v hlave? Na čo sa pozrieš ako prvé?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nepoviem hneď to prvé.",
+          "why": "Dobré zastavenie, chýba ďalší krok.",
+          "next": "To je dôležitý prvý krok, zastaviť sa. A ako potom zistíš, či bol prvý nápad správny?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Poviem, že neviem.",
+          "why": "Vyhýba sa riziku. Ponúknite krok medzi „viem“ a „neviem“.",
+          "next": "Aj to je poctivá odpoveď. Čo by si ale mohol skúsiť ešte predtým, napríklad s papierom a ceruzkou?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Budem rýchly, aby som vyhral.",
+          "why": "Rýchlosť je preňho dôležitejšia než overenie.",
+          "next": "Rýchlosť je fajn pri behu. Ako to dopadlo pri perí a železe, keď odpoveď prišla hneď? Čo by pomohlo?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Čo môžeš urobiť v škole, keď máš pri nejakej odpovedi len dva prsty istoty?",
+      "purpose": "Použiť nízku istotu ako signál na ďalší krok",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Dám si k nej bodku a na konci sa k nej vrátim, kým mám čas.",
+          "why": "Dieťa premenilo neistotu na konkrétny krok.",
+          "next": "Výborný trik na písomku! A pri odpovedi s piatimi prstami, skontroluješ aj tú?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Spýtam sa, alebo si to doma pozriem ešte raz.",
+          "why": "Dieťa vie, že neistota hovorí, čo sa ešte treba učiť.",
+          "next": "Presne, dva prsty ti ukážu, čo sa oplatí učiť. Čo by dnes dostalo dva prsty zo školy?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Skúsim to uhádnuť.",
+          "why": "Tip je lepší ako prázdne miesto, dá sa však urobiť viac.",
+          "next": "Tip je lepší ako nič. Čo by si mohol urobiť ešte predtým, aby z dvoch prstov boli tri?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Budem rozmýšľať.",
+          "why": "Zámer je dobrý, chýba, ako.",
+          "next": "Rozmýšľať, áno. Čo ti pomáha: nakresliť si to, prečítať zadanie ešte raz, alebo niečo iné?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nič.",
+          "why": "Dieťa zatiaľ nevníma neistotu ako užitočnú.",
+          "next": "Ja si vtedy poviem: „Tu to neviem naisto, pozriem sa na to ešte raz.“ Ako by to povedala tvoja hlava?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Budem sa báť.",
+          "why": "Neistota je pre dieťa nepríjemná.",
+          "next": "Ďakujem, že mi to hovoríš. Dva prsty nie sú zlé, sú ako kontrolka v aute: len ukazujú, kam sa pozrieť. Kto by ti v škole mohol pomôcť?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Dnes si trénoval niečo, čo nevedia ani mnohí dospelí: rozoznať, kedy naozaj vieš a kedy len tipuješ. Oboje je v poriadku. Dôležité je vedieť, ktoré z toho práve robíš.",
+  "research": "Deti v mladšom školskom veku si bývajú svojimi odpoveďami veľmi isté bez ohľadu na to, či sú správne. M. van Loonová a C. Roebersová (2017) ukázali, že keď štvrtáci a šiestaci porovnali svoju odpoveď so správnym riešením, odhadovali seba presnejšie. Cvičenie preto pri každej otázke spája odpoveď, istotu a spätnú väzbu.",
+  "stimulusKind": "parent"
+}

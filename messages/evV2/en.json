@@ -95,7 +95,14 @@
     "noCatalog": "Conversations are coming soon.",
     "emptyFilter": "Nothing here for this age.",
     "unreadLink": "New message from your therapist",
-    "therapistFallback": "Speech therapist"
+    "therapistFallback": "Speech therapist",
+    "areaLine": {
+      "stories": "What happened and why",
+      "logic": "Finding links and reasons",
+      "feelings": "Understanding yourself and others",
+      "sounds": "Playing with words and sounds",
+      "thinking": "What I know, what I guess, what helps me"
+    }
   },
   "progress": {
     "kicker": "Progress · {name}",
@@ -217,7 +224,8 @@
     "questionsCount": "{n, plural, one {# question} other {# questions}}",
     "develops": "Builds: {what}",
     "viewAnswers": "View answers",
-    "progress": "In progress · question {n} of {total}"
+    "progress": "In progress · question {n} of {total}",
+    "skills": "What your child builds"
   },
   "plan": {
     "title": "The full plan",
@@ -275,7 +283,13 @@
     "principlesMore": "More about these principles",
     "whyAll": "Why these methods work",
     "sourcesAll": "Sources and methods",
-    "privacyLine": "Stored in the EU."
+    "privacyLine": "Stored in the EU.",
+    "allSources": "All references",
+    "core": "The heart of Evolvea",
+    "coreTitle": "Children learn how they think.",
+    "cycle1": "Guess",
+    "cycle2": "Try",
+    "cycle3": "Compare"
   },
   "trust": {
     "line": "Built on research · Data stored in the EU",

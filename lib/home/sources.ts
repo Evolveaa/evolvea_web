@@ -1,6 +1,6 @@
 /**
  * The research behind the homepage: every source with its real link.
- * Data lives in content/exercises/conversation/sources.json (13 works, same
+ * Data lives in content/exercises/conversation/sources.json (same
  * order as about.<lang>.json `references`). Pure and isomorphic, so the unit
  * tests can check the data without Next.js.
  *
@@ -43,13 +43,13 @@ export interface HomeSource {
 /** The five ideas of "Why it works", each drawn as a small diagram (message keys evHome why.<topic>*). */
 export type WhyTopic = "dialogic" | "story" | "scaffold" | "meta" | "sounds";
 
-/** Which works stand behind each idea, oldest first. Together they cite all 13 sources. */
+/** Which works stand behind each idea, oldest first. Together they cite every source once. */
 export const WHY: readonly { topic: WhyTopic; sources: readonly string[] }[] = [
-  { topic: "dialogic", sources: ["whitehurst1988", "zevenbergen2003", "wwc2007"] },
-  { topic: "story", sources: ["stein1979"] },
-  { topic: "scaffold", sources: ["wood1976", "vygotsky1978"] },
-  { topic: "meta", sources: ["flavell1979", "vanloon2014", "roebers2017", "eef2025"] },
-  { topic: "sounds", sources: ["elkonin1973", "adams1998", "mikulajova2023"] },
+  { topic: "dialogic", sources: ["whitehurst1988", "zevenbergen2003", "wwc2007", "urban2023"] },
+  { topic: "story", sources: ["stein1979", "lecce2014"] },
+  { topic: "scaffold", sources: ["wood1976", "vygotsky1978", "rittlejohnson2006"] },
+  { topic: "meta", sources: ["flavell1979", "markman1979", "duckworth2013", "vanloon2014", "ruggeri2015", "karpicke2016", "roebers2017", "vanloonroebers2017", "deboer2018", "eef2025"] },
+  { topic: "sounds", sources: ["elkonin1973", "adams1998", "yuill2009", "mikulajova2023"] },
 ];
 
 /** Shorter labels for the small author · year links (Slovak; other languages via localAuthors). */
