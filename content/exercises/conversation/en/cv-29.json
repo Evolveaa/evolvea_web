@@ -18,18 +18,18 @@
     "Understanding a story"
   ],
   "materials": "None",
-  "setup": "Today I'm only going to read you the beginning of a story. It's a little bit spooky, but it ends well. Then we'll stop and you'll guess what happens next. You don't have to guess right. What matters is why you think so.",
+  "setup": "Today I’m only going to read you the beginning of a story. It’s a little bit spooky, but it ends well. Then we’ll stop and you’ll guess what happens next. You don’t have to guess right. What matters is why you think so.",
   "stimulusLabel": "Beginning of a story to read aloud",
   "stimulus": "Sam woke up in the middle of the night. The house was quiet. And then he heard it: swish… swish… thump!\n\nThe sound was coming from the kitchen.\n\nSam pulled the duvet right up to his chin. He listened. Swish… swish… thump! There was a thin strip of light under the door.\n\nHe took his torch, put on his slippers and slowly, step by step, went down the hall. The kitchen door was open just a crack. He reached out his hand and…",
   "questions": [
     {
       "type": "open",
-      "text": "Let's stop there. What do you think Sam will see in the kitchen? What makes you think so?",
+      "text": "Let’s stop there. What do you think Sam will see in the kitchen? What makes you think so?",
       "purpose": "Predicting what comes next from clues in the text",
       "answers": [
         {
           "tier": "strong",
-          "quote": "His mum or dad, because the light was on. A burglar wouldn't put the light on.",
+          "quote": "His mum or dad, because the light was on. A burglar wouldn’t put the light on.",
           "why": "The child used a clue from the text and ruled out another possibility.",
           "next": "You used the light under the door as a clue. What could be making the swish, swish, thump?"
         },
@@ -37,13 +37,13 @@
           "tier": "strong",
           "quote": "A dog pushing its bowl. The swish is the bowl, and the thump is when it bumps into the wall.",
           "why": "The child explained the sounds.",
-          "next": "You've explained the swish and the thump. How does the light in the kitchen fit in?"
+          "next": "You’ve explained the swish and the thump. How does the light in the kitchen fit in?"
         },
         {
           "tier": "partial",
           "quote": "A ghost!",
           "why": "The guess suits the mood of the story, but a clue from the text is missing.",
-          "next": "Ooh, it's spooky enough for one! Which bit of the story made you think of a ghost?"
+          "next": "Ooh, it’s spooky enough for one! Which bit of the story made you think of a ghost?"
         },
         {
           "tier": "partial",
@@ -53,58 +53,58 @@
         },
         {
           "tier": "needs",
-          "quote": "I don't know, we haven't finished it.",
+          "quote": "I don’t know, we haven’t finished it.",
           "why": "The child is waiting for the right answer.",
-          "next": "Nobody knows yet, that's why we're guessing. What in our kitchen goes swish, swish, thump?"
+          "next": "Nobody knows yet, that’s why we’re guessing. What in our kitchen goes swish, swish, thump?"
         },
         {
           "tier": "needs",
           "quote": "He went back to sleep.",
           "why": "The child ended the story quickly, and may have found it a bit scary.",
-          "next": "Maybe he'd love to be back in bed. Shall we put a light on and peep round the door with him?"
+          "next": "Maybe he’d love to be back in bed. Shall we put a light on and peep round the door with him?"
         }
       ]
     },
     {
       "type": "wh",
       "text": "How do you think Sam feels, standing outside the kitchen door? How can you tell?",
-      "purpose": "Working out a character's feelings from clues in the text",
+      "purpose": "Working out a character’s feelings from clues in the text",
       "answers": [
         {
           "tier": "strong",
-          "quote": "He's scared, because he pulled the duvet up to his chin. But he's curious as well, because he still went.",
+          "quote": "He’s scared, because he pulled the duvet up to his chin. But he’s curious as well, because he still went.",
           "why": "The child found two feelings at once and backed up both with the text.",
           "next": "Scared and curious, both at once. Which feeling won in the end?"
         },
         {
           "tier": "strong",
-          "quote": "He's nervous. He went slowly, step by step, so nobody would hear him.",
+          "quote": "He’s nervous. He went slowly, step by step, so nobody would hear him.",
           "why": "The child worked out the feeling from the way the character moves.",
           "next": "The way he walked told you that. Why do you think he took his torch as well?"
         },
         {
           "tier": "partial",
-          "quote": "He's scared.",
+          "quote": "He’s scared.",
           "why": "The feeling fits, but the evidence is missing.",
-          "next": "I think so too. What did Sam do in the story that shows he's scared?"
+          "next": "I think so too. What did Sam do in the story that shows he’s scared?"
         },
         {
           "tier": "partial",
-          "quote": "Because it's dark and it's night-time.",
-          "why": "The child found a reason, but didn't name the feeling.",
-          "next": "It's night and it's dark. How would you feel if you were Sam?"
+          "quote": "Because it’s dark and it’s night-time.",
+          "why": "The child found a reason, but didn’t name the feeling.",
+          "next": "It’s night and it’s dark. How would you feel if you were Sam?"
         },
         {
           "tier": "needs",
           "quote": "Fine?",
-          "why": "The child hasn't linked the feeling to the text yet.",
-          "next": "Let's act it out: pull the duvet up to your chin and listen, swish, swish, thump! What does your face look like now?"
+          "why": "The child hasn’t linked the feeling to the text yet.",
+          "next": "Let’s act it out: pull the duvet up to your chin and listen, swish, swish, thump! What does your face look like now?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know, it doesn't say.",
-          "why": "The child correctly noticed that it isn't in the text. Show them that we can work it out from clues.",
-          "next": "It doesn't say, you're right. But he took a torch and walked very slowly: how might someone feel when they walk like that?"
+          "quote": "I don’t know, it doesn’t say.",
+          "why": "The child correctly noticed that it isn’t in the text. Show them that we can work it out from clues.",
+          "next": "It doesn’t say, you’re right. But he took a torch and walked very slowly: how might someone feel when they walk like that?"
         }
       ]
     },
@@ -119,20 +119,20 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Yes! I thought it was Dad, but little round footprints are a cat's.",
+          "quote": "Yes! I thought it was Dad, but little round footprints are a cat’s.",
           "why": "The child changed their mind and explained why.",
           "next": "A new clue came along and you changed your mind. What do you think the cat was after in there?"
         },
         {
           "tier": "strong",
-          "quote": "No, I still think it's a dog. He knocked the flour over and then he walked in it.",
+          "quote": "No, I still think it’s a dog. He knocked the flour over and then he walked in it.",
           "why": "The child kept their guess and fitted the new clue into it.",
-          "next": "You've fitted the flour into your guess. What clue would make you change your mind?"
+          "next": "You’ve fitted the flour into your guess. What clue would make you change your mind?"
         },
         {
           "tier": "partial",
-          "quote": "There's a cat in there.",
-          "why": "The new guess fits the clues, but the child didn't explain the change.",
+          "quote": "There’s a cat in there.",
+          "why": "The new guess fits the clues, but the child didn’t explain the change.",
           "next": "A cat goes with those footprints. What did you think before, and what changed it?"
         },
         {
@@ -143,15 +143,15 @@
         },
         {
           "tier": "needs",
-          "quote": "No, it's a ghost.",
-          "why": "The child is sticking to the guess and didn't use the new clue.",
-          "next": "Let's see if a ghost fits. What sort of feet would it need to leave footprints like that?"
+          "quote": "No, it’s a ghost.",
+          "why": "The child is sticking to the guess and didn’t use the new clue.",
+          "next": "Let’s see if a ghost fits. What sort of feet would it need to leave footprints like that?"
         },
         {
           "tier": "needs",
           "quote": "What footprints?",
           "why": "The child missed that bit.",
-          "next": "I'll read it again: \"There was flour spilt on the floor, and in the flour there were small round footprints.\" Can you draw one on my hand with your finger?"
+          "next": "I’ll read it again: “There was flour spilt on the floor, and in the flour there were small round footprints.” Can you draw one on my hand with your finger?"
         }
       ]
     },
@@ -160,26 +160,26 @@
       "text": "And now the end of the story. Which of your guesses came true, and what was different?",
       "aid": {
         "kind": "read",
-        "text": "Sam opened the door. There at the table stood Grandma, rolling out pastry with a rolling pin. Next to her sat the cat, white with flour from head to tail. \"I couldn't sleep,\" whispered Grandma, \"so I'm making a pie. And Smudge is helping me.\""
+        "text": "Sam opened the door. There at the table stood Grandma, rolling out pastry with a rolling pin. Next to her sat the cat, white with flour from head to tail. “I couldn’t sleep,” whispered Grandma, “so I’m making a pie. And Smudge is helping me.”"
       },
       "purpose": "Comparing a prediction with what really happened",
       "answers": [
         {
           "tier": "strong",
-          "quote": "I was right about the cat! But I didn't think of Grandma, even though the light was on.",
+          "quote": "I was right about the cat! But I didn’t think of Grandma, even though the light was on.",
           "why": "The child compared the guesses and found the clue they had missed.",
           "next": "You know which guess came true and which clue got away. So what was the swish, swish, thump?"
         },
         {
           "tier": "strong",
           "quote": "None of them. But now I know the swish was the pastry and the thump was the rolling pin.",
-          "why": "The child calmly accepted that the guesses didn't fit, and looked back to explain the story.",
-          "next": "Your guesses didn't come true, and you've still worked out the sounds. Which clue helped you most?"
+          "why": "The child calmly accepted that the guesses didn’t fit, and looked back to explain the story.",
+          "next": "Your guesses didn’t come true, and you’ve still worked out the sounds. Which clue helped you most?"
         },
         {
           "tier": "partial",
           "quote": "I got it right.",
-          "why": "The child is judging the result, but doesn't say what it was.",
+          "why": "The child is judging the result, but doesn’t say what it was.",
           "next": "Something came true, then. Which bit was it?"
         },
         {
@@ -191,20 +191,20 @@
         {
           "tier": "needs",
           "quote": "I knew it all along.",
-          "why": "Once we've heard the ending, it often feels as if we knew it before.",
+          "why": "Once we’ve heard the ending, it often feels as if we knew it before.",
           "next": "I get that feeling too, once I know the ending. What was your very first guess?"
         },
         {
           "tier": "needs",
           "quote": "I got it wrong.",
-          "why": "The child sees a guess that didn't come true as a failure.",
+          "why": "The child sees a guess that didn’t come true as a failure.",
           "next": "A guess is just an idea from the clues we had so far. Which clue was telling us there was a person in the kitchen?"
         }
       ]
     },
     {
       "type": "recall",
-      "text": "Now tell me the whole story from the beginning. Pretend you're telling it to someone who's never heard it.",
+      "text": "Now tell me the whole story from the beginning. Pretend you’re telling it to someone who’s never heard it.",
       "purpose": "Retelling a story with a beginning, a problem and an ending",
       "answers": [
         {
@@ -223,19 +223,19 @@
           "tier": "partial",
           "quote": "Grandma made a pie in the night.",
           "why": "The child told the ending, but not how we got there.",
-          "next": "That's how it ended. What woke Sam up at the beginning?"
+          "next": "That’s how it ended. What woke Sam up at the beginning?"
         },
         {
           "tier": "partial",
           "quote": "Sam woke up and he was scared.",
           "why": "The beginning is there, and the rest of the story is still to come.",
-          "next": "That's how it began. What did he take with him, and where did he go?"
+          "next": "That’s how it began. What did he take with him, and where did he go?"
         },
         {
           "tier": "needs",
-          "quote": "I can't do all of it.",
+          "quote": "I can’t do all of it.",
           "why": "The whole story in one go is a lot.",
-          "next": "We'll tell it together, and I'll start: \"Sam woke up in the night because he heard…\" What did he hear?"
+          "next": "We’ll tell it together, and I’ll start: “Sam woke up in the night because he heard…” What did he hear?"
         },
         {
           "tier": "needs",
@@ -248,19 +248,19 @@
     {
       "type": "distancing",
       "text": "Have you ever thought something was one way, and then it turned out completely different?",
-      "purpose": "Linking a change of mind to something from the child's own life",
+      "purpose": "Linking a change of mind to something from the child’s own life",
       "answers": [
         {
           "tier": "strong",
-          "quote": "I thought our new coach was really strict, but he's actually funny.",
+          "quote": "I thought our new coach was really strict, but he’s actually funny.",
           "why": "The child describes both the first opinion and the change.",
-          "next": "First he seemed strict, and now he's funny. What changed your mind?"
+          "next": "First he seemed strict, and now he’s funny. What changed your mind?"
         },
         {
           "tier": "strong",
           "quote": "I thought everyone had forgotten about me, but they were planning me a party.",
           "why": "The child understands that a first impression may not be true.",
-          "next": "From forgotten to a party, that's a big change! What clues were there that something was going on?"
+          "next": "From forgotten to a party, that’s a big change! What clues were there that something was going on?"
         },
         {
           "tier": "partial",
@@ -277,20 +277,20 @@
         {
           "tier": "needs",
           "quote": "No.",
-          "why": "Nothing came to the child's mind.",
-          "next": "Let's try food, then. Has anything ever looked odd, and then you liked it?"
+          "why": "Nothing came to the child’s mind.",
+          "next": "Let’s try food, then. Has anything ever looked odd, and then you liked it?"
         },
         {
           "tier": "needs",
-          "quote": "I'm always right.",
+          "quote": "I’m always right.",
           "why": "The child is protecting their confidence.",
-          "next": "Let's try a guess together and check it in the morning. What's the first thing we'll see out of the window tomorrow?"
+          "next": "Let’s try a guess together and check it in the morning. What’s the first thing we’ll see out of the window tomorrow?"
         }
       ]
     }
   ],
-  "wrapup": "Today we were guessing the way real readers do. They keep asking, \"What's going to happen next?\" And when a new clue turns up, they don't mind changing their minds. Try it tomorrow with your bedtime story: stop and guess.",
-  "takeaway": "When you're listening to a story, stop and guess what happens next.",
-  "research": "Slovak researchers recommend asking preschool children questions before, during and after reading (Development of Key Literacy Skills in Early Childhood Education, 2023). That's why your child makes a guess here, gets some new information and compares the guess with it. It's a recommended approach, not proof that one story will improve reading.",
+  "wrapup": "Today we were guessing the way real readers do. They keep asking, “What’s going to happen next?” And when a new clue turns up, they don’t mind changing their minds. Try it tomorrow with your bedtime story: stop and guess.",
+  "takeaway": "When you’re listening to a story, stop and guess what happens next.",
+  "research": "Slovak researchers recommend asking preschool children questions before, during and after reading (Development of Key Literacy Skills in Early Childhood Education, 2023). That’s why your child makes a guess here, gets some new information and compares the guess with it. It’s a recommended approach, not proof that one story will improve reading.",
   "stimulusKind": "read"
 }

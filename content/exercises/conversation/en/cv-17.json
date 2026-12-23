@@ -13,43 +13,43 @@
     "Dialogic reading (CROWD/PEER)"
   ],
   "skills": [
-    "Seeing things from another person's point of view",
+    "Seeing things from another person’s point of view",
     "Moral reasoning",
     "Noticing your own actions",
     "Thinking about consequences",
     "Honesty and integrity"
   ],
   "materials": "None",
-  "setup": "Today we'll read a story about a difficult moment, when someone makes a mistake and has to decide what to do next. Listen carefully, and then we'll talk about what you think and why.",
+  "setup": "Today we’ll read a story about a difficult moment, when someone makes a mistake and has to decide what to do next. Listen carefully, and then we’ll talk about what you think and why.",
   "stimulusLabel": "Story to read aloud",
-  "stimulus": "Maya was spending the afternoon at her best friend Petra's house. They were playing a video game in the living room, and Maya won and jumped for joy. As she did, her elbow knocked a cup of coffee off the low table. It was Petra's mum's cup. It landed on the wooden floor and smashed to pieces. Coffee went everywhere.\n\nMaya's heart was pounding. She looked at the broken cup and then at Petra, who was staring at it too. \"Oh no,\" whispered Petra. \"Mum loves that cup. Grandma gave it to her.\"\n\nMaya thought fast. Petra's mum was upstairs in her study. Nobody else had seen what happened. Maya could quietly pick up the pieces, say nothing and leave before anyone found out. Or she could go upstairs right now, tell Petra's mum the truth and wait to see what happened.\n\nHer mouth was dry. She looked at Petra again. \"What do we do now?\" Petra asked nervously. Maya took a deep breath and thought about what really mattered.",
+  "stimulus": "Maya was spending the afternoon at her best friend Petra’s house. They were playing a video game in the living room, and Maya won and jumped for joy. As she did, her elbow knocked a cup of coffee off the low table. It was Petra’s mum’s cup. It landed on the wooden floor and smashed to pieces. Coffee went everywhere.\n\nMaya’s heart was pounding. She looked at the broken cup and then at Petra, who was staring at it too. “Oh no,” whispered Petra. “Mum loves that cup. Grandma gave it to her.”\n\nMaya thought fast. Petra’s mum was upstairs in her study. Nobody else had seen what happened. Maya could quietly pick up the pieces, say nothing and leave before anyone found out. Or she could go upstairs right now, tell Petra’s mum the truth and wait to see what happened.\n\nHer mouth was dry. She looked at Petra again. “What do we do now?” Petra asked nervously. Maya took a deep breath and thought about what really mattered.",
   "questions": [
     {
       "type": "recall",
-      "text": "What was the accident, and why was Maya's heart pounding like that?",
+      "text": "What was the accident, and why was Maya’s heart pounding like that?",
       "purpose": "Remembering what happened and why it mattered",
       "answers": [
         {
           "tier": "strong",
-          "quote": "She knocked Petra's mum's cup off with her elbow and it smashed on the floor. And her heart was pounding because it was a special cup and she was scared of what would happen.",
+          "quote": "She knocked Petra’s mum’s cup off with her elbow and it smashed on the floor. And her heart was pounding because it was a special cup and she was scared of what would happen.",
           "why": "The child remembers exactly what happened and why Maya was scared.",
-          "next": "You know what happened and what Maya was afraid of. How can you tell when you're scared?"
+          "next": "You know what happened and what Maya was afraid of. How can you tell when you’re scared?"
         },
         {
           "tier": "strong",
-          "quote": "Maya broke the cup by accident. It was Petra's mum's favourite, from Grandma, and Maya got a fright because it broke.",
-          "why": "The child understands the accident, why it mattered and how Maya felt, but doesn't quite spell out why she got a fright.",
-          "next": "Maya knew the cup was special. Why are some things special to us, even if they didn't cost much?"
+          "quote": "Maya broke the cup by accident. It was Petra’s mum’s favourite, from Grandma, and Maya got a fright because it broke.",
+          "why": "The child understands the accident, why it mattered and how Maya felt, but doesn’t quite spell out why she got a fright.",
+          "next": "Maya knew the cup was special. Why are some things special to us, even if they didn’t cost much?"
         },
         {
           "tier": "partial",
-          "quote": "She knocked a cup over and it broke. She was scared she'd get into trouble.",
-          "why": "The child gives the event and a reason for the fear, but doesn't mention that the cup was special to Petra's mum.",
-          "next": "She was scared of what would happen. Do you remember why that cup was so special to Petra's mum?"
+          "quote": "She knocked a cup over and it broke. She was scared she’d get into trouble.",
+          "why": "The child gives the event and a reason for the fear, but doesn’t mention that the cup was special to Petra’s mum.",
+          "next": "She was scared of what would happen. Do you remember why that cup was so special to Petra’s mum?"
         },
         {
           "tier": "partial",
-          "quote": "The cup fell and broke, and Maya didn't want to get into trouble.",
+          "quote": "The cup fell and broke, and Maya didn’t want to get into trouble.",
           "why": "The child has the main event and a basic reason, but briefly and without details.",
           "next": "The cup broke, yes. What else made Maya nervous, and what did Petra say about it?"
         },
@@ -57,13 +57,13 @@
           "tier": "needs",
           "quote": "She knocked something over by accident and she was scared.",
           "why": "The child is vague about what broke, and mentions fear without linking it to what might follow or to how special the thing was.",
-          "next": "She was scared, yes. Let's go back there together: Maya jumped for joy, and what did her elbow hit?"
+          "next": "She was scared, yes. Let’s go back there together: Maya jumped for joy, and what did her elbow hit?"
         },
         {
           "tier": "needs",
           "quote": "Somebody dropped a cup.",
-          "why": "The child doesn't say who did it, and doesn't link the event with feelings or with the situation.",
-          "next": "A cup did fall. Let's go back there together: who had just won, and what did she do?"
+          "why": "The child doesn’t say who did it, and doesn’t link the event with feelings or with the situation.",
+          "next": "A cup did fall. Let’s go back there together: who had just won, and what did she do?"
         }
       ]
     },
@@ -74,7 +74,7 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Tell her straight away, or pick up the pieces and keep quiet. One's honest but she was scared of it. The other one's easier but it isn't right.",
+          "quote": "Tell her straight away, or pick up the pieces and keep quiet. One’s honest but she was scared of it. The other one’s easier but it isn’t right.",
           "why": "The child names both choices clearly and explains why each one pulled at Maya.",
           "next": "You can see she was being pulled both ways. What was so tempting about the easier way?"
         },
@@ -86,156 +86,156 @@
         },
         {
           "tier": "partial",
-          "quote": "She could pick up the pieces and say nothing, or tell Petra's mum. She thought of hiding it because she was scared.",
-          "why": "The child gives both choices correctly, but doesn't explain why Maya thought of both.",
+          "quote": "She could pick up the pieces and say nothing, or tell Petra’s mum. She thought of hiding it because she was scared.",
+          "why": "The child gives both choices correctly, but doesn’t explain why Maya thought of both.",
           "next": "She thought of hiding it because she was scared. So why do you think telling the truth came into her head too?"
         },
         {
           "tier": "partial",
-          "quote": "She could tell or not tell. She thought of both because she didn't know what to do.",
-          "why": "The child understands there are two choices, but doesn't go into the reasons or the tug-of-war inside.",
-          "next": "She didn't know what to do, that's right. What do you think would happen if she hid it, and what if she told?"
+          "quote": "She could tell or not tell. She thought of both because she didn’t know what to do.",
+          "why": "The child understands there are two choices, but doesn’t go into the reasons or the tug-of-war inside.",
+          "next": "She didn’t know what to do, that’s right. What do you think would happen if she hid it, and what if she told?"
         },
         {
           "tier": "needs",
           "quote": "She could clean it up or tell. She was thinking because the cup broke.",
-          "why": "The child names what Maya could do, but doesn't see the feelings and the question of right and wrong behind it.",
-          "next": "Those are the two choices. Let's compare them together: which one would Maya be scared of, and which would be easier?"
+          "why": "The child names what Maya could do, but doesn’t see the feelings and the question of right and wrong behind it.",
+          "next": "Those are the two choices. Let’s compare them together: which one would Maya be scared of, and which would be easier?"
         },
         {
           "tier": "needs",
-          "quote": "She could pick it up. She was thinking because she'd made a mistake.",
-          "why": "The child hints at only one choice and hasn't noticed the dilemma.",
-          "next": "She could quietly pick it up and say nothing, that's one idea. Let's find the other one together: who was upstairs?"
+          "quote": "She could pick it up. She was thinking because she’d made a mistake.",
+          "why": "The child hints at only one choice and hasn’t noticed the dilemma.",
+          "next": "She could quietly pick it up and say nothing, that’s one idea. Let’s find the other one together: who was upstairs?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "If Maya hid what happened and didn't tell anyone, what do you think would come next? Not just with the cup, but with Petra too, and with how Maya would feel.",
+      "text": "If Maya hid what happened and didn’t tell anyone, what do you think would come next? Not just with the cup, but with Petra too, and with how Maya would feel.",
       "purpose": "Thinking ahead about what would follow for all three of them",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Petra's mum would notice the cup was gone. Petra would know the truth and she'd have to keep quiet. And Maya would still be thinking about it at home in bed.",
+          "quote": "Petra’s mum would notice the cup was gone. Petra would know the truth and she’d have to keep quiet. And Maya would still be thinking about it at home in bed.",
           "why": "The child follows several consequences: being found out, what it does to a friend, and a guilty conscience.",
-          "next": "You're seeing it through all three pairs of eyes. Who do you think would have the hardest time?"
+          "next": "You’re seeing it through all three pairs of eyes. Who do you think would have the hardest time?"
         },
         {
           "tier": "strong",
-          "quote": "She'd find out one day and she'd be sad that nobody told her. And Maya would feel sick because she'd lied.",
+          "quote": "She’d find out one day and she’d be sad that nobody told her. And Maya would feel sick because she’d lied.",
           "why": "The child understands being found out later, losing trust and what a lie costs in feelings.",
-          "next": "You're thinking about later on, too. What would upset Petra's mum more: the cup, or that they didn't tell her?"
+          "next": "You’re thinking about later on, too. What would upset Petra’s mum more: the cup, or that they didn’t tell her?"
         },
         {
           "tier": "partial",
-          "quote": "Petra's mum would find out and she'd be disappointed, and Maya would feel guilty and be scared of what'd happen.",
-          "why": "The child understands that being found out and feeling guilty are likely, but doesn't look at the harm to the friendship or at Petra's position.",
+          "quote": "Petra’s mum would find out and she’d be disappointed, and Maya would feel guilty and be scared of what’d happen.",
+          "why": "The child understands that being found out and feeling guilty are likely, but doesn’t look at the harm to the friendship or at Petra’s position.",
           "next": "Her mum would be disappointed and Maya would be worrying. What would it be like for Petra?"
         },
         {
           "tier": "partial",
-          "quote": "Petra's mum might find the pieces, and Maya would feel bad because she lied.",
+          "quote": "Petra’s mum might find the pieces, and Maya would feel bad because she lied.",
           "why": "The child gives a basic consequence and how it would feel, but leaves out the wider effect on everyone.",
-          "next": "She might find them, yes. How would Petra's mum look at Maya after that?"
+          "next": "She might find them, yes. How would Petra’s mum look at Maya after that?"
         },
         {
           "tier": "needs",
-          "quote": "Petra's mum would probably get cross when she found out, and Maya would be in trouble.",
+          "quote": "Petra’s mum would probably get cross when she found out, and Maya would be in trouble.",
           "why": "The child focuses only on punishment and anger, not on disappointment, guilt or a damaged friendship.",
-          "next": "She might get cross, yes. Let's look under the anger together: what else would she feel if she found out Maya had hidden it?"
+          "next": "She might get cross, yes. Let’s look under the anger together: what else would she feel if she found out Maya had hidden it?"
         },
         {
           "tier": "needs",
           "quote": "Someone would find the broken cup.",
           "why": "The child mentions only that the cup is found, and leaves out what it does to people and their feelings.",
-          "next": "They probably would. Let's imagine it together: Petra's mum is holding the pieces, so how does she feel, and how does Maya?"
+          "next": "They probably would. Let’s imagine it together: Petra’s mum is holding the pieces, so how does she feel, and how does Maya?"
         }
       ]
     },
     {
       "type": "open",
       "text": "Now imagine Maya told the truth straight away. What would be hard about that, and what could be good about it?",
-      "purpose": "Weighing up what's hard and what's good about the truth",
+      "purpose": "Weighing up what’s hard and what’s good about the truth",
       "answers": [
         {
           "tier": "strong",
-          "quote": "The hard bit is going upstairs and saying it, because it's embarrassing. The good bit is she doesn't have to be scared any more. And her mum knows she's honest.",
+          "quote": "The hard bit is going upstairs and saying it, because it’s embarrassing. The good bit is she doesn’t have to be scared any more. And her mum knows she’s honest.",
           "why": "The child balances the awkward moment against relief and trust, which shows a mature view.",
-          "next": "You're weighing up both sides. What would help Maya climb those stairs and start?"
+          "next": "You’re weighing up both sides. What would help Maya climb those stairs and start?"
         },
         {
           "tier": "strong",
-          "quote": "She'd be scared and ashamed. But her mum would know what happened and she wouldn't have to wonder where the cup went.",
+          "quote": "She’d be scared and ashamed. But her mum would know what happened and she wouldn’t have to wonder where the cup went.",
           "why": "The child names what it costs in feelings and what it does for others, and can give a reason.",
-          "next": "Ashamed for a moment, and then there's nothing left to hide. How would Maya feel right after she'd said it?"
+          "next": "Ashamed for a moment, and then there’s nothing left to hide. How would Maya feel right after she’d said it?"
         },
         {
           "tier": "partial",
-          "quote": "It'd be hard because Petra's mum might be cross or sad. It'd be good because everyone would know what really happened and Maya wouldn't feel guilty.",
-          "why": "The child gives both sides, but doesn't go into trust or respect.",
-          "next": "You've found something on both sides. Would Petra's mum see Maya differently if she owned up all by herself?"
+          "quote": "It’d be hard because Petra’s mum might be cross or sad. It’d be good because everyone would know what really happened and Maya wouldn’t feel guilty.",
+          "why": "The child gives both sides, but doesn’t go into trust or respect.",
+          "next": "You’ve found something on both sides. Would Petra’s mum see Maya differently if she owned up all by herself?"
         },
         {
           "tier": "partial",
-          "quote": "It's hard because she's scared, and it's good because then it's not a secret any more.",
+          "quote": "It’s hard because she’s scared, and it’s good because then it’s not a secret any more.",
           "why": "The child sees the fear and the relief of owning up, but only on the surface, without trust or self-respect.",
-          "next": "So the secret would be gone. What would Petra's mum know about Maya if she told the truth even when it was hard?"
+          "next": "So the secret would be gone. What would Petra’s mum know about Maya if she told the truth even when it was hard?"
         },
         {
           "tier": "needs",
-          "quote": "The hard bit is Petra's mum would be cross. And the good bit is... um, nobody would be cross with her for lying.",
-          "why": "The child sees the difficulty, but the good side is only avoiding punishment. Honesty and trust aren't there yet.",
-          "next": "Nobody would be cross about a lie, that's true. Let's look further ahead together: what would Petra's mum think of Maya a week later?"
+          "quote": "The hard bit is Petra’s mum would be cross. And the good bit is... um, nobody would be cross with her for lying.",
+          "why": "The child sees the difficulty, but the good side is only avoiding punishment. Honesty and trust aren’t there yet.",
+          "next": "Nobody would be cross about a lie, that’s true. Let’s look further ahead together: what would Petra’s mum think of Maya a week later?"
         },
         {
           "tier": "needs",
-          "quote": "It'd be hard because she'd get into trouble.",
-          "why": "The child gives only the risk of punishment and doesn't see anything good about honesty yet.",
-          "next": "There might be trouble, that's why she's scared. Let's find the other side together: what wouldn't bother her any more?"
+          "quote": "It’d be hard because she’d get into trouble.",
+          "why": "The child gives only the risk of punishment and doesn’t see anything good about honesty yet.",
+          "next": "There might be trouble, that’s why she’s scared. Let’s find the other side together: what wouldn’t bother her any more?"
         }
       ]
     },
     {
       "type": "distancing",
-      "text": "Think about Petra. She knows what happened, and she'd have to keep it secret with Maya from her own mum. What would that be like for her?",
-      "purpose": "Looking at it through Petra's eyes",
+      "text": "Think about Petra. She knows what happened, and she’d have to keep it secret with Maya from her own mum. What would that be like for her?",
+      "purpose": "Looking at it through Petra’s eyes",
       "answers": [
         {
           "tier": "strong",
-          "quote": "She'd be stuck in the middle. She'd know the truth and she'd have to act normal in front of her mum. And that's not fair.",
-          "why": "The child sees that Petra would be stuck between her friend and her mum, although she didn't break anything.",
-          "next": "It's hard being in the middle. What could Petra say to Maya so she wouldn't have to keep a secret?"
+          "quote": "She’d be stuck in the middle. She’d know the truth and she’d have to act normal in front of her mum. And that’s not fair.",
+          "why": "The child sees that Petra would be stuck between her friend and her mum, although she didn’t break anything.",
+          "next": "It’s hard being in the middle. What could Petra say to Maya so she wouldn’t have to keep a secret?"
         },
         {
           "tier": "strong",
-          "quote": "She wouldn't know what to do. It'd feel like lying to her mum, even though she didn't even break it.",
+          "quote": "She wouldn’t know what to do. It’d feel like lying to her mum, even though she didn’t even break it.",
           "why": "The child notices that Petra is torn between two people, and feels the guilt and the strain.",
-          "next": "She'd be worrying about something she didn't do. What do you think that would do to their friendship?"
+          "next": "She’d be worrying about something she didn’t do. What do you think that would do to their friendship?"
         },
         {
           "tier": "partial",
-          "quote": "Petra would be scared that her mum would find out and get cross, and she'd probably feel bad about lying to her.",
+          "quote": "Petra would be scared that her mum would find out and get cross, and she’d probably feel bad about lying to her.",
           "why": "The child names worry and guilt about helping to hide it, but says less about the friendship or about how unfair it is to Petra.",
-          "next": "She'd be scared, and she'd feel bad about lying. Could she also be cross with Maya for dragging her into it?"
+          "next": "She’d be scared, and she’d feel bad about lying. Could she also be cross with Maya for dragging her into it?"
         },
         {
           "tier": "partial",
-          "quote": "She'd be scared and feel guilty, because she's hiding something from her mum.",
-          "why": "The child gives two feelings that fit, but doesn't go into how unfair it is or what it does to the friendship.",
+          "quote": "She’d be scared and feel guilty, because she’s hiding something from her mum.",
+          "why": "The child gives two feelings that fit, but doesn’t go into how unfair it is or what it does to the friendship.",
           "next": "Scared and guilty, both at once. Is it fair on Petra to have to carry that secret with Maya?"
         },
         {
           "tier": "needs",
-          "quote": "She'd feel bad because she has to keep it secret.",
-          "why": "The feeling fits, but the child hasn't yet said that Petra would be stuck between her mum and her friend.",
-          "next": "She'd feel bad, yes. Let's imagine teatime together: when her mum asks where her cup is, what does Petra do?"
+          "quote": "She’d feel bad because she has to keep it secret.",
+          "why": "The feeling fits, but the child hasn’t yet said that Petra would be stuck between her mum and her friend.",
+          "next": "She’d feel bad, yes. Let’s imagine teatime together: when her mum asks where her cup is, what does Petra do?"
         },
         {
           "tier": "needs",
-          "quote": "She'd feel weird.",
+          "quote": "She’d feel weird.",
           "why": "A vague name for the feeling, with no reason and no thought yet about the people involved.",
-          "next": "Weird, that fits. Let's find a name for it together: is it more like being scared, ashamed or cross?"
+          "next": "Weird, that fits. Let’s find a name for it together: is it more like being scared, ashamed or cross?"
         }
       ]
     },
@@ -246,45 +246,45 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Tell the truth. Petra won't have to hide anything and her mum can try to glue the cup. And Maya will feel better.",
+          "quote": "Tell the truth. Petra won’t have to hide anything and her mum can try to glue the cup. And Maya will feel better.",
           "why": "The child thinks of all three people and of how something could be put right.",
-          "next": "You're thinking of all three of them. What sentence should Maya start with?"
+          "next": "You’re thinking of all three of them. What sentence should Maya start with?"
         },
         {
           "tier": "strong",
-          "quote": "Tell her straight away. If her mum found out later, she'd be more upset. She'll be sad about the cup, not about Maya.",
+          "quote": "Tell her straight away. If her mum found out later, she’d be more upset. She’ll be sad about the cup, not about Maya.",
           "why": "The child compares what would happen now with what would happen later.",
-          "next": "You're comparing now with later. What could Maya do to put it right, at least a little?"
+          "next": "You’re comparing now with later. What could Maya do to put it right, at least a little?"
         },
         {
           "tier": "partial",
-          "quote": "Maya should tell the truth, because it's better than lying and it makes things right, even if Petra's mum is cross at first.",
-          "why": "The child reaches a conclusion with a sensible reason, but doesn't go into what it does for the friendship or for Maya herself.",
-          "next": "Tell the truth and put something right. How can you put things right when the cup's in pieces?"
+          "quote": "Maya should tell the truth, because it’s better than lying and it makes things right, even if Petra’s mum is cross at first.",
+          "why": "The child reaches a conclusion with a sensible reason, but doesn’t go into what it does for the friendship or for Maya herself.",
+          "next": "Tell the truth and put something right. How can you put things right when the cup’s in pieces?"
         },
         {
           "tier": "partial",
-          "quote": "She should tell her, because you shouldn't lie and it's the right thing to do.",
-          "why": "The child has a clear view of right and wrong, but doesn't explain the reasons or what would follow.",
-          "next": "You think people shouldn't lie. What happens if Maya tells, and what happens if she doesn't?"
+          "quote": "She should tell her, because you shouldn’t lie and it’s the right thing to do.",
+          "why": "The child has a clear view of right and wrong, but doesn’t explain the reasons or what would follow.",
+          "next": "You think people shouldn’t lie. What happens if Maya tells, and what happens if she doesn’t?"
         },
         {
           "tier": "needs",
-          "quote": "She should tell, because she'll get caught anyway... I mean, because hiding it doesn't help.",
+          "quote": "She should tell, because she’ll get caught anyway... I mean, because hiding it doesn’t help.",
           "why": "The child leans towards telling, but treats getting caught as the reason, and the reasoning is unfinished.",
-          "next": "You say hiding it doesn't help. Let's test that together: if Maya knew nobody would ever find out, should she still tell?"
+          "next": "You say hiding it doesn’t help. Let’s test that together: if Maya knew nobody would ever find out, should she still tell?"
         },
         {
           "tier": "needs",
-          "quote": "She should tell, or maybe hide it, I don't know.",
-          "why": "The child hasn't formed an opinion with a reason yet and is still undecided.",
-          "next": "Maya didn't know straight away either. Let's imagine Petra's mum together: what would she want to hear at that moment?"
+          "quote": "She should tell, or maybe hide it, I don’t know.",
+          "why": "The child hasn’t formed an opinion with a reason yet and is still undecided.",
+          "next": "Maya didn’t know straight away either. Let’s imagine Petra’s mum together: what would she want to hear at that moment?"
         }
       ]
     }
   ],
-  "wrapup": "When we break something or get something wrong, our first thought is often to hide it. It happens to grown-ups too. We've followed both paths and seen what they would do to Maya, to Petra and to her mum. Has it ever been hard for you to tell the truth? What helped you then? If you don't want to talk about it now, you don't have to.",
-  "takeaway": "When something goes wrong, say it straight away: \"This happened, and I'm sorry.\"",
-  "research": "S. Lecce and colleagues (2014) talked with nine- and ten-year-olds about what characters in stories think and why they act as they do. Afterwards the children were better at understanding other people's thinking, and still were two months later. The study doesn't show that children behave more honestly after a conversation like this.",
+  "wrapup": "When we break something or get something wrong, our first thought is often to hide it. It happens to grown-ups too. We’ve followed both paths and seen what they would do to Maya, to Petra and to her mum. Has it ever been hard for you to tell the truth? What helped you then? If you don’t want to talk about it now, you don’t have to.",
+  "takeaway": "When something goes wrong, say it straight away: “This happened, and I’m sorry.”",
+  "research": "S. Lecce and colleagues (2014) talked with nine- and ten-year-olds about what characters in stories think and why they act as they do. Afterwards the children were better at understanding other people’s thinking, and still were two months later. The study doesn’t show that children behave more honestly after a conversation like this.",
   "stimulusKind": "read"
 }

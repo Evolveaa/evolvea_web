@@ -14,57 +14,57 @@
     "Perspective-taking"
   ],
   "skills": [
-    "Seeing through someone else's eyes",
-    "Thinking about what's fair",
+    "Seeing through someone else’s eyes",
+    "Thinking about what’s fair",
     "Sorting out disagreements",
     "Negotiating",
     "Listening with empathy"
   ],
   "materials": "None",
-  "setup": "Today we're going to think about a tricky problem that a brother and sister had. Listen carefully, and then we'll talk about what they could do.",
+  "setup": "Today we’re going to think about a tricky problem that a brother and sister had. Listen carefully, and then we’ll talk about what they could do.",
   "stimulusLabel": "Story to read aloud",
-  "stimulus": "Matej and Petra came home from school hungry. Mum had left them a slice of pizza in the fridge, just one. They both really wanted it.\n\n\"I'm starving,\" said Matej. \"I got back late from football and I haven't eaten all day.\" Petra shook her head. \"I missed lunch because we were on a school trip, so I'm starving too!\"\n\nThey stared at the slice of pizza. Matej wanted to cut it in half, but Petra said, \"Half won't fill either of us up.\" Petra wanted to toss a coin, but Matej said, \"That's not fair. Why should luck decide?\"\n\nThey also had one tablet, which their parents let them share. Matej needed it for his homework. Petra wanted to watch her favourite show. They both still had some time before dinner.\n\nThey looked at each other. How could they sort it out so that they'd both be happy?",
+  "stimulus": "Matej and Petra came home from school hungry. Mum had left them a slice of pizza in the fridge, just one. They both really wanted it.\n\n“I’m starving,” said Matej. “I got back late from football and I haven’t eaten all day.” Petra shook her head. “I missed lunch because we were on a school trip, so I’m starving too!”\n\nThey stared at the slice of pizza. Matej wanted to cut it in half, but Petra said, “Half won’t fill either of us up.” Petra wanted to toss a coin, but Matej said, “That’s not fair. Why should luck decide?”\n\nThey also had one tablet, which their parents let them share. Matej needed it for his homework. Petra wanted to watch her favourite show. They both still had some time before dinner.\n\nThey looked at each other. How could they sort it out so that they’d both be happy?",
   "questions": [
     {
       "type": "open",
-      "text": "Why do you think it wasn't enough just to cut the pizza in half?",
-      "purpose": "Understanding why equal shares don't solve the problem",
+      "text": "Why do you think it wasn’t enough just to cut the pizza in half?",
+      "purpose": "Understanding why equal shares don’t solve the problem",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Because they're both starving and half a slice wouldn't fill them up, they'd still be hungry after.",
-          "why": "The child sees that the trouble isn't the cutting, it's whether the share is enough to fill anyone up.",
-          "next": "You're saying an equal share might still not be enough. So what would be fair when they're both hungry?"
+          "quote": "Because they’re both starving and half a slice wouldn’t fill them up, they’d still be hungry after.",
+          "why": "The child sees that the trouble isn’t the cutting, it’s whether the share is enough to fill anyone up.",
+          "next": "You’re saying an equal share might still not be enough. So what would be fair when they’re both hungry?"
         },
         {
           "tier": "strong",
-          "quote": "Because half's too small. They both want the whole slice.",
+          "quote": "Because half’s too small. They both want the whole slice.",
           "why": "The child has found the heart of the argument: each of them needs more than half.",
-          "next": "One slice and two hungry people, that's the snag. Can you think of anything else they could do besides cutting it?"
+          "next": "One slice and two hungry people, that’s the snag. Can you think of anything else they could do besides cutting it?"
         },
         {
           "tier": "partial",
-          "quote": "Because they're both hungry and there's not enough pizza.",
-          "why": "The child names the shortage, but doesn't explain why cutting it doesn't help.",
-          "next": "There isn't enough for two. How would each of them feel after eating just half?"
+          "quote": "Because they’re both hungry and there’s not enough pizza.",
+          "why": "The child names the shortage, but doesn’t explain why cutting it doesn’t help.",
+          "next": "There isn’t enough for two. How would each of them feel after eating just half?"
         },
         {
           "tier": "partial",
-          "quote": "Petra said it wouldn't fill them up. She didn't want to cut it.",
-          "why": "The child remembers a detail from the story, but doesn't explain the reason behind it.",
-          "next": "You remember what Petra said. Why wouldn't half fill them up, do you think?"
+          "quote": "Petra said it wouldn’t fill them up. She didn’t want to cut it.",
+          "why": "The child remembers a detail from the story, but doesn’t explain the reason behind it.",
+          "next": "You remember what Petra said. Why wouldn’t half fill them up, do you think?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know, maybe they just didn't want to.",
-          "why": "The child hasn't used what the story tells us yet.",
-          "next": "No, they didn't. Let's imagine it together: you're starving and you get half a slice, so what does your tummy say?"
+          "quote": "I don’t know, maybe they just didn’t want to.",
+          "why": "The child hasn’t used what the story tells us yet.",
+          "next": "No, they didn’t. Let’s imagine it together: you’re starving and you get half a slice, so what does your tummy say?"
         },
         {
           "tier": "needs",
-          "quote": "Because it'd be weird.",
-          "why": "The child doesn't give a reason linked to hunger, being full or fairness.",
-          "next": "It'd be a tiny meal. Let's think about Matej together: he hasn't eaten all day, so how would he feel after half a slice?"
+          "quote": "Because it’d be weird.",
+          "why": "The child doesn’t give a reason linked to hunger, being full or fairness.",
+          "next": "It’d be a tiny meal. Let’s think about Matej together: he hasn’t eaten all day, so how would he feel after half a slice?"
         }
       ]
     },
@@ -75,39 +75,39 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "I don't think it's fair, because it's just luck, and we know Matej hasn't eaten all day. The one who needs it most should get it.",
+          "quote": "I don’t think it’s fair, because it’s just luck, and we know Matej hasn’t eaten all day. The one who needs it most should get it.",
           "why": "The child turns down the coin because it ignores something important we know: what each of them needs.",
-          "next": "For you it matters who needs it more. How could they find that out when they're both hungry?"
+          "next": "For you it matters who needs it more. How could they find that out when they’re both hungry?"
         },
         {
           "tier": "strong",
-          "quote": "It's just luck, so neither of them really decides. But Matej's hungrier, so maybe he should have it.",
+          "quote": "It’s just luck, so neither of them really decides. But Matej’s hungrier, so maybe he should have it.",
           "why": "The child sees that luck decides and moves towards a solution based on need.",
-          "next": "You noticed the coin doesn't know who's hungry. When do you think tossing a coin would be fair?"
+          "next": "You noticed the coin doesn’t know who’s hungry. When do you think tossing a coin would be fair?"
         },
         {
           "tier": "partial",
-          "quote": "It's sort of fair, because they've both got the same chance of winning.",
-          "why": "The child sees that the chances are equal, but doesn't compare that with what each of them needs.",
-          "next": "They'd have the same chance. Does it matter as well how hungry each of them is?"
+          "quote": "It’s sort of fair, because they’ve both got the same chance of winning.",
+          "why": "The child sees that the chances are equal, but doesn’t compare that with what each of them needs.",
+          "next": "They’d have the same chance. Does it matter as well how hungry each of them is?"
         },
         {
           "tier": "partial",
-          "quote": "It's fair. It's fifty-fifty.",
-          "why": "For the child, fair means an equal chance, and the situation isn't considered yet.",
-          "next": "Fifty-fifty, so the chances are equal. Do you remember why Matej didn't like the idea?"
+          "quote": "It’s fair. It’s fifty-fifty.",
+          "why": "For the child, fair means an equal chance, and the situation isn’t considered yet.",
+          "next": "Fifty-fifty, so the chances are equal. Do you remember why Matej didn’t like the idea?"
         },
         {
           "tier": "needs",
           "quote": "I guess it could work? Like heads or tails?",
-          "why": "The child describes how it's done, but doesn't judge it yet.",
-          "next": "That's how you'd do it, heads or tails. Let's try it together: Matej loses the toss, so what does he say?"
+          "why": "The child describes how it’s done, but doesn’t judge it yet.",
+          "next": "That’s how you’d do it, heads or tails. Let’s try it together: Matej loses the toss, so what does he say?"
         },
         {
           "tier": "needs",
-          "quote": "No, because... maybe he doesn't like coins?",
-          "why": "The child misses what the argument is about and makes up a reason that isn't in the story.",
-          "next": "Something about it did bother him. Let's work it out together: what did he mean by \"Why should luck decide?\""
+          "quote": "No, because... maybe he doesn’t like coins?",
+          "why": "The child misses what the argument is about and makes up a reason that isn’t in the story.",
+          "next": "Something about it did bother him. Let’s work it out together: what did he mean by “Why should luck decide?”"
         }
       ]
     },
@@ -120,7 +120,7 @@
           "tier": "strong",
           "quote": "They could take turns. Matej does his homework first, for like fifteen minutes, and then Petra watches her show. Then they both get to use it.",
           "why": "The child suggests a practical solution: they share out the time and both get what they need.",
-          "next": "You're not sharing out the tablet, you're sharing out the time. How would they know when to swap?"
+          "next": "You’re not sharing out the tablet, you’re sharing out the time. How would they know when to swap?"
         },
         {
           "tier": "strong",
@@ -131,33 +131,33 @@
         {
           "tier": "partial",
           "quote": "Maybe take turns? Or they each have it half the time.",
-          "why": "The right idea (taking turns), but the child doesn't say exactly how it would work.",
+          "why": "The right idea (taking turns), but the child doesn’t say exactly how it would work.",
           "next": "Taking turns, half the time each. How would each of them know when their time was up?"
         },
         {
           "tier": "partial",
           "quote": "They could both use it? At the same time?",
-          "why": "The child hasn't considered that the tablet can't do both things at once.",
+          "why": "The child hasn’t considered that the tablet can’t do both things at once.",
           "next": "Together would be quickest. How would it work with a show and homework on one screen?"
         },
         {
           "tier": "needs",
           "quote": "Matej could have it, I guess.",
           "why": "The child gives the tablet to one of them, and the question of fairness stays open.",
-          "next": "Homework does have to get done. Let's look at it from Petra's side together: what would she need so she's happy too?"
+          "next": "Homework does have to get done. Let’s look at it from Petra’s side together: what would she need so she’s happy too?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. Maybe they'd have a fight?",
-          "why": "The child predicts an argument, but doesn't suggest a solution yet.",
-          "next": "That could happen if they haven't got a plan. Let's make one together: who'd go first?"
+          "quote": "I don’t know. Maybe they’d have a fight?",
+          "why": "The child predicts an argument, but doesn’t suggest a solution yet.",
+          "next": "That could happen if they haven’t got a plan. Let’s make one together: who’d go first?"
         }
       ]
     },
     {
       "type": "distancing",
-      "text": "Think of a time when you and your brother, sister or friend both wanted the same thing at the same time. What was it, and how did you sort it out? Or didn't you?",
-      "purpose": "Linking the story to your child's own experience",
+      "text": "Think of a time when you and your brother, sister or friend both wanted the same thing at the same time. What was it, and how did you sort it out? Or didn’t you?",
+      "purpose": "Linking the story to your child’s own experience",
       "answers": [
         {
           "tier": "strong",
@@ -169,13 +169,13 @@
           "tier": "strong",
           "quote": "Me and my friend both wanted the same swing. We timed it, she had five minutes and then I had five minutes, so it was fair.",
           "why": "The child remembers a real situation and a fair solution with clear times.",
-          "next": "You timed it, so everyone knew whose turn it was. What would you do if someone didn't want to get off?"
+          "next": "You timed it, so everyone knew whose turn it was. What would you do if someone didn’t want to get off?"
         },
         {
           "tier": "partial",
           "quote": "Me and my sister wanted to watch different things. We watched hers first and then mine.",
           "why": "The child describes a similar solution, but not how they agreed or decided on the order.",
-          "next": "Hers first and then yours. How did you decide who'd go first?"
+          "next": "Hers first and then yours. How did you decide who’d go first?"
         },
         {
           "tier": "partial",
@@ -186,20 +186,20 @@
         {
           "tier": "needs",
           "quote": "I think I wanted some sweets and so did my brother.",
-          "why": "The memory is hazy, and the child doesn't say how it ended.",
-          "next": "You both fancied something sweet. Let's try to remember together: did you both get some, or did someone miss out?"
+          "why": "The memory is hazy, and the child doesn’t say how it ended.",
+          "next": "You both fancied something sweet. Let’s try to remember together: did you both get some, or did someone miss out?"
         },
         {
           "tier": "needs",
-          "quote": "I can't remember.",
-          "why": "Nothing comes to mind, or the child doesn't feel like talking.",
-          "next": "That's all right. Let's look at this week together: is there anything at home that two of us want at once?"
+          "quote": "I can’t remember.",
+          "why": "Nothing comes to mind, or the child doesn’t feel like talking.",
+          "next": "That’s all right. Let’s look at this week together: is there anything at home that two of us want at once?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Imagine you're giving Matej and Petra advice about the pizza and the tablet. What would help them both feel that the solution really is fair? Tell me one thing.",
+      "text": "Imagine you’re giving Matej and Petra advice about the pizza and the tablet. What would help them both feel that the solution really is fair? Tell me one thing.",
       "purpose": "Naming when a solution feels fair to both people",
       "answers": [
         {
@@ -210,9 +210,9 @@
         },
         {
           "tier": "strong",
-          "quote": "They should both get something they wanted, even if it's not everything. Like Matej gets the pizza and a bit of tablet time, and Petra gets the tablet and a snack later.",
+          "quote": "They should both get something they wanted, even if it’s not everything. Like Matej gets the pizza and a bit of tablet time, and Petra gets the tablet and a snack later.",
           "why": "The child makes sure both of them get at least part of what they wanted, in both arguments.",
-          "next": "You don't want either of them to feel they've lost. What could each of them get straight away?"
+          "next": "You don’t want either of them to feel they’ve lost. What could each of them get straight away?"
         },
         {
           "tier": "partial",
@@ -222,50 +222,50 @@
         },
         {
           "tier": "partial",
-          "quote": "Whoever's hungriest gets the pizza first.",
+          "quote": "Whoever’s hungriest gets the pizza first.",
           "why": "The child has a rule for fairness, but only for the pizza so far.",
-          "next": "That's a rule for the pizza: hunger decides. What would the rule be for the tablet?"
+          "next": "That’s a rule for the pizza: hunger decides. What would the rule be for the tablet?"
         },
         {
           "tier": "needs",
           "quote": "That they like it? Or... that they stop fighting?",
-          "why": "The child senses that both of them should feel all right about it, but hasn't found the words for fairness yet.",
-          "next": "You want them both to feel all right about it. Let's finish this for Petra together: \"It's fair, because...\""
+          "why": "The child senses that both of them should feel all right about it, but hasn’t found the words for fairness yet.",
+          "next": "You want them both to feel all right about it. Let’s finish this for Petra together: “It’s fair, because...”"
         },
         {
           "tier": "needs",
           "quote": "They should take turns.",
-          "why": "The child repeats a way of solving it, but doesn't talk about how it feels for each of them.",
-          "next": "Taking turns means someone has to wait. Let's think about that one together: what would make the waiting easier?"
+          "why": "The child repeats a way of solving it, but doesn’t talk about how it feels for each of them.",
+          "next": "Taking turns means someone has to wait. Let’s think about that one together: what would make the waiting easier?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Imagine you're Matej or Petra. What would you want the other one to understand about your side before you agree on a plan?",
-      "purpose": "Looking at things through someone else's eyes before agreeing",
+      "text": "Imagine you’re Matej or Petra. What would you want the other one to understand about your side before you agree on a plan?",
+      "purpose": "Looking at things through someone else’s eyes before agreeing",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Matej would want Petra to know he hasn't eaten since this morning and he's not just being greedy. And Petra would want him to know she's been looking forward to her show all day.",
+          "quote": "Matej would want Petra to know he hasn’t eaten since this morning and he’s not just being greedy. And Petra would want him to know she’s been looking forward to her show all day.",
           "why": "The child can put both points of view into words and takes each of them seriously.",
-          "next": "You're speaking up for both of them. How could one of them say it in a single sentence, so the other one really listens?"
+          "next": "You’re speaking up for both of them. How could one of them say it in a single sentence, so the other one really listens?"
         },
         {
           "tier": "strong",
-          "quote": "If I was Petra, I'd want him to know I didn't have any lunch and I just want to have a rest.",
+          "quote": "If I was Petra, I’d want him to know I didn’t have any lunch and I just want to have a rest.",
           "why": "The child says what Petra needs and gives a reason that Matej might not see.",
-          "next": "You're giving the reason, not just what Petra wants. When has it helped you to hear why someone wanted something?"
+          "next": "You’re giving the reason, not just what Petra wants. When has it helped you to hear why someone wanted something?"
         },
         {
           "tier": "partial",
-          "quote": "I'd want them to know they're both hungry and they both want something, so nobody's being mean.",
-          "why": "The child accepts that both of them have a point, but doesn't say why it matters to each of them.",
-          "next": "So neither of them is being mean. What would help each of them see how the other one's day has been?"
+          "quote": "I’d want them to know they’re both hungry and they both want something, so nobody’s being mean.",
+          "why": "The child accepts that both of them have a point, but doesn’t say why it matters to each of them.",
+          "next": "So neither of them is being mean. What would help each of them see how the other one’s day has been?"
         },
         {
           "tier": "partial",
-          "quote": "I'd want them to know I really wanted it.",
+          "quote": "I’d want them to know I really wanted it.",
           "why": "The child names the wish, but not the reason behind it.",
           "next": "You really wanted it. What reason would you add, so the other one gets why?"
         },
@@ -273,19 +273,19 @@
           "tier": "needs",
           "quote": "That they should wait.",
           "why": "The child goes straight to what should be done, and not yet to what the other one should understand.",
-          "next": "So you'd want your turn first. Let's try it together: you're Matej and I'm Petra, so what should I know about your day?"
+          "next": "So you’d want your turn first. Let’s try it together: you’re Matej and I’m Petra, so what should I know about your day?"
         },
         {
           "tier": "needs",
-          "quote": "That it's not fair.",
-          "why": "The child names the feeling, but not what's behind it.",
-          "next": "They could both be feeling that. Let's add a reason together: \"It's not fair, because...\" How would you finish it?"
+          "quote": "That it’s not fair.",
+          "why": "The child names the feeling, but not what’s behind it.",
+          "next": "They could both be feeling that. Let’s add a reason together: “It’s not fair, because...” How would you finish it?"
         }
       ]
     }
   ],
-  "wrapup": "When two people want the same thing and there isn't enough for both, sometimes even equal shares don't help. Matej and Petra first needed to hear why it mattered to the other one. Next time you're sharing with someone, tell each other your reasons first. When might that happen this week?",
+  "wrapup": "When two people want the same thing and there isn’t enough for both, sometimes even equal shares don’t help. Matej and Petra first needed to hear why it mattered to the other one. Next time you’re sharing with someone, tell each other your reasons first. When might that happen this week?",
   "takeaway": "When two of you want the same thing, first tell each other why you need it.",
-  "research": "S. Lecce and colleagues (2014) found that nine- and ten-year-olds got better at understanding other people when an adult talked with them about what the characters in stories were thinking and why they wanted something. That's why you ask about both children's reasons here too. The study didn't measure whether children then argue less or find it easier to share.",
+  "research": "S. Lecce and colleagues (2014) found that nine- and ten-year-olds got better at understanding other people when an adult talked with them about what the characters in stories were thinking and why they wanted something. That’s why you ask about both children’s reasons here too. The study didn’t measure whether children then argue less or find it easier to share.",
   "stimulusKind": "read"
 }

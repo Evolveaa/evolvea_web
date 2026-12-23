@@ -20,50 +20,50 @@
     "Reasoning about causes"
   ],
   "materials": "None",
-  "setup": "Today we're going to listen to a story about a boy called Matej, who has a big problem just before a bike race. While I'm reading, think about what Matej could do to sort it out.",
+  "setup": "Today we’re going to listen to a story about a boy called Matej, who has a big problem just before a bike race. While I’m reading, think about what Matej could do to sort it out.",
   "stimulusLabel": "Story to read aloud",
-  "stimulus": "Matej was excited. Today was the school bike race, and he'd been training for weeks. He got to the park early, rode a few laps to warm up, and felt sure of himself.\n\nThen, click! Something wasn't right. His chain had slipped off the cogs. He stopped and looked down. The chain was hanging loose, and it was filthy. The race was due to start in fifteen minutes.\n\nMatej sat down on the grass and thought hard. \"I could try to push the chain back on with a stick,\" he said to himself. \"Or I could run and find my dad, he's somewhere in the crowd. Or I could ask one of the other kids to help me. Or... maybe I'll just ride it anyway and see what happens.\"\n\nHe looked at his bike. He looked at the sign that said START. He looked at the other children, who were stretching and checking their bikes. Matej knew he had to decide quickly. Which plan was the best one?",
+  "stimulus": "Matej was excited. Today was the school bike race, and he’d been training for weeks. He got to the park early, rode a few laps to warm up, and felt sure of himself.\n\nThen, click! Something wasn’t right. His chain had slipped off the cogs. He stopped and looked down. The chain was hanging loose, and it was filthy. The race was due to start in fifteen minutes.\n\nMatej sat down on the grass and thought hard. “I could try to push the chain back on with a stick,” he said to himself. “Or I could run and find my dad, he’s somewhere in the crowd. Or I could ask one of the other kids to help me. Or... maybe I’ll just ride it anyway and see what happens.”\n\nHe looked at his bike. He looked at the sign that said START. He looked at the other children, who were stretching and checking their bikes. Matej knew he had to decide quickly. Which plan was the best one?",
   "questions": [
     {
       "type": "recall",
-      "text": "What was Matej's problem?",
+      "text": "What was Matej’s problem?",
       "purpose": "Checking that your child has caught the main problem in the story",
       "answers": [
         {
           "tier": "strong",
-          "quote": "His chain came off and it's just hanging there, so he can't ride, and the race is starting any minute.",
-          "why": "The child names the problem, what it causes and why it's urgent (there isn't much time).",
-          "next": "The chain's off, he can't ride and the race is about to start. Which of those would worry you most?"
+          "quote": "His chain came off and it’s just hanging there, so he can’t ride, and the race is starting any minute.",
+          "why": "The child names the problem, what it causes and why it’s urgent (there isn’t much time).",
+          "next": "The chain’s off, he can’t ride and the race is about to start. Which of those would worry you most?"
         },
         {
           "tier": "strong",
-          "quote": "His chain came off and he's got a race in a minute.",
+          "quote": "His chain came off and he’s got a race in a minute.",
           "why": "Short and accurate: both the fault and the time pressure are there.",
-          "next": "The chain's off and the clock's ticking. How do you think Matej feels right now?"
+          "next": "The chain’s off and the clock’s ticking. How do you think Matej feels right now?"
         },
         {
           "tier": "partial",
-          "quote": "His chain's broken.",
-          "why": "The child has found the trouble with the chain, but says \"broken\" when it has slipped off the cogs. Close, but not quite it.",
-          "next": "It is the chain. It's still in one piece though, so what's happened to it?"
+          "quote": "His chain’s broken.",
+          "why": "The child has found the trouble with the chain, but says “broken” when it has slipped off the cogs. Close, but not quite it.",
+          "next": "It is the chain. It’s still in one piece though, so what’s happened to it?"
         },
         {
           "tier": "partial",
-          "quote": "Something's wrong with his bike before the race.",
-          "why": "The child has caught the situation, but hasn't named the actual problem.",
-          "next": "Something's wrong, and just before the race too. Which part of the bike is it?"
+          "quote": "Something’s wrong with his bike before the race.",
+          "why": "The child has caught the situation, but hasn’t named the actual problem.",
+          "next": "Something’s wrong, and just before the race too. Which part of the bike is it?"
         },
         {
           "tier": "needs",
-          "quote": "He can't ride his bike.",
+          "quote": "He can’t ride his bike.",
           "why": "The child gives the result, but not the problem itself (the chain has come off).",
-          "next": "He can't, and that's bad news before a race. I'll read you the bit with the click again: what came off?"
+          "next": "He can’t, and that’s bad news before a race. I’ll read you the bit with the click again: what came off?"
         },
         {
           "tier": "needs",
-          "quote": "The chain's dirty.",
-          "why": "The child has noticed a detail (the chain is filthy in the story), but not why the bike won't work.",
-          "next": "It is, it's filthy. Let's picture it together: it should be sitting on the cogs, so where is it now?"
+          "quote": "The chain’s dirty.",
+          "why": "The child has noticed a detail (the chain is filthy in the story), but not why the bike won’t work.",
+          "next": "It is, it’s filthy. Let’s picture it together: it should be sitting on the cogs, so where is it now?"
         }
       ]
     },
@@ -72,7 +72,7 @@
       "text": "Matej thought of four different ways to sort out his bike. Can you tell me what they were?",
       "aid": {
         "kind": "parent",
-        "text": "Matej's four ideas:\n1. push the chain back on with a stick\n2. find his dad in the crowd\n3. ask another kid for help\n4. ride it anyway and see what happens"
+        "text": "Matej’s four ideas:\n1. push the chain back on with a stick\n2. find his dad in the crowd\n3. ask another kid for help\n4. ride it anyway and see what happens"
       },
       "purpose": "Keeping several things from the story in mind at once",
       "answers": [
@@ -86,31 +86,31 @@
           "tier": "strong",
           "quote": "Get his dad, ask another kid, use a stick, or just ride it like it is.",
           "why": "All four options are there, just in a different order.",
-          "next": "That's all four, in your own order. Pick one: what would happen if he did it?"
+          "next": "That’s all four, in your own order. Pick one: what would happen if he did it?"
         },
         {
           "tier": "partial",
           "quote": "He could fix it himself with a stick, or ask his dad or another kid.",
-          "why": "The child names three of the four options. \"Ride it anyway\" is missing.",
-          "next": "You've got the stick and two people to ask. What if he didn't do anything to the chain at all?"
+          "why": "The child names three of the four options. “Ride it anyway” is missing.",
+          "next": "You’ve got the stick and two people to ask. What if he didn’t do anything to the chain at all?"
         },
         {
           "tier": "partial",
           "quote": "He could get his dad or some kid, or poke it back on with a stick.",
-          "why": "Three options are right, the fourth (\"ride it anyway\") is missing.",
-          "next": "Dad, another kid and the stick, that's three. The fourth one began: \"Maybe I'll just...\" How did it go on?"
+          "why": "Three options are right, the fourth (“ride it anyway”) is missing.",
+          "next": "Dad, another kid and the stick, that’s three. The fourth one began: “Maybe I’ll just...” How did it go on?"
         },
         {
           "tier": "needs",
           "quote": "He could ask for help or try and fix it.",
           "why": "A general summary. The idea is right, but none of the four options is named exactly.",
-          "next": "Asking and fixing were both in there. Let's split them up together: who could he ask?"
+          "next": "Asking and fixing were both in there. Let’s split them up together: who could he ask?"
         },
         {
           "tier": "needs",
-          "quote": "He'll go and get his dad.",
-          "why": "The child names one option and hasn't noticed yet that Matej had several to choose from.",
-          "next": "Finding Dad is one of them. I'll read you that bit again, so shall we count the ideas on our fingers together?"
+          "quote": "He’ll go and get his dad.",
+          "why": "The child names one option and hasn’t noticed yet that Matej had several to choose from.",
+          "next": "Finding Dad is one of them. I’ll read you that bit again, so shall we count the ideas on our fingers together?"
         }
       ]
     },
@@ -121,15 +121,15 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "He'd get his hands all mucky and it still might not go on properly, or he'd hurt his fingers on the cogs. It might work, but it'd be really hard.",
-          "why": "The child weighs up several consequences (dirt, the risk of getting hurt, how hard it is) and knows the result isn't certain.",
-          "next": "You're picturing the muck, his fingers and whether it'd work at all. So would you try it if you were him?"
+          "quote": "He’d get his hands all mucky and it still might not go on properly, or he’d hurt his fingers on the cogs. It might work, but it’d be really hard.",
+          "why": "The child weighs up several consequences (dirt, the risk of getting hurt, how hard it is) and knows the result isn’t certain.",
+          "next": "You’re picturing the muck, his fingers and whether it’d work at all. So would you try it if you were him?"
         },
         {
           "tier": "strong",
-          "quote": "It might work, but it's messy and it could take too long, because the race is nearly starting.",
+          "quote": "It might work, but it’s messy and it could take too long, because the race is nearly starting.",
           "why": "The child thinks realistically and takes time into account.",
-          "next": "You're keeping an eye on the time as well. If he spends ten minutes on the chain, what happens then?"
+          "next": "You’re keeping an eye on the time as well. If he spends ten minutes on the chain, what happens then?"
         },
         {
           "tier": "partial",
@@ -139,21 +139,21 @@
         },
         {
           "tier": "partial",
-          "quote": "The chain could come off again when he's riding.",
+          "quote": "The chain could come off again when he’s riding.",
           "why": "The child thinks ahead and sees a risk, but skips the part where the chain goes back on.",
-          "next": "You're one step ahead, it might come off again. And would he even get it on with just a stick?"
+          "next": "You’re one step ahead, it might come off again. And would he even get it on with just a stick?"
         },
         {
           "tier": "needs",
           "quote": "It might break.",
-          "why": "A vague worry. The child doesn't say how it would happen or how likely it is.",
-          "next": "Something might get damaged. Let's go slowly together: he pushes the chain with the stick, and what does it do?"
+          "why": "A vague worry. The child doesn’t say how it would happen or how likely it is.",
+          "next": "Something might get damaged. Let’s go slowly together: he pushes the chain with the stick, and what does it do?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know.",
-          "why": "The child doesn't want to guess and needs smaller steps.",
-          "next": "It's hard if you've never tried it. Let's imagine it together: the chain's heavy and greasy, so what does it do when you poke it?"
+          "quote": "I don’t know.",
+          "why": "The child doesn’t want to guess and needs smaller steps.",
+          "next": "It’s hard if you’ve never tried it. Let’s imagine it together: the chain’s heavy and greasy, so what does it do when you poke it?"
         }
       ]
     },
@@ -164,39 +164,39 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "The pedals would just go round and round but the bike wouldn't go, because the chain joins the pedals to the wheel. He'd probably wobble and fall off.",
+          "quote": "The pedals would just go round and round but the bike wouldn’t go, because the chain joins the pedals to the wheel. He’d probably wobble and fall off.",
           "why": "The child understands how a bike works and also thinks about what could happen to the rider.",
           "next": "You know what the chain joins together. When could riding like that get dangerous?"
         },
         {
           "tier": "strong",
-          "quote": "He'd pedal but the wheel wouldn't turn, because the chain's what makes it go.",
+          "quote": "He’d pedal but the wheel wouldn’t turn, because the chain’s what makes it go.",
           "why": "The child clearly understands what the chain does and gives a realistic result.",
-          "next": "So the pedals turn and the wheel doesn't. What would you tell Matej if he wanted to ride it anyway?"
+          "next": "So the pedals turn and the wheel doesn’t. What would you tell Matej if he wanted to ride it anyway?"
         },
         {
           "tier": "partial",
-          "quote": "The bike wouldn't go and he'd lose the race.",
+          "quote": "The bike wouldn’t go and he’d lose the race.",
           "why": "The result is right, but the reason is missing.",
-          "next": "He'd lose if the bike didn't go. What does the chain do that makes a bike go?"
+          "next": "He’d lose if the bike didn’t go. What does the chain do that makes a bike go?"
         },
         {
           "tier": "partial",
-          "quote": "He'd fall off or crash.",
+          "quote": "He’d fall off or crash.",
           "why": "The child gives a consequence, but not the reason for it.",
           "next": "He might well fall. What would be different about pedalling without a chain?"
         },
         {
           "tier": "needs",
-          "quote": "It'd be broken.",
-          "why": "A vague answer. It doesn't say how a bike works or what would really happen.",
-          "next": "It wouldn't work the way it should. Let's do it together: your feet push the pedals round, and what has to move next?"
+          "quote": "It’d be broken.",
+          "why": "A vague answer. It doesn’t say how a bike works or what would really happen.",
+          "next": "It wouldn’t work the way it should. Let’s do it together: your feet push the pedals round, and what has to move next?"
         },
         {
           "tier": "needs",
-          "quote": "He couldn't race.",
+          "quote": "He couldn’t race.",
           "why": "The child gives the result, but the reason is still missing.",
-          "next": "No, he couldn't. Let's find out why together: how does the push from your feet get to the back wheel?"
+          "next": "No, he couldn’t. Let’s find out why together: how does the push from your feet get to the back wheel?"
         }
       ]
     },
@@ -207,15 +207,15 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "They could help him get the chain back on, or they might have a tool, or they could hold the bike while he does it. Or maybe they're better at fixing bikes than him.",
+          "quote": "They could help him get the chain back on, or they might have a tool, or they could hold the bike while he does it. Or maybe they’re better at fixing bikes than him.",
           "why": "The child imagines several ways of helping and knows that another child might have tools or experience.",
-          "next": "You've thought of tools, know-how and an extra pair of hands. What could Matej say to get help straight away?"
+          "next": "You’ve thought of tools, know-how and an extra pair of hands. What could Matej say to get help straight away?"
         },
         {
           "tier": "strong",
-          "quote": "They could help put the chain on, or maybe they've done it before.",
+          "quote": "They could help put the chain on, or maybe they’ve done it before.",
           "why": "The child suggests practical help and sees that experience matters.",
-          "next": "Maybe they've done it before. How could Matej quickly find out who has?"
+          "next": "Maybe they’ve done it before. How could Matej quickly find out who has?"
         },
         {
           "tier": "partial",
@@ -226,39 +226,39 @@
         {
           "tier": "partial",
           "quote": "They could go and get his dad.",
-          "why": "A sensible idea. The child doesn't say yet what could be done on the spot.",
-          "next": "That's help too. And until Dad gets there, what could the two of them try together?"
+          "why": "A sensible idea. The child doesn’t say yet what could be done on the spot.",
+          "next": "That’s help too. And until Dad gets there, what could the two of them try together?"
         },
         {
           "tier": "needs",
           "quote": "They could help him somehow.",
-          "why": "The answer repeats the question. There's no picture yet of what the help would look like.",
-          "next": "They could. Let's picture it together: they're standing by the bike and the chain's hanging down, so what could they hold?"
+          "why": "The answer repeats the question. There’s no picture yet of what the help would look like.",
+          "next": "They could. Let’s picture it together: they’re standing by the bike and the chain’s hanging down, so what could they hold?"
         },
         {
           "tier": "needs",
           "quote": "They could talk to Matej.",
-          "why": "A very general answer that doesn't deal with the practical problem yet.",
-          "next": "Talking can help when you're worried. Let's try being that kid together: what would you ask Matej about his bike?"
+          "why": "A very general answer that doesn’t deal with the practical problem yet.",
+          "next": "Talking can help when you’re worried. Let’s try being that kid together: what would you ask Matej about his bike?"
         }
       ]
     },
     {
       "type": "wh",
-      "text": "Why did Matej have to decide so quickly? What would have happened if he hadn't decided in time?",
+      "text": "Why did Matej have to decide so quickly? What would have happened if he hadn’t decided in time?",
       "purpose": "Understanding what makes the story tense and what a delay would mean",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Because the race was starting in fifteen minutes. If he didn't fix it he couldn't race at all, and he'd have done all that training for nothing.",
+          "quote": "Because the race was starting in fifteen minutes. If he didn’t fix it he couldn’t race at all, and he’d have done all that training for nothing.",
           "why": "The child names the time pressure, the consequence and why it would hurt.",
           "next": "Weeks of training, and only fifteen minutes left. Do you think that made it harder for him to choose?"
         },
         {
           "tier": "strong",
-          "quote": "Because it's starting soon, and if he doesn't fix it quick he'll miss the start.",
+          "quote": "Because it’s starting soon, and if he doesn’t fix it quick he’ll miss the start.",
           "why": "The child clearly links the time pressure to the consequence.",
-          "next": "The race won't wait for him. What happens to your thinking when you have to hurry?"
+          "next": "The race won’t wait for him. What happens to your thinking when you have to hurry?"
         },
         {
           "tier": "partial",
@@ -275,20 +275,20 @@
         {
           "tier": "needs",
           "quote": "Because he wanted to win.",
-          "why": "The child gives the reason he's racing, not the reason he's in a hurry.",
-          "next": "I expect he did. Let's listen to the bit about the time again together: how long did he have?"
+          "why": "The child gives the reason he’s racing, not the reason he’s in a hurry.",
+          "next": "I expect he did. Let’s listen to the bit about the time again together: how long did he have?"
         },
         {
           "tier": "needs",
-          "quote": "He'd be sad.",
-          "why": "The child has recognised a feeling, but hasn't linked it to the time or the start of the race.",
-          "next": "I think he would be. Let's imagine it together: the race starts and he's still fixing his bike, so what does he miss?"
+          "quote": "He’d be sad.",
+          "why": "The child has recognised a feeling, but hasn’t linked it to the time or the start of the race.",
+          "next": "I think he would be. Let’s imagine it together: the race starts and he’s still fixing his bike, so what does he miss?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Which of Matej's four ideas do you think was the best? Tell me why, too.",
+      "text": "Which of Matej’s four ideas do you think was the best? Tell me why, too.",
       "aid": {
         "kind": "read",
         "text": "There were four ideas:\n1. push the chain back on with a stick\n2. find his dad in the crowd\n3. ask another kid for help\n4. ride it anyway and see what happens"
@@ -297,51 +297,51 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Asking his dad, because he probably knows how to fix bikes and he'd be quick. And Matej won't hurt his fingers.",
+          "quote": "Asking his dad, because he probably knows how to fix bikes and he’d be quick. And Matej won’t hurt his fingers.",
           "why": "The choice is backed up by several things that matter (know-how, speed, safety).",
-          "next": "You're thinking about speed, safety and who knows how. What if he can't find his dad in the crowd?"
+          "next": "You’re thinking about speed, safety and who knows how. What if he can’t find his dad in the crowd?"
         },
         {
           "tier": "strong",
-          "quote": "I'd ask another kid, because they're already there and they might know how to do it, and he doesn't have to go looking for his dad.",
+          "quote": "I’d ask another kid, because they’re already there and they might know how to do it, and he doesn’t have to go looking for his dad.",
           "why": "A practical choice with a clear reason (someone close by, no time lost).",
-          "next": "You've picked someone who's right there. What if that kid doesn't know how to fix it?"
+          "next": "You’ve picked someone who’s right there. What if that kid doesn’t know how to fix it?"
         },
         {
           "tier": "partial",
           "quote": "His dad, because dads can fix everything.",
-          "why": "A sensible choice, but the reason is general and doesn't consider the time or where Dad is.",
+          "why": "A sensible choice, but the reason is general and doesn’t consider the time or where Dad is.",
           "next": "Dad might well know how. How long could it take to find him in the crowd?"
         },
         {
           "tier": "partial",
-          "quote": "It's better to ask for help than do it on your own.",
-          "why": "A sensible principle, but the child hasn't chosen one of the four ideas yet.",
-          "next": "You'd rather get help. Who would you ask first, his dad or one of the kids?"
+          "quote": "It’s better to ask for help than do it on your own.",
+          "why": "A sensible principle, but the child hasn’t chosen one of the four ideas yet.",
+          "next": "You’d rather get help. Who would you ask first, his dad or one of the kids?"
         },
         {
           "tier": "needs",
           "quote": "The stick, because then he can do it himself.",
           "why": "The child picks a tricky option without weighing up how hard it is or the time.",
-          "next": "It'd feel good to do it yourself. Let's imagine it together: a stick, a greasy chain and fifteen minutes, how would it go?"
+          "next": "It’d feel good to do it yourself. Let’s imagine it together: a stick, a greasy chain and fifteen minutes, how would it go?"
         },
         {
           "tier": "needs",
           "quote": "Just ride it.",
-          "why": "It sounds temptingly quick. The child hasn't linked it yet to the bike not moving without a chain.",
-          "next": "That would be the quickest start. Let's picture it together: he gets on and pedals, so what does the wheel do?"
+          "why": "It sounds temptingly quick. The child hasn’t linked it yet to the bike not moving without a chain.",
+          "next": "That would be the quickest start. Let’s picture it together: he gets on and pedals, so what does the wheel do?"
         }
       ]
     },
     {
       "type": "distancing",
       "text": "Has anything ever messed up your plans, like a broken bike, something that stopped working, or something missing just when you needed it? How did it get sorted out?",
-      "purpose": "Linking the story to your child's own experience of solving problems",
+      "purpose": "Linking the story to your child’s own experience of solving problems",
       "answers": [
         {
           "tier": "strong",
-          "quote": "My lace snapped right before football and I couldn't play. Mum tied a knot in it really quick and then I could run. It wasn't perfect but it was OK.",
-          "why": "The child's own story has the same shape as Matej's (a goal, something in the way, a quick fix, not much time).",
+          "quote": "My lace snapped right before football and I couldn’t play. Mum tied a knot in it really quick and then I could run. It wasn’t perfect but it was OK.",
+          "why": "The child’s own story has the same shape as Matej’s (a goal, something in the way, a quick fix, not much time).",
           "next": "You had a game to get to, a snapped lace and a quick fix. How did you know the knot would do?"
         },
         {
@@ -352,7 +352,7 @@
         },
         {
           "tier": "partial",
-          "quote": "I couldn't find my pencil case and I needed it for school.",
+          "quote": "I couldn’t find my pencil case and I needed it for school.",
           "why": "The child names a problem, but not how it was solved.",
           "next": "Just when you needed it. What did you do then?"
         },
@@ -364,21 +364,21 @@
         },
         {
           "tier": "needs",
-          "quote": "I don't think anything like that's ever happened to me.",
-          "why": "The child can't think of an example. They may not have linked the question to their own life, or may not feel like talking.",
-          "next": "It can be something tiny. Let's try to remember together: has a tablet ever run out of battery just when you needed it?"
+          "quote": "I don’t think anything like that’s ever happened to me.",
+          "why": "The child can’t think of an example. They may not have linked the question to their own life, or may not feel like talking.",
+          "next": "It can be something tiny. Let’s try to remember together: has a tablet ever run out of battery just when you needed it?"
         },
         {
           "tier": "needs",
           "quote": "I broke my toy and I cried.",
           "why": "The child names a problem and a feeling, but not a solution or what they did themselves.",
-          "next": "I'm sorry, that sounds sad. Shall we think together about what could be done with a toy like that?"
+          "next": "I’m sorry, that sounds sad. Shall we think together about what could be done with a toy like that?"
         }
       ]
     }
   ],
-  "wrapup": "Matej didn't have much time, but he still stopped to think about all the things he could do. When something goes wrong for you, you can do the same: come up with at least two ideas, imagine how they'd turn out, and only then choose. When might that come in handy?",
+  "wrapup": "Matej didn’t have much time, but he still stopped to think about all the things he could do. When something goes wrong for you, you can do the same: come up with at least two ideas, imagine how they’d turn out, and only then choose. When might that come in handy?",
   "takeaway": "When something goes wrong, think of two ideas first and only then choose.",
-  "research": "Schoolchildren remember a story by the way it's built: a problem, attempts to solve it and an outcome (Stein and Glenn, 1979). Matej's story stops at the problem on purpose, so that your child is the one who compares the solutions. The study looked at how children understand and remember stories. It doesn't claim that this teaches them to solve problems in real life, which is why the last question asks about that separately.",
+  "research": "Schoolchildren remember a story by the way it’s built: a problem, attempts to solve it and an outcome (Stein and Glenn, 1979). Matej’s story stops at the problem on purpose, so that your child is the one who compares the solutions. The study looked at how children understand and remember stories. It doesn’t claim that this teaches them to solve problems in real life, which is why the last question asks about that separately.",
   "stimulusKind": "read"
 }

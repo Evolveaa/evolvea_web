@@ -19,35 +19,35 @@
     "Explaining how you worked it out"
   ],
   "materials": "Nothing needed: the clues and the suspects are on screen. Optional: small props (cookie crumbs, a paper paw print, a note).",
-  "setup": "We're going to solve a mystery together. Somebody took the cookies from the kitchen counter and left some clues behind. I'll read them to you bit by bit, and you'll think about what they tell us.",
+  "setup": "We’re going to solve a mystery together. Somebody took the cookies from the kitchen counter and left some clues behind. I’ll read them to you bit by bit, and you’ll think about what they tell us.",
   "stimulusLabel": "The puzzle",
-  "stimulus": "The Mystery: Who Took the Cookies?\n\nThis morning Mum baked twelve chocolate-chip cookies and left them on the kitchen counter. By lunchtime the plate was empty.\n\nThere were three suspects at home: Dad, their daughter Maya, and Barney the dog.\n\nSix clues were left in and around the kitchen. We'll uncover them bit by bit, like real detectives. Clues first, and only then the answer.",
+  "stimulus": "The Mystery: Who Took the Cookies?\n\nThis morning Mum baked twelve chocolate-chip cookies and left them on the kitchen counter. By lunchtime the plate was empty.\n\nThere were three suspects at home: Dad, their daughter Maya, and Barney the dog.\n\nSix clues were left in and around the kitchen. We’ll uncover them bit by bit, like real detectives. Clues first, and only then the answer.",
   "questions": [
     {
       "type": "wh",
       "text": "Here are the first three clues. What do they tell us about what happened in the kitchen?",
       "aid": {
         "kind": "read",
-        "text": "Clue 1: There are crumbs and chocolate smudges on the kitchen table.\nClue 2: There's a small muddy paw print on the white kitchen chair.\nClue 3: Next to the empty plate there's a note: \"Sorry, I was just too hungry.\""
+        "text": "Clue 1: There are crumbs and chocolate smudges on the kitchen table.\nClue 2: There’s a small muddy paw print on the white kitchen chair.\nClue 3: Next to the empty plate there’s a note: “Sorry, I was just too hungry.”"
       },
       "purpose": "Noticing particular evidence and starting to reason from it",
       "answers": [
         {
           "tier": "strong",
-          "quote": "There's the muddy print on the chair and the crumbs on the table. So whoever ate the cookies sat there and made a mess.",
+          "quote": "There’s the muddy print on the chair and the crumbs on the table. So whoever ate the cookies sat there and made a mess.",
           "why": "The child joins several clues and works out from them where the cookies were eaten and what went on there.",
-          "next": "You've put the crumbs and the paw into one picture. What do we know for certain, and what are we only guessing?"
+          "next": "You’ve put the crumbs and the paw into one picture. What do we know for certain, and what are we only guessing?"
         },
         {
           "tier": "strong",
-          "quote": "Somebody who can write left the note. And the paw print's from the dog.",
+          "quote": "Somebody who can write left the note. And the paw print’s from the dog.",
           "why": "The child uses two clues to work out who could have left them.",
-          "next": "You're using the note and the paw print to tell who left them. Do we know who ate the cookies yet, or do we need more clues?"
+          "next": "You’re using the note and the paw print to tell who left them. Do we know who ate the cookies yet, or do we need more clues?"
         },
         {
           "tier": "partial",
-          "quote": "There's a paw print and crumbs.",
-          "why": "The child lists the clues, but doesn't explain yet why they matter together.",
+          "quote": "There’s a paw print and crumbs.",
+          "why": "The child lists the clues, but doesn’t explain yet why they matter together.",
           "next": "A paw print and crumbs, yes. What do they tell us about where the cookies were eaten?"
         },
         {
@@ -59,14 +59,14 @@
         {
           "tier": "needs",
           "quote": "It was Barney!",
-          "why": "The child names a culprit straight away and hasn't looked at the clues yet.",
-          "next": "Barney is one of our suspects. Before we accuse anyone, let's look at the clues together: what was on the chair?"
+          "why": "The child names a culprit straight away and hasn’t looked at the clues yet.",
+          "next": "Barney is one of our suspects. Before we accuse anyone, let’s look at the clues together: what was on the chair?"
         },
         {
           "tier": "needs",
           "quote": "I dunno… somebody ate them?",
-          "why": "The child draws a sensible general conclusion, but isn't using the particular evidence yet.",
-          "next": "Somebody did eat them, that's true. I'll read you the first clue again, and we'll work out together what it tells us."
+          "why": "The child draws a sensible general conclusion, but isn’t using the particular evidence yet.",
+          "next": "Somebody did eat them, that’s true. I’ll read you the first clue again, and we’ll work out together what it tells us."
         }
       ]
     },
@@ -81,39 +81,39 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "No, because Mum saw him in the garden the whole time. He couldn't be eating cookies in the kitchen if he was outside.",
+          "quote": "No, because Mum saw him in the garden the whole time. He couldn’t be eating cookies in the kitchen if he was outside.",
           "why": "The child uses the alibi to rule out a suspect and explains the reason clearly.",
-          "next": "You're relying on what Mum saw. Why do the words \"the whole time\" matter here?"
+          "next": "You’re relying on what Mum saw. Why do the words “the whole time” matter here?"
         },
         {
           "tier": "strong",
-          "quote": "No, Dad was in the garden, so he didn't take them.",
+          "quote": "No, Dad was in the garden, so he didn’t take them.",
           "why": "The child rules Dad out and gives where he was as the reason, just more briefly.",
           "next": "So we can cross Dad off. Would that still work if Mum had only seen him for a minute?"
         },
         {
           "tier": "partial",
           "quote": "No, because he was outside.",
-          "why": "The conclusion is right, but the child doesn't explain why being outside rules Dad out.",
+          "why": "The conclusion is right, but the child doesn’t explain why being outside rules Dad out.",
           "next": "He was outside, yes. Could he have been at the table eating cookies at the same time?"
         },
         {
           "tier": "partial",
           "quote": "Mum saw him in the garden.",
-          "why": "The child names the clue, but hasn't yet said that it rules Dad out.",
+          "why": "The child names the clue, but hasn’t yet said that it rules Dad out.",
           "next": "Mum did see him there. What does that tell us about whether Dad could have eaten the cookies?"
         },
         {
           "tier": "needs",
-          "quote": "Maybe he took them when Mum wasn't looking?",
-          "why": "The child hasn't taken in the words \"the whole time\" yet, so the alibi still seems to have a gap in it.",
-          "next": "You're looking for a gap, the way detectives do. Mum saw him there the whole time, so was there a moment left for the kitchen?"
+          "quote": "Maybe he took them when Mum wasn’t looking?",
+          "why": "The child hasn’t taken in the words “the whole time” yet, so the alibi still seems to have a gap in it.",
+          "next": "You’re looking for a gap, the way detectives do. Mum saw him there the whole time, so was there a moment left for the kitchen?"
         },
         {
           "tier": "needs",
           "quote": "I think maybe it was Dad.",
-          "why": "The child isn't using the alibi to rule anyone out yet.",
-          "next": "Let's check it together. If Mum could see Dad in the garden the whole time, could he be in the kitchen too?"
+          "why": "The child isn’t using the alibi to rule anyone out yet.",
+          "next": "Let’s check it together. If Mum could see Dad in the garden the whole time, could he be in the kitchen too?"
         }
       ]
     },
@@ -128,39 +128,39 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Maya's got chocolate on her hands, and that goes with the smudges on the table. And Barney's paws are muddy, so he could've made the print on the chair.",
+          "quote": "Maya’s got chocolate on her hands, and that goes with the smudges on the table. And Barney’s paws are muddy, so he could’ve made the print on the chair.",
           "why": "The child matches each suspect with evidence they could have left and links the two clearly.",
-          "next": "You've found a clue for each of them. Is that proof already, or only a possibility?"
+          "next": "You’ve found a clue for each of them. Is that proof already, or only a possibility?"
         },
         {
           "tier": "strong",
-          "quote": "Maya's hands are chocolatey and Barney's paws are muddy, and that fits the clues.",
+          "quote": "Maya’s hands are chocolatey and Barney’s paws are muddy, and that fits the clues.",
           "why": "The child links both suspects with the right clues, just more briefly.",
-          "next": "You've linked their hands and paws with what was left in the kitchen. How else could chocolate have got onto Maya's hands?"
+          "next": "You’ve linked their hands and paws with what was left in the kitchen. How else could chocolate have got onto Maya’s hands?"
         },
         {
           "tier": "partial",
-          "quote": "Maya's got chocolate and Barney's got muddy paws.",
-          "why": "The child lists what we know about the suspects, but doesn't link it to the evidence in the kitchen yet.",
+          "quote": "Maya’s got chocolate and Barney’s got muddy paws.",
+          "why": "The child lists what we know about the suspects, but doesn’t link it to the evidence in the kitchen yet.",
           "next": "Chocolate and mud. What could those hands and paws have left behind in the kitchen?"
         },
         {
           "tier": "partial",
-          "quote": "Barney's paws are muddy.",
-          "why": "The child talks about one suspect, but doesn't mention Maya or compare the evidence.",
-          "next": "Barney's paws are muddy, yes. And what has Maya got on her hands?"
+          "quote": "Barney’s paws are muddy.",
+          "why": "The child talks about one suspect, but doesn’t mention Maya or compare the evidence.",
+          "next": "Barney’s paws are muddy, yes. And what has Maya got on her hands?"
         },
         {
           "tier": "needs",
           "quote": "Could they both have done it?",
-          "why": "The child sees both as suspects, but can't yet say what links each of them to the kitchen.",
-          "next": "They might have. Let's take one clue together, the muddy print on the chair: who could have left it?"
+          "why": "The child sees both as suspects, but can’t yet say what links each of them to the kitchen.",
+          "next": "They might have. Let’s take one clue together, the muddy print on the chair: who could have left it?"
         },
         {
           "tier": "needs",
           "quote": "Dunno. Did Barney eat them?",
-          "why": "The child is guessing and isn't looking for a link between the suspects and the evidence yet.",
-          "next": "Let's test that together. Barney's paws could have made the print, but what about the chocolate smudges?"
+          "why": "The child is guessing and isn’t looking for a link between the suspects and the evidence yet.",
+          "next": "Let’s test that together. Barney’s paws could have made the print, but what about the chocolate smudges?"
         }
       ]
     },
@@ -169,92 +169,92 @@
       "text": "Now for something trickier: Maya has chocolate on her hands and Barney has muddy paws. Does that mean they both took the cookies? What else do we need to look at?",
       "aid": {
         "kind": "parent",
-        "text": "The deciding clue is the note: \"Sorry, I was just too hungry.\" Only remind your child of it when they can't get any further on their own."
+        "text": "The deciding clue is the note: “Sorry, I was just too hungry.” Only remind your child of it when they can’t get any further on their own."
       },
-      "purpose": "Seeing that one clue isn't enough and putting several together",
+      "purpose": "Seeing that one clue isn’t enough and putting several together",
       "answers": [
         {
           "tier": "strong",
-          "quote": "No, it doesn't have to. Maya's chocolate could be from her snack, she said so. But whoever took the cookies wrote the note. Did Maya write it? Barney can't have, dogs can't write.",
-          "why": "The child uses several clues, Maya's explanation, the note and the fact that dogs can't write, to tell the suspects apart.",
+          "quote": "No, it doesn’t have to. Maya’s chocolate could be from her snack, she said so. But whoever took the cookies wrote the note. Did Maya write it? Barney can’t have, dogs can’t write.",
+          "why": "The child uses several clues, Maya’s explanation, the note and the fact that dogs can’t write, to tell the suspects apart.",
           "next": "The chocolate could be from a snack, so you looked for a clue that says more. What does the note tell us about each of them?"
         },
         {
           "tier": "strong",
-          "quote": "The note says sorry, I was too hungry. Barney can't write, so it had to be somebody who can hold a pen. Maya could do that.",
-          "why": "The child uses the note as the deciding clue and thinks about who is able to do what. They could also mention Maya's snack.",
+          "quote": "The note says sorry, I was too hungry. Barney can’t write, so it had to be somebody who can hold a pen. Maya could do that.",
+          "why": "The child uses the note as the deciding clue and thinks about who is able to do what. They could also mention Maya’s snack.",
           "next": "You asked who can do what, and the list got shorter. Which of the suspects can write, and where were they at the time?"
         },
         {
           "tier": "partial",
-          "quote": "We've got to look at the note, because it says sorry.",
-          "why": "The child sees that the note matters, but doesn't explain yet why it rules anyone out.",
-          "next": "Let's go back to the note, then. Which of our suspects could have written it?"
+          "quote": "We’ve got to look at the note, because it says sorry.",
+          "why": "The child sees that the note matters, but doesn’t explain yet why it rules anyone out.",
+          "next": "Let’s go back to the note, then. Which of our suspects could have written it?"
         },
         {
           "tier": "partial",
           "quote": "Maybe they did it together?",
-          "why": "The child sees that it isn't clear, but hasn't used the note or Maya's explanation to sort it out yet.",
+          "why": "The child sees that it isn’t clear, but hasn’t used the note or Maya’s explanation to sort it out yet.",
           "next": "That could have happened too. Look at the note again: which of the two can put words on paper?"
         },
         {
           "tier": "needs",
           "quote": "It was Barney, because his paws are muddy.",
           "why": "The child is holding on to one clue and missing the note, which speaks against a dog.",
-          "next": "His paws are muddy, that's true. Let's look at the note together: what does somebody need to be able to do to leave one?"
+          "next": "His paws are muddy, that’s true. Let’s look at the note together: what does somebody need to be able to do to leave one?"
         },
         {
           "tier": "needs",
-          "quote": "Maya's got chocolate and Barney's got mud, so they both took them?",
-          "why": "The child doesn't see yet that Maya's chocolate could be from her snack, not only from the cookies.",
-          "next": "Maya says her chocolate is from a snack. Let's go back to what was lying by the plate: who could have left it?"
+          "quote": "Maya’s got chocolate and Barney’s got mud, so they both took them?",
+          "why": "The child doesn’t see yet that Maya’s chocolate could be from her snack, not only from the cookies.",
+          "next": "Maya says her chocolate is from a snack. Let’s go back to what was lying by the plate: who could have left it?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Now let's put all the clues together. Who do you think took the cookies, and why?",
+      "text": "Now let’s put all the clues together. Who do you think took the cookies, and why?",
       "aid": {
         "kind": "read",
-        "text": "What we know so far:\ncrumbs and chocolate smudges on the table\na paw print on the chair\na note by the plate: \"Sorry, I was just too hungry.\"\nDad was in the garden the whole time\nMaya has chocolate on her hands\nBarney has muddy paws"
+        "text": "What we know so far:\ncrumbs and chocolate smudges on the table\na paw print on the chair\na note by the plate: “Sorry, I was just too hungry.”\nDad was in the garden the whole time\nMaya has chocolate on her hands\nBarney has muddy paws"
       },
       "purpose": "Joining all the evidence into a conclusion with reasons",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Maya. A person had to write the note, so it's not Barney, and Dad was in the garden. And Maya had chocolate on her hands.",
+          "quote": "Maya. A person had to write the note, so it’s not Barney, and Dad was in the garden. And Maya had chocolate on her hands.",
           "why": "The child rules out Barney and Dad and puts the remaining clues into one argument.",
-          "next": "Your clues fit together into one story. Is there one that doesn't quite fit in?"
+          "next": "Your clues fit together into one story. Is there one that doesn’t quite fit in?"
         },
         {
           "tier": "strong",
-          "quote": "It was Maya, because she wrote the note. Dogs can't write, so even if Barney's paws are muddy, it wasn't him.",
+          "quote": "It was Maya, because she wrote the note. Dogs can’t write, so even if Barney’s paws are muddy, it wasn’t him.",
           "why": "The child uses the note as the deciding clue and reasons that Barney is ruled out.",
           "next": "The note is your main evidence. So how do we explain the paw print on the chair?"
         },
         {
           "tier": "partial",
-          "quote": "It was Maya, because she's got chocolate and she left a note.",
-          "why": "The child names a culprit and two clues, but doesn't explain why Barney is ruled out.",
-          "next": "You're going for Maya. Why couldn't Barney have written that note?"
+          "quote": "It was Maya, because she’s got chocolate and she left a note.",
+          "why": "The child names a culprit and two clues, but doesn’t explain why Barney is ruled out.",
+          "next": "You’re going for Maya. Why couldn’t Barney have written that note?"
         },
         {
           "tier": "partial",
           "quote": "I think it was Maya.",
-          "why": "The child gets to the answer, but doesn't give reasons yet.",
-          "next": "You think it was Maya. Which clue convinced you it wasn't Barney?"
+          "why": "The child gets to the answer, but doesn’t give reasons yet.",
+          "next": "You think it was Maya. Which clue convinced you it wasn’t Barney?"
         },
         {
           "tier": "needs",
           "quote": "It was Barney, because his paws are muddy and he left a print on the chair.",
-          "why": "The child found real evidence, but missed the deciding clue: a dog can't write a note.",
-          "next": "That print probably is Barney's. Now let's take the note together: which of the suspects could have written it?"
+          "why": "The child found real evidence, but missed the deciding clue: a dog can’t write a note.",
+          "next": "That print probably is Barney’s. Now let’s take the note together: which of the suspects could have written it?"
         },
         {
           "tier": "needs",
           "quote": "I think they both did it.",
-          "why": "The child hasn't yet used the note, or who can write, to settle on one culprit.",
-          "next": "Perhaps they each had a cookie. Let's take just the note together: what does it tell us about who wrote it?"
+          "why": "The child hasn’t yet used the note, or who can write, to settle on one culprit.",
+          "next": "Perhaps they each had a cookie. Let’s take just the note together: what does it tell us about who wrote it?"
         }
       ]
     },
@@ -265,45 +265,45 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Completely sure, because the note's the biggest clue and only a person can write. Barney can't, so it's got to be Maya.",
+          "quote": "Completely sure, because the note’s the biggest clue and only a person can write. Barney can’t, so it’s got to be Maya.",
           "why": "The child says how sure they are and gives a strong reason based on the deciding clue.",
-          "next": "You're relying on the note. What would we have to find to make you a bit less sure?"
+          "next": "You’re relying on the note. What would we have to find to make you a bit less sure?"
         },
         {
           "tier": "strong",
-          "quote": "Quite sure, because only Maya could've written the note. But maybe Barney had a lick too, because there's that paw print.",
-          "why": "The child bases their sureness on the deciding clue and also notices what's still unclear.",
-          "next": "You're quite sure, and you've still left room for Barney. How could we check that?"
+          "quote": "Quite sure, because only Maya could’ve written the note. But maybe Barney had a lick too, because there’s that paw print.",
+          "why": "The child bases their sureness on the deciding clue and also notices what’s still unclear.",
+          "next": "You’re quite sure, and you’ve still left room for Barney. How could we check that?"
         },
         {
           "tier": "partial",
           "quote": "Quite sure, because of the note.",
-          "why": "The child says how sure they are and names the key clue, but doesn't explain why it matters.",
+          "why": "The child says how sure they are and names the key clue, but doesn’t explain why it matters.",
           "next": "The note counts for a lot. What is it about the note that says Maya and not Barney?"
         },
         {
           "tier": "partial",
-          "quote": "Not very sure. Maybe Barney? I don't know.",
-          "why": "The child says they're unsure, and hasn't put the evidence together enough to feel surer.",
-          "next": "It's fine to have doubts. Go back to the note: which suspect does it fit, and which doesn't it fit?"
+          "quote": "Not very sure. Maybe Barney? I don’t know.",
+          "why": "The child says they’re unsure, and hasn’t put the evidence together enough to feel surer.",
+          "next": "It’s fine to have doubts. Go back to the note: which suspect does it fit, and which doesn’t it fit?"
         },
         {
           "tier": "needs",
           "quote": "Completely sure, Barney ate them.",
-          "why": "The child feels very sure, but the clues don't back that answer up yet.",
-          "next": "You feel very sure. Let's test it together: which clue fits Barney, and which doesn't fit him at all?"
+          "why": "The child feels very sure, but the clues don’t back that answer up yet.",
+          "next": "You feel very sure. Let’s test it together: which clue fits Barney, and which doesn’t fit him at all?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. Sort of sure?",
+          "quote": "I don’t know. Sort of sure?",
           "why": "The child has nothing to rest their sureness on yet.",
-          "next": "Show me on your fingers: one means we're just guessing, five means it's certain. Which clue gave you the most fingers?"
+          "next": "Show me on your fingers: one means we’re just guessing, five means it’s certain. Which clue gave you the most fingers?"
         }
       ]
     }
   ],
-  "wrapup": "Today we uncovered the clues bit by bit and built an answer out of them. Some only hinted at things, and the note told us the most. If something goes missing one day, or it isn't clear who did what, you can go about it the same way: clues first, then the answer. When could that come in handy?",
+  "wrapup": "Today we uncovered the clues bit by bit and built an answer out of them. Some only hinted at things, and the note told us the most. If something goes missing one day, or it isn’t clear who did what, you can go about it the same way: clues first, then the answer. When could that come in handy?",
   "takeaway": "Before you say who did it, look at what you really know about it.",
-  "research": "When children explain why something is or isn't true, they then cope better with a new problem too. B. Rittle-Johnson (2006) showed this with 85 children aged 8 to 11 working on maths problems. She didn't study detective puzzles; we've only borrowed the idea for them. That's why you ask \"why\" about each clue.",
+  "research": "When children explain why something is or isn’t true, they then cope better with a new problem too. B. Rittle-Johnson (2006) showed this with 85 children aged 8 to 11 working on maths problems. She didn’t study detective puzzles; we’ve only borrowed the idea for them. That’s why you ask “why” about each clue.",
   "stimulusKind": "read"
 }

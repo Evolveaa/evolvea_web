@@ -16,34 +16,34 @@
     "Logical thinking",
     "Holding things in mind",
     "Explaining your thinking out loud",
-    "Ruling out what can't be true",
+    "Ruling out what can’t be true",
     "Working things out step by step"
   ],
   "materials": "Paper and a pencil. Draw a grid with three rows (the children) and three columns (the umbrella colours). Optional: red, blue and yellow pencils.",
-  "setup": "Today we're going to solve a puzzle about three umbrellas. You'll get three clues, one at a time, and after each one we'll talk about what it tells us. You can draw a grid as we go. Try to say out loud how you're working it out.",
+  "setup": "Today we’re going to solve a puzzle about three umbrellas. You’ll get three clues, one at a time, and after each one we’ll talk about what it tells us. You can draw a grid as we go. Try to say out loud how you’re working it out.",
   "stimulusLabel": "The puzzle",
-  "stimulus": "Three friends, Maya, Ethan and Sophie, walked to school in the rain. Each of them had a different coloured umbrella: red, blue or yellow.\n\nYou'll get three clues, one at a time. After each one we'll cross out whatever can't be true any more. At the end we'll say what we know for certain and what the clues can't tell us.",
+  "stimulus": "Three friends, Maya, Ethan and Sophie, walked to school in the rain. Each of them had a different coloured umbrella: red, blue or yellow.\n\nYou’ll get three clues, one at a time. After each one we’ll cross out whatever can’t be true any more. At the end we’ll say what we know for certain and what the clues can’t tell us.",
   "questions": [
     {
       "type": "open",
       "text": "The first clue is about Maya. What colour could her umbrella be?",
       "aid": {
         "kind": "read",
-        "text": "Clue 1: Maya's umbrella is not blue."
+        "text": "Clue 1: Maya’s umbrella is not blue."
       },
-      "purpose": "Working out what's left when one possibility is ruled out",
+      "purpose": "Working out what’s left when one possibility is ruled out",
       "answers": [
         {
           "tier": "strong",
-          "quote": "It could be red or yellow, because it isn't blue.",
+          "quote": "It could be red or yellow, because it isn’t blue.",
           "why": "The child names both colours that are left and explains why.",
-          "next": "Blue's out and two colours are left. How shall we mark that so we don't forget?"
+          "next": "Blue’s out and two colours are left. How shall we mark that so we don’t forget?"
         },
         {
           "tier": "strong",
-          "quote": "Red or yellow, 'cause the clue says not blue.",
+          "quote": "Red or yellow, ’cause the clue says not blue.",
           "why": "Both possible colours, clearly put, with a short reason.",
-          "next": "You're sticking to exactly what the clue says. Do we know yet which of the two it is?"
+          "next": "You’re sticking to exactly what the clue says. Do we know yet which of the two it is?"
         },
         {
           "tier": "partial",
@@ -55,48 +55,48 @@
           "tier": "partial",
           "quote": "Maybe red?",
           "why": "The child names one possible colour, leaves out the other and sounds unsure.",
-          "next": "It could be red. Listen to the clue again: is there another colour it doesn't rule out?"
+          "next": "It could be red. Listen to the clue again: is there another colour it doesn’t rule out?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. Maybe all of them?",
-          "why": "The child hasn't used the word \"not\" yet.",
-          "next": "Before the clue, it could have been any of them. Now it says \"not blue\", so what shall we cross out together?"
+          "quote": "I don’t know. Maybe all of them?",
+          "why": "The child hasn’t used the word “not” yet.",
+          "next": "Before the clue, it could have been any of them. Now it says “not blue”, so what shall we cross out together?"
         },
         {
           "tier": "needs",
           "quote": "Blue, because hers is blue.",
-          "why": "This goes against clue 1. The child may not have taken in the word \"not\".",
-          "next": "Blue is in the clue, but there's a little word in front of it. Let's read it again together: what does it say about blue?"
+          "why": "This goes against clue 1. The child may not have taken in the word “not”.",
+          "next": "Blue is in the clue, but there’s a little word in front of it. Let’s read it again together: what does it say about blue?"
         }
       ]
     },
     {
       "type": "completion",
-      "text": "The second clue is about Ethan. Which colour can't his umbrella be?",
+      "text": "The second clue is about Ethan. Which colour can’t his umbrella be?",
       "aid": {
         "kind": "read",
-        "text": "Clue 2: Ethan's umbrella is either red or yellow."
+        "text": "Clue 2: Ethan’s umbrella is either red or yellow."
       },
-      "purpose": "Using what is true to work out what can't be",
+      "purpose": "Using what is true to work out what can’t be",
       "answers": [
         {
           "tier": "strong",
-          "quote": "It can't be blue. Clue 2 says it's red or yellow, so not blue.",
-          "why": "The child names the colour that's ruled out and explains it from the words of the clue.",
-          "next": "The clue says what it can be, and you worked out what it can't. So who can't have the blue one so far?"
+          "quote": "It can’t be blue. Clue 2 says it’s red or yellow, so not blue.",
+          "why": "The child names the colour that’s ruled out and explains it from the words of the clue.",
+          "next": "The clue says what it can be, and you worked out what it can’t. So who can’t have the blue one so far?"
         },
         {
           "tier": "strong",
           "quote": "Not blue, because it says red or yellow.",
           "why": "The right conclusion with a short reason.",
-          "next": "Blue's out for Ethan. What do we know now about Maya and Ethan together?"
+          "next": "Blue’s out for Ethan. What do we know now about Maya and Ethan together?"
         },
         {
           "tier": "partial",
           "quote": "Blue.",
           "why": "The right answer without a reason.",
-          "next": "You're crossing out blue. What in the clue tells you that?"
+          "next": "You’re crossing out blue. What in the clue tells you that?"
         },
         {
           "tier": "partial",
@@ -106,15 +106,15 @@
         },
         {
           "tier": "needs",
-          "quote": "I don't know.",
-          "why": "The child hasn't worked through \"either... or\" yet.",
-          "next": "It's a bit of a twisty question. Let's go through it together: the clue says red or yellow, so which colour doesn't it mention?"
+          "quote": "I don’t know.",
+          "why": "The child hasn’t worked through “either... or” yet.",
+          "next": "It’s a bit of a twisty question. Let’s go through it together: the clue says red or yellow, so which colour doesn’t it mention?"
         },
         {
           "tier": "needs",
           "quote": "Yellow.",
-          "why": "The child has probably mixed up \"can\" and \"can't\" and named a colour Ethan could have.",
-          "next": "Yellow is in the clue, so he could have that one. Let's say all three colours together: which one isn't in the clue?"
+          "why": "The child has probably mixed up “can” and “can’t” and named a colour Ethan could have.",
+          "next": "Yellow is in the clue, so he could have that one. Let’s say all three colours together: which one isn’t in the clue?"
         }
       ]
     },
@@ -123,20 +123,20 @@
       "text": "The third clue is about Sophie. What colour could her umbrella be?",
       "aid": {
         "kind": "read",
-        "text": "Clue 3: Sophie's umbrella is not yellow."
+        "text": "Clue 3: Sophie’s umbrella is not yellow."
       },
-      "purpose": "Narrowing down Sophie's colours with the word \"not\"",
+      "purpose": "Narrowing down Sophie’s colours with the word “not”",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Sophie's could be red or blue, because yellow's ruled out.",
-          "why": "The child names both possibilities and uses the word \"not\" from the clue as a reason.",
-          "next": "Yellow's gone for Sophie. Can you tell me now which colours each of the three friends could have?"
+          "quote": "Sophie’s could be red or blue, because yellow’s ruled out.",
+          "why": "The child names both possibilities and uses the word “not” from the clue as a reason.",
+          "next": "Yellow’s gone for Sophie. Can you tell me now which colours each of the three friends could have?"
         },
         {
           "tier": "strong",
           "quote": "Red or blue, not yellow.",
-          "why": "Both possible colours, short and clear, along with the one that's ruled out.",
+          "why": "Both possible colours, short and clear, along with the one that’s ruled out.",
           "next": "Two colours are left for Sophie. Is one of them a colour nobody else could have?"
         },
         {
@@ -155,19 +155,19 @@
           "tier": "needs",
           "quote": "Yellow.",
           "why": "The child names the very colour that clue 3 rules out.",
-          "next": "Yellow is in the clue, with \"not\" in front of it. Let's cross it out together: what's left for Sophie?"
+          "next": "Yellow is in the clue, with “not” in front of it. Let’s cross it out together: what’s left for Sophie?"
         },
         {
           "tier": "needs",
           "quote": "Any of the three.",
-          "why": "The child hasn't ruled anything out yet.",
-          "next": "There were three to begin with. Let's read the clue again together: which colour can we cross out?"
+          "why": "The child hasn’t ruled anything out yet.",
+          "next": "There were three to begin with. Let’s read the clue again together: which colour can we cross out?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Compare what each of them could have. There's one colour that only one of them can have. Which colour is it, and who must have it?",
+      "text": "Compare what each of them could have. There’s one colour that only one of them can have. Which colour is it, and who must have it?",
       "aid": {
         "kind": "read",
         "text": "So far we know:\nMaya could have red or yellow.\nEthan could have red or yellow.\nSophie could have red or blue."
@@ -176,39 +176,39 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Blue. Only Sophie can have blue, because Maya and Ethan can't, they've only got red or yellow.",
+          "quote": "Blue. Only Sophie can have blue, because Maya and Ethan can’t, they’ve only got red or yellow.",
           "why": "The child sees that only Sophie can have blue and backs it up by checking all three friends.",
           "next": "You checked blue with all three, and only one person was left. Which people and colours have we still got to sort out?"
         },
         {
           "tier": "strong",
-          "quote": "Sophie's got the blue one, 'cause she's the only one who can.",
+          "quote": "Sophie’s got the blue one, ’cause she’s the only one who can.",
           "why": "A confident conclusion with the main reason.",
           "next": "If only one person can have it, it must be hers. What does that leave for Maya and Ethan?"
         },
         {
           "tier": "partial",
-          "quote": "The blue one's Sophie's.",
+          "quote": "The blue one’s Sophie’s.",
           "why": "The right answer without an explanation.",
-          "next": "Blue for Sophie. How could you prove to me that it isn't Maya's or Ethan's?"
+          "next": "Blue for Sophie. How could you prove to me that it isn’t Maya’s or Ethan’s?"
         },
         {
           "tier": "partial",
           "quote": "Blue? Or maybe red?",
-          "why": "The child mentions blue, but isn't sure and doesn't say whose it is.",
-          "next": "You've got two colours to check. Start with red: how many of them could have it?"
+          "why": "The child mentions blue, but isn’t sure and doesn’t say whose it is.",
+          "next": "You’ve got two colours to check. Start with red: how many of them could have it?"
         },
         {
           "tier": "needs",
-          "quote": "I'm not sure. Maybe they've all got different ones?",
-          "why": "The child knows the colours are all different, but hasn't used the clues yet.",
-          "next": "They are all different, and that'll help us. Let's take blue together: could Maya have it?"
+          "quote": "I’m not sure. Maybe they’ve all got different ones?",
+          "why": "The child knows the colours are all different, but hasn’t used the clues yet.",
+          "next": "They are all different, and that’ll help us. Let’s take blue together: could Maya have it?"
         },
         {
           "tier": "needs",
           "quote": "Red.",
-          "why": "The child names a colour, but not a person, and hasn't seen yet that we need a colour that fits only one of them.",
-          "next": "Let's check red together and count on our fingers who could have it. Then we'll do the same with blue, all right?"
+          "why": "The child names a colour, but not a person, and hasn’t seen yet that we need a colour that fits only one of them.",
+          "next": "Let’s check red together and count on our fingers who could have it. Then we’ll do the same with blue, all right?"
         }
       ]
     },
@@ -219,39 +219,39 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "No, because there isn't another clue. But if one's got red, the other one's got yellow.",
+          "quote": "No, because there isn’t another clue. But if one’s got red, the other one’s got yellow.",
           "why": "The child notices that a clue is missing and uses the rule that everyone has a different colour.",
-          "next": "If we knew one, we'd know the other straight away. Can you make up a fourth clue that would settle it?"
+          "next": "If we knew one, we’d know the other straight away. Can you make up a fourth clue that would settle it?"
         },
         {
           "tier": "strong",
-          "quote": "We only know it's red and yellow, so it could be either way round.",
+          "quote": "We only know it’s red and yellow, so it could be either way round.",
           "why": "The child sees that both ways round are possible and that nothing decides between them.",
           "next": "You can see that both ways round would work. What other clue would finish the puzzle?"
         },
         {
           "tier": "partial",
-          "quote": "No, there aren't any more clues.",
-          "why": "True, but the child doesn't say yet what follows from it.",
-          "next": "That was the last clue. So what can we say for certain about Maya and Ethan, and what can't we?"
+          "quote": "No, there aren’t any more clues.",
+          "why": "True, but the child doesn’t say yet what follows from it.",
+          "next": "That was the last clue. So what can we say for certain about Maya and Ethan, and what can’t we?"
         },
         {
           "tier": "partial",
           "quote": "Hmm, maybe they could both have either one?",
-          "why": "The right idea, but the child isn't sure of it.",
-          "next": "Let's test that. If Maya had yellow and Ethan had red, would it break any of the clues?"
+          "why": "The right idea, but the child isn’t sure of it.",
+          "next": "Let’s test that. If Maya had yellow and Ethan had red, would it break any of the clues?"
         },
         {
           "tier": "needs",
-          "quote": "Yes, Maya's got the red one, because she's a girl.",
+          "quote": "Yes, Maya’s got the red one, because she’s a girl.",
           "why": "The child has picked one possibility, but based it on their own idea and not on the clues.",
-          "next": "She might have the red one. Let's check together: does any clue say it can't be yellow?"
+          "next": "She might have the red one. Let’s check together: does any clue say it can’t be yellow?"
         },
         {
           "tier": "needs",
-          "quote": "One of them's got to have red.",
-          "why": "True but incomplete. The child hasn't noticed that we can't tell which one.",
-          "next": "One has red and the other has yellow. Let's look through the clues together: do they say which is whose?"
+          "quote": "One of them’s got to have red.",
+          "why": "True but incomplete. The child hasn’t noticed that we can’t tell which one.",
+          "next": "One has red and the other has yellow. Let’s look through the clues together: do they say which is whose?"
         }
       ]
     },
@@ -262,45 +262,45 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Clue 2, because it means Ethan can't have blue, and Maya can't either, so it could only be Sophie.",
+          "quote": "Clue 2, because it means Ethan can’t have blue, and Maya can’t either, so it could only be Sophie.",
           "why": "The child explains why the clue mattered and what followed from it.",
-          "next": "The clue was about Ethan, and it still told you something about Sophie. Where else could you start with what can't be true?"
+          "next": "The clue was about Ethan, and it still told you something about Sophie. Where else could you start with what can’t be true?"
         },
         {
           "tier": "strong",
           "quote": "Clues 1 and 2 together, because they both got rid of blue and then there was only Sophie left.",
           "why": "The child describes several steps and explains how the possibilities shrank.",
-          "next": "You're putting two clues together. Would just one of them have been enough?"
+          "next": "You’re putting two clues together. Would just one of them have been enough?"
         },
         {
           "tier": "partial",
           "quote": "Clue 2, because it ruled out blue for Ethan.",
-          "why": "The child names a useful clue, but doesn't fully explain how it led to the answer.",
+          "why": "The child names a useful clue, but doesn’t fully explain how it led to the answer.",
           "next": "So Ethan was out. What did you still need to know before you could say it was Sophie?"
         },
         {
           "tier": "partial",
           "quote": "All of them, because they all tell you something.",
-          "why": "Each clue does say something, but the child hasn't looked yet at which ones led to blue.",
+          "why": "Each clue does say something, but the child hasn’t looked yet at which ones led to blue.",
           "next": "They all told us something. Try leaving out clue 3: would we still know who has the blue one?"
         },
         {
           "tier": "needs",
           "quote": "I just guessed and I was right.",
-          "why": "The child doesn't see their own steps and puts the result down to luck.",
-          "next": "It can feel like a guess. Let's look back together: who did we cross blue out for first?"
+          "why": "The child doesn’t see their own steps and puts the result down to luck.",
+          "next": "It can feel like a guess. Let’s look back together: who did we cross blue out for first?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. It was hard.",
-          "why": "The child talks about how hard it was, but doesn't pick out a clue or a step that helped.",
-          "next": "There was a lot to keep in your head. Let's go back to the first clue together: what could we cross out then?"
+          "quote": "I don’t know. It was hard.",
+          "why": "The child talks about how hard it was, but doesn’t pick out a clue or a step that helped.",
+          "next": "There was a lot to keep in your head. Let’s go back to the first clue together: what could we cross out then?"
         }
       ]
     }
   ],
-  "wrapup": "We crossed out what couldn't be true, and that's how we found out that Sophie has the blue umbrella. As for Maya and Ethan, the clues aren't enough to tell. That's worth knowing too. Next time you're looking for something or choosing something, try starting with what it definitely isn't. Where could you use that?",
-  "takeaway": "When you're looking for something, start by saying where it definitely isn't.",
-  "research": "A. Ruggeri and T. Lombrozo (2015) found that seven- to eight-year-olds more often try one possibility after another, while nine- to eleven-year-olds can rule out several possibilities with a single question. This puzzle practises exactly that kind of ruling out. The study doesn't show whether a child then uses it outside puzzles, which is why you ask about that at the end.",
+  "wrapup": "We crossed out what couldn’t be true, and that’s how we found out that Sophie has the blue umbrella. As for Maya and Ethan, the clues aren’t enough to tell. That’s worth knowing too. Next time you’re looking for something or choosing something, try starting with what it definitely isn’t. Where could you use that?",
+  "takeaway": "When you’re looking for something, start by saying where it definitely isn’t.",
+  "research": "A. Ruggeri and T. Lombrozo (2015) found that seven- to eight-year-olds more often try one possibility after another, while nine- to eleven-year-olds can rule out several possibilities with a single question. This puzzle practises exactly that kind of ruling out. The study doesn’t show whether a child then uses it outside puzzles, which is why you ask about that at the end.",
   "stimulusKind": "read"
 }

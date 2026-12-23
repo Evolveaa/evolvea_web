@@ -233,3 +233,33 @@ export function prepareOf(materials: string): null | { text: string } | { materi
 export function nbspShort(s: string): string {
   return s.replace(/(^|\s)([aiksvzouAIKSVZOU])\s+(?=\S)/g, "$1$2\u00a0");
 }
+
+/* ------------------------------------------------------------------ parent guide with a story inside */
+
+export interface GuidePart {
+  /** true: read this part aloud; false: for the parent only */
+  aloud: boolean;
+  text: string;
+}
+
+/** "PRÍBEH (prečítajte nahlas)", "STORY (read aloud)", "AKO SA HRÁ (pre vás)", "PRÍPRAVA" on a line of its own */
+const GUIDE_HEAD = /^(\p{Lu}[\p{Lu} ]{3,}?)(?:\s*\(([^)]+)\))?$/u;
+
+/**
+ * A game's guide can carry a short story to read aloud next to the rules that are for the parent only. The two must
+ * not share one label, so the text is cut at its headings: the story part loses its heading (the label says it), the
+ * others keep theirs without the note in brackets. A guide without such a story comes back whole, as one part.
+ */
+export function splitGuide(text: string): GuidePart[] {
+  const parts: GuidePart[] = [];
+  for (const line of text.replace(/\r/g, "").split("\n")) {
+    const m = GUIDE_HEAD.exec(line.trim());
+    if (m) {
+      const aloud = /nahlas|aloud|vorlesen/i.test(m[2] ?? "");
+      parts.push({ aloud, text: aloud ? "" : m[1] });
+    } else if (parts.length) parts[parts.length - 1].text += `\n${line}`;
+    else parts.push({ aloud: false, text: line });
+  }
+  if (!parts.some((x) => x.aloud)) return [{ aloud: false, text }];
+  return parts.map((x) => ({ ...x, text: x.text.trim() })).filter((x) => x.text);
+}

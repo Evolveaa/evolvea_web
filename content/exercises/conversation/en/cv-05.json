@@ -20,54 +20,54 @@
     "Noticing your own progress"
   ],
   "materials": "None",
-  "setup": "We've just finished something together. Now I'd like to know what it was like for you: what was easy, what was hard, and what we could try differently next time.",
+  "setup": "We’ve just finished something together. Now I’d like to know what it was like for you: what was easy, what was hard, and what we could try differently next time.",
   "stimulusLabel": "For the parent",
-  "stimulus": "Have this conversation straight after a task you've just finished, in the app or while learning together. Choose one particular task and tell your child which one you'll be talking about.\n\nIt isn't about marks, or about whether everything was right. You're interested in what the task was like for your child and what helped them with it. Give them time after each question, even if it goes quiet for a while.",
+  "stimulus": "Have this conversation straight after a task you’ve just finished, in the app or while learning together. Choose one particular task and tell your child which one you’ll be talking about.\n\nIt isn’t about marks, or about whether everything was right. You’re interested in what the task was like for your child and what helped them with it. Give them time after each question, even if it goes quiet for a while.",
   "questions": [
     {
       "type": "open",
-      "text": "Imagine a scale from 1 to 10. One means \"not sure at all\" and ten means \"completely sure\". How sure are you that the task went well? Tell me a number.",
+      "text": "Imagine a scale from 1 to 10. One means “not sure at all” and ten means “completely sure”. How sure are you that the task went well? Tell me a number.",
       "aid": {
         "kind": "parent",
-        "text": "1 = not sure at all, 10 = completely sure.\nDon't judge the number or correct it, just remember it. You'll come back to it in a moment."
+        "text": "1 = not sure at all, 10 = completely sure.\nDon’t judge the number or correct it, just remember it. You’ll come back to it in a moment."
       },
       "purpose": "Getting a first idea of how sure the child feels, without judging it",
       "answers": [
         {
           "tier": "strong",
-          "quote": "I'd say eight, because I got most of it right and there was only one bit I had to think really hard about.",
+          "quote": "I’d say eight, because I got most of it right and there was only one bit I had to think really hard about.",
           "why": "The child gives a clear number and a definite reason (most of it right, one hard part), and notices their own effort.",
-          "next": "You've got a number and a reason. What helped you with the bit you had to think hard about?"
+          "next": "You’ve got a number and a reason. What helped you with the bit you had to think hard about?"
         },
         {
           "tier": "strong",
           "quote": "Hmm, seven or eight? I think it went pretty well.",
-          "why": "The child picks a sensible number and hesitates a little. They're fairly sure, without overdoing it.",
+          "why": "The child picks a sensible number and hesitates a little. They’re fairly sure, without overdoing it.",
           "next": "Seven or eight. Which part of the task did most to push that number up?"
         },
         {
           "tier": "partial",
           "quote": "Um… maybe five?",
-          "why": "The child gives a number but no reason, so it doesn't rest on anything definite.",
+          "why": "The child gives a number but no reason, so it doesn’t rest on anything definite.",
           "next": "Five is right in the middle. What one thing would have to be different to make it a six?"
         },
         {
           "tier": "partial",
-          "quote": "I don't know, like six.",
-          "why": "The child gives a number but can't say why. They're probably guessing rather than looking back at the task.",
-          "next": "A six. Let's look inside it: which part was easy, and which part was less easy?"
+          "quote": "I don’t know, like six.",
+          "why": "The child gives a number but can’t say why. They’re probably guessing rather than looking back at the task.",
+          "next": "A six. Let’s look inside it: which part was easy, and which part was less easy?"
         },
         {
           "tier": "needs",
           "quote": "Ten! I know I got it all right.",
-          "why": "The child feels completely sure, but it isn't clear yet what that rests on. That's common at primary school age.",
-          "next": "You feel very sure. Let's look back together: was there a moment when you had to stop and think?"
+          "why": "The child feels completely sure, but it isn’t clear yet what that rests on. That’s common at primary school age.",
+          "next": "You feel very sure. Let’s look back together: was there a moment when you had to stop and think?"
         },
         {
           "tier": "needs",
-          "quote": "I'm no good at this stuff, so probably one.",
-          "why": "The number comes from the feeling \"I can't do it\", not from what really happened in the task.",
-          "next": "It sounds as if that was hard for you. Let's look together: which little part did work out after all?"
+          "quote": "I’m no good at this stuff, so probably one.",
+          "why": "The number comes from the feeling “I can’t do it”, not from what really happened in the task.",
+          "next": "It sounds as if that was hard for you. Let’s look together: which little part did work out after all?"
         }
       ]
     },
@@ -78,20 +78,20 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "I got the story and I answered most of the questions, but the last one confused me, because it asked about something that wasn't in the story.",
+          "quote": "I got the story and I answered most of the questions, but the last one confused me, because it asked about something that wasn’t in the story.",
           "why": "The child names what went well, finds a particular obstacle (a question that went beyond the text) and thinks clearly about their own thinking.",
-          "next": "You can tell apart what the story said and what you had to work out. What do you do when the answer isn't in the text?"
+          "next": "You can tell apart what the story said and what you had to work out. What do you do when the answer isn’t in the text?"
         },
         {
           "tier": "strong",
-          "quote": "I found the right words, but I didn't know what some of them meant.",
-          "why": "The child names a particular difficulty, understanding words, and separates it from what went well. It's an honest look at the task.",
+          "quote": "I found the right words, but I didn’t know what some of them meant.",
+          "why": "The child names a particular difficulty, understanding words, and separates it from what went well. It’s an honest look at the task.",
           "next": "Finding a word and understanding it are two different things. Which word caught you out?"
         },
         {
           "tier": "partial",
           "quote": "I think it was all right. I got some answers right.",
-          "why": "The child answers vaguely (\"all right\", \"some answers\") and doesn't name a particular strength or obstacle.",
+          "why": "The child answers vaguely (“all right”, “some answers”) and doesn’t name a particular strength or obstacle.",
           "next": "Some of the answers worked out. Which one were you most sure about?"
         },
         {
@@ -103,33 +103,33 @@
         {
           "tier": "needs",
           "quote": "I dunno, I just tried.",
-          "why": "The child says very little and doesn't look at how it went, what worked or what got in the way.",
-          "next": "I could see it mattered to you. Let's find one spot together: where did you know straight away what to do?"
+          "why": "The child says very little and doesn’t look at how it went, what worked or what got in the way.",
+          "next": "I could see it mattered to you. Let’s find one spot together: where did you know straight away what to do?"
         },
         {
           "tier": "needs",
-          "quote": "I'm not brainy enough for this, so nothing went well.",
+          "quote": "I’m not brainy enough for this, so nothing went well.",
           "why": "The answer is about the child as a whole, not about the task. It helps to go back to one particular part.",
-          "next": "It sounds as if today was a struggle. Let's go through it together: was the very beginning easier or harder than the rest?"
+          "next": "It sounds as if today was a struggle. Let’s go through it together: was the very beginning easier or harder than the rest?"
         }
       ]
     },
     {
       "type": "wh",
-      "text": "Think of a moment when you got stuck or something wasn't clear. What exactly was hard about it?",
+      "text": "Think of a moment when you got stuck or something wasn’t clear. What exactly was hard about it?",
       "purpose": "Pinning down a particular obstacle and building words for talking about learning",
       "answers": [
         {
           "tier": "strong",
-          "quote": "I didn't know what \"wary\" meant, so I couldn't do the question about the character. When we worked out the word, it made sense.",
-          "why": "The child names the exact obstacle (an unknown word), links it to the step that didn't work, and shows that it could be cleared away.",
+          "quote": "I didn’t know what “wary” meant, so I couldn’t do the question about the character. When we worked out the word, it made sense.",
+          "why": "The child names the exact obstacle (an unknown word), links it to the step that didn’t work, and shows that it could be cleared away.",
           "next": "You know exactly where you got stuck: on one word. What will you do next time you meet a word like that?"
         },
         {
           "tier": "strong",
-          "quote": "I didn't know if I was meant to use the picture or just the story. I got muddled about what to look at.",
+          "quote": "I didn’t know if I was meant to use the picture or just the story. I got muddled about what to look at.",
           "why": "The child sees the difficulty in how to go about it (what to work from), and is thinking about how the task is built.",
-          "next": "It wasn't clear what to look at. What would help you find that out right at the start next time?"
+          "next": "It wasn’t clear what to look at. What would help you find that out right at the start next time?"
         },
         {
           "tier": "partial",
@@ -147,13 +147,13 @@
           "tier": "needs",
           "quote": "It was all just muddled.",
           "why": "The child names a feeling (being muddled), but not what caused it, or when.",
-          "next": "It was a lot at once. Let's untangle it together: was it the words, the questions or something else?"
+          "next": "It was a lot at once. Let’s untangle it together: was it the words, the questions or something else?"
         },
         {
           "tier": "needs",
-          "quote": "I just can't do it.",
-          "why": "The answer is about ability, not about a particular obstacle. Without one it's hard to find something else to try.",
-          "next": "It sounds as if today was hard going. Let's find the spot together: when did you first think it wasn't working?"
+          "quote": "I just can’t do it.",
+          "why": "The answer is about ability, not about a particular obstacle. Without one it’s hard to find something else to try.",
+          "next": "It sounds as if today was hard going. Let’s find the spot together: when did you first think it wasn’t working?"
         }
       ]
     },
@@ -164,7 +164,7 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "When you asked me what the word meant, because then I got the answer by myself. If you'd just told me, it wouldn't have helped as much.",
+          "quote": "When you asked me what the word meant, because then I got the answer by myself. If you’d just told me, it wouldn’t have helped as much.",
           "why": "The child thinks about the kind of help (steering, not telling), understands why it worked and notices how they learn.",
           "next": "A hint helped you more than the finished answer. How will you let me know next time that you only want a hint?"
         },
@@ -176,87 +176,87 @@
         },
         {
           "tier": "partial",
-          "quote": "I think a hint would've helped, not the whole answer.",
+          "quote": "I think a hint would’ve helped, not the whole answer.",
           "why": "The child names a kind of support (a hint), but not what it would sound like or why it would work.",
           "next": "A hint, not the whole answer. How could it go, if you were giving that hint to me?"
         },
         {
           "tier": "partial",
           "quote": "Um, maybe if you explained it slower?",
-          "why": "The child suggests a way (going slower), but not what that would look like or whether they've tried it.",
+          "why": "The child suggests a way (going slower), but not what that would look like or whether they’ve tried it.",
           "next": "Slower, I see. Which part needed that slower pace the most?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know, nothing really. I should've just tried harder.",
-          "why": "The child sees only one option, trying harder. They haven't said yet what kind of help would suit them.",
-          "next": "You did put effort in, so let's find some help to go with it: hearing it again, a little hint or a break?"
+          "quote": "I don’t know, nothing really. I should’ve just tried harder.",
+          "why": "The child sees only one option, trying harder. They haven’t said yet what kind of help would suit them.",
+          "next": "You did put effort in, so let’s find some help to go with it: hearing it again, a little hint or a break?"
         },
         {
           "tier": "needs",
           "quote": "Dunno. I like it better when you just tell me the answer.",
-          "why": "The child wants quick help, and that's understandable. They haven't tried another kind yet, or can't name it.",
-          "next": "It's quicker that way, I know. How about a deal: one hint first, and if that doesn't do it, we work it out together?"
+          "why": "The child wants quick help, and that’s understandable. They haven’t tried another kind yet, or can’t name it.",
+          "next": "It’s quicker that way, I know. How about a deal: one hint first, and if that doesn’t do it, we work it out together?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "If you had exactly the same task tomorrow, what could you do differently? Just one thing you'd like to try.",
+      "text": "If you had exactly the same task tomorrow, what could you do differently? Just one thing you’d like to try.",
       "purpose": "Leading the child towards planning ahead, and linking looking back with what comes next",
       "answers": [
         {
           "tier": "strong",
-          "quote": "I'd listen more carefully at the start. And if I don't know a word, I'd have a guess first and then ask.",
-          "why": "The child names two definite plans (careful listening, guessing before asking). Both come from today's obstacle and can be used without help.",
-          "next": "You've got two steps, and both are about where you got stuck today. Which one will you try first?"
+          "quote": "I’d listen more carefully at the start. And if I don’t know a word, I’d have a guess first and then ask.",
+          "why": "The child names two definite plans (careful listening, guessing before asking). Both come from today’s obstacle and can be used without help.",
+          "next": "You’ve got two steps, and both are about where you got stuck today. Which one will you try first?"
         },
         {
           "tier": "strong",
-          "quote": "Next time I'll ask you to explain it slower when I don't get something.",
+          "quote": "Next time I’ll ask you to explain it slower when I don’t get something.",
           "why": "The child suggests a definite change in how you work together, based on today, and shows they can plan.",
           "next": "You know what helps you, and you want to ask for it. What words will you use to tell me?"
         },
         {
           "tier": "partial",
-          "quote": "I'll pay more attention.",
-          "why": "The plan is still vague. The child doesn't say what paying attention means or how to do it.",
+          "quote": "I’ll pay more attention.",
+          "why": "The plan is still vague. The child doesn’t say what paying attention means or how to do it.",
           "next": "More attention, all right. What would that look like: slowing down, reading it twice or something else?"
         },
         {
           "tier": "partial",
-          "quote": "Um, I don't know. Maybe I'd try again?",
+          "quote": "Um, I don’t know. Maybe I’d try again?",
           "why": "The child suggests effort, but not a plan or anything they found out today.",
           "next": "You could have another go. What one thing would be different the second time?"
         },
         {
           "tier": "needs",
-          "quote": "I'd do it the same, it went fine.",
+          "quote": "I’d do it the same, it went fine.",
           "why": "The child is happy and sees no reason to change anything. A plan for a harder moment is still missing.",
-          "next": "Keep what worked. Let's imagine a harder question than today's: what would your first step be?"
+          "next": "Keep what worked. Let’s imagine a harder question than today’s: what would your first step be?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. It's hard to do it differently.",
+          "quote": "I don’t know. It’s hard to do it differently.",
           "why": "Change feels too big to the child. It helps to shrink it to one small step.",
-          "next": "Changing things isn't easy. Let's look for something tiny together: what could we do differently in the very first minute?"
+          "next": "Changing things isn’t easy. Let’s look for something tiny together: what could we do differently in the very first minute?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Tell me, what do you think you're getting better at, even if it feels slow?",
+      "text": "Tell me, what do you think you’re getting better at, even if it feels slow?",
       "purpose": "Noticing your own step-by-step progress",
       "answers": [
         {
           "tier": "strong",
-          "quote": "I understand stories better now. A month ago I'd have got more wrong, and today I only got stuck on one thing. I think my brain's remembering more bits.",
+          "quote": "I understand stories better now. A month ago I’d have got more wrong, and today I only got stuck on one thing. I think my brain’s remembering more bits.",
           "why": "The child names a skill, compares then with now and has a guess about the cause (memory).",
-          "next": "You're comparing today with a month ago. Where do you notice the difference most?"
+          "next": "You’re comparing today with a month ago. Where do you notice the difference most?"
         },
         {
           "tier": "strong",
-          "quote": "I'm better at asking for help and not just giving up. I asked you loads of things today.",
+          "quote": "I’m better at asking for help and not just giving up. I asked you loads of things today.",
           "why": "The child names a particular skill, asking for help, and backs it up with what they did today.",
           "next": "Asking for help instead of giving up straight away. When did that help you most today?"
         },
@@ -270,30 +270,30 @@
           "tier": "partial",
           "quote": "I think some things are going better.",
           "why": "The child sees some improvement, but not what it is or how it shows.",
-          "next": "Some things are going better. What's one thing that feels easier than it used to?"
+          "next": "Some things are going better. What’s one thing that feels easier than it used to?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know if I'm getting better.",
-          "why": "Our own progress is hard to notice, because it comes slowly. The child doesn't have anything to compare with yet.",
-          "next": "It's hard to see in yourself. Let's look together: what was tricky last year that you now do without thinking?"
+          "quote": "I don’t know if I’m getting better.",
+          "why": "Our own progress is hard to notice, because it comes slowly. The child doesn’t have anything to compare with yet.",
+          "next": "It’s hard to see in yourself. Let’s look together: what was tricky last year that you now do without thinking?"
         },
         {
           "tier": "needs",
-          "quote": "I'm not getting better. I'm just the same as always.",
-          "why": "The child doesn't see any progress. A definite comparison with the past will help.",
-          "next": "It can feel like that sometimes. Let's hunt together: what can you do now that you once couldn't, like riding a bike or reading?"
+          "quote": "I’m not getting better. I’m just the same as always.",
+          "why": "The child doesn’t see any progress. A definite comparison with the past will help.",
+          "next": "It can feel like that sometimes. Let’s hunt together: what can you do now that you once couldn’t, like riding a bike or reading?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "What would you like to remember from today? Maybe something that helps you think, or what to do when you don't understand.",
+      "text": "What would you like to remember from today? Maybe something that helps you think, or what to do when you don’t understand.",
       "purpose": "Helping the child keep noticing how they learn, and holding on to what matters to them",
       "answers": [
         {
           "tier": "strong",
-          "quote": "That if I don't know a word I don't have to give up, I can just ask. And I'm allowed to think for longer.",
+          "quote": "That if I don’t know a word I don’t have to give up, I can just ask. And I’m allowed to think for longer.",
           "why": "The child takes away two things from today: asking is worth it, and thinking can take a while. Both work in other places too.",
           "next": "Two things: asking, and giving yourself time. Where will you try them first this week?"
         },
@@ -301,37 +301,37 @@
           "tier": "strong",
           "quote": "I noticed I understand better when somebody reads it to me than when I read it on my own.",
           "why": "The child noticed what helped them understand today and can say it.",
-          "next": "Reading aloud helped you today. When will you next ask for it, and what will you try if nobody's around?"
+          "next": "Reading aloud helped you today. When will you next ask for it, and what will you try if nobody’s around?"
         },
         {
           "tier": "partial",
           "quote": "That I should ask.",
-          "why": "The child has caught something important, but doesn't say yet when to ask or what about.",
-          "next": "Asking, let's remember that. What might you need it for next?"
+          "why": "The child has caught something important, but doesn’t say yet when to ask or what about.",
+          "next": "Asking, let’s remember that. What might you need it for next?"
         },
         {
           "tier": "partial",
           "quote": "I just want to try again and do it better next time.",
-          "why": "The child wants to have another go and improve, but doesn't name anything definite they found out.",
+          "why": "The child wants to have another go and improve, but doesn’t name anything definite they found out.",
           "next": "You want another go. What one thing from today will you take with you?"
         },
         {
           "tier": "needs",
-          "quote": "No, I think we're done.",
+          "quote": "No, I think we’re done.",
           "why": "The child wants to stop. They may be tired, or this kind of conversation may feel unusual.",
-          "next": "All right, we'll stop here. If anything else comes to you, you can tell me over dinner."
+          "next": "All right, we’ll stop here. If anything else comes to you, you can tell me over dinner."
         },
         {
           "tier": "needs",
-          "quote": "I don't know. I'm no good at thinking about thinking.",
-          "why": "The child isn't used to thinking about their own thinking, or doesn't feel comfortable with it. It may be new to them.",
-          "next": "It is an unusual thing to do. Let's start small together: what was easiest today, and what helped you with it?"
+          "quote": "I don’t know. I’m no good at thinking about thinking.",
+          "why": "The child isn’t used to thinking about their own thinking, or doesn’t feel comfortable with it. It may be new to them.",
+          "next": "It is an unusual thing to do. Let’s start small together: what was easiest today, and what helped you with it?"
         }
       ]
     }
   ],
   "wrapup": "Today we looked at how you think: what was easy, where you got stuck and what helped you. Pick one thing from that to try next time. When will you get the next chance?",
-  "takeaway": "When you get stuck on a task, say out loud exactly what you don't understand.",
-  "research": "M. van Loon and C. Roebers (2017) found that fourth and sixth graders judged their own answers more accurately when they could compare them with the correct solution. A review of 48 school programmes (de Boer et al., 2018) showed that practice in planning, monitoring and evaluating their own learning still helped pupils some time afterwards. That was longer practice at school. One conversation at home can't promise the same effect, it's only a small beginning.",
+  "takeaway": "When you get stuck on a task, say out loud exactly what you don’t understand.",
+  "research": "M. van Loon and C. Roebers (2017) found that fourth and sixth graders judged their own answers more accurately when they could compare them with the correct solution. A review of 48 school programmes (de Boer et al., 2018) showed that practice in planning, monitoring and evaluating their own learning still helped pupils some time afterwards. That was longer practice at school. One conversation at home can’t promise the same effect, it’s only a small beginning.",
   "stimulusKind": "parent"
 }

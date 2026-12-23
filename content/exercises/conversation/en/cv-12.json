@@ -13,16 +13,16 @@
     "Metacognitive reflective questioning"
   ],
   "skills": [
-    "Seeing things from someone else's side",
+    "Seeing things from someone else’s side",
     "Words for feelings",
     "Thinking about how to solve a quarrel",
     "Metacognitive reflection",
     "Working out what characters meant"
   ],
   "materials": "None",
-  "setup": "Today we're going to read a story about two friends who fall out. While you listen, think about how each of them feels and what happens to their friendship. After the story I'll ask you a few questions, some of them about what they could do to put things right.",
+  "setup": "Today we’re going to read a story about two friends who fall out. While you listen, think about how each of them feels and what happens to their friendship. After the story I’ll ask you a few questions, some of them about what they could do to put things right.",
   "stimulusLabel": "Story to read aloud",
-  "stimulus": "Marta and Zuzana had been best friends since they were seven. One afternoon Marta asked if she could borrow Zuzana's new board game for the weekend, the one with the shiny box and all the little pieces. \"Sure!\" said Zuzana. She was happy to share with her friend.\n\nOn Monday Marta gave the game back. Zuzana opened the box and gasped. Three pieces were missing.\n\n\"You've lost my pieces!\" she said angrily. \"You didn't even care about my game!\" Marta felt her cheeks burn. \"I was careful! Maybe they fell out when I was carrying it home,\" she said. But Zuzana wasn't listening. She stuffed the game back in her bag. \"If you're that careless, I don't want to be friends with you any more,\" she said, and walked off.\n\nMarta was left alone in the corridor, confused and hurt. She hadn't meant to lose the pieces.\n\nThat evening Marta thought about what Zuzana had said. She realised that Zuzana probably wasn't being mean, she was sad and angry. And Zuzana hadn't even asked what had really happened, she'd just blamed her straight away. Maybe the two of them needed to talk about it properly.",
+  "stimulus": "Marta and Zuzana had been best friends since they were seven. One afternoon Marta asked if she could borrow Zuzana’s new board game for the weekend, the one with the shiny box and all the little pieces. “Sure!” said Zuzana. She was happy to share with her friend.\n\nOn Monday Marta gave the game back. Zuzana opened the box and gasped. Three pieces were missing.\n\n“You’ve lost my pieces!” she said angrily. “You didn’t even care about my game!” Marta felt her cheeks burn. “I was careful! Maybe they fell out when I was carrying it home,” she said. But Zuzana wasn’t listening. She stuffed the game back in her bag. “If you’re that careless, I don’t want to be friends with you any more,” she said, and walked off.\n\nMarta was left alone in the corridor, confused and hurt. She hadn’t meant to lose the pieces.\n\nThat evening Marta thought about what Zuzana had said. She realised that Zuzana probably wasn’t being mean, she was sad and angry. And Zuzana hadn’t even asked what had really happened, she’d just blamed her straight away. Maybe the two of them needed to talk about it properly.",
   "questions": [
     {
       "type": "recall",
@@ -38,7 +38,7 @@
         {
           "tier": "strong",
           "quote": "She was glad, and she said yes straight away.",
-          "why": "The child noticed the feeling and saw from the quick \"yes\" that Zuzana was happy to lend the game.",
+          "why": "The child noticed the feeling and saw from the quick “yes” that Zuzana was happy to lend the game.",
           "next": "You noticed how quickly she said yes. What changed her mood later on?"
         },
         {
@@ -57,75 +57,75 @@
           "tier": "needs",
           "quote": "She was sad because Marta wanted her game.",
           "why": "The child has moved a later feeling to the beginning of the story.",
-          "next": "The sadness came later on. Let's go back to when Marta asked: what one word did Zuzana say straight away?"
+          "next": "The sadness came later on. Let’s go back to when Marta asked: what one word did Zuzana say straight away?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know.",
+          "quote": "I don’t know.",
           "why": "The child needs help getting back to the story.",
-          "next": "I'll help you: when Marta asked, Zuzana said, \"Sure!\" Let's say it together the way she did: what feeling can you hear in it?"
+          "next": "I’ll help you: when Marta asked, Zuzana said, “Sure!” Let’s say it together the way she did: what feeling can you hear in it?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "What didn't Zuzana know when she got angry with Marta? Tell me everything you can think of.",
-      "purpose": "Working out what someone doesn't know and how that shapes their feelings and what they decide",
+      "text": "What didn’t Zuzana know when she got angry with Marta? Tell me everything you can think of.",
+      "purpose": "Working out what someone doesn’t know and how that shapes their feelings and what they decide",
       "answers": [
         {
           "tier": "strong",
-          "quote": "She didn't know Marta had been careful, and that the pieces maybe fell out on the way home. She thought Marta just didn't care.",
+          "quote": "She didn’t know Marta had been careful, and that the pieces maybe fell out on the way home. She thought Marta just didn’t care.",
           "why": "The child names several missing facts and shows how they changed the way Zuzana saw things.",
           "next": "You know what Zuzana missed and what she thought instead. What would she have needed to do to find out?"
         },
         {
           "tier": "strong",
-          "quote": "She didn't know if they fell out or got lost, or where they'd gone.",
-          "why": "The child sees that Zuzana didn't know the cause.",
-          "next": "She didn't know the cause, and she was angry already. What could she have asked first?"
+          "quote": "She didn’t know if they fell out or got lost, or where they’d gone.",
+          "why": "The child sees that Zuzana didn’t know the cause.",
+          "next": "She didn’t know the cause, and she was angry already. What could she have asked first?"
         },
         {
           "tier": "partial",
-          "quote": "She didn't know that Marta was trying to be careful.",
-          "why": "The child names one important missing fact, but doesn't say why it matters.",
-          "next": "No, Zuzana didn't know that. So what did she think instead?"
+          "quote": "She didn’t know that Marta was trying to be careful.",
+          "why": "The child names one important missing fact, but doesn’t say why it matters.",
+          "next": "No, Zuzana didn’t know that. So what did she think instead?"
         },
         {
           "tier": "partial",
-          "quote": "She didn't know what happened to the pieces.",
-          "why": "True, but the child doesn't say what Zuzana wrongly assumed.",
-          "next": "She didn't know, and yet she said something to Marta straight away. What had she decided had happened?"
+          "quote": "She didn’t know what happened to the pieces.",
+          "why": "True, but the child doesn’t say what Zuzana wrongly assumed.",
+          "next": "She didn’t know, and yet she said something to Marta straight away. What had she decided had happened?"
         },
         {
           "tier": "needs",
-          "quote": "She didn't know that Marta broke them.",
+          "quote": "She didn’t know that Marta broke them.",
           "why": "The child mixed up missing pieces with broken ones.",
-          "next": "They were missing, not broken, and Zuzana didn't know why. Shall we remember together what she thought straight away?"
+          "next": "They were missing, not broken, and Zuzana didn’t know why. Shall we remember together what she thought straight away?"
         },
         {
           "tier": "needs",
-          "quote": "Marta's mum didn't tell her to be careful.",
-          "why": "The child added something that isn't in the story.",
-          "next": "Let's stay with Zuzana on Monday together. She opens the box and sees that pieces are missing: what's her first thought?"
+          "quote": "Marta’s mum didn’t tell her to be careful.",
+          "why": "The child added something that isn’t in the story.",
+          "next": "Let’s stay with Zuzana on Monday together. She opens the box and sees that pieces are missing: what’s her first thought?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "How do you think Marta felt when Zuzana said, \"I don't want to be friends with you any more\"? Name the feeling and tell me why she felt that way.",
-      "purpose": "Naming another character's feeling and thinking about where it came from",
+      "text": "How do you think Marta felt when Zuzana said, “I don’t want to be friends with you any more”? Name the feeling and tell me why she felt that way.",
+      "purpose": "Naming another character’s feeling and thinking about where it came from",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Really hurt, and confused, because Zuzana didn't even listen when she was explaining. And she thought they were best friends.",
+          "quote": "Really hurt, and confused, because Zuzana didn’t even listen when she was explaining. And she thought they were best friends.",
           "why": "The child names two feelings and backs both up with details from the story.",
-          "next": "Hurt and confused at the same time, that does happen. Which of Zuzana's words do you think hurt her the most?"
+          "next": "Hurt and confused at the same time, that does happen. Which of Zuzana’s words do you think hurt her the most?"
         },
         {
           "tier": "strong",
-          "quote": "She was sad and scared, because Zuzana didn't want to be friends any more. And Marta didn't lose them on purpose.",
+          "quote": "She was sad and scared, because Zuzana didn’t want to be friends any more. And Marta didn’t lose them on purpose.",
           "why": "The child names more than one feeling and links them to what happened and what Marta meant.",
-          "next": "You're talking about sadness and about fear. What do you think she was most afraid of?"
+          "next": "You’re talking about sadness and about fear. What do you think she was most afraid of?"
         },
         {
           "tier": "partial",
@@ -141,58 +141,58 @@
         },
         {
           "tier": "needs",
-          "quote": "She was angry, because it was Zuzana's fault for not asking her properly.",
+          "quote": "She was angry, because it was Zuzana’s fault for not asking her properly.",
           "why": "Anger is possible, but the story mainly tells us that Marta was left confused and hurt.",
-          "next": "You could understand it if she was angry. Let's picture her together, alone in the corridor: what might be hiding under the anger?"
+          "next": "You could understand it if she was angry. Let’s picture her together, alone in the corridor: what might be hiding under the anger?"
         },
         {
           "tier": "needs",
-          "quote": "I think she didn't mind, because she's got other friends.",
-          "why": "The child plays down what Marta is going through and isn't using the story yet.",
-          "next": "Maybe she has got other friends. Let's imagine it together: what is it like to hear that from your best friend?"
+          "quote": "I think she didn’t mind, because she’s got other friends.",
+          "why": "The child plays down what Marta is going through and isn’t using the story yet.",
+          "next": "Maybe she has got other friends. Let’s imagine it together: what is it like to hear that from your best friend?"
         }
       ]
     },
     {
       "type": "wh",
       "text": "Why do you think Marta began to understand that evening how Zuzana was feeling, even though Zuzana was angry with her?",
-      "purpose": "Working out how a character's thinking changed and why she was willing to see the other side",
+      "purpose": "Working out how a character’s thinking changed and why she was willing to see the other side",
       "answers": [
         {
           "tier": "strong",
-          "quote": "She thought about it and worked out that Zuzana was sad, not mean. And that she didn't know it was an accident.",
-          "why": "The child sees that thinking it over helped, and looks at things from Zuzana's side.",
-          "next": "You noticed that Marta looked at it through Zuzana's eyes. What helps you when you're angry with someone?"
+          "quote": "She thought about it and worked out that Zuzana was sad, not mean. And that she didn’t know it was an accident.",
+          "why": "The child sees that thinking it over helped, and looks at things from Zuzana’s side.",
+          "next": "You noticed that Marta looked at it through Zuzana’s eyes. What helps you when you’re angry with someone?"
         },
         {
           "tier": "strong",
-          "quote": "Because she cared about Zuzana and wanted to be friends again. She knew Zuzana didn't really mean it like that.",
-          "why": "The child sees what mattered to Marta and that she saw Zuzana's behaviour in a new way.",
+          "quote": "Because she cared about Zuzana and wanted to be friends again. She knew Zuzana didn’t really mean it like that.",
+          "why": "The child sees what mattered to Marta and that she saw Zuzana’s behaviour in a new way.",
           "next": "Marta cared about Zuzana more than about the quarrel. What could she say to her first thing in the morning?"
         },
         {
           "tier": "partial",
           "quote": "She thought about what happened and felt sorry for Zuzana.",
-          "why": "The child found the sympathy, but doesn't explain how Marta got there.",
+          "why": "The child found the sympathy, but doesn’t explain how Marta got there.",
           "next": "She felt sorry for her, yes. What did Marta realise that made her feel sorry instead of angry?"
         },
         {
           "tier": "partial",
           "quote": "Because Zuzana was her best friend.",
-          "why": "True, but it doesn't explain what Marta was thinking.",
-          "next": "That's true, and it matters. What did Marta work out about why Zuzana was angry?"
+          "why": "True, but it doesn’t explain what Marta was thinking.",
+          "next": "That’s true, and it matters. What did Marta work out about why Zuzana was angry?"
         },
         {
           "tier": "needs",
-          "quote": "She was sorry she'd lost the pieces, so she wanted to say sorry.",
-          "why": "The child talks about guilt, not yet about understanding Zuzana's feelings.",
+          "quote": "She was sorry she’d lost the pieces, so she wanted to say sorry.",
+          "why": "The child talks about guilt, not yet about understanding Zuzana’s feelings.",
           "next": "Marta may well have been sorry. She also realised something about Zuzana: shall we remember together what it was?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know, she just thought about it.",
-          "why": "The child repeats the story and doesn't add a reason yet.",
-          "next": "She did think about it. Let's finish this sentence together: \"She isn't mean, she's…\""
+          "quote": "I don’t know, she just thought about it.",
+          "why": "The child repeats the story and doesn’t add a reason yet.",
+          "next": "She did think about it. Let’s finish this sentence together: “She isn’t mean, she’s…”"
         }
       ]
     },
@@ -203,39 +203,39 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "She could have asked first. Like, \"Oh no, there are pieces missing, what happened?\" Then she'd have heard it was an accident and she wouldn't have blamed her.",
+          "quote": "She could have asked first. Like, “Oh no, there are pieces missing, what happened?” Then she’d have heard it was an accident and she wouldn’t have blamed her.",
           "why": "The child offers a real alternative and explains how it would have changed things.",
-          "next": "You've got a sentence for Zuzana that doesn't blame anyone. What do you think Marta would have said back?"
+          "next": "You’ve got a sentence for Zuzana that doesn’t blame anyone. What do you think Marta would have said back?"
         },
         {
           "tier": "strong",
-          "quote": "She could have listened when Marta was trying to explain. Then she'd have known it was an accident.",
+          "quote": "She could have listened when Marta was trying to explain. Then she’d have known it was an accident.",
           "why": "The child found the key moment and explains how listening would have helped.",
-          "next": "There really was a moment for listening there. What helps a person listen when they're angry?"
+          "next": "There really was a moment for listening there. What helps a person listen when they’re angry?"
         },
         {
           "tier": "partial",
           "quote": "She could have asked Marta what happened instead of getting angry.",
-          "why": "The child found another way to act, but doesn't say what would have come of it.",
+          "why": "The child found another way to act, but doesn’t say what would have come of it.",
           "next": "Asking instead of guessing. What do you think Marta would have answered?"
         },
         {
           "tier": "partial",
           "quote": "She could have been nicer.",
-          "why": "The child senses that the tone mattered, but there's no particular step yet.",
+          "why": "The child senses that the tone mattered, but there’s no particular step yet.",
           "next": "Nicer, all right. What would that sound like, if you were Zuzana?"
         },
         {
           "tier": "needs",
           "quote": "She could have shouted a bit less.",
           "why": "The child is thinking about how loud she was, not yet about what she said.",
-          "next": "Less shouting would have helped. Let's say it quietly together: what could she ask Marta first?"
+          "next": "Less shouting would have helped. Let’s say it quietly together: what could she ask Marta first?"
         },
         {
           "tier": "needs",
           "quote": "She could have kept the game and never lent Marta anything again.",
           "why": "The child suggests avoiding the problem rather than mending it.",
-          "next": "The game would be safe, that's true. Let's think together about the friendship: what could she have asked Marta first?"
+          "next": "The game would be safe, that’s true. Let’s think together about the friendship: what could she have asked Marta first?"
         }
       ]
     },
@@ -246,45 +246,45 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "My brother took my toy and I got really mad. But he only wanted to show it to his friend. Next time I'll ask him first.",
+          "quote": "My brother took my toy and I got really mad. But he only wanted to show it to his friend. Next time I’ll ask him first.",
           "why": "The child gives a real example and has a plan to ask before blaming.",
           "next": "Ask first, and only then get angry. What question could you start with next time?"
         },
         {
           "tier": "strong",
-          "quote": "My friend didn't come to my birthday and I thought she didn't like me. But she was ill. Now I'd rather ask first.",
-          "why": "The child links the main idea of the story to their own life and knows what it's like not to have all the facts.",
-          "next": "People have reasons we can't always see. How can you ask about them so it doesn't sound like telling off?"
+          "quote": "My friend didn’t come to my birthday and I thought she didn’t like me. But she was ill. Now I’d rather ask first.",
+          "why": "The child links the main idea of the story to their own life and knows what it’s like not to have all the facts.",
+          "next": "People have reasons we can’t always see. How can you ask about them so it doesn’t sound like telling off?"
         },
         {
           "tier": "partial",
-          "quote": "A friend made me angry once but I can't remember why. We made up again, though.",
-          "why": "The child has had this experience, but hasn't said yet what they took from it.",
+          "quote": "A friend made me angry once but I can’t remember why. We made up again, though.",
+          "why": "The child has had this experience, but hasn’t said yet what they took from it.",
           "next": "So you two made up. What could you do straight away next time, to clear it up sooner?"
         },
         {
           "tier": "partial",
-          "quote": "I've learnt that sometimes you get people wrong.",
+          "quote": "I’ve learnt that sometimes you get people wrong.",
           "why": "The child puts the lesson into words, but an example is missing.",
           "next": "That happens to everyone. Do you remember a time it happened to you, and what was really going on?"
         },
         {
           "tier": "needs",
-          "quote": "I don't get angry with people. I'm usually right.",
-          "why": "The child can't think of a time like that or doesn't want to talk about it. The question may sound like a telling-off.",
+          "quote": "I don’t get angry with people. I’m usually right.",
+          "why": "The child can’t think of a time like that or doesn’t want to talk about it. The question may sound like a telling-off.",
           "next": "All right. Has anyone ever got the wrong idea about you, and what was that like?"
         },
         {
           "tier": "needs",
-          "quote": "I can't remember.",
+          "quote": "I can’t remember.",
           "why": "The child has no example to hand right now.",
-          "next": "That's all right, let's imagine one together. A friend walks past you and doesn't say hello: what could have happened?"
+          "next": "That’s all right, let’s imagine one together. A friend walks past you and doesn’t say hello: what could have happened?"
         }
       ]
     }
   ],
-  "wrapup": "Zuzana guessed at what had happened, and that evening Marta worked out that there was probably sadness behind the anger. When someone makes you angry, try asking yourself first: what don't I know yet? And then go and ask them. Who might that come in handy with?",
-  "takeaway": "When someone makes you angry, ask first: \"How did it happen?\"",
-  "research": "This exercise draws on a study by S. Lecce and colleagues (2014) with nine- and ten-year-olds. Children who talked about stories in terms of what each person thinks and doesn't know got better at understanding other people than children who had a different programme. The study doesn't tell us whether they then quarrelled less with their friends.",
+  "wrapup": "Zuzana guessed at what had happened, and that evening Marta worked out that there was probably sadness behind the anger. When someone makes you angry, try asking yourself first: what don’t I know yet? And then go and ask them. Who might that come in handy with?",
+  "takeaway": "When someone makes you angry, ask first: “How did it happen?”",
+  "research": "This exercise draws on a study by S. Lecce and colleagues (2014) with nine- and ten-year-olds. Children who talked about stories in terms of what each person thinks and doesn’t know got better at understanding other people than children who had a different programme. The study doesn’t tell us whether they then quarrelled less with their friends.",
   "stimulusKind": "read"
 }

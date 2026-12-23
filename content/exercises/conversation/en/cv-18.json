@@ -20,9 +20,9 @@
     "Story structure (understanding what came before and after)"
   ],
   "materials": "Picture cards or printed word cards: sun, flower, rain, bow, star, fish, butter, cup, snow, man, moon, light. Optional: coloured counters or pebbles to mark the syllables.",
-  "setup": "Today we're going to be word builders! We'll take two small words and join them into a brand-new one. First I'll show you how it works, and then you'll be the builder.",
+  "setup": "Today we’re going to be word builders! We’ll take two small words and join them into a brand-new one. First I’ll show you how it works, and then you’ll be the builder.",
   "stimulusLabel": "Picture story",
-  "stimulus": "Picture 1: A yellow sun shines above a colourful flower in the grass. Below are two separate labels, SUN and FLOWER.\nPicture 2: An arrow pointing right shows the two words sliding together.\nPicture 3: A smiling character holds a sign that says SUNFLOWER. Speech bubble: \"One word! Two words became one!\"\nPicture 4: A grey rain cloud above a curved rainbow. Below are two separate labels, RAIN and BOW.\nPicture 5: An arrow shows the words joining.\nPicture 6: The finished word RAINBOW, with the same smiling character pointing at it and saying: \"Look what we made!\"\n\nPictures 3 and 6 already show the finished word. Only show them once your child has put the word together.",
+  "stimulus": "Picture 1: A yellow sun shines above a colourful flower in the grass. Below are two separate labels, SUN and FLOWER.\nPicture 2: An arrow pointing right shows the two words sliding together.\nPicture 3: A smiling character holds a sign that says SUNFLOWER. Speech bubble: “One word! Two words became one!”\nPicture 4: A grey rain cloud above a curved rainbow. Below are two separate labels, RAIN and BOW.\nPicture 5: An arrow shows the words joining.\nPicture 6: The finished word RAINBOW, with the same smiling character pointing at it and saying: “Look what we made!”\n\nPictures 3 and 6 already show the finished word. Only show them once your child has put the word together.",
   "questions": [
     {
       "type": "completion",
@@ -37,37 +37,37 @@
           "tier": "strong",
           "quote": "Sunflower!",
           "why": "The child says the right compound word straight away and with confidence.",
-          "next": "Two words, and now you've got one. Say it slowly: can you still hear both of them?"
+          "next": "Two words, and now you’ve got one. Say it slowly: can you still hear both of them?"
         },
         {
           "tier": "strong",
-          "quote": "Sunflower. That's... um... that really tall yellow flower.",
+          "quote": "Sunflower. That’s... um... that really tall yellow flower.",
           "why": "The child says the right compound word and shows by describing it that they know what it means.",
           "next": "You join the words and you can say what it is too. Which word do you hear first in sunflower, and which second?"
         },
         {
           "tier": "partial",
           "quote": "Um... sunflo... sunflower?",
-          "why": "The child hesitates but gets to the right word. Putting the sounds together isn't steady yet.",
+          "why": "The child hesitates but gets to the right word. Putting the sounds together isn’t steady yet.",
           "next": "Yes, sunflower. Say it once more and clap for each of the two words."
         },
         {
           "tier": "partial",
-          "quote": "It's that flower... sun-something?",
-          "why": "The child understands that two words are being joined, but can't find or put together the whole word yet.",
-          "next": "Sun is in there, and you said flower as well. What happens when you put flower right after \"sun...\"?"
+          "quote": "It’s that flower... sun-something?",
+          "why": "The child understands that two words are being joined, but can’t find or put together the whole word yet.",
+          "next": "Sun is in there, and you said flower as well. What happens when you put flower right after “sun...”?"
         },
         {
           "tier": "needs",
           "quote": "I dunno... maybe sunshine?",
-          "why": "The word starts the same way, but the child hasn't joined on the second part yet.",
-          "next": "Sunshine starts with SUN too. Let's try ours together: I'll say \"sun...\" and you add the second card."
+          "why": "The word starts the same way, but the child hasn’t joined on the second part yet.",
+          "next": "Sunshine starts with SUN too. Let’s try ours together: I’ll say “sun...” and you add the second card."
         },
         {
           "tier": "needs",
           "quote": "Um... flower?",
           "why": "The child said the second part, the first is still missing.",
-          "next": "Flower belongs there, it's at the end. Let's try it together: I'll start with \"sun...\" and you finish it."
+          "next": "Flower belongs there, it’s at the end. Let’s try it together: I’ll start with “sun...” and you finish it."
         }
       ]
     },
@@ -76,13 +76,13 @@
       "text": "Now look at the fourth picture. You can see the words RAIN and BOW. When we join them, what one word do we get?",
       "aid": {
         "kind": "parent",
-        "text": "Solution: rainbow\nBoth words stay the same: rain-bow.\nRead BOW so that it rhymes with \"go\", not with \"cow\".\nPicture 6 shows the finished word, so only move on to it after the answer."
+        "text": "Solution: rainbow\nBoth words stay the same: rain-bow.\nRead BOW so that it rhymes with “go”, not with “cow”.\nPicture 6 shows the finished word, so only move on to it after the answer."
       },
       "purpose": "Using the same idea on a new word",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Rainbow! Like the colours in the sky when it's been raining.",
+          "quote": "Rainbow! Like the colours in the sky when it’s been raining.",
           "why": "The child joins the words correctly and shows that they know what the word means.",
           "next": "You can join it and explain it too. A bow is something curved, so where can you see the bow in the picture?"
         },
@@ -95,41 +95,41 @@
         {
           "tier": "partial",
           "quote": "Um... rainbow, I think?",
-          "why": "The child gets to the right word, but isn't sure.",
+          "why": "The child gets to the right word, but isn’t sure.",
           "next": "Yes, rainbow. Which word do you hear first in it, and which second?"
         },
         {
           "tier": "partial",
           "quote": "The... the colours thing? Is it... bow?",
-          "why": "The child knows what it is, but can't put together or say the whole compound word yet.",
-          "next": "The colours in the sky, that's the one. You've got bow, so which word on the cards comes before it?"
+          "why": "The child knows what it is, but can’t put together or say the whole compound word yet.",
+          "next": "The colours in the sky, that’s the one. You’ve got bow, so which word on the cards comes before it?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. Rain... rain something?",
-          "why": "The child finds one part, but can't read or join on the second word yet.",
-          "next": "You've got rain. Let's look at the other card together and join it on: \"rain...\""
+          "quote": "I don’t know. Rain... rain something?",
+          "why": "The child finds one part, but can’t read or join on the second word yet.",
+          "next": "You’ve got rain. Let’s look at the other card together and join it on: “rain...”"
         },
         {
           "tier": "needs",
           "quote": "Bow... like a bow and arrow?",
-          "why": "The child took hold of the second word and its meaning, but hasn't joined on the first one yet.",
-          "next": "It's curved just like that one. Let's put the first card in front of it together: \"rain...\""
+          "why": "The child took hold of the second word and its meaning, but hasn’t joined on the first one yet.",
+          "next": "It’s curved just like that one. Let’s put the first card in front of it together: “rain...”"
         }
       ]
     },
     {
       "type": "completion",
-      "text": "Now without a picture. I'll say two words and you join them: STAR and FISH. What new word do we get?",
+      "text": "Now without a picture. I’ll say two words and you join them: STAR and FISH. What new word do we get?",
       "aid": {
         "kind": "parent",
-        "text": "Solution: starfish\nBoth words stay the same: star-fish.\nA starfish isn't really a fish, it just has \"fish\" in its name."
+        "text": "Solution: starfish\nBoth words stay the same: star-fish.\nA starfish isn’t really a fish, it just has “fish” in its name."
       },
       "purpose": "Joining words just by listening",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Starfish! They live in the sea and they've got pointy arms.",
+          "quote": "Starfish! They live in the sea and they’ve got pointy arms.",
           "why": "The child joins the words correctly and has a firm grasp of what the word means.",
           "next": "You know where it lives and what it looks like. So why do you think it has STAR in its name?"
         },
@@ -148,20 +148,20 @@
         {
           "tier": "partial",
           "quote": "Starfish... I think? Is that right?",
-          "why": "The child says the right word but looks for confirmation, so they aren't quite sure.",
-          "next": "Yes, that's it. How could you check it by yourself next time?"
+          "why": "The child says the right word but looks for confirmation, so they aren’t quite sure.",
+          "next": "Yes, that’s it. How could you check it by yourself next time?"
         },
         {
           "tier": "needs",
           "quote": "Um... fish?",
-          "why": "The child repeats only the second part and doesn't join it to the first word.",
-          "next": "Fish is in there. Let's try it together: I'll say \"star...\" and you finish it."
+          "why": "The child repeats only the second part and doesn’t join it to the first word.",
+          "next": "Fish is in there. Let’s try it together: I’ll say “star...” and you finish it."
         },
         {
           "tier": "needs",
           "quote": "Is it starlight?",
           "why": "The word starts the same way, but the child swapped the second part for a different one.",
-          "next": "Starlight starts with STAR too. Our second word is FISH, so let's join it on together: \"star...\""
+          "next": "Starlight starts with STAR too. Our second word is FISH, so let’s join it on together: “star...”"
         }
       ]
     },
@@ -170,21 +170,21 @@
       "text": "Now try BUTTER and CUP. What word do they make?",
       "aid": {
         "kind": "parent",
-        "text": "Solution: buttercup\nBoth words stay the same: butter-cup.\nIt's a small yellow wild flower. If your child doesn't know it, just tell them."
+        "text": "Solution: buttercup\nBoth words stay the same: butter-cup.\nIt’s a small yellow wild flower. If your child doesn’t know it, just tell them."
       },
       "purpose": "Getting surer at joining words",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Buttercup! It's a little yellow flower. My mum showed me one in the park.",
+          "quote": "Buttercup! It’s a little yellow flower. My mum showed me one in the park.",
           "why": "The child joins the words correctly and draws on a memory and on what the word means.",
-          "next": "You've even got a memory to go with the word. Why do you think that flower has butter in its name?"
+          "next": "You’ve even got a memory to go with the word. Why do you think that flower has butter in its name?"
         },
         {
           "tier": "strong",
           "quote": "Buttercup.",
           "why": "The child says the compound word clearly and with confidence.",
-          "next": "Yes, buttercup. It isn't butter and it isn't a cup, so what do you think it is?"
+          "next": "Yes, buttercup. It isn’t butter and it isn’t a cup, so what do you think it is?"
         },
         {
           "tier": "partial",
@@ -196,25 +196,25 @@
           "tier": "partial",
           "quote": "Butter... and that thing you drink from... buttercup?",
           "why": "The child first remembered what the second word means and got to the whole word through that.",
-          "next": "First the meaning and then the word, that's one way to get there. Which two words can you hear in it?"
+          "next": "First the meaning and then the word, that’s one way to get there. Which two words can you hear in it?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. Cup?",
+          "quote": "I don’t know. Cup?",
           "why": "The child said the second part, the first is still missing.",
-          "next": "Cup is in there. Let's try it together: I'll start with \"butter...\" and you finish it."
+          "next": "Cup is in there. Let’s try it together: I’ll start with “butter...” and you finish it."
         },
         {
           "tier": "needs",
           "quote": "Butter... butterfly?",
           "why": "The child finds the first part, but then says a word they know better, with a different second part.",
-          "next": "Butter at the start fits. The second word is CUP, so let's join it on together: \"butter...\""
+          "next": "Butter at the start fits. The second word is CUP, so let’s join it on together: “butter...”"
         }
       ]
     },
     {
       "type": "open",
-      "text": "I'll say two words: SNOW and MAN. What do they make, and what do you think it means?",
+      "text": "I’ll say two words: SNOW and MAN. What do they make, and what do you think it means?",
       "aid": {
         "kind": "parent",
         "text": "Solution: snowman\nBoth words stay the same: snow-man."
@@ -223,9 +223,9 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Snowman! We made one with a carrot nose and Dad's hat.",
+          "quote": "Snowman! We made one with a carrot nose and Dad’s hat.",
           "why": "The child works out the word, uses the joining rule and links it to their own experience.",
-          "next": "You know straight away what it is, and what goes on it. Which of the two words tells you what he's made of?"
+          "next": "You know straight away what it is, and what goes on it. Which of the two words tells you what he’s made of?"
         },
         {
           "tier": "strong",
@@ -237,31 +237,31 @@
           "tier": "partial",
           "quote": "Snow... man... snowman? Is that right?",
           "why": "The child says the right word but looks for confirmation.",
-          "next": "Yes, snowman. Why do you think it's called that?"
+          "next": "Yes, snowman. Why do you think it’s called that?"
         },
         {
           "tier": "partial",
-          "quote": "Snowman? Maybe? It's got snow in it...",
-          "why": "The child tries the word out, only partly sure. They know the rule, but joining isn't automatic yet.",
+          "quote": "Snowman? Maybe? It’s got snow in it...",
+          "why": "The child tries the word out, only partly sure. They know the rule, but joining isn’t automatic yet.",
           "next": "Snow is in there, and so is man. So what is it?"
         },
         {
           "tier": "needs",
           "quote": "Snow... something? Snow-something?",
-          "why": "The child finds the first part, but can't remember or join on the second word yet.",
-          "next": "You've got snow. Let's join the second word, MAN, onto it together and say it in one go: \"snow...\""
+          "why": "The child finds the first part, but can’t remember or join on the second word yet.",
+          "next": "You’ve got snow. Let’s join the second word, MAN, onto it together and say it in one go: “snow...”"
         },
         {
           "tier": "needs",
           "quote": "Is it snowflake? Because snow falls?",
           "why": "Snowflake is a real compound word with the same beginning, but the second part is different.",
-          "next": "Snowflake is made of two words too. Our second word is MAN, so let's swap it in together: \"snow...\""
+          "next": "Snowflake is made of two words too. Our second word is MAN, so let’s swap it in together: “snow...”"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Let's try one more together. Say MOON and LIGHT. What happens when we join those two words?",
+      "text": "Let’s try one more together. Say MOON and LIGHT. What happens when we join those two words?",
       "aid": {
         "kind": "parent",
         "text": "Solution: moonlight\nBoth words stay the same: moon-light.\nThe second word usually tells you what the thing is, the first tells you which kind. Moonlight is a kind of light."
@@ -270,21 +270,21 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Moonlight! It's when it's night but you can still see a bit outside, because of the moon.",
-          "why": "The child works out the word, joins it with confidence and explains it from something they've noticed themselves.",
-          "next": "You've seen it for yourself. What other kinds of light do we know that have light in their name?"
+          "quote": "Moonlight! It’s when it’s night but you can still see a bit outside, because of the moon.",
+          "why": "The child works out the word, joins it with confidence and explains it from something they’ve noticed themselves.",
+          "next": "You’ve seen it for yourself. What other kinds of light do we know that have light in their name?"
         },
         {
           "tier": "strong",
-          "quote": "Moonlight. It's the light from the moon.",
+          "quote": "Moonlight. It’s the light from the moon.",
           "why": "The child makes the right word and has a firm grasp of what it means.",
-          "next": "Light from the moon, that's in the name. What would light from the sun be called?"
+          "next": "Light from the moon, that’s in the name. What would light from the sun be called?"
         },
         {
           "tier": "partial",
           "quote": "Um... moonlight? Is that even a word?",
           "why": "The child says the right word but looks for confirmation. They use the rule, but hesitate.",
-          "next": "It's a real word. When could you see moonlight?"
+          "next": "It’s a real word. When could you see moonlight?"
         },
         {
           "tier": "partial",
@@ -296,13 +296,13 @@
           "tier": "needs",
           "quote": "Moon... shine? Moonshine?",
           "why": "The child finds the first part, but swaps the second for a word with a similar meaning.",
-          "next": "The moon does shine, that fits. Our second word is LIGHT, so let's join it on together: \"moon...\""
+          "next": "The moon does shine, that fits. Our second word is LIGHT, so let’s join it on together: “moon...”"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. Moon?",
-          "why": "The child finds only the first part and can't join the words yet.",
-          "next": "You've got moon. Let's try it together: I'll say \"moon...\" and you add the second word."
+          "quote": "I don’t know. Moon?",
+          "why": "The child finds only the first part and can’t join the words yet.",
+          "next": "You’ve got moon. Let’s try it together: I’ll say “moon...” and you add the second word."
         }
       ]
     },
@@ -336,26 +336,26 @@
         {
           "tier": "partial",
           "quote": "FIRE... and... WORK? Firework.",
-          "why": "The child picks the words and joins them, but hesitantly. They're enjoying trying things out.",
+          "why": "The child picks the words and joins them, but hesitantly. They’re enjoying trying things out.",
           "next": "Fire and work in one word. What does a firework have to do with fire?"
         },
         {
           "tier": "needs",
           "quote": "Um... CUP and... something. CUP and... I dunno.",
           "why": "The first word is there, the second is still missing.",
-          "next": "Cup will do for a start. Let's find it a partner together: what do you bake and put icing on? \"Cup...\""
+          "next": "Cup will do for a start. Let’s find it a partner together: what do you bake and put icing on? “Cup...”"
         },
         {
           "tier": "needs",
-          "quote": "I don't know which words go together. Um... TREE?",
-          "why": "The child isn't sure how compound words are made. They find one word, but can't join it to another.",
-          "next": "We can use tree. Let's find it a partner together: what do we call the highest part of it? \"Tree...\""
+          "quote": "I don’t know which words go together. Um... TREE?",
+          "why": "The child isn’t sure how compound words are made. They find one word, but can’t join it to another.",
+          "next": "We can use tree. Let’s find it a partner together: what do we call the highest part of it? “Tree...”"
         }
       ]
     },
     {
       "type": "distancing",
-      "text": "Let's think about a word from a story. In Goldilocks and the Three Bears, Goldilocks goes upstairs and finds three beds. Why do you think a room like that is called a bedroom? Which two words are hiding in it?",
+      "text": "Let’s think about a word from a story. In Goldilocks and the Three Bears, Goldilocks goes upstairs and finds three beds. Why do you think a room like that is called a bedroom? Which two words are hiding in it?",
       "aid": {
         "kind": "parent",
         "text": "Solution: bed and room"
@@ -364,13 +364,13 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Because it's a room with a bed in it! BED and ROOM. And she fell asleep in the little one!",
+          "quote": "Because it’s a room with a bed in it! BED and ROOM. And she fell asleep in the little one!",
           "why": "The child takes the word apart correctly, finds both parts and explains it with the story.",
-          "next": "The name tells you what's in the room. What would you call a room that was full of toys?"
+          "next": "The name tells you what’s in the room. What would you call a room that was full of toys?"
         },
         {
           "tier": "strong",
-          "quote": "BED and ROOM. It's where you sleep.",
+          "quote": "BED and ROOM. It’s where you sleep.",
           "why": "The child takes the word apart correctly and knows what it means.",
           "next": "Yes, the name tells you what the room is for. Which other rooms have a name like that?"
         },
@@ -378,32 +378,32 @@
           "tier": "partial",
           "quote": "Um... BED? And... room? Bedroom?",
           "why": "The child finds both parts hesitantly, but takes the word apart correctly.",
-          "next": "Yes, they're both in there. What does the name tell us about the room?"
+          "next": "Yes, they’re both in there. What does the name tell us about the room?"
         },
         {
           "tier": "partial",
-          "quote": "I think it's got bed in it... because there are beds?",
-          "why": "The child finds one part and explains only some of it. They don't name the other half yet.",
-          "next": "Bed really is in there, and you know why. What's left of the word when you take bed away?"
+          "quote": "I think it’s got bed in it... because there are beds?",
+          "why": "The child finds one part and explains only some of it. They don’t name the other half yet.",
+          "next": "Bed really is in there, and you know why. What’s left of the word when you take bed away?"
         },
         {
           "tier": "needs",
-          "quote": "Um... I don't know. Maybe because bears get sleepy?",
-          "why": "The child is thinking about the story, but doesn't see how the word is made yet.",
-          "next": "The beds did belong to the bears. Let's say the word slowly together, \"bed\", \"room\": what does the first part make you think of?"
+          "quote": "Um... I don’t know. Maybe because bears get sleepy?",
+          "why": "The child is thinking about the story, but doesn’t see how the word is made yet.",
+          "next": "The beds did belong to the bears. Let’s say the word slowly together, “bed”, “room”: what does the first part make you think of?"
         },
         {
           "tier": "needs",
           "quote": "Because she went in the house? And ate the porridge?",
           "why": "The child is talking about what happens in the story and missed the question about how the word is made.",
-          "next": "She did eat the porridge. Now let's say just the word together, \"bed\", \"room\": which words can you hear in it?"
+          "next": "She did eat the porridge. Now let’s say just the word together, “bed”, “room”: which words can you hear in it?"
         }
       ]
     }
   ],
   "wrapup": "Today we built big words out of two smaller ones. The two words stayed the same, but together they meant something new. Next time you meet a long word, like raincoat or playground, see if you can find the smaller ones inside. Where will we spot one first: in a book or out in the street?",
   "takeaway": "When you meet a long word, see if you can find two smaller ones inside it.",
-  "research": "Games where children put words together and take them apart are part of getting ready to read. For Slovak, M. Mikulajová and colleagues (2023) developed similar games with syllables and sounds into a longer programme, based on the work of D. B. Elkonin. This is one short game in the same spirit, so don't expect it to improve your child's reading.",
+  "research": "Games where children put words together and take them apart are part of getting ready to read. For Slovak, M. Mikulajová and colleagues (2023) developed similar games with syllables and sounds into a longer programme, based on the work of D. B. Elkonin. This is one short game in the same spirit, so don’t expect it to improve your child’s reading.",
   "stimulusKind": "pictures",
   "pictures": [
     {
@@ -416,7 +416,7 @@
     },
     {
       "src": "/illustrations/cv/ex18-3.en.svg",
-      "alt": "A smiling person holds a sign reading SUNFLOWER and says: \"One word! Two words became one!\""
+      "alt": "A smiling person holds a sign reading SUNFLOWER and says: “One word! Two words became one!”"
     },
     {
       "src": "/illustrations/cv/ex18-4.en.svg",
@@ -428,7 +428,7 @@
     },
     {
       "src": "/illustrations/cv/ex18-6.en.svg",
-      "alt": "The smiling person points at the rainbow picture with the finished word RAINBOW and says: \"Look what we made!\""
+      "alt": "The smiling person points at the rainbow picture with the finished word RAINBOW and says: “Look what we made!”"
     }
   ]
 }

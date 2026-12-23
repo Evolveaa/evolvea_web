@@ -20,9 +20,9 @@
     "Coming up with ideas and checking them"
   ],
   "materials": "None",
-  "setup": "I'm going to give you a few clues about what's happening outdoors right now. Your job is to be a weather detective: listen carefully and work out what sort of weather might be coming. You can ask yourself: what do I know about animals and the sky that could help me?",
+  "setup": "I’m going to give you a few clues about what’s happening outdoors right now. Your job is to be a weather detective: listen carefully and work out what sort of weather might be coming. You can ask yourself: what do I know about animals and the sky that could help me?",
   "stimulusLabel": "Text to read aloud",
-  "stimulus": "Imagine it's morning. You notice that the ants in the garden are in a great hurry. They're marching in long lines towards higher ground and working faster than usual.\n\nThe swallows, which usually fly high up in the sky, are flying low now, almost skimming the ground as they hunt for insects.\n\nThe air is heavy and damp, you can feel it on your skin. When you look up, the sky isn't bright blue any more. It's grey and overcast, and the clouds are getting darker.\n\nA wind has picked up and keeps changing direction. The dog next door keeps lying down and getting up again, as if something is bothering him. And it's a bit gloomy outside for this time of day.",
+  "stimulus": "Imagine it’s morning. You notice that the ants in the garden are in a great hurry. They’re marching in long lines towards higher ground and working faster than usual.\n\nThe swallows, which usually fly high up in the sky, are flying low now, almost skimming the ground as they hunt for insects.\n\nThe air is heavy and damp, you can feel it on your skin. When you look up, the sky isn’t bright blue any more. It’s grey and overcast, and the clouds are getting darker.\n\nA wind has picked up and keeps changing direction. The dog next door keeps lying down and getting up again, as if something is bothering him. And it’s a bit gloomy outside for this time of day.",
   "questions": [
     {
       "type": "open",
@@ -31,39 +31,39 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "I think it's going to rain soon. The sky's grey and the swallows are flying low, and that means rain. We learnt it at school.",
+          "quote": "I think it’s going to rain soon. The sky’s grey and the swallows are flying low, and that means rain. We learnt it at school.",
           "why": "The child makes a clear prediction and backs it up with at least two clues.",
-          "next": "You're using two clues at once, the sky and the swallows. Why do you think swallows fly low before rain?"
+          "next": "You’re using two clues at once, the sky and the swallows. Why do you think swallows fly low before rain?"
         },
         {
           "tier": "strong",
-          "quote": "There'll be a storm, with rain, because the ants are running away and the sky's dark.",
+          "quote": "There’ll be a storm, with rain, because the ants are running away and the sky’s dark.",
           "why": "The child predicts and names two different things they noticed, one about animals and one about the sky.",
-          "next": "You're watching the animals and the sky. What do you think the ants are up to, and where are they off to in such a hurry?"
+          "next": "You’re watching the animals and the sky. What do you think the ants are up to, and where are they off to in such a hurry?"
         },
         {
           "tier": "partial",
-          "quote": "It'll rain.",
+          "quote": "It’ll rain.",
           "why": "The prediction fits, but the reason is missing.",
           "next": "Rain, you say. Which of the clues gave you that idea?"
         },
         {
           "tier": "partial",
-          "quote": "The weather's going to change, because it's cloudy.",
-          "why": "The direction is right, but \"change\" is vague and there's only one clue.",
-          "next": "Clouds are a sign, that's true. What sort of change do you mean?"
+          "quote": "The weather’s going to change, because it’s cloudy.",
+          "why": "The direction is right, but “change” is vague and there’s only one clue.",
+          "next": "Clouds are a sign, that’s true. What sort of change do you mean?"
         },
         {
           "tier": "needs",
-          "quote": "The sky's dark, so it'll probably be night soon.",
+          "quote": "The sky’s dark, so it’ll probably be night soon.",
           "why": "The child explains the dark sky by the time of day, not the weather.",
-          "next": "The sky really is dark, but in the story it's still morning. Let's look at the clouds together: what might they be telling us?"
+          "next": "The sky really is dark, but in the story it’s still morning. Let’s look at the clouds together: what might they be telling us?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know, maybe it'll be hot?",
+          "quote": "I don’t know, maybe it’ll be hot?",
           "why": "The child is guessing without using the clues yet.",
-          "next": "Let's go back to one clue together: the air is heavy and damp. When does the air outside feel like that?"
+          "next": "Let’s go back to one clue together: the air is heavy and damp. When does the air outside feel like that?"
         }
       ]
     },
@@ -72,45 +72,45 @@
       "text": "Which clue helped you most with your guess? Why that one?",
       "aid": {
         "kind": "read",
-        "text": "The clues from the story:\nthe ants are hurrying to higher ground\nthe swallows are flying low\nthe air is heavy and damp\nthe sky is grey and getting darker\nthe wind keeps changing direction\nthe dog is restless\nit's gloomy"
+        "text": "The clues from the story:\nthe ants are hurrying to higher ground\nthe swallows are flying low\nthe air is heavy and damp\nthe sky is grey and getting darker\nthe wind keeps changing direction\nthe dog is restless\nit’s gloomy"
       },
       "purpose": "Choosing the most important clue and giving a reason",
       "answers": [
         {
           "tier": "strong",
-          "quote": "The grey sky, because I know it from days when it rained. When it's grey like that, it mostly rains after.",
+          "quote": "The grey sky, because I know it from days when it rained. When it’s grey like that, it mostly rains after.",
           "why": "The child picks a clue, says why it matters and uses their own experience.",
-          "next": "You're linking the clue with days you remember. Has the sky ever been grey like that and it didn't rain after all?"
+          "next": "You’re linking the clue with days you remember. Has the sky ever been grey like that and it didn’t rain after all?"
         },
         {
           "tier": "strong",
-          "quote": "The ants running away, because animals know when bad weather's coming.",
+          "quote": "The ants running away, because animals know when bad weather’s coming.",
           "why": "The child picks a clue and gives a reason for it.",
-          "next": "Animals do notice things that we don't. What do you think the ants can feel before we can?"
+          "next": "Animals do notice things that we don’t. What do you think the ants can feel before we can?"
         },
         {
           "tier": "partial",
-          "quote": "The swallows, because they fly low when it's going to rain.",
-          "why": "The child knows the link, but doesn't explain why it is so.",
-          "next": "You know that swallows and rain go together. What do you think they're doing down there near the ground?"
+          "quote": "The swallows, because they fly low when it’s going to rain.",
+          "why": "The child knows the link, but doesn’t explain why it is so.",
+          "next": "You know that swallows and rain go together. What do you think they’re doing down there near the ground?"
         },
         {
           "tier": "partial",
           "quote": "The dark clouds, because rain comes from clouds.",
           "why": "The clue and the link are right, but the explanation is very simple.",
-          "next": "Clouds are certainly part of it. What do the ants and the swallows tell you that the clouds don't?"
+          "next": "Clouds are certainly part of it. What do the ants and the swallows tell you that the clouds don’t?"
         },
         {
           "tier": "needs",
           "quote": "They all helped me.",
-          "why": "The child isn't choosing yet, or weighing one clue against another.",
-          "next": "They do all fit together. Let's try it another way, you and me: if we could tell a friend only one, which would it be?"
+          "why": "The child isn’t choosing yet, or weighing one clue against another.",
+          "next": "They do all fit together. Let’s try it another way, you and me: if we could tell a friend only one, which would it be?"
         },
         {
           "tier": "needs",
           "quote": "The dog, because dogs are the best.",
           "why": "The child is choosing what they like, not what the clue says about the weather.",
-          "next": "The dog's your favourite. Let's think together: what could a restless dog be telling us about the weather?"
+          "next": "The dog’s your favourite. Let’s think together: what could a restless dog be telling us about the weather?"
         }
       ]
     },
@@ -125,172 +125,172 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Before it rains the pressure changes and the air's different. The insects can't fly as high in it, so they fly lower. And the swallows go after them.",
+          "quote": "Before it rains the pressure changes and the air’s different. The insects can’t fly as high in it, so they fly lower. And the swallows go after them.",
           "why": "The child follows the whole chain, from the change in the air to the insects and the swallows.",
           "next": "You took it step by step, from the air to the swallows. Do insects know rain is coming, or do they just feel the air change?"
         },
         {
           "tier": "strong",
-          "quote": "The air changes before it rains and it's harder to fly in, so the insects stay lower down, where it's easier.",
+          "quote": "The air changes before it rains and it’s harder to fly in, so the insects stay lower down, where it’s easier.",
           "why": "The child understands that the air changes and the insects adapt to it.",
           "next": "So the air is telling them something. Do you think insects feel it a bit like you feel the wind on your face?"
         },
         {
           "tier": "partial",
-          "quote": "The pressure changes and it's harder for them to fly, so they go lower.",
+          "quote": "The pressure changes and it’s harder for them to fly, so they go lower.",
           "why": "The child links pressure with flying, but the explanation is brief.",
-          "next": "You're linking pressure with how insects fly. How could you explain air pressure to a younger friend?"
+          "next": "You’re linking pressure with how insects fly. How could you explain air pressure to a younger friend?"
         },
         {
           "tier": "partial",
-          "quote": "The air's different before rain and bugs can't fly high.",
-          "why": "The child has the basic cause and effect, but doesn't mention pressure.",
+          "quote": "The air’s different before rain and bugs can’t fly high.",
+          "why": "The child has the basic cause and effect, but doesn’t mention pressure.",
           "next": "The book calls it pressure: air pushes on us a little from all sides. What might a tiny insect feel when that changes?"
         },
         {
           "tier": "needs",
-          "quote": "The rain makes them fly low, because they don't want to get wet.",
-          "why": "The child sees the rain as the cause, but in the story it isn't raining yet.",
-          "next": "You could see it that way, but in the story it isn't raining yet. Let's think together: what has already changed in the air?"
+          "quote": "The rain makes them fly low, because they don’t want to get wet.",
+          "why": "The child sees the rain as the cause, but in the story it isn’t raining yet.",
+          "next": "You could see it that way, but in the story it isn’t raining yet. Let’s think together: what has already changed in the air?"
         },
         {
           "tier": "needs",
-          "quote": "Um, I'm not sure. Maybe the air's heavy?",
-          "why": "The child has a hunch, but hasn't linked it with pressure yet.",
-          "next": "Heavy is just how damp air can feel. Let's imagine we're a tiny, light insect: what would flying be like for us?"
+          "quote": "Um, I’m not sure. Maybe the air’s heavy?",
+          "why": "The child has a hunch, but hasn’t linked it with pressure yet.",
+          "next": "Heavy is just how damp air can feel. Let’s imagine we’re a tiny, light insect: what would flying be like for us?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "How sure are you that it's really going to rain? Give me a number from 1 to 10. Why that one?",
-      "purpose": "Judging how sure they are and saying what it's based on",
+      "text": "How sure are you that it’s really going to rain? Give me a number from 1 to 10. Why that one?",
+      "purpose": "Judging how sure they are and saying what it’s based on",
       "answers": [
         {
           "tier": "strong",
-          "quote": "I'd say 8, because the sky and the ants and the swallows all show the same thing. But not 10, because it isn't raining yet.",
+          "quote": "I’d say 8, because the sky and the ants and the swallows all show the same thing. But not 10, because it isn’t raining yet.",
           "why": "The child gives a reason for the number, sees that several clues agree and leaves room for doubt.",
-          "next": "You're putting together several clues that say the same thing. What would have to happen to turn that 8 into a 9?"
+          "next": "You’re putting together several clues that say the same thing. What would have to happen to turn that 8 into a 9?"
         },
         {
           "tier": "strong",
-          "quote": "9, nearly everything says it's going to rain. But you can't be a hundred per cent sure till it does.",
+          "quote": "9, nearly everything says it’s going to rain. But you can’t be a hundred per cent sure till it does.",
           "why": "The child is very sure, has several clues for it and still knows a prediction has its limits.",
-          "next": "You're leaving a bit of room for a surprise. Which clue took you all the way up to 9?"
+          "next": "You’re leaving a bit of room for a surprise. Which clue took you all the way up to 9?"
         },
         {
           "tier": "partial",
-          "quote": "7, because the sky's dark and the ants are running, but I'm not totally sure.",
-          "why": "The child uses the clues, but doesn't explain why they add up to 7.",
+          "quote": "7, because the sky’s dark and the ants are running, but I’m not totally sure.",
+          "why": "The child uses the clues, but doesn’t explain why they add up to 7.",
           "next": "Seven is quite a lot. What else would have to happen to make the number go up?"
         },
         {
           "tier": "partial",
           "quote": "About 6, because clouds can be just clouds and not mean rain.",
           "why": "The child leaves room for doubt, but is looking at only one of the clues.",
-          "next": "Clouds can be just clouds, that's true. What do the ants, the swallows and the heavy air do to your number?"
+          "next": "Clouds can be just clouds, that’s true. What do the ants, the swallows and the heavy air do to your number?"
         },
         {
           "tier": "needs",
-          "quote": "10, because the sky's grey.",
+          "quote": "10, because the sky’s grey.",
           "why": "The child is completely sure because of a single clue.",
-          "next": "Ten means completely certain. Let's test it together: has the sky ever been grey and it didn't rain?"
+          "next": "Ten means completely certain. Let’s test it together: has the sky ever been grey and it didn’t rain?"
         },
         {
           "tier": "needs",
-          "quote": "Um, maybe 5? I really don't know.",
-          "why": "The child may not have put the clues together yet, or isn't sure what they mean.",
-          "next": "Five is right in the middle. Let's go through the clues together: which one would push your number up a bit?"
+          "quote": "Um, maybe 5? I really don’t know.",
+          "why": "The child may not have put the clues together yet, or isn’t sure what they mean.",
+          "next": "Five is right in the middle. Let’s go through the clues together: which one would push your number up a bit?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Which clue didn't help you much, or which one aren't you sure about? Why?",
+      "text": "Which clue didn’t help you much, or which one aren’t you sure about? Why?",
       "aid": {
         "kind": "read",
-        "text": "The clues from the story:\nthe ants are hurrying to higher ground\nthe swallows are flying low\nthe air is heavy and damp\nthe sky is grey and getting darker\nthe wind keeps changing direction\nthe dog is restless\nit's gloomy"
+        "text": "The clues from the story:\nthe ants are hurrying to higher ground\nthe swallows are flying low\nthe air is heavy and damp\nthe sky is grey and getting darker\nthe wind keeps changing direction\nthe dog is restless\nit’s gloomy"
       },
       "purpose": "Telling strong clues from weak ones",
       "answers": [
         {
           "tier": "strong",
-          "quote": "The dog, because dogs can be restless for other reasons. Maybe he's just bored or wants to play. The sky and the ants are clearer.",
+          "quote": "The dog, because dogs can be restless for other reasons. Maybe he’s just bored or wants to play. The sky and the ants are clearer.",
           "why": "The child explains why one clue is less reliable than the others and thinks of other explanations.",
-          "next": "You're looking for other reasons why the dog is restless. How could we find out which one is true?"
+          "next": "You’re looking for other reasons why the dog is restless. How could we find out which one is true?"
         },
         {
           "tier": "strong",
-          "quote": "The wind, because it changes all the time, and you can't tell if it'll rain just from that.",
-          "why": "The child sees that the wind doesn't say much on its own.",
-          "next": "The wind on its own doesn't tell us much. Does it become a stronger clue when there's a grey sky as well?"
+          "quote": "The wind, because it changes all the time, and you can’t tell if it’ll rain just from that.",
+          "why": "The child sees that the wind doesn’t say much on its own.",
+          "next": "The wind on its own doesn’t tell us much. Does it become a stronger clue when there’s a grey sky as well?"
         },
         {
           "tier": "partial",
-          "quote": "The heavy air, because I can't see it and I can't really grab hold of it.",
+          "quote": "The heavy air, because I can’t see it and I can’t really grab hold of it.",
           "why": "The child explains why the clue is hard to judge, but forgets that air can be felt.",
-          "next": "You can't see it, but you could feel it on your skin. How is damp, heavy air different from ordinary air?"
+          "next": "You can’t see it, but you could feel it on your skin. How is damp, heavy air different from ordinary air?"
         },
         {
           "tier": "partial",
-          "quote": "The gloomy light, because I don't know if it's from the clouds or just because it's morning.",
-          "why": "The child found two possible explanations, but hasn't decided between them yet.",
+          "quote": "The gloomy light, because I don’t know if it’s from the clouds or just because it’s morning.",
+          "why": "The child found two possible explanations, but hasn’t decided between them yet.",
           "next": "It could be the clouds, or it could be the early hour. Which other clue would help you decide?"
         },
         {
           "tier": "needs",
-          "quote": "I don't think any of them were useless.",
-          "why": "The child isn't comparing the clues yet.",
-          "next": "They all seemed useful to you. Let's cover one up together: which one could we do without and still guess rain?"
+          "quote": "I don’t think any of them were useless.",
+          "why": "The child isn’t comparing the clues yet.",
+          "next": "They all seemed useful to you. Let’s cover one up together: which one could we do without and still guess rain?"
         },
         {
           "tier": "needs",
-          "quote": "The dog, because maybe he's just messing about. Dogs are weird sometimes.",
+          "quote": "The dog, because maybe he’s just messing about. Dogs are weird sometimes.",
           "why": "The child rules out the clue because dogs are funny, without comparing it with the others yet.",
-          "next": "Dogs can be weird, that's true. Let's think of two things together that might have upset this one: what's the first?"
+          "next": "Dogs can be weird, that’s true. Let’s think of two things together that might have upset this one: what’s the first?"
         }
       ]
     },
     {
       "type": "distancing",
-      "text": "Imagine it doesn't rain after all. What would we learn from that? Would the clues have been wrong?",
+      "text": "Imagine it doesn’t rain after all. What would we learn from that? Would the clues have been wrong?",
       "purpose": "Telling the clues apart from what happens in the end",
       "answers": [
         {
           "tier": "strong",
-          "quote": "They wouldn't be wrong. The clouds could've gone somewhere else. The clues were really there, there just wasn't any rain from them this time.",
+          "quote": "They wouldn’t be wrong. The clouds could’ve gone somewhere else. The clues were really there, there just wasn’t any rain from them this time.",
           "why": "The child understands that clues can be true and the prediction still might not happen.",
-          "next": "You're keeping the clues apart from what happens in the end. How often do you think that happens to the weather people on TV?"
+          "next": "You’re keeping the clues apart from what happens in the end. How often do you think that happens to the weather people on TV?"
         },
         {
           "tier": "strong",
-          "quote": "Not really wrong, but they don't have to mean it's going to rain right now. Maybe it'll come later on.",
+          "quote": "Not really wrong, but they don’t have to mean it’s going to rain right now. Maybe it’ll come later on.",
           "why": "The child realises that the clues can be right and only the timing different.",
-          "next": "So the clues can be right about what's coming, just not about when. What else do we know is coming, but not exactly when?"
+          "next": "So the clues can be right about what’s coming, just not about when. What else do we know is coming, but not exactly when?"
         },
         {
           "tier": "partial",
           "quote": "Maybe the clues were right but something changed, like the wind blew the rain clouds away.",
-          "why": "The child offers a possible explanation, but it's only a guess so far.",
+          "why": "The child offers a possible explanation, but it’s only a guess so far.",
           "next": "The wind really could do that. What else could hold the rain up or send it somewhere else?"
         },
         {
           "tier": "partial",
-          "quote": "They'd be a bit wrong, because I thought it was going to rain and it didn't.",
+          "quote": "They’d be a bit wrong, because I thought it was going to rain and it didn’t.",
           "why": "The child is mixing up whether the clues were true with whether the prediction came true.",
-          "next": "You expected rain and it didn't come. And the ants and the grey sky: were they real, or did we make them up?"
+          "next": "You expected rain and it didn’t come. And the ants and the grey sky: were they real, or did we make them up?"
         },
         {
           "tier": "needs",
           "quote": "The clues would be wrong and I got the weather wrong.",
-          "why": "For the child, a prediction that didn't come true means the clues were bad.",
-          "next": "I know that feeling. The ants really were marching, so let's think together: what else could that have meant, apart from rain?"
+          "why": "For the child, a prediction that didn’t come true means the clues were bad.",
+          "next": "I know that feeling. The ants really were marching, so let’s think together: what else could that have meant, apart from rain?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know, we probably read the clues wrong.",
-          "why": "The child isn't allowing for the fact that a prediction is never completely certain.",
-          "next": "Maybe we did. Let's check one together: if the sky really was grey, could the rain still stay away?"
+          "quote": "I don’t know, we probably read the clues wrong.",
+          "why": "The child isn’t allowing for the fact that a prediction is never completely certain.",
+          "next": "Maybe we did. Let’s check one together: if the sky really was grey, could the rain still stay away?"
         }
       ]
     },
@@ -308,38 +308,38 @@
         {
           "tier": "strong",
           "quote": "About the same, 7 or 8. I knew it was going to rain before. But now I know why.",
-          "why": "The number hasn't changed, but the child sees that they understand more.",
-          "next": "The number stayed, and now there's a \"why\" to go with it. How would you say that \"why\" in one sentence?"
+          "why": "The number hasn’t changed, but the child sees that they understand more.",
+          "next": "The number stayed, and now there’s a “why” to go with it. How would you say that “why” in one sentence?"
         },
         {
           "tier": "partial",
-          "quote": "I think I'm a bit more sure, because the ants and swallows thing makes more sense now.",
+          "quote": "I think I’m a bit more sure, because the ants and swallows thing makes more sense now.",
           "why": "The child is more sure and gives a short reason.",
           "next": "It makes more sense to you now. What helped with that: the bit about air pressure, or something else?"
         },
         {
           "tier": "partial",
-          "quote": "I'm still not very sure, maybe 6, because lots of things could go wrong.",
-          "why": "The child is being careful, but doesn't say what could change.",
-          "next": "You're allowing for things to change. What would be worth watching over the next hour, to make your number move?"
+          "quote": "I’m still not very sure, maybe 6, because lots of things could go wrong.",
+          "why": "The child is being careful, but doesn’t say what could change.",
+          "next": "You’re allowing for things to change. What would be worth watching over the next hour, to make your number move?"
         },
         {
           "tier": "needs",
-          "quote": "Less now, because clues don't work anyway.",
-          "why": "The clues aren't certain, so the child has decided they don't work at all.",
-          "next": "Clues can't promise rain, that's true. Let's look for one together that you can still trust quite a bit: which would it be?"
+          "quote": "Less now, because clues don’t work anyway.",
+          "why": "The clues aren’t certain, so the child has decided they don’t work at all.",
+          "next": "Clues can’t promise rain, that’s true. Let’s look for one together that you can still trust quite a bit: which would it be?"
         },
         {
           "tier": "needs",
-          "quote": "The same, still about 5, because I still don't get it.",
-          "why": "The number hasn't moved and the child says it isn't clear yet. That's useful to know, and a place to start from.",
-          "next": "It's fine to say it isn't clear yet. Let's try it another way together: we're going out right now, so do we take an umbrella?"
+          "quote": "The same, still about 5, because I still don’t get it.",
+          "why": "The number hasn’t moved and the child says it isn’t clear yet. That’s useful to know, and a place to start from.",
+          "next": "It’s fine to say it isn’t clear yet. Let’s try it another way together: we’re going out right now, so do we take an umbrella?"
         }
       ]
     }
   ],
   "wrapup": "Today we looked at clues, made a prediction and said how sure we were about it. The weather can surprise us, and even weather forecasters get it wrong sometimes. Next time you see a dark sky or swallows flying low, say what you think is coming, and then look at how it turned out. When shall we try it together?",
-  "takeaway": "When you make a guess, say what it's based on. Then check how it turned out.",
-  "research": "M. van Loon and C. Roebers (2017) showed that fourth and sixth graders judged their own answers more accurately when they compared them with the correct solution. That's why your child gives a prediction and a number for how sure they are, and checks later how it turned out. The study doesn't tell us about predicting the weather, or about younger children.",
+  "takeaway": "When you make a guess, say what it’s based on. Then check how it turned out.",
+  "research": "M. van Loon and C. Roebers (2017) showed that fourth and sixth graders judged their own answers more accurately when they compared them with the correct solution. That’s why your child gives a prediction and a number for how sure they are, and checks later how it turned out. The study doesn’t tell us about predicting the weather, or about younger children.",
   "stimulusKind": "read"
 }

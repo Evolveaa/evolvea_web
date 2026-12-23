@@ -3,7 +3,7 @@
   "n": 15,
   "lang": "en",
   "area": "logic",
-  "title": "What Doesn't Belong?",
+  "title": "What Doesn’t Belong?",
   "format": "Sorting puzzle",
   "ageMin": 6,
   "ageMax": 8,
@@ -19,16 +19,16 @@
     "Vocabulary and how meanings are linked"
   ],
   "materials": "Nothing needed, the six pictures with four things in each are on your screen.",
-  "setup": "Today we're going to play a puzzle game. You'll see four pictures each time. Find the one that doesn't belong with the other three, and tell me why as well. There can be more than one right answer, it depends on the rule you come up with.",
+  "setup": "Today we’re going to play a puzzle game. You’ll see four pictures each time. Find the one that doesn’t belong with the other three, and tell me why as well. There can be more than one right answer, it depends on the rule you come up with.",
   "stimulusLabel": "Pictures",
-  "stimulus": "SET 1: apple, orange, banana and red car.\n\nSET 2: chair, table, lamp and ball.\n\nSET 3: dog, cat, bird and fish.\n\nSET 4: spoon, fork, knife and plate.\n\nSET 5: sun, moon, star and cloud.\n\nSET 6: sock, shoe, hat and glove.\n\nThe questions use sets 1, 2, 3 and 5. Keep the other two for another round: with the cutlery you could leave out the plate, and with the clothes the hat, because you don't wear hats in pairs. What matters is the rule, not one right answer.",
+  "stimulus": "SET 1: apple, orange, banana and red car.\n\nSET 2: chair, table, lamp and ball.\n\nSET 3: dog, cat, bird and fish.\n\nSET 4: spoon, fork, knife and plate.\n\nSET 5: sun, moon, star and cloud.\n\nSET 6: sock, shoe, hat and glove.\n\nThe questions use sets 1, 2, 3 and 5. Keep the other two for another round: with the cutlery you could leave out the plate, and with the clothes the hat, because you don’t wear hats in pairs. What matters is the rule, not one right answer.",
   "questions": [
     {
       "type": "open",
-      "text": "Look at set 1: apple, orange, banana and red car. Which one doesn't belong?",
+      "text": "Look at set 1: apple, orange, banana and red car. Which one doesn’t belong?",
       "aid": {
         "kind": "parent",
-        "text": "You could say, for example:\nthe car, because it isn't a fruit and people made it\nthe banana, because it's long and curved"
+        "text": "You could say, for example:\nthe car, because it isn’t a fruit and people made it\nthe banana, because it’s long and curved"
       },
       "purpose": "Finding a first rule and saying it out loud",
       "answers": [
@@ -46,89 +46,89 @@
         },
         {
           "tier": "partial",
-          "quote": "The red car, because it's red and the others aren't.",
-          "why": "The child chose the car, but the rule doesn't fit: the apple is red too.",
+          "quote": "The red car, because it’s red and the others aren’t.",
+          "why": "The child chose the car, but the rule doesn’t fit: the apple is red too.",
           "next": "You noticed the colour of the car. Look at all four pictures again: is anything else red?"
         },
         {
           "tier": "partial",
           "quote": "The banana.",
-          "why": "The child chose a fruit but gave no reason. They may be thinking of the colour or the shape, but we don't know the rule.",
+          "why": "The child chose a fruit but gave no reason. They may be thinking of the colour or the shape, but we don’t know the rule.",
           "next": "The banana, all right. How is it different from the apple, the orange and the car?"
         },
         {
           "tier": "needs",
-          "quote": "The apple, because it's small.",
-          "why": "The child named a feature, but it isn't a steady rule: the orange is small too, and size is hard to judge from a picture.",
-          "next": "We can look at size too. Let's compare them together: is the apple smaller than all the other things?"
+          "quote": "The apple, because it’s small.",
+          "why": "The child named a feature, but it isn’t a steady rule: the orange is small too, and size is hard to judge from a picture.",
+          "next": "We can look at size too. Let’s compare them together: is the apple smaller than all the other things?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. They all look the same.",
-          "why": "The child is hesitating and hasn't noticed the differences yet.",
-          "next": "Let's look together. Which of these things could you have for lunch?"
+          "quote": "I don’t know. They all look the same.",
+          "why": "The child is hesitating and hasn’t noticed the differences yet.",
+          "next": "Let’s look together. Which of these things could you have for lunch?"
         }
       ]
     },
     {
       "type": "wh",
-      "text": "The apple is red, and the car is red too. So would the rule \"red things\" work?",
+      "text": "The apple is red, and the car is red too. So would the rule “red things” work?",
       "aid": {
         "kind": "parent",
-        "text": "It wouldn't work: two things are red and two aren't. We're looking for a rule that joins three things and leaves one out."
+        "text": "It wouldn’t work: two things are red and two aren’t. We’re looking for a rule that joins three things and leaves one out."
       },
       "purpose": "Testing whether a rule really works",
       "answers": [
         {
           "tier": "strong",
-          "quote": "No, because the orange is orange, not red. So \"red things\" doesn't fit them all.",
-          "why": "The child compared the rule with all the things and found that it doesn't work.",
-          "next": "You're trying the rule on each thing, and you can see where it doesn't fit. Which rule would join exactly three?"
+          "quote": "No, because the orange is orange, not red. So “red things” doesn’t fit them all.",
+          "why": "The child compared the rule with all the things and found that it doesn’t work.",
+          "next": "You’re trying the rule on each thing, and you can see where it doesn’t fit. Which rule would join exactly three?"
         },
         {
           "tier": "strong",
-          "quote": "No, because a banana isn't red.",
-          "why": "The child turned the rule down because the banana wouldn't fit.",
-          "next": "The banana spoiled that rule. What do the apple, the orange and the banana have in common that the car doesn't?"
+          "quote": "No, because a banana isn’t red.",
+          "why": "The child turned the rule down because the banana wouldn’t fit.",
+          "next": "The banana spoiled that rule. What do the apple, the orange and the banana have in common that the car doesn’t?"
         },
         {
           "tier": "partial",
           "quote": "Yeah, red things would work if you just pick the apple and the car.",
-          "why": "The child is thinking, but hasn't seen yet that a rule has to join three things and leave out one.",
+          "why": "The child is thinking, but hasn’t seen yet that a rule has to join three things and leave out one.",
           "next": "It does join the apple and the car. We need a rule that joins three and leaves one out, so how many did red join?"
         },
         {
           "tier": "partial",
           "quote": "Maybe. The orange is a bit red?",
           "why": "The child is hesitating and trying to stretch the rule.",
-          "next": "Let's take a close look at the orange. Is it more orange or more red?"
+          "next": "Let’s take a close look at the orange. Is it more orange or more red?"
         },
         {
           "tier": "needs",
-          "quote": "No, because red's a colour and you can't eat colours.",
+          "quote": "No, because red’s a colour and you can’t eat colours.",
           "why": "Two rules got mixed up in the answer, colour and food.",
-          "next": "You're thinking about colour and about food. Let's take just the colour first, you and me: which red things can you point to?"
+          "next": "You’re thinking about colour and about food. Let’s take just the colour first, you and me: which red things can you point to?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. Maybe the orange isn't there?",
-          "why": "The child hasn't looked at the rule yet and has got lost in the picture.",
-          "next": "The orange is here, let's look at it together. What colour is it, and what colour is the car?"
+          "quote": "I don’t know. Maybe the orange isn’t there?",
+          "why": "The child hasn’t looked at the rule yet and has got lost in the picture.",
+          "next": "The orange is here, let’s look at it together. What colour is it, and what colour is the car?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Now look at set 2: chair, table, lamp and ball. Which one doesn't belong, and what's your rule?",
+      "text": "Now look at set 2: chair, table, lamp and ball. Which one doesn’t belong, and what’s your rule?",
       "aid": {
         "kind": "parent",
-        "text": "You could say, for example:\nthe ball, because it isn't furniture and it rolls\nthe lamp, because it lights up\nAny answer with a rule to go with it counts."
+        "text": "You could say, for example:\nthe ball, because it isn’t furniture and it rolls\nthe lamp, because it lights up\nAny answer with a rule to go with it counts."
       },
       "purpose": "Finding their own rule and explaining it",
       "answers": [
         {
           "tier": "strong",
-          "quote": "The ball, because the other three are furniture you have at home, and a ball's for playing with.",
+          "quote": "The ball, because the other three are furniture you have at home, and a ball’s for playing with.",
           "why": "A clear group (furniture and a toy) with a full reason.",
           "next": "Furniture and something to play with. If the other three went in a box, what would you write on the label?"
         },
@@ -136,84 +136,84 @@
           "tier": "strong",
           "quote": "The lamp, because you sit on a chair and you sit at a table, but a lamp lights up.",
           "why": "The child used a rule that works: things we sit on or at, and a thing that gives light.",
-          "next": "You're looking at what things are for. And if we looked at their shape, which one would drop out?"
+          "next": "You’re looking at what things are for. And if we looked at their shape, which one would drop out?"
         },
         {
           "tier": "partial",
           "quote": "The ball, because you play with it.",
-          "why": "The choice fits and has a reason, but the child doesn't say what joins the other three.",
+          "why": "The choice fits and has a reason, but the child doesn’t say what joins the other three.",
           "next": "The ball is for playing with. What are the other three for, and do they have anything in common?"
         },
         {
           "tier": "partial",
-          "quote": "The chair, 'cause it's got four legs and the others haven't.",
-          "why": "It's partly true, but the table has legs too, so the rule isn't quite exact.",
-          "next": "You're looking at legs. Now check the table and the lamp: what do they stand on?"
+          "quote": "The chair, ’cause it’s got four legs and the others haven’t.",
+          "why": "It’s partly true, but the table has legs too, so the rule isn’t quite exact.",
+          "next": "You’re looking at legs. Now check the table and the lamp: what do they stand on?"
         },
         {
           "tier": "needs",
-          "quote": "The table, because it's big.",
+          "quote": "The table, because it’s big.",
           "why": "The child chose size, but chairs and lamps can be big too.",
-          "next": "Tables are often big, that's true. Let's try it another way together: what do you do with each of these things?"
+          "next": "Tables are often big, that’s true. Let’s try it another way together: what do you do with each of these things?"
         },
         {
           "tier": "needs",
-          "quote": "Um… the lamp's yellow?",
-          "why": "The child mentions a colour and hasn't found a rule about what things are for yet.",
-          "next": "We can look at colour too. Let's go through them together: what's a lamp for, and what's a ball for?"
+          "quote": "Um… the lamp’s yellow?",
+          "why": "The child mentions a colour and hasn’t found a rule about what things are for yet.",
+          "next": "We can look at colour too. Let’s go through them together: what’s a lamp for, and what’s a ball for?"
         }
       ]
     },
     {
       "type": "completion",
-      "text": "With set 2, lots of people say: \"The ball, because the others are furniture.\" Can you find a different rule, so that something else drops out?",
+      "text": "With set 2, lots of people say: “The ball, because the others are furniture.” Can you find a different rule, so that something else drops out?",
       "aid": {
         "kind": "parent",
-        "text": "For example:\nthe lamp, because it's the only one that lights up\nthe chair, because it's the only one made for sitting on\nthe table, because it's the only one with a big flat top"
+        "text": "For example:\nthe lamp, because it’s the only one that lights up\nthe chair, because it’s the only one made for sitting on\nthe table, because it’s the only one with a big flat top"
       },
       "purpose": "Finding a second rule for the same things",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Yes! The lamp, because it lights up and the others don't. They're just ordinary things.",
+          "quote": "Yes! The lamp, because it lights up and the others don’t. They’re just ordinary things.",
           "why": "The child came up with a second rule that works.",
-          "next": "Now we've got two rules, furniture and lighting up. Can we find a third to go with them?"
+          "next": "Now we’ve got two rules, furniture and lighting up. Can we find a third to go with them?"
         },
         {
           "tier": "strong",
-          "quote": "The chair, because you sit on it and you don't sit on the others.",
+          "quote": "The chair, because you sit on it and you don’t sit on the others.",
           "why": "The child suggested a rule about sitting, and it works for this set.",
-          "next": "This time the chair dropped out, because it's for sitting on. Which of our rules would a friend guess the quickest, and why?"
+          "next": "This time the chair dropped out, because it’s for sitting on. Which of our rules would a friend guess the quickest, and why?"
         },
         {
           "tier": "partial",
-          "quote": "The table, because we eat at it and we don't eat at the others.",
-          "why": "The rule is about use, but it isn't quite exact, because we sit on chairs to eat as well.",
-          "next": "You're looking at what we do with things. Check it: do we need anything else from the picture when we eat?"
+          "quote": "The table, because we eat at it and we don’t eat at the others.",
+          "why": "The rule is about use, but it isn’t quite exact, because we sit on chairs to eat as well.",
+          "next": "You’re looking at what we do with things. Check it: do we need anything else from the picture when we eat?"
         },
         {
           "tier": "partial",
           "quote": "Maybe the chair, because it moves?",
-          "why": "The child is trying out a rule, but it's only a guess that doesn't come from the picture.",
+          "why": "The child is trying out a rule, but it’s only a guess that doesn’t come from the picture.",
           "next": "Try that rule on all four: can the table, the lamp or the ball be moved as well?"
         },
         {
           "tier": "needs",
-          "quote": "The ball's round and the others aren't.",
+          "quote": "The ball’s round and the others aren’t.",
           "why": "The rule about shape works, but the same thing dropped out as before.",
-          "next": "Only the ball is round, that fits. Let's keep the ball in this time and find another one together: what can only the lamp do?"
+          "next": "Only the ball is round, that fits. Let’s keep the ball in this time and find another one together: what can only the lamp do?"
         },
         {
           "tier": "needs",
-          "quote": "None of them belong. They're all different.",
-          "why": "The child can see the differences, but isn't looking for three things that go together yet.",
-          "next": "They really are all different. Let's start from the other end together: which three are alike in some way?"
+          "quote": "None of them belong. They’re all different.",
+          "why": "The child can see the differences, but isn’t looking for three things that go together yet.",
+          "next": "They really are all different. Let’s start from the other end together: which three are alike in some way?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Now set 3: dog, cat, bird and fish. Which animal doesn't belong?",
+      "text": "Now set 3: dog, cat, bird and fish. Which animal doesn’t belong?",
       "aid": {
         "kind": "parent",
         "text": "You could say, for example:\nthe fish, because it lives in water\nthe bird, because it has wings\nthe cat, because it can pull its claws in"
@@ -228,39 +228,39 @@
         },
         {
           "tier": "strong",
-          "quote": "The bird, because it's got wings and the others haven't.",
+          "quote": "The bird, because it’s got wings and the others haven’t.",
           "why": "The child found something that only the bird has in this group.",
           "next": "Only the bird has wings. And what does only the fish have?"
         },
         {
           "tier": "partial",
           "quote": "The fish, because the others are pets.",
-          "why": "The child used the idea of pets, but the reason isn't complete: a fish can be a pet too.",
-          "next": "You're sorting them by who lives with people. What about fish in a tank, where would they go?"
+          "why": "The child used the idea of pets, but the reason isn’t complete: a fish can be a pet too.",
+          "next": "You’re sorting them by who lives with people. What about fish in a tank, where would they go?"
         },
         {
           "tier": "partial",
-          "quote": "The dog, because cats and birds don't sleep as much.",
-          "why": "The child tried to sort by what animals do, but it isn't accurate and can't be seen in the picture.",
-          "next": "We can't see in the picture who sleeps how much. What can you see that the dog has and the others don't?"
+          "quote": "The dog, because cats and birds don’t sleep as much.",
+          "why": "The child tried to sort by what animals do, but it isn’t accurate and can’t be seen in the picture.",
+          "next": "We can’t see in the picture who sleeps how much. What can you see that the dog has and the others don’t?"
         },
         {
           "tier": "needs",
-          "quote": "The cat, because it's scared of the dog.",
+          "quote": "The cat, because it’s scared of the dog.",
           "why": "The child thought of how two animals get on, not of a rule that joins the other three.",
-          "next": "Dogs and cats do like to chase each other. Let's find a rule for all four together: where does a cat live, and where does a fish?"
+          "next": "Dogs and cats do like to chase each other. Let’s find a rule for all four together: where does a cat live, and where does a fish?"
         },
         {
           "tier": "needs",
-          "quote": "I think the dog, because it's big.",
+          "quote": "I think the dog, because it’s big.",
           "why": "The child used size, but dogs come in all sizes.",
-          "next": "Some dogs are big and some are tiny, so size can trick us. Let's look together: where does each animal live?"
+          "next": "Some dogs are big and some are tiny, so size can trick us. Let’s look together: where does each animal live?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "With set 3 you can say: \"The fish, because it lives in water.\" Can you find a different rule, so that a different animal drops out?",
+      "text": "With set 3 you can say: “The fish, because it lives in water.” Can you find a different rule, so that a different animal drops out?",
       "aid": {
         "kind": "parent",
         "text": "You could say, for example:\nthe bird, because it can fly\nthe cat, because it can pull its claws in\nAny answer that fits only one of the animals counts."
@@ -269,140 +269,140 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Yes! The bird, because it can fly, and the dog and the cat and the fish can't.",
+          "quote": "Yes! The bird, because it can fly, and the dog and the cat and the fish can’t.",
           "why": "The child suggested a second rule that works and gave the right reason.",
           "next": "With flying, the fish got to stay with the others. Which rule seems clearer to you: water or flying?"
         },
         {
           "tier": "strong",
-          "quote": "The cat, because it can hide its claws. The others can't.",
+          "quote": "The cat, because it can hide its claws. The others can’t.",
           "why": "The child found something that only the cat can do in this group.",
           "next": "Only the cat can hide its claws. Could we find something like that for the dog too?"
         },
         {
           "tier": "partial",
           "quote": "Maybe the dog, because dogs are pets and the others are wild.",
-          "why": "The child used a group, but it isn't exact: a cat, a bird and a fish can be pets too.",
+          "why": "The child used a group, but it isn’t exact: a cat, a bird and a fish can be pets too.",
           "next": "Lots of dogs live with people. Check the others: could a cat, a bird or a fish be a pet as well?"
         },
         {
           "tier": "partial",
           "quote": "The bird, because it lays eggs?",
           "why": "The child used a fact about animals, but fish lay eggs too, so the rule is shaky.",
-          "next": "Eggs, that's a rule from the animal world. Try it on all of them: does anyone else in the picture lay eggs?"
+          "next": "Eggs, that’s a rule from the animal world. Try it on all of them: does anyone else in the picture lay eggs?"
         },
         {
           "tier": "needs",
           "quote": "The dog, because people like dogs best.",
           "why": "The child is talking about a favourite, not a rule for sorting.",
-          "next": "People do love dogs. Let's find something together that we can see in the picture: what has the dog got that the fish hasn't?"
+          "next": "People do love dogs. Let’s find something together that we can see in the picture: what has the dog got that the fish hasn’t?"
         },
         {
           "tier": "needs",
-          "quote": "They're all animals, so I don't know.",
-          "why": "The child knows what joins them all, but isn't looking for differences inside the group yet.",
-          "next": "They are all animals, that's true. Let's go one by one together: how does the dog move, how does the bird, and how does the fish?"
+          "quote": "They’re all animals, so I don’t know.",
+          "why": "The child knows what joins them all, but isn’t looking for differences inside the group yet.",
+          "next": "They are all animals, that’s true. Let’s go one by one together: how does the dog move, how does the bird, and how does the fish?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Look at set 5: sun, moon, star and cloud. Which one doesn't belong, and why?",
+      "text": "Look at set 5: sun, moon, star and cloud. Which one doesn’t belong, and why?",
       "aid": {
         "kind": "parent",
-        "text": "You could say, for example:\nthe cloud, because it doesn't shine\nthe sun, because you can only see it in the daytime"
+        "text": "You could say, for example:\nthe cloud, because it doesn’t shine\nthe sun, because you can only see it in the daytime"
       },
       "purpose": "Using the search for a rule on new things",
       "answers": [
         {
           "tier": "strong",
-          "quote": "The cloud, because the sun and the moon and the star shine, but the cloud's white and it doesn't.",
-          "why": "The child used a clear rule (shines or doesn't shine) and gave a full reason.",
-          "next": "What shines and what doesn't, that's how you're sorting them. Can you think of any other rule?"
+          "quote": "The cloud, because the sun and the moon and the star shine, but the cloud’s white and it doesn’t.",
+          "why": "The child used a clear rule (shines or doesn’t shine) and gave a full reason.",
+          "next": "What shines and what doesn’t, that’s how you’re sorting them. Can you think of any other rule?"
         },
         {
           "tier": "strong",
           "quote": "The sun, because you only see it in the day, and the moon and stars come out at night.",
           "why": "The child used a rule about time, though clouds are in the sky by day and by night.",
-          "next": "You're sorting them by day and night. Do we really only see the moon at night?"
+          "next": "You’re sorting them by day and night. Do we really only see the moon at night?"
         },
         {
           "tier": "partial",
-          "quote": "The cloud, because you can't see the sun through it.",
-          "why": "The child noticed what a cloud does to the light, but hasn't put the rule clearly yet.",
-          "next": "A cloud can cover the sun. What do the sun, the moon and the star do that the cloud doesn't?"
+          "quote": "The cloud, because you can’t see the sun through it.",
+          "why": "The child noticed what a cloud does to the light, but hasn’t put the rule clearly yet.",
+          "next": "A cloud can cover the sun. What do the sun, the moon and the star do that the cloud doesn’t?"
         },
         {
           "tier": "partial",
-          "quote": "The star's really far away, so it doesn't belong.",
+          "quote": "The star’s really far away, so it doesn’t belong.",
           "why": "The child noticed the distance, but not that the sun and the moon are far away too.",
           "next": "The star really is far away. What about the sun and the moon: are they close to us, or far away too?"
         },
         {
           "tier": "needs",
-          "quote": "The moon, because it's white.",
-          "why": "The child named a colour, but clouds are white too, so the rule doesn't tell them apart.",
-          "next": "The moon does look white. Let's look at the cloud together: what colour is that, and how is it different from the moon?"
+          "quote": "The moon, because it’s white.",
+          "why": "The child named a colour, but clouds are white too, so the rule doesn’t tell them apart.",
+          "next": "The moon does look white. Let’s look at the cloud together: what colour is that, and how is it different from the moon?"
         },
         {
           "tier": "needs",
-          "quote": "I can see a cloud and it's fluffy. I don't know.",
-          "why": "The child noticed something about one picture, but isn't looking for a rule yet.",
-          "next": "It really is fluffy. Let's look at the other three together: are they fluffy too, or do they have something else in common?"
+          "quote": "I can see a cloud and it’s fluffy. I don’t know.",
+          "why": "The child noticed something about one picture, but isn’t looking for a rule yet.",
+          "next": "It really is fluffy. Let’s look at the other three together: are they fluffy too, or do they have something else in common?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Let's compare two rules for set 5. The first: what shines and what doesn't. The second: what you see in the day and what you see at night. Which one sorts the things better, and why?",
+      "text": "Let’s compare two rules for set 5. The first: what shines and what doesn’t. The second: what you see in the day and what you see at night. Which one sorts the things better, and why?",
       "aid": {
         "kind": "parent",
-        "text": "You can often see the moon in the daytime too. So the rule about day and night has an exception, and the rule about shining doesn't."
+        "text": "You can often see the moon in the daytime too. So the rule about day and night has an exception, and the rule about shining doesn’t."
       },
       "purpose": "Comparing two rules and giving reasons for a choice",
       "answers": [
         {
           "tier": "strong",
-          "quote": "The shining one, because even if you see the moon in the day, it's still shining. And clouds can be there in the day and at night.",
+          "quote": "The shining one, because even if you see the moon in the day, it’s still shining. And clouds can be there in the day and at night.",
           "why": "The child compared both rules, noticed an exception and explained why one is more reliable.",
           "next": "You tried the rule on a daytime moon and found an exception. Do you know any other rule that has an exception?"
         },
         {
           "tier": "strong",
           "quote": "I think the day and night one, because I see the sun in the day.",
-          "why": "The child chose a rule and backed it up with an example, but hasn't thought about exceptions yet.",
+          "why": "The child chose a rule and backed it up with an example, but hasn’t thought about exceptions yet.",
           "next": "You see the sun in the day, that fits. What about the moon, when we spot it in the afternoon?"
         },
         {
           "tier": "partial",
-          "quote": "They're both good, because something drops out with both of them.",
-          "why": "The child can see that both rules work, but hasn't compared them yet.",
+          "quote": "They’re both good, because something drops out with both of them.",
+          "why": "The child can see that both rules work, but hasn’t compared them yet.",
           "next": "One thing does drop out with each of them. If we saw the moon in the daytime, would one of the rules stop working?"
         },
         {
           "tier": "partial",
-          "quote": "The shining one, because… um… it's shinier?",
+          "quote": "The shining one, because… um… it’s shinier?",
           "why": "The child named a rule, but the reason goes round in a circle.",
-          "next": "You're choosing shining. Try it on each of the four things: does it fit every time?"
+          "next": "You’re choosing shining. Try it on each of the four things: does it fit every time?"
         },
         {
           "tier": "needs",
           "quote": "I like the shining one.",
           "why": "The child said which one they like, but the reason is still missing.",
-          "next": "You like the shining one. Let's try both rules on the moon together: what does each one do with it?"
+          "next": "You like the shining one. Let’s try both rules on the moon together: what does each one do with it?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. They're both good.",
-          "why": "The child can't see a difference between the rules yet.",
-          "next": "Let's do it together. If we saw the moon in the daytime, which of the two rules would still work?"
+          "quote": "I don’t know. They’re both good.",
+          "why": "The child can’t see a difference between the rules yet.",
+          "next": "Let’s do it together. If we saw the moon in the daytime, which of the two rules would still work?"
         }
       ]
     }
   ],
-  "wrapup": "Today we saw that with the same four things, sometimes one can drop out and sometimes another. It depends on the rule. When you're sorting something at home, toys or socks, say your rule out loud first. What could we sort like that together today?",
-  "takeaway": "When you're sorting things, say your rule out loud first.",
-  "research": "B. Rittle-Johnson (2006) found that children aged 8 to 11 who explained why solutions in maths were right or wrong coped better with new kinds of problems too. That's why you ask \"why\" after every answer here. The study didn't look at sorting pictures or at younger children.",
+  "wrapup": "Today we saw that with the same four things, sometimes one can drop out and sometimes another. It depends on the rule. When you’re sorting something at home, toys or socks, say your rule out loud first. What could we sort like that together today?",
+  "takeaway": "When you’re sorting things, say your rule out loud first.",
+  "research": "B. Rittle-Johnson (2006) found that children aged 8 to 11 who explained why solutions in maths were right or wrong coped better with new kinds of problems too. That’s why you ask “why” after every answer here. The study didn’t look at sorting pictures or at younger children.",
   "stimulusKind": "pictures",
   "pictures": [
     {

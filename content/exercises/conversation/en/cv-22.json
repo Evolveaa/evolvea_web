@@ -18,20 +18,20 @@
     "Choosing a strategy"
   ],
   "materials": "None",
-  "setup": "Today we're going to explore your memory. It isn't a test. We'll be like scientists who want to find out which trick helps a head remember more.",
+  "setup": "Today we’re going to explore your memory. It isn’t a test. We’ll be like scientists who want to find out which trick helps a head remember more.",
   "stimulusLabel": "The game",
-  "stimulus": "Today your child explores their own memory. You'll read nine words aloud, twice, with different words the second time. Before each go, your child guesses how many they'll remember, and then compares the guess with what really happened. In between, you'll find a trick together that helps memory along.\n\nJust read the words out slowly, one a second. Don't show them. You'll see them next to the questions.",
+  "stimulus": "Today your child explores their own memory. You’ll read nine words aloud, twice, with different words the second time. Before each go, your child guesses how many they’ll remember, and then compares the guess with what really happened. In between, you’ll find a trick together that helps memory along.\n\nJust read the words out slowly, one a second. Don’t show them. You’ll see them next to the questions.",
   "questions": [
     {
       "type": "open",
-      "text": "I'm going to say nine words. How many of them do you think you'll remember? Tell me a number, and why you chose it.",
+      "text": "I’m going to say nine words. How many of them do you think you’ll remember? Tell me a number, and why you chose it.",
       "purpose": "Estimating your own memory before the task",
       "answers": [
         {
           "tier": "strong",
-          "quote": "About five, because nine's a lot and I'll forget some.",
+          "quote": "About five, because nine’s a lot and I’ll forget some.",
           "why": "The child makes a guess and backs it up with how memory works.",
-          "next": "You're expecting to forget a few. Let's hang on to that five, and soon we'll see how it compares."
+          "next": "You’re expecting to forget a few. Let’s hang on to that five, and soon we’ll see how it compares."
         },
         {
           "tier": "strong",
@@ -48,20 +48,20 @@
         {
           "tier": "partial",
           "quote": "Loads!",
-          "why": "The child has an idea, but hasn't put a number on it.",
-          "next": "\"Loads\" is a bold guess, but scientists need a number. Can you show me on your fingers?"
+          "why": "The child has an idea, but hasn’t put a number on it.",
+          "next": "“Loads” is a bold guess, but scientists need a number. Can you show me on your fingers?"
         },
         {
           "tier": "needs",
           "quote": "All of them!",
-          "why": "Children this age often overestimate their memory. It's natural, and it makes them keen to have a go.",
-          "next": "All nine, then! Let's both remember that number, and afterwards we'll see what your memory did with it."
+          "why": "Children this age often overestimate their memory. It’s natural, and it makes them keen to have a go.",
+          "next": "All nine, then! Let’s both remember that number, and afterwards we’ll see what your memory did with it."
         },
         {
           "tier": "needs",
-          "quote": "I can't remember anything.",
+          "quote": "I can’t remember anything.",
           "why": "The child underestimates themselves or is afraid of failing.",
-          "next": "There are no marks today, we're only testing a trick. You remember what you had for breakfast, so how many words shall we guess?"
+          "next": "There are no marks today, we’re only testing a trick. You remember what you had for breakfast, so how many words shall we guess?"
         }
       ]
     },
@@ -76,38 +76,38 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "I've got six and I said five. So I was nearly right.",
+          "quote": "I’ve got six and I said five. So I was nearly right.",
           "why": "The child compared the result with the guess.",
-          "next": "There's only one word between your guess and the result. Which words came back to you first?"
+          "next": "There’s only one word between your guess and the result. Which words came back to you first?"
         },
         {
           "tier": "strong",
-          "quote": "I can remember four. I thought it'd be more.",
-          "why": "The child honestly noticed that they'd overestimated their memory.",
+          "quote": "I can remember four. I thought it’d be more.",
+          "why": "The child honestly noticed that they’d overestimated their memory.",
           "next": "You noticed the difference, so now you know more about your memory. Shall we look for a trick to help it?"
         },
         {
           "tier": "partial",
           "quote": "Apple, dog, table and... cat.",
-          "why": "The child remembered some words, but didn't compare them with the guess.",
-          "next": "Let's count them on our fingers. What number did you say at the start?"
+          "why": "The child remembered some words, but didn’t compare them with the guess.",
+          "next": "Let’s count them on our fingers. What number did you say at the start?"
         },
         {
           "tier": "partial",
           "quote": "Quite a lot.",
           "why": "The child is going by feeling, not by comparing.",
-          "next": "Tell me them again and I'll put up a finger for each one. How many fingers can you see?"
+          "next": "Tell me them again and I’ll put up a finger for each one. How many fingers can you see?"
         },
         {
           "tier": "needs",
-          "quote": "I've forgotten everything.",
+          "quote": "I’ve forgotten everything.",
           "why": "The child is overloaded or has given up.",
-          "next": "That was a lot of words all at once. I'll say them again slowly, and you just catch one for me, all right?"
+          "next": "That was a lot of words all at once. I’ll say them again slowly, and you just catch one for me, all right?"
         },
         {
           "tier": "needs",
           "quote": "Cat, house, sun, Mummy.",
-          "why": "The child is adding words that weren't on the list.",
+          "why": "The child is adding words that weren’t on the list.",
           "next": "The cat really was there, and memory sometimes adds a few of its own. Close your eyes: which word came very first?"
         }
       ]
@@ -127,37 +127,37 @@
           "tier": "strong",
           "quote": "I imagined a dog sitting on a chair eating an apple.",
           "why": "The child joined the words into one picture.",
-          "next": "That's three words in one picture. Would there be room for the horse as well?"
+          "next": "That’s three words in one picture. Would there be room for the horse as well?"
         },
         {
           "tier": "partial",
           "quote": "I listened.",
-          "why": "Paying attention is the first step, but there's no strategy behind it yet.",
-          "next": "Listening is where it starts. And what did your head do with a word once I'd said it?"
+          "why": "Paying attention is the first step, but there’s no strategy behind it yet.",
+          "next": "Listening is where it starts. And what did your head do with a word once I’d said it?"
         },
         {
           "tier": "partial",
           "quote": "I only remembered the last ones.",
-          "why": "The child noticed something important, but doesn't see it as a clue to a strategy.",
+          "why": "The child noticed something important, but doesn’t see it as a clue to a strategy.",
           "next": "You noticed that the last ones stayed, and that happens to lots of people. What could we do to help the first ones?"
         },
         {
           "tier": "needs",
           "quote": "Nothing.",
-          "why": "The child isn't aware of a strategy.",
+          "why": "The child isn’t aware of a strategy.",
           "next": "Sometimes a head works quietly. Think of one word you remember: do you see a picture, or hear me saying it?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know, they just came.",
-          "why": "It's hard to watch your own thinking.",
-          "next": "That happens too, so let's try one word right now: elephant. What popped up in your head?"
+          "quote": "I don’t know, they just came.",
+          "why": "It’s hard to watch your own thinking.",
+          "next": "That happens too, so let’s try one word right now: elephant. What popped up in your head?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "I'll read you those words again. Which ones would go together, and why?",
+      "text": "I’ll read you those words again. Which ones would go together, and why?",
       "aid": {
         "kind": "read",
         "text": "apple, dog, chair, banana, cat, table, plum, horse, bed"
@@ -166,7 +166,7 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Apple, banana and plum are fruit, then there's animals and then furniture. It's three piles of three!",
+          "quote": "Apple, banana and plum are fruit, then there’s animals and then furniture. It’s three piles of three!",
           "why": "The child found all the groups and even noticed how many there are.",
           "next": "Three piles of three! Which is easier for a head to carry: nine separate things, or three bags?"
         },
@@ -174,37 +174,37 @@
           "tier": "strong",
           "quote": "Dog, cat and horse are animals. And table, chair, bed are things in your house.",
           "why": "The child found two groups and can name them.",
-          "next": "You've got two groups with names. That leaves apple, banana and plum, so what do they have in common?"
+          "next": "You’ve got two groups with names. That leaves apple, banana and plum, so what do they have in common?"
         },
         {
           "tier": "partial",
           "quote": "Dog and cat.",
-          "why": "The child started with a good pair, but the group isn't complete yet.",
-          "next": "You've put the dog and the cat together. Why those two, and does anyone else belong with them?"
+          "why": "The child started with a good pair, but the group isn’t complete yet.",
+          "next": "You’ve put the dog and the cat together. Why those two, and does anyone else belong with them?"
         },
         {
           "tier": "partial",
           "quote": "Apple and dog, because I like apples and I like dogs.",
-          "why": "The rule is personal but real. It won't cover all the words, though.",
-          "next": "That's your very own rule. Is there one that everybody would know: what is an apple, and what is a banana?"
+          "why": "The rule is personal but real. It won’t cover all the words, though.",
+          "next": "That’s your very own rule. Is there one that everybody would know: what is an apple, and what is a banana?"
         },
         {
           "tier": "needs",
           "quote": "They all go together.",
-          "why": "The child doesn't see the differences yet.",
-          "next": "Let's imagine three boxes, and I'll put the apple in the first one. What else goes in there, and what definitely doesn't?"
+          "why": "The child doesn’t see the differences yet.",
+          "next": "Let’s imagine three boxes, and I’ll put the apple in the first one. What else goes in there, and what definitely doesn’t?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know.",
+          "quote": "I don’t know.",
           "why": "The task is still too open for the child.",
-          "next": "Let's start together with dog, cat and chair. Which one's the odd one out?"
+          "next": "Let’s start together with dog, cat and chair. Which one’s the odd one out?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Here's our trick: when words belong together, put them in one pile in your head. How many of nine new words do you think you'll get? Now listen. How many have you got, and did the piles help?",
+      "text": "Here’s our trick: when words belong together, put them in one pile in your head. How many of nine new words do you think you’ll get? Now listen. How many have you got, and did the piles help?",
       "aid": {
         "kind": "read",
         "text": "carrot, train, hat, cucumber, bus, scarf, pepper, plane, gloves"
@@ -213,39 +213,39 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Eight, that's more than I guessed! Vegetables, things you travel in, and things you wear in winter. Once I knew the pile, the words just came.",
+          "quote": "Eight, that’s more than I guessed! Vegetables, things you travel in, and things you wear in winter. Once I knew the pile, the words just came.",
           "why": "The child used the strategy and can say how it helped.",
           "next": "So each pile called its own words back. Which pile came to you first?"
         },
         {
           "tier": "strong",
-          "quote": "Seven. It was easier because I didn't have to think about every single one.",
+          "quote": "Seven. It was easier because I didn’t have to think about every single one.",
           "why": "The child is comparing how much effort the two ways took.",
-          "next": "You're comparing how hard it was both times. Which pile was the easiest to remember?"
+          "next": "You’re comparing how hard it was both times. Which pile was the easiest to remember?"
         },
         {
           "tier": "partial",
           "quote": "I got more than last time.",
-          "why": "The child sees the improvement, but doesn't link it with the trick.",
+          "why": "The child sees the improvement, but doesn’t link it with the trick.",
           "next": "More than last time! What did your head do differently?"
         },
         {
           "tier": "partial",
-          "quote": "The same, it didn't help.",
+          "quote": "The same, it didn’t help.",
           "why": "The child honestly compared the two goes, only the explanation is missing. A new trick takes up attention at first, so the number of words may not go up straight away.",
           "next": "You compared both goes and told me straight. Which was harder: finding the piles, or remembering the words at the same time?"
         },
         {
           "tier": "needs",
-          "quote": "Carrot, cucumber, pepper. They're vegetables.",
-          "why": "The child used one pile, but hasn't compared the result with the guess or the first go yet.",
-          "next": "That's the whole vegetable pile. Now imagine it's freezing outside: what will you put on, and what could we travel in?"
+          "quote": "Carrot, cucumber, pepper. They’re vegetables.",
+          "why": "The child used one pile, but hasn’t compared the result with the guess or the first go yet.",
+          "next": "That’s the whole vegetable pile. Now imagine it’s freezing outside: what will you put on, and what could we travel in?"
         },
         {
           "tier": "needs",
-          "quote": "I don't want to do any more.",
+          "quote": "I don’t want to do any more.",
           "why": "The child is tired.",
-          "next": "Your memory's done a lot of work today. Tell me just one word that stayed, and we'll leave the rest for tomorrow."
+          "next": "Your memory’s done a lot of work today. Tell me just one word that stayed, and we’ll leave the rest for tomorrow."
         }
       ]
     },
@@ -256,15 +256,15 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "When I'm learning my French words, I'll put them in groups, like food and animals.",
+          "quote": "When I’m learning my French words, I’ll put them in groups, like food and animals.",
           "why": "The child moved the trick to a real task.",
-          "next": "You've already got a job for the trick. How many words are you learning, and what piles would they make?"
+          "next": "You’ve already got a job for the trick. How many words are you learning, and what piles would they make?"
         },
         {
           "tier": "strong",
           "quote": "What to pack for swimming. Things for in the water and things for after.",
           "why": "The child made up their own groups for their own need.",
-          "next": "One pile for the water and one for after. What's going in the second one?"
+          "next": "One pile for the water and one for after. What’s going in the second one?"
         },
         {
           "tier": "partial",
@@ -281,20 +281,20 @@
         {
           "tier": "needs",
           "quote": "Nowhere.",
-          "why": "The child doesn't see a link with their own life yet.",
-          "next": "Let's look for one together. What has to be in your school bag in the morning, and could we split it into two piles?"
+          "why": "The child doesn’t see a link with their own life yet.",
+          "next": "Let’s look for one together. What has to be in your school bag in the morning, and could we split it into two piles?"
         },
         {
           "tier": "needs",
-          "quote": "I don't need to, you remind me about everything.",
-          "why": "The child relies on the grown-up's memory.",
-          "next": "I do remind you, that's true. But if I forgot one day, what's the first thing you'd want to remember by yourself?"
+          "quote": "I don’t need to, you remind me about everything.",
+          "why": "The child relies on the grown-up’s memory.",
+          "next": "I do remind you, that’s true. But if I forgot one day, what’s the first thing you’d want to remember by yourself?"
         }
       ]
     }
   ],
-  "wrapup": "Today you did three things: first you guessed how much you'd remember, then you tried it out, and then we found a trick. Memory isn't just something we're born with. We can give it a hand. When there's a lot to remember, look for the piles.",
-  "takeaway": "When you've got lots of things to remember, sort them into little piles.",
-  "research": "Children in the early school years often expect to remember more than they really do. Fourth- and sixth-graders judged their own answers more accurately when they could compare them with the correct solution (van Loon and Roebers, 2017). That's why your child guesses first and compares afterwards. The research doesn't show that a single game improves memory for good.",
+  "wrapup": "Today you did three things: first you guessed how much you’d remember, then you tried it out, and then we found a trick. Memory isn’t just something we’re born with. We can give it a hand. When there’s a lot to remember, look for the piles.",
+  "takeaway": "When you’ve got lots of things to remember, sort them into little piles.",
+  "research": "Children in the early school years often expect to remember more than they really do. Fourth- and sixth-graders judged their own answers more accurately when they could compare them with the correct solution (van Loon and Roebers, 2017). That’s why your child guesses first and compares afterwards. The research doesn’t show that a single game improves memory for good.",
   "stimulusKind": "parent"
 }

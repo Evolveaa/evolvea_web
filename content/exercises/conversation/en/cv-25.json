@@ -18,26 +18,26 @@
     "Explaining why people do things"
   ],
   "materials": "None",
-  "setup": "I'm going to read you a story where everybody knows something different. Keep an eye on who knows what, and who doesn't. We're going to read the characters' minds.",
+  "setup": "I’m going to read you a story where everybody knows something different. Keep an eye on who knows what, and who doesn’t. We’re going to read the characters’ minds.",
   "stimulusLabel": "Story to read aloud",
-  "stimulus": "It was going to be Grandma's birthday on Saturday. Nina and her brother Philip had secretly baked her a cake. \"Whatever you do, don't tell her,\" whispered Nina. They hid the cake in the cellar, because Grandma never goes down there.\n\nOn Friday evening Grandma was looking for an old photo album, and she went down to the cellar. There she saw a cake with \"For Grandma\" written on it. She leaned over it, smiled, quietly shut the door and didn't say a word to anyone.\n\nOn her way back up, she met Philip on the stairs. He noticed a little bit of cream on Grandma's sleeve. Grandma winked at him and put her finger to her lips. Philip nodded.\n\nOn Saturday morning Nina carried in the cake and shouted, \"Surprise!\" Grandma put her hand on her heart. \"Oh my! I'd never have guessed, not in my wildest dreams!\" Nina beamed with joy. Philip looked at the floor and bit his lip.",
+  "stimulus": "It was going to be Grandma’s birthday on Saturday. Nina and her brother Philip had secretly baked her a cake. “Whatever you do, don’t tell her,” whispered Nina. They hid the cake in the cellar, because Grandma never goes down there.\n\nOn Friday evening Grandma was looking for an old photo album, and she went down to the cellar. There she saw a cake with “For Grandma” written on it. She leaned over it, smiled, quietly shut the door and didn’t say a word to anyone.\n\nOn her way back up, she met Philip on the stairs. He noticed a little bit of cream on Grandma’s sleeve. Grandma winked at him and put her finger to her lips. Philip nodded.\n\nOn Saturday morning Nina carried in the cake and shouted, “Surprise!” Grandma put her hand on her heart. “Oh my! I’d never have guessed, not in my wildest dreams!” Nina beamed with joy. Philip looked at the floor and bit his lip.",
   "questions": [
     {
       "type": "recall",
-      "text": "Who in the story knows that Grandma has already seen the cake? And who doesn't know?",
+      "text": "Who in the story knows that Grandma has already seen the cake? And who doesn’t know?",
       "purpose": "Keeping track of what each character knows",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Grandma knows and so does Philip, because he saw the cream on her sleeve. Nina doesn't.",
+          "quote": "Grandma knows and so does Philip, because he saw the cream on her sleeve. Nina doesn’t.",
           "why": "The child worked out what all three characters know and gave evidence.",
           "next": "It was the cream that gave Grandma away. What was she telling Philip when she put her finger to her lips?"
         },
         {
           "tier": "strong",
-          "quote": "Grandma and Philip know. Nina doesn't know anything, that's why she's so happy.",
-          "why": "The child linked what Nina doesn't know with how she feels.",
-          "next": "Nina's happy because she doesn't know. How did Philip find out?"
+          "quote": "Grandma and Philip know. Nina doesn’t know anything, that’s why she’s so happy.",
+          "why": "The child linked what Nina doesn’t know with how she feels.",
+          "next": "Nina’s happy because she doesn’t know. How did Philip find out?"
         },
         {
           "tier": "partial",
@@ -48,8 +48,8 @@
         {
           "tier": "partial",
           "quote": "Philip knows, because he was there.",
-          "why": "Philip is right, but the reason isn't quite.",
-          "next": "Philip knows, but he wasn't in the cellar with her. What did he notice on her sleeve?"
+          "why": "Philip is right, but the reason isn’t quite.",
+          "next": "Philip knows, but he wasn’t in the cellar with her. What did he notice on her sleeve?"
         },
         {
           "tier": "needs",
@@ -60,38 +60,38 @@
         {
           "tier": "needs",
           "quote": "Nobody, it was a surprise.",
-          "why": "The child stayed with the children's original plan.",
+          "why": "The child stayed with the children’s original plan.",
           "next": "It was meant to be a surprise. What happened on Friday evening, when Grandma was looking for the album?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Let's go back to Nina when she shouted, \"Surprise!\" What did she think was going on in Grandma's head just then?",
-      "purpose": "Imagining a thought about someone else's thought",
+      "text": "Let’s go back to Nina when she shouted, “Surprise!” What did she think was going on in Grandma’s head just then?",
+      "purpose": "Imagining a thought about someone else’s thought",
       "answers": [
         {
           "tier": "strong",
-          "quote": "She thinks Grandma had no idea about the cake and she's really surprised.",
-          "why": "The child managed the double step: what Nina thinks about what's in Grandma's mind.",
-          "next": "You looked inside Nina's head, and from there into Grandma's. Is Nina right?"
+          "quote": "She thinks Grandma had no idea about the cake and she’s really surprised.",
+          "why": "The child managed the double step: what Nina thinks about what’s in Grandma’s mind.",
+          "next": "You looked inside Nina’s head, and from there into Grandma’s. Is Nina right?"
         },
         {
           "tier": "strong",
-          "quote": "Nina thinks Grandma doesn't know, but she does.",
-          "why": "The child holds Nina's view and the truth at the same time.",
-          "next": "You've got two versions in your head at once. Why can't Nina find out about the other one?"
+          "quote": "Nina thinks Grandma doesn’t know, but she does.",
+          "why": "The child holds Nina’s view and the truth at the same time.",
+          "next": "You’ve got two versions in your head at once. Why can’t Nina find out about the other one?"
         },
         {
           "tier": "partial",
-          "quote": "That she's happy.",
+          "quote": "That she’s happy.",
           "why": "The child describes a feeling, not what Nina thinks Grandma knows.",
           "next": "Happy, yes. And does Nina think Grandma knew about the cake beforehand?"
         },
         {
           "tier": "partial",
-          "quote": "That there's a cake.",
-          "why": "The child is talking about the cake, not about Grandma's mind.",
+          "quote": "That there’s a cake.",
+          "why": "The child is talking about the cake, not about Grandma’s mind.",
           "next": "There is a cake. But what does Nina think: did Grandma know about it yesterday?"
         },
         {
@@ -102,9 +102,9 @@
         },
         {
           "tier": "needs",
-          "quote": "I don't know what she thinks.",
+          "quote": "I don’t know what she thinks.",
           "why": "The question has two layers and is really hard.",
-          "next": "Let's take it in two steps: does Nina know Grandma went down to the cellar? So does she think the surprise worked?"
+          "next": "Let’s take it in two steps: does Nina know Grandma went down to the cellar? So does she think the surprise worked?"
         }
       ]
     },
@@ -115,39 +115,39 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "She didn't want to spoil it for Nina, because she'd tried so hard.",
+          "quote": "She didn’t want to spoil it for Nina, because she’d tried so hard.",
           "why": "The child explains what Grandma did by her care for Nina.",
-          "next": "Grandma was thinking about how Nina felt. What would it have been like for Nina to hear, \"I've already seen that cake\"?"
+          "next": "Grandma was thinking about how Nina felt. What would it have been like for Nina to hear, “I’ve already seen that cake”?"
         },
         {
           "tier": "strong",
-          "quote": "So Nina would think the surprise worked. It's like a good lie.",
-          "why": "The child sees both the intention and how tricky the situation is. A guide for you: a surprise soon comes out and doesn't hurt anyone.",
-          "next": "\"A good lie\", that's worth thinking about. When is something like that all right, and when isn't it?"
+          "quote": "So Nina would think the surprise worked. It’s like a good lie.",
+          "why": "The child sees both the intention and how tricky the situation is. A guide for you: a surprise soon comes out and doesn’t hurt anyone.",
+          "next": "“A good lie”, that’s worth thinking about. When is something like that all right, and when isn’t it?"
         },
         {
           "tier": "partial",
-          "quote": "Because she's nice.",
+          "quote": "Because she’s nice.",
           "why": "The child names what Grandma is like, but the reason in this situation is missing.",
-          "next": "Grandma's nice, I think so too. What was the nice thing she did for Nina here?"
+          "next": "Grandma’s nice, I think so too. What was the nice thing she did for Nina here?"
         },
         {
           "tier": "partial",
           "quote": "Because it was her birthday.",
-          "why": "It's true, but it doesn't explain why she pretended.",
-          "next": "It was her birthday, and she could have told the truth too. What would have happened to Nina's happy face?"
+          "why": "It’s true, but it doesn’t explain why she pretended.",
+          "next": "It was her birthday, and she could have told the truth too. What would have happened to Nina’s happy face?"
         },
         {
           "tier": "needs",
-          "quote": "Because she forgot she'd seen it.",
+          "quote": "Because she forgot she’d seen it.",
           "why": "The child is looking for an explanation without any pretending.",
           "next": "People do forget things. But on the stairs she winked and put her finger to her lips, so what was she trying to tell Philip?"
         },
         {
           "tier": "needs",
-          "quote": "Because she was lying, and you shouldn't lie.",
-          "why": "The child used a rule and doesn't see the intention yet.",
-          "next": "The truth matters to you. Let's look for her reason together: did Grandma want to hurt someone, or make someone happy?"
+          "quote": "Because she was lying, and you shouldn’t lie.",
+          "why": "The child used a rule and doesn’t see the intention yet.",
+          "next": "The truth matters to you. Let’s look for her reason together: did Grandma want to hurt someone, or make someone happy?"
         }
       ]
     },
@@ -158,7 +158,7 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "He wanted to laugh, but he was scared he'd give it away.",
+          "quote": "He wanted to laugh, but he was scared he’d give it away.",
           "why": "The child sees two feelings at once.",
           "next": "Two feelings in one tummy! When have you felt two things at the same time?"
         },
@@ -172,91 +172,91 @@
           "tier": "partial",
           "quote": "Giggly.",
           "why": "One feeling is caught well.",
-          "next": "He probably did feel giggly. So why didn't he laugh out loud?"
+          "next": "He probably did feel giggly. So why didn’t he laugh out loud?"
         },
         {
           "tier": "partial",
           "quote": "He was embarrassed.",
           "why": "Looking at the floor can mean embarrassment too, but the other clue says more.",
-          "next": "People do look at the floor when they're embarrassed. And why was he biting his lip as well?"
+          "next": "People do look at the floor when they’re embarrassed. And why was he biting his lip as well?"
         },
         {
           "tier": "needs",
           "quote": "He was sad.",
           "why": "The child is reading only one sign, the look at the floor.",
-          "next": "Looking at the floor can mean that. But what did Philip know that Nina didn't, and what might he have wanted to do when Grandma said \"Oh my!\"?"
+          "next": "Looking at the floor can mean that. But what did Philip know that Nina didn’t, and what might he have wanted to do when Grandma said “Oh my!”?"
         },
         {
           "tier": "needs",
           "quote": "His lip hurt.",
           "why": "The child takes the description literally.",
-          "next": "Maybe it did, a bit! Let's both pull his face, eyes down and lip gently between our teeth: when do people look like this?"
+          "next": "Maybe it did, a bit! Let’s both pull his face, eyes down and lip gently between our teeth: when do people look like this?"
         }
       ]
     },
     {
       "type": "open",
       "text": "Should Philip have told Nina that Grandma had already seen the cake? What would have happened if he had?",
-      "purpose": "Weighing up what would happen from several people's points of view",
+      "purpose": "Weighing up what would happen from several people’s points of view",
       "answers": [
         {
           "tier": "strong",
           "quote": "No, because Nina would be sad and Grandma wanted her to be happy. Maybe he could tell her later.",
-          "why": "The child weighed up Nina's feelings and Grandma's intention, and found a good time.",
-          "next": "You're thinking of Nina and Grandma at the same time. Why might it be all right to tell her later?"
+          "why": "The child weighed up Nina’s feelings and Grandma’s intention, and found a good time.",
+          "next": "You’re thinking of Nina and Grandma at the same time. Why might it be all right to tell her later?"
         },
         {
           "tier": "strong",
-          "quote": "Probably yes, because Nina would be cross that everyone knew except her. But he'd have to say it nicely.",
-          "why": "A different opinion with a good reason from Nina's point of view.",
+          "quote": "Probably yes, because Nina would be cross that everyone knew except her. But he’d have to say it nicely.",
+          "why": "A different opinion with a good reason from Nina’s point of view.",
           "next": "Nobody likes being the last to know. How could Philip say it nicely?"
         },
         {
           "tier": "partial",
-          "quote": "No, because he'd spoil it.",
-          "why": "There's an opinion and a result, but who for and how is missing.",
+          "quote": "No, because he’d spoil it.",
+          "why": "There’s an opinion and a result, but who for and how is missing.",
           "next": "Something would get spoilt, I see. Who would it be spoilt for, and how would they feel?"
         },
         {
           "tier": "partial",
-          "quote": "Yes, because you shouldn't lie.",
-          "why": "The child leans on a rule and hasn't weighed up this situation yet.",
-          "next": "That's an important rule. Did Philip lie, or did he just keep quiet, and is there a difference?"
+          "quote": "Yes, because you shouldn’t lie.",
+          "why": "The child leans on a rule and hasn’t weighed up this situation yet.",
+          "next": "That’s an important rule. Did Philip lie, or did he just keep quiet, and is there a difference?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know, I'd have eaten the cake.",
+          "quote": "I don’t know, I’d have eaten the cake.",
           "why": "The child wandered off the question. Go back to one character.",
-          "next": "I'd have liked a slice too! Now picture Nina, excited since she woke up, and Philip says, \"Grandma already knows.\" What does her face do?"
+          "next": "I’d have liked a slice too! Now picture Nina, excited since she woke up, and Philip says, “Grandma already knows.” What does her face do?"
         },
         {
           "tier": "needs",
-          "quote": "He'd tell her and that's it.",
-          "why": "The child doesn't see yet what it would mean for others.",
-          "next": "Let's watch it together like a film. Philip tells her, and what do we see on Nina's face?"
+          "quote": "He’d tell her and that’s it.",
+          "why": "The child doesn’t see yet what it would mean for others.",
+          "next": "Let’s watch it together like a film. Philip tells her, and what do we see on Nina’s face?"
         }
       ]
     },
     {
       "type": "distancing",
-      "text": "Think of a time when you knew something other people didn't. What was it like, and how did it turn out?",
+      "text": "Think of a time when you knew something other people didn’t. What was it like, and how did it turn out?",
       "aid": {
         "kind": "parent",
-        "text": "If your child mentions a secret where someone is frightened, someone is hurting somebody or someone is in danger, calmly tell them, \"That's the kind of secret you always tell a grown-up you trust.\""
+        "text": "If your child mentions a secret where someone is frightened, someone is hurting somebody or someone is in danger, calmly tell them, “That’s the kind of secret you always tell a grown-up you trust.”"
       },
       "purpose": "Linking the story with your own experience",
       "answers": [
         {
           "tier": "strong",
-          "quote": "I knew what my brother was getting for Christmas. It was really hard, but I didn't tell him, because it wouldn't have been a surprise.",
+          "quote": "I knew what my brother was getting for Christmas. It was really hard, but I didn’t tell him, because it wouldn’t have been a surprise.",
           "why": "The child describes a feeling, a decision and care for someone else.",
           "next": "You wanted him to have his surprise, like Grandma did with Nina. What helped you hold out?"
         },
         {
           "tier": "strong",
-          "quote": "My friend told me he's scared of the dark. I didn't tell anyone.",
-          "why": "The child understands trust and can keep something they've been told in confidence.",
-          "next": "He trusted you with that, and you looked after it. Are there any secrets we shouldn't keep to ourselves?"
+          "quote": "My friend told me he’s scared of the dark. I didn’t tell anyone.",
+          "why": "The child understands trust and can keep something they’ve been told in confidence.",
+          "next": "He trusted you with that, and you looked after it. Are there any secrets we shouldn’t keep to ourselves?"
         },
         {
           "tier": "partial",
@@ -266,27 +266,27 @@
         },
         {
           "tier": "partial",
-          "quote": "Yes, but I'm not telling you.",
+          "quote": "Yes, but I’m not telling you.",
           "why": "The child knows what a secret is and is protecting it.",
-          "next": "That's fine, but if a secret ever worries you or hurts, you can always tell me. Is this one a happy secret, or a worrying one?"
+          "next": "That’s fine, but if a secret ever worries you or hurts, you can always tell me. Is this one a happy secret, or a worrying one?"
         },
         {
           "tier": "needs",
           "quote": "No.",
           "why": "Nothing came to mind for the child.",
-          "next": "Let's imagine I'm just about to blurt out a surprise party. What would you tell me to do?"
+          "next": "Let’s imagine I’m just about to blurt out a surprise party. What would you tell me to do?"
         },
         {
           "tier": "needs",
           "quote": "I always tell everyone straight away.",
           "why": "The child is being honest about themselves.",
-          "next": "So it's out before you know it! If we were planning a surprise for Grandma, what would help us both keep it till Saturday?"
+          "next": "So it’s out before you know it! If we were planning a surprise for Grandma, what would help us both keep it till Saturday?"
         }
       ]
     }
   ],
-  "wrapup": "Today we looked inside three heads at once: Grandma's, Nina's and Philip's. Each of them knew something different, and that's why each of them behaved differently. When somebody surprises you or makes you cross, try asking, \"What do they know, and what do I know?\"",
-  "takeaway": "When someone makes you cross, ask yourself, \"What do they know, and what do I know?\"",
-  "research": "S. Lecce and colleagues (2014) talked with nine- and ten-year-olds about what characters in stories think and feel. These 45 children got better at understanding other people than 46 children who did a different programme, and the difference was still there two months later. That was a series of sessions, and one story at home can't replace it.",
+  "wrapup": "Today we looked inside three heads at once: Grandma’s, Nina’s and Philip’s. Each of them knew something different, and that’s why each of them behaved differently. When somebody surprises you or makes you cross, try asking, “What do they know, and what do I know?”",
+  "takeaway": "When someone makes you cross, ask yourself, “What do they know, and what do I know?”",
+  "research": "S. Lecce and colleagues (2014) talked with nine- and ten-year-olds about what characters in stories think and feel. These 45 children got better at understanding other people than 46 children who did a different programme, and the difference was still there two months later. That was a series of sessions, and one story at home can’t replace it.",
   "stimulusKind": "read"
 }

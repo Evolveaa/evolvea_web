@@ -18,9 +18,9 @@
     "Noticing how you do things"
   ],
   "materials": "Paper and a pencil",
-  "setup": "Today you're going to help a hedgehog across a stream. It isn't a race, and we're not in any hurry. We're going to find out how words help us when we say them out loud, in a whisper, or just inside our heads.",
+  "setup": "Today you’re going to help a hedgehog across a stream. It isn’t a race, and we’re not in any hurry. We’re going to find out how words help us when we say them out loud, in a whisper, or just inside our heads.",
   "stimulusLabel": "Getting ready and the story",
-  "stimulus": "GETTING READY\nDraw ten circles scattered all over the paper. These are the stones. Write the numbers from 1 to 10 in them, all jumbled up. Along the bottom edge, write the row in order: 1 2 3 4 5 6 7 8 9 10. This is the hedgehog's map. Put the paper in front of your child before you start reading.\n\nSTORY (read aloud)\nPrickles the hedgehog was on his way home when he came to a stream. There were stepping stones across it, put there by a beaver. He was a very tidy beaver, so he had written a number on every stone. But then he'd tossed them in any old how: a three over here, an eight over there.\n\nOn the bank stood a sign: \"Step on the stones in order, from one to ten. Miss a stone and you'll go SPLASH!\"\n\nYesterday the hedgehog did go splash. His prickles took until evening to dry, and all that time he looked like an old brush.\n\nToday he wanted to do it differently. He took out his map, where all the numbers stood neatly in a row. \"I'm in no hurry,\" he told himself. He looked at the stones, took a deep breath and began to mutter something…",
+  "stimulus": "GETTING READY\nDraw ten circles scattered all over the paper. These are the stones. Write the numbers from 1 to 10 in them, all jumbled up. Along the bottom edge, write the row in order: 1 2 3 4 5 6 7 8 9 10. This is the hedgehog’s map. Put the paper in front of your child before you start reading.\n\nSTORY (read aloud)\nPrickles the hedgehog was on his way home when he came to a stream. There were stepping stones across it, put there by a beaver. He was a very tidy beaver, so he had written a number on every stone. But then he’d tossed them in any old how: a three over here, an eight over there.\n\nOn the bank stood a sign: “Step on the stones in order, from one to ten. Miss a stone and you’ll go SPLASH!”\n\nYesterday the hedgehog did go splash. His prickles took until evening to dry, and all that time he looked like an old brush.\n\nToday he wanted to do it differently. He took out his map, where all the numbers stood neatly in a row. “I’m in no hurry,” he told himself. He looked at the stones, took a deep breath and began to mutter something…",
   "questions": [
     {
       "type": "open",
@@ -29,7 +29,7 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Now it's one, now it's two. He keeps saying what comes next.",
+          "quote": "Now it’s one, now it’s two. He keeps saying what comes next.",
           "why": "The child found words that lead the hedgehog step by step.",
           "next": "That way he always tells himself the next stone. And what will he do if he forgets where he is?"
         },
@@ -37,31 +37,31 @@
           "tier": "strong",
           "quote": "He looks down at the map and says to himself: aha, four.",
           "why": "The child linked the number row with the words the hedgehog says to himself.",
-          "next": "The map and the words, so he's got two things to help him. Which does he do first: look, or say it?"
+          "next": "The map and the words, so he’s got two things to help him. Which does he do first: look, or say it?"
         },
         {
           "tier": "partial",
-          "quote": "That he's got to be careful.",
+          "quote": "That he’s got to be careful.",
           "why": "The intention is good, but there are no actual words yet.",
-          "next": "Being careful will come in handy. Imagine he's standing on three. What exactly should he be careful about now?"
+          "next": "Being careful will come in handy. Imagine he’s standing on three. What exactly should he be careful about now?"
         },
         {
           "tier": "partial",
           "quote": "Numbers.",
-          "why": "The direction is right, but the child hasn't said yet how the numbers help.",
+          "why": "The direction is right, but the child hasn’t said yet how the numbers help.",
           "next": "The numbers will guide him. If he was standing on four, what should he say to himself so he knows where to go next?"
         },
         {
           "tier": "needs",
           "quote": "He should jump fast before he gets wet!",
           "why": "The child is going for speed and has missed the order so far.",
-          "next": "He can certainly jump. Let's go back to the sign on the bank together. Which stone should he step on first?"
+          "next": "He can certainly jump. Let’s go back to the sign on the bank together. Which stone should he step on first?"
         },
         {
           "tier": "needs",
-          "quote": "Nothing, hedgehogs can't talk.",
-          "why": "The child took the question literally and hasn't got to the task yet.",
-          "next": "Real ones can't, but ours is from a story. Let's put him on number one together. What would help him find the next stone?"
+          "quote": "Nothing, hedgehogs can’t talk.",
+          "why": "The child took the question literally and hasn’t got to the task yet.",
+          "next": "Real ones can’t, but ours is from a story. Let’s put him on number one together. What would help him find the next stone?"
         }
       ]
     },
@@ -70,7 +70,7 @@
       "text": "Now take the hedgehog across the stream. Point to the stones and say out loud which one comes now. And when you get to the other side: which stone took the longest to find?",
       "aid": {
         "kind": "parent",
-        "text": "ROUND 1, OUT LOUD\nYour child points with a finger from 1 to 10 and says each number before pointing to it.\nIf they get stuck, show them the row of numbers at the bottom. Don't tell them the number.\nDon't time it."
+        "text": "ROUND 1, OUT LOUD\nYour child points with a finger from 1 to 10 and says each number before pointing to it.\nIf they get stuck, show them the row of numbers at the bottom. Don’t tell them the number.\nDon’t time it."
       },
       "purpose": "Saying each step out loud and noticing where it got tricky",
       "answers": [
@@ -78,43 +78,43 @@
           "tier": "strong",
           "quote": "Eight, it was right in the corner. So I kept saying eight, eight, eight until I found it.",
           "why": "The child knows where they had to search and what helped them.",
-          "next": "The number stayed in your mouth until your eyes found it. Would that help when you're looking for something else, like a sock?"
+          "next": "The number stayed in your mouth until your eyes found it. Would that help when you’re looking for something else, like a sock?"
         },
         {
           "tier": "strong",
           "quote": "Seven. I nearly stepped on nine, but I looked at the map.",
           "why": "The child stopped without being told and checked the step against the number row.",
-          "next": "A look at the map saved the hedgehog from a splash. What told you it wasn't nine's turn yet?"
+          "next": "A look at the map saved the hedgehog from a splash. What told you it wasn’t nine’s turn yet?"
         },
         {
           "tier": "partial",
           "quote": "Six.",
-          "why": "The child noticed the place but hasn't said yet what helped.",
+          "why": "The child noticed the place but hasn’t said yet what helped.",
           "next": "Six was well hidden. How did you manage to find it in the end?"
         },
         {
           "tier": "partial",
           "quote": "None of them, I found them all straight away.",
-          "why": "The child is judging the whole trip and didn't notice the separate steps.",
+          "why": "The child is judging the whole trip and didn’t notice the separate steps.",
           "next": "A smooth crossing. What helped you more: saying it out loud, or the map at the bottom?"
         },
         {
           "tier": "needs",
           "quote": "One, two, three, five… splash!",
           "why": "Going fast, the child skipped a number.",
-          "next": "Splash! The hedgehog shakes himself dry and has another go. Let's go back to three together and look at the map. What comes right after it?"
+          "next": "Splash! The hedgehog shakes himself dry and has another go. Let’s go back to three together and look at the map. What comes right after it?"
         },
         {
           "tier": "needs",
-          "quote": "There's too many. I don't want to.",
+          "quote": "There’s too many. I don’t want to.",
           "why": "Ten scattered numbers can be too much all at once.",
-          "next": "I understand, the paper's full of them. We can go just as far as three together, or we can leave it for today. Which would you like?"
+          "next": "I understand, the paper’s full of them. We can go just as far as three together, or we can leave it for today. Which would you like?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "A frog has fallen asleep on number five. The hedgehog tiptoes onto that stone and doesn't say a word, he just puts a finger to his lips. He whispers all the other numbers. What will you tell yourself before you set off?",
+      "text": "A frog has fallen asleep on number five. The hedgehog tiptoes onto that stone and doesn’t say a word, he just puts a finger to his lips. He whispers all the other numbers. What will you tell yourself before you set off?",
       "aid": {
         "kind": "parent",
         "text": "ROUND 2, IN A WHISPER\n1, 2, 3, 4, finger to lips, 6, 7, 8, 9, 10\nFirst let your child say what they want to remember. Only then do they set off."
@@ -123,56 +123,56 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "After four it's shh, and then straight to six.",
+          "quote": "After four it’s shh, and then straight to six.",
           "why": "The child put the rule in their own words and in the right place.",
-          "next": "You know what comes before the frog and what comes after. Off you go, in a whisper. When you reach the bank, tell me if the frog's still asleep."
+          "next": "You know what comes before the frog and what comes after. Off you go, in a whisper. When you reach the bank, tell me if the frog’s still asleep."
         },
         {
           "tier": "strong",
-          "quote": "I mustn't say five or I'll wake it up. I'll start telling myself when I'm on three.",
+          "quote": "I mustn’t say five or I’ll wake it up. I’ll start telling myself when I’m on three.",
           "why": "The child is getting ready for the hard part in advance.",
-          "next": "You're getting ready for the frog two stones early. Let's go, in a whisper, and notice whether that helps you."
+          "next": "You’re getting ready for the frog two stones early. Let’s go, in a whisper, and notice whether that helps you."
         },
         {
           "tier": "partial",
-          "quote": "I've got to be quiet, there's a frog.",
+          "quote": "I’ve got to be quiet, there’s a frog.",
           "why": "The child knows the reason, but not yet where the rule applies.",
           "next": "Quiet by the frog. Which stone will that be on, and what will your mouth do on all the others?"
         },
         {
           "tier": "partial",
-          "quote": "I'll skip five.",
-          "why": "The child knows where the change is. The number isn't said, but the hedgehog still has to step on the stone.",
-          "next": "We don't say five, that's right. But what would happen to the hedgehog if he didn't step on that stone at all?"
+          "quote": "I’ll skip five.",
+          "why": "The child knows where the change is. The number isn’t said, but the hedgehog still has to step on the stone.",
+          "next": "We don’t say five, that’s right. But what would happen to the hedgehog if he didn’t step on that stone at all?"
         },
         {
           "tier": "needs",
-          "quote": "I'm going to wake it up! Ribbit!",
+          "quote": "I’m going to wake it up! Ribbit!",
           "why": "The child is caught up in the fun, and the rule can wait for now.",
-          "next": "Ribbit! That's probably how it would sound if it woke up. Now let's leave it sleeping, you and me. Show me what the hedgehog does when he gets to five."
+          "next": "Ribbit! That’s probably how it would sound if it woke up. Now let’s leave it sleeping, you and me. Show me what the hedgehog does when he gets to five."
         },
         {
           "tier": "needs",
-          "quote": "I've forgotten what I'm meant to do.",
+          "quote": "I’ve forgotten what I’m meant to do.",
           "why": "Whispering and thinking about the frog are two things at once.",
-          "next": "It is two things at once. Let's whisper together: three, four… and here's the frog. What do we do instead of a word?"
+          "next": "It is two things at once. Let’s whisper together: three, four… and here’s the frog. What do we do instead of a word?"
         }
       ]
     },
     {
       "type": "wh",
-      "text": "The frog has had its nap and hopped away. Now there are frogs asleep on three, six and nine. Say the numbers only in your head, and put a finger to your lips at every frog. And when you're across: where did you have to be most careful?",
+      "text": "The frog has had its nap and hopped away. Now there are frogs asleep on three, six and nine. Say the numbers only in your head, and put a finger to your lips at every frog. And when you’re across: where did you have to be most careful?",
       "aid": {
         "kind": "parent",
-        "text": "ROUND 3, IN YOUR HEAD\n1, 2, frog, 4, 5, frog, 7, 8, frog, 10\nYou won't hear anything. You'll only see a finger on the stones and, at the frogs, a finger of the other hand on the lips.\nIf your child isn't confident with counting yet, leave a frog only on three and whisper the other numbers together. In the next question, compare just out loud and in a whisper.\nAn older child can go back as well, from 10 to 1."
+        "text": "ROUND 3, IN YOUR HEAD\n1, 2, frog, 4, 5, frog, 7, 8, frog, 10\nYou won’t hear anything. You’ll only see a finger on the stones and, at the frogs, a finger of the other hand on the lips.\nIf your child isn’t confident with counting yet, leave a frog only on three and whisper the other numbers together. In the next question, compare just out loud and in a whisper.\nAn older child can go back as well, from 10 to 1."
       },
-      "purpose": "Keeping track of what they're doing when the words can't be heard",
+      "purpose": "Keeping track of what they’re doing when the words can’t be heard",
       "answers": [
         {
           "tier": "strong",
           "quote": "On six. I nearly forgot my finger, and then I said in my head: frog!",
           "why": "The child noticed their own wobble and also what caught it.",
-          "next": "One word in your head caught you just in time. When's the best time to say it: once you're on six, or already on five?"
+          "next": "One word in your head caught you just in time. When’s the best time to say it: once you’re on six, or already on five?"
         },
         {
           "tier": "strong",
@@ -183,26 +183,26 @@
         {
           "tier": "partial",
           "quote": "At the frogs.",
-          "why": "The child found the hard places but hasn't described them any further yet.",
+          "why": "The child found the hard places but hasn’t described them any further yet.",
           "next": "The frogs were hard work. Which of the three was the hardest?"
         },
         {
           "tier": "partial",
           "quote": "Nowhere, it was easy.",
           "why": "The child is judging the whole trip, not the parts of it.",
-          "next": "It went easily. Let's try to find out why. What was your head doing when a frog was getting close?"
+          "next": "It went easily. Let’s try to find out why. What was your head doing when a frog was getting close?"
         },
         {
           "tier": "needs",
-          "quote": "Three! Oops, that wasn't meant to come out.",
+          "quote": "Three! Oops, that wasn’t meant to come out.",
           "why": "Keeping words silent is hard at this age.",
-          "next": "Three wanted to get out, that happens. Let's try it again together in a whisper and only go quiet at the frogs. Are you coming with me?"
+          "next": "Three wanted to get out, that happens. Let’s try it again together in a whisper and only go quiet at the frogs. Are you coming with me?"
         },
         {
           "tier": "needs",
           "quote": "I got all muddled up.",
           "why": "Three frogs and silence on top are too much for the child for now.",
-          "next": "That was a lot all at once. Let's keep just one frog, on three, and go together. What will you tell yourself when you're on two?"
+          "next": "That was a lot all at once. Let’s keep just one frog, on three, and go together. What will you tell yourself when you’re on two?"
         }
       ]
     },
@@ -237,15 +237,15 @@
         },
         {
           "tier": "needs",
-          "quote": "Nothing. My head hasn't got a mouth.",
+          "quote": "Nothing. My head hasn’t got a mouth.",
           "why": "Noticing the talk inside your own head is hard even for adults.",
-          "next": "It hasn't got a mouth, that's true. Let's both try something: close your mouth and say your name in your head. What was that like?"
+          "next": "It hasn’t got a mouth, that’s true. Let’s both try something: close your mouth and say your name in your head. What was that like?"
         },
         {
           "tier": "needs",
-          "quote": "I can't remember.",
+          "quote": "I can’t remember.",
           "why": "What we say in our heads slips away quickly.",
-          "next": "Things like that slip away fast. Let's go from one to four together again, completely quietly. What popped up in your head?"
+          "next": "Things like that slip away fast. Let’s go from one to four together again, completely quietly. What popped up in your head?"
         }
       ]
     },
@@ -256,15 +256,15 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "When we go out in the snow. Snow trousers first, then boots. I'll whisper: now boots.",
+          "quote": "When we go out in the snow. Snow trousers first, then boots. I’ll whisper: now boots.",
           "why": "The child found their own situation, the order, and the words to say.",
-          "next": "You've got the order and the words. What will you whisper if someone interrupts you while you're getting dressed?"
+          "next": "You’ve got the order and the words. What will you whisper if someone interrupts you while you’re getting dressed?"
         },
         {
           "tier": "strong",
-          "quote": "At school, when we've got three tasks. I'll say: done, now the second one.",
+          "quote": "At school, when we’ve got three tasks. I’ll say: done, now the second one.",
           "why": "The child knows what to say when moving from one step to the next.",
-          "next": "First \"done\", then the next one. How will you know the first one is really done?"
+          "next": "First “done”, then the next one. How will you know the first one is really done?"
         },
         {
           "tier": "partial",
@@ -274,27 +274,27 @@
         },
         {
           "tier": "partial",
-          "quote": "When I'm building Lego.",
+          "quote": "When I’m building Lego.",
           "why": "The child found an example, but no words to go with it yet.",
-          "next": "With Lego, the instructions are like the hedgehog's map. What could you whisper while you're looking for the right brick?"
+          "next": "With Lego, the instructions are like the hedgehog’s map. What could you whisper while you’re looking for the right brick?"
         },
         {
           "tier": "needs",
-          "quote": "Nowhere, we haven't got a stream.",
-          "why": "The child is still in the story and doesn't see the link with their own day yet.",
-          "next": "Luckily we haven't. Let's think about the bathroom in the evening together. When you go to brush your teeth, what comes first?"
+          "quote": "Nowhere, we haven’t got a stream.",
+          "why": "The child is still in the story and doesn’t see the link with their own day yet.",
+          "next": "Luckily we haven’t. Let’s think about the bathroom in the evening together. When you go to brush your teeth, what comes first?"
         },
         {
           "tier": "needs",
-          "quote": "I don't want to whisper, they'll laugh at me.",
+          "quote": "I don’t want to whisper, they’ll laugh at me.",
           "why": "The child is thinking about what others would say.",
-          "next": "I understand, you don't have to. Nobody can hear it in your head. Shall we pick one place together where you could try it silently like that?"
+          "next": "I understand, you don’t have to. Nobody can hear it in your head. Shall we pick one place together where you could try it silently like that?"
         }
       ]
     }
   ],
-  "wrapup": "The hedgehog's home, and his prickles are dry. First we said the numbers out loud, then in a whisper, and in the end only inside our heads. You always have those words with you, even when nobody can hear them. If you need to do something in order tomorrow, you can call on them to help.",
-  "takeaway": "When you do things in order, whisper to yourself: \"Now it's this one.\"",
+  "wrapup": "The hedgehog’s home, and his prickles are dry. First we said the numbers out loud, then in a whisper, and in the end only inside our heads. You always have those words with you, even when nobody can hear them. If you need to do something in order tomorrow, you can call on them to help.",
+  "takeaway": "When you do things in order, whisper to yourself: “Now it’s this one.”",
   "research": "T. Akhutina (1997) described working with a row of numbers as a way of practising planning with children. She tried it in groups of 5- to 8-year-olds with intellectual disabilities, so it cannot tell us how it works for other children or at home. In one of two laboratory experiments, children aged 7 to 10 planned less well when they could not talk to themselves while doing it (Lidstone, Meins and Fernyhough, 2010). This shows that children use this kind of talk when they plan, not that practising it makes their planning better.",
   "stimulusKind": "parent"
 }

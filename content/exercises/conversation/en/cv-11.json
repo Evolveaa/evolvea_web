@@ -20,9 +20,9 @@
     "Noticing how words are built from sounds"
   ],
   "materials": "Small counters, pebbles or buttons (one for each sound in a word); paper with three or four boxes drawn in a row (Eľkonin boxes); a pencil or crayon if you like",
-  "setup": "Today we're going to be sound detectives. I'll say a word and you'll look for the sounds hiding in it: which one comes first, which one comes last, and how many there are altogether. For every sound you hear, we'll put down one counter.",
+  "setup": "Today we’re going to be sound detectives. I’ll say a word and you’ll look for the sounds hiding in it: which one comes first, which one comes last, and how many there are altogether. For every sound you hear, we’ll put down one counter.",
   "stimulusLabel": "The game",
-  "stimulus": "Draw three or four boxes in a row and get some counters, pebbles or buttons ready.\n\nSay the word clearly two or three times. Your child pushes one counter into a box for each sound they hear, from left to right. Then you look for the first, last and middle sounds, and finally put them back together into the word.\n\nSay the sounds short, the way they sound in the word: \"t\", not \"tuh\" or \"tee\". Count sounds, not letters. You start with the word cat, then come sit and dog. You'll find the answers next to the questions.\n\nThe words and how many sounds they have: cat (3), sit (3), dog (3), mop (3), nest (4), jump (4).",
+  "stimulus": "Draw three or four boxes in a row and get some counters, pebbles or buttons ready.\n\nSay the word clearly two or three times. Your child pushes one counter into a box for each sound they hear, from left to right. Then you look for the first, last and middle sounds, and finally put them back together into the word.\n\nSay the sounds short, the way they sound in the word: “t”, not “tuh” or “tee”. Count sounds, not letters. You start with the word cat, then come sit and dog. You’ll find the answers next to the questions.\n\nThe words and how many sounds they have: cat (3), sit (3), dog (3), mop (3), nest (4), jump (4).",
   "questions": [
     {
       "type": "completion",
@@ -41,33 +41,33 @@
         },
         {
           "tier": "strong",
-          "quote": "Three boxes, because cat's got three sounds.",
-          "why": "The number is right and there's a reason, but the child hasn't said the sounds out loud.",
+          "quote": "Three boxes, because cat’s got three sounds.",
+          "why": "The number is right and there’s a reason, but the child hasn’t said the sounds out loud.",
           "next": "Three sounds, three boxes. Can you point to them one by one and say the sound for each?"
         },
         {
           "tier": "partial",
           "quote": "Um, three?",
-          "why": "The number is right, but the child hasn't said how they split the word.",
+          "why": "The number is right, but the child hasn’t said how they split the word.",
           "next": "Three, yes. Say cat slowly and tap a counter for each sound: does it still come to three?"
         },
         {
           "tier": "partial",
-          "quote": "The counters are in the boxes. There's three of them.",
-          "why": "The number is right, but the child hasn't linked the counters to the sounds yet.",
+          "quote": "The counters are in the boxes. There’s three of them.",
+          "why": "The number is right, but the child hasn’t linked the counters to the sounds yet.",
           "next": "Three counters. Say the word slowly and point: which counter goes with which sound?"
         },
         {
           "tier": "needs",
           "quote": "Five?",
           "why": "The child may not hear the separate sounds yet, or may be guessing or thinking of letter names.",
-          "next": "Let's do it together, nice and slowly: c… a… t. If we push one counter for each sound, how many are there?"
+          "next": "Let’s do it together, nice and slowly: c… a… t. If we push one counter for each sound, how many are there?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know.",
+          "quote": "I don’t know.",
           "why": "The child may not know what to do, or how to split the word.",
-          "next": "That's all right, we'll do it together. I'll say c… a… t, and will you push a counter for each sound?"
+          "next": "That’s all right, we’ll do it together. I’ll say c… a… t, and will you push a counter for each sound?"
         }
       ]
     },
@@ -76,13 +76,13 @@
       "text": "Look at your first box. What sound does the word cat start with?",
       "aid": {
         "kind": "parent",
-        "text": "The first sound is c, the same as at the start of cup. Say it short, at the back of your mouth, not \"cuh\" or \"see\"."
+        "text": "The first sound is c, the same as at the start of cup. Say it short, at the back of your mouth, not “cuh” or “see”."
       },
       "purpose": "Finding and naming the first sound; noticing where a sound is in the word",
       "answers": [
         {
           "tier": "strong",
-          "quote": "It's c, like in cup.",
+          "quote": "It’s c, like in cup.",
           "why": "The child found the first sound and spotted it in another word without help.",
           "next": "Cup starts with it too. Can you see anything in this room that starts with the same sound?"
         },
@@ -90,31 +90,31 @@
           "tier": "strong",
           "quote": "The c sound.",
           "why": "The first sound is right and clearly said.",
-          "next": "Yes, that's how cat starts. Can you tell me one more word that starts like that?"
+          "next": "Yes, that’s how cat starts. Can you tell me one more word that starts like that?"
         },
         {
           "tier": "partial",
           "quote": "Ca.",
-          "why": "The child joined the first sound to the vowel. They can hear how the word is built, but can't split off one sound yet.",
-          "next": "Two sounds have stuck together there. Stop right at the beginning: what's the very first thing you hear?"
+          "why": "The child joined the first sound to the vowel. They can hear how the word is built, but can’t split off one sound yet.",
+          "next": "Two sounds have stuck together there. Stop right at the beginning: what’s the very first thing you hear?"
         },
         {
           "tier": "partial",
-          "quote": "It's sort of like a cough.",
-          "why": "The child noticed what the sound is like, short and at the back of the mouth, but can't name it yet.",
+          "quote": "It’s sort of like a cough.",
+          "why": "The child noticed what the sound is like, short and at the back of the mouth, but can’t name it yet.",
           "next": "It really is like a tiny cough. Try making it very short: which sound is it?"
         },
         {
           "tier": "needs",
-          "quote": "\"See.\"",
-          "why": "The child is using the name of the letter instead of the sound. That's common at this age.",
-          "next": "That's what the letter is called, and we want the sound it makes in cat. Shall we try it together, very short?"
+          "quote": "“See.”",
+          "why": "The child is using the name of the letter instead of the sound. That’s common at this age.",
+          "next": "That’s what the letter is called, and we want the sound it makes in cat. Shall we try it together, very short?"
         },
         {
           "tier": "needs",
           "quote": "The first one.",
-          "why": "The child knows what \"first\" means, but can't split off or say the sound yet.",
-          "next": "The first one, that's what we're looking for. Let's say cat together and stop right at the start: what do you hear?"
+          "why": "The child knows what “first” means, but can’t split off or say the sound yet.",
+          "next": "The first one, that’s what we’re looking for. Let’s say cat together and stop right at the start: what do you hear?"
         }
       ]
     },
@@ -123,45 +123,45 @@
       "text": "Now find the last sound in cat. Point to the last box. What sound is hiding there?",
       "aid": {
         "kind": "parent",
-        "text": "The last sound is t. Say it short and light, with your tongue just behind your top teeth, not \"tuh\"."
+        "text": "The last sound is t. Say it short and light, with your tongue just behind your top teeth, not “tuh”."
       },
       "purpose": "Finding and naming the last sound; getting used to listening for the end of a word",
       "answers": [
         {
           "tier": "strong",
-          "quote": "It's t. It's at the end of cat.",
+          "quote": "It’s t. It’s at the end of cat.",
           "why": "The child found the last sound, named it and explained where it is.",
           "next": "You can hear it right at the very end. What goes t, t, t like that: a clock or a snake?"
         },
         {
           "tier": "strong",
-          "quote": "It's t. Hat ends with t too.",
+          "quote": "It’s t. Hat ends with t too.",
           "why": "The child found the sound and spotted it in another word by themselves.",
           "next": "You can hear it at the end of hat as well. Where is the t in tap: at the beginning or at the end?"
         },
         {
           "tier": "partial",
           "quote": "T.",
-          "why": "The answer is right, but the child hasn't said where the sound is or compared it with other words.",
-          "next": "Yes, that's the one at the end. Can you think of another word that ends with t?"
+          "why": "The answer is right, but the child hasn’t said where the sound is or compared it with other words.",
+          "next": "Yes, that’s the one at the end. Can you think of another word that ends with t?"
         },
         {
           "tier": "partial",
           "quote": "Tuh.",
           "why": "The child added a little vowel to the sound. Saying it cleanly is still tricky.",
-          "next": "The t is there, and a little \"uh\" is hiding behind it. Try whispering it: what's left?"
+          "next": "The t is there, and a little “uh” is hiding behind it. Try whispering it: what’s left?"
         },
         {
           "tier": "needs",
           "quote": "A.",
-          "why": "The child named the vowel. They may be unsure what \"last\" means, or can't split off the end yet.",
-          "next": "There is an a in cat, just one box earlier. Let's whisper the word together: what comes at the very end?"
+          "why": "The child named the vowel. They may be unsure what “last” means, or can’t split off the end yet.",
+          "next": "There is an a in cat, just one box earlier. Let’s whisper the word together: what comes at the very end?"
         },
         {
           "tier": "needs",
-          "quote": "I'm not sure.",
-          "why": "The child isn't certain, and the idea of a last sound may still be new.",
-          "next": "I'll help you. Say it with me really slowly, c… a… t: which sound is at the very end?"
+          "quote": "I’m not sure.",
+          "why": "The child isn’t certain, and the idea of a last sound may still be new.",
+          "next": "I’ll help you. Say it with me really slowly, c… a… t: which sound is at the very end?"
         }
       ]
     },
@@ -170,45 +170,45 @@
       "text": "What sound is in the middle, between the first and the last? Say just that middle sound.",
       "aid": {
         "kind": "parent",
-        "text": "The middle sound is a. It helps to stretch the word: caaaat.\nWith u in the middle you'd get cut."
+        "text": "The middle sound is a. It helps to stretch the word: caaaat.\nWith u in the middle you’d get cut."
       },
       "purpose": "Finding the middle vowel; finishing splitting the word into three sounds",
       "answers": [
         {
           "tier": "strong",
-          "quote": "It's a. It's between c and t.",
+          "quote": "It’s a. It’s between c and t.",
           "why": "The child found the middle vowel and explained where it sits.",
           "next": "It sits between the other two, so every box has its sound now. Can you point to them one by one and say them?"
         },
         {
           "tier": "strong",
           "quote": "The a sound.",
-          "why": "The sound is right and clearly said, though the child hasn't described where it is.",
+          "why": "The sound is right and clearly said, though the child hasn’t described where it is.",
           "next": "Yes, a is in the middle. What word would we get if we put u there instead?"
         },
         {
           "tier": "partial",
           "quote": "Aaaaa.",
-          "why": "The child found the vowel but stretched it out. They can hear it, but don't say it on its own yet.",
-          "next": "That's the one, only stretched out. Can you say it short, the way it sounds in cat?"
+          "why": "The child found the vowel but stretched it out. They can hear it, but don’t say it on its own yet.",
+          "next": "That’s the one, only stretched out. Can you say it short, the way it sounds in cat?"
         },
         {
           "tier": "partial",
           "quote": "The one in the middle.",
-          "why": "The child knows where the sound is but can't name it yet.",
+          "why": "The child knows where the sound is but can’t name it yet.",
           "next": "The middle one, yes. Put your finger on that box and say the word slowly: what do you hear when you get there?"
         },
         {
           "tier": "needs",
           "quote": "The e sound, like in egg.",
-          "why": "The child said a different vowel and can't hear the middle sound reliably yet.",
-          "next": "That one lives in the middle of other words, like pet. Let's stretch ours together, caaaat: what do you hear?"
+          "why": "The child said a different vowel and can’t hear the middle sound reliably yet.",
+          "next": "That one lives in the middle of other words, like pet. Let’s stretch ours together, caaaat: what do you hear?"
         },
         {
           "tier": "needs",
-          "quote": "Hmm, I don't know which one it is.",
-          "why": "The child can't split off the middle sound yet; three parts may be a lot at once.",
-          "next": "That's all right, let's listen together. I'll stretch it, caaaat: which sound can you hear the longest?"
+          "quote": "Hmm, I don’t know which one it is.",
+          "why": "The child can’t split off the middle sound yet; three parts may be a lot at once.",
+          "next": "That’s all right, let’s listen together. I’ll stretch it, caaaat: which sound can you hear the longest?"
         }
       ]
     },
@@ -237,25 +237,25 @@
           "tier": "partial",
           "quote": "See, ay, tee… cat.",
           "why": "The word is right, but the child is saying letter names instead of sounds.",
-          "next": "The word came out of it. How would it go with just the sounds, no \"see\" and no \"tee\"?"
+          "next": "The word came out of it. How would it go with just the sounds, no “see” and no “tee”?"
         },
         {
           "tier": "partial",
           "quote": "Cat? Is it cat?",
-          "why": "The child got to the right word but isn't sure of it yet.",
-          "next": "Yes, it's cat. Say the three sounds once more, a bit faster: does it fit?"
+          "why": "The child got to the right word but isn’t sure of it yet.",
+          "next": "Yes, it’s cat. Say the three sounds once more, a bit faster: does it fit?"
         },
         {
           "tier": "needs",
           "quote": "Um… cut?",
           "why": "The child swapped the middle vowel or misheard it.",
-          "next": "Cut sounds nearly the same, only the middle is different. Let's go back to the boxes together, c… a… t: what is it now?"
+          "next": "Cut sounds nearly the same, only the middle is different. Let’s go back to the boxes together, c… a… t: what is it now?"
         },
         {
           "tier": "needs",
-          "quote": "I can't do it.",
-          "why": "The child isn't sure of themselves, or joining the sounds is too much at once.",
-          "next": "Three sounds at once is a lot, so let's start with two together: c… a. What do we get if we add t at the end?"
+          "quote": "I can’t do it.",
+          "why": "The child isn’t sure of themselves, or joining the sounds is too much at once.",
+          "next": "Three sounds at once is a lot, so let’s start with two together: c… a. What do we get if we add t at the end?"
         }
       ]
     },
@@ -276,39 +276,39 @@
         },
         {
           "tier": "strong",
-          "quote": "Three boxes. Every sound's got its own.",
+          "quote": "Three boxes. Every sound’s got its own.",
           "why": "The number is right and the child clearly links sounds to boxes.",
           "next": "Every sound has its own box. Can you point to them and tell me which sound lives where?"
         },
         {
           "tier": "partial",
           "quote": "Three, I think.",
-          "why": "The answer is right but unsure; the child hasn't said the sounds out loud.",
-          "next": "Let's check. If you say sit slowly and push a counter for each sound, how many do you get?"
+          "why": "The answer is right but unsure; the child hasn’t said the sounds out loud.",
+          "next": "Let’s check. If you say sit slowly and push a counter for each sound, how many do you get?"
         },
         {
           "tier": "partial",
-          "quote": "Three or four, I'm not sure.",
+          "quote": "Three or four, I’m not sure.",
           "why": "The child partly understands the task, but is wavering between three and four.",
-          "next": "Let's settle it. Say sit slowly and put up a finger for each sound: how many are up?"
+          "next": "Let’s settle it. Say sit slowly and put up a finger for each sound: how many are up?"
         },
         {
           "tier": "needs",
           "quote": "Four sounds.",
           "why": "The child may be mixing up sounds and letters, or counting a sound twice.",
-          "next": "Let's slow it down together, s… i… t, with one finger for each sound. How many fingers are up?"
+          "next": "Let’s slow it down together, s… i… t, with one finger for each sound. How many fingers are up?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know how many there are.",
-          "why": "The steps aren't familiar yet, or using them on a new word is too much at once.",
-          "next": "Never mind, I'll say it with gaps: s… i… t. Shall we push a counter together for each sound?"
+          "quote": "I don’t know how many there are.",
+          "why": "The steps aren’t familiar yet, or using them on a new word is too much at once.",
+          "next": "Never mind, I’ll say it with gaps: s… i… t. Shall we push a counter together for each sound?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "What's the first sound in sit, and what's the last? Say each one on its own.",
+      "text": "What’s the first sound in sit, and what’s the last? Say each one on its own.",
       "aid": {
         "kind": "parent",
         "text": "The first sound is s, the last is t, and i is in the middle.\nWords that start and end with the same sound: mum, dad, pop."
@@ -317,39 +317,39 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "The first one's s and the last one's t. They're different.",
+          "quote": "The first one’s s and the last one’s t. They’re different.",
           "why": "The child found both sounds and compared them with each other.",
-          "next": "You can hear both, and you're comparing them. Can you think of a word that starts and ends with the same sound?"
+          "next": "You can hear both, and you’re comparing them. Can you think of a word that starts and ends with the same sound?"
         },
         {
           "tier": "strong",
           "quote": "S at the start, t at the end.",
           "why": "Both sounds are right, and the child says exactly where they are.",
-          "next": "You've got the beginning and the end. What's left in between?"
+          "next": "You’ve got the beginning and the end. What’s left in between?"
         },
         {
           "tier": "partial",
           "quote": "It starts with ssss and ends with tuh.",
           "why": "The child found the right sounds, but added a little vowel to the last one.",
-          "next": "Both sounds are in there, and a little \"uh\" has stuck to the second one. How does it sound if you whisper it?"
+          "next": "Both sounds are in there, and a little “uh” has stuck to the second one. How does it sound if you whisper it?"
         },
         {
           "tier": "partial",
-          "quote": "S. I don't know the last one.",
-          "why": "The first sound is right, but the child can't split off the last one yet.",
-          "next": "You've found the first one. Whisper the whole word and listen to how it stops: what's the last thing you hear?"
+          "quote": "S. I don’t know the last one.",
+          "why": "The first sound is right, but the child can’t split off the last one yet.",
+          "next": "You’ve found the first one. Whisper the whole word and listen to how it stops: what’s the last thing you hear?"
         },
         {
           "tier": "needs",
-          "quote": "Sit starts with \"ess\" and ends with \"tee\".",
+          "quote": "Sit starts with “ess” and ends with “tee”.",
           "why": "The child is saying the names of the letters instead of the sounds.",
-          "next": "Those are the letters' names, and we're listening for sounds. Let's say the first one together, ssss: and what about the last?"
+          "next": "Those are the letters’ names, and we’re listening for sounds. Let’s say the first one together, ssss: and what about the last?"
         },
         {
           "tier": "needs",
-          "quote": "Um… s, I think, but I can't remember the last one.",
+          "quote": "Um… s, I think, but I can’t remember the last one.",
           "why": "The child found the first sound, but the last one is still slipping away.",
-          "next": "The s is in there. Let's find the end together: I'll say \"si…\" and you finish the word, so what did you add?"
+          "next": "The s is in there. Let’s find the end together: I’ll say “si…” and you finish the word, so what did you add?"
         }
       ]
     },
@@ -366,43 +366,43 @@
           "tier": "strong",
           "quote": "I say it slowly and listen for every sound. Like with cat and sit. I can hear d, o, g.",
           "why": "The child can describe what they do, named all three sounds and linked it to the earlier words.",
-          "next": "You go slowly and you listen, and it's worked for three words now. Where else is it worth slowing down?"
+          "next": "You go slowly and you listen, and it’s worked for three words now. Where else is it worth slowing down?"
         },
         {
           "tier": "strong",
           "quote": "I put counters in the boxes and listen for each sound, like before.",
           "why": "The child describes the steps and sees them as something they can use again.",
-          "next": "The counters and boxes help you. How could you find out if we didn't have any?"
+          "next": "The counters and boxes help you. How could you find out if we didn’t have any?"
         },
         {
           "tier": "partial",
           "quote": "I say it slowly and put the counters in.",
-          "why": "The child described two important steps but didn't mention listening.",
+          "why": "The child described two important steps but didn’t mention listening.",
           "next": "Slowly, and with counters. And what are your ears doing all that time?"
         },
         {
           "tier": "partial",
-          "quote": "Um, I don't really know. I just hear them.",
-          "why": "The child managed the task but can't put into words how.",
+          "quote": "Um, I don’t really know. I just hear them.",
+          "why": "The child managed the task but can’t put into words how.",
           "next": "Your ears told you all by themselves. Say dog fast and then slowly: when can you hear the sounds better?"
         },
         {
           "tier": "needs",
           "quote": "I listen to the letters.",
           "why": "The child is mixing up sounds and letters, which is common at this stage.",
-          "next": "We see letters and we hear sounds. Let's close our eyes together and say dog slowly: what do you hear first?"
+          "next": "We see letters and we hear sounds. Let’s close our eyes together and say dog slowly: what do you hear first?"
         },
         {
           "tier": "needs",
           "quote": "I dunno.",
-          "why": "The child can't describe the steps yet; they may be missing the words for it, or unsure.",
-          "next": "Never mind, let's try it together: dog, first fast and then very slowly. When are the sounds easier to find?"
+          "why": "The child can’t describe the steps yet; they may be missing the words for it, or unsure.",
+          "next": "Never mind, let’s try it together: dog, first fast and then very slowly. When are the sounds easier to find?"
         }
       ]
     }
   ],
-  "wrapup": "Today we took words apart into sounds and put them back together again. It helped to speak slowly and listen carefully. Let's try it tonight with your name: which sound comes first, and which comes last?",
+  "wrapup": "Today we took words apart into sounds and put them back together again. It helped to speak slowly and listen carefully. Let’s try it tonight with your name: which sound comes first, and which comes last?",
   "takeaway": "Not sure how to spell a word? Say it slowly and listen for each sound.",
-  "research": "The boxes and counters were introduced by D. B. Eľkonin (1973): the child pushes a counter for each sound, and so can almost see it. M. Mikulajová and colleagues (2023) developed the method for Slovak as a longer training programme for children who are getting ready to read. This is just one short game in the same spirit, played with English words, and it doesn't replace the full programme.",
+  "research": "The boxes and counters were introduced by D. B. Eľkonin (1973): the child pushes a counter for each sound, and so can almost see it. M. Mikulajová and colleagues (2023) developed the method for Slovak as a longer training programme for children who are getting ready to read. This is just one short game in the same spirit, played with English words, and it doesn’t replace the full programme.",
   "stimulusKind": "parent"
 }

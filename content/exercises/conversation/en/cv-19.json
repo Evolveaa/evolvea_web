@@ -20,7 +20,7 @@
     "Metacognition: thinking about how clear your own words are"
   ],
   "materials": "Paper and a pencil. The treasure map is on the screen.",
-  "setup": "Captain Coral hid some treasure on this island and drew a map to it. We'll read the map together and describe the route with words like left, right, past and between. You'll be leading the expedition.",
+  "setup": "Captain Coral hid some treasure on this island and drew a map to it. We’ll read the map together and describe the route with words like left, right, past and between. You’ll be leading the expedition.",
   "stimulusLabel": "Picture",
   "stimulus": "TREASURE MAP\nA hand-drawn pirate map with worn edges and a compass rose in the corner. On the island there are:\n- START: a palm tree marked with an X at the bottom left\n- a crocodile pond on the left side, in the middle (blue water and a green crocodile)\n- a mountain in the centre of the map (brown and orange, with smoke rising from the top)\n- a skull rock to the right of the mountain (grey stone in the shape of a skull)\n- a shipwreck on the right side (a tilted wooden ship in shallow water)\n- a sandy beach at the bottom, in the middle\n- TREASURE: a golden chest buried in the sand at the bottom right\nA dotted line on the map shows the route: palm tree → past the crocodile pond → between the mountain and the skull rock → past the shipwreck → to the treasure chest. Each place has a simple label. The compass rose is marked N, S, E, W.",
   "questions": [
@@ -31,39 +31,39 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "It starts at the palm tree, at the bottom on the left. There's an X on the ground.",
+          "quote": "It starts at the palm tree, at the bottom on the left. There’s an X on the ground.",
           "why": "The child finds the right place and adds a detail: the X.",
-          "next": "You've noticed the X too. Why do you think the captain drew it there?"
+          "next": "You’ve noticed the X too. Why do you think the captain drew it there?"
         },
         {
           "tier": "strong",
           "quote": "We start at the palm tree at the bottom.",
-          "why": "The place is right, and there's still room to add details around it.",
-          "next": "So we're setting off from the palm tree. What's drawn right next to it?"
+          "why": "The place is right, and there’s still room to add details around it.",
+          "next": "So we’re setting off from the palm tree. What’s drawn right next to it?"
         },
         {
           "tier": "partial",
-          "quote": "There's a tree.",
-          "why": "The child names the landmark correctly, but doesn't say where it is (bottom, left, in the corner).",
-          "next": "Yes, it's a palm tree. Where is it on the map: top or bottom, left or right?"
+          "quote": "There’s a tree.",
+          "why": "The child names the landmark correctly, but doesn’t say where it is (bottom, left, in the corner).",
+          "next": "Yes, it’s a palm tree. Where is it on the map: top or bottom, left or right?"
         },
         {
           "tier": "partial",
           "quote": "A coconut tree.",
-          "why": "The child recognises the tree and just calls it something else, which is fine. Where it is hasn't been said yet.",
+          "why": "The child recognises the tree and just calls it something else, which is fine. Where it is hasn’t been said yet.",
           "next": "Coconuts will come in handy on an expedition. Where on the map is that palm tree?"
         },
         {
           "tier": "needs",
-          "quote": "There's some water.",
+          "quote": "There’s some water.",
           "why": "The child is looking at the water (perhaps the blue parts of the map) instead of the palm tree.",
-          "next": "There is water on the map. Let's slide a finger all the way down to the bottom left together: what's growing there?"
+          "next": "There is water on the map. Let’s slide a finger all the way down to the bottom left together: what’s growing there?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know.",
-          "why": "The child hasn't got into the picture yet.",
-          "next": "There's a lot on this map. Let's look at just the bottom left corner together: what can you see in it?"
+          "quote": "I don’t know.",
+          "why": "The child hasn’t got into the picture yet.",
+          "next": "There’s a lot on this map. Let’s look at just the bottom left corner together: what can you see in it?"
         }
       ]
     },
@@ -80,43 +80,43 @@
           "tier": "strong",
           "quote": "The crocodile pond. I can tell because the dotted line goes from the palm tree to the pond first and then it carries on.",
           "why": "The child names the right place and points to the dotted line as the evidence.",
-          "next": "You're reading it from the dotted line. Where will it take us after that?"
+          "next": "You’re reading it from the dotted line. Where will it take us after that?"
         },
         {
           "tier": "strong",
-          "quote": "First it's the pond with the crocodile. It's the first thing after the palm tree.",
+          "quote": "First it’s the pond with the crocodile. It’s the first thing after the palm tree.",
           "why": "The right answer in a clear order, but the child says less about how they worked it out.",
           "next": "First the pond, then everything else. What on the map told you it comes first?"
         },
         {
           "tier": "partial",
           "quote": "The pond with the crocodile.",
-          "why": "The right answer, but the child doesn't explain it or give a reason.",
+          "why": "The right answer, but the child doesn’t explain it or give a reason.",
           "next": "The pond, yes. How can you tell: is there something on the map that shows the way?"
         },
         {
           "tier": "partial",
-          "quote": "There's a crocodile.",
-          "why": "The child notices an important detail, but doesn't say it's the first place on the route or give a reason.",
-          "next": "You've spotted the crocodile. Is it the first thing we meet on the way, or is there something before it?"
+          "quote": "There’s a crocodile.",
+          "why": "The child notices an important detail, but doesn’t say it’s the first place on the route or give a reason.",
+          "next": "You’ve spotted the crocodile. Is it the first thing we meet on the way, or is there something before it?"
         },
         {
           "tier": "needs",
           "quote": "The mountain.",
           "why": "The child names a real place on the map, but not the first one on the dotted line.",
-          "next": "We'll get to the mountain too. Let's go back to the palm tree together and follow the line: what do we meet before the mountain?"
+          "next": "We’ll get to the mountain too. Let’s go back to the palm tree together and follow the line: what do we meet before the mountain?"
         },
         {
           "tier": "needs",
-          "quote": "I can't tell from the map.",
-          "why": "The child can't read the order from the picture yet, even with the dotted line to help.",
-          "next": "Let's trace the way together with a finger, starting at the palm tree. Where does the dotted line go first?"
+          "quote": "I can’t tell from the map.",
+          "why": "The child can’t read the order from the picture yet, even with the dotted line to help.",
+          "next": "Let’s trace the way together with a finger, starting at the palm tree. Where does the dotted line go first?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "We'd better not wake the crocodile, so we'll go round the pond. What will you tell your friend: go left or right?",
+      "text": "We’d better not wake the crocodile, so we’ll go round the pond. What will you tell your friend: go left or right?",
       "aid": {
         "kind": "parent",
         "text": "The dotted line runs along the right-hand side of the pond. If your child picks left, ask why, and then compare it with the line together."
@@ -125,21 +125,21 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "You have to go to the right, along the right side of the pond. Then the crocodile won't see you.",
+          "quote": "You have to go to the right, along the right side of the pond. Then the crocodile won’t see you.",
           "why": "A clear direction with a logical reason for choosing it.",
-          "next": "You're giving the direction and a reason. How will your friend know they've got past the pond?"
+          "next": "You’re giving the direction and a reason. How will your friend know they’ve got past the pond?"
         },
         {
           "tier": "strong",
-          "quote": "Go to the right of the pond, so you don't end up in the water.",
+          "quote": "Go to the right of the pond, so you don’t end up in the water.",
           "why": "The right direction and a practical explanation, with a little less detail.",
-          "next": "On the right, so they stay dry. What will they see first once they're round the pond?"
+          "next": "On the right, so they stay dry. What will they see first once they’re round the pond?"
         },
         {
           "tier": "partial",
           "quote": "Go right.",
           "why": "The right direction, but without any more detail or a reason.",
-          "next": "Right, and that's where the line goes too. Why do you think the captain drew the route that way?"
+          "next": "Right, and that’s where the line goes too. Why do you think the captain drew the route that way?"
         },
         {
           "tier": "partial",
@@ -149,58 +149,58 @@
         },
         {
           "tier": "needs",
-          "quote": "I'll jump over it.",
-          "why": "The child offers a creative solution, but it doesn't use the words left and right.",
-          "next": "That would be quite a jump! Your friend can't jump that far, so let's find a way round together: which side?"
+          "quote": "I’ll jump over it.",
+          "why": "The child offers a creative solution, but it doesn’t use the words left and right.",
+          "next": "That would be quite a jump! Your friend can’t jump that far, so let’s find a way round together: which side?"
         },
         {
           "tier": "needs",
           "quote": "I get left and right mixed up.",
-          "why": "The child isn't sure of the words for directions yet.",
-          "next": "Grown-ups mix them up too. Let's both put our right hand next to the map: does the line go round that side of the pond?"
+          "why": "The child isn’t sure of the words for directions yet.",
+          "next": "Grown-ups mix them up too. Let’s both put our right hand next to the map: does the line go round that side of the pond?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "After the pond there's a mountain, and next to it the skull rock. Which way do we go to get closer to the treasure?",
+      "text": "After the pond there’s a mountain, and next to it the skull rock. Which way do we go to get closer to the treasure?",
       "purpose": "Using the words between and past",
       "answers": [
         {
           "tier": "strong",
-          "quote": "I'd go in between the mountain and the skull rock and not touch either of them. Then I'll see the shipwreck.",
+          "quote": "I’d go in between the mountain and the skull rock and not touch either of them. Then I’ll see the shipwreck.",
           "why": "The child uses the word between clearly, thinks about being careful and works out what comes next.",
-          "next": "You're saying what comes next too. Which word will help your friend most, so they don't get lost?"
+          "next": "You’re saying what comes next too. Which word will help your friend most, so they don’t get lost?"
         },
         {
           "tier": "strong",
-          "quote": "You go between the mountain and the skull rock. That's where the path goes.",
+          "quote": "You go between the mountain and the skull rock. That’s where the path goes.",
           "why": "The child uses the word between correctly and with a clear purpose, just with less detail.",
-          "next": "\"Between\" is an important word here. What will we see when we come out on the other side?"
+          "next": "“Between” is an important word here. What will we see when we come out on the other side?"
         },
         {
           "tier": "partial",
           "quote": "Between them.",
           "why": "Right, but very short, with no more detail or a reason.",
-          "next": "Between them, yes. How would you say it to someone who can't see the map?"
+          "next": "Between them, yes. How would you say it to someone who can’t see the map?"
         },
         {
           "tier": "partial",
           "quote": "Past the mountain.",
           "why": "The child uses a word for position, but not between. The direction is right, just not exact.",
-          "next": "Past the mountain, that fits. What's on the other side of the path, and can you say both at once?"
+          "next": "Past the mountain, that fits. What’s on the other side of the path, and can you say both at once?"
         },
         {
           "tier": "needs",
-          "quote": "I'll climb up the mountain.",
-          "why": "The child suggests a different solution that doesn't use the idea of between.",
-          "next": "There'd be a view from up there! But it's smoking, so let's see together if we can get by somewhere next to it."
+          "quote": "I’ll climb up the mountain.",
+          "why": "The child suggests a different solution that doesn’t use the idea of between.",
+          "next": "There’d be a view from up there! But it’s smoking, so let’s see together if we can get by somewhere next to it."
         },
         {
           "tier": "needs",
-          "quote": "I can't see them.",
-          "why": "The child isn't following the places on the map yet.",
-          "next": "Let's find them together, starting with the smoking mountain in the middle. What's that strange thing to the right of it?"
+          "quote": "I can’t see them.",
+          "why": "The child isn’t following the places on the map yet.",
+          "next": "Let’s find them together, starting with the smoking mountain in the middle. What’s that strange thing to the right of it?"
         }
       ]
     },
@@ -211,9 +211,9 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "The shipwreck comes before the treasure. I go past it, and the chest's in the sand, at the bottom on the right. And I dig it up!",
+          "quote": "The shipwreck comes before the treasure. I go past it, and the chest’s in the sand, at the bottom on the right. And I dig it up!",
           "why": "A clear order, the word past used correctly, and an ending with a detail and an action.",
-          "next": "Ship, sand, chest, you're going in order. Which part of the whole route was the hardest to describe?"
+          "next": "Ship, sand, chest, you’re going in order. Which part of the whole route was the hardest to describe?"
         },
         {
           "tier": "strong",
@@ -223,48 +223,48 @@
         },
         {
           "tier": "partial",
-          "quote": "There's the ship and then the treasure.",
+          "quote": "There’s the ship and then the treasure.",
           "why": "The general order is right, but words for position and what to do are missing.",
           "next": "The ship and then the treasure. How do we get from one to the other: past the ship, through it, or some other way?"
         },
         {
           "tier": "partial",
-          "quote": "The treasure's at the bottom, on the beach.",
-          "why": "The child says where the treasure is, but doesn't describe the last part of the route or use words for position.",
+          "quote": "The treasure’s at the bottom, on the beach.",
+          "why": "The child says where the treasure is, but doesn’t describe the last part of the route or use words for position.",
           "next": "On the beach, that fits. What do we meet before we get to it?"
         },
         {
           "tier": "needs",
-          "quote": "I'll dig under the ship.",
-          "why": "The child thinks of something to do, but doesn't get to the treasure in the right order.",
-          "next": "Under the ship would be a sneaky hiding place. Let's look at the map together: where is the chest drawn?"
+          "quote": "I’ll dig under the ship.",
+          "why": "The child thinks of something to do, but doesn’t get to the treasure in the right order.",
+          "next": "Under the ship would be a sneaky hiding place. Let’s look at the map together: where is the chest drawn?"
         },
         {
           "tier": "needs",
-          "quote": "I can't remember where the treasure is.",
-          "why": "The place has slipped the child's mind, but it can be found on the map again.",
-          "next": "It was a long way. Let's trace it with a finger again together from the palm tree: where does the dotted line end?"
+          "quote": "I can’t remember where the treasure is.",
+          "why": "The place has slipped the child’s mind, but it can be found on the map again.",
+          "next": "It was a long way. Let’s trace it with a finger again together from the palm tree: where does the dotted line end?"
         }
       ]
     },
     {
       "type": "distancing",
-      "text": "Now describe the whole route to a friend who can't see the map. Where should they start, and which way should they go? The words left, right, past and between will help you.",
+      "text": "Now describe the whole route to a friend who can’t see the map. Where should they start, and which way should they go? The words left, right, past and between will help you.",
       "aid": {
         "kind": "parent",
         "text": "The route on the map:\npalm tree\npast the pond, on its right side\nbetween the mountain and the skull rock\npast the shipwreck\nchest in the sand"
       },
-      "purpose": "Explaining the way to someone who can't see it",
+      "purpose": "Explaining the way to someone who can’t see it",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Start at the palm tree. Go round the crocodile pond on the right. Go between the mountain and the skull rock. Go past the shipwreck. Then dig up the treasure in the sand. That's it!",
+          "quote": "Start at the palm tree. Go round the crocodile pond on the right. Go between the mountain and the skull rock. Go past the shipwreck. Then dig up the treasure in the sand. That’s it!",
           "why": "The whole route with all the important places, the right words for direction and position, and clear step-by-step language.",
           "next": "You give a direction and a place at every step. How could we describe the way from our house to school like that?"
         },
         {
           "tier": "strong",
-          "quote": "Start at the palm tree. Go round the pond. Go between the mountain and the rock. Go past the ship. The treasure's at the bottom.",
+          "quote": "Start at the palm tree. Go round the pond. Go between the mountain and the rock. Go past the ship. The treasure’s at the bottom.",
           "why": "The order and the places are exact. The child uses several of the target words, just with less detail.",
           "next": "All the stops are there. Where might your friend go wrong first, and what could we add there?"
         },
@@ -277,27 +277,27 @@
         {
           "tier": "partial",
           "quote": "Go to the palm tree, then the pond, then the mountain, then the treasure.",
-          "why": "The child lists places in order, but without words for direction or position. It's more like a list.",
+          "why": "The child lists places in order, but without words for direction or position. It’s more like a list.",
           "next": "The stops come one after another. How does your friend get from one to the next, with left, right or between?"
         },
         {
           "tier": "needs",
-          "quote": "Go left and you'll find something.",
-          "why": "The child uses a word for direction, but doesn't name any places or make a joined-up route.",
-          "next": "Left helps them a little. Let's tell them together where they're setting off from: which place comes very first?"
+          "quote": "Go left and you’ll find something.",
+          "why": "The child uses a word for direction, but doesn’t name any places or make a joined-up route.",
+          "next": "Left helps them a little. Let’s tell them together where they’re setting off from: which place comes very first?"
         },
         {
           "tier": "needs",
           "quote": "Just follow the dotted line.",
-          "why": "The answer relies on the picture, but the friend can't see it.",
-          "next": "The line helps a lot, but your friend can't see it. Let's try it in words together: what do they start at?"
+          "why": "The answer relies on the picture, but the friend can’t see it.",
+          "next": "The line helps a lot, but your friend can’t see it. Let’s try it in words together: what do they start at?"
         }
       ]
     }
   ],
-  "wrapup": "We've gone all the way from the palm tree to the chest, and we can put the route into words too. Four words helped us: left, right, past and between. When you give someone directions, tell them what they'll see on the way as well. Shall we try it tomorrow on the way home?",
-  "takeaway": "When you give someone directions, tell them what they'll see on the way too.",
-  "research": "D. Wood, J. Bruner and G. Ross (1976) described how an adult helped three- to five-year-olds build a pyramid out of wooden blocks, always giving only as much help as they needed at that moment. That's how your sentences should work at the map too, when your child gets stuck. The study didn't look at map reading or at older children.",
+  "wrapup": "We’ve gone all the way from the palm tree to the chest, and we can put the route into words too. Four words helped us: left, right, past and between. When you give someone directions, tell them what they’ll see on the way as well. Shall we try it tomorrow on the way home?",
+  "takeaway": "When you give someone directions, tell them what they’ll see on the way too.",
+  "research": "D. Wood, J. Bruner and G. Ross (1976) described how an adult helped three- to five-year-olds build a pyramid out of wooden blocks, always giving only as much help as they needed at that moment. That’s how your sentences should work at the map too, when your child gets stuck. The study didn’t look at map reading or at older children.",
   "stimulusKind": "pictures",
   "pictures": [
     {

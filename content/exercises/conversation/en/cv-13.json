@@ -20,9 +20,9 @@
     "Vocabulary: ingredients and baking"
   ],
   "materials": "Nothing needed, the six cookie recipe pictures are on your screen.",
-  "setup": "Today we're going to look at how someone baked cookies from a recipe. But something went wrong! You're the detective: find the mistake, and then tell me what you think will happen if we bake the cookies like this.",
+  "setup": "Today we’re going to look at how someone baked cookies from a recipe. But something went wrong! You’re the detective: find the mistake, and then tell me what you think will happen if we bake the cookies like this.",
   "stimulusLabel": "Picture story",
-  "stimulus": "What's in the pictures: The cookie recipe (6 pictures)\n\nPicture 1: A kitchen worktop. A child in an apron is standing by a mixing bowl. Next to the bowl are a bag of flour, a white box with SALT on it in big, clear letters, a carton of eggs and a block of butter.\n\nPicture 2: The child is cracking an egg into the bowl. Flour is being poured in. The salt box is on the worktop, open and easy to see.\n\nPicture 3: The child is spooning white grains out of the box marked SALT and into the bowl. Behind the box is a jar of sugar that the child hasn't used. The word SALT is easy to read.\n\nPicture 4: The child is stirring hard. The dough in the bowl is pale and lumpy.\n\nPicture 5: The child spoons blobs of dough onto a baking tray and puts it in the oven. The oven timer is set.\n\nPicture 6: The oven door is open. There are golden cookies on the tray, but they have a strange shine, and the child looks puzzled or surprised.\n\nThe pictures show baking with a mistake made on purpose (salt instead of sugar), which leads to a surprising result nobody could eat. Your child's job is to find the mistake and predict what will come of it.",
+  "stimulus": "What’s in the pictures: The cookie recipe (6 pictures)\n\nPicture 1: A kitchen worktop. A child in an apron is standing by a mixing bowl. Next to the bowl are a bag of flour, a white box with SALT on it in big, clear letters, a carton of eggs and a block of butter.\n\nPicture 2: The child is cracking an egg into the bowl. Flour is being poured in. The salt box is on the worktop, open and easy to see.\n\nPicture 3: The child is spooning white grains out of the box marked SALT and into the bowl. Behind the box is a jar of sugar that the child hasn’t used. The word SALT is easy to read.\n\nPicture 4: The child is stirring hard. The dough in the bowl is pale and lumpy.\n\nPicture 5: The child spoons blobs of dough onto a baking tray and puts it in the oven. The oven timer is set.\n\nPicture 6: The oven door is open. There are golden cookies on the tray, but they have a strange shine, and the child looks puzzled or surprised.\n\nThe pictures show baking with a mistake made on purpose (salt instead of sugar), which leads to a surprising result nobody could eat. Your child’s job is to find the mistake and predict what will come of it.",
   "questions": [
     {
       "type": "recall",
@@ -31,9 +31,9 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Cookies! They're baking cookies.",
+          "quote": "Cookies! They’re baking cookies.",
           "why": "The child names both what is being made and the baking itself.",
-          "next": "Cookies it is. What can you see in the first picture that they're going to use?"
+          "next": "Cookies it is. What can you see in the first picture that they’re going to use?"
         },
         {
           "tier": "strong",
@@ -43,113 +43,113 @@
         },
         {
           "tier": "partial",
-          "quote": "They're making something in the bowl. Some sort of recipe.",
-          "why": "The child can see that food is being made, but hasn't said what it is yet.",
-          "next": "Something's being mixed in that bowl. What goes into the oven at the end, and what do we call those?"
+          "quote": "They’re making something in the bowl. Some sort of recipe.",
+          "why": "The child can see that food is being made, but hasn’t said what it is yet.",
+          "next": "Something’s being mixed in that bowl. What goes into the oven at the end, and what do we call those?"
         },
         {
           "tier": "partial",
-          "quote": "Um, baking. They're baking something.",
+          "quote": "Um, baking. They’re baking something.",
           "why": "The child named the baking, but not what is being baked.",
-          "next": "Yes, there's baking going on. Look at picture 6: what's coming out of the oven?"
+          "next": "Yes, there’s baking going on. Look at picture 6: what’s coming out of the oven?"
         },
         {
           "tier": "needs",
           "quote": "Food.",
-          "why": "The answer is very general. It doesn't show yet whether the child is following the pictures.",
-          "next": "It is food. Let's look at the last picture together: what shape are the things on the tray?"
+          "why": "The answer is very general. It doesn’t show yet whether the child is following the pictures.",
+          "next": "It is food. Let’s look at the last picture together: what shape are the things on the tray?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know what they're doing.",
-          "why": "The child isn't following the pictures or the story yet.",
-          "next": "That's all right, let's start with the first picture together. Is the child eating, building something or cooking?"
+          "quote": "I don’t know what they’re doing.",
+          "why": "The child isn’t following the pictures or the story yet.",
+          "next": "That’s all right, let’s start with the first picture together. Is the child eating, building something or cooking?"
         }
       ]
     },
     {
       "type": "wh",
-      "text": "Now look very carefully at pictures 3 and 4. The child is putting something into the bowl from one of the containers on the worktop. Can you see which box or jar they're using?",
+      "text": "Now look very carefully at pictures 3 and 4. The child is putting something into the bowl from one of the containers on the worktop. Can you see which box or jar they’re using?",
       "purpose": "Noticing an important detail in a picture",
       "answers": [
         {
           "tier": "strong",
-          "quote": "The salt box! It says SALT on it, and they're putting the white stuff in the bowl.",
+          "quote": "The salt box! It says SALT on it, and they’re putting the white stuff in the bowl.",
           "why": "The child used the label to find the box and described exactly what is happening.",
           "next": "The label helped you. What do we usually put in cookie dough: salt or sugar?"
         },
         {
           "tier": "strong",
-          "quote": "That's salt. It says SALT on the box.",
+          "quote": "That’s salt. It says SALT on the box.",
           "why": "The child used the label, and the answer is clear and direct.",
           "next": "Yes, the label gives it away. And which do sweet cookies have a lot more of: salt or sugar?"
         },
         {
           "tier": "partial",
-          "quote": "They're taking it from that white box.",
-          "why": "The child pointed to the right container but didn't use the label to name it.",
+          "quote": "They’re taking it from that white box.",
+          "why": "The child pointed to the right container but didn’t use the label to name it.",
           "next": "A white box, yes. Have a close look: what does it say on it?"
         },
         {
           "tier": "partial",
-          "quote": "Um, I think it's sugar.",
-          "why": "The child guessed the ingredient they'd expect, not the one in the picture.",
-          "next": "Sugar is what you'd expect there. Let's check the label: is the letter after S an A, as in salt, or a U, as in sugar?"
+          "quote": "Um, I think it’s sugar.",
+          "why": "The child guessed the ingredient they’d expect, not the one in the picture.",
+          "next": "Sugar is what you’d expect there. Let’s check the label: is the letter after S an A, as in salt, or a U, as in sugar?"
         },
         {
           "tier": "needs",
           "quote": "The white stuff from the worktop.",
-          "why": "The child hasn't noticed the label yet, or the difference between salt and sugar.",
-          "next": "The grains are white, that's true. Let's look at the box in picture 3 together: what does it say on it?"
+          "why": "The child hasn’t noticed the label yet, or the difference between salt and sugar.",
+          "next": "The grains are white, that’s true. Let’s look at the box in picture 3 together: what does it say on it?"
         },
         {
           "tier": "needs",
-          "quote": "I'm not sure. Is there a difference?",
-          "why": "The child isn't telling the two ingredients apart yet.",
-          "next": "They look alike, but salt tastes salty and sugar tastes sweet. Let's look at the picture together: which one did the child take?"
+          "quote": "I’m not sure. Is there a difference?",
+          "why": "The child isn’t telling the two ingredients apart yet.",
+          "next": "They look alike, but salt tastes salty and sugar tastes sweet. Let’s look at the picture together: which one did the child take?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Why do you think it's a problem if we put salt in cookies instead of sugar?",
+      "text": "Why do you think it’s a problem if we put salt in cookies instead of sugar?",
       "purpose": "Explaining why the ingredient matters",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Because salt's really salty and yucky, and sugar makes cookies sweet and nice. So they'll be salty and horrible, not sweet like they should be.",
+          "quote": "Because salt’s really salty and yucky, and sugar makes cookies sweet and nice. So they’ll be salty and horrible, not sweet like they should be.",
           "why": "The child explains the difference between the two and predicts the taste.",
-          "next": "You're comparing what salt does and what sugar does. Do you think the cookies will feel different to touch as well?"
+          "next": "You’re comparing what salt does and what sugar does. Do you think the cookies will feel different to touch as well?"
         },
         {
           "tier": "strong",
-          "quote": "Because cookies are meant to be sweet and salt's salty. So they won't be nice.",
+          "quote": "Because cookies are meant to be sweet and salt’s salty. So they won’t be nice.",
           "why": "The child links the ingredient to the taste and understands what the problem is.",
-          "next": "They're meant to be sweet, and these won't be. Do you think they'll look the same as usual, or different?"
+          "next": "They’re meant to be sweet, and these won’t be. Do you think they’ll look the same as usual, or different?"
         },
         {
           "tier": "partial",
-          "quote": "They'll taste bad, because salt's salty.",
-          "why": "The child found the heart of the problem but isn't comparing salt with sugar.",
-          "next": "Salt is salty, and you'll taste it. So what is the sugar in the recipe for?"
+          "quote": "They’ll taste bad, because salt’s salty.",
+          "why": "The child found the heart of the problem but isn’t comparing salt with sugar.",
+          "next": "Salt is salty, and you’ll taste it. So what is the sugar in the recipe for?"
         },
         {
           "tier": "partial",
-          "quote": "Um, because you don't put salt in cookies.",
+          "quote": "Um, because you don’t put salt in cookies.",
           "why": "The child gives a rule, but not the reason or what it does to the taste.",
-          "next": "A whole spoonful of salt certainly doesn't belong there. What would your tongue say if we tried one?"
+          "next": "A whole spoonful of salt certainly doesn’t belong there. What would your tongue say if we tried one?"
         },
         {
           "tier": "needs",
-          "quote": "It's wrong.",
-          "why": "The child knows there's a mistake but gives no reason or prediction yet.",
-          "next": "Something isn't right there. Let's imagine it together, a pinch of salt on your tongue: what does it taste like?"
+          "quote": "It’s wrong.",
+          "why": "The child knows there’s a mistake but gives no reason or prediction yet.",
+          "next": "Something isn’t right there. Let’s imagine it together, a pinch of salt on your tongue: what does it taste like?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. Maybe the cookies won't bake.",
+          "quote": "I don’t know. Maybe the cookies won’t bake.",
           "why": "The child is predicting a problem with the baking, not with the taste.",
-          "next": "That could happen. Let's look at the last picture together, where they're already baked: what might be wrong when we taste them?"
+          "next": "That could happen. Let’s look at the last picture together, where they’re already baked: what might be wrong when we taste them?"
         }
       ]
     },
@@ -160,82 +160,82 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "I'd taste the salt straight away and it'd be so disgusting. My mouth would go all salty and weird, not sweet like a normal cookie. I'd probably spit it out.",
+          "quote": "I’d taste the salt straight away and it’d be so disgusting. My mouth would go all salty and weird, not sweet like a normal cookie. I’d probably spit it out.",
           "why": "The child describes the taste and the feeling in the mouth and predicts a realistic reaction.",
           "next": "I can almost taste that salt myself. What could we do with a whole tray of cookies like that?"
         },
         {
           "tier": "strong",
-          "quote": "It'd be salty, not sweet. I wouldn't like it.",
+          "quote": "It’d be salty, not sweet. I wouldn’t like it.",
           "why": "The child clearly predicts the taste and adds their own opinion.",
-          "next": "Salty instead of sweet. Can you still fix it once they're baked, or when would you have to do it?"
+          "next": "Salty instead of sweet. Can you still fix it once they’re baked, or when would you have to do it?"
         },
         {
           "tier": "partial",
-          "quote": "It'd taste weird and bad.",
-          "why": "The child predicts a bad taste but doesn't say exactly what kind.",
-          "next": "It'd be a strange bite, that's for sure. What sort of strange: sweet or salty?"
+          "quote": "It’d taste weird and bad.",
+          "why": "The child predicts a bad taste but doesn’t say exactly what kind.",
+          "next": "It’d be a strange bite, that’s for sure. What sort of strange: sweet or salty?"
         },
         {
           "tier": "partial",
-          "quote": "It wouldn't be nice.",
-          "why": "The child gives an opinion, but without saying what they'd taste.",
+          "quote": "It wouldn’t be nice.",
+          "why": "The child gives an opinion, but without saying what they’d taste.",
           "next": "Not nice, no. What would your tongue tell you about it?"
         },
         {
           "tier": "needs",
-          "quote": "I'd chew it and it'd be crunchy.",
+          "quote": "I’d chew it and it’d be crunchy.",
           "why": "The child is thinking about the crunch, not the taste.",
-          "next": "It might well be crunchy. Let's take that bite together in our heads: is it sweet or salty on your tongue?"
+          "next": "It might well be crunchy. Let’s take that bite together in our heads: is it sweet or salty on your tongue?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. Maybe it'd be OK?",
-          "why": "The child isn't predicting anything yet and may not realise what the salt will do.",
-          "next": "Let's try it together: think of a salty crisp, and then a sweet. Which one would this cookie taste more like?"
+          "quote": "I don’t know. Maybe it’d be OK?",
+          "why": "The child isn’t predicting anything yet and may not realise what the salt will do.",
+          "next": "Let’s try it together: think of a salty crisp, and then a sweet. Which one would this cookie taste more like?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Imagine you're helping this child. What would you tell them to do differently? You can look at the pictures again.",
+      "text": "Imagine you’re helping this child. What would you tell them to do differently? You can look at the pictures again.",
       "purpose": "Finding a way to fix it and saying it as a clear instruction",
       "answers": [
         {
           "tier": "strong",
-          "quote": "I'd say, \"Stop! Use the sugar from the jar, not the salt from the box.\" And I'd point at the jar behind the salt. And then the cookies would be sweet.",
+          "quote": "I’d say, “Stop! Use the sugar from the jar, not the salt from the box.” And I’d point at the jar behind the salt. And then the cookies would be sweet.",
           "why": "The child gives a clear instruction, shows the right ingredient and knows how to fix the mistake.",
-          "next": "With that, they'd know what to pick up straight away. When would be the best time to tell them: before the mixing or after?"
+          "next": "With that, they’d know what to pick up straight away. When would be the best time to tell them: before the mixing or after?"
         },
         {
           "tier": "strong",
-          "quote": "I'd tell them to put sugar in, not salt, because cookies need sugar.",
+          "quote": "I’d tell them to put sugar in, not salt, because cookies need sugar.",
           "why": "The child found the right swap and explained the reason.",
-          "next": "Sugar instead of salt, and you know why. How could we tell the two white things apart at home, so it doesn't happen to us?"
+          "next": "Sugar instead of salt, and you know why. How could we tell the two white things apart at home, so it doesn’t happen to us?"
         },
         {
           "tier": "partial",
           "quote": "Put sugar in.",
           "why": "The child found the right ingredient, but the instruction is short and has no reason.",
-          "next": "Sugar, yes. How would you tell them where it is, so they can't mix it up again?"
+          "next": "Sugar, yes. How would you tell them where it is, so they can’t mix it up again?"
         },
         {
           "tier": "partial",
-          "quote": "Don't put salt in. Put something else in.",
+          "quote": "Don’t put salt in. Put something else in.",
           "why": "The child named the problem, but not the right ingredient to swap in.",
-          "next": "No salt, then. Look at the picture: what else that's white could go in instead?"
+          "next": "No salt, then. Look at the picture: what else that’s white could go in instead?"
         },
         {
           "tier": "needs",
-          "quote": "I'd tell them they got it wrong.",
-          "why": "The child points out the mistake but doesn't give any advice yet.",
-          "next": "They did get it wrong. Let's put it together so they know what to do next: what should go in the bowl?"
+          "quote": "I’d tell them they got it wrong.",
+          "why": "The child points out the mistake but doesn’t give any advice yet.",
+          "next": "They did get it wrong. Let’s put it together so they know what to do next: what should go in the bowl?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. Maybe they just shouldn't bake cookies.",
+          "quote": "I don’t know. Maybe they just shouldn’t bake cookies.",
           "why": "The child suggests giving up rather than fixing the recipe.",
-          "next": "They could do that too. Let's try helping them together first: what one thing would they need to swap?"
+          "next": "They could do that too. Let’s try helping them together first: what one thing would they need to swap?"
         }
       ]
     },
@@ -248,7 +248,7 @@
           "tier": "strong",
           "quote": "I looked at what it said on the boxes and jars. It said SALT, and I remembered you put sugar in cookies, not salt. So I knew it was the wrong thing.",
           "why": "The child describes a clear strategy: reading the labels and comparing them with what they know.",
-          "next": "You put the label together with what you already know about cookies. What would have helped you if there'd been no label?"
+          "next": "You put the label together with what you already know about cookies. What would have helped you if there’d been no label?"
         },
         {
           "tier": "strong",
@@ -259,7 +259,7 @@
         {
           "tier": "partial",
           "quote": "I looked at the picture and saw something was wrong.",
-          "why": "The child doesn't say yet exactly what they noticed.",
+          "why": "The child doesn’t say yet exactly what they noticed.",
           "next": "You saw that something was wrong. What was it that told you: the label, the shape, or something else?"
         },
         {
@@ -271,14 +271,14 @@
         {
           "tier": "needs",
           "quote": "Because it looked wrong.",
-          "why": "The child has a feeling about it, but doesn't say what they saw or thought.",
-          "next": "Something really was wrong there. Let's look together: was it the box, the label, the colour or something else?"
+          "why": "The child has a feeling about it, but doesn’t say what they saw or thought.",
+          "next": "Something really was wrong there. Let’s look together: was it the box, the label, the colour or something else?"
         },
         {
           "tier": "needs",
-          "quote": "I'm not sure. I just looked at the pictures.",
-          "why": "The child isn't naming any steps yet.",
-          "next": "Looking is where it starts. Let's go back to picture 3 together: what did it say on that white box?"
+          "quote": "I’m not sure. I just looked at the pictures.",
+          "why": "The child isn’t naming any steps yet.",
+          "next": "Looking is where it starts. Let’s go back to picture 3 together: what did it say on that white box?"
         }
       ]
     },
@@ -289,46 +289,46 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "They'd be golden and delicious! They'd be sweet and soft and I'd want to eat them all. And they'd smell lovely. That's what cookies should be like.",
+          "quote": "They’d be golden and delicious! They’d be sweet and soft and I’d want to eat them all. And they’d smell lovely. That’s what cookies should be like.",
           "why": "The child uses several senses and compares the result with how cookies should be.",
-          "next": "You've got the taste, the smell and how they'd feel to bite. Which of those would the salt change, and which would stay the same?"
+          "next": "You’ve got the taste, the smell and how they’d feel to bite. Which of those would the salt change, and which would stay the same?"
         },
         {
           "tier": "strong",
-          "quote": "They'd be sweet and golden and taste nice. Like real cookies.",
+          "quote": "They’d be sweet and golden and taste nice. Like real cookies.",
           "why": "The child clearly describes the taste and the look, and understands the difference.",
           "next": "Sweet and golden. Do you think you could tell just by looking which cookies had turned out right?"
         },
         {
           "tier": "partial",
-          "quote": "They'd be nice and sweet.",
-          "why": "The taste is right, but the child doesn't describe the look or the bite.",
-          "next": "They'd be sweet, yes. What would you see on them, and would they be soft or crunchy?"
+          "quote": "They’d be nice and sweet.",
+          "why": "The taste is right, but the child doesn’t describe the look or the bite.",
+          "next": "They’d be sweet, yes. What would you see on them, and would they be soft or crunchy?"
         },
         {
           "tier": "partial",
-          "quote": "They'd be fine.",
+          "quote": "They’d be fine.",
           "why": "The child is right, but gives no details.",
           "next": "Fine, you say. What does a cookie have to be like for you to say that?"
         },
         {
           "tier": "needs",
-          "quote": "They'd be cookies.",
+          "quote": "They’d be cookies.",
           "why": "The child gives the obvious answer without describing the difference in taste.",
-          "next": "They'd still be cookies, that's true. Let's take a pretend bite together: sweet or salty this time?"
+          "next": "They’d still be cookies, that’s true. Let’s take a pretend bite together: sweet or salty this time?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. Maybe the same as the salty ones?",
-          "why": "The child can't see the difference between the two results yet.",
-          "next": "They might look alike. Let's imagine we taste one of each together: what would the difference be?"
+          "quote": "I don’t know. Maybe the same as the salty ones?",
+          "why": "The child can’t see the difference between the two results yet.",
+          "next": "They might look alike. Let’s imagine we taste one of each together: what would the difference be?"
         }
       ]
     }
   ],
   "wrapup": "One mix-up changed a whole tray of cookies. It helped us to go step by step, read the label and remember what goes into cookies. Next time we cook or bake, will you check the labels? What could we make together?",
   "takeaway": "Before you tip anything into the bowl, read what it says on the packet.",
-  "research": "E. Markman (1979) found that schoolchildren often miss even an obvious contradiction, although they are able to spot one. When they were told beforehand that something didn't fit, more of them found it, especially the older ones. That's why you say at the start that something went wrong with the recipe. The study used written passages, not pictures.",
+  "research": "E. Markman (1979) found that schoolchildren often miss even an obvious contradiction, although they are able to spot one. When they were told beforehand that something didn’t fit, more of them found it, especially the older ones. That’s why you say at the start that something went wrong with the recipe. The study used written passages, not pictures.",
   "stimulusKind": "pictures",
   "pictures": [
     {

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { weekSentence } from "../lib/conversation/meta";
+import { splitGuide } from "../components/conversation/text";
 import type { ConversationExercise } from "../lib/conversation/types";
 
 const ROOT = join(__dirname, "..");
@@ -55,4 +56,18 @@ test("iOS keyboard keeps its accessory bar, so Hotovo can close it", () => {
   const src = readFileSync(join(ROOT, "lib/native/bridge.ts"), "utf8");
   assert.match(src, /setAccessoryBarVisible", \{ isVisible: true \}/);
   assert.doesNotMatch(src, /setAccessoryBarVisible", \{ isVisible: false \}/);
+});
+
+test("a story inside a parent's guide gets its own read-aloud part, and the notes in brackets go", () => {
+  for (const lang of ["sk", "en"] as const)
+    for (const ex of bundles(lang).filter((x) => x.stimulusKind === "parent")) {
+      const parts = splitGuide(ex.stimulus);
+      const hasStory = ["cv-33", "cv-38"].includes(ex.slug);
+      assert.equal(parts.filter((x) => x.aloud).length, hasStory ? 1 : 0, `${lang} ${ex.slug}`);
+      if (!hasStory) assert.deepEqual(parts, [{ aloud: false, text: ex.stimulus }]);
+      else {
+        assert.equal(parts.length, 2, `${lang} ${ex.slug}`);
+        for (const x of parts) assert.doesNotMatch(x.text, /\((prečítajte nahlas|pre vás|read aloud|for you)\)/);
+      }
+    }
 });

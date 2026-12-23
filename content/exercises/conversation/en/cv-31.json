@@ -18,57 +18,57 @@
     "Talking about how I did it"
   ],
   "materials": "None",
-  "setup": "Nibbles the mouse doesn't munch cheese. Nibbles munches words! She bites off the very first sound and leaves the rest, because that's all her tummy can hold.\n\nOne night she crept into a storybook. In the morning Granny put on her glasses, started to read and stopped straight away: \"What on earth does it say here?\"\n\nLet's help Granny mend the bitten words. No pencil needed, just your ears.",
+  "setup": "Nibbles the mouse doesn’t munch cheese. Nibbles munches words! She bites off the very first sound and leaves the rest, because that’s all her tummy can hold.\n\nOne night she crept into a storybook. In the morning Granny put on her glasses, started to read and stopped straight away: “What on earth does it say here?”\n\nLet’s help Granny mend the bitten words. No pencil needed, just your ears.",
   "stimulusLabel": "How to play",
-  "stimulus": "You'll find the sentences from the book next to the question they belong to. Read them slowly, in your normal voice. Don't stress the bitten word.\n\nSay the sounds short: \"b\", not \"buh\" or \"bee\".\n\nA bitten word always leaves another real word behind. It sounds fine on its own, it just doesn't fit the sentence. So your child needs both their ears and the meaning.\n\nQuestion four has five sentences. If that's a lot, two or three are enough.\n\nIf your child can't yet say which sound a word starts with, play Sound Detectives first (exercise 11).",
+  "stimulus": "You’ll find the sentences from the book next to the question they belong to. Read them slowly, in your normal voice. Don’t stress the bitten word.\n\nSay the sounds short: “b”, not “buh” or “bee”.\n\nA bitten word always leaves another real word behind. It sounds fine on its own, it just doesn’t fit the sentence. So your child needs both their ears and the meaning.\n\nQuestion four has five sentences. If that’s a lot, two or three are enough.\n\nIf your child can’t yet say which sound a word starts with, play Sound Detectives first (exercise 11).",
   "questions": [
     {
       "type": "open",
-      "text": "Before we start: how do you think you'll know that Nibbles has bitten a word?",
+      "text": "Before we start: how do you think you’ll know that Nibbles has bitten a word?",
       "purpose": "Planning what to listen out for",
       "answers": [
         {
           "tier": "strong",
-          "quote": "It won't make sense. Like if somebody eats a chair.",
+          "quote": "It won’t make sense. Like if somebody eats a chair.",
           "why": "The child is getting ready to follow the meaning of the whole sentence.",
-          "next": "So you'll be watching whether the sentence makes sense. And if it doesn't, what will you do next?"
+          "next": "So you’ll be watching whether the sentence makes sense. And if it doesn’t, what will you do next?"
         },
         {
           "tier": "strong",
-          "quote": "It'll sound funny, because there's a bit missing at the front.",
+          "quote": "It’ll sound funny, because there’s a bit missing at the front.",
           "why": "The child plans to listen to the sound and knows where it will be missing.",
-          "next": "You'll be guarding the beginnings of words. And what if the bitten word sounds perfectly normal?"
+          "next": "You’ll be guarding the beginnings of words. And what if the bitten word sounds perfectly normal?"
         },
         {
           "tier": "partial",
-          "quote": "I'll listen really well.",
-          "why": "Attention helps, but it isn't clear yet what to point it at.",
-          "next": "We'll need those ears. What should they catch: how a word sounds, or what the sentence says?"
+          "quote": "I’ll listen really well.",
+          "why": "Attention helps, but it isn’t clear yet what to point it at.",
+          "next": "We’ll need those ears. What should they catch: how a word sounds, or what the sentence says?"
         },
         {
           "tier": "partial",
-          "quote": "It'll be shorter.",
-          "why": "That's true; what's missing is a way to find out.",
+          "quote": "It’ll be shorter.",
+          "why": "That’s true; what’s missing is a way to find out.",
           "next": "Yes, shorter by one sound. How will you find out that it used to be longer?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know.",
+          "quote": "I don’t know.",
           "why": "Without an example this is only guesswork for now.",
-          "next": "Let's try one together. \"For breakfast I had oast and butter.\" What doesn't fit in that sentence?"
+          "next": "Let’s try one together. “For breakfast I had oast and butter.” What doesn’t fit in that sentence?"
         },
         {
           "tier": "needs",
-          "quote": "There'll be teeth marks.",
-          "why": "The child has pictured Nibbles vividly, but we'll only be listening.",
-          "next": "There might well be some in the book. We'll only be listening. What could tell our ears that a bit of a word is missing?"
+          "quote": "There’ll be teeth marks.",
+          "why": "The child has pictured Nibbles vividly, but we’ll only be listening.",
+          "next": "There might well be some in the book. We’ll only be listening. What could tell our ears that a bit of a word is missing?"
         }
       ]
     },
     {
       "type": "wh",
-      "text": "Listen: \"The sly ox crept into the henhouse and ran off with a hen.\" Which word has been bitten? How do you know?",
-      "purpose": "Finding the word that doesn't fit and saying why",
+      "text": "Listen: “The sly ox crept into the henhouse and ran off with a hen.” Which word has been bitten? How do you know?",
+      "purpose": "Finding the word that doesn’t fit and saying why",
       "aid": {
         "kind": "parent",
         "text": "Bitten word: ox\nIt should be: fox"
@@ -76,13 +76,13 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Ox. It's foxes that steal hens.",
+          "quote": "Ox. It’s foxes that steal hens.",
           "why": "The child compared the sentence with what they know about the world.",
           "next": "What you know about foxes gave it away. What could help someone who had never heard of them?"
         },
         {
           "tier": "strong",
-          "quote": "Ox! At first I thought it was fine, but then it didn't fit.",
+          "quote": "Ox! At first I thought it was fine, but then it didn’t fit.",
           "why": "The child stopped and checked their first impression.",
           "next": "It was worth going back to a sentence that seemed fine at first. What made you stop?"
         },
@@ -90,25 +90,25 @@
           "tier": "partial",
           "quote": "Ox.",
           "why": "The word is found, the reason is still missing.",
-          "next": "Yes, ox. What doesn't fit about it in this sentence?"
+          "next": "Yes, ox. What doesn’t fit about it in this sentence?"
         },
         {
           "tier": "partial",
-          "quote": "Sly. I don't know that word.",
-          "why": "The child noticed a word they don't understand. That's part of understanding too.",
+          "quote": "Sly. I don’t know that word.",
+          "why": "The child noticed a word they don’t understand. That’s part of understanding too.",
           "next": "Sly means clever in a sneaky way. That word is whole. So who is being sneaky in the sentence?"
         },
         {
           "tier": "needs",
           "quote": "None of them. An ox is strong, it can take what it wants.",
           "why": "You can imagine an ox doing it, so nothing made the child stop.",
-          "next": "An ox could manage it, that's true. But Nibbles was there. Let's look together: who else creeps up on hens at night?"
+          "next": "An ox could manage it, that’s true. But Nibbles was there. Let’s look together: who else creeps up on hens at night?"
         },
         {
           "tier": "needs",
           "quote": "Say it again.",
-          "why": "Hearing it once wasn't enough and the child asked for another go.",
-          "next": "All right, once more and slowly: \"The sly ox crept into the henhouse and ran off with a hen.\" Close your eyes. Who can you see by the hens?"
+          "why": "Hearing it once wasn’t enough and the child asked for another go.",
+          "next": "All right, once more and slowly: “The sly ox crept into the henhouse and ran off with a hen.” Close your eyes. Who can you see by the hens?"
         }
       ]
     },
@@ -125,7 +125,7 @@
           "tier": "strong",
           "quote": "F! The sly fox crept into the henhouse and ran off with a hen. Now it fits.",
           "why": "The child added the sound and tried the repair in the whole sentence.",
-          "next": "The sound is back and you've tested the whole sentence. Why is it good to say the whole sentence again, not just that one word?"
+          "next": "The sound is back and you’ve tested the whole sentence. Why is it good to say the whole sentence again, not just that one word?"
         },
         {
           "tier": "strong",
@@ -136,32 +136,32 @@
         {
           "tier": "partial",
           "quote": "Fox.",
-          "why": "The word is mended, the sound hasn't been named yet.",
-          "next": "Fox belongs there. Say \"ox\" slowly and then \"fox\". What was added at the front?"
+          "why": "The word is mended, the sound hasn’t been named yet.",
+          "next": "Fox belongs there. Say “ox” slowly and then “fox”. What was added at the front?"
         },
         {
           "tier": "partial",
           "quote": "Fo.",
-          "why": "The child split off a bigger piece. That's a natural step on the way to a single sound.",
+          "why": "The child split off a bigger piece. That’s a natural step on the way to a single sound.",
           "next": "That really is how fox begins. Say it once more, very slowly. What do your teeth and lip do first?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know what should be there.",
-          "why": "It's hard to find the sound without knowing the whole word.",
-          "next": "Let's find the whole word together first. It has red fur, a bushy tail and it likes hens. Who is it?"
+          "quote": "I don’t know what should be there.",
+          "why": "It’s hard to find the sound without knowing the whole word.",
+          "next": "Let’s find the whole word together first. It has red fur, a bushy tail and it likes hens. Who is it?"
         },
         {
           "tier": "needs",
           "quote": "An ox is big and a fox is little.",
           "why": "The child is thinking about what the words mean, not how they sound.",
-          "next": "That's true, the ox would win a pushing match. Now with ears only, let's say it together: \"ox, fox\". Where can you hear the difference?"
+          "next": "That’s true, the ox would win a pushing match. Now with ears only, let’s say it together: “ox, fox”. Where can you hear the difference?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "I'll read you some more sentences. When you hear a bitten word, stop me and mend it. At the end, tell me which sentence was the hardest.",
+      "text": "I’ll read you some more sentences. When you hear a bitten word, stop me and mend it. At the end, tell me which sentence was the hardest.",
       "purpose": "Following the meaning of sentences and noticing what was hard",
       "aid": {
         "kind": "parent",
@@ -172,11 +172,11 @@
           "tier": "strong",
           "quote": "The wing one. Wings go up high too, so I nearly missed it.",
           "why": "The child can say how the sentence fooled them.",
-          "next": "Wings do go up high, that's why it hid so well. Which word told you in the end that something was wrong?"
+          "next": "Wings do go up high, that’s why it hid so well. Which word told you in the end that something was wrong?"
         },
         {
           "tier": "strong",
-          "quote": "The nail, because I didn't know what was crawling. Then I thought of a snail.",
+          "quote": "The nail, because I didn’t know what was crawling. Then I thought of a snail.",
           "why": "The child described where they got stuck and how they moved on.",
           "next": "It helped to ask who was crawling. What question would help with the rain at the station?"
         },
@@ -189,18 +189,18 @@
         {
           "tier": "partial",
           "quote": "They were all easy.",
-          "why": "The child hasn't compared the sentences with each other yet.",
-          "next": "Let's compare them, then. Which one took the longest before the right word came to you?"
+          "why": "The child hasn’t compared the sentences with each other yet.",
+          "next": "Let’s compare them, then. Which one took the longest before the right word came to you?"
         },
         {
           "tier": "needs",
           "quote": "They all sounded right to me.",
-          "why": "The bitten words are real words, so they're easy to miss.",
-          "next": "Nibbles is crafty. Let's take one sentence together: \"The rain stopped at every station.\" What would that look like in a picture?"
+          "why": "The bitten words are real words, so they’re easy to miss.",
+          "next": "Nibbles is crafty. Let’s take one sentence together: “The rain stopped at every station.” What would that look like in a picture?"
         },
         {
           "tier": "needs",
-          "quote": "I don't want to do any more.",
+          "quote": "I don’t want to do any more.",
           "why": "Watching every word is tiring.",
           "next": "All right, the sentences can wait. Nibbles is full anyway. If you like, just tell me which one was the funniest."
         }
@@ -208,24 +208,24 @@
     },
     {
       "type": "open",
-      "text": "Think back to your guess at the start. What helped you more in the end: that the sentence didn't make sense, or that the word sounded odd?",
+      "text": "Think back to your guess at the start. What helped you more in the end: that the sentence didn’t make sense, or that the word sounded odd?",
       "purpose": "Comparing the plan with what happened and naming what helped",
       "answers": [
         {
           "tier": "strong",
-          "quote": "The sense. I thought I'd hear it, but rush sounds completely normal.",
+          "quote": "The sense. I thought I’d hear it, but rush sounds completely normal.",
           "why": "The child compared their guess with what really happened.",
           "next": "You guessed sound, and meaning helped in the end. Can you think of a word that really would sound odd without its first sound?"
         },
         {
           "tier": "strong",
-          "quote": "Both. First something didn't fit, and then I tried sounds until it was right.",
+          "quote": "Both. First something didn’t fit, and then I tried sounds until it was right.",
           "why": "The child described two steps of what they did, in the right order.",
-          "next": "That's two steps: the meaning notices something is missing, and your ears find the sound. Which one was easier?"
+          "next": "That’s two steps: the meaning notices something is missing, and your ears find the sound. Which one was easier?"
         },
         {
           "tier": "partial",
-          "quote": "That it didn't make sense.",
+          "quote": "That it didn’t make sense.",
           "why": "The help is named, an example is missing.",
           "next": "So the meaning helped you. Which sentence showed it best?"
         },
@@ -233,25 +233,25 @@
           "tier": "partial",
           "quote": "That I was paying attention.",
           "why": "The child named attention, but not what it showed them.",
-          "next": "We couldn't do it without that. Take the nail on the leaf. What struck you as strange first?"
+          "next": "We couldn’t do it without that. Take the nail on the leaf. What struck you as strange first?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know, it just came to me.",
-          "why": "The idea came quickly and the child didn't notice how they got there.",
-          "next": "Sometimes our head is faster than we are. Let's slow it down together: \"Every morning I rush my teeth.\" What do you see?"
+          "quote": "I don’t know, it just came to me.",
+          "why": "The idea came quickly and the child didn’t notice how they got there.",
+          "next": "Sometimes our head is faster than we are. Let’s slow it down together: “Every morning I rush my teeth.” What do you see?"
         },
         {
           "tier": "needs",
           "quote": "But we did it together.",
-          "why": "The child noticed they weren't alone in this. That's an honest observation too.",
-          "next": "Yes, we looked for some of the words together. Let's pick one of them. What did we do first when it didn't fit?"
+          "why": "The child noticed they weren’t alone in this. That’s an honest observation too.",
+          "next": "Yes, we looked for some of the words together. Let’s pick one of them. What did we do first when it didn’t fit?"
         }
       ]
     },
     {
       "type": "distancing",
-      "text": "Now you're Nibbles and you're munching words in our house. Choose something in the room, or your own name, and bite off the first sound. Tell me a sentence with that word and I'll guess.",
+      "text": "Now you’re Nibbles and you’re munching words in our house. Choose something in the room, or your own name, and bite off the first sound. Tell me a sentence with that word and I’ll guess.",
       "purpose": "Using the game on your own words and giving someone a good clue",
       "aid": {
         "kind": "parent",
@@ -262,43 +262,43 @@
           "tier": "strong",
           "quote": "Mum brushed her air this morning. Can you guess it?",
           "why": "The child chose a sentence that lets you work out the missing sound.",
-          "next": "Your sentence gave me a good clue. And what will you do when a word in a sentence doesn't fit at school?"
+          "next": "Your sentence gave me a good clue. And what will you do when a word in a sentence doesn’t fit at school?"
         },
         {
           "tier": "strong",
-          "quote": "Jack turns into ack. That's not a word, that's a cough.",
+          "quote": "Jack turns into ack. That’s not a word, that’s a cough.",
           "why": "The child took the sound away and checked straight away whether a real word was left.",
           "next": "Bitten and checked. Can you find something now that leaves a real word behind?"
         },
         {
           "tier": "partial",
           "quote": "Able.",
-          "why": "The sound is gone; what's missing is a sentence to guess from.",
+          "why": "The sound is gone; what’s missing is a sentence to guess from.",
           "next": "The first sound is gone. Now give me a clue: what do you do with that thing? Say it in a whole sentence."
         },
         {
           "tier": "partial",
           "quote": "Lamp turns into mp.",
           "why": "The child bit off the whole beginning, not just one sound.",
-          "next": "Nibbles took a proper bite there. But she only takes one sound. Say \"lamp\" slowly. What do you hear very first?"
+          "next": "Nibbles took a proper bite there. But she only takes one sound. Say “lamp” slowly. What do you hear very first?"
         },
         {
           "tier": "needs",
-          "quote": "I can't think of anything.",
+          "quote": "I can’t think of anything.",
           "why": "Choosing from every word there is is too much at once.",
-          "next": "We'll choose together. What have you got on your feet? Say that word slowly and stop right after the first sound."
+          "next": "We’ll choose together. What have you got on your feet? Say that word slowly and stop right after the first sound."
         },
         {
           "tier": "needs",
-          "quote": "She's not biting my name!",
+          "quote": "She’s not biting my name!",
           "why": "The child is guarding their name, and has every right to.",
-          "next": "All right, your name stays whole. Let's give Nibbles something from the kitchen. What shall we pick for her?"
+          "next": "All right, your name stays whole. Let’s give Nibbles something from the kitchen. What shall we pick for her?"
         }
       ]
     }
   ],
-  "wrapup": "Two things were working at once today. Your ears heard the word, and your head asked whether it belonged in the sentence. If a word doesn't fit tomorrow, stop and say to yourself: \"What was it meant to be?\"",
-  "takeaway": "When a word doesn't fit the sentence, stop and ask: \"What was it meant to be?\"",
-  "research": "In German kindergartens, 205 children played language games for a quarter of an hour a day for about half a year, while another 166 had their usual programme (W. Schneider et al., 1994). The children who played were then better at working with sounds, and at the end of first grade they spelled slightly better, most clearly where teachers had followed the programme closely. Those were long-term games in kindergartens and in German, so the study doesn't tell us what one game at home with a parent will do.",
+  "wrapup": "Two things were working at once today. Your ears heard the word, and your head asked whether it belonged in the sentence. If a word doesn’t fit tomorrow, stop and say to yourself: “What was it meant to be?”",
+  "takeaway": "When a word doesn’t fit the sentence, stop and ask: “What was it meant to be?”",
+  "research": "In German kindergartens, 205 children played language games for a quarter of an hour a day for about half a year, while another 166 had their usual programme (W. Schneider et al., 1994). The children who played were then better at working with sounds, and at the end of first grade they spelled slightly better, most clearly where teachers had followed the programme closely. Those were long-term games in kindergartens and in German, so the study doesn’t tell us what one game at home with a parent will do.",
   "stimulusKind": "parent"
 }

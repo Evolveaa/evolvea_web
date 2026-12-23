@@ -36,7 +36,7 @@ import { reducedMotion } from "@/components/ds/useModal";
 import type { ReviewQuery } from "./review";
 import { haptic, keepAwake } from "@/lib/native/bridge";
 import { RichText } from "./RichText";
-import { nbspShort, pictureOfQuestion, quote, splitDialogue, splitPictureText } from "./text";
+import { nbspShort, pictureOfQuestion, quote, splitDialogue, splitGuide, splitPictureText } from "./text";
 
 export interface ConversationPlayerProps {
   /** already localized (server-loaded in `contentLangFor(locale)`) */
@@ -453,6 +453,24 @@ function PlayerFor({
   const qPicture = question && pictures.length > 1 ? pictureOfQuestion(question.text, pictures.length) : 0;
   const hasPictures = ex.stimulusKind === "pictures" && pictures.length > 0;
 
+  /* the parent's guide: rules for the parent, and the story inside it (if any) under its own "read aloud" label */
+  const guide =
+    ex.stimulusKind === "parent"
+      ? splitGuide(ex.stimulus).map((x, i) => (
+          <div key={i} className="ap-guide">
+            <p className="ap-read-k">
+              {x.aloud && <Ic.speaker size={14} />}
+              {t(x.aloud ? "player.readAloud" : "player.forParent")}
+            </p>
+            {x.aloud ? (
+              <RichText text={splitDialogue(x.text)} className="ap-read" lang={lang} />
+            ) : (
+              <RichText text={x.text} labels className="ap-read ap-read--parent" lang={lang} />
+            )}
+          </div>
+        ))
+      : null;
+
   /* ---------------------------------------------------------------- the story screen: setup + stimulus in one */
   const story = (withRef: boolean) => {
     const at = hasPictures ? Math.min(picIndex, pictures.length - 1) : 0;
@@ -477,10 +495,7 @@ function PlayerFor({
             <PictureDescription text={picText.panels[at] ?? picText.panels[0] ?? ""} general={picText.general} lang={lang} />
           </>
         ) : ex.stimulusKind === "parent" ? (
-          <>
-            <p className="ap-read-k">{t("player.forParent")}</p>
-            <RichText text={ex.stimulus} labels className="ap-read ap-read--parent" lang={lang} />
-          </>
+          guide
         ) : (
           <>
             <p className="ap-read-k">
@@ -664,12 +679,7 @@ function PlayerFor({
           {ex.stimulusKind === "read" ? (
             <RichText text={splitDialogue(ex.stimulus)} className="ap-read" lang={lang} />
           ) : (
-            <>
-              <p className="ap-read-k" style={{ marginTop: 0 }}>
-                {t("player.forParent")}
-              </p>
-              <RichText text={ex.stimulus} labels className="ap-read ap-read--parent" lang={lang} />
-            </>
+            guide
           )}
         </ApSheet>
       )}

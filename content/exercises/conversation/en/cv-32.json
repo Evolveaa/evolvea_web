@@ -3,7 +3,7 @@
   "n": 32,
   "lang": "en",
   "area": "stories",
-  "title": "Brumo the Bear's Secret Signs",
+  "title": "Brumo the Bear’s Secret Signs",
   "format": "Story with signs to draw",
   "ageMin": 6,
   "ageMax": 9,
@@ -18,50 +18,50 @@
     "Making your own memory aid"
   ],
   "materials": "Paper and a pencil",
-  "setup": "I'm going to read you a short story, and then we'll draw some secret signs for it. A sign isn't a picture, just a few lines will do. Then you'll use the signs to tell the story back to me. While you listen, notice who's in it and what important things happen.",
+  "setup": "I’m going to read you a short story, and then we’ll draw some secret signs for it. A sign isn’t a picture, just a few lines will do. Then you’ll use the signs to tell the story back to me. While you listen, notice who’s in it and what important things happen.",
   "stimulusLabel": "Story to read aloud",
-  "stimulus": "Brumo the bear found a pot of honey in the woods. He stuck his head inside and licked up every last drop. But then he couldn't get his head out again.\n\n\"Heeeelp!\" boomed the pot.\n\nAlong came a rabbit. He grabbed the pot and pulled so hard that his ears flapped. Nothing. He braced his feet against the bear and pulled even harder. Still nothing.\n\n\"Let me have a go,\" said a voice from the ground. It was an ant.\n\nThe rabbit burst out laughing. \"You? You're smaller than my paw!\"\n\nThe ant didn't argue. He climbed up onto the bear's tummy and began to tickle him. Brumo giggled. Then he chuckled. And then he roared with laughter until he was shaking all over. The pot shot off his head and landed, splash, right in the stream.\n\n\"You see,\" the ant said to the rabbit. \"Sometimes you don't need to pull. You need to tickle.\"\n\nBrumo licked his nose. \"You haven't got another pot, have you?\"",
+  "stimulus": "Brumo the bear found a pot of honey in the woods. He stuck his head inside and licked up every last drop. But then he couldn’t get his head out again.\n\n“Heeeelp!” boomed the pot.\n\nAlong came a rabbit. He grabbed the pot and pulled so hard that his ears flapped. Nothing. He braced his feet against the bear and pulled even harder. Still nothing.\n\n“Let me have a go,” said a voice from the ground. It was an ant.\n\nThe rabbit burst out laughing. “You? You’re smaller than my paw!”\n\nThe ant didn’t argue. He climbed up onto the bear’s tummy and began to tickle him. Brumo giggled. Then he chuckled. And then he roared with laughter until he was shaking all over. The pot shot off his head and landed, splash, right in the stream.\n\n“You see,” the ant said to the rabbit. “Sometimes you don’t need to pull. You need to tickle.”\n\nBrumo licked his nose. “You haven’t got another pot, have you?”",
   "questions": [
     {
       "type": "open",
-      "text": "There's a bear, a rabbit and an ant in the story. What secret sign will you give each of them? Why that one?",
+      "text": "There’s a bear, a rabbit and an ant in the story. What secret sign will you give each of them? Why that one?",
       "purpose": "Inventing simple signs that bring something to mind",
       "answers": [
         {
           "tier": "strong",
-          "quote": "The bear's a big circle, the rabbit's two lines for his ears, and the ant's a dot because he's tiny.",
+          "quote": "The bear’s a big circle, the rabbit’s two lines for his ears, and the ant’s a dot because he’s tiny.",
           "why": "Every sign has a reason that is easy to recall.",
-          "next": "Each sign has a bit of the animal in it. Would someone who hasn't heard the story recognise them too?"
+          "next": "Each sign has a bit of the animal in it. Would someone who hasn’t heard the story recognise them too?"
         },
         {
           "tier": "strong",
-          "quote": "The bear's a head with ears. But the rabbit's got ears too, so I'll make his really long.",
+          "quote": "The bear’s a head with ears. But the rabbit’s got ears too, so I’ll make his really long.",
           "why": "The child spotted that two signs could get mixed up and found a way round it.",
           "next": "Two heads with ears would get muddled, and you knew that before you started. What else will those long ears remind you about the rabbit?"
         },
         {
           "tier": "partial",
-          "quote": "The bear's a circle, the rabbit's a square and the ant's a triangle.",
-          "why": "The signs are easy to tell apart, but they don't connect with the characters yet.",
-          "next": "That's three different signs, which will be handy. How will you remember later that the square is the rabbit?"
+          "quote": "The bear’s a circle, the rabbit’s a square and the ant’s a triangle.",
+          "why": "The signs are easy to tell apart, but they don’t connect with the characters yet.",
+          "next": "That’s three different signs, which will be handy. How will you remember later that the square is the rabbit?"
         },
         {
           "tier": "partial",
-          "quote": "I'm going to draw the bear with his paws and his claws and the pot.",
+          "quote": "I’m going to draw the bear with his paws and his claws and the pot.",
           "why": "The child is planning a whole picture, and a sign should be quicker.",
-          "next": "That would be a whole picture. We've only got a moment for a sign. Which bit of the bear could you keep so we'd still know it's him?"
+          "next": "That would be a whole picture. We’ve only got a moment for a sign. Which bit of the bear could you keep so we’d still know it’s him?"
         },
         {
           "tier": "needs",
-          "quote": "I can't draw.",
+          "quote": "I can’t draw.",
           "why": "The child expects the result to look nice.",
-          "next": "A line or a dot is enough for this. Let's start with the ant together. What's the smallest thing you can make with a pencil?"
+          "next": "A line or a dot is enough for this. Let’s start with the ant together. What’s the smallest thing you can make with a pencil?"
         },
         {
           "tier": "needs",
-          "quote": "I don't want to draw.",
+          "quote": "I don’t want to draw.",
           "why": "The child is saying no to the drawing, not to the story.",
-          "next": "All right, I can do the drawing and you tell me what to draw. Should the bear's sign be big or small?"
+          "next": "All right, I can do the drawing and you tell me what to draw. Should the bear’s sign be big or small?"
         }
       ]
     },
@@ -71,30 +71,30 @@
       "purpose": "Picking out what matters in the story",
       "aid": {
         "kind": "parent",
-        "text": "Four important things:\n1. Brumo gets stuck in the pot.\n2. The rabbit pulls and it doesn't work.\n3. The ant tickles.\n4. The pot flies off.\n\nA different choice is fine if the story can be told from it."
+        "text": "Four important things:\n1. Brumo gets stuck in the pot.\n2. The rabbit pulls and it doesn’t work.\n3. The ant tickles.\n4. The pot flies off.\n\nA different choice is fine if the story can be told from it."
       },
       "answers": [
         {
           "tier": "strong",
-          "quote": "He got stuck in the pot, the rabbit pulled, the ant tickled him and the pot flew off. That's four!",
+          "quote": "He got stuck in the pot, the rabbit pulled, the ant tickled him and the pot flew off. That’s four!",
           "why": "The child has the problem, the failed attempt, the idea and the ending.",
-          "next": "You've fitted the whole story into four signs. What didn't get a sign, and why doesn't that matter?"
+          "next": "You’ve fitted the whole story into four signs. What didn’t get a sign, and why doesn’t that matter?"
         },
         {
           "tier": "strong",
-          "quote": "I'm not drawing the stream, that's not important. I'm doing the pot, the ears, the ant and a ha-ha.",
+          "quote": "I’m not drawing the stream, that’s not important. I’m doing the pot, the ears, the ant and a ha-ha.",
           "why": "The child can also say what they are leaving out.",
-          "next": "The stream stayed out. How do you tell what's important in a story and what's just extra?"
+          "next": "The stream stayed out. How do you tell what’s important in a story and what’s just extra?"
         },
         {
           "tier": "partial",
           "quote": "The ant tickled him and the pot flew off.",
           "why": "The solution is there, but the problem at the start is missing.",
-          "next": "You've got the end of the story. What happened to Brumo before that, so that the ant had to tickle him?"
+          "next": "You’ve got the end of the story. What happened to Brumo before that, so that the ant had to tickle him?"
         },
         {
           "tier": "partial",
-          "quote": "Four isn't enough, I need at least ten.",
+          "quote": "Four isn’t enough, I need at least ten.",
           "why": "The child remembers a lot and finds it hard to choose.",
           "next": "You really do remember a lot. Try it like this: which thing would the story make no sense without? Start with that one."
         },
@@ -102,13 +102,13 @@
           "tier": "needs",
           "quote": "Honey.",
           "why": "The child has picked the thing that set everything off.",
-          "next": "The honey is how it all began. Draw that, and let's carry on together: what happened once Brumo had licked it all up?"
+          "next": "The honey is how it all began. Draw that, and let’s carry on together: what happened once Brumo had licked it all up?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know what's important.",
+          "quote": "I don’t know what’s important.",
           "why": "Choosing from the whole story at once is hard.",
-          "next": "We'll find it together. Close your eyes. What's the first thing you see from the story? Draw that, and then we'll add what came before it."
+          "next": "We’ll find it together. Close your eyes. What’s the first thing you see from the story? Draw that, and then we’ll add what came before it."
         }
       ]
     },
@@ -125,84 +125,84 @@
           "tier": "strong",
           "quote": "The bear had his head in the pot. The rabbit pulled and nothing happened. Then the ant tickled him and the pot went wheeee, into the stream.",
           "why": "The child turned each sign into a piece of the story and kept them in order.",
-          "next": "You've got the whole story, from the first sign to the last. Which sign gave you the most words?"
+          "next": "You’ve got the whole story, from the first sign to the last. Which sign gave you the most words?"
         },
         {
           "tier": "strong",
-          "quote": "Here he tickled him… wait, it's the other way round. First the rabbit and then the ant.",
+          "quote": "Here he tickled him… wait, it’s the other way round. First the rabbit and then the ant.",
           "why": "The child noticed the order was wrong and corrected it without help.",
-          "next": "You fixed the order while you were still telling it. What told you something wasn't right?"
+          "next": "You fixed the order while you were still telling it. What told you something wasn’t right?"
         },
         {
           "tier": "partial",
           "quote": "Bear, rabbit, ant, pot.",
-          "why": "The child has named the signs but isn't telling the story yet.",
-          "next": "You've read out all the signs. Now let's add what everyone did. Start with the first one: what happened to the bear?"
+          "why": "The child has named the signs but isn’t telling the story yet.",
+          "next": "You’ve read out all the signs. Now let’s add what everyone did. Start with the first one: what happened to the bear?"
         },
         {
           "tier": "partial",
           "quote": "The rabbit pulled and then it flew off.",
           "why": "One step has dropped out, and the explanation went with it.",
-          "next": "You've got the pulling and the flying pot. Look at the sign in between. Who came along when the rabbit couldn't do it?"
+          "next": "You’ve got the pulling and the flying pot. Look at the sign in between. Who came along when the rabbit couldn’t do it?"
         },
         {
           "tier": "needs",
-          "quote": "I can't remember what I meant by that sign.",
-          "why": "The sign didn't remind the child of anything. That's useful to find out, not a mistake.",
-          "next": "That happens with signs. Let's skip it together. What comes before it, and what comes after? It might come back to you."
+          "quote": "I can’t remember what I meant by that sign.",
+          "why": "The sign didn’t remind the child of anything. That’s useful to find out, not a mistake.",
+          "next": "That happens with signs. Let’s skip it together. What comes before it, and what comes after? It might come back to you."
         },
         {
           "tier": "needs",
           "quote": "You tell it.",
-          "why": "The child isn't sure how to begin.",
-          "next": "All right, I'll start and you point to the signs. \"Brumo the bear found a pot of honey in the woods and…\" What will you point to now?"
+          "why": "The child isn’t sure how to begin.",
+          "next": "All right, I’ll start and you point to the signs. “Brumo the bear found a pot of honey in the woods and…” What will you point to now?"
         }
       ]
     },
     {
       "type": "wh",
-      "text": "Now I'm going to cover one sign. What's under my hand? How do you know, when you can't see it?",
+      "text": "Now I’m going to cover one sign. What’s under my hand? How do you know, when you can’t see it?",
       "purpose": "Recalling part of the story without the support",
       "aid": {
         "kind": "parent",
-        "text": "Cover one sign with your hand, ideally one from the middle. If that's easy, cover a second one too."
+        "text": "Cover one sign with your hand, ideally one from the middle. If that’s easy, cover a second one too."
       },
       "answers": [
         {
           "tier": "strong",
-          "quote": "The rabbit pulling. If he'd got it off, the ant wouldn't have had to come.",
+          "quote": "The rabbit pulling. If he’d got it off, the ant wouldn’t have had to come.",
           "why": "The child worked out the missing step from what came next.",
           "next": "What came afterwards gave it away. Would it work with two signs covered as well?"
         },
         {
           "tier": "strong",
           "quote": "The ant. I can still see him there, in my head.",
-          "why": "The sign has moved from the paper into the child's imagination.",
-          "next": "The sign's covered and you can still see him. What exactly do you see in your head: your sign, or a real live ant?"
+          "why": "The sign has moved from the paper into the child’s imagination.",
+          "next": "The sign’s covered and you can still see him. What exactly do you see in your head: your sign, or a real live ant?"
         },
         {
           "tier": "partial",
           "quote": "The ant.",
-          "why": "The answer is right, but the child hasn't said yet how they got there.",
+          "why": "The answer is right, but the child hasn’t said yet how they got there.",
           "next": "Yes, the ant. What helped you: a picture in your head, or the signs you can see next to it?"
         },
         {
           "tier": "partial",
           "quote": "Something with the pot.",
-          "why": "The child knows roughly what it's about, but not exactly.",
-          "next": "The pot's nearly everywhere, that's true. What was happening to it just here, between these two signs?"
+          "why": "The child knows roughly what it’s about, but not exactly.",
+          "next": "The pot’s nearly everywhere, that’s true. What was happening to it just here, between these two signs?"
         },
         {
           "tier": "needs",
-          "quote": "But I can't see it!",
+          "quote": "But I can’t see it!",
           "why": "The child is still relying on the paper.",
-          "next": "No, you can't, that's the harder part. Let's go along with a finger together from the first sign. When we get to my hand, tell me what should come next."
+          "next": "No, you can’t, that’s the harder part. Let’s go along with a finger together from the first sign. When we get to my hand, tell me what should come next."
         },
         {
           "tier": "needs",
-          "quote": "I don't know.",
+          "quote": "I don’t know.",
           "why": "Without the sign, the child lost the thread of the story.",
-          "next": "I'll move my hand a little so a bit of it peeps out. What happened just before that?"
+          "next": "I’ll move my hand a little so a bit of it peeps out. What happened just before that?"
         }
       ]
     },
@@ -232,38 +232,38 @@
         {
           "tier": "partial",
           "quote": "None of them, I remembered it without them.",
-          "why": "The child honestly found that they didn't need an aid for a short story.",
-          "next": "That's good to know too. A short story fits in your head all in one go. What longer thing might the signs be handy for?"
+          "why": "The child honestly found that they didn’t need an aid for a short story.",
+          "next": "That’s good to know too. A short story fits in your head all in one go. What longer thing might the signs be handy for?"
         },
         {
           "tier": "needs",
-          "quote": "They're all ugly.",
+          "quote": "They’re all ugly.",
           "why": "The child is judging how nice the signs look, not whether they help.",
-          "next": "A secret sign doesn't have to be pretty, it just has to remind you of something. Let's find one together where you know straight away what it means."
+          "next": "A secret sign doesn’t have to be pretty, it just has to remind you of something. Let’s find one together where you know straight away what it means."
         },
         {
           "tier": "needs",
           "quote": "They were all the same.",
-          "why": "The child isn't comparing the signs yet.",
-          "next": "Let's run a finger along them together once more, nice and quick. Where does your finger stop for a moment?"
+          "why": "The child isn’t comparing the signs yet.",
+          "next": "Let’s run a finger along them together once more, nice and quick. Where does your finger stop for a moment?"
         }
       ]
     },
     {
       "type": "distancing",
-      "text": "We'll keep the signs, but this time you're the bear. Tell me about a time when something got stuck or just wouldn't work for you. Who or what helped, and how did it end?",
+      "text": "We’ll keep the signs, but this time you’re the bear. Tell me about a time when something got stuck or just wouldn’t work for you. Who or what helped, and how did it end?",
       "purpose": "Using the same story pattern for something from their own life",
       "answers": [
         {
           "tier": "strong",
           "quote": "My zip got stuck. Daddy pulled and nothing happened. Then my sister rubbed soap on it and it worked.",
           "why": "The child kept the whole pattern: problem, failed attempt, idea and ending.",
-          "next": "There's a problem, a try that didn't work and an idea that did. What sign would you give the soap?"
+          "next": "There’s a problem, a try that didn’t work and an idea that did. What sign would you give the soap?"
         },
         {
           "tier": "strong",
-          "quote": "I couldn't learn my poem. Mum kept reading it over and over, and then we sang it and I knew it.",
-          "why": "The child carried the pattern over to something you can't hold in your hand.",
+          "quote": "I couldn’t learn my poem. Mum kept reading it over and over, and then we sang it and I knew it.",
+          "why": "The child carried the pattern over to something you can’t hold in your hand.",
           "next": "Reading it over and over was like pulling, and singing was like tickling. Where else could you pull less and tickle more?"
         },
         {
@@ -276,25 +276,25 @@
           "tier": "partial",
           "quote": "I got stuck in a pot and a dragon came.",
           "why": "The child swapped the characters, but the plot is still the one from the story.",
-          "next": "A dragon and a pot, that would make a lot of smoke. Let's swap the pot as well. What gets stuck for you, say in the morning before school?"
+          "next": "A dragon and a pot, that would make a lot of smoke. Let’s swap the pot as well. What gets stuck for you, say in the morning before school?"
         },
         {
           "tier": "needs",
-          "quote": "Nothing's ever got stuck for me.",
-          "why": "The child can't think of anything like that right now.",
-          "next": "That's nice to hear. Then let's make one up together. What could get stuck: a zip, a door, or some homework?"
+          "quote": "Nothing’s ever got stuck for me.",
+          "why": "The child can’t think of anything like that right now.",
+          "next": "That’s nice to hear. Then let’s make one up together. What could get stuck: a zip, a door, or some homework?"
         },
         {
           "tier": "needs",
-          "quote": "I don't want to talk about me.",
+          "quote": "I don’t want to talk about me.",
           "why": "The child is protecting their privacy and has every right to.",
-          "next": "It doesn't have to be about you. Who else would that sign suit? And what might have got stuck for them?"
+          "next": "It doesn’t have to be about you. Who else would that sign suit? And what might have got stuck for them?"
         }
       ]
     }
   ],
-  "wrapup": "A few little signs were enough to tell a whole story. A sign doesn't have to be pretty, it just has to remind you of something. When you want to remember something tomorrow, draw one little sign for it.",
+  "wrapup": "A few little signs were enough to tell a whole story. A sign doesn’t have to be pretty, it just has to remind you of something. When you want to remember something tomorrow, draw one little sign for it.",
   "takeaway": "When you want to remember something, draw one little sign for it.",
-  "research": "S. L. Gillam and colleagues (2023) taught small groups of pupils in grades 1 to 4 who were at risk of language and reading difficulties to tell stories, using picture symbols among other things. Five months after the lessons ended, these children told stories better than children who had their usual lessons, as measured by the researchers' own tasks. Overall, they did not improve more on standardised reading comprehension tests, and the study does not show how much the symbols themselves helped or how this would work at home with a parent.",
+  "research": "S. L. Gillam and colleagues (2023) taught small groups of pupils in grades 1 to 4 who were at risk of language and reading difficulties to tell stories, using picture symbols among other things. Five months after the lessons ended, these children told stories better than children who had their usual lessons, as measured by the researchers’ own tasks. Overall, they did not improve more on standardised reading comprehension tests, and the study does not show how much the symbols themselves helped or how this would work at home with a parent.",
   "stimulusKind": "read"
 }

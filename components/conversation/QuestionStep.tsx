@@ -13,6 +13,8 @@ import { RichText } from "./RichText";
 
 /** a "Povedzte" text longer than this is set as body text (ap-say--long) */
 export const LONG_SAY = 180;
+/** a question longer than this is set smaller, so the parent sees it whole, with its aid */
+export const LONG_ASK = 120;
 
 /** ask = only the question (read it, then wait) · listen = which answer was closest · the pick then shows what to say */
 export type QuestionPhase = "ask" | "listen";
@@ -133,7 +135,7 @@ export function QuestionStep({ phase, question, position, contentLang, lang, tie
       <p className="ap-foot ap-sec" style={{ padding: "0 4px" }}>
         {position}
       </p>
-      <h1 ref={headingRef} tabIndex={-1} className={asking ? "ap-q ap-q--ask" : "ap-q ap-q--small"} lang={lang}>
+      <h1 ref={headingRef} tabIndex={-1} className={asking ? (question.text.length > LONG_ASK ? "ap-q ap-q--ask ap-q--long" : "ap-q ap-q--ask") : "ap-q ap-q--small"} lang={lang}>
         {question.text}
       </h1>
       {asking && (

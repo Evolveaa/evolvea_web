@@ -1321,6 +1321,13 @@ body:has(.ap) {
   padding-top: 6px;
   text-wrap: pretty;
 }
+.ap-q--long {
+  font-size: calc(24px * min(var(--ts, 1), 1.18));
+  line-height: calc(31px * min(var(--ts, 1), 1.18));
+}
+.ap-sheet .ap-guide:first-child .ap-read-k {
+  margin-top: 0;
+}
 /* answers are on screen: the question steps back */
 .ap-q--small {
   font-size: calc(17px * var(--ts, 1));

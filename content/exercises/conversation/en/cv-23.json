@@ -18,13 +18,13 @@
     "Explaining what words mean"
   ],
   "materials": "None",
-  "setup": "Some words are like actors who play two parts: they always look the same, but they mean something different each time. Today we'll look for both their faces and find out what makes jokes funny.",
+  "setup": "Some words are like actors who play two parts: they always look the same, but they mean something different each time. Today we’ll look for both their faces and find out what makes jokes funny.",
   "stimulusLabel": "The game",
-  "stimulus": "You'll be looking for words that sound the same but mean two different things. You'll start with one word and one sentence, then come two jokes, and at the end your child makes up sentences of their own.\n\nYou'll find the meanings with each question. Don't give the second one away too soon, children often get there by themselves.",
+  "stimulus": "You’ll be looking for words that sound the same but mean two different things. You’ll start with one word and one sentence, then come two jokes, and at the end your child makes up sentences of their own.\n\nYou’ll find the meanings with each question. Don’t give the second one away too soon, children often get there by themselves.",
   "questions": [
     {
       "type": "open",
-      "text": "I'll say a word: \"bat\". What different things could it be?",
+      "text": "I’ll say a word: “bat”. What different things could it be?",
       "aid": {
         "kind": "parent",
         "text": "A bat is a small animal that flies at night and sleeps upside down.\nA bat is also what you hit the ball with in cricket, rounders or table tennis."
@@ -35,11 +35,11 @@
           "tier": "strong",
           "quote": "The animal that comes out at night and hangs upside down, and the thing you hit a ball with.",
           "why": "The child knows both meanings and describes each one.",
-          "next": "You've got both faces at once. If I just say \"bat\", how can you tell which one I mean?"
+          "next": "You’ve got both faces at once. If I just say “bat”, how can you tell which one I mean?"
         },
         {
           "tier": "strong",
-          "quote": "I've got a table tennis bat. And we saw real bats when we went camping.",
+          "quote": "I’ve got a table tennis bat. And we saw real bats when we went camping.",
           "why": "The child tied both meanings to their own experience.",
           "next": "Those are two bats from your own life. Could you get both of them into one sentence?"
         },
@@ -47,31 +47,31 @@
           "tier": "partial",
           "quote": "The one that flies at night.",
           "why": "One meaning is clear, the other is still waiting.",
-          "next": "That one's got wings. Now imagine we're playing rounders in the park: what do you hold in your hands?"
+          "next": "That one’s got wings. Now imagine we’re playing rounders in the park: what do you hold in your hands?"
         },
         {
           "tier": "partial",
           "quote": "The thing you hit the ball with.",
           "why": "One meaning is described well.",
-          "next": "You hold that one in your hand. What about \"The bat was asleep in a cave\", could that be the same one?"
+          "next": "You hold that one in your hand. What about “The bat was asleep in a cave”, could that be the same one?"
         },
         {
           "tier": "needs",
-          "quote": "A bat's a bat.",
-          "why": "The child knows the word, but isn't looking at it from the outside yet.",
-          "next": "Let's draw it in the air together, then. What does a bat with wings look like, and what about one with a handle?"
+          "quote": "A bat’s a bat.",
+          "why": "The child knows the word, but isn’t looking at it from the outside yet.",
+          "next": "Let’s draw it in the air together, then. What does a bat with wings look like, and what about one with a handle?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know what that is.",
+          "quote": "I don’t know what that is.",
           "why": "The word is new to the child.",
-          "next": "Let's work it out together. What do you hit the ball with in rounders, and which furry animal flies around at night?"
+          "next": "Let’s work it out together. What do you hit the ball with in rounders, and which furry animal flies around at night?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Listen to this sentence: \"Jack dropped the glasses.\" Which glasses did he drop? How could we find out?",
+      "text": "Listen to this sentence: “Jack dropped the glasses.” Which glasses did he drop? How could we find out?",
       "aid": {
         "kind": "parent",
         "text": "Glasses are what people wear to see better.\nGlasses are also what we drink from."
@@ -80,20 +80,20 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "We don't know. They could be the ones you wear or the ones you drink out of. We'd have to know what he was doing.",
+          "quote": "We don’t know. They could be the ones you wear or the ones you drink out of. We’d have to know what he was doing.",
           "why": "The child sees both possibilities and also which information is missing.",
-          "next": "You've spotted which bit is missing. What one question could you ask Jack to settle it?"
+          "next": "You’ve spotted which bit is missing. What one question could you ask Jack to settle it?"
         },
         {
           "tier": "strong",
           "quote": "Probably the drinking ones, because he was carrying them. But it could be the ones off his nose.",
           "why": "The child decided by picturing the scene and keeps the other possibility open.",
-          "next": "You've picked one and still left the door open for the other. What would make you completely sure?"
+          "next": "You’ve picked one and still left the door open for the other. What would make you completely sure?"
         },
         {
           "tier": "partial",
           "quote": "The ones you drink out of.",
-          "why": "The child chose one meaning and didn't mention the other.",
+          "why": "The child chose one meaning and didn’t mention the other.",
           "next": "Could be. Would the very same sentence work if Jack had been sitting reading a book?"
         },
         {
@@ -110,9 +110,9 @@
         },
         {
           "tier": "needs",
-          "quote": "I don't know, I wasn't there.",
+          "quote": "I don’t know, I wasn’t there.",
           "why": "The child takes the question as a question about facts.",
-          "next": "True, we really can't know. Let's think up two different kinds of glasses they could have been."
+          "next": "True, we really can’t know. Let’s think up two different kinds of glasses they could have been."
         }
       ]
     },
@@ -123,97 +123,97 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Because bark's the stuff on the outside of a tree, but it's what dogs do as well. It's the same word.",
+          "quote": "Because bark’s the stuff on the outside of a tree, but it’s what dogs do as well. It’s the same word.",
           "why": "The child holds both meanings in mind and explains how they met.",
           "next": "You can see both barks at once. Now what got mixed up here: a cricketer asked for a new bat, and it came in a cage?"
         },
         {
           "tier": "strong",
           "quote": "Because the dog thought the tree could go woof.",
-          "why": "The child explains the joke through the character's mistake.",
+          "why": "The child explains the joke through the character’s mistake.",
           "next": "Poor dog, he got in a muddle! Which two barks did he mix up?"
         },
         {
           "tier": "partial",
-          "quote": "Because dogs don't make friends with trees.",
-          "why": "The child noticed what's silly about it, but not the play on the word.",
-          "next": "They'd make a funny pair. There's another secret hiding in the word \"bark\", so where on a tree would you find it?"
+          "quote": "Because dogs don’t make friends with trees.",
+          "why": "The child noticed what’s silly about it, but not the play on the word.",
+          "next": "They’d make a funny pair. There’s another secret hiding in the word “bark”, so where on a tree would you find it?"
         },
         {
           "tier": "partial",
           "quote": "Because of the bark.",
           "why": "The key word is right, the explanation is missing.",
-          "next": "That's the word with the secret in it. Which bark belongs to the tree, and which one to the dog?"
+          "next": "That’s the word with the secret in it. Which bark belongs to the tree, and which one to the dog?"
         },
         {
           "tier": "needs",
-          "quote": "It's not funny.",
+          "quote": "It’s not funny.",
           "why": "The child may not have caught the second meaning.",
-          "next": "All right, let's take it apart like an old alarm clock. What does a dog do when someone rings the doorbell?"
+          "next": "All right, let’s take it apart like an old alarm clock. What does a dog do when someone rings the doorbell?"
         },
         {
           "tier": "needs",
           "quote": "Because the dog was lonely.",
           "why": "The child is looking for the reason in the story, not in the word.",
-          "next": "Maybe he was. Now let's take just the one word, \"bark\": what could you hear, and what could you touch?"
+          "next": "Maybe he was. Now let’s take just the one word, “bark”: what could you hear, and what could you touch?"
         }
       ]
     },
     {
       "type": "wh",
-      "text": "Here's one more joke. Zoe shouts, \"Dad, my mouse isn't working!\" And Dad says, \"Try giving it some cheese.\" Which mouse did Zoe mean, and which one did Dad mean?",
+      "text": "Here’s one more joke. Zoe shouts, “Dad, my mouse isn’t working!” And Dad says, “Try giving it some cheese.” Which mouse did Zoe mean, and which one did Dad mean?",
       "purpose": "Explaining a mix-up where one word has two meanings",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Zoe meant the computer mouse and Dad meant a real one that likes cheese. That's why it's funny.",
-          "why": "The child separated what Zoe said from what Dad made of it, and explained why it's funny.",
-          "next": "One word, and each of them sees a different mouse. What could Zoe say so that Dad couldn't mix them up?"
+          "quote": "Zoe meant the computer mouse and Dad meant a real one that likes cheese. That’s why it’s funny.",
+          "why": "The child separated what Zoe said from what Dad made of it, and explained why it’s funny.",
+          "next": "One word, and each of them sees a different mouse. What could Zoe say so that Dad couldn’t mix them up?"
         },
         {
           "tier": "strong",
-          "quote": "Dad got it wrong, because a computer mouse doesn't eat cheese.",
+          "quote": "Dad got it wrong, because a computer mouse doesn’t eat cheese.",
           "why": "The child found the spot where the two meanings meet, and uses the cheese as evidence.",
-          "next": "The cheese gave it away. Do you think Dad really didn't understand Zoe, or was he joking?"
+          "next": "The cheese gave it away. Do you think Dad really didn’t understand Zoe, or was he joking?"
         },
         {
           "tier": "partial",
-          "quote": "Zoe's computer mouse is broken.",
-          "why": "The child understands Zoe, but Dad's meaning is still missing.",
-          "next": "Zoe's talking about the computer, yes. And which mouse would be pleased with some cheese?"
+          "quote": "Zoe’s computer mouse is broken.",
+          "why": "The child understands Zoe, but Dad’s meaning is still missing.",
+          "next": "Zoe’s talking about the computer, yes. And which mouse would be pleased with some cheese?"
         },
         {
           "tier": "partial",
-          "quote": "Dad's just messing about.",
-          "why": "The child senses the joke, but hasn't said which word it's hiding in.",
-          "next": "He's joking, yes. Which word helped him do it, and what can that word mean?"
+          "quote": "Dad’s just messing about.",
+          "why": "The child senses the joke, but hasn’t said which word it’s hiding in.",
+          "next": "He’s joking, yes. Which word helped him do it, and what can that word mean?"
         },
         {
           "tier": "needs",
           "quote": "Because mice like cheese.",
           "why": "The child only caught the live mouse. It helps to go back to what Zoe says.",
-          "next": "In stories they always do. But Zoe says hers isn't working, so what sort of mouse could that be?"
+          "next": "In stories they always do. But Zoe says hers isn’t working, so what sort of mouse could that be?"
         },
         {
           "tier": "needs",
-          "quote": "I don't get it.",
-          "why": "Saying \"I don't get it\" is valuable. Splitting the joke in two will help.",
-          "next": "Thanks for saying so, let's do it in two halves. Zoe's at the computer, so what's in her hand, and which mouse would Dad feed cheese to?"
+          "quote": "I don’t get it.",
+          "why": "Saying “I don’t get it” is valuable. Splitting the joke in two will help.",
+          "next": "Thanks for saying so, let’s do it in two halves. Zoe’s at the computer, so what’s in her hand, and which mouse would Dad feed cheese to?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Now it's your turn: choose \"trunk\", \"wave\" or \"ring\" and say two sentences, so that it means something different in each one.",
+      "text": "Now it’s your turn: choose “trunk”, “wave” or “ring” and say two sentences, so that it means something different in each one.",
       "aid": {
         "kind": "parent",
-        "text": "trunk: an elephant's long nose, the thick part of a tree, and a big box for travelling\nwave: what you do with your hand, and water rolling in from the sea\nring: jewellery for your finger, and what a phone or a bell does"
+        "text": "trunk: an elephant’s long nose, the thick part of a tree, and a big box for travelling\nwave: what you do with your hand, and water rolling in from the sea\nring: jewellery for your finger, and what a phone or a bell does"
       },
       "purpose": "Using two meanings independently",
       "answers": [
         {
           "tier": "strong",
-          "quote": "An elephant has a long trunk. There's an owl living in that tree trunk.",
+          "quote": "An elephant has a long trunk. There’s an owl living in that tree trunk.",
           "why": "Both sentences clearly show a different meaning.",
           "next": "Two sentences, two faces. Which one did you think of first, and what helped you find the other?"
         },
@@ -221,31 +221,31 @@
           "tier": "strong",
           "quote": "I gave Grandma a wave. A massive wave knocked my sandcastle down.",
           "why": "The child used one wave made with a hand and one from the sea.",
-          "next": "One wave's from your hand and one's from the sea. What do those two have in common, do you think?"
+          "next": "One wave’s from your hand and one’s from the sea. What do those two have in common, do you think?"
         },
         {
           "tier": "partial",
           "quote": "An elephant has a trunk.",
           "why": "The first sentence is good, the second is still missing.",
-          "next": "That's one face done. Now picture a tree: what do we call the thick part between the roots and the branches?"
+          "next": "That’s one face done. Now picture a tree: what do we call the thick part between the roots and the branches?"
         },
         {
           "tier": "partial",
-          "quote": "Mum's got a ring and Grandma's got a ring too.",
+          "quote": "Mum’s got a ring and Grandma’s got a ring too.",
           "why": "There are two sentences, but the meaning stayed the same.",
-          "next": "You've got two sentences, and both rings go on a finger. What does the phone do when somebody calls us?"
+          "next": "You’ve got two sentences, and both rings go on a finger. What does the phone do when somebody calls us?"
         },
         {
           "tier": "needs",
-          "quote": "A trunk's a trunk.",
+          "quote": "A trunk’s a trunk.",
           "why": "The task is still hard for the child.",
-          "next": "Let's do it together, I'll start: \"The elephant splashed us with its trunk.\" You finish: \"The squirrel ran up the trunk of the...\""
+          "next": "Let’s do it together, I’ll start: “The elephant splashed us with its trunk.” You finish: “The squirrel ran up the trunk of the...”"
         },
         {
           "tier": "needs",
-          "quote": "I don't know any words like that.",
-          "why": "The child doesn't trust themselves, or only knows one meaning.",
-          "next": "Let's find one together. What do you do with your hand when you say goodbye, and what do people jump over in the sea?"
+          "quote": "I don’t know any words like that.",
+          "why": "The child doesn’t trust themselves, or only knows one meaning.",
+          "next": "Let’s find one together. What do you do with your hand when you say goodbye, and what do people jump over in the sea?"
         }
       ]
     },
@@ -254,51 +254,51 @@
       "text": "Have you ever had a mix-up because a word meant two things? What happened?",
       "aid": {
         "kind": "parent",
-        "text": "A riddle to keep up your sleeve: What has teeth but doesn't bite?\nAnswer: a comb or a saw"
+        "text": "A riddle to keep up your sleeve: What has teeth but doesn’t bite?\nAnswer: a comb or a saw"
       },
       "purpose": "Linking the game with a real misunderstanding",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Grandma said she couldn't find her glasses, and I went and looked in the kitchen cupboard.",
+          "quote": "Grandma said she couldn’t find her glasses, and I went and looked in the kitchen cupboard.",
           "why": "The child described a real misunderstanding and knows how it came about.",
           "next": "You went looking for the drinking sort! What helped you work out which glasses she meant?"
         },
         {
           "tier": "strong",
-          "quote": "Yeah, and I just said, \"Which one do you mean?\"",
+          "quote": "Yeah, and I just said, “Which one do you mean?”",
           "why": "The child knows a good way to clear up a misunderstanding.",
-          "next": "\"Which one do you mean?\" is short and it clears things up. When could you use it at school?"
+          "next": "“Which one do you mean?” is short and it clears things up. When could you use it at school?"
         },
         {
           "tier": "partial",
           "quote": "Yes, once.",
-          "why": "The child remembered something, but isn't telling the story.",
-          "next": "I'd like to hear about that. Who was it with, and what was the word?"
+          "why": "The child remembered something, but isn’t telling the story.",
+          "next": "I’d like to hear about that. Who was it with, and what was the word?"
         },
         {
           "tier": "partial",
-          "quote": "Dad says things I don't understand sometimes.",
-          "why": "The experience is real, but it isn't clear whether it's about two meanings.",
+          "quote": "Dad says things I don’t understand sometimes.",
+          "why": "The experience is real, but it isn’t clear whether it’s about two meanings.",
           "next": "That happens. Can you remember one of those words, so we can crack it together?"
         },
         {
           "tier": "needs",
           "quote": "No.",
           "why": "Nothing came to mind for the child.",
-          "next": "Let's imagine someone comes home and says, \"There was a bat in our classroom!\" What might they have seen?"
+          "next": "Let’s imagine someone comes home and says, “There was a bat in our classroom!” What might they have seen?"
         },
         {
           "tier": "needs",
           "quote": "I understand everything.",
           "why": "The child may not have noticed a misunderstanding. The riddle you have with this question will help.",
-          "next": "Here's a riddle for us, then: what has teeth but doesn't bite? And what sort of teeth are they?"
+          "next": "Here’s a riddle for us, then: what has teeth but doesn’t bite? And what sort of teeth are they?"
         }
       ]
     }
   ],
-  "wrapup": "Today the words showed us both their faces. When you don't understand something, try asking yourself, \"Could that word mean something else too?\" And tomorrow, tell me one word with two faces that you've spotted.",
-  "takeaway": "When a word doesn't seem to fit, ask, \"What do you mean by that?\"",
-  "research": "N. Yuill (2009) had seven- to nine-year-olds work in pairs, talking through riddles and jokes with double meanings. Their reading comprehension improved more than that of children who had no training, and the more often they explained both meanings at once during the sessions, the more it improved. That was several sessions with a classmate, so one game at home can't promise the same result.",
+  "wrapup": "Today the words showed us both their faces. When you don’t understand something, try asking yourself, “Could that word mean something else too?” And tomorrow, tell me one word with two faces that you’ve spotted.",
+  "takeaway": "When a word doesn’t seem to fit, ask, “What do you mean by that?”",
+  "research": "N. Yuill (2009) had seven- to nine-year-olds work in pairs, talking through riddles and jokes with double meanings. Their reading comprehension improved more than that of children who had no training, and the more often they explained both meanings at once during the sessions, the more it improved. That was several sessions with a classmate, so one game at home can’t promise the same result.",
   "stimulusKind": "parent"
 }

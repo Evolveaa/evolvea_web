@@ -14,15 +14,15 @@
   ],
   "skills": [
     "Giving reasons and arguments",
-    "Seeing things from another person's point of view",
+    "Seeing things from another person’s point of view",
     "Making choices within limits",
     "Metacognition (noticing your own choices)",
     "Developing ideas out loud"
   ],
   "materials": "A box or container (real or imagined); optional: paper and a pencil to sketch the things",
-  "setup": "Let's imagine we're making a time capsule together. We'll bury it in the ground, and in a hundred years some children will find it and open it. You decide what goes inside. Let's think about what would be really interesting and important for them to find.",
+  "setup": "Let’s imagine we’re making a time capsule together. We’ll bury it in the ground, and in a hundred years some children will find it and open it. You decide what goes inside. Let’s think about what would be really interesting and important for them to find.",
   "stimulusLabel": "Text to read aloud",
-  "stimulus": "A time capsule is a sealed container that people bury in the ground or hide somewhere, so that nobody opens it until some time in the future, maybe in 50 or even 100 years. Whoever opens it can see what life was like when it was hidden.\n\nImagine you're making a time capsule that some children will find and open in a hundred years. Those children will never have seen the things you put inside. They won't know anything about how you live today, what matters to you, what makes you laugh or what your ordinary day looks like.\n\nThe capsule holds about as much as a big shoebox. You can put in objects, messages, drawings, photos or even recordings of your voice. They should teach the children of the future something true and interesting about you and the way you live today. We'll start with one thing.",
+  "stimulus": "A time capsule is a sealed container that people bury in the ground or hide somewhere, so that nobody opens it until some time in the future, maybe in 50 or even 100 years. Whoever opens it can see what life was like when it was hidden.\n\nImagine you’re making a time capsule that some children will find and open in a hundred years. Those children will never have seen the things you put inside. They won’t know anything about how you live today, what matters to you, what makes you laugh or what your ordinary day looks like.\n\nThe capsule holds about as much as a big shoebox. You can put in objects, messages, drawings, photos or even recordings of your voice. They should teach the children of the future something true and interesting about you and the way you live today. We’ll start with one thing.",
   "questions": [
     {
       "type": "open",
@@ -31,39 +31,39 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "I'd put my favourite book in. So they know kids still read, even though we've got screens everywhere.",
+          "quote": "I’d put my favourite book in. So they know kids still read, even though we’ve got screens everywhere.",
           "why": "A specific choice with a reason. It links the object to something the child values and to what future children will understand.",
           "next": "That book says something about you and about children today. Which page should they open first?"
         },
         {
           "tier": "strong",
-          "quote": "A photo of my skateboard, because I'm always on it. So they can see what we did outside.",
-          "why": "A clear personal choice, with the fun of it and a wish to show today's life both hidden inside.",
+          "quote": "A photo of my skateboard, because I’m always on it. So they can see what we did outside.",
+          "why": "A clear personal choice, with the fun of it and a wish to show today’s life both hidden inside.",
           "next": "The skateboard says a lot about you. What would definitely have to be in that photo?"
         },
         {
           "tier": "partial",
-          "quote": "I'd put my phone in, because I use it the most and it's really important to me.",
+          "quote": "I’d put my phone in, because I use it the most and it’s really important to me.",
           "why": "Personal and honest, but the reason is thinner, and the child assumes future children will know what a phone is.",
-          "next": "In a hundred years the phone might not switch on. What could we write next to it, so they'd know what it was for?"
+          "next": "In a hundred years the phone might not switch on. What could we write next to it, so they’d know what it was for?"
         },
         {
           "tier": "partial",
           "quote": "Um, maybe a toy I like? Or a game?",
-          "why": "The child is thinking of things they enjoy, but hasn't decided yet or said why.",
-          "next": "You're thinking about the things you play with. Which toy or game would you miss the most?"
+          "why": "The child is thinking of things they enjoy, but hasn’t decided yet or said why.",
+          "next": "You’re thinking about the things you play with. Which toy or game would you miss the most?"
         },
         {
           "tier": "needs",
-          "quote": "I'd put some food in, like chocolate or sweets.",
-          "why": "Food won't last a hundred years. The answer doesn't take the time into account yet.",
-          "next": "They'd like sweets, but a hundred years is a long time. Let's work out together: what could we put in about chocolate that would last?"
+          "quote": "I’d put some food in, like chocolate or sweets.",
+          "why": "Food won’t last a hundred years. The answer doesn’t take the time into account yet.",
+          "next": "They’d like sweets, but a hundred years is a long time. Let’s work out together: what could we put in about chocolate that would last?"
         },
         {
           "tier": "needs",
-          "quote": "Um... I don't know. Maybe a ball?",
-          "why": "The unsure answer shows that the child hasn't yet thought about what matters to them personally.",
-          "next": "A ball could go in. Let's go through your day yesterday together: when did you have the most fun, and what was there with you?"
+          "quote": "Um... I don’t know. Maybe a ball?",
+          "why": "The unsure answer shows that the child hasn’t yet thought about what matters to them personally.",
+          "next": "A ball could go in. Let’s go through your day yesterday together: when did you have the most fun, and what was there with you?"
         }
       ]
     },
@@ -74,168 +74,168 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "It shows we've got computers but we still read. And it's funny, so they'll know what made us laugh.",
+          "quote": "It shows we’ve got computers but we still read. And it’s funny, so they’ll know what made us laugh.",
           "why": "The reason links the object to what children do today and to feelings too.",
-          "next": "You're showing them what children laugh at today. Would they still laugh at the same things in a hundred years?"
+          "next": "You’re showing them what children laugh at today. Would they still laugh at the same things in a hundred years?"
         },
         {
           "tier": "strong",
-          "quote": "Because skateboarding's fun, but it's hard work too. And they might do completely different sports by then.",
+          "quote": "Because skateboarding’s fun, but it’s hard work too. And they might do completely different sports by then.",
           "why": "The child links the object to what they enjoy and to how the world changes.",
-          "next": "You're allowing for everything being different by then. What about skateboarding do you think they wouldn't get?"
+          "next": "You’re allowing for everything being different by then. What about skateboarding do you think they wouldn’t get?"
         },
         {
           "tier": "partial",
-          "quote": "Because I use my phone every day and every kid's got one. So they'll see how important technology is to us.",
+          "quote": "Because I use my phone every day and every kid’s got one. So they’ll see how important technology is to us.",
           "why": "The child sees that the object shows the times we live in, but the answer stays general and says nothing about what it means to them.",
-          "next": "Phones are everywhere, that's true. What do you do on yours that would tell them something about you?"
+          "next": "Phones are everywhere, that’s true. What do you do on yours that would tell them something about you?"
         },
         {
           "tier": "partial",
           "quote": "I like playing with it, and it shows I like having fun.",
-          "why": "A basic link between the object and enjoyment, but it isn't clear yet what exactly the object says.",
-          "next": "They'd be able to tell it was fun. But why this toy and not a different one?"
+          "why": "A basic link between the object and enjoyment, but it isn’t clear yet what exactly the object says.",
+          "next": "They’d be able to tell it was fun. But why this toy and not a different one?"
         },
         {
           "tier": "needs",
-          "quote": "Because... it's mine? And I play with it?",
-          "why": "The reason goes round in a circle and doesn't tell a stranger anything yet.",
-          "next": "It's yours and you play with it. Let's imagine someone from the future picking it up: what would they think about you?"
+          "quote": "Because... it’s mine? And I play with it?",
+          "why": "The reason goes round in a circle and doesn’t tell a stranger anything yet.",
+          "next": "It’s yours and you play with it. Let’s imagine someone from the future picking it up: what would they think about you?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. I just like balls.",
-          "why": "The child hasn't yet picked up the idea that the capsule should tell people in the future something.",
-          "next": "You like balls, so let's start there together. Who do you play with, and what's the best bit?"
+          "quote": "I don’t know. I just like balls.",
+          "why": "The child hasn’t yet picked up the idea that the capsule should tell people in the future something.",
+          "next": "You like balls, so let’s start there together. Who do you play with, and what’s the best bit?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "And now the other way round. What won't you put in the capsule, because it should stay just yours? Why?",
-      "purpose": "Thinking about what's private",
+      "text": "And now the other way round. What won’t you put in the capsule, because it should stay just yours? Why?",
+      "purpose": "Thinking about what’s private",
       "answers": [
         {
           "tier": "strong",
-          "quote": "I wouldn't put in a video of me crying. That's my own business. I want them to know me by the things I'm proud of.",
-          "why": "Careful thinking about how the child wants to be seen and what's private.",
-          "next": "You're choosing what to tell people about yourself and what not to. How do you decide?"
+          "quote": "I wouldn’t put in a video of me crying. That’s my own business. I want them to know me by the things I’m proud of.",
+          "why": "Careful thinking about how the child wants to be seen and what’s private.",
+          "next": "You’re choosing what to tell people about yourself and what not to. How do you decide?"
         },
         {
           "tier": "strong",
-          "quote": "My diary. Secrets aren't for strangers, not even ones from the future.",
-          "why": "The child clearly understands where privacy begins and what's right to show an audience.",
-          "next": "Your diary is just yours, and it can stay that way. How can you tell that something's a secret?"
+          "quote": "My diary. Secrets aren’t for strangers, not even ones from the future.",
+          "why": "The child clearly understands where privacy begins and what’s right to show an audience.",
+          "next": "Your diary is just yours, and it can stay that way. How can you tell that something’s a secret?"
         },
         {
           "tier": "partial",
-          "quote": "A bad mark, because I don't want them to think I'm stupid.",
+          "quote": "A bad mark, because I don’t want them to think I’m stupid.",
           "why": "The child found something private, but the reason is fear of being judged, not privacy itself.",
-          "next": "You don't want them to judge you by it. What would tell them more about you than one mark?"
+          "next": "You don’t want them to judge you by it. What would tell them more about you than one mark?"
         },
         {
           "tier": "partial",
-          "quote": "Um, maybe embarrassing stuff? Like the photo where I've got a potty on my head.",
+          "quote": "Um, maybe embarrassing stuff? Like the photo where I’ve got a potty on my head.",
           "why": "The child understands embarrassment and privacy, but is hesitant and not sure of the reason.",
           "next": "You can keep the embarrassing things to yourself. Are they only embarrassing in front of strangers, or with friends too?"
         },
         {
           "tier": "needs",
-          "quote": "I wouldn't put anything bad in.",
-          "why": "The child is repeating a rule about good and bad, and hasn't yet got to the idea of leaving things out on purpose.",
-          "next": "Bad things stay out, all right. Let's look for something else together: what isn't bad, but is just yours?"
+          "quote": "I wouldn’t put anything bad in.",
+          "why": "The child is repeating a rule about good and bad, and hasn’t yet got to the idea of leaving things out on purpose.",
+          "next": "Bad things stay out, all right. Let’s look for something else together: what isn’t bad, but is just yours?"
         },
         {
           "tier": "needs",
           "quote": "Um... nothing? I think everything about me should go in.",
-          "why": "The child isn't yet choosing what to show and what to keep. Both are fine.",
-          "next": "Everything could go in. Let's check together, and you don't have to tell me what it is: is there something only you know?"
+          "why": "The child isn’t yet choosing what to show and what to keep. Both are fine.",
+          "next": "Everything could go in. Let’s check together, and you don’t have to tell me what it is: is there something only you know?"
         }
       ]
     },
     {
       "type": "wh",
-      "text": "What do you see or do nearly every day that would surprise children in a hundred years? Maybe they won't even have it any more.",
-      "purpose": "Noticing ordinary things through someone else's eyes",
+      "text": "What do you see or do nearly every day that would surprise children in a hundred years? Maybe they won’t even have it any more.",
+      "purpose": "Noticing ordinary things through someone else’s eyes",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Phones, and how we're always staring at them. They'll probably have them inside their heads. And they won't believe how long we sat there.",
+          "quote": "Phones, and how we’re always staring at them. They’ll probably have them inside their heads. And they won’t believe how long we sat there.",
           "why": "The child named an everyday habit and can imagine it looking strange one day.",
-          "next": "You've noticed something so ordinary that we hardly see it any more. Does it say something good about us, or something bad?"
+          "next": "You’ve noticed something so ordinary that we hardly see it any more. Does it say something good about us, or something bad?"
         },
         {
           "tier": "strong",
-          "quote": "School. Maybe they'll learn in a totally different way and won't get marks. It's normal for us, but probably not for them.",
-          "why": "The child understands that school doesn't always have to be the way it is, and can imagine sensible alternatives.",
-          "next": "What's normal for us could be strange for them. What might change about school, and what would stay?"
+          "quote": "School. Maybe they’ll learn in a totally different way and won’t get marks. It’s normal for us, but probably not for them.",
+          "why": "The child understands that school doesn’t always have to be the way it is, and can imagine sensible alternatives.",
+          "next": "What’s normal for us could be strange for them. What might change about school, and what would stay?"
         },
         {
           "tier": "partial",
-          "quote": "Cars with people driving them. They'll all drive themselves by then.",
+          "quote": "Cars with people driving them. They’ll all drive themselves by then.",
           "why": "The child caught the idea of technology changing, but the answer stays quite general.",
-          "next": "You're imagining cars without drivers. What else do we do every day that a robot could do for us?"
+          "next": "You’re imagining cars without drivers. What else do we do every day that a robot could do for us?"
         },
         {
           "tier": "partial",
-          "quote": "Maybe that we eat meat? Everyone might be vegetarian by then, or they'll make it in a lab?",
+          "quote": "Maybe that we eat meat? Everyone might be vegetarian by then, or they’ll make it in a lab?",
           "why": "The child named an everyday habit and guesses how it might change, but the link is loose.",
-          "next": "Food might be completely different by then. What's on your plate nearly every day that they'd find strange?"
+          "next": "Food might be completely different by then. What’s on your plate nearly every day that they’d find strange?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. Everything's just normal.",
+          "quote": "I don’t know. Everything’s just normal.",
           "why": "Ordinary things are hard for anyone to notice. Going through one day step by step helps.",
-          "next": "Normal is just what we're looking for. Let's go through this morning together: what did you pick up first when you woke up?"
+          "next": "Normal is just what we’re looking for. Let’s go through this morning together: what did you pick up first when you woke up?"
         },
         {
           "tier": "needs",
           "quote": "Um... that we go to school? And do homework?",
-          "why": "The child lists activities, but doesn't say yet what would surprise children in the future.",
-          "next": "That's a piece of today too. Let's pick one small thing together, like the school bell: how would we describe it to them?"
+          "why": "The child lists activities, but doesn’t say yet what would surprise children in the future.",
+          "next": "That’s a piece of today too. Let’s pick one small thing together, like the school bell: how would we describe it to them?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "You can put a letter in the capsule too. What will you say in it to a child who'll be alive in a hundred years?",
+      "text": "You can put a letter in the capsule too. What will you say in it to a child who’ll be alive in a hundred years?",
       "purpose": "Saying in their own words what matters",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Hi! I'm eleven. We've got all sorts of technology, but we still laugh and get scared and get bored, probably just like you. Take care!",
+          "quote": "Hi! I’m eleven. We’ve got all sorts of technology, but we still laugh and get scared and get bored, probably just like you. Take care!",
           "why": "A personal message that looks for what people have in common at any time.",
-          "next": "You're looking for what you share, even with a hundred years between you. What could we ask them at the end of the letter?"
+          "next": "You’re looking for what you share, even with a hundred years between you. What could we ask them at the end of the letter?"
         },
         {
           "tier": "strong",
-          "quote": "I'd write about my best friend and our jokes. And that I hope they've got someone like that too.",
-          "why": "The message is built on friendship and speaks straight to the person who'll read it.",
-          "next": "You're writing about friendship and thinking of them too. Which one story about your friend has to be in the letter?"
+          "quote": "I’d write about my best friend and our jokes. And that I hope they’ve got someone like that too.",
+          "why": "The message is built on friendship and speaks straight to the person who’ll read it.",
+          "next": "You’re writing about friendship and thinking of them too. Which one story about your friend has to be in the letter?"
         },
         {
           "tier": "partial",
           "quote": "My name, how old I am, and that I like football and pizza.",
           "why": "A practical introduction with useful facts, but without a deeper or wider thought.",
-          "next": "Now they'll know who wrote the letter. What's something you wish for that could go in as well?"
+          "next": "Now they’ll know who wrote the letter. What’s something you wish for that could go in as well?"
         },
         {
           "tier": "partial",
-          "quote": "Um, I'd write... hi! And something about school and my pets?",
+          "quote": "Um, I’d write... hi! And something about school and my pets?",
           "why": "The child is starting to put a message together, but hesitantly, and with facts rather than meaning.",
-          "next": "There's a lot to write about school and pets. Which story about your pet would make them laugh?"
+          "next": "There’s a lot to write about school and pets. Which story about your pet would make them laugh?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know what to write. Maybe just \"Hello, children of the future\"?",
-          "why": "The child isn't sure what would be important to pass on across time.",
-          "next": "We've got the greeting. Let's add one sentence together: \"Where we live, right now...\" How would it go on?"
+          "quote": "I don’t know what to write. Maybe just “Hello, children of the future”?",
+          "why": "The child isn’t sure what would be important to pass on across time.",
+          "next": "We’ve got the greeting. Let’s add one sentence together: “Where we live, right now...” How would it go on?"
         },
         {
           "tier": "needs",
-          "quote": "Maybe I'd ask them what it's like in the future? And if they've got flying cars?",
-          "why": "The message is only a question for now. It doesn't say anything about the child or their world yet.",
-          "next": "Questions belong in a letter. Let's think together: what might they want to ask us, and what would we write back?"
+          "quote": "Maybe I’d ask them what it’s like in the future? And if they’ve got flying cars?",
+          "why": "The message is only a question for now. It doesn’t say anything about the child or their world yet.",
+          "next": "Questions belong in a letter. Let’s think together: what might they want to ask us, and what would we write back?"
         }
       ]
     },
@@ -246,45 +246,45 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Old photos, letters written by hand and a coin or something. I'd be surprised that they got as excited about the radio as we do about phones.",
+          "quote": "Old photos, letters written by hand and a coin or something. I’d be surprised that they got as excited about the radio as we do about phones.",
           "why": "The picture is based on history, and the child notices that every age admires its own inventions.",
-          "next": "You're comparing their radio with our phones. Which of our things will be completely ordinary in a hundred years?"
+          "next": "You’re comparing their radio with our phones. Which of our things will be completely ordinary in a hundred years?"
         },
         {
           "tier": "strong",
-          "quote": "A ball, a toy train and a school book. And I'd be surprised they were scared of tests too, they just didn't have the internet.",
+          "quote": "A ball, a toy train and a school book. And I’d be surprised they were scared of tests too, they just didn’t have the internet.",
           "why": "The answer sees different things but the same feelings.",
           "next": "The things are different, but being scared of tests is the same. What else would we have in common with those children?"
         },
         {
           "tier": "partial",
-          "quote": "Probably old toys, pictures and coins. Maybe a letter. I'd be surprised how different it all looks.",
+          "quote": "Probably old toys, pictures and coins. Maybe a letter. I’d be surprised how different it all looks.",
           "why": "Sensible guesses about the objects, but the surprise is vague and unfinished.",
-          "next": "You're naming things they were fond of. Which one would be the most interesting to hold, and why?"
+          "next": "You’re naming things they were fond of. Which one would be the most interesting to hold, and why?"
         },
         {
           "tier": "partial",
-          "quote": "There'd probably be toys, old clothes and maybe a radio? And I'd be surprised how old it all is.",
-          "why": "The guesses are sensible. What's missing is why anyone would put those things in a capsule.",
+          "quote": "There’d probably be toys, old clothes and maybe a radio? And I’d be surprised how old it all is.",
+          "why": "The guesses are sensible. What’s missing is why anyone would put those things in a capsule.",
           "next": "It would all be very old. Why do you think they buried those things, and what did they want to show us?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know... maybe old stuff? Like dinosaur bones?",
+          "quote": "I don’t know... maybe old stuff? Like dinosaur bones?",
           "why": "The child is mixing up digging for ancient things with a time capsule, where people put in things from their own lives on purpose.",
-          "next": "People bury things from their own day, and bones are much older. Let's guess together: what was in a child's room back then?"
+          "next": "People bury things from their own day, and bones are much older. Let’s guess together: what was in a child’s room back then?"
         },
         {
           "tier": "needs",
-          "quote": "Maybe a book? I'm not sure what would be in there.",
+          "quote": "Maybe a book? I’m not sure what would be in there.",
           "why": "One unsure guess, without a picture yet of how people lived then.",
-          "next": "There could easily be a book. Let's start from your room together: what in it would a child from back then not recognise at all?"
+          "next": "There could easily be a book. Let’s start from your room together: what in it would a child from back then not recognise at all?"
         }
       ]
     }
   ],
-  "wrapup": "There's already something in our capsule that says a lot about you, and we also know what stays just yours. Things that seem completely ordinary to us today will be interesting to somebody one day. What from today would be worth putting away?",
+  "wrapup": "There’s already something in our capsule that says a lot about you, and we also know what stays just yours. Things that seem completely ordinary to us today will be interesting to somebody one day. What from today would be worth putting away?",
   "takeaway": "When you get into bed, say one thing from the day that you want to remember.",
-  "research": "G. Whitehurst and colleagues (1988) found that two- to three-year-olds' language grew faster when their parents asked open questions while sharing a book and built on the answers. With older children, this effect tends to be smaller. What we take from the study is the way you ask the questions. It didn't look at time capsules.",
+  "research": "G. Whitehurst and colleagues (1988) found that two- to three-year-olds’ language grew faster when their parents asked open questions while sharing a book and built on the answers. With older children, this effect tends to be smaller. What we take from the study is the way you ask the questions. It didn’t look at time capsules.",
   "stimulusKind": "read"
 }

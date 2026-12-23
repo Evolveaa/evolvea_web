@@ -19,51 +19,51 @@
     "Metacognitive reflection",
     "Working towards a goal"
   ],
-  "materials": "Paper and a pencil (optional: a planning sheet with the headings Project, Steps, Possible Problems, What Happened, What I'll Do Next Time)",
-  "setup": "Today, pick a small project that you can do at home in about twenty minutes. You could tidy a shelf, build something out of LEGO, decorate a corner of your room or mend something that's broken. First we'll plan it together, then you'll get going, and at the end we'll talk about how it went.",
+  "materials": "Paper and a pencil (optional: a planning sheet with the headings Project, Steps, Possible Problems, What Happened, What I’ll Do Next Time)",
+  "setup": "Today, pick a small project that you can do at home in about twenty minutes. You could tidy a shelf, build something out of LEGO, decorate a corner of your room or mend something that’s broken. First we’ll plan it together, then you’ll get going, and at the end we’ll talk about how it went.",
   "stimulusLabel": "Text to read aloud",
-  "stimulus": "Ten-year-old Maya decides to tidy her bookshelf. The books are all mixed up, some of them are upside down and there's a little pile on the floor. Maya thinks: \"I want it to look nice and be in order, so I can find my books easily.\"\n\nShe makes a plan: I'll sort them by size, stand them upright, and maybe put my favourites at eye level. She thinks ahead: \"I might drop some books, and I'll have to work out where each one goes.\"\n\nShe starts sorting. Halfway through, she finds a book she'd completely forgotten about, and it all takes longer than she expected. But she keeps going, and in the end the shelf is tidy and Maya is proud of herself.\n\nWhen she thinks about it afterwards, she realises: \"The plan helped, but it took longer than I thought. Next time I'll give myself more time.\"",
+  "stimulus": "Ten-year-old Maya decides to tidy her bookshelf. The books are all mixed up, some of them are upside down and there’s a little pile on the floor. Maya thinks: “I want it to look nice and be in order, so I can find my books easily.”\n\nShe makes a plan: I’ll sort them by size, stand them upright, and maybe put my favourites at eye level. She thinks ahead: “I might drop some books, and I’ll have to work out where each one goes.”\n\nShe starts sorting. Halfway through, she finds a book she’d completely forgotten about, and it all takes longer than she expected. But she keeps going, and in the end the shelf is tidy and Maya is proud of herself.\n\nWhen she thinks about it afterwards, she realises: “The plan helped, but it took longer than I thought. Next time I’ll give myself more time.”",
   "questions": [
     {
       "type": "open",
-      "text": "What project do you want to do? Tell me what it looks like now, and what you want it to look like when you've finished.",
+      "text": "What project do you want to do? Tell me what it looks like now, and what you want it to look like when you’ve finished.",
       "purpose": "Making the goal clear enough to picture",
       "answers": [
         {
           "tier": "strong",
-          "quote": "I want to tidy my desk. There's paper everywhere and my pens are all over the place. I want everything to have its own spot so I can find stuff.",
+          "quote": "I want to tidy my desk. There’s paper everywhere and my pens are all over the place. I want everything to have its own spot so I can find stuff.",
           "why": "A clear, specific description of how it is now and how it should be, with a personal reason.",
           "next": "You know what it looks like now and what it should look like after. What needs doing first?"
         },
         {
           "tier": "strong",
-          "quote": "I'm going to build a den out of blankets and chairs. It'll be so cool when it's done.",
+          "quote": "I’m going to build a den out of blankets and chairs. It’ll be so cool when it’s done.",
           "why": "A clear choice, made with enthusiasm. The child can picture the result, even without saying much about how things are now.",
-          "next": "A den out of blankets and chairs. What do you need for it, and how will you know it's finished?"
+          "next": "A den out of blankets and chairs. What do you need for it, and how will you know it’s finished?"
         },
         {
           "tier": "partial",
-          "quote": "I want to tidy my toy box. It's a mess and I want it neat.",
-          "why": "The basic idea is right, but details are missing. The child hasn't said what \"neat\" looks like.",
-          "next": "You want the box to be neat. What's in there now that shouldn't be, and where will things go afterwards?"
+          "quote": "I want to tidy my toy box. It’s a mess and I want it neat.",
+          "why": "The basic idea is right, but details are missing. The child hasn’t said what “neat” looks like.",
+          "next": "You want the box to be neat. What’s in there now that shouldn’t be, and where will things go afterwards?"
         },
         {
           "tier": "partial",
           "quote": "Um... maybe tidy my room? Or sort out my bookshelf.",
-          "why": "The child offers options, but hasn't picked one or described how it is now and how it should be.",
-          "next": "You've got two ideas there. Which one do you fancy more, and why?"
+          "why": "The child offers options, but hasn’t picked one or described how it is now and how it should be.",
+          "next": "You’ve got two ideas there. Which one do you fancy more, and why?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know... tidy some stuff?",
-          "why": "Very vague. There's no specific project yet and no idea of what should change.",
-          "next": "There's plenty that could be tidied, so let's choose together. Which shelf, box or corner bothers you the most?"
+          "quote": "I don’t know... tidy some stuff?",
+          "why": "Very vague. There’s no specific project yet and no idea of what should change.",
+          "next": "There’s plenty that could be tidied, so let’s choose together. Which shelf, box or corner bothers you the most?"
         },
         {
           "tier": "needs",
-          "quote": "Mend my bike... or paint something... I don't know.",
-          "why": "The child is wavering and hasn't pictured either option. They need some support with choosing.",
-          "next": "You could do either. Let's compare them together: which one would fit into twenty minutes?"
+          "quote": "Mend my bike... or paint something... I don’t know.",
+          "why": "The child is wavering and hasn’t pictured either option. They need some support with choosing.",
+          "next": "You could do either. Let’s compare them together: which one would fit into twenty minutes?"
         }
       ]
     },
@@ -74,99 +74,99 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "First I'll take all the books off the shelf. Then I'll sort them into piles: big, medium and small. And then I'll stand them back up, with the tallest at the end.",
+          "quote": "First I’ll take all the books off the shelf. Then I’ll sort them into piles: big, medium and small. And then I’ll stand them back up, with the tallest at the end.",
           "why": "A logical order and three clear steps with specific actions.",
           "next": "Three steps, and each one follows on from the last. Which do you think will take the longest?"
         },
         {
           "tier": "strong",
-          "quote": "First I'll get all the blankets and cushions. Then I'll make walls out of the chairs. And then I'll put the blankets over the top.",
+          "quote": "First I’ll get all the blankets and cushions. Then I’ll make walls out of the chairs. And then I’ll put the blankets over the top.",
           "why": "Clear steps that follow on from each other, specific enough to picture and to do.",
-          "next": "Walls first and only then the roof, there's a reason for that order. What do you need close by before you start?"
+          "next": "Walls first and only then the roof, there’s a reason for that order. What do you need close by before you start?"
         },
         {
           "tier": "partial",
-          "quote": "First I'll tip the toy box out. Then I'll put the toys back in a nice way. And then I'm finished, I guess?",
-          "why": "Two steps are clear, but \"in a nice way\" is vague and the plan feels unfinished.",
-          "next": "Tip it out and put it back. What does \"a nice way\" mean for you, and how will you decide what goes where?"
+          "quote": "First I’ll tip the toy box out. Then I’ll put the toys back in a nice way. And then I’m finished, I guess?",
+          "why": "Two steps are clear, but “in a nice way” is vague and the plan feels unfinished.",
+          "next": "Tip it out and put it back. What does “a nice way” mean for you, and how will you decide what goes where?"
         },
         {
           "tier": "partial",
-          "quote": "I'll start tidying and keep going till it's done.",
+          "quote": "I’ll start tidying and keep going till it’s done.",
           "why": "The child knows where it starts and ends, but the steps in between and the specific actions are missing.",
           "next": "You want to see it through to the end. What do you do first when you tidy: throw away, sort or put away?"
         },
         {
           "tier": "needs",
-          "quote": "Um... I'll just pick things up and put them in piles?",
-          "why": "Vague. There's no clear order of steps and no rule to go by yet.",
-          "next": "Pick up and put in piles, that's two steps already. Let's find the third one together: what happens to the piles?"
+          "quote": "Um... I’ll just pick things up and put them in piles?",
+          "why": "Vague. There’s no clear order of steps and no rule to go by yet.",
+          "next": "Pick up and put in piles, that’s two steps already. Let’s find the third one together: what happens to the piles?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know what the steps are. You tell me what to do.",
-          "why": "The child hands the planning over and doesn't try to put the steps in order.",
-          "next": "Let's find the first step together. Imagine you're standing right there: what do your hands do first?"
+          "quote": "I don’t know what the steps are. You tell me what to do.",
+          "why": "The child hands the planning over and doesn’t try to put the steps in order.",
+          "next": "Let’s find the first step together. Imagine you’re standing right there: what do your hands do first?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "What problems do you think might come up while you're doing it? What could slow you down or get in the way?",
+      "text": "What problems do you think might come up while you’re doing it? What could slow you down or get in the way?",
       "purpose": "Predicting obstacles and thinking ahead",
       "answers": [
         {
           "tier": "strong",
-          "quote": "The books are heavy, I might drop them. And I bet I'll find something I'd forgotten about and start reading it.",
-          "why": "Two real obstacles, one in the books and one in the child's own curiosity.",
-          "next": "You're even allowing for getting lost in a book. What will you do if that really happens?"
+          "quote": "The books are heavy, I might drop them. And I bet I’ll find something I’d forgotten about and start reading it.",
+          "why": "Two real obstacles, one in the books and one in the child’s own curiosity.",
+          "next": "You’re even allowing for getting lost in a book. What will you do if that really happens?"
         },
         {
           "tier": "strong",
-          "quote": "It might take longer than I think, because I'll have to move stuff. And my little brother might come in and mess it up or bother me.",
-          "why": "Two likely problems. The child is aware of time and of what's going on around them.",
-          "next": "You're allowing for time and for your brother. What could you do beforehand so he doesn't bother you?"
+          "quote": "It might take longer than I think, because I’ll have to move stuff. And my little brother might come in and mess it up or bother me.",
+          "why": "Two likely problems. The child is aware of time and of what’s going on around them.",
+          "next": "You’re allowing for time and for your brother. What could you do beforehand so he doesn’t bother you?"
         },
         {
           "tier": "partial",
           "quote": "The blankets might not stay up, and I might not have enough chairs.",
-          "why": "The child gives real obstacles, but doesn't think further about time or how hard it will be.",
-          "next": "The blankets might fall down, that's true. What could you use to hold them up?"
+          "why": "The child gives real obstacles, but doesn’t think further about time or how hard it will be.",
+          "next": "The blankets might fall down, that’s true. What could you use to hold them up?"
         },
         {
           "tier": "partial",
-          "quote": "Um, maybe things will be hard to move? And maybe I'll get tired?",
-          "why": "The child senses that it will take effort, but isn't specific. Thinking ahead is just beginning.",
+          "quote": "Um, maybe things will be hard to move? And maybe I’ll get tired?",
+          "why": "The child senses that it will take effort, but isn’t specific. Thinking ahead is just beginning.",
           "next": "You might get tired, and we can plan for that. What will you do when you feel it coming?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know... probably nothing bad will happen.",
-          "why": "The child doesn't predict any obstacles and expects everything to go smoothly.",
-          "next": "Maybe it'll go smoothly. Let's think of something similar you've done together: did it take longer or shorter than you expected?"
+          "quote": "I don’t know... probably nothing bad will happen.",
+          "why": "The child doesn’t predict any obstacles and expects everything to go smoothly.",
+          "next": "Maybe it’ll go smoothly. Let’s think of something similar you’ve done together: did it take longer or shorter than you expected?"
         },
         {
           "tier": "needs",
-          "quote": "It'll probably be hard.",
+          "quote": "It’ll probably be hard.",
           "why": "A vague worry without specific obstacles or a reason.",
-          "next": "It might be hard. Let's go through your steps together: which one looks the hardest?"
+          "next": "It might be hard. Let’s go through your steps together: which one looks the hardest?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Now off you go. I'm nearby if you need me. There's no rush, and I'll come and have a look in a few minutes.",
+      "text": "Now off you go. I’m nearby if you need me. There’s no rush, and I’ll come and have a look in a few minutes.",
       "aid": {
         "kind": "parent",
-        "text": "Your child now works for about 20 minutes. Step in as little as you can. Then choose the option that's closest to what you saw."
+        "text": "Your child now works for about 20 minutes. Step in as little as you can. Then choose the option that’s closest to what you saw."
       },
-      "purpose": "Trying the plan out for real and noticing how it's going",
+      "purpose": "Trying the plan out for real and noticing how it’s going",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Okay, I'm ready! I'll start by sorting the books, like I said. [Your child starts, works independently and with focus, and keeps an eye on how it's going.]",
-          "why": "The child takes charge and sticks to their plan, while noticing how it's going.",
-          "next": "You're going by your plan. Which step are you on right now?"
+          "quote": "Okay, I’m ready! I’ll start by sorting the books, like I said. [Your child starts, works independently and with focus, and keeps an eye on how it’s going.]",
+          "why": "The child takes charge and sticks to their plan, while noticing how it’s going.",
+          "next": "You’re going by your plan. Which step are you on right now?"
         },
         {
           "tier": "strong",
@@ -177,26 +177,26 @@
         {
           "tier": "partial",
           "quote": "[Your child works for a while, then asks for help with a heavy box or with getting one of the steps started.]",
-          "why": "The child is involved in the task and asks for help where there's a real obstacle.",
-          "next": "Asking for help is a step too, so let's do this bit together. Which bit could you do next without me?"
+          "why": "The child is involved in the task and asks for help where there’s a real obstacle.",
+          "next": "Asking for help is a step too, so let’s do this bit together. Which bit could you do next without me?"
         },
         {
           "tier": "partial",
           "quote": "[Your child starts, gets distracted, comes back to the task after a reminder and carries on with less focus.]",
           "why": "The child keeps going, but less independently and with more steering.",
-          "next": "You came back to it. Let's look at the plan: what's still left to do?"
+          "next": "You came back to it. Let’s look at the plan: what’s still left to do?"
         },
         {
           "tier": "needs",
           "quote": "[After a few minutes your child leaves the project and wants to do something else.]",
-          "why": "The work has stopped. It could be tiredness, a step that's too big, or that they've lost interest.",
-          "next": "I can see it's come to a stop. What's in the way: shall we find a smaller step together, or have a break?"
+          "why": "The work has stopped. It could be tiredness, a step that’s too big, or that they’ve lost interest.",
+          "next": "I can see it’s come to a stop. What’s in the way: shall we find a smaller step together, or have a break?"
         },
         {
           "tier": "needs",
-          "quote": "[Your child sits down and doesn't start. There's a plan, but they don't seem to know how to begin.]",
+          "quote": "[Your child sits down and doesn’t start. There’s a plan, but they don’t seem to know how to begin.]",
           "why": "The plan is ready, the first move is missing.",
-          "next": "Starting is often the hardest part. Let's do the first step together and then I'll step back: which one is it?"
+          "next": "Starting is often the hardest part. Let’s do the first step together and then I’ll step back: which one is it?"
         }
       ]
     },
@@ -207,9 +207,9 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "It took longer, because I kept finding books I'd forgotten about. The top shelf was the worst. But the steps went the way I'd planned them.",
+          "quote": "It took longer, because I kept finding books I’d forgotten about. The top shelf was the worst. But the steps went the way I’d planned them.",
           "why": "The child compares the plan clearly with what happened and is honest about what was hard and what worked.",
-          "next": "You're comparing the plan with what really happened. How much time would it need next time?"
+          "next": "You’re comparing the plan with what really happened. How much time would it need next time?"
         },
         {
           "tier": "strong",
@@ -225,70 +225,70 @@
         },
         {
           "tier": "partial",
-          "quote": "I just did it. I don't really remember what the steps were, but I finished.",
+          "quote": "I just did it. I don’t really remember what the steps were, but I finished.",
           "why": "The child finished the task, but hardly thought about how, or whether they stuck to the plan.",
-          "next": "It's finished, yes. Let's look back at your steps: which one really came first?"
+          "next": "It’s finished, yes. Let’s look back at your steps: which one really came first?"
         },
         {
           "tier": "needs",
-          "quote": "Um, I did something different. I just tidied up and didn't think about the steps.",
+          "quote": "Um, I did something different. I just tidied up and didn’t think about the steps.",
           "why": "The child dropped the plan without considering why, or what the difference means.",
-          "next": "Grown-ups' plans change too. Let's look at it together: when did it start to go differently?"
+          "next": "Grown-ups’ plans change too. Let’s look at it together: when did it start to go differently?"
         },
         {
           "tier": "needs",
-          "quote": "I didn't finish it because it was too hard.",
-          "why": "The child didn't finish the task, and the reason, \"it was too hard\", is vague.",
-          "next": "It was hard, I can see that. Let's look together at what's already done: where did it get stuck?"
+          "quote": "I didn’t finish it because it was too hard.",
+          "why": "The child didn’t finish the task, and the reason, “it was too hard”, is vague.",
+          "next": "It was hard, I can see that. Let’s look together at what’s already done: where did it get stuck?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "What do you know now that you didn't know before? What will you do the same next time, and what will you do differently?",
+      "text": "What do you know now that you didn’t know before? What will you do the same next time, and what will you do differently?",
       "purpose": "Choosing what to use again next time",
       "answers": [
         {
           "tier": "strong",
-          "quote": "That a plan helps, because I knew what to do first. But you need to leave more time. Next time I'll set a timer.",
+          "quote": "That a plan helps, because I knew what to do first. But you need to leave more time. Next time I’ll set a timer.",
           "why": "The child can name something specific they found out, sees what the plan was good for and suggests exact changes.",
-          "next": "You know what worked and what you'll change. Where else could you use a timer?"
+          "next": "You know what worked and what you’ll change. Where else could you use a timer?"
         },
         {
           "tier": "strong",
-          "quote": "That it's worth thinking about what might go wrong. When the blanket fell down, I already knew what to do. Next time I'd only call my friends in at the end.",
+          "quote": "That it’s worth thinking about what might go wrong. When the blanket fell down, I already knew what to do. Next time I’d only call my friends in at the end.",
           "why": "The child sees the point of thinking ahead and suggests a sensible change.",
-          "next": "You'd planned for it, so the blanket didn't catch you out. Where else would it be worth asking \"what if\"?"
+          "next": "You’d planned for it, so the blanket didn’t catch you out. Where else would it be worth asking “what if”?"
         },
         {
           "tier": "partial",
-          "quote": "That I can do hard things. It was tough but I didn't give up. Next time I might ask for help sooner if I need it.",
+          "quote": "That I can do hard things. It was tough but I didn’t give up. Next time I might ask for help sooner if I need it.",
           "why": "The child thinks about sticking at it and asking for help, but less about how the work was done.",
-          "next": "You stuck at it, and you know you can ask for help. How will you tell next time that it's the moment to ask?"
+          "next": "You stuck at it, and you know you can ask for help. How will you tell next time that it’s the moment to ask?"
         },
         {
           "tier": "partial",
-          "quote": "That... um... it was harder than I thought? And next time I'd probably just do the same again?",
-          "why": "The child notices that it was hard, but there's little sign of what they found out or would change.",
+          "quote": "That... um... it was harder than I thought? And next time I’d probably just do the same again?",
+          "why": "The child notices that it was hard, but there’s little sign of what they found out or would change.",
           "next": "It was harder than it looked. Which part most of all, and what would help with it next time?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. I just did it.",
+          "quote": "I don’t know. I just did it.",
           "why": "Very little thinking about their own actions. For the child, it was simply something to get done.",
-          "next": "Done and on to the next thing. Let's try one question together: where did the plan help you, and where did it get in the way?"
+          "next": "Done and on to the next thing. Let’s try one question together: where did the plan help you, and where did it get in the way?"
         },
         {
           "tier": "needs",
-          "quote": "That I'm no good at this sort of thing.",
+          "quote": "That I’m no good at this sort of thing.",
           "why": "The child puts the difficulty down to how they are, instead of taking something from how the work was done.",
-          "next": "You're upset that it wasn't easy. Let's look at the plan together, not at you: which step would we change next time?"
+          "next": "You’re upset that it wasn’t easy. Let’s look at the plan together, not at you: which step would we change next time?"
         }
       ]
     }
   ],
-  "wrapup": "First there was a plan, then the work, and at the end a look back. If something took longer or the plan changed, that's all right. Now we know about it and can allow for it next time. What have you got coming up this week that could do with a short plan?",
+  "wrapup": "First there was a plan, then the work, and at the end a look back. If something took longer or the plan changed, that’s all right. Now we know about it and can allow for it next time. What have you got coming up this week that could do with a short plan?",
   "takeaway": "Before you start something, tell yourself the first three steps.",
-  "research": "A review of 48 school programmes (de Boer et al., 2018) found that pupils who learned to plan, monitor and evaluate their own learning had better results, even after the programme had ended. That was longer training at school. One project at home can't promise an effect like that, but it does let your child try out the whole process for real.",
+  "research": "A review of 48 school programmes (de Boer et al., 2018) found that pupils who learned to plan, monitor and evaluate their own learning had better results, even after the programme had ended. That was longer training at school. One project at home can’t promise an effect like that, but it does let your child try out the whole process for real.",
   "stimulusKind": "read"
 }

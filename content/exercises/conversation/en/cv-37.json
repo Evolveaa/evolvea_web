@@ -18,50 +18,50 @@
     "Changing your mind based on evidence"
   ],
   "materials": "Optional: two paper planes, one made of thin paper and one of thick drawing paper",
-  "setup": "I'm going to read you a short story about two paper planes. At first glance, it all looks perfectly clear. We're going to take a second look. You can change your mind whenever you like.",
+  "setup": "I’m going to read you a short story about two paper planes. At first glance, it all looks perfectly clear. We’re going to take a second look. You can change your mind whenever you like.",
   "stimulusLabel": "Story to read aloud",
-  "stimulus": "Emma and Jacob folded two paper planes together, both from the same instructions. Emma's was made of thin paper, Jacob's of thick drawing paper.\n\nEmma handed her plane to Dad. Dad climbed up on the sofa, which is normally not allowed in their house, swung his arm back and threw. The plane flew right across the living room and stuck in the rubber plant.\n\nThen it was Jacob's turn. He stood on the carpet and threw his plane himself. It made a little curve in the air and landed on his slipper.\n\n\"There you go!\" cried Emma. \"Thin paper is better! From now on we're only using thin paper.\"\n\nJacob picked the plane up off his slipper. He looked at it. Then he looked at Dad, who was still standing on the sofa as if he'd just won the world championship. And then at his own bit of carpet.\n\n\"Hang on,\" he said. \"I'm not so sure it was the paper.\"",
+  "stimulus": "Emma and Jacob folded two paper planes together, both from the same instructions. Emma’s was made of thin paper, Jacob’s of thick drawing paper.\n\nEmma handed her plane to Dad. Dad climbed up on the sofa, which is normally not allowed in their house, swung his arm back and threw. The plane flew right across the living room and stuck in the rubber plant.\n\nThen it was Jacob’s turn. He stood on the carpet and threw his plane himself. It made a little curve in the air and landed on his slipper.\n\n“There you go!” cried Emma. “Thin paper is better! From now on we’re only using thin paper.”\n\nJacob picked the plane up off his slipper. He looked at it. Then he looked at Dad, who was still standing on the sofa as if he’d just won the world championship. And then at his own bit of carpet.\n\n“Hang on,” he said. “I’m not so sure it was the paper.”",
   "questions": [
     {
       "type": "open",
-      "text": "Why do you think Emma's plane flew further? Tell me the first thing that comes to mind, and show me on your fingers how sure you are. One finger is just a guess, five means certain.",
+      "text": "Why do you think Emma’s plane flew further? Tell me the first thing that comes to mind, and show me on your fingers how sure you are. One finger is just a guess, five means certain.",
       "purpose": "Putting a first explanation into words and judging how certain it is",
       "answers": [
         {
           "tier": "strong",
           "quote": "Probably because Dad threw it. Three fingers, because the paper was different too.",
           "why": "The child has an explanation and leaves room for another possibility.",
-          "next": "You've got one reason and another in reserve. I'll remember those three fingers. What would we need to find out to add a fourth?"
+          "next": "You’ve got one reason and another in reserve. I’ll remember those three fingers. What would we need to find out to add a fourth?"
         },
         {
           "tier": "strong",
-          "quote": "Thin paper's lighter, so it flies for longer. But only two fingers, I haven't tried it.",
+          "quote": "Thin paper’s lighter, so it flies for longer. But only two fingers, I haven’t tried it.",
           "why": "The child knows their explanation is still an untested idea.",
-          "next": "You're telling me your idea, and also that it hasn't been tested yet. I'll remember two fingers. How could we test it?"
+          "next": "You’re telling me your idea, and also that it hasn’t been tested yet. I’ll remember two fingers. How could we test it?"
         },
         {
           "tier": "partial",
           "quote": "Because it was made of thin paper.",
-          "why": "The explanation is possible, but we don't know yet how sure the child is.",
-          "next": "That's a possible explanation. How many fingers would you give it, and why that many?"
+          "why": "The explanation is possible, but we don’t know yet how sure the child is.",
+          "next": "That’s a possible explanation. How many fingers would you give it, and why that many?"
         },
         {
           "tier": "partial",
           "quote": "Five fingers! It was definitely the paper.",
           "why": "The child is very sure, although there were only two throws in the story.",
-          "next": "Five fingers, I'll remember that. Which bit of the story convinced you most?"
+          "next": "Five fingers, I’ll remember that. Which bit of the story convinced you most?"
         },
         {
           "tier": "needs",
-          "quote": "Because Emma's better at stuff.",
+          "quote": "Because Emma’s better at stuff.",
           "why": "The child is talking about what Emma is like, not about what happened during the throw.",
-          "next": "Maybe she is. Let's go back to that first throw together. What was going on just before the plane took off?"
+          "next": "Maybe she is. Let’s go back to that first throw together. What was going on just before the plane took off?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know, I'm not a pilot.",
+          "quote": "I don’t know, I’m not a pilot.",
           "why": "The child thinks you need to be an expert to answer.",
-          "next": "No pilot needed, a guess is enough to start with. Let's picture that first throw together. What might have helped the plane?"
+          "next": "No pilot needed, a guess is enough to start with. Let’s picture that first throw together. What might have helped the plane?"
         }
       ]
     },
@@ -82,9 +82,9 @@
         },
         {
           "tier": "strong",
-          "quote": "Dad's stronger and he was higher up, and the paper was different. And they only threw once, that's not enough.",
-          "why": "The child found the differences and also noticed that there weren't many throws.",
-          "next": "You're adding the number of throws to the list. What sort of things can happen when we only throw once?"
+          "quote": "Dad’s stronger and he was higher up, and the paper was different. And they only threw once, that’s not enough.",
+          "why": "The child found the differences and also noticed that there weren’t many throws.",
+          "next": "You’re adding the number of throws to the list. What sort of things can happen when we only throw once?"
         },
         {
           "tier": "partial",
@@ -95,73 +95,73 @@
         {
           "tier": "partial",
           "quote": "Dad was on the sofa and Jacob was on the carpet.",
-          "why": "The child found a difference Emma missed, but hasn't mentioned the others yet.",
-          "next": "They were in different places, and Emma didn't mention that. What else was different, if you picture both planes close up?"
+          "why": "The child found a difference Emma missed, but hasn’t mentioned the others yet.",
+          "next": "They were in different places, and Emma didn’t mention that. What else was different, if you picture both planes close up?"
         },
         {
           "tier": "needs",
           "quote": "One went far and the other one just dropped.",
           "why": "The child described the result, not what came before it.",
-          "next": "That's what we saw at the end. Let's picture the moment just before each throw. What was it like for the first plane, and what about the second?"
+          "next": "That’s what we saw at the end. Let’s picture the moment just before each throw. What was it like for the first plane, and what about the second?"
         },
         {
           "tier": "needs",
           "quote": "Nothing, they both followed the instructions.",
           "why": "The child noticed what was the same, but not the differences yet.",
-          "next": "The instructions really were the same, and that matters too. I'll read both throws again and we'll put up a finger together for every difference. Shall we?"
+          "next": "The instructions really were the same, and that matters too. I’ll read both throws again and we’ll put up a finger together for every difference. Shall we?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "What if Dad had thrown Jacob's plane from the sofa too? What are all the things that could have happened, and what would they tell us?",
+      "text": "What if Dad had thrown Jacob’s plane from the sofa too? What are all the things that could have happened, and what would they tell us?",
       "aid": {
         "kind": "parent",
-        "text": "If the thick plane also flew a long way, the paper probably wasn't the main reason.\nIf it dropped straight away, Emma's idea would be more likely.\nBut one throw isn't enough, it could just be chance."
+        "text": "If the thick plane also flew a long way, the paper probably wasn’t the main reason.\nIf it dropped straight away, Emma’s idea would be more likely.\nBut one throw isn’t enough, it could just be chance."
       },
       "purpose": "Thinking through different results and saying what they would mean",
       "answers": [
         {
           "tier": "strong",
-          "quote": "If it went far, then it probably wasn't the paper. If it dropped, maybe Emma's right.",
+          "quote": "If it went far, then it probably wasn’t the paper. If it dropped, maybe Emma’s right.",
           "why": "The child thought through two results and said what each one means.",
-          "next": "You've got two endings and an explanation for each. And what would we think if it only got halfway across the room?"
+          "next": "You’ve got two endings and an explanation for each. And what would we think if it only got halfway across the room?"
         },
         {
           "tier": "strong",
-          "quote": "Then only the paper would be different. So we'd see what the paper does.",
-          "why": "The child understood that a cause is easier to find when there's only one difference.",
-          "next": "There's just one difference left, so that's the one we can look at. Would one throw be enough for that?"
+          "quote": "Then only the paper would be different. So we’d see what the paper does.",
+          "why": "The child understood that a cause is easier to find when there’s only one difference.",
+          "next": "There’s just one difference left, so that’s the one we can look at. Would one throw be enough for that?"
         },
         {
           "tier": "partial",
-          "quote": "It'd go far, because Dad's strong.",
+          "quote": "It’d go far, because Dad’s strong.",
           "why": "The child has one possibility and a reason, the other is still missing.",
           "next": "Dad would give it some extra power. And if it still dropped right next to the sofa, what would that tell us?"
         },
         {
           "tier": "partial",
-          "quote": "It'd drop. Drawing paper's heavy.",
-          "why": "The child has one possibility but hasn't thought through the opposite one yet.",
+          "quote": "It’d drop. Drawing paper’s heavy.",
+          "why": "The child has one possibility but hasn’t thought through the opposite one yet.",
           "next": "That could happen too. And if it did make it all the way to the rubber plant, what would we think about the paper?"
         },
         {
           "tier": "needs",
-          "quote": "He'd hit the rubber plant again.",
-          "why": "The child was caught by the funny part and hasn't said yet what it would mean.",
-          "next": "Poor rubber plant! Let's picture it together: now Jacob's plane is sticking out of it too. What would Emma say to that?"
+          "quote": "He’d hit the rubber plant again.",
+          "why": "The child was caught by the funny part and hasn’t said yet what it would mean.",
+          "next": "Poor rubber plant! Let’s picture it together: now Jacob’s plane is sticking out of it too. What would Emma say to that?"
         },
         {
           "tier": "needs",
-          "quote": "You can't know, because he didn't throw it.",
-          "why": "The child is right, we don't know the result. The next step is to imagine the possibilities.",
-          "next": "True, we can't know. But we can imagine it together. You choose: does it fly far, or does it drop?"
+          "quote": "You can’t know, because he didn’t throw it.",
+          "why": "The child is right, we don’t know the result. The next step is to imagine the possibilities.",
+          "next": "True, we can’t know. But we can imagine it together. You choose: does it fly far, or does it drop?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Invent a test that would really tell us whether it's the paper. What has to stay the same, and what's the one thing you'd change?",
+      "text": "Invent a test that would really tell us whether it’s the paper. What has to stay the same, and what’s the one thing you’d change?",
       "aid": {
         "kind": "parent",
         "text": "A fair test: the same person throws from the same spot, equally hard each time, and each plane flies several times. Only the paper is different.\nIf you feel like it, fold some planes and try it out straight away. From the floor, not the sofa."
@@ -170,21 +170,21 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Dad throws them both from the sofa, five times each. Only the paper's different.",
+          "quote": "Dad throws them both from the sofa, five times each. Only the paper’s different.",
           "why": "The child changed just one thing and wants to repeat the throws.",
-          "next": "Only the paper changes, and there's more than one throw. How will we tell which one flies further when every throw comes out a bit different?"
+          "next": "Only the paper changes, and there’s more than one throw. How will we tell which one flies further when every throw comes out a bit different?"
         },
         {
           "tier": "strong",
-          "quote": "I'll throw them, always from the same line and always just as hard. And I'll swap them round: thin, thick, thin, thick.",
+          "quote": "I’ll throw them, always from the same line and always just as hard. And I’ll swap them round: thin, thick, thin, thick.",
           "why": "The child keeps the place, the person and the strength of the throw the same and changes only the paper.",
           "next": "Same line, same hand, same strength. Which of those will be hardest to keep the same?"
         },
         {
           "tier": "partial",
-          "quote": "We'll throw them again.",
+          "quote": "We’ll throw them again.",
           "why": "Repeating the throws is a good start, the conditions still need to be set.",
-          "next": "More throws will help us. Who's going to throw, and where from, to make it fair?"
+          "next": "More throws will help us. Who’s going to throw, and where from, to make it fair?"
         },
         {
           "tier": "partial",
@@ -194,15 +194,15 @@
         },
         {
           "tier": "needs",
-          "quote": "Let's make a giant plane and throw it off the balcony!",
-          "why": "The child would change several things at once, so we wouldn't find the cause.",
+          "quote": "Let’s make a giant plane and throw it off the balcony!",
+          "why": "The child would change several things at once, so we wouldn’t find the cause.",
           "next": "That would be quite a flight! But we only want to know what the paper does. So what shall we keep the same?"
         },
         {
           "tier": "needs",
-          "quote": "I don't feel like inventing anything.",
+          "quote": "I don’t feel like inventing anything.",
           "why": "Inventing a whole test in one go is a big job.",
-          "next": "You don't have to. I can do the inventing, and you stop me when it isn't fair: I throw the thin one and you throw the thick one. Shall we play?"
+          "next": "You don’t have to. I can do the inventing, and you stop me when it isn’t fair: I throw the thin one and you throw the thick one. Shall we play?"
         }
       ]
     },
@@ -211,94 +211,94 @@
       "text": "What result would show that Emma was wrong? And what do you think of your own first answer now?",
       "aid": {
         "kind": "parent",
-        "text": "Emma would be wrong if, in a fair test, the thick plane flew just as far or further.\nShe might also be right. We just can't tell from those two throws."
+        "text": "Emma would be wrong if, in a fair test, the thick plane flew just as far or further.\nShe might also be right. We just can’t tell from those two throws."
       },
       "purpose": "Saying what would disprove an idea, and going back to your own guess",
       "answers": [
         {
           "tier": "strong",
-          "quote": "If the thick one went just as far. I guessed the paper too, but now I'm only giving it two fingers.",
+          "quote": "If the thick one went just as far. I guessed the paper too, but now I’m only giving it two fingers.",
           "why": "The child knows what would disprove the idea and adjusted how sure they are.",
           "next": "Your guess is still the same, but how sure you are has changed. What took those fingers away?"
         },
         {
           "tier": "strong",
-          "quote": "If the thick one won. I still think it was because of Dad, but we'd have to test that too.",
-          "why": "The child wants to check their own idea, not only Emma's.",
-          "next": "You want to test your own idea just like Emma's. What would a test for Dad look like?"
+          "quote": "If the thick one won. I still think it was because of Dad, but we’d have to test that too.",
+          "why": "The child wants to check their own idea, not only Emma’s.",
+          "next": "You want to test your own idea just like Emma’s. What would a test for Dad look like?"
         },
         {
           "tier": "partial",
           "quote": "If the thick one went further.",
-          "why": "The child knows what would disprove Emma's idea. They haven't gone back to their own guess yet.",
+          "why": "The child knows what would disprove Emma’s idea. They haven’t gone back to their own guess yet.",
           "next": "That would surprise Emma. And your first answer? How many fingers would it get now?"
         },
         {
           "tier": "partial",
-          "quote": "I don't think that any more.",
+          "quote": "I don’t think that any more.",
           "why": "The child changed their mind, the reason is still missing.",
           "next": "Your opinion has moved. Which part of our chat made that happen?"
         },
         {
           "tier": "needs",
-          "quote": "Emma was wrong and Jacob's right.",
-          "why": "The child has already picked a winner, although the story hasn't settled it.",
-          "next": "Jacob made us think. Let's remember together what he said: that it wasn't the paper, or that he wasn't sure?"
+          "quote": "Emma was wrong and Jacob’s right.",
+          "why": "The child has already picked a winner, although the story hasn’t settled it.",
+          "next": "Jacob made us think. Let’s remember together what he said: that it wasn’t the paper, or that he wasn’t sure?"
         },
         {
           "tier": "needs",
           "quote": "So I got it wrong at the start.",
           "why": "The child sees changing their mind as a mistake.",
-          "next": "It was a first idea, and it gave us somewhere to start. Let's find one thing together: what do we know now that we didn't know at the beginning?"
+          "next": "It was a first idea, and it gave us somewhere to start. Let’s find one thing together: what do we know now that we didn’t know at the beginning?"
         }
       ]
     },
     {
       "type": "distancing",
-      "text": "When did someone last say, \"That's because...\", when it could have been something else as well? How could you check?",
+      "text": "When did someone last say, “That’s because...”, when it could have been something else as well? How could you check?",
       "purpose": "Looking for more than one cause in everyday life too",
       "answers": [
         {
           "tier": "strong",
-          "quote": "My brother said they lost because it was raining. But their goalie was missing too. I'd look at how they play when it's dry.",
+          "quote": "My brother said they lost because it was raining. But their goalie was missing too. I’d look at how they play when it’s dry.",
           "why": "The child found a second possible cause and worked out how to check the first one.",
           "next": "As well as the rain, you thought of the goalie. What would a match in the rain, but with the goalie, tell us?"
         },
         {
           "tier": "strong",
-          "quote": "I thought Nina was glaring at me because she was cross. But she just didn't have her glasses on. All I had to do was ask.",
+          "quote": "I thought Nina was glaring at me because she was cross. But she just didn’t have her glasses on. All I had to do was ask.",
           "why": "The child knows that a first explanation can be wrong about people too.",
           "next": "Sometimes the best test is a single question. How can you ask about something like that without it sounding mean?"
         },
         {
           "tier": "partial",
           "quote": "Granny says my head hurts because of my phone.",
-          "why": "The child found an example but hasn't looked for other possible causes yet.",
+          "why": "The child found an example but hasn’t looked for other possible causes yet.",
           "next": "It could be the phone. What else was different on the day your head hurt?"
         },
         {
           "tier": "partial",
           "quote": "They say it all the time at school.",
           "why": "The place is a good one, a particular example is missing.",
-          "next": "I expect there's a lot of it at school. Can you remember one thing that someone explained very quickly?"
+          "next": "I expect there’s a lot of it at school. Can you remember one thing that someone explained very quickly?"
         },
         {
           "tier": "needs",
-          "quote": "Nothing like that's happened.",
-          "why": "The child hasn't remembered an example like this yet.",
-          "next": "Never mind, let's make one up together: the TV remote isn't working. What are all the things it could be?"
+          "quote": "Nothing like that’s happened.",
+          "why": "The child hasn’t remembered an example like this yet.",
+          "next": "Never mind, let’s make one up together: the TV remote isn’t working. What are all the things it could be?"
         },
         {
           "tier": "needs",
           "quote": "Grown-ups are always right.",
-          "why": "The child relies on adults' explanations.",
+          "why": "The child relies on adults’ explanations.",
           "next": "I sometimes say the first thing that comes into my head too. Help me with something: the plant on the windowsill is wilting. What are all the things that could be causing it?"
         }
       ]
     }
   ],
-  "wrapup": "A first answer is a good place to start, you just don't have to stay there. Today we looked for everything that was different, and we came up with a test where only one thing changes. We don't know whether Emma is right. But we do know how we could find out.",
-  "takeaway": "When someone says \"that's why\", ask: \"What else could it have been?\"",
-  "research": "In laboratory experiments with five-year-olds (Engle and Walker, 2021), questions about how things could have turned out differently helped children stick more closely to what they had seen, even when it didn't fit what they had first believed. In a smaller study in a museum (Nyhout and colleagues, 2019), children aged 7 to 10 were slightly better at setting up fair tests after \"what if\" questions, but the result was statistically borderline. Neither study looked at a parent and child talking at home, so treat this exercise as a thinking game.",
+  "wrapup": "A first answer is a good place to start, you just don’t have to stay there. Today we looked for everything that was different, and we came up with a test where only one thing changes. We don’t know whether Emma is right. But we do know how we could find out.",
+  "takeaway": "When someone says “that’s why”, ask: “What else could it have been?”",
+  "research": "In laboratory experiments with five-year-olds (Engle and Walker, 2021), questions about how things could have turned out differently helped children stick more closely to what they had seen, even when it didn’t fit what they had first believed. In a smaller study in a museum (Nyhout and colleagues, 2019), children aged 7 to 10 were slightly better at setting up fair tests after “what if” questions, but the result was statistically borderline. Neither study looked at a parent and child talking at home, so treat this exercise as a thinking game.",
   "stimulusKind": "read"
 }

@@ -88,7 +88,7 @@ test("live exchange and the moment scene come straight from the exercise text", 
 
   // same structure in English
   const en = momentScene(en15 as unknown as ConversationExercise, 0);
-  assert.equal(en?.question, "Which one doesn't belong?");
+  assert.equal(en?.question, "Which one doesn’t belong?");
 
   const ex01 = sk01 as unknown as ConversationExercise;
   const live = liveExchange(ex01, { q: 1, tier: "strong", nth: 1 });
