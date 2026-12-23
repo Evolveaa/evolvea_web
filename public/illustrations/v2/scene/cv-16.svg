@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+<defs><linearGradient id="cv16-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdebd3"/><stop offset="1" stop-color="#fbdcb4"/></linearGradient></defs><rect width="480" height="360" fill="url(#cv16-sky)"/>
+<circle cx="112" cy="76" r="30" fill="#f3c66f"/>
+<g fill="#fff6e8"><rect x="268" y="44" width="78" height="20" rx="10"/><circle cx="298" cy="42" r="15"/><circle cx="319" cy="40" r="18"/></g>
+<path d="M0,128 Q240,108 480,128 V360 H0 Z" fill="#eeb27e"/><path d="M0,216 Q120,196 240,214 T480,206 V360 H0 Z" fill="#e29d68"/><path d="M0,300 Q140,282 270,300 T480,292 V360 H0 Z" fill="#d08853"/>
+<path d="M0,124 Q240,104 480,124 V138 q-15,14 -30,0 q-15,14 -30,-1 q-15,14 -30,-2 q-15,14 -30,-1 q-15,14 -30,-1 q-15,14 -30,-1 q-15,14 -30,0 q-15,14 -30,0 q-15,14 -30,0 q-15,14 -30,1 q-15,14 -30,1 q-15,14 -30,1 q-15,14 -30,1 q-15,14 -30,1 q-15,14 -30,1 q-15,14 -30,1 Z" fill="#76a583"/>
+<path d="M236,116 C240,98 234,84 238,66" fill="none" stroke="#5e8f6e" stroke-width="6" stroke-linecap="round"/><path d="M237,84 C216,86 202,74 200,56 C220,54 236,64 237,84 Z" fill="#5e8f6e"/><path d="M238,74 C240,54 256,42 274,44 C274,62 260,76 238,74 Z" fill="#76a583"/>
+<g transform="rotate(9 372 120)"><rect x="367" y="40" width="10" height="84" rx="4" fill="#a9724d"/><rect x="354" y="30" width="36" height="12" rx="6" fill="#d0574b"/><path d="M354,104 H390 V140 Q372,166 354,140 Z" fill="#8d9aa8"/><path d="M372,104 H390 V140 Q382,152 372,153 Z" fill="#75838f"/></g>
+<ellipse cx="240" cy="228" rx="142" ry="68" fill="#b97445"/>
+<ellipse cx="240" cy="277" rx="104" ry="9" fill="#8a4b2a" opacity=".35"/>
+<rect x="146" y="190" width="188" height="86" rx="16" fill="#4d93a0"/><path d="M146,246 H334 V260 Q334,276 318,276 H162 Q146,276 146,260 Z" fill="#3f7e8b"/>
+<rect x="138" y="172" width="204" height="32" rx="14" fill="#69aeb8"/><path d="M138,192 H342 Q340,204 328,204 H152 Q140,204 138,192 Z" fill="#4d93a0"/><rect x="156" y="178" width="70" height="6" rx="3" fill="#a5d3d8"/>
+<rect x="164" y="172" width="16" height="104" fill="#f3d9a4"/><rect x="300" y="172" width="16" height="104" fill="#f3d9a4"/>
+<circle cx="240" cy="223" r="34" fill="#e3b35b"/><circle cx="240" cy="223" r="27" fill="#fffaf0"/><path d="M229,209 H251 C251,218 243,219 243,223 C243,227 251,228 251,237 H229 C229,228 237,227 237,223 C237,219 229,218 229,209 Z" fill="#cfe4e6"/><path d="M233,214 H247 Q243,219 240,222 Q237,219 233,214 Z M230,237 Q240,224 250,237 Z" fill="#d9825b"/><path d="M227,207 H253 M227,239 H253" stroke="#a9724d" stroke-width="5" stroke-linecap="round"/>
+<g fill="#f7d3ac"><ellipse cx="58" cy="190" rx="16" ry="11"/><ellipse cx="428" cy="238" rx="19" ry="13"/><ellipse cx="410" cy="182" rx="8" ry="6"/><ellipse cx="124" cy="318" rx="15" ry="9"/></g>
+<path d="M54,262 q12,-20 24,0 t24,0" fill="none" stroke="#e58f8a" stroke-width="13" stroke-linecap="round"/><circle cx="102" cy="258" r="9" fill="#e58f8a"/><circle cx="104" cy="255" r="2.5" fill="#161f33"/>
+</svg>

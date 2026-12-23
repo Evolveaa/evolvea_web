@@ -20,20 +20,20 @@
     "Zaujatie pohľadu druhého"
   ],
   "materials": "Žiadne",
-  "setup": "Pozrieme sa spolu na jednu záhradu a ty budeš detektív. V tejto záhrade sa niečo stalo a pomocou stôp na obrázku zistíme, čo to bolo. Pozorne si prezri všetko, čo na ňom vidíš.",
+  "setup": "Pozrieme sa spolu na jednu záhradu a ty budeš detektív. Niečo sa v nej stalo, ale nikto pri tom nebol. Zostali len stopy. Pozorne si prezri celý obrázok.",
   "stimulusLabel": "Opis obrázka",
-  "stimulus": "Slnečná záhrada, skoré popoludnie. Vľavo od stredu je záhon so slnečnicami: väčšina stojí vysoko a je jasne žltá, ale tri alebo štyri uprostred sú ohnuté a pritlačené k tmavej zemi, ich stonky sú zreteľne prelomené. Vpravo od stredu leží v tráve na boku červená plechová krhla a pod ňou je ešte vidieť mláčku vody. V dolnej časti obrázka vedú zreteľné blatisté stopy psích labiek od polámaných slnečníc k otvorenej drevenej záhradnej bráne (na pravej strane obrázka). Brána je pootvorená. Okolo je dobre udržiavaný zeleninový záhon (paradajky, fazuľa), neporušený drevený plot, v pozadí záhradná chatka a modrá obloha. Celkovo je to slnečný deň, ale neporiadok (ohnuté kvety, rozliata voda, stopy labiek, otvorená brána) naznačuje, že sa tu pred chvíľou niečo dialo.",
+  "stimulus": "Slnečná záhrada. Uprostred záhona sú tri polámané slnečnice, ležia na zemi, ostatné stoja rovno. Vedľa leží prevrátená červená krhla a vyteká z nej voda do mláčky. Od polámaných slnečníc vedú blatisté stopy psích labiek k otvorenej bráne.\n\nČo sa v záhrade stalo, dieťaťu neprezrádzajte. Nechajte ho objavovať stopy vlastným tempom.",
   "questions": [
     {
       "type": "open",
       "text": "Čo ťa na tomto obrázku zaujalo ako prvé? Povedz mi, čo ti padlo do oka.",
-      "purpose": "Aktivuje zrakovú pozornosť a ešte pred odvodzovaním ukotví pozorovanie",
+      "purpose": "Pozorne sa pozerať ešte pred hádaním",
       "answers": [
         {
           "tier": "strong",
           "quote": "Slnečnice v strede sú všetky polámané a zvalené na zemi a vyzerajú úplne inak ako tie ostatné, čo stoja rovno.",
           "why": "Presné, konkrétne pozorovanie s porovnaním; dieťa dokáže udržať pozornosť.",
-          "next": "Presne tak! Rozdiel hneď vidíš. Teraz sa pozri na všetko okolo tých polámaných kvetov. Čo ešte vyzerá inak alebo nie je na svojom mieste?"
+          "next": "Rozdiel hneď vidíš. Teraz sa pozri na všetko okolo tých polámaných kvetov. Čo ešte vyzerá inak alebo nie je na svojom mieste?"
         },
         {
           "tier": "strong",
@@ -45,7 +45,7 @@
           "tier": "partial",
           "quote": "Hm, kvety sú popadané. A sú tam také stopy, asi od labiek, čo vedú preč.",
           "why": "Všíma si dva dôležité prvky, ale bližšie ich nerozvedie ani neopíše.",
-          "next": "Áno! Sú to stopy labiek. Aké zviera podľa teba zanechá takéto stopy? A kam tie stopy vedú?"
+          "next": "Áno. Sú to stopy labiek. Aké zviera podľa teba zanechá takéto stopy? A kam tie stopy vedú?"
         },
         {
           "tier": "partial",
@@ -70,25 +70,25 @@
     {
       "type": "wh",
       "text": "Pozri sa na slnečnice v strede záhrady. Čo sa im podľa teba stalo?",
-      "purpose": "Podporuje odvodzovanie príčiny z kľúčového detailu na obrázku",
+      "purpose": "Odvodiť príčinu z detailu na obrázku",
       "answers": [
         {
           "tier": "strong",
           "quote": "Niečo ich zrazilo a polámalo im stonky. Možno tadiaľ prebehlo zviera a pošliapalo ich.",
           "why": "Vymyslí vierohodnú príčinu aj spôsob, akým k škode došlo; spája ju so silou a pohybom.",
-          "next": "To je veľmi dobrý nápad. Aké zviera by mohlo bežať tak rýchlo a byť také ťažké, že by ich takto polámalo? Pozri sa na tie stopy na zemi."
+          "next": "Hľadáš silu, ktorá to dokáže. Aké zviera by to mohlo byť? Pozri sa aj na zem okolo."
         },
         {
           "tier": "strong",
           "quote": "Sú celé pošliapané. Myslím, že tadiaľ prebehol pes a podupal ich alebo tak.",
           "why": "Spája pošliapanie s pohybom zvieraťa; uvažuje o váhe a náraze.",
-          "next": "Pes, to je šikovná úvaha. Čo vidíš na zemi, čo by to potvrdzovalo?"
+          "next": "Myslíš si, že to bol pes. Čo na obrázku by to potvrdilo?"
         },
         {
           "tier": "partial",
           "quote": "Sú ohnuté. Možno fúkal veľmi silný vietor a zohol ich.",
-          "why": "Ponúka vierohodnú príčinu, ale nevysvetľuje, prečo sú stonky prelomené; menej sa opiera o to, čo je na obrázku.",
-          "next": "Vietor vie rastliny ohnúť, ale pozri, tieto stonky sú prelomené. Na to treba väčšiu silu, než má vietor. Čo iné by mohlo byť silné a ťažké?"
+          "why": "Ponúka vierohodnú príčinu, ale ešte neráta s tým, že ostatné slnečnice stoja rovno.",
+          "next": "Vietor vie kvety ohnúť. Pozri však, ostatné slnečnice stoja rovno. Čo mohlo zasiahnuť len tieto tri?"
         },
         {
           "tier": "partial",
@@ -113,13 +113,13 @@
     {
       "type": "recall",
       "text": "Vidíš tie odtlačky na zemi? Čo to je a čo nám prezrádzajú o tom, čo sa stalo?",
-      "purpose": "Prepája dôkaz z obrázka (stopy labiek) s príčinou; rozvíja odvodzovanie",
+      "purpose": "Prepojiť stopy labiek s tým, čo sa stalo",
       "answers": [
         {
           "tier": "strong",
           "quote": "To sú stopy labiek od psa. Začínajú pri polámaných kvetoch a vedú až k otvorenej bráne. Takže pes asi prebehol záhradou a potom utiekol.",
           "why": "Rozpozná stopy, zoradí udalosti a spojí dôkaz s príčinou; uvažuje v štruktúre príbehu (gramatika príbehu).",
-          "next": "Výborne! Celý príbeh máš pokope. Pes prišiel, prebehol záhradou a čo potom? Kam podľa teba odišiel?"
+          "next": "Čítaš stopy ako cestu od kvetov k bráne. Podľa čoho vidno, ktorým smerom ten pes bežal?"
         },
         {
           "tier": "strong",
@@ -131,7 +131,7 @@
           "tier": "partial",
           "quote": "Vyzerajú ako stopy od niečoho. Možno od psa.",
           "why": "Opatrne pomenuje a tipne správne; chýba istota aj postreh o smere stôp.",
-          "next": "Dobrý tip! Sú to psie stopy. Teraz ich sleduj prstom. Kam vedú?"
+          "next": "Sú to psie stopy. Teraz ich sleduj prstom. Kam vedú?"
         },
         {
           "tier": "partial",
@@ -149,20 +149,20 @@
           "tier": "needs",
           "quote": "Myslím, že tam niekto prešiel po blate.",
           "why": "Zamení pôvod stôp; myslí na ľudské šľapaje, nie na stopy zvieraťa.",
-          "next": "Pozrime sa na tvar. Tie stopy majú štyri malé prstíky a vankúšik, vidíš? To je stopa labky. Ktoré zviera má takéto labky?"
+          "next": "Aj človek nechá v blate stopu. Pozrime sa spolu na jej tvar: vidíš malé prstíky a vankúšik? Kto má takú nohu?"
         }
       ]
     },
     {
       "type": "wh",
       "text": "Krhla leží na boku a vyteká z nej voda. Prečo sa podľa teba prevrátila?",
-      "purpose": "Zapája ďalšiu stopu do uvažovania o príčine a následku",
+      "purpose": "Zapojiť ďalšiu stopu do úvahy o príčine a následku",
       "answers": [
         {
           "tier": "strong",
           "quote": "Pes do nej asi vrazil alebo ju drgol. Bežal tak rýchlo, že ju zhodil, a voda sa všade vyliala.",
           "why": "Spája pohyb psa s krhlou a skladá súvislú príčinu.",
-          "next": "Výborne! Pes sa teda prehnal záhradou a cestou všetko poprevracal. Čo nám to hovorí o tom, ako rýchlo alebo divoko sa pohyboval?"
+          "next": "Spájaš psa aj krhlu. Čo nám to hovorí o tom, ako sa po záhrade pohyboval?"
         },
         {
           "tier": "strong",
@@ -185,7 +185,7 @@
         {
           "tier": "needs",
           "quote": "Pustil ju ten, kto polieval kvety.",
-          "why": "Je to možné, ale míňa dôkazy o psovi a o ďalšej škode.",
+          "why": "Je to možné, ale míňa dôkazy o psovi a o ďalšej škode.",
           "next": "To by sa mohlo stať. Ale kto podľa teba prišiel do záhrady? Pozri na stopy. Bol to človek, alebo zviera?"
         },
         {
@@ -199,19 +199,19 @@
     {
       "type": "open",
       "text": "Brána je otvorená. Bola podľa teba otvorená skôr, než pes prišiel, alebo až potom? Prečo?",
-      "purpose": "Rozvíja radenie udalostí v príbehu a uvažovanie o čase",
+      "purpose": "Uvažovať o tom, čo bolo skôr a čo neskôr",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Brána bola otvorená ešte predtým, ako pes prišiel, lebo stopy labiek vedú rovno k nej. Pes vošiel otvorenou bránou, prebehol cez kvety, všetko poprevracal a potom asi vybehol von tou istou bránou.",
+          "quote": "Už predtým. Pes vošiel otvorenou bránou, prebehol cez kvety a potom vybehol tou istou bránou, lebo stopy vedú rovno k nej.",
           "why": "Jasné časové poradie s odôvodnením; využíva smer stôp a logiku.",
-          "next": "To je veľmi múdre uvažovanie! Pes sa teda mal ako dostať dnu. Myslíš, že bránu niekto otvoril naschvál, alebo ju mohol otvoriť sám pes?"
+          "next": "Podľa stôp vieš, čo bolo skôr a čo neskôr. Myslíš, že bránu nechal otvorenú človek, alebo ju otvoril pes?"
         },
         {
           "tier": "strong",
           "quote": "Brána už bola otvorená. Tak sa pes dostal dnu. Inak by sa do záhrady nedostal.",
           "why": "Správne zdôvodní, ako sa pes dostal dnu; chápe bránu ako prekážku.",
-          "next": "Presne! Cez bránu sa pes dostal dnu. Myslíš, že ju niekto nechal otvorenú omylom, alebo ju pes mohol odtlačiť?"
+          "next": "Cez bránu sa pes dostal dnu. Myslíš, že ju niekto nechal otvorenú omylom, alebo ju pes mohol odtlačiť?"
         },
         {
           "tier": "partial",
@@ -223,38 +223,38 @@
           "tier": "partial",
           "quote": "Myslím, že sa brána otvorila, až keď pes odbehol, lebo bol rýchly.",
           "why": "Všíma si otázku o poradí, ale obráti logiku; celkom nechápe, ako sa pes dostal dnu.",
-          "next": "Zaujímavý nápad. Ale keby bola brána zatvorená, ako by sa pes dostal do záhrady a poprevracal tam veci? Brána musela byť otvorená skôr, však?"
+          "next": "Pes bol určite rýchly. A keby bola brána predtým zatvorená, ako by sa dostal dnu?"
         },
         {
           "tier": "needs",
           "quote": "Pes do nej strčil a otvoril ju.",
-          "why": "Nápadité, ale neopiera sa o to, čo je pravdepodobné; nezvažuje možnosti.",
-          "next": "Psy naozaj vedia niečo odtlačiť! Ale pozri sa na bránu. Je dosť veľká a ťažká. Čo je pravdepodobnejšie: že ju niekto omylom nechal otvorenú, alebo že ju otvoril pes?"
+          "why": "Nápad je možný, dieťa ho však ešte neopiera o nič, čo vidno na obrázku.",
+          "next": "Psy naozaj vedia niečo odtlačiť! Pozrime sa spolu na obrázok. Podľa čoho by sme spoznali, že bránu otvoril pes, a nie človek?"
         },
         {
           "tier": "needs",
           "quote": "Neviem. Teraz je otvorená.",
           "why": "Opíše súčasný stav; do časového ani príčinného uvažovania sa nezapojí.",
-          "next": "To je pravda, teraz je otvorená. Ale my zisťujeme, čo sa stalo. Otvoril ju pes, alebo bola otvorená už predtým, než prišiel? Čo by psovi pomohlo dostať sa dnu?"
+          "next": "To je pravda, teraz je otvorená. Predstavme si spolu psa vonku na ulici. Čo muselo platiť, aby sa dostal dnu?"
         }
       ]
     },
     {
       "type": "open",
       "text": "Porozprávaj mi celý príbeh o tom, čo sa stalo v tejto záhrade. Začni od začiatku. Čo sa stalo najprv?",
-      "purpose": "Spája odvodzovanie a radenie udalostí do príbehu; ukáže, ako dieťa zvláda gramatiku príbehu",
+      "purpose": "Spojiť stopy do celého príbehu po poradí",
       "answers": [
         {
           "tier": "strong",
           "quote": "Najprv niekto nechal otvorenú bránu. Potom do záhrady vbehol pes. Bežal veľmi rýchlo, bol celý rozbláznený a preletel cez slnečnice, až ich všetky zvalil. Vrazil aj do krhly, prevrátil ju a voda sa všade vyliala. Potom vybehol von cez bránu a všade po sebe nechal stopy labiek.",
           "why": "Úplný príbeh s jasným poradím, príčinami aj detailmi; ukazuje gramatiku príbehu.",
-          "next": "Páni! Rozprávaš to tak živo, akoby sa to dialo pred nami. Všetky stopy ti krásne zapadli do seba. Ako sa podľa teba cítil majiteľ záhrady, keď to uvidel?"
+          "next": "Tvoj príbeh ide po poradí a každá stopa v ňom má svoje miesto. Ako sa asi cítil majiteľ záhrady, keď to uvidel?"
         },
         {
           "tier": "strong",
           "quote": "Pes sa dostal do záhrady, lebo brána bola otvorená. Behal po nej, polámal slnečnice a zvalil krhlu. Potom odišiel von cez bránu.",
           "why": "Pevné poradie s kľúčovými udalosťami a príčinami; menej opisné, ale súvislé.",
-          "next": "Výborne! Máš začiatok, stred aj koniec. Pes asi bežal naozaj rýchlo, však? Prečo by sa pes takto hnal záhradou?"
+          "next": "Má to začiatok, stred aj koniec. Prečo by sa pes takto hnal záhradou?"
         },
         {
           "tier": "partial",
@@ -284,8 +284,8 @@
     },
     {
       "type": "distancing",
-      "text": "Poznáš psa, ktorý sa vie takto rozbehať a rozdivočiť? Porozprávaj mi, ako sa raz kvôli nejakému zvieraťu stalo niečo nečakané. Alebo ako ty alebo niekto, koho poznáš, narobil neporiadok.",
-      "purpose": "Spája odvodzovanie s vlastnou skúsenosťou dieťaťa; rozvíja schopnosť zaujať pohľad druhého",
+      "text": "Narobilo už niekedy zviera, ktoré poznáš, poriadny neporiadok? Alebo sa to podarilo tebe? Porozprávaj mi o tom.",
+      "purpose": "Prepojiť príbeh s vlastnou skúsenosťou",
       "answers": [
         {
           "tier": "strong",
@@ -309,7 +309,7 @@
           "tier": "partial",
           "quote": "Raz som doma behal a zhodil som nejaké kvety. Bola to nehoda.",
           "why": "Spojí otázku s vlastnou nehodou, ale nerozvinie ju ani nevysvetlí.",
-          "next": "Zhodil si kvety, to je ako pes na obrázku! Prečo si tak bežal? Hnevali sa na teba?"
+          "next": "Nehoda sa stane rýchlo. Skús mi to povedať po poradí: čo bolo prvé a čo sa stalo potom?"
         },
         {
           "tier": "needs",
@@ -326,8 +326,9 @@
       ]
     }
   ],
-  "wrapup": "Dnes sme boli výborní detektívi! Pozorne sme si prezreli obrázok, všimli sme si polámané kvety, stopy labiek, otvorenú bránu aj prevrátenú krhlu a podľa týchto stôp sme zistili, čo presne sa stalo. Dokonca sa ti podarilo porozprávať celý príbeh pekne po poradí. Presne to robia dobrí čitatelia: všímajú si detaily a skladajú ich dokopy, aby pochopili, o čom príbeh je. To bolo výborné rozmýšľanie!",
-  "research": "Cvičenie uplatňuje dialogické čítanie v cykloch CROWD a PEER: rodič kladie otvorené a odvodzovacie otázky (čo–prečo, otvorené, prepojenie so životom), hodnotí a rozširuje odpovede dieťaťa pomocou odporúčaných replík (pri čiastočných odpovediach a tam, kde dieťa potrebuje pomoc, poskytujú postupnú oporu, silné odpovede ďalej rozvíjajú) a opakuje, pričom smeruje k záverečnému zhrnutiu príbehu (otázka 6). Gramatika príbehu je zabudovaná v samotnom obrázku (jedna scéna bohatá na príčinné stopy) a posilňujú ju otázky 2 až 6, ktoré sledujú príčinu a následok (pes vbehne, poláme kvety a prevráti krhlu) a poradie udalostí (najprv otvorená brána, potom príchod psa, škoda a odchod). Otázka 7 (prepojenie so životom) spája odvodzovanie so skúsenosťou dieťaťa, čo posilňuje zapamätanie a schopnosť zaujať pohľad druhého.",
+  "wrapup": "Nikto z nás pri tom nebol, a predsa vieme povedať, čo sa v záhrade asi stalo. Pomohli nám kvety, labky, krhla aj brána. Keď nabudúce uvidíš niečo zvláštne, všimni si najprv, čo po tom zostalo, a až potom hádaj. Čo by sme mohli takto preskúmať u nás doma?",
+  "takeaway": "Keď uvidíš niečo zvláštne, nájdi najprv dve stopy a až potom hádaj, čo sa stalo.",
+  "research": "M. van Loonová a kolegovia (2014) zistili, že žiaci okolo 15 rokov lepšie odhadli, čomu v texte rozumejú, keď si s odstupom doplnili príčiny a následky. Aj tu dieťa skladá, čo sa stalo skôr a čo z toho vyplynulo. Mladšie deti ani obrázky štúdia neskúmala, preto je to pre nás inšpirácia, nie dôkaz.",
   "stimulusKind": "pictures",
   "pictures": [
     {

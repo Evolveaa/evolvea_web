@@ -1,0 +1,288 @@
+{
+  "slug": "cv-30",
+  "n": 30,
+  "lang": "en",
+  "area": "thinking",
+  "title": "Breakfast for Mum",
+  "format": "Metacognitive planning",
+  "ageMin": 6,
+  "ageMax": 8,
+  "time": "8–12 min",
+  "frameworks": [
+    "Metacognitive reflective questioning",
+    "Zone of Proximal Development & scaffolding"
+  ],
+  "skills": [
+    "Planning steps",
+    "Getting round obstacles",
+    "Looking back at how it went"
+  ],
+  "materials": "None",
+  "setup": "Jake and Ellie wanted to surprise their mum with breakfast. They got into a bit of a muddle. Listen to what happened, and then we'll help them make a better plan.",
+  "stimulusLabel": "Story to read aloud",
+  "stimulus": "One Sunday morning, Jake and Ellie wanted to make Mum breakfast in bed.\n\nDad warmed up some milk for them. \"I'll do the hot chocolate!\" cried Jake, and he filled a mug right to the top. Then he opened the fridge. No butter anywhere. Meanwhile Ellie was looking for the tray, and she couldn't find that either.\n\nBy the time they'd found the butter and the tray, the hot chocolate was cold. Ellie quickly put the bread on the tray, but she forgot the plate. There were crumbs everywhere.\n\n\"We've got ourselves in a bit of a muddle,\" said Ellie.\n\n\"But Mum will like it anyway,\" said Jake. And he was right.",
+  "questions": [
+    {
+      "type": "recall",
+      "text": "What went wrong for Jake and Ellie?",
+      "purpose": "Noticing where things started to go wrong",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "They made the hot chocolate first and it went cold, because they didn't have the butter or the tray yet.",
+          "why": "The child found both the problem and its cause.",
+          "next": "The hot chocolate came too early. When should they have made it?"
+        },
+        {
+          "tier": "strong",
+          "quote": "They had to look for everything, and they forgot the plate.",
+          "why": "The child found two different problems.",
+          "next": "That's two things you've spotted, the looking and the plate. What could they have done before they started?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The hot chocolate was cold.",
+          "why": "The problem is identified, but the cause is missing.",
+          "next": "Cold hot chocolate, yuck. Why did it go cold?"
+        },
+        {
+          "tier": "partial",
+          "quote": "They couldn't find the butter.",
+          "why": "One problem is identified correctly.",
+          "next": "The butter was hiding. What was happening to the hot chocolate all that time?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nothing, Mum liked it.",
+          "why": "The child remembers the happy ending.",
+          "next": "Mum did like it, that's the nicest part. What could be easier for them next time?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mum was cross.",
+          "why": "The child added an ending that isn't in the story.",
+          "next": "In the story Mum liked it, even though there was a mess. What was everywhere?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "What should they do first of all, before they touch anything?",
+      "purpose": "Understanding that a plan comes before doing",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Say what they need and put it all on the table.",
+          "why": "The child suggests getting ready before starting.",
+          "next": "Everything on the table first, chefs do that too. What should be on there?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Decide who's doing what.",
+          "why": "The child is thinking about working together.",
+          "next": "They'd agree on the jobs first. Which job would you give Jake, and which one Ellie?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Find the butter.",
+          "why": "It's a useful step, but the plan needs more.",
+          "next": "They'll need the butter. What else should they get out, so they don't have to go looking later?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Think.",
+          "why": "The direction is right, but what to think about is missing.",
+          "next": "Thinking first. What would they be thinking about?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Pour the hot chocolate.",
+          "why": "The child starts with the most interesting part.",
+          "next": "That's how Jake did it. What happened to the hot chocolate while they were looking for the butter?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Wake Mum up.",
+          "why": "The child forgot about the surprise.",
+          "next": "Then it wouldn't be a surprise any more! What can they get ready quietly while Mum's asleep?"
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Use your fingers and tell me the plan: first, then, last.",
+      "purpose": "Putting the steps in the right order",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "First I put a plate on the tray and the bread on it, then I butter it, and last I pour the hot chocolate so it's still warm.",
+          "why": "The order works, and the child knows why the hot chocolate comes last.",
+          "next": "Hot chocolate last, so it stays warm. What else could go on the tray?"
+        },
+        {
+          "tier": "strong",
+          "quote": "First I get everything out, then I do the bread, then the hot chocolate, and last I take it to Mum.",
+          "why": "The child has a plan from start to finish.",
+          "next": "Your plan goes all the way to Mum's bed. Which step will be the trickiest?"
+        },
+        {
+          "tier": "partial",
+          "quote": "First the bread and then the hot chocolate.",
+          "why": "Two steps are in an order that works, but the others are missing.",
+          "next": "Bread first, hot chocolate after. What will you carry it all on?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bread, butter, hot chocolate, tray.",
+          "why": "The child listed things, not steps.",
+          "next": "Those are the things you need, now let's turn them into steps. What will your hands do first?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I take it to Mum.",
+          "why": "The child can only see the end.",
+          "next": "That's the last finger. Imagine you're standing in an empty kitchen: what's on the first one?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know.",
+          "why": "Planning the whole thing at once is a lot.",
+          "next": "I'll do the first finger: \"First I get the bread out.\" What's on the second one?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Imagine Jake opens the fridge and there really isn't any butter. What can he do?",
+      "purpose": "Changing the plan when something gets in the way",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "He can put jam on it, or cheese. Mum likes that too.",
+          "why": "The child changed the plan and kept the goal.",
+          "next": "The plan's changed, and Mum still gets her breakfast. Who at home would you make breakfast for, and what would they like?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Look again, and then ask Dad.",
+          "why": "The child has two steps in an order that works.",
+          "next": "Look again first, then ask for help. How could Jake ask without waking Mum?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Look for it.",
+          "why": "The first step makes sense, but what to do if he can't find it is missing.",
+          "next": "It's worth another look. What if there really isn't any?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Go to the shop.",
+          "why": "The solution would work, but it isn't simple.",
+          "next": "They'd have butter there, but it would take a long time. What could he find closer, in the kitchen?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Then there's no breakfast.",
+          "why": "The child gave up on the plan when something got in the way.",
+          "next": "It's the surprise Mum will love, not the butter. What else could go on the bread?"
+        },
+        {
+          "tier": "needs",
+          "quote": "He'll cry.",
+          "why": "The child named a feeling, but not a solution yet.",
+          "next": "He might feel like crying. What could we say to him, to help him carry on?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "How will Jake and Ellie know that the breakfast turned out well?",
+      "purpose": "Deciding what to judge the result by",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The hot chocolate's warm, nothing's spilt and Mum smiles.",
+          "why": "The child listed several signs that can be checked.",
+          "next": "You've got three things to check. Which one matters most, do you think?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The bread's on a plate and there aren't any crumbs. And Mum eats it all up.",
+          "why": "The child is comparing the result with last time's mistake.",
+          "next": "They'd see that straight away. What else should be different from the first time?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Mum will be happy.",
+          "why": "It's a lovely goal, but how to get there is missing.",
+          "next": "That's what they wanted. What on the tray will make Mum happiest?"
+        },
+        {
+          "tier": "partial",
+          "quote": "It'll be finished.",
+          "why": "The child knows that finishing matters, but not yet how well it's done.",
+          "next": "Last time it was finished too. What wasn't the way they wanted it?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know.",
+          "why": "It's a big question. Comparing two pictures will help.",
+          "next": "Picture two trays: a warm drink and a plate on one, a cold drink and crumbs on the other. Which one turned out well, and why?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Because it's breakfast.",
+          "why": "The child is describing the task, not how it turned out.",
+          "next": "It's breakfast, yes. When Mum looks at the tray, what should she see on it?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "And what would you like to make or do? Let's make a plan for tomorrow.",
+      "purpose": "Using planning in the child's own life",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I want to pack my school bag all by myself. First I'll look at my timetable, then I'll put my books in, and last my snack.",
+          "why": "The child has a goal of their own and steps in an order that works.",
+          "next": "Timetable, books, snack: three fingers. What might go wrong, and what will you do then?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I'm going to build a garage out of blocks. First I'll count how many cars I've got.",
+          "why": "The child is planning around what they need to know.",
+          "next": "You'll count the cars first, so they all fit in. What's the second step?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'll bake a cake.",
+          "why": "The goal is lovely and big, but the steps are missing.",
+          "next": "A cake's a big plan, and you'll need a grown-up for it. What has to be on the table before we start?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Get dressed.",
+          "why": "The goal is doable, and we can add a plan to it.",
+          "next": "Getting dressed, that's one for the morning. What could we get ready tonight?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nothing.",
+          "why": "The child can't think of anything, or is tired.",
+          "next": "Let's plan something tiny, then: brushing our teeth tomorrow. What comes first?"
+        },
+        {
+          "tier": "needs",
+          "quote": "You plan it.",
+          "why": "The child is relying on the grown-up.",
+          "next": "Let's take turns, and I'll go first: in the morning we get up. What's the second step?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Today we helped Jake and Ellie with a plan: first, then, last. And when something went wrong, we changed the plan. Tomorrow we'll try out a plan like that for real, and in the evening we'll talk about how it went.",
+  "takeaway": "When you're getting something ready, count it on your fingers: first, then, last.",
+  "research": "Plan, monitor, evaluate: this cycle is at the heart of teaching metacognition (EEF, 2025). A review of 48 school programmes (de Boer et al., 2018) found that pupils who were taught to manage their learning like this got better results, and the difference was still there after the programmes ended. Those programmes meant longer practice at school, so one Sunday morning can't promise the same result.",
+  "stimulusKind": "read"
+}

@@ -38,9 +38,9 @@ const bundle = (lang: "sk" | "en", n: number): ConversationExercise =>
 const catalog: { slug: string; domain: string; content: Json }[] = JSON.parse(
   readFileSync(join(CONTENT, "catalog.json"), "utf8"),
 );
-const ALL = Array.from({ length: 30 }, (_, i) => i + 1);
-/** written in both languages; the later ones are Slovak only */
-const BOTH = ALL.slice(0, 20);
+const ALL = Array.from({ length: 40 }, (_, i) => i + 1);
+/** written in both languages */
+const BOTH = ALL;
 
 /* ---------------------------------------------------------------- descriptor */
 
@@ -191,7 +191,7 @@ test("bundles: sk and en share structure; pictures resolve per language", () => 
   assert.equal(bundle("en", 13).pictures?.[0].src, "/illustrations/cv/ex13-1.en.svg");
   assert.deepEqual(
     ALL.filter((n) => bundle("sk", n).stimulusKind === "parent"),
-    [4, 5, 11, 22, 23, 28],
+    [4, 5, 11, 22, 23, 28, 31, 33, 35, 38],
   );
 });
 
@@ -220,8 +220,8 @@ test("loaders: bundle by slug, catalog, about; unknown slugs → null", async ()
   assert.equal(ex?.title, "The Lost Balloon");
   assert.equal(ex?.lang, "en");
   assert.equal(await loadConversation("cv-99", "sk"), null);
-  // Slovak-only exercise: other languages get the Slovak text, and its `lang` says so
-  assert.equal((await loadConversation("cv-21", "en"))?.lang, "sk");
+  // every exercise exists in English, also the later ones
+  assert.equal((await loadConversation("cv-40", "en"))?.lang, "en");
   assert.equal(await loadConversation("../catalog", "sk"), null);
   assert.equal(await loadConversation("cv-01", "de" as "sk"), null);
   const cat = await loadConversationCatalog("sk");
@@ -230,7 +230,7 @@ test("loaders: bundle by slug, catalog, about; unknown slugs → null", async ()
     ALL,
   );
   assert.equal(cat[5].title, "Stratený balón");
-  assert.equal((await loadConversationAbout("de")).references.length, 23);
+  assert.equal((await loadConversationAbout("de")).references.length, 46);
   assert.equal((await loadConversationAbout("xx")).intro, (await loadConversationAbout("sk")).intro);
 });
 

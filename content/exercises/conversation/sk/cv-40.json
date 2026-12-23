@@ -1,0 +1,308 @@
+{
+  "slug": "cv-40",
+  "n": 40,
+  "lang": "sk",
+  "area": "feelings",
+  "title": "Muška na strope",
+  "format": "Príbeh z dvoch pohľadov",
+  "ageMin": 10,
+  "ageMax": 12,
+  "time": "10–12 min",
+  "frameworks": [
+    "Zaujatie pohľadu druhého",
+    "Metakognitívne reflexívne otázky"
+  ],
+  "skills": [
+    "Pohľad z odstupu",
+    "Rozlíšenie faktu a domnienky",
+    "Reč o vlastnom hneve"
+  ],
+  "materials": "Žiadne",
+  "setup": "Prečítam ti, čo sa stalo Tomášovi. Vyrozpráva to on sám a je poriadne nahnevaný. Potom sa na to isté pozrieme ešte odinakiaľ. Nebudeme hľadať, kto má pravdu, ale čo z ktorého miesta vidno.",
+  "stimulusLabel": "Tomášovo rozprávanie na čítanie nahlas",
+  "stimulus": "Mama sa vrátila domov a Tomáš ju nenechal ani vyzuť sa.\n\n„Sára mi vždy všetko zničí! Dve hodiny som staval vežu z kociek. Dve hodiny! Mala dvadsaťosem poschodí a hore pristávaciu plochu pre vrtuľník. A ona si len tak pribehne a zbúra ju. Naschvál! Vôbec jej na mne nezáleží!“\n\nMama stála na chodbe v jednej topánke a počúvala. Tomášova sestra Sára mlčala vo dverách izby.\n\nBol tam však ešte jeden svedok a na toho si nikto nespomenul. Na strope v izbe celý čas sedela muška. Videla všetko od začiatku a nefandila nikomu.",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Čo podľa teba videla muška zo stropu, ale Tomáš to nepovedal?",
+      "purpose": "Odhadnúť, čo je vidno z iného miesta",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Že Sára niekam bežala a nepozerala sa pod nohy. Zhora vidno celú izbu.",
+          "why": "Dieťa vychádza z toho, odkiaľ sa muška pozerá.",
+          "next": "Predstavuješ si, čo je vidno práve zo stropu. Čo ďalšie by si odtiaľ mohla muška všimnúť?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Možno tú vežu postavil niekam do cesty. To by mame asi nepovedal.",
+          "why": "Dieťa premýšľa, čo človek v hneve vynechá.",
+          "next": "Hľadáš, čo v Tomášovom rozprávaní chýba. Vynechal by to schválne, alebo by mu to v tej chvíli ani nenapadlo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Že to nebolo naschvál.",
+          "why": "Tip je možný, zatiaľ je to však záver, nie niečo, čo sa dá vidieť.",
+          "next": "To je možné. Čo by muška musela vidieť na vlastné oči, aby si to mohla myslieť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Videla, ako tá veža spadla.",
+          "why": "Muška to určite videla, ale pád spomenul aj Tomáš.",
+          "next": "Pád videla určite. Pretoč to kúsok dozadu. Čo sa v izbe mohlo diať tesne predtým?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Muchy nevedia rozprávať.",
+          "why": "Dieťa berie hru doslova alebo sa mu zdá príliš detská.",
+          "next": "To je pravda. Tak si tam namiesto nej predstavme kameru. Čo by bolo na zázname, ale Tomáš to nespomenul?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ako to mám vedieť? Nebol som tam.",
+          "why": "Dieťa nechce hádať bez istoty.",
+          "next": "Ani ja. Skúsme si to spolu predstaviť zo stropu: kde asi stála veža a kde bola Sára?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Vypočuj si mušku a potom ešte raz Tomáša. Čím sa ich rozprávania líšia? A na ktorých slovách počuť, že sa Tomáš hnevá?",
+      "aid": {
+        "kind": "read",
+        "text": "Muška rozpráva:\n„Videla som vysokú vežu. Stála na zemi, tesne pri dverách. Chlapec ju staval veľmi dlho. Potom zazvonil zvonček. Dievča vyskočilo a rozbehlo sa von z izby. Pozeralo sa na chodbu, nie na zem. Nohou zavadilo o vežu a kocky sa rozleteli po celej izbe. Dievča si zakrylo ústa rukou. Chlapec zakričal. Potom tam obaja stáli a nikto nič nehovoril. Zvonček zazvonil ešte raz.“\n\nTomáš hovoril:\n„Sára mi vždy všetko zničí! A ona si len tak pribehne a zbúra ju. Naschvál! Vôbec jej na mne nezáleží!“"
+      },
+      "purpose": "Rozlíšiť, čo sa stalo a čo si o tom niekto myslí",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Muška hovorí len to, čo videla. Tomáš aj to, čo si myslí, napríklad že naschvál.",
+          "why": "Dieťa rozlíšilo, čo sa dá vidieť a čo si Tomáš domyslel.",
+          "next": "Oddeľuješ, čo sa dalo vidieť, od toho, čo si Tomáš domyslel. Ktoré jeho vety by mohla povedať aj muška?"
+        },
+        {
+          "tier": "strong",
+          "quote": "On hovorí vždy, všetko, vôbec. A na ten zvonček úplne zabudol.",
+          "why": "Dieťa našlo silné slová aj informáciu, ktorá Tomášovi chýba.",
+          "next": "Máš jeho silné slová aj to, čo v jeho príbehu chýba. Čo sa pre teba zmenilo, keď zazvonil zvonček?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Tomáš kričí a muška je v pohode.",
+          "why": "Dieťa zachytilo tón, konkrétne slová ešte nie.",
+          "next": "Znejú naozaj inak. Nájdi jedno Tomášovo slovo, z ktorého ten hnev počuť najviac."
+        },
+        {
+          "tier": "partial",
+          "quote": "Muška toho povedala viac.",
+          "why": "Dieťa si všimlo množstvo, ešte nie to, v čom je rozdiel.",
+          "next": "Áno, pribudli nové veci. Ktorá z nich je podľa teba dôležitá? A čo hovorí iba Tomáš?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Je to to isté. Spadla veža.",
+          "why": "Dieťa sa drží toho, čo majú obe rozprávania spoločné.",
+          "next": "Veža spadla v oboch. Vezmime spolu jednu Tomášovu vetu: „Vôbec jej na mne nezáleží!“ Čo z toho by bolo vidno zo stropu?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Tomáš klame.",
+          "why": "Dieťa hľadá, kto má pravdu. Tomáš však neklame, hovorí, ako to v hneve vidí.",
+          "next": "Znie to naozaj inak než od mušky. Prejdime si to spolu: čo z toho Tomáš videl a čo si pomyslel?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Má Tomáš podľa teba dôvod hnevať sa aj po tom, čo rozpráva muška? Prečo?",
+      "aid": {
+        "kind": "parent",
+        "text": "Muška nerozhoduje, kto má pravdu, a hnev Tomášovi neberie. Veža je zbúraná a dve hodiny práce sú preč. Obe veci môžu platiť naraz."
+      },
+      "purpose": "Uznať pocit, aj keď sa zmení pohľad na udalosť",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Áno, robil na tom dve hodiny. Ale nemal by hovoriť, že jej na ňom nezáleží. To nevie.",
+          "why": "Dieťa uznalo hnev a zároveň si všimlo, čo Tomáš nemôže vedieť.",
+          "next": "Hnev mu nechávaš a pritom si všímaš, že Sárine myšlienky nepozná. Ako by sa ich mohol dozvedieť?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Jasné. Aj keby to bola nehoda, mňa by to štvalo. Len by som na ňu nevrieskala.",
+          "why": "Dieťa oddelilo pocit od toho, čo s ním človek urobí.",
+          "next": "Hnevať sa áno, vrieskať nie. Akou vetou by mohol Tomáš Sáre povedať, že je nahnevaný, a pritom nekričať?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Áno, má.",
+          "why": "Dieťa hnev uznáva, dôvod ešte nepovedalo.",
+          "next": "Hnev mu teda nechávaš. Čo ho podľa teba mrzí najviac?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nie, lebo to nebolo naschvál.",
+          "why": "Dieťa použilo novú informáciu, na Tomášov pocit však pritom zabudlo.",
+          "next": "To, že zakopla, veľa mení. A čo tie dve hodiny stavania? Čo asi cíti človek, keď o ne príde?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nemal ju stavať pri dverách.",
+          "why": "Dieťa prešlo rovno k rade a k tomu, kto je na vine.",
+          "next": "Nabudúce sa taká rada zíde. Teraz sa spolu na chvíľu postavme k Tomášovi. Všade sú kocky. Čo sa v ňom asi deje?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Sú to len kocky.",
+          "why": "Dieťaťu sa škoda zdá malá, a preto je ťažké Tomášov hnev pochopiť.",
+          "next": "Pre niekoho sú to len kocky. Nájdime spolu niečo tvoje: čo by ťa mrzelo, keby sa to po dvoch hodinách práce pokazilo?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Spomeň si na maličkosť, ktorá ťa tento týždeň nahnevala a už je za tebou. Ako by ju vyrozprávala muška?",
+      "aid": {
+        "kind": "parent",
+        "text": "Začať môžete vy, vlastnou maličkosťou v dvoch či troch vetách.\nAk dieťa spomenie niečo vážne (ubližovanie, strach, stratu), mušku odložte a počúvajte."
+      },
+      "purpose": "Vyrozprávať vlastný zážitok z odstupu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Muška videla dievča, ako otvorilo chladničku. Brat dojedal posledný puding. Dievča treslo dverami.",
+          "why": "Dieťa hovorí o sebe ako o postave a drží sa toho, čo bolo vidno.",
+          "next": "Rozprávaš to zvonku a nikoho neobviňuješ. Čo robil brat, keď buchli dvere? Všimla si to muška?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Chlapec napísal kamošovi. Kamoš neodpísal. Chlapec sa asi desaťkrát pozrel na mobil a hodil ho na posteľ.",
+          "why": "Dieťa opísalo aj vlastné správanie, nielen to, čo urobil ten druhý.",
+          "next": "Je tam aj to, čo robil ten chlapec, nielen kamoš. A čo sa v ňom dialo, čo muška zo stropu vidieť nemohla?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Brat mi naschvál zjedol puding.",
+          "why": "Dieťa našlo vhodnú maličkosť, rozpráva ju ešte zo svojho miesta.",
+          "next": "Puding sa na to hodí. Ktoré slovo v tej vete by muška nepovedala? A čo by povedala namiesto neho?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Muška videla, že sme sa pohádali.",
+          "why": "Dieťa sa už pozerá zhora, podrobnosti ešte chýbajú.",
+          "next": "Už sa na to pozeráš zhora. Pretoč to kúsok dozadu. Čo videla muška úplne ako prvé?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mňa nič nenahnevalo.",
+          "why": "Dieťa si nespomína alebo sa mu do toho nechce.",
+          "next": "Aj také týždne bývajú. Môžem ti požičať jednu svoju maličkosť a muškou budeš ty. Skúsime?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nechcem o tom hovoriť.",
+          "why": "Dieťa si chce niečo nechať pre seba a má na to právo.",
+          "next": "Dobre, nechaj si to. Ak chceš, poviem ti, čo videla muška u mňa, a ty len počúvaj."
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Čo vyzeralo zhora inak ako predtým? Alebo to bolo rovnaké?",
+      "aid": {
+        "kind": "parent",
+        "text": "„Bolo to rovnaké“ je úplná odpoveď.\nAk dieťa nechcelo hovoriť o sebe, pýtajte sa na Tomáša alebo na vašu príhodu."
+      },
+      "purpose": "Porovnať dva pohľady na ten istý zážitok",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Že brat asi ani nevedel, že ten puding chcem. To mi vtedy nenapadlo.",
+          "why": "Dieťa našlo niečo, čo v prvom pohľade chýbalo.",
+          "next": "Našla sa vec, ktorá ti vtedy nenapadla. Čo by sa dalo bratovi povedať teraz?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Nič nové som nevidel. Stále ma to štve, ale už menej.",
+          "why": "Dieťa presne opísalo, čo sa zmenilo a čo zostalo.",
+          "next": "Rozlišuješ, čo zostalo a čo je iné. Na čom u seba spoznáš, že ťa to štve menej?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bolo to iné.",
+          "why": "Dieťa cíti rozdiel, ešte ho nepomenovalo.",
+          "next": "Niečo sa teda pohlo. Zmenilo sa to, čo sa stalo, alebo to, čo si o tom myslíš?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Zhora to bolo dosť smiešne.",
+          "why": "Dieťa získalo odstup cez humor, ešte ho neopísalo.",
+          "next": "Zhora niektoré veci naozaj vyzerajú smiešne. Čo presne to bolo? A mrzí ťa na tom ešte niečo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem.",
+          "why": "Držať v hlave dva pohľady naraz je náročné.",
+          "next": "Porovnávať to v hlave je ťažké. Povedzme to spolu nahlas: jedna veta od teba, jedna od mušky. Ktorú povieš ty?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Takže som sa hnevala úplne zbytočne.",
+          "why": "Dieťa si vyvodilo, že jeho hnev nebol v poriadku.",
+          "next": "Zbytočný ten hnev nebol, muška ti ho neberie. Skúsme spolu prísť na to, čo bolo pre teba vtedy dôležité."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Kedy sa oplatí byť muškou a kedy treba radšej hneď ísť za dospelým?",
+      "aid": {
+        "kind": "parent",
+        "text": "Muška je na maličkosti, ktoré už prešli.\nHneď za dospelým: keď niekto ubližuje, keď má dieťa strach alebo keď sa to opakuje."
+      },
+      "purpose": "Určiť, kedy pohľad zhora nestačí",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Muška je na hádky kvôli hlúpostiam. Keď mi niekto ubližuje alebo sa bojím, idem za mamou.",
+          "why": "Dieťa našlo hranicu medzi maličkosťou a niečím vážnym.",
+          "next": "Rozlišuješ hádku a ubližovanie. Za kým sa dá ísť v škole, keď mama nie je nablízku?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Muškou až potom, keď vychladnem. A keď sa to deje stále dokola, treba to niekomu povedať.",
+          "why": "Dieťa myslí na správny čas aj na to, čo sa opakuje.",
+          "next": "Myslíš na čas aj na to, čo sa opakuje. Podľa čoho u seba spoznáš, že hnev už vychladol?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Keď je to vážne, tak za dospelým.",
+          "why": "Dieťa pozná hranicu, treba si ešte povedať, čo je vážne.",
+          "next": "S vážnymi vecami za dospelým, áno. Podľa čoho spoznáš, že je niečo vážne? Povedz jeden príklad."
+        },
+        {
+          "tier": "partial",
+          "quote": "Muškou, keď ma štve brat.",
+          "why": "Dieťa odpovedalo na prvú polovicu otázky.",
+          "next": "Na hádku s bratom sa muška hodí. A kedy by nestačilo pozerať sa zhora, ani keby muška videla všetko?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Muškou vždy.",
+          "why": "Dieťa vzalo pomôcku ako pravidlo na všetko, hranicu treba nájsť spolu.",
+          "next": "Na maličkosti sa hodí často. Vezmime spolu niečo ťažšie: niekto každý deň berie spolužiakovi desiatu. Čo treba urobiť?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Za dospelým nejdem, to je žalovanie.",
+          "why": "Dieťa nechce žalovať a nerobí rozdiel medzi žalovaním a prosbou o pomoc.",
+          "next": "Žalovať sa ti nechce, to chápem. Hľadajme spolu rozdiel: kedy chce človek niekomu uškodiť a kedy potrebuje pomoc?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Hnevať sa môžeš a zároveň sa môžeš pozrieť zhora. Muška ti hnev nevezme, len si možno všimne niečo navyše. Keď ťa zajtra nahnevá nejaká maličkosť, spýtaj sa: „Čo by videla muška?“ A s veľkými vecami príď hneď za mnou.",
+  "takeaway": "Keď ťa nahnevá maličkosť, spýtaj sa: „Čo by zo stropu videla muška?“",
+  "research": "V americkej štúdii (Kross a kol., 2011) si piataci spomenuli na nedávnu udalosť, ktorá ich nahnevala, a pozerali sa na ňu buď vlastnými očami, alebo z odstupu. Tí, ktorí sa pozerali z odstupu, menej obviňovali toho druhého a s tým súviselo aj to, že boli podľa vlastných slov menej rozrušení. Bolo to jedno písomné cvičenie, takže neukazuje dlhodobý účinok ani to, ako zaberie rozhovor doma.",
+  "stimulusKind": "read"
+}

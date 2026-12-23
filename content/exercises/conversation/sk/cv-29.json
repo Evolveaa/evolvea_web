@@ -31,13 +31,13 @@
           "tier": "strong",
           "quote": "Mamu alebo ocka, lebo sa tam svietilo. Zlodej by nesvietil.",
           "why": "Dieťa použilo stopu z textu a vylúčilo inú možnosť.",
-          "next": "Svetlo pod dverami, to je výborná stopa! A čo by mohol znamenať zvuk šuch, šuch, ťuk?"
+          "next": "Svetlo pod dverami je stopa priamo z príbehu. A čo by mohol znamenať zvuk šuch, šuch, ťuk?"
         },
         {
           "tier": "strong",
           "quote": "Psa, ako posúva misku. Šuch je miska a ťuk, keď narazí do steny.",
           "why": "Dieťa vysvetlilo zvuky.",
-          "next": "Výborne, vysvetlenie máš aj pre zvuk! Hodí sa k nemu aj svetlo v kuchyni?"
+          "next": "Vysvetlenie máš aj pre zvuk. Hodí sa k nemu aj svetlo v kuchyni?"
         },
         {
           "tier": "partial",
@@ -80,7 +80,7 @@
           "tier": "strong",
           "quote": "Je napätý. Išiel pomaly, krok za krokom, aby ho nikto nepočul.",
           "why": "Pocit odvodilo zo spôsobu, akým sa postava pohybuje.",
-          "next": "To, ako kráčal, je výborná stopa. Prečo si asi zobral aj baterku?"
+          "next": "Prezradilo ti to, ako kráčal. Prečo si asi zobral aj baterku?"
         },
         {
           "tier": "partial",
@@ -110,14 +110,18 @@
     },
     {
       "type": "wh",
-      "text": "Počúvaj ďalej: „Samko najprv nazrel cez škáru. Na zemi bola rozsypaná múka a v nej malé okrúhle stopy.“ Mení to niečo na tvojom tipe?",
+      "text": "Vypočuj si, čo bolo ďalej. Mení to niečo na tvojom tipe?",
       "purpose": "Upraviť predpoveď podľa novej informácie",
+      "aid": {
+        "kind": "read",
+        "text": "Samko najprv nazrel cez škáru. Na zemi bola rozsypaná múka a v nej malé okrúhle stopy."
+      },
       "answers": [
         {
           "tier": "strong",
           "quote": "Áno! Najprv som si myslela, že je to ocko, ale okrúhle stopy má mačka.",
           "why": "Dieťa zmenilo názor a vysvetlilo prečo.",
-          "next": "Zmeniť názor pre novú stopu je presne to, čo robia dobrí detektívi. Čo tam tá mačka hľadala?"
+          "next": "Prišla nová stopa a tvoj názor sa zmenil. Čo tam tá mačka asi hľadala?"
         },
         {
           "tier": "strong",
@@ -153,8 +157,12 @@
     },
     {
       "type": "open",
-      "text": "A teraz koniec: „Samko otvoril dvere. Pri stole stála babka a valčekom vaľkala cesto. Pri nej sedel kocúr, celý biely od múky. ‚Nemohla som spať,‘ zašepkala babka, ‚tak pečiem koláč. A Murko mi pomáha.‘“ Čo z tvojich tipov vyšlo a čo bolo inak?",
+      "text": "A teraz koniec príbehu. Čo z tvojich tipov vyšlo a čo bolo inak?",
       "purpose": "Porovnať predpoveď so skutočnosťou",
+      "aid": {
+        "kind": "read",
+        "text": "Samko otvoril dvere. Pri stole stála babka a valčekom vaľkala cesto. Pri nej sedel kocúr, celý biely od múky. „Nemohla som spať,“ zašepkala babka, „tak pečiem koláč. A Murko mi pomáha.“"
+      },
       "answers": [
         {
           "tier": "strong",
@@ -209,7 +217,7 @@
           "tier": "strong",
           "quote": "Najprv šuchotalo, on sa bál, potom videl svetlo a stopy a nakoniec to bola len babka.",
           "why": "Dieťa drží poradie udalostí a vystihlo zmenu pocitu.",
-          "next": "Najprv strach a nakoniec úľava, výborne! Čo asi Samko povedal, keď ju uvidel?"
+          "next": "Najprv strach a nakoniec úľava. Čo asi Samko povedal, keď ju uvidel?"
         },
         {
           "tier": "partial",
@@ -221,7 +229,7 @@
           "tier": "partial",
           "quote": "Samko sa zobudil a bál sa.",
           "why": "Začiatok je dobrý, príbeh treba dokončiť.",
-          "next": "Dobrý začiatok! A potom vstal. Čo si zobral so sebou a kam išiel?"
+          "next": "A potom vstal. Čo si zobral so sebou a kam išiel?"
         },
         {
           "tier": "needs",
@@ -282,6 +290,7 @@
     }
   ],
   "wrapup": "Dnes sme hádali ako ozajstní čitatelia. Tí sa stále pýtajú: „Čo bude ďalej?“ A keď príde nová stopa, pokojne zmenia názor. Skús to zajtra pri rozprávke: zastav a hádaj.",
-  "research": "Cvičenie využíva spoločné čítanie s otázkami pred čítaním, počas neho a po ňom, ako ho odporúčajú slovenské výskumníčky a výskumníci v publikácii Development of Key Literacy Skills in Early Childhood Education (2023) pre predškolákov. Dieťa predpovedá, dostane novú informáciu, upraví svoj odhad a porovná ho s koncom. Predpovedanie je aj jednou zo štyroch stratégií recipročného vyučovania.",
+  "takeaway": "Keď počúvaš príbeh, zastav sa a hádaj, čo bude ďalej.",
+  "research": "Slovenské výskumníčky a výskumníci odporúčajú pri čítaní s predškolákmi klásť otázky pred čítaním, počas neho aj po ňom (Development of Key Literacy Skills in Early Childhood Education, 2023). Dieťa tu preto háda, dostane novú informáciu a svoj tip s ňou porovná. Je to odporúčaný postup, nie dôkaz, že jeden príbeh zlepší čítanie.",
   "stimulusKind": "read"
 }

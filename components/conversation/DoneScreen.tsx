@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { Ic } from "@/components/ios/ui";
 import { haptic } from "@/lib/native/bridge";
+import type { ContentLang } from "@/lib/conversation/types";
 import { quote } from "./text";
 
 /**
@@ -17,6 +18,8 @@ export function DoneScreen({
   title,
   lang,
   n,
+  takeaway,
+  contentLang,
   closeHref,
   answersHref,
   reflectionHref,
@@ -25,6 +28,9 @@ export function DoneScreen({
   lang?: string;
   /** exercise number: picks one of the closing questions */
   n: number;
+  /** the sentence for this week; without one, a short closing question is offered instead */
+  takeaway?: string;
+  contentLang: ContentLang;
   closeHref: string;
   answersHref: string;
   reflectionHref?: string | null;
@@ -55,6 +61,20 @@ export function DoneScreen({
           <Ic.check size={15} strokeWidth={2.6} />
           {te("summary.saved")}
         </p>
+        {takeaway ? (
+          <>
+            <section className="ap-say ap-done__ask" aria-label={t("weekLabel")}>
+              <p className="ap-say__k">
+                <Ic.quote size={14} />
+                {t("weekLabel")}
+              </p>
+              <p className="ap-say__t" lang={lang}>
+                {quote(contentLang, takeaway)}
+              </p>
+            </section>
+            <p className="ap-gf ap-center">{t("weekFoot")}</p>
+          </>
+        ) : (
         <section className="ap-say ap-done__ask" aria-label={t("askLabel")}>
           <p className="ap-say__k">
             <Ic.quote size={14} />
@@ -62,6 +82,7 @@ export function DoneScreen({
           </p>
           <p className="ap-say__t ap-say__t--m">{quote(locale === "en" ? "en" : "sk", t(`ask.a${((n - 1) % 5) + 1}`))}</p>
         </section>
+        )}
       </main>
       <div className="ap-toolbar ap-toolbar--clear">
         <div className="ap-toolbar__in">

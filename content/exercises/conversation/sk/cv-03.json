@@ -4,7 +4,7 @@
   "lang": "sk",
   "area": "feelings",
   "title": "Nové dievča v škole",
-  "format": "Príbeh o emóciách a vzťahoch",
+  "format": "Príbeh o emóciách a vzťahoch",
   "ageMin": 7,
   "ageMax": 9,
   "time": "10–15 min",
@@ -31,15 +31,15 @@
       "answers": [
         {
           "tier": "strong",
-          "quote": "Stojí sama pri plote a s nikým sa nehrá, ale ostatné deti sa spolu hrajú.",
+          "quote": "Stojí sama pri plote a s nikým sa nehrá, ale ostatné deti sa spolu hrajú.",
           "why": "Dieťa vidí, že je Petra osamote, a porovnáva ju so skupinou.",
-          "next": "Áno, správne vidíš, že stojí oddelene od ostatných. Čo ešte je na nej vidieť?"
+          "next": "Všímaš si, kde stojí ona a kde sú ostatní. Čo ešte je na nej vidieť?"
         },
         {
           "tier": "strong",
           "quote": "Je sama, má batoh s motýľom a pozerá, ako sa ostatné deti hrajú.",
           "why": "Dieťa si všíma konkrétne detaily a chápe, čo znamená, že sa Petra len prizerá.",
-          "next": "Presne tak, prizerá sa, ale ešte sa nehrá. Ako sa asi cíti, keď tam tak stojí?"
+          "next": "Vidíš batoh aj to, kam sa Petra pozerá. Ako sa asi cíti, keď tam tak stojí?"
         },
         {
           "tier": "partial",
@@ -112,7 +112,7 @@
     },
     {
       "type": "recall",
-      "text": "Čo sa v príbehu hovorí o tom, čo Maja cíti v tele, keď sa pozerá na Petru?",
+      "text": "Čo sa v príbehu deje s Majiným telom, keď sa pozerá na Petru?",
       "purpose": "Nasmerovanie pozornosti na telo ako signál pri prežívaní emócií",
       "answers": [
         {
@@ -137,7 +137,7 @@
           "tier": "partial",
           "quote": "Bála sa alebo bola nervózna.",
           "why": "Dieťa odhaduje emóciu, ale neodvoláva sa na text ani nevysvetľuje, odkiaľ sa vzala.",
-          "next": "Si blízko. Čo presne sa v príbehu hovorí o jej tele?"
+          "next": "Strach alebo nervozita tam mohli byť. Čo presne sa v príbehu hovorí o jej tele?"
         },
         {
           "tier": "needs",
@@ -149,7 +149,7 @@
           "tier": "needs",
           "quote": "Rýchlo jej búšilo srdce.",
           "why": "Úsudok je rozumný, ale v texte je opísané zovretie v hrudi, nie búšenie srdca.",
-          "next": "Možno, ale príbeh použil o hrudi iné slovo. Spomenieš si naň?"
+          "next": "Srdce jej možno búšilo tiež. V príbehu cítila ešte niečo v hrudi. Spomenieme si spolu, čo to bolo?"
         }
       ]
     },
@@ -162,19 +162,19 @@
           "tier": "strong",
           "quote": "Spýtala by som sa Petry, či sa nechce hrať s nami na naháňačku. Je sama a ja viem, aké to je, a nechcela by som, aby sa tak cítila.",
           "why": "Dieťa volí ohľaduplný krok a zdôvodňuje ho súcitom a vlastnou spomienkou.",
-          "next": "To je od teba veľmi láskavé. A využívaš to, čo vieš o Petre. Čo by sa podľa teba stalo potom?"
+          "next": "Spájaš to, ako sa cíti Petra, s tým, čo chceš urobiť. Čo by sa podľa teba stalo potom?"
         },
         {
           "tier": "strong",
           "quote": "Najprv by som sa s ňou išla porozprávať a spýtala by som sa, či sa nechce so mnou kamarátiť. A potom by sa možno mohla hrať s nami.",
           "why": "Dieťa navrhuje Petru zapojiť a uvedomuje si, že najprv treba nadviazať kontakt.",
-          "next": "Dobrý nápad, začať rozhovorom. Čo jej povieš?"
+          "next": "Začneš rozhovorom a až potom hrou. Aká by bola tvoja prvá veta?"
         },
         {
           "tier": "partial",
           "quote": "Zavolala by som ju, nech sa ide hrať s nami.",
           "why": "Smer je správny, ale dieťa to povie stručne, bez pocitov a zdôvodnenia.",
-          "next": "Pozvať ju je dobrý nápad. A prečo by to bolo pre Petru dôležité?"
+          "next": "Zavoláš ju medzi vás. A prečo by to bolo pre Petru dôležité?"
         },
         {
           "tier": "partial",
@@ -186,13 +186,13 @@
           "tier": "needs",
           "quote": "Hrala by som sa ďalej na naháňačku, lebo je to zábavnejšie.",
           "why": "Dieťa volí vlastnú zábavu a nevšíma si Petrinu samotu ani Majinu spomienku.",
-          "next": "Chápem, naháňačka je zábavná. Ale pamätáš si, ako sa Maja cítila, keď videla Petru samú?"
+          "next": "Chápem, naháňačka je zábavná. A Petra stále stojí pri plote. Čo si asi myslí, keď vás vidí behať?"
         },
         {
           "tier": "needs",
           "quote": "Neviem, čo by som urobil.",
           "why": "Dieťa vyjadruje neistotu bez pokusu o zdôvodnenie, potrebuje oporu.",
-          "next": "Je v poriadku, ak to ešte nevieš. Opýtam sa inak: ako by ti bolo, keby ťa v škole všetci nechali stáť bokom?"
+          "next": "Nemusíš to vedieť hneď. Skúsme to spolu: čo by na Petrinom mieste potešilo teba?"
         }
       ]
     },
@@ -205,19 +205,19 @@
           "tier": "strong",
           "quote": "Áno, v novej škole, keď ma ešte nikto nepoznal. Nemal som s kým sedieť v jedálni a bol som z toho strašne nervózny.",
           "why": "Dieťa uvádza konkrétny zážitok s pocitmi, ktorý zodpovedá príbehu.",
-          "next": "Ďakujem, že mi to hovoríš, to chce odvahu. Ako dlho ten pocit trval a čo ti pomohlo?"
+          "next": "Ďakujem, že mi to hovoríš. Nemať si ku komu sadnúť je ťažké. Čo ti vtedy pomohlo?"
         },
         {
           "tier": "strong",
           "quote": "Áno, raz v novej triede, keď sa ostatní hrali spolu a ja som netušil, čo hrajú.",
           "why": "Dieťa si spomína na konkrétnu chvíľu vylúčenia s relevantnými podrobnosťami.",
-          "next": "Takže si bol pri tom, ale ešte nie s nimi. Všimol si ťa niekto tak, ako si Maja všimla Petru?"
+          "next": "Hra beží a ty nevieš, ako sa pridať, to poznám. Všimol si ťa vtedy niekto tak, ako si Maja všimla Petru?"
         },
         {
           "tier": "partial",
           "quote": "Niekedy, keď ma nevyberú do družstva.",
           "why": "Dieťa uvádza bežnú situáciu vylúčenia, ale bez rozvedenia.",
-          "next": "Hm. A čo sa dialo v tvojom tele, keď sa to stalo? Maju napríklad zvieralo v hrudi."
+          "next": "To vie zabolieť. Čo sa vtedy dialo v tvojom tele? Maju napríklad zvieralo v hrudi."
         },
         {
           "tier": "partial",
@@ -228,8 +228,8 @@
         {
           "tier": "needs",
           "quote": "Ani nie.",
-          "why": "Dieťa to popiera alebo zľahčuje, čo môže znamenať odolnosť, ale zatvára cestu k vcíteniu sa.",
-          "next": "Aj malá chvíľka sa počíta. Bola niekedy chvíľa, keď sa s tebou nikto nechcel hrať?"
+          "why": "Dieťa takú chvíľu nezažilo alebo o nej práve nechce hovoriť. Oboje je v poriadku.",
+          "next": "Dobre. A poznáš niekoho, kto niekedy stojí bokom tak ako Petra? Stačí aj malá chvíľka."
         },
         {
           "tier": "needs",
@@ -248,13 +248,13 @@
           "tier": "strong",
           "quote": "Mohla by k nej prísť a povedať: „Ahoj, ja som Maja. Chceš sa s nami hrať na naháňačku?“ A Petra by sa už necítila taká sama.",
           "why": "Dieťa navrhuje konkrétne milé slová a spája ich s tým, že sa Petra bude cítiť lepšie.",
-          "next": "To je skvelé, Maja by teraz vedela, čo presne povedať. Myslíš, že by Petra našla odvahu povedať áno?"
+          "next": "Máš pre Maju hotovú prvú vetu. Čo by mohla urobiť, keby sa Petra hanbila a povedala nie?"
         },
         {
           "tier": "strong",
           "quote": "Mohla by sa na ňu usmiať a pozvať ju, aby si sadla k nej, alebo sa jej opýtať na batoh s motýľom.",
           "why": "Dieťa navrhuje aj priateľské gesto bez slov, aj skutočný záujem; všíma si Petru ako osobu.",
-          "next": "To sa mi páči, Maja by si na nej všimla niečo pekné, čo je len jej. Prečo je to dôležité?"
+          "next": "Motýľ na batohu je dobrý začiatok rozhovoru. Prečo ľudí poteší, keď si na nich niekto niečo všimne?"
         },
         {
           "tier": "partial",
@@ -283,7 +283,8 @@
       ]
     }
   ],
-  "wrapup": "Pekne sa nám spolu premýšľalo o tom, ako by Maja mohla pomôcť Petre, a aj o tom, aké je to byť ten nový. Pamätaj: prvý krok je všimnúť si, že je niekto sám, a spomenúť si, ako nám bolo, keď sme boli sami. Aj úsmev alebo pozvanie môžu veľa zmeniť. Keď niekedy uvidíš v škole alebo hocikde inde niekoho stáť osamote, aj ty môžeš byť ako Maja.",
-  "research": "Cvičenie využíva dialogické čítanie (PEER): šesť otvorených otázok, ktoré vyžadujú vyvodzovanie, vedie dieťa k vlastným úvahám, zatiaľ čo rodič odpoveď vyhodnotí a rozšíri ju bez opravovania. Opora je postupná: otázka 5 (prepojenie so životom) spája príbeh s telom a skúsenosťou dieťaťa a znižuje mieru abstraktnosti. Otázky 4 a 6 sú v zóne najbližšieho vývinu, lebo dieťa si ešte pred koncom príbehu plánuje konkrétny krok a nacvičuje prosociálne správanie bez hotovej odpovede. Zovretie v Majinej hrudi ukotvuje pozornosť na telo ako signál a rozvíja emočnú gramotnosť popri porozumení príbehu.",
+  "wrapup": "Maja si všimla, že je Petra sama, a spomenula si, aké to bolo, keď bola nová ona. Aj úsmev alebo jedna otázka môžu niekomu zmeniť celú prestávku. Keď uvidíš niekoho stáť osamote, aká by mohla byť tvoja prvá veta?",
+  "takeaway": "Keď uvidíš niekoho stáť osamote, usmej sa a spýtaj sa ho, či sa nepridá.",
+  "research": "S. Lecceová a kolegovia (2014) sa s deväť- a desaťročnými deťmi rozprávali o tom, čo si postavy príbehov myslia a cítia. Tieto deti sa v chápaní druhých ľudí zlepšili viac než skupina s iným programom. Bola to séria stretnutí s výskumníkmi, nie jeden rozhovor doma, a správanie detí na ihrisku štúdia nemerala.",
   "stimulusKind": "read"
 }

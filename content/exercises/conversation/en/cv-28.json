@@ -1,0 +1,300 @@
+{
+  "slug": "cv-28",
+  "n": 28,
+  "lang": "en",
+  "area": "thinking",
+  "title": "Do I Know It, or Am I Guessing?",
+  "format": "How-sure-are-you puzzle",
+  "ageMin": 8,
+  "ageMax": 11,
+  "time": "8–10 min",
+  "frameworks": [
+    "Metacognitive reflective questioning",
+    "Zone of Proximal Development & scaffolding"
+  ],
+  "skills": [
+    "Judging how sure you are",
+    "Checking an answer",
+    "Talking about your own thinking"
+  ],
+  "materials": "Optional: paper and a pencil",
+  "setup": "I'm going to ask you three questions. Each time, tell me your answer and show me on your fingers how sure you are. One finger means \"I'm just guessing\", five fingers mean \"I know it for certain\".",
+  "stimulusLabel": "How to play",
+  "stimulus": "Your child answers three questions and each time shows on their fingers how sure they are. Write down the number of fingers each time, or remember it. In the fourth question you'll compare it together with the right answers.\n\nThe first and third questions tempt us to answer quickly. That's the point: your child finds out that we can feel sure and still be wrong. It happens to grown-ups too, and it's fine to tell your child so.",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Which is heavier: a kilo of feathers or a kilo of iron? And how sure are you, on your fingers?",
+      "aid": {
+        "kind": "parent",
+        "text": "Answer: they weigh the same, both are a kilo.\nDon't give the answer away yet. Write down the number of fingers."
+      },
+      "purpose": "Answering and judging straight away how sure you are",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The same, because they're both a kilo. Five fingers.",
+          "why": "The child resisted the quick answer and knows why they're sure.",
+          "next": "You're sure, and you can say why. What is it about this question that catches people out?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I was going to say iron, but hang on… they're both a kilo. Four fingers.",
+          "why": "The child stopped their first idea and checked it.",
+          "next": "You stopped and took a second look at your first idea. What made you stop?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The same, I think. Two fingers.",
+          "why": "The answer is correct, but the child isn't very sure.",
+          "next": "The same, with two fingers. What would the kitchen scales have to show to turn two fingers into five?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Feathers, because you'd need loads and loads of them.",
+          "why": "The child correctly sees a big heap, but has mixed up weight and size.",
+          "next": "It would be an enormous heap! Which word did I say for both the feathers and the iron?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Iron! Five fingers.",
+          "why": "A quick, sure answer. This is just what the question is there for.",
+          "next": "Five fingers, I'll remember that. What do you notice if I say it slowly: a kilo of feathers, a kilo of iron?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know, I haven't got any scales.",
+          "why": "The child doesn't dare to guess without checking.",
+          "next": "Imagine I pour on feathers until the scales say one kilo, then swap them for a kilo of iron. What do the scales say now?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "How many legs does a spider have? And how sure are you, on your fingers?",
+      "aid": {
+        "kind": "parent",
+        "text": "Answer: eight legs.\nWrite down the number of fingers."
+      },
+      "purpose": "Feeling the difference between knowing and guessing",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Eight, five fingers. We did it at school.",
+          "why": "The child knows it, and also knows where they know it from.",
+          "next": "You even know where you learned it. Did it feel different from the feathers question?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Eight. Four fingers, because I counted them in a picture once.",
+          "why": "The child bases how sure they are on evidence.",
+          "next": "You've counted them yourself, that's something to go on. What would get you to the fifth finger?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Six or eight. Two fingers.",
+          "why": "The child is torn, and the number of fingers shows just that.",
+          "next": "You're torn between two answers, and your two fingers show it. How could we find out for certain?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Eight, but I'm just guessing.",
+          "why": "The answer is correct, and the child was honest about guessing.",
+          "next": "You can tell it was a guess. What whispered \"eight\" to you?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Six! Five fingers.",
+          "why": "The child has mixed up spiders with insects, and is very sure at the same time.",
+          "next": "Five fingers, I'm writing that down. An ant has six legs, so has a spider got the same number or a different one?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ugh, I don't like spiders.",
+          "why": "The child is reacting to the spider, not to the question.",
+          "next": "I see, and there aren't any here. If you had a guess at the legs, what would you say, and with how many fingers?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "A grandma has three daughters. Each daughter has one brother. How many children does the grandma have? And how sure are you this time?",
+      "aid": {
+        "kind": "parent",
+        "text": "Answer: four children, three daughters and one son. All the daughters have the same brother.\nWrite down the number of fingers."
+      },
+      "purpose": "Checking your first idea before you say it out loud",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Four, because it's the same brother for all of them. Five fingers.",
+          "why": "The child pictured the family and spotted the trap.",
+          "next": "One brother shared by all three. What did that look like in your head?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Six… no, wait, four! I drew it.",
+          "why": "The child checked their first idea with a drawing and corrected it.",
+          "next": "You stopped, checked and changed your answer. What told you six didn't fit?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Four, but I don't know why.",
+          "why": "The answer is correct, but the reason is missing.",
+          "next": "We'll hang on to four. Hold up a finger for each daughter: how many brothers do they need between them?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Three and a brother.",
+          "why": "The child has all the parts, but hasn't added them up yet.",
+          "next": "You've got the whole family there. How many children is that altogether?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Six! Five fingers.",
+          "why": "The child counted a different brother for each daughter. Lots of people answer like this.",
+          "next": "Six, with five fingers. Let's call the girls Anna, Eva and Susie: what's Anna's brother called, and what's Eva's called?"
+        },
+        {
+          "tier": "needs",
+          "quote": "That's hard.",
+          "why": "The child needs a picture to lean on.",
+          "next": "Let's draw it: I'll do three girls in a row, and you add the brother. Whose brother is he?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Let's check. A kilo of feathers and a kilo of iron weigh the same, a spider has eight legs and the grandma has four children. Where did your fingers match how it turned out, and where didn't they?",
+      "purpose": "Comparing how sure you were with the result",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The iron one. I did five fingers and it was wrong. I felt sure because it came so fast.",
+          "why": "The child compared how sure they were with the result and found the reason.",
+          "next": "A fast answer can feel like a sure one. What will you do next time one pops up that quickly?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I only did two for the spider and I got it right. I can trust myself more.",
+          "why": "The child noticed they had been underrating themselves.",
+          "next": "You knew more than your fingers said. How will you know next time that you can trust yourself?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The grandma one.",
+          "why": "The question is chosen, but the comparison is missing.",
+          "next": "The grandma one. How many fingers was it, and how did it turn out?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I got them all right.",
+          "why": "The answers were correct, but the child hasn't compared how sure they were yet.",
+          "next": "All three were right. Which one were you least sure about?"
+        },
+        {
+          "tier": "needs",
+          "quote": "All I remember is I got it wrong.",
+          "why": "The mistake has overshadowed everything else.",
+          "next": "Trick questions catch lots of people, even grown-ups. Now that you know the answer, how many fingers would you show?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know.",
+          "why": "The child doesn't remember the number of fingers.",
+          "next": "That's what I'm here for, I'll tell you how many you showed for the feathers. Did that match how it turned out?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Imagine you get one more trick question. What will you do before you answer?",
+      "purpose": "Making your own rule for checking your first idea",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I'll say it to myself again, and then I'll ask myself if there's a trick in it.",
+          "why": "The child has a clear method with two steps.",
+          "next": "Say it again, then look for the trick: that's a two-step rule. What short name could we give it, so you remember it at school?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I'll draw it or count it on my fingers, like with those children, and then I'll say it.",
+          "why": "The child chose a particular way of checking, based on their own experience.",
+          "next": "Drawing or counting first, and only then answering. Which kind of schoolwork would that help you with?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'll think for longer.",
+          "why": "The child knows they need to slow down, but not what to do in that time.",
+          "next": "You'd slow down. What will you do in your head during that time?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I won't say the first thing straight away.",
+          "why": "The child knows to stop, but the next step is missing.",
+          "next": "So first you stop. How will you find out if your first idea was right?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'll say I don't know.",
+          "why": "The child is avoiding the risk. Offer a step between \"I know\" and \"I don't know\".",
+          "next": "That's an honest answer. What could you try before that, say with a pencil and paper?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'll be quick so I win.",
+          "why": "Being fast matters more to the child than checking.",
+          "next": "Being quick wins lots of games, but trick questions are made to catch quick answers. What could you do in one breath before you answer?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "What can you do at school when you're only two fingers sure of an answer?",
+      "purpose": "Using a low number of fingers as a signal for the next step",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I'll put a dot next to it and go back to it at the end if there's time.",
+          "why": "The child turned not being sure into an actual step.",
+          "next": "The dot will show you where to go back to. What about a five-finger answer, will you check that too?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I'll ask, or I'll look it up again at home.",
+          "why": "The child knows that not being sure tells us what we still need to learn.",
+          "next": "So two fingers show you what to look at again. What from school would only get two fingers today?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'll have a guess.",
+          "why": "A guess is better than a blank space, but there's more the child could do.",
+          "next": "A guess beats leaving it blank. What could you do first, to turn two fingers into three?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'll think about it.",
+          "why": "The intention is there, but not how to do it.",
+          "next": "You'd think about it. What helps you with that: drawing it, reading the question again, or something else?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nothing.",
+          "why": "The child doesn't see not being sure as useful yet.",
+          "next": "When it happens to me, I say, \"I'm not certain here, I'll take another look.\" What could you say to yourself?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'll be scared.",
+          "why": "Not being sure feels uncomfortable to the child.",
+          "next": "Thank you for telling me. Two fingers only mean \"take another look here\": who at school could help you with that?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Today we practised something that even lots of grown-ups find hard: telling when you really know and when you're just guessing. Both are fine. What matters is knowing which one you're doing.",
+  "takeaway": "When an answer pops up very fast, say the question again slowly.",
+  "research": "Children in the early school years tend to be very sure of their answers, whether or not they're right. M. van Loon and C. Roebers (2017) showed that when fourth- and sixth-graders compared their answer with the correct one, they judged themselves more accurately. That's why your child compares how sure they were with the result here too. The study didn't look at trick questions.",
+  "stimulusKind": "parent"
+}

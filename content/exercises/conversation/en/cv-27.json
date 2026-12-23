@@ -1,0 +1,288 @@
+{
+  "slug": "cv-27",
+  "n": 27,
+  "lang": "en",
+  "area": "thinking",
+  "title": "The If-Then Plan",
+  "format": "Metacognitive planning",
+  "ageMin": 8,
+  "ageMax": 12,
+  "time": "10–12 min",
+  "frameworks": [
+    "Metacognitive reflective questioning",
+    "Zone of Proximal Development & scaffolding"
+  ],
+  "skills": [
+    "Planning",
+    "Seeing obstacles coming",
+    "Self-regulation"
+  ],
+  "materials": "Optional: paper and a pencil to write the plan down",
+  "setup": "I'm sure you know the feeling: you tell yourself you're going to do something, and then somehow it doesn't happen. Today we'll learn a trick that psychologists came up with for that. It's called an if-then plan.",
+  "stimulusLabel": "Story to read aloud",
+  "stimulus": "Adam wanted to learn to play his favourite song on the guitar. \"I'll practise for ten minutes every day,\" he told himself. \"I'm really going to try!\"\n\nOn Monday he practised. On Tuesday his friend Max rang the doorbell and they went out to play. On Wednesday Adam sat down on the sofa and put on a video, and then another one, and another. On Thursday he didn't remember the guitar until he was in bed.\n\n\"I'm hopeless,\" he said to himself. \"I'm probably just not trying hard enough.\"\n\nHis sister Leah thought about it. \"I think you're trying plenty,\" she said. \"You just haven't got a plan.\"",
+  "questions": [
+    {
+      "type": "recall",
+      "text": "What got in Adam's way? Find at least two things.",
+      "purpose": "Noticing particular obstacles",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Max, when he came round, and then the videos on the sofa. And he forgot as well.",
+          "why": "The child found all three obstacles.",
+          "next": "Max, the videos and forgetting, that's three. Which one do you think is the sneakiest, and why?"
+        },
+        {
+          "tier": "strong",
+          "quote": "One was his friend, and the other one was that he couldn't be bothered.",
+          "why": "The child can tell an obstacle on the outside from one on the inside.",
+          "next": "One came to the door and the other was inside him. Which kind is harder to deal with?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Max.",
+          "why": "One obstacle is identified correctly.",
+          "next": "Max was one. What happened on Wednesday, when Max didn't come?"
+        },
+        {
+          "tier": "partial",
+          "quote": "He didn't have time.",
+          "why": "The child is summing up, but the story shows something more exact.",
+          "next": "It could look like that, though he only needed ten minutes. What was he doing on Wednesday?"
+        },
+        {
+          "tier": "needs",
+          "quote": "The guitar was too hard.",
+          "why": "It's a possible reason, but it isn't in the story.",
+          "next": "The guitar can be hard. But on Tuesday Adam didn't even start: who was at the door?"
+        },
+        {
+          "tier": "needs",
+          "quote": "He was lazy.",
+          "why": "The child is judging Adam instead of looking for the obstacle.",
+          "next": "Adam thought something like that too, but Leah didn't. What did she say he was missing?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Adam told himself, \"I'm really going to try!\" Why wasn't that enough?",
+      "purpose": "Understanding the difference between a good intention and a plan",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Because it doesn't say what to do when Max comes. It's just a wish.",
+          "why": "The child clearly told a wish from a plan.",
+          "next": "A wish is one thing and a plan is another. What does a plan need, so that it isn't just a wish?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Because trying runs out when you're all comfy on the sofa.",
+          "why": "The child understands that wanting to and willpower come and go.",
+          "next": "That happens to me too. What could help us when the trying runs out?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Because he forgot.",
+          "why": "One of the reasons is correct.",
+          "next": "On Thursday he did forget. What could remind him about the guitar before bedtime?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Because he didn't feel like it.",
+          "why": "The child described the feeling, but not what to do about it yet.",
+          "next": "Everyone gets that feeling. How could Adam get ready for it in advance?"
+        },
+        {
+          "tier": "needs",
+          "quote": "He should've tried harder.",
+          "why": "The child believes that trying harder is enough.",
+          "next": "Imagine he's trying twice as hard, and then the doorbell goes and it's Max. What exactly should Adam do?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know.",
+          "why": "The question is too general.",
+          "next": "Let's go back to Tuesday: Adam wants to practise, and Max rings the bell. What do you think is going on in Adam's head?"
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Help Adam out. Finish his plan: \"If Max rings the doorbell, then…\"",
+      "purpose": "Making a specific if-then plan",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "… I'll tell him I'll be out in ten minutes, and I'll play my song first.",
+          "why": "The plan is specific and short, and he can do it straight away.",
+          "next": "Adam could say that right there at the door. What would his plan for the sofa be?"
+        },
+        {
+          "tier": "strong",
+          "quote": "… I'll ask him in so he can hear what I can play so far.",
+          "why": "The child turned an obstacle into a help.",
+          "next": "You've turned Max into an audience. What could Adam do about the sofa and the videos?"
+        },
+        {
+          "tier": "partial",
+          "quote": "… he'll practise.",
+          "why": "The child knows the goal, but not what to do about Max.",
+          "next": "Practising is what he's after. But what will he say to Max, who's standing at the door?"
+        },
+        {
+          "tier": "partial",
+          "quote": "… he won't open the door.",
+          "why": "The plan is clear, but Adam probably wouldn't stick to it for long.",
+          "next": "Then Max would be left standing outside. How could Adam play his guitar and keep Max happy too?"
+        },
+        {
+          "tier": "needs",
+          "quote": "… he'll go out.",
+          "why": "The child is describing what really happened.",
+          "next": "That's how it went on Tuesday. Where could he fit in ten minutes of guitar that day as well?"
+        },
+        {
+          "tier": "needs",
+          "quote": "… he'll try harder.",
+          "why": "The child is going back to trying, and an actual step is missing.",
+          "next": "We can't see or hear trying. If we were filming Adam, what would we see him do or hear him say?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Now it's your turn. What would you like to do or get better at in the next week? And what will be the best thing about it once you've done it?",
+      "purpose": "Choosing a goal of your own and picturing the result",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I want to finish my dragon book. The best thing will be finding out how it ends.",
+          "why": "The goal is specific, and the child knows why they want it.",
+          "next": "You want to know how the dragons end up. How many pages a day would that be?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Say my poem in front of the whole class. I'll be proud of myself.",
+          "why": "The child knows the goal and also the feeling it will bring.",
+          "next": "Hold on to that proud feeling, it'll help when things get hard. When are you saying the poem?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Get better marks.",
+          "why": "It's a worthwhile goal, but too big for one week.",
+          "next": "That's a big one. Which little piece of it could you manage in a week?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Tidy my room.",
+          "why": "The goal is specific, but what's nice about it is missing.",
+          "next": "Your room, then. What will you be able to do in there once it's tidy?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nothing.",
+          "why": "The child can't think of anything, or is imagining schoolwork.",
+          "next": "It doesn't have to be for school. What would be fun to be a bit better at by next week?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I want a new phone.",
+          "why": "The child is talking about a wish that isn't up to them.",
+          "next": "That's a wish, and other people get a say in it. What would you like that's only up to you?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "What might get in your way? And what will your if-then plan be?",
+      "purpose": "Seeing your own obstacle coming and making a plan for it",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "If I'm tired in the evening, then I'll read just two pages. I can always do two.",
+          "why": "The child knows their obstacle and has a small, doable step for it.",
+          "next": "Two pages, even when you're tired. Where shall we put your plan, so you'll see it in the evening?"
+        },
+        {
+          "tier": "strong",
+          "quote": "If I get scared, then I'll breathe in and out slowly and look at my friend in the front row.",
+          "why": "The child named an obstacle on the inside and found something that helps.",
+          "next": "You know what you'll do when the fear comes. Shall we try it now: breathe in, breathe out, and the first line?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'll probably forget.",
+          "why": "The obstacle is there, but not the plan yet.",
+          "next": "Lots of people forget. What do you do every single day, like brushing your teeth, that we could hook your plan on to?"
+        },
+        {
+          "tier": "partial",
+          "quote": "If I don't feel like it, then I'll do it anyway.",
+          "why": "The sentence has the right shape, but the step is too big.",
+          "next": "You've got the \"if\" part. What bit is so small that you could do it even when you don't feel like it?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nothing's going to get in my way.",
+          "why": "The child feels confident and can't see an obstacle yet.",
+          "next": "Adam felt like that on Monday too. What was your \"Max\" or your \"sofa\" last week?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know how to say it.",
+          "why": "The child needs the start of a sentence.",
+          "next": "I'll start and you finish it your way: \"If I get home from school and want to put the telly on, then…\" What comes next?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "A week from now, how will you know your plan worked? And what will you do if it didn't?",
+      "purpose": "Keeping track of your own progress and expecting to adjust the plan",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I'll do a tick for every day. If I get at least four, it worked. If I don't, I'll change the time.",
+          "why": "The child has a sign of success they can measure, and an idea of what to adjust.",
+          "next": "You'll count the ticks, and you know what you'd change. Where will you put them, so you see them every day?"
+        },
+        {
+          "tier": "strong",
+          "quote": "If I can play it for Mum. And if I can't, I'll work out what got in the way and make a new plan.",
+          "why": "The child can picture success and treats failure as information.",
+          "next": "You'd look for what got in the way, not for someone to blame. What do you think it might be?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'll have done it.",
+          "why": "The child knows they should check, but not what to look for.",
+          "next": "So you'll have done it. What will we be able to see or hear when you have?"
+        },
+        {
+          "tier": "partial",
+          "quote": "If it doesn't work, I'll try again.",
+          "why": "The child isn't giving up, but the plan stays the same.",
+          "next": "You'd have another go. What could you change in the plan, so it's easier the second time?"
+        },
+        {
+          "tier": "needs",
+          "quote": "If it doesn't work, I'm just no good at it.",
+          "why": "The child links failure to themselves, not to the plan.",
+          "next": "Adam thought that about himself too. What did his sister say was really missing?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know.",
+          "why": "The question has two parts. Start with one.",
+          "next": "Let's take just the first part: a week's gone by and you're smiling because it worked. What did you do?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Now you've got something better than a promise to yourself. You've got a plan. Let's say it out loud together one more time: \"If…, then…\" In a week we'll see how it worked. If it didn't, we'll fix the plan, not you.",
+  "takeaway": "Have a plan ready for tricky moments: \"If I don't feel like it, then I'll…\"",
+  "research": "This activity is based on a method that combines picturing a goal, naming what might get in the way and making an \"if-then\" plan. A. Duckworth and colleagues (2013) tried it with 77 fifth-graders. At the end of the school quarter, the group with a plan had better marks, attendance and behaviour. In the next quarter, though, the difference got smaller and was no longer statistically significant. That's why it's worth coming back to a plan and adjusting it.",
+  "stimulusKind": "read"
+}

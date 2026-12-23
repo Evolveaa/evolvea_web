@@ -132,7 +132,7 @@ async function assertCalm(page, where) {
 }
 /** "Otázka 3 z 8" (or the title on the story screen, "Na záver" on the wrap-up): the player has no step label in its top bar. */
 const stepName = async (page) => {
-  if (await page.locator(".ap-answer, .ap-answer__q").count()) return (await page.locator("main p.ap-foot").first().innerText()).trim();
+  if (await page.locator(".ap-q").count()) return (await page.locator("main p.ap-foot").first().innerText()).trim();
   return (await page.locator("main h1").first().innerText()).trim();
 };
 
@@ -320,14 +320,20 @@ let cvSeeded = true;
     const total = Number(m[1]);
     for (let q = 1; q <= total; q++) {
       expect((await stepName(page)) === `Otázka ${q} z ${total}`, `expected question ${q}, got ${await stepName(page)}`);
-      // every new question starts with nothing selected, and the primary button is disabled
+      // every new question first gives the child time: the question alone, no model answers, one primary "Dieťa odpovedalo"
+      expect((await page.locator(".ap-answer").count()) === 0, `question ${q} shows the model answers before the child spoke`);
+      await seen(page.locator(".ap-toolbar__wait"), `the reminder to wait on question ${q}`);
+      if (q === 1) await shot(page, "22a-cv-question-ask", false);
+      await page.getByRole("button", { name: "Dieťa odpovedalo", exact: true }).click();
+      await page.waitForTimeout(400);
+      // then the answers come, with nothing selected
       expect((await page.locator(".ap-answer--on").count()) === 0, `question ${q} starts with a selection`);
       expect((await page.locator(".ap-say").count()) === 0, `question ${q} shows a "Povedzte" card before a pick`);
       // the legend of the three marks is shown once, on the first question; there is no recording teaser in the flow
       expect((await page.locator(".ap-legend").count()) === (q === 1 ? 1 : 0), `legend count on question ${q}`);
       expect((await page.locator(".ap-rec").count()) === 0, `recording teaser still present on question ${q}`);
       await seen(page.getByRole("radio", { name: "Niečo iné" }), `"Niečo iné" row before a pick on question ${q}`);
-      expect((await page.locator(".ap-btns button").last().getAttribute("aria-disabled")) === "true", `primary enabled on question ${q} before a pick`);
+      await seen(page.locator(".ap-toolbar__hint"), `hint instead of a primary on question ${q} before a pick`);
       // tap a model answer: the row tints, then the other five disappear and "Povedzte" shows
       const rows = page.locator(".ap-answer[role=radio]:not(.ap-answer--other)");
       expect((await rows.count()) === 6, `question ${q} has ${await rows.count()} model answers`);

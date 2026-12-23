@@ -1,0 +1,300 @@
+{
+  "slug": "cv-36",
+  "n": 36,
+  "lang": "sk",
+  "area": "stories",
+  "title": "Správa v desiatich slovách",
+  "format": "Príbeh na zhrnutie",
+  "ageMin": 8,
+  "ageMax": 12,
+  "time": "10–12 min",
+  "frameworks": [
+    "Gramatika príbehu",
+    "Metakognitívne reflexívne otázky"
+  ],
+  "skills": [
+    "Hľadanie hlavnej myšlienky",
+    "Zhrnutie vlastnými slovami",
+    "Kontrola očami poslucháča"
+  ],
+  "materials": "Voliteľne papier a ceruzka na zapísanie správy",
+  "setup": "Predstav si, že babka sa plaví na lodi uprostred mora. Môžeme jej poslať jedinú správu a zmestí sa do nej len desať slov. Babka chce vedieť, čo sa stalo u nás v paneláku. Prečítam ti to a ty pri počúvaní rozmýšľaj, čo sa určite musí dozvedieť.",
+  "stimulusLabel": "Príbeh na čítanie nahlas",
+  "stimulus": "V sobotu sa v našom paneláku pokazil výťah. A práve vtedy prišiel domov pán Kováč. Na hlave mal fialový klobúk s perom a v rukách trojposchodovú tortu. Jeho dcéra Lucka mala narodeniny. Lenže bývali na ôsmom poschodí.\n\nPán Kováč sa pozrel na schody. Potom na tortu. Potom zazvonil na susedov.\n\nZišlo sa ich osem. Prvý vyniesol tortu na prvé poschodie, druhý na druhé, tretí na tretie a takto putovala stále vyššie. Pani Malá pri tom spievala. Na piatom poschodí na nich štekal jazvečík Fero a potom išiel s nimi, vraj na dozor.\n\nNa ôsmom poschodí otvorila dvere Lucka. Torta bola celá, len na boku chýbal kúsok krému. Všetci sa pozreli na Fera. Fero sa pozrel na strop.\n\nTortu potom zjedli spolu, Kováčovci aj všetci susedia. A výťah? Ten opravili až v pondelok.",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Do správy sa zmestí len desať slov. Ako si vyberieš, čo v nej bude a čo nie?",
+      "purpose": "Naplánovať, podľa čoho vyberať to hlavné",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Dám tam, čo sa pokazilo a ako to dopadlo. Zvyšok babka prežije.",
+          "why": "Dieťa má pravidlo: problém a koniec.",
+          "next": "Máš pravidlo: čo sa pokazilo a ako to dopadlo. Bude babke jasné aj to, čo sa stalo medzitým?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Pri každej veci si poviem, či by to babka pochopila aj bez nej. Keď áno, vyhodím ju.",
+          "why": "Dieťa vyberá očami toho, kto správu dostane.",
+          "next": "Pozeráš sa na to očami babky. Vyskúšaj to na jednej veci z príbehu. Čo vyhodíš ako prvé?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Dám tam to najdôležitejšie.",
+          "why": "Smer je dobrý, chýba spôsob, ako to najdôležitejšie spoznať.",
+          "next": "To najdôležitejšie, dobre. Podľa čoho ho v tomto príbehu spoznáš?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Budem používať krátke slová.",
+          "why": "Dieťa chce šetriť, zatiaľ však dĺžkou slov, nie výberom udalostí.",
+          "next": "Šetriť sa nám zíde. Rátajú sa však slová, nie písmená. Na čo by sme ich nemali minúť?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Desať slov je málo, to sa nedá.",
+          "why": "Úloha sa dieťaťu zdá naraz priveľká.",
+          "next": "Je to málo, máš pravdu. Správu ešte skladať nemusíme. Začnime spolu jednou vecou: čo sa v paneláku pokazilo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Napíšem jej všetko.",
+          "why": "Dieťa sa ešte nerozhoduje, čo vybrať.",
+          "next": "Babka by čítala do večera. Prečítam ti len prvú vetu príbehu a spolu z nej vyberieme, čo jej pošleme. Čo by to bolo?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Ktoré tri veci musia v správe byť, inak by babka nepochopila, čo sa stalo?",
+      "aid": {
+        "kind": "parent",
+        "text": "Príbeh stojí na troch veciach: výťah nefungoval, torta musela na ôsme poschodie, susedia ju spolu vyniesli.\nDieťa ich môže povedať aj inak alebo namiesto poschodia vybrať narodeniny."
+      },
+      "purpose": "Nájsť, na čom príbeh stojí",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Pokazený výťah, torta a že ju vyniesli susedia.",
+          "why": "Dieťa našlo prekážku, to, o čo išlo, aj riešenie.",
+          "next": "Máš problém aj to, ako ho vyriešili. Čo by si babka myslela, keby sme vynechali výťah?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Že výťah nešiel, že Lucka mala narodeniny a že im pomohli susedia.",
+          "why": "Dieťa vybralo dôvod, prekážku aj pomoc.",
+          "next": "Máš vybraté, prečo to robili, aj kto pomohol. Uhádne z toho babka, čo susedia niesli?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Torta a susedia.",
+          "why": "Dve dôležité veci sú vybrané, prekážka chýba.",
+          "next": "Torta a susedia, to sú dve. Babka sa však spýta: „A prečo s ňou išli po schodoch?“"
+        },
+        {
+          "tier": "partial",
+          "quote": "Pán Kováč, Lucka a Fero.",
+          "why": "Dieťa vymenovalo postavy, udalosti ešte nie.",
+          "next": "Už vieme, kto tam bol. Čo sa im prihodilo? Povedz jednu vec, bez ktorej by sa príbeh ani nezačal."
+        },
+        {
+          "tier": "needs",
+          "quote": "Klobúk, pero a ten pes.",
+          "why": "Dieťa vybralo to, čo je najzábavnejšie. Také veci sa pamätajú ľahko.",
+          "next": "Tie sa nedajú prehliadnuť. Predstavme si spolu, že pán Kováč nechal klobúk doma. Čo by sa v príbehu zmenilo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Už si to nepamätám.",
+          "why": "Dieťa potrebuje príbeh počuť znova.",
+          "next": "Bolo toho veľa. Prečítam ti ešte raz začiatok a spolu nájdeme, čo pánovi Kováčovi skomplikovalo deň."
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Čo bolo v príbehu zábavné, ale babke to posielať nemusíme? Ako to spoznáš?",
+      "purpose": "Rozlíšiť hlavné od zaujímavého",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Klobúk. Keby mal šiltovku, stalo by sa to isté.",
+          "why": "Dieťa si vymyslelo skúšku: vec vymenilo a príbeh sa nezmenil.",
+          "next": "Máš na to skúšku: vymeniť jednu vec a pozrieť sa, či sa zmení príbeh. Ako v nej dopadne pani Malá so spevom?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Fero a ten krém. Je to smiešne, ale tortu by vyniesli aj bez neho.",
+          "why": "Dieťa rozlíšilo, čo pobaví a čo posúva dej.",
+          "next": "Príbeh beží ďalej aj bez Fera, na to máš dôvod. Prečo v ňom podľa teba aj tak je?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Ako spievala tá pani.",
+          "why": "Dobrý výber, chýba dôvod.",
+          "next": "Spev teda zostane na pevnine. Podľa čoho vieš, že babka to pochopí aj bez neho?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Všetko, čo bolo smiešne.",
+          "why": "Pravidlo je blízko, treba ho vyskúšať na konkrétnej veci.",
+          "next": "Smiešne veci sa často vynechať dajú. Vyskúšajme to na klobúku. Čo sa stane s príbehom, keď tam nebude?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nič, všetko je dôležité.",
+          "why": "Dieťaťu je ľúto niečo vynechať alebo zatiaľ nevidí rozdiel.",
+          "next": "Aj mne by bolo ľúto niečo vyhodiť. Poviem ti začiatok bez klobúka a spolu zistíme, či v ňom niečo chýba."
+        },
+        {
+          "tier": "needs",
+          "quote": "Ten výťah.",
+          "why": "Dieťa vybralo vec, na ktorej príbeh stojí. Dá sa to ľahko vyskúšať.",
+          "next": "Dobre, skúsme to spolu bez neho. Výťah funguje a pán Kováč doň nastúpi aj s tortou. Čo by sa dialo ďalej?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Povedz mi svoju správu a slová rátaj na prstoch. Pochopila by ju babka, hoci tam nebola?",
+      "aid": {
+        "kind": "parent",
+        "text": "Správu zapíšte tak, ako zaznela. Ľahšie sa potom upravuje. Rátajú sa všetky slová, aj malé.\nAk by ste potrebovali príklad pre seba: „Výťah nefungoval, preto susedia spoločne vyniesli tortu na ôsme poschodie.“\nJedenásť slov nie je chyba. Desať je len pravidlo hry."
+      },
+      "purpose": "Zhrnúť príbeh, skontrolovať správu a upraviť ju",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Pokazil sa výťah, susedia vyniesli Luckinu tortu na ôsme poschodie.",
+          "why": "Správa má presne desať slov a je v nej problém aj riešenie.",
+          "next": "Je tam, čo sa pokazilo, aj ako si poradili. Keby loď dovolila ešte jedno slovo, ktoré by to bolo?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Výťah nešiel a susedia niesli tortu hore. Počkaj, babka nevie, že bola na narodeniny. Tak narodeninovú tortu.",
+          "why": "Dieťa si správu samo skontrolovalo a opravilo.",
+          "next": "Najprv správa, potom kontrola a oprava. Koľko slov ti ešte zostáva a čo s nimi urobíš?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Pán Kováč mal tortu a výťah bol pokazený a všetci mu pomáhali a potom ju zjedli.",
+          "why": "Hlavné veci tam sú, slov je zatiaľ viac, než sa zmestí.",
+          "next": "To podstatné už v správe je, len sa celá na loď nezmestí. Bez ktorých slov by ju babka aj tak pochopila?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Susedia niesli tortu.",
+          "why": "Správa je krátka a pravdivá, babka by však nevedela prečo.",
+          "next": "Tri slová, sedem ti ešte zostáva. Na čo by sa babka hneď spýtala?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ahoj, babka, máme sa dobre, u nás bola torta.",
+          "why": "Pozdrav minul polovicu slov a na príbeh ich zostalo málo.",
+          "next": "Pozdrav by babku potešil. Teraz skúsme spolu dať všetky slová príbehu. Ja začnem: „Výťah…“ Ako to pôjde ďalej?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nechce sa mi to rátať.",
+          "why": "Rátať a zároveň skladať vetu je veľa naraz.",
+          "next": "Nemusíš, rátať budem ja. Povedz to babke tak, ako ti to napadne, a potom sa na správu pozrieme spolu."
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Prečítam ti tri názvy. Ktorý sa k príbehu hodí najviac a čo nesedí na tých ostatných?",
+      "aid": {
+        "kind": "read",
+        "text": "Fialový klobúk\nŽivot v paneláku\nAko sa torta dostala na ôsme poschodie"
+      },
+      "purpose": "Posúdiť, či názov vystihuje celý príbeh",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Ten s tortou. Klobúk je len maličkosť a život v paneláku môže byť o hocičom.",
+          "why": "Dieťa vidí, že jeden názov je priúzky a druhý priširoký.",
+          "next": "Jeden názov je primalý, druhý priveľký. Ako by znel tvoj vlastný, ktorý by sadol?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Tá torta, lebo o nej je to od začiatku do konca. Klobúk je len na začiatku.",
+          "why": "Dieťa porovnalo názov s celým príbehom.",
+          "next": "Názov meriaš celým príbehom. Zostal nám ešte „Život v paneláku“. Čo na ňom nesedí?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Ten posledný.",
+          "why": "Výber sedí, zdôvodnenie chýba.",
+          "next": "Ten s tortou. A čo by čakal niekto, komu poviem, že príbeh sa volá „Fialový klobúk“?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Fialový klobúk, lebo je najzaujímavejší.",
+          "why": "Dieťa vybralo názov, ktorý láka. Či povie, o čom príbeh je, ešte neoverilo.",
+          "next": "Na taký názov by bol každý zvedavý. O čom by mal byť príbeh, ktorý sa tak volá? A bol o tom?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Všetky sú dobré.",
+          "why": "Dieťa zatiaľ názvy neporovnáva.",
+          "next": "Každý má s príbehom niečo spoločné. Predstavme si spolu knihu „Život v paneláku“. Čo všetko by v nej mohlo byť?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ja by som to nazval Fero.",
+          "why": "Dieťa si vybralo obľúbenú postavu, celý príbeh názov ešte nezachytí.",
+          "next": "Fero by určite súhlasil. Vyskúšajme ten názov spolu. Čo všetko sa stalo skôr, než sa Fero objavil?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Čo sa dnes stalo tebe? Povedz mi to jednou vetou. Čo z nej vynecháš a prečo?",
+      "purpose": "Vybrať to hlavné z vlastného dňa",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Dala som gól. Vynechám, že až na tretí pokus, lebo gól je gól.",
+          "why": "Dieťa vybralo hlavnú vec a vie, prečo ostatné vypadlo.",
+          "next": "Vieš, čo zostalo, aj prečo niečo vypadlo. Pre koho by bol ten tretí pokus naopak dôležitý?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Pohádali sme sa s Kubom, ale už sme zase kamaráti. Obed vynechám, bola šošovica a tá s tým nemá nič spoločné.",
+          "why": "Dieťa zachytilo problém aj koniec a nesúvisiacu vec nechalo bokom.",
+          "next": "V jednej vete máš hádku aj zmierenie. Čo by sa stratilo, keby v nej zostala len hádka?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bol som v škole.",
+          "why": "Veta je krátka, ale zatiaľ hovorí o mieste, nie o udalosti.",
+          "next": "V škole. A čo tam bolo dnes iné ako včera?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Ráno sme mali matiku, potom telesnú, potom bol obed, potom som išla domov…",
+          "why": "Dieťa rozpráva deň po poradí, výber ešte len príde.",
+          "next": "Mám pred očami celý tvoj deň. Keby sa z neho babka na lodi mala dozvedieť jedinú vec, ktorá by to bola?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nič.",
+          "why": "Deň mohol byť obyčajný alebo je dieťa unavené.",
+          "next": "Aj také dni bývajú. Začnem ja: poviem ti jednu vetu o svojom dni a ty hádaj, čo v nej chýba."
+        },
+        {
+          "tier": "needs",
+          "quote": "Nechcem o tom hovoriť.",
+          "why": "Dieťa si chráni súkromie a má na to právo.",
+          "next": "Dobre, nemusíš. Som tu, ak budeš chcieť neskôr. Môžeme namiesto toho spolu skrátiť do jednej vety nejakú rozprávku."
+        }
+      ]
+    }
+  ],
+  "wrapup": "Z celého príbehu dnes zostalo pár slov, a babka by aj tak vedela, čo sa stalo. Pomohla nám jedna otázka: „Pochopí to aj bez tohto?“ Zíde sa vždy, keď chceš niečo dlhé povedať krátko.",
+  "takeaway": "Keď si niečo prečítaš, skús to niekomu povedať v desiatich slovách.",
+  "research": "Prehľad 52 štúdií so žiakmi 3. až 12. ročníka, ktorí mali s čítaním ťažkosti (Peng a kol., 2024), naznačil, že im pomáhalo najmä spojenie troch vecí: hľadať hlavnú myšlienku, všímať si stavbu textu a prerozprávať ho. V štúdii s 210 žiakmi (Spörer a kol., 2009) obstáli v úlohe na porozumenie textu lepšie tí, ktorí sa učili zhŕňať, pýtať sa, objasňovať a predpovedať, než žiaci na bežnom vyučovaní. Obe práce sú zo školy, nie z rozhovoru doma, a závery prvej podľa jej autorov nemusia platiť pre jazyky, ktoré sa píšu podobne, ako znejú, a k tým má slovenčina blízko.",
+  "stimulusKind": "read"
+}

@@ -43,13 +43,13 @@ export interface HomeSource {
 /** The five ideas of "Why it works", each drawn as a small diagram (message keys evHome why.<topic>*). */
 export type WhyTopic = "dialogic" | "story" | "scaffold" | "meta" | "sounds";
 
-/** Which works stand behind each idea, oldest first. Together they cite every source once. */
+/** The main works behind each idea, oldest first (a handful per card; the full list is under "Všetky zdroje"). */
 export const WHY: readonly { topic: WhyTopic; sources: readonly string[] }[] = [
   { topic: "dialogic", sources: ["whitehurst1988", "zevenbergen2003", "wwc2007", "lecce2014", "urban2023"] },
-  { topic: "story", sources: ["stein1979"] },
-  { topic: "scaffold", sources: ["wood1976", "vygotsky1978"] },
-  { topic: "meta", sources: ["flavell1979", "markman1979", "rittlejohnson2006", "yuill2009", "duckworth2013", "vanloon2014", "ruggeri2015", "karpicke2016", "roebers2017", "vanloonroebers2017", "deboer2018", "eef2025"] },
-  { topic: "sounds", sources: ["elkonin1973", "adams1998", "mikulajova2023"] },
+  { topic: "story", sources: ["stein1979", "paris2007", "gillam2023"] },
+  { topic: "scaffold", sources: ["wood1976", "vygotsky1978", "leonard2021"] },
+  { topic: "meta", sources: ["flavell1979", "markman1979", "ghatala1985", "duckworth2013", "roebers2017", "deboer2018", "brod2020", "eberhart2025", "eef2025"] },
+  { topic: "sounds", sources: ["elkonin1973", "adams1998", "caravolas2019", "mikulajova2023"] },
 ];
 
 /** Shorter labels for the small author · year links (Slovak; other languages via localAuthors). */

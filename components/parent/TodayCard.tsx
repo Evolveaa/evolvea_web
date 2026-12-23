@@ -48,7 +48,7 @@ export function TodayCard({
   return (
     <section className={`ap-today ap-today--${card.area}`} aria-labelledby="ap-today-t">
       <Link href={`/app/conversation/${card.slug}`} className="ap-today__head" aria-labelledby="ap-today-t">
-        <ApCover area={card.area} n={card.n} solid />
+        <ApCover area={card.area} n={card.n} priority />
         <span className="ap-today__k">{resume ? t("resumeKicker") : t("todayKicker")}</span>
         <h2 id="ap-today-t" className="ap-title1" lang={card.lang}>
           {nbspShort(card.title)}

@@ -90,13 +90,18 @@ vzhľad obrazoviek v `design/DESIGN-WEB.md` a `design/web-mockup.html`.
 
 ### Rozhovory rodič–dieťa
 
-20 vedených rozhovorov (135 otázok, ku každej 6 vzorových odpovedí v troch
+40 vedených rozhovorov (255 otázok, ku každej 6 vzorových odpovedí v troch
 úrovniach: silná, čiastočná, potrebuje oporu). V databáze sú to bežné riadky
-`exercises` (`slug cv-01 … cv-20`, `modality = guided`, `content.type =
+`exercises` (`slug cv-01 … cv-40`, `modality = guided`, `content.type =
 "conversation"`) s krátkym popisom; celý text je v repozitári
 (`content/exercises/conversation/{sk,en}/cv-NN.json`) a načíta sa na serveri.
 Obsah sa preberá z aplikácie skriptom `scripts/port-conversation-content.mjs`.
 
+- Každá otázka má dve fázy: najprv je na obrazovke len otázka a rodič počká,
+  odpovede sa ukážu až po „Dieťa odpovedalo“. Nepovinné `question.aid` je text
+  k jednej otázke (`read` = prečítajte dieťaťu, `parent` = len pre rodiča),
+  `takeaway` je „Veta na tento týždeň“ (najviac 90 znakov).
+- Obrázok karty je `public/illustrations/v2/scene/cv-NN.svg`.
 - Rodič môže rozhovor začať kedykoľvek (filtrovaný podľa veku), logopéd ho
   môže dať do plánu. Rozpracovaný rozhovor sa drží len lokálne v prehliadači;
   do Supabase sa zapíše až dokončené sedenie.

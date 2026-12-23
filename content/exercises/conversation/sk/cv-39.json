@@ -1,0 +1,308 @@
+{
+  "slug": "cv-39",
+  "n": 39,
+  "lang": "sk",
+  "area": "stories",
+  "title": "Kto letí potme?",
+  "format": "Náučný text",
+  "ageMin": 9,
+  "ageMax": 12,
+  "time": "12–15 min",
+  "frameworks": [
+    "Metakognitívne reflexívne otázky",
+    "Dialogické čítanie (CROWD/PEER)"
+  ],
+  "skills": [
+    "Prepojenie nového so známym",
+    "Počúvanie s vlastnou otázkou",
+    "Oprava pôvodnej predstavy"
+  ],
+  "materials": "Papier a ceruzka",
+  "setup": "Dnes to nebude rozprávka. Všetko, čo ti prečítam, sa naozaj deje. Najprv si povieme, čo už vieš, potom si vyberieš jednu otázku a až potom príde text. Ty budeš hovoriť a ja písať. Začneme hádankou.",
+  "stimulusLabel": "Hádanka na čítanie nahlas",
+  "stimulus": "Cez deň spím, najradšej dolu hlavou. Keď sa zotmie, vyletím von a baterku nepotrebujem.\n\nNiektorí z mojej rodiny vážia menej ako jednoeurová minca, a predsa sa nás veľa ľudí bojí. Hovorí sa o nás všeličo. Niečo z toho je pravda a niečo vôbec nie.\n\nKto som?",
+  "questions": [
+    {
+      "type": "open",
+      "text": "V hádanke sa skrýva netopier. Čo už o netopieroch vieš? Čo z toho vieš naisto a čo si len myslíš?",
+      "aid": {
+        "kind": "parent",
+        "text": "Papier rozdeľte na tri stĺpce: Viem, Chcem vedieť, Zistili sme.\nPíšte heslovito do prvého. K istým veciam dajte bodku, k neistým otáznik.\nNepresnosti zatiaľ neopravujte. Vrátite sa k nim spolu pri otázke 4."
+      },
+      "purpose": "Vybaviť si, čo už viem, a rozlíšiť istotu od domnienky",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Sú to cicavce, to viem. A myslím, že sú slepé, ale to neviem naisto.",
+          "why": "Dieťa oddelilo, čo vie, od toho, čo si len myslí. Či má pravdu, ukáže text.",
+          "next": "Oddeľuješ, čo vieš, od toho, čo si myslíš. K tomu, že sú slepé, píšem otáznik. A odkiaľ vieš, že sú to cicavce?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Lietajú v noci, jedného som videl pri lampe. A vraj sa človeku zamotajú do vlasov, to fakt neviem.",
+          "why": "Dieťa rozlišuje, čo videlo samo a čo len počulo.",
+          "next": "Jedno máš z vlastných očí, druhé len z počutia. To druhé dostane otáznik. Čo ďalšie poznáš len z počutia?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Lietajú, spia dolu hlavou a pijú krv.",
+          "why": "Dieťa má viac poznatkov, istotu pri nich zatiaľ nerozlišuje.",
+          "next": "Mám na papieri tri veci. Prejdime ich po jednej. Ktorá dostane bodku, že je istá, a ktorá otáznik?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Batman je podľa nich.",
+          "why": "Dieťa sa chytilo známej postavy, k zvieraťu je to už len krok.",
+          "next": "Batman si od netopiera niečo požičal. Čo by to podľa teba mohlo byť?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nič o nich neviem.",
+          "why": "Dieťa si zatiaľ nič nevybavilo alebo nechce povedať niečo nepresné.",
+          "next": "Nevadí, stĺpec začneme spolu. Ja píšem: má krídla. Čo ešte vidíš ty, keď si ho predstavíš?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Fuj, sú hnusné.",
+          "why": "Dieťa hovorí o pocite. Aj ten je dobrý začiatok.",
+          "next": "Veľa ľudí to má podobne. Poďme zistiť, odkiaľ sa to berie. Čo presne je na nich fuj?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Čo by ťa o netopieroch zaujímalo? Vyber si jednu otázku a pri počúvaní striehni na odpoveď.",
+      "purpose": "Určiť si, čo chcem počúvaním zistiť",
+      "aid": {
+        "kind": "parent",
+        "text": "Otázku zapíšte do druhého stĺpca slovami dieťaťa.\nText príde na rad až pri ďalšej otázke. Odpoveď v ňom byť nemusí, aj to je zistenie."
+      },
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Ako v tme nenarazia do stromu. To chcem vedieť najviac.",
+          "why": "Dieťa si vybralo jednu jasnú otázku.",
+          "next": "Z toľkých vecí máš vybranú jednu a píšem ju do druhého stĺpca. Podľa ktorých slov spoznáš, že prichádza odpoveď?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Či naozaj pijú krv. Brat to hovorí, ale on si vymýšľa.",
+          "why": "Dieťa si chce overiť tvrdenie, ktoré pozná len z počutia.",
+          "next": "Chceš si overiť niečo, čo máš len z počutia. Čo by v texte muselo zaznieť, aby ťa presvedčilo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Čo jedia, kde bývajú, koľko žijú a prečo visia hore nohami.",
+          "why": "Dieťa je zvedavé, na počúvanie je však otázok veľa naraz.",
+          "next": "Štyri otázky, zapíšem všetky. Ktorú si vezmeš na počúvanie ako prvú?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Niečo zaujímavé.",
+          "why": "Chuť je, otázka je zatiaľ priširoká.",
+          "next": "Zaujímavé, dobre. Skôr o tom, ako lietajú, čo lovia, alebo kde spia?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mňa nezaujíma nič.",
+          "why": "Téma dieťa zatiaľ nechytila a nemusí.",
+          "next": "Aj to sa môže stať. Požičiam ti svoju otázku: „Vidia netopiere niečo?“ Na odpoveď môžeme striehnuť spolu."
+        },
+        {
+          "tier": "needs",
+          "quote": "Ja už všetko viem.",
+          "why": "Dieťa nevidí, čo by sa ešte mohlo dozvedieť.",
+          "next": "Tak budeme text strážiť spolu. Vyberme z prvého stĺpca jednu vec a počúvajme, či s ňou bude súhlasiť. Ktorú?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Teraz počúvaj a striehni na odpoveď. Keď dočítam, povedz mi, či v texte bola a ako znela.",
+      "aid": {
+        "kind": "read",
+        "text": "Keď sa zotmie, netopiere vyletia na lov. Nie sú to vtáky, ale cicavce, a to jediné, ktoré naozaj vedia lietať. Ich krídla sú vlastne ruky. Medzi dlhými prstami majú napnutú tenkú kožu.\n\nHovorí sa „slepý ako netopier“. Lenže netopiere vidia. A v tme si naše netopiere pomáhajú aj zvukom. Vydávajú veľmi vysoké tóny, ktoré zväčša nepočujeme, a počúvajú, ako sa vracajú. Podľa ozveny zistia, kde je stena a kde práve letí večera.\n\nNa Slovensku žije 28 druhov netopierov a živia sa hmyzom. Menšie chytajú komáre a drobné nočné motýle, väčšie si trúfnu aj na chrústa.\n\nV zime hmyz nelieta, a tak netopiere spia zimným spánkom, napríklad v jaskyniach. Vtedy ich nesmieme rušiť. Všetky druhy sú u nás chránené."
+      },
+      "purpose": "Nájsť v texte odpoveď na vlastnú otázku",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Áno! Pískajú a počúvajú, ako sa to vráti. Podľa toho vedia, kde je stena.",
+          "why": "Dieťa našlo odpoveď a povedalo ju vlastnými slovami.",
+          "next": "Máš odpoveď aj s vysvetlením, a to vlastnými slovami. Ako ju skrátime, aby sa zmestila do tretieho stĺpca?"
+        },
+        {
+          "tier": "strong",
+          "quote": "O krvi tam nebolo nič. Len že tie naše lovia hmyz.",
+          "why": "Dieťa rozlíšilo, čo text povedal a čo nechal otvorené.",
+          "next": "Oddeľuješ, čo v texte bolo a čo nie. Čo z toho vieme o našich netopieroch a čo o tých v iných krajinách?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Áno, bolo to tam.",
+          "why": "Dieťa si odpoveď všimlo, ešte ju nepovedalo.",
+          "next": "Tak ti neušla. Nadiktuj mi ju jednou vetou, zapíšem ju. Čo text povedal?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Že jedia komáre a je ich dvadsaťosem druhov.",
+          "why": "Dieťa si zapamätalo fakty, k svojej otázke sa ešte nevrátilo.",
+          "next": "Dve veci už môžem zapísať. Teraz sa pozri na svoju otázku na papieri. Ktorý kúsok textu patrí k nej?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Zabudla som, na čo som sa pýtala.",
+          "why": "Počúvať a držať v hlave otázku je veľa naraz.",
+          "next": "Stáva sa, preto ju máme na papieri. Prečítam ti ju a potom kúsok textu. Spolu zistíme, či k sebe patria."
+        },
+        {
+          "tier": "needs",
+          "quote": "Bolo to dlhé.",
+          "why": "Dieťa potrebuje text po menších častiach.",
+          "next": "Áno, bolo toho veľa naraz. Prečítam to po kúskoch a po každom sa spolu pozrieme na tvoju otázku."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Vráťme sa k prvému stĺpcu. Čo z neho text potvrdil a čo by sme mali opraviť alebo doplniť?",
+      "aid": {
+        "kind": "parent",
+        "text": "Čítajte prvý stĺpec po jednej veci. Starú vetu neškrtajte, novú napíšte vedľa nej.\nMiesto o zraku: „Lenže netopiere vidia. A v tme si naše netopiere pomáhajú aj zvukom.“\nĎalej text hovorí, že sú to cicavce, nie vtáky, krídla sú vlastne ruky, naše druhy lovia hmyz a v zime spia.\nNehovorí nič o krvi, o vlasoch ani o tom, koľko rokov žijú. To si nechajte na ďalšiu otázku."
+      },
+      "purpose": "Porovnať pôvodnú predstavu s tým, čo už viem teraz",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Myslela som, že sú slepé, a oni vidia. Len v tme ešte aj počúvajú.",
+          "why": "Dieťa našlo vetu, ktorá nesedí, a nahradilo ju presnejšou.",
+          "next": "Z otáznika máš opravu aj vysvetlenie. Prečo si podľa teba toľko ľudí myslí, že sú slepé?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Že lietajú v noci, to sedí. A doplnil by som, že krídla majú z rúk.",
+          "why": "Dieťa jednu vec potvrdilo a druhú pridalo.",
+          "next": "Jedna vec potvrdená, jedna doplnená. Pri čom v prvom stĺpci ešte stále zostáva otáznik?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Slepé nie sú.",
+          "why": "Dieťa vie, čo neplatí, novú vetu ešte nepovedalo.",
+          "next": "Tak vedľa starej vety napíšme novú. Ako si teda netopiere poradia v tme?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Všetko sedí.",
+          "why": "Dieťa hodnotí stĺpec naraz, jednotlivé veci ešte neoverilo.",
+          "next": "Overme to na jednej veci, ktorú si vyberieš. Čo presne o nej text povedal?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Čiže som to mal zle.",
+          "why": "Dieťa berie opravu ako neúspech.",
+          "next": "Nie je príjemné, keď niečo nesedí. Teraz o tom vieme viac než pred chvíľou. Nájdime spolu jednu vec, ktorá sedela."
+        },
+        {
+          "tier": "needs",
+          "quote": "Ale kamarátka hovorila, že sú slepé!",
+          "why": "Dieťa sa drží toho, čo má od niekoho, komu verí.",
+          "next": "Hovorí to veľa ľudí, preto sa tomu ľahko verí. Prečítam ti to miesto ešte raz a spolu zistíme, čo hovorí o ich očiach."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Na čo nám text neodpovedal? Kde to zistíme a ako spoznáme, že sa tomu dá veriť?",
+      "aid": {
+        "kind": "parent",
+        "text": "Kde začať: v knižnici alebo na stránke netopiere.sk, ktorú vedie Spoločnosť pre ochranu netopierov na Slovensku.\nAk dieťa zaujala krv: živia sa ňou len tri druhy a žijú v Amerike, od Mexika na juh. Neprezraďte to hneď, najprv nech hľadá.\nAk niekedy nájdete netopiera na zemi, dieťa nech sa ho nedotýka a ani vy ho neberte holou rukou. Na netopiere.sk je kontakt na odborníkov."
+      },
+      "purpose": "Naplánovať ďalšie hľadanie a zvážiť, komu veriť",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Koľko rokov žijú. Pozrela by som do knihy a potom na internet, či tam píšu to isté.",
+          "why": "Dieťa chce porovnať dva zdroje.",
+          "next": "Jeden zdroj ti skontroluje druhý. A čo urobíme, keď bude v každom niečo iné?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Či sa zamotajú do vlasov. Spýtal by som sa niekoho, kto ich skúma, nie spolužiaka.",
+          "why": "Dieťa uvažuje, kto o tom naozaj niečo vie.",
+          "next": "Hľadáš človeka, ktorý ich pozná zblízka. Na čo by sme sa ho spýtali, aby sme zistili, odkiaľ to vie?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Na internete.",
+          "why": "Miesto je dobré, treba ho zúžiť.",
+          "next": "Internet je veľký. Kto by mal takú stránku písať, aby sa jej dalo veriť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Na tú krv.",
+          "why": "Dieťa vie, čo ešte nevie. Chýba, kde hľadať.",
+          "next": "Krv teda zostáva otvorená. Kde by sme mohli začať hľadať?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Spýtam sa teba.",
+          "why": "Dieťa sa spolieha na dospelého, čo je prirodzené.",
+          "next": "Môžeš. A spolu to potom overíme ešte niekde inde. Začneme v knižnici, alebo u ľudí, ktorí netopiere chránia?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nechce sa mi nič hľadať.",
+          "why": "Dieťa má na dnes dosť a môže to povedať.",
+          "next": "Dobre, dnes nehľadáme. Otázka nám z papiera neutečie. Chceš k nej ešte spolu pripísať jedno miesto, kde by odpoveď mohla byť?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Čo sa budeš najbližšie učiť v škole? Čo už o tom vieš a čo by ťa na tom zaujímalo?",
+      "purpose": "Začať rovnako aj učenie v škole",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Vesmír. Viem, že Zem ide okolo Slnka, a chcem vedieť, či sa tam dá kýchnuť.",
+          "why": "Dieťa použilo oba stĺpce na novú tému.",
+          "next": "Prvé dva stĺpce o vesmíre už máš. Kedy sa k nim vrátime, aby sme doplnili tretí?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Rimanov. Myslím si, že stále len bojovali, ale to si chcem overiť.",
+          "why": "Dieťa si samo našlo predstavu, ktorú treba overiť.",
+          "next": "Hovoríš, čo si myslíš, a hneď to chceš aj overiť. Čo by ťa presvedčilo, že Rimania robili aj niečo iné?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Zlomky.",
+          "why": "Téma je jasná, stĺpce sú ešte prázdne.",
+          "next": "Zlomky, píšem. Čo o nich už vieš, hoci len z delenia pizze?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Niečo z prírodovedy.",
+          "why": "Dieťa vie predmet, tému ešte nie.",
+          "next": "Prírodoveda. Čo ste preberali naposledy a čo by mohlo prísť po tom?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, čo budeme brať.",
+          "why": "Dieťa zatiaľ nevidí, čo príde.",
+          "next": "To sa dopredu často nevie. Môžeme spolu nazrieť do učebnice o stranu ďalej. Z ktorého predmetu?"
+        },
+        {
+          "tier": "needs",
+          "quote": "O škole sa nechcem baviť.",
+          "why": "Dieťa má školy na dnes dosť.",
+          "next": "Dobre, školu necháme tak. Dá sa to aj s hocičím iným. Je niečo, o čom by sme spolu mohli zistiť viac len tak pre radosť?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Na papieri nám zostalo, čo sa potvrdilo, čo sme opravili a čo ešte nevieme. Opraviť to, čo sme si mysleli, patrí k učeniu. Keď príde nová téma, začni dvoma otázkami: „Čo už viem? A čo chcem zistiť?“",
+  "takeaway": "Keď začínaš niečo nové, povedz si najprv, čo už vieš a čo chceš zistiť.",
+  "research": "Prehľad 54 prác (Hattan, Alexander a Lupo, 2024) hovorí, že vybaviť si, čo už o téme vieme, môže pomôcť porozumieť textu, výsledky sa však líšia. V pokuse s 51 deťmi vo veku 9 až 12 rokov (Brod a kol., 2020) sa z nesprávneho odhadu poučili len tie, ktoré vedeli lepšie zastaviť svoju prvú reakciu, preto sa k prvému stĺpcu vraciate spolu. Samotné tri stĺpce sú u detí v tomto veku preskúmané málo a z týchto prác nevieme, či rovnako fungujú aj v rozhovore doma.",
+  "stimulusKind": "read"
+}

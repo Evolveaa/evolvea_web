@@ -13,6 +13,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { flushSync } from "react-dom";
 import { isModalOpen, useIsClient } from "@/components/ds/useModal";
 import { ApAlert, ApSheet } from "@/components/ios/Overlays";
 import { AreaSquare, Ic } from "@/components/ios/ui";
@@ -30,7 +31,7 @@ import type { ConversationExercise, Tier } from "@/lib/conversation/types";
 import { DoneScreen } from "./DoneScreen";
 import { PictureCarousel, PictureDescription, PictureViewer, QuestionPicture } from "./Pictures";
 import { PlayerTop } from "./PlayerTop";
-import { LONG_SAY, QuestionStep } from "./QuestionStep";
+import { LONG_SAY, QuestionStep, type QuestionPhase } from "./QuestionStep";
 import { reducedMotion } from "@/components/ds/useModal";
 import type { ReviewQuery } from "./review";
 import { haptic, keepAwake } from "@/lib/native/bridge";
@@ -127,6 +128,10 @@ function PlayerFor({
   const isOther = qIndex >= 0 && tier == null && !!session?.others?.includes(qIndex);
   const example: ExampleIndex = qIndex >= 0 ? (session?.examples[qIndex] ?? 0) : 0;
 
+  /** the question whose answer the parent has already heard: only then do the six model answers show */
+  const [heard, setHeard] = useState(-1);
+  const answered = tier != null || isOther;
+  const phase: QuestionPhase = heard === qIndex || answered ? "listen" : "ask";
   const [storyOpen, setStoryOpen] = useState(false);
   const [exitOpen, setExitOpen] = useState(review?.exitDialog ?? false);
   // full-bleed picture viewer, opened from the stimulus carousel or the question strip
@@ -253,6 +258,7 @@ function PlayerFor({
     // a tapped control must not keep focus / hover into the next screen
     if (document.activeElement instanceof HTMLElement && document.activeElement !== document.body) document.activeElement.blur();
     setStoryOpen(false);
+    setHeard(-1);
     setViewer((v) => (v.open ? { ...v, open: false } : v));
     setSaveError(null);
     actions.setStep(next);
@@ -280,8 +286,19 @@ function PlayerFor({
     else setExitOpen(true);
   };
 
+  /** ask ⇄ listen: the question shrinks in place and the answers come up under it */
+  const setPhase = (index: number) => {
+    haptic();
+    const apply = () => flushSync(() => setHeard(index));
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (doc.startViewTransition && !reducedMotion()) doc.startViewTransition(apply);
+    else apply();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
   const goBack = () => {
-    if (step > 2) goTo(step - 1);
+    if (kind === "question" && phase === "listen" && !answered) setPhase(-1);
+    else if (step > 2) goTo(step - 1);
     else if (step === 2) goTo(0);
     else requestClose();
   };
@@ -350,26 +367,13 @@ function PlayerFor({
     setSaveError(result.error);
   };
 
-  /** the primary is "off" until an answer is chosen, but it still answers a tap: the list shakes, scrolls into view and a haptic tick says where to tap */
-  const nudge = () => {
-    haptic();
-    const el = document.querySelector<HTMLElement>(".ap-ans");
-    if (!el) return;
-    el.classList.remove("ap-shake");
-    void el.offsetWidth;
-    el.classList.add("ap-shake");
-    window.setTimeout(() => el.classList.remove("ap-shake"), 400);
-    el.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
-  };
-  const primary: { label: string; run: () => void; disabled?: boolean } =
+  const primary: { label: string; run: () => void; hidden?: boolean } =
     kind === "story"
       ? { label: t("player.toQuestions"), run: () => goTo(2) }
       : kind === "question"
-        ? {
-            label: qIndex === qCount - 1 ? t("player.toWrapUp") : tp("nextQuestion"),
-            run: () => goTo(step + 1),
-            disabled: tier == null && !isOther, // before an answer is chosen the button is off
-          }
+        ? phase === "ask"
+          ? { label: tp("heard"), run: () => setPhase(qIndex) }
+          : { label: qIndex === qCount - 1 ? t("player.toWrapUp") : tp("nextQuestion"), run: () => goTo(step + 1), hidden: !answered }
         : { label: saveError ? tp("retry") : tp("finish"), run: () => void save() };
 
   /* ---------------------------------------------------------------- on every step change: top, focus, announce */
@@ -421,7 +425,7 @@ function PlayerFor({
       rows[i]?.click();
       // keyboard focus follows the tapped row, otherwise Enter would re-activate the stale one
       rows[i]?.focus({ preventScroll: true });
-    } else if (e.key === "Enter" && !primary.disabled) {
+    } else if (e.key === "Enter" && !primary.hidden) {
       // Enter on a control activates that control; elsewhere it is the dock button
       // (an already-selected tier / example radio has nothing left to activate, so there
       // Enter moves on: "1/2/3, Enter" works without leaving the keyboard)
@@ -547,6 +551,8 @@ function PlayerFor({
         title={ex.title}
         lang={lang}
         n={ex.n}
+        takeaway={ex.takeaway}
+        contentLang={ex.lang}
         closeHref={closeHref}
         answersHref={`/app/progress?open=${ex.slug}`}
         reflectionHref={reflectionHref}
@@ -564,6 +570,7 @@ function PlayerFor({
     body = (
       <QuestionStep
         key={qIndex}
+        phase={phase}
         question={question}
         position={stepName}
         contentLang={ex.lang}
@@ -630,23 +637,22 @@ function PlayerFor({
               {tp(saveError === "invalid" ? "saveError.invalid" : "saveError.unknown")}
             </p>
           )}
+          {kind === "question" && phase === "ask" && <p className="ap-toolbar__wait">{tp("wait")}</p>}
           <div className="ap-btns">
             {step > 0 && (
               <button type="button" className="ap-btn ap-btn--grey ap-btn--round" onClick={saving ? undefined : goBack} aria-keyshortcuts="ArrowLeft" aria-label={t("player.back")}>
                 <Ic.chevL />
               </button>
             )}
-            <button
-              type="button"
-              className="ap-btn ap-btn--grow"
-              onClick={saving ? undefined : primary.disabled ? nudge : primary.run}
-              aria-disabled={primary.disabled || undefined}
-              aria-keyshortcuts={primary.disabled ? undefined : "Enter"}
-              aria-busy={saving || undefined}
-            >
-              {saving && <span className="ap-spin" aria-hidden="true" />}
-              {saving ? tp("saving") : primary.label}
-            </button>
+            {primary.hidden ? (
+              /* no dead grey button: the next thing to tap is an answer above */
+              <p className="ap-toolbar__hint">{tp("pickToolbar")}</p>
+            ) : (
+              <button type="button" className="ap-btn ap-btn--grow" onClick={saving ? undefined : primary.run} aria-keyshortcuts="Enter" aria-busy={saving || undefined}>
+                {saving && <span className="ap-spin" aria-hidden="true" />}
+                {saving ? tp("saving") : primary.label}
+              </button>
+            )}
           </div>
         </div>
       </div>

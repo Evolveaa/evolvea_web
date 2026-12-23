@@ -1,0 +1,300 @@
+{
+  "slug": "cv-33",
+  "n": 33,
+  "lang": "sk",
+  "area": "thinking",
+  "title": "Ježko a kamene cez potok",
+  "format": "Hra s číslami",
+  "ageMin": 6,
+  "ageMax": 8,
+  "time": "8–10 min",
+  "frameworks": [
+    "Zóna najbližšieho vývinu a postupná opora",
+    "Metakognitívne reflexívne otázky"
+  ],
+  "skills": [
+    "Držanie poradia",
+    "Reč pre seba",
+    "Pozorovanie vlastného postupu"
+  ],
+  "materials": "Papier a ceruzka",
+  "setup": "Dnes pomôžeš ježkovi cez potok. Nie sú to preteky, nikam sa neponáhľame. Budeme skúmať, ako pomáhajú slová, ktoré si hovoríme nahlas, šeptom a len tak v hlave.",
+  "stimulusLabel": "Príprava a príbeh",
+  "stimulus": "PRÍPRAVA\nNakreslite desať krúžkov rozhádzaných po celom papieri, to sú kamene. Vpíšte do nich na preskáčku čísla od 1 do 10. Na spodný okraj napíšte po poradí rad 1 2 3 4 5 6 7 8 9 10. To je ježkova mapa. Papier položte pred dieťa skôr, než začnete čítať.\n\nPRÍBEH (prečítajte nahlas)\nJežko Pichliačik sa vracal domov a cestu mu pretínal potok. Viedli cezeň kamene, ktoré ukladal bobor. Bol to veľmi poriadny bobor, a tak na každý kameň napísal číslo. Potom ich však rozhádzal halabala: trojku sem, osmičku tam.\n\nNa brehu stála tabuľka: „Stúpaj pekne po poradí, od jednotky do desiatky. Kto kameň vynechá, spraví čľup!“\n\nVčera ježko čľup spravil. Pichliače mu schli až do večera a celý ten čas vyzeral ako stará kefa.\n\nDnes to chcel urobiť inak. Vytiahol si mapu, na ktorej boli všetky čísla pekne za sebou. „Nikam sa neponáhľam,“ povedal si. Pozrel sa na kamene, nadýchol sa a začal si niečo mrmlať…",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Čo si má ježko hovoriť, aby vždy vedel, ktorý kameň je na rade?",
+      "purpose": "Naplánovať si slová, ktoré pomôžu udržať poradie",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Teraz ide jednotka, teraz dvojka. Stále si hovorí, čo je ďalej.",
+          "why": "Dieťa našlo slová, ktoré ježka povedú krok za krokom.",
+          "next": "Takto si vždy povie ďalší kameň. A čo urobí, keď zabudne, kde práve stojí?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Pozrie sa dole na mapu a povie si: aha, štvorka.",
+          "why": "Dieťa spojilo číselný rad so slovami, ktoré si ježko povie.",
+          "next": "Mapa aj slová, ježko má hneď dve pomôcky. Čo spraví skôr: pozrie sa, alebo si to povie?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Že musí dávať pozor.",
+          "why": "Úmysel je dobrý, konkrétne slová zatiaľ chýbajú.",
+          "next": "Pozor sa mu zíde. Predstav si, že stojí na trojke. Na čo presne má dávať pozor teraz?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Čísla.",
+          "why": "Smer je správny, dieťa ešte nepovedalo, ako čísla ježkovi pomôžu.",
+          "next": "Čísla mu poradia. Keby stál na štvorke, čo by si mal povedať, aby vedel, kam ďalej?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nech rýchlo skáče, kým nezmokne!",
+          "why": "Dieťa stavilo na rýchlosť, poradie mu zatiaľ uniklo.",
+          "next": "Skákať vie, to hej. Vráťme sa spolu k tabuľke na brehu. Na ktorý kameň má stúpiť prvý?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nič, ježkovia predsa nehovoria.",
+          "why": "Dieťa odpovedalo doslovne a k úlohe sa ešte nedostalo.",
+          "next": "Ozajstní nie, náš je rozprávkový. Postavme ho spolu na jednotku. Čo by mu pomohlo nájsť ďalší kameň?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Teraz preveď ježka cez potok. Ukazuj na kamene a nahlas hovor, ktorý ide teraz. A keď budeš na druhej strane: ktorý kameň sa hľadal najdlhšie?",
+      "aid": {
+        "kind": "parent",
+        "text": "1. KOLO, NAHLAS\nDieťa ukazuje prstom od 1 po 10 a každé číslo povie skôr, než ho ukáže.\nKeď zastane, ukážte mu rad čísel dole. Číslo mu nehovorte.\nČas nemerajte."
+      },
+      "purpose": "Povedať si každý krok nahlas a všimnúť si, kde to viazlo",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Osmička, bola až v rohu. Tak som si hovorila osem, osem, osem, kým som ju nenašla.",
+          "why": "Dieťa vie, kde hľadalo, aj čo mu pri tom pomohlo.",
+          "next": "Číslo zostalo v ústach, kým ho oči nenašli. Pomohlo by to aj pri hľadaní niečoho iného, napríklad ponožky?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Sedmička. Skoro som stúpil na deviatku, ale pozrel som sa na mapu.",
+          "why": "Dieťa sa samo zastavilo a krok si overilo podľa číselného radu.",
+          "next": "Pohľad na mapu zachránil ježka pred čľupom. Čo ti prezradilo, že deviatka ešte nie je na rade?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Šestka.",
+          "why": "Dieťa si miesto všimlo, ešte nepovedalo, čo mu pomohlo.",
+          "next": "Šestka sa dobre schovala. Ako sa ti ju nakoniec podarilo nájsť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Žiadny, všetky som našla hneď.",
+          "why": "Dieťa hodnotí cestu ako celok, jednotlivé kroky si nevšimlo.",
+          "next": "Hladká cesta. Čo ti pri nej pomáhalo viac: hovorenie nahlas, alebo mapa dole?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Jeden, dva, tri, päť… čľup!",
+          "why": "Dieťa v rýchlosti jedno číslo preskočilo.",
+          "next": "Čľup! Ježko sa otrasie a ide znova. Vráťme sa spolu na trojku a pozrime sa na mapu. Čo je hneď za ňou?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Je ich veľa. Nechcem.",
+          "why": "Desať rozhádzaných čísel môže byť naraz priveľa.",
+          "next": "Rozumiem, je ich plný papier. Môžeme ísť spolu len po trojku, alebo to dnes necháme tak. Čo si vyberieš?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Na päťke zaspala žaba. Ježko tam stúpi po špičkách, nepovie nič, len si dá prst na ústa. Ostatné čísla šepká. Čo si povieš skôr, než vyrazíš?",
+      "aid": {
+        "kind": "parent",
+        "text": "2. KOLO, ŠEPTOM\n1, 2, 3, 4, prst na ústa, 6, 7, 8, 9, 10\nNajprv nechajte dieťa povedať, čo si chce zapamätať. Až potom vyrazí."
+      },
+      "purpose": "Povedať si nové pravidlo ešte pred cestou",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Po štvorke psst a potom hneď šesť.",
+          "why": "Dieťa si pravidlo povedalo vlastnými slovami a na správnom mieste.",
+          "next": "Vieš, čo príde pred žabou aj po nej. Tak vyraz, šeptom. Na brehu mi povieš, či žaba ešte spí."
+        },
+        {
+          "tier": "strong",
+          "quote": "Nesmiem povedať päť, lebo ju zobudím. Začnem si to hovoriť už na trojke.",
+          "why": "Dieťa sa na ťažké miesto chystá vopred.",
+          "next": "Chystáš sa na žabu už dva kamene pred ňou. Poď na to šeptom a všímaj si, či ti to pomáha."
+        },
+        {
+          "tier": "partial",
+          "quote": "Mám byť ticho, je tam žaba.",
+          "why": "Dieťa pozná dôvod, chýba miesto, kde pravidlo platí.",
+          "next": "Pri žabe ticho. Na ktorom kameni to bude a čo budú robiť ústa na tých ostatných?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Päťku preskočím.",
+          "why": "Dieťa vie, kde je zmena. Číslo sa síce nepovie, na kameň však ježko stúpiť musí.",
+          "next": "Päťku nepovieme, to platí. Čo by sa však stalo ježkovi, keby na ten kameň vôbec nestúpil?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ja ju zobudím! Kvák!",
+          "why": "Dieťa vtiahla zábava a pravidlo zatiaľ počká.",
+          "next": "Kvák! Takto by asi znela zobudená. Teraz ju spolu necháme spať. Ukáž mi, čo spraví ježko, keď príde na päťku."
+        },
+        {
+          "tier": "needs",
+          "quote": "Zabudol som, čo mám robiť.",
+          "why": "Šepkať a pritom myslieť na žabu sú dve veci naraz.",
+          "next": "Sú to dve veci naraz. Šepkajme spolu: tri, štyri… a už je tu žaba. Čo spravíme namiesto slova?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Žaba sa vyspala a odskákala. Teraz spia žaby na trojke, šestke a deviatke. Čísla si hovor iba v hlave, pri žabe daj prst na ústa. A keď prejdeš: kde bolo treba dávať najväčší pozor?",
+      "aid": {
+        "kind": "parent",
+        "text": "3. KOLO, V HLAVE\n1, 2, žaba, 4, 5, žaba, 7, 8, žaba, 10\nNepočujete nič. Vidíte len prst na kameňoch a pri žabách prst druhej ruky na ústach.\nAk dieťa ešte nepočíta s istotou, nechajte žabu iba na trojke a ostatné čísla šepkajte spolu. Pri ďalšej otázke potom porovnajte len nahlas a šeptom.\nStaršie dieťa môže ísť aj naspäť, od 10 po 1."
+      },
+      "purpose": "Sledovať vlastný postup, keď slová už nepočuť",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Na šestke. Skoro som zabudla na prst a potom som si v hlave povedala: žaba!",
+          "why": "Dieťa si všimlo vlastné zaváhanie aj to, čo ho zachytilo.",
+          "next": "Zachytilo ťa jedno slovo v hlave. Kedy je najlepšie si ho povedať: až na šestke, alebo už na päťke?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Na deviatke. Už som myslel na breh a na žabu som zabudol.",
+          "why": "Dieťa vie, kde sa pomýlilo, a aj prečo.",
+          "next": "Hlava už bola na brehu a nohy ešte na kameni. Čo by ti pri deviatke pomohlo nabudúce?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Pri žabách.",
+          "why": "Dieťa našlo ťažké miesta, bližšie ich zatiaľ neopísalo.",
+          "next": "Žaby dali zabrať. Ktorá z tých troch najviac?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nikde, bolo to ľahké.",
+          "why": "Dieťa hodnotí celú cestu, nie jej časti.",
+          "next": "Išlo to ľahko. Skúsme zistiť prečo. Čo robila hlava, keď už bola žaba blízko?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Tri! Jój, to nemalo ísť von.",
+          "why": "Udržať slová v tichu je v tomto veku ťažké.",
+          "next": "Trojka chcela ísť von, to sa stáva. Skúsme to spolu ešte raz šeptom a stíchneme iba pri žabách. Ideš so mnou?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Pomiešalo sa mi to.",
+          "why": "Tri žaby a k tomu ticho sú pre dieťa zatiaľ veľa.",
+          "next": "Bolo toho veľa naraz. Nechajme len jednu žabu, na trojke, a poďme spolu. Čo si povieš, keď budeš na dvojke?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Čo ti hovorila hlava, keď bolo ticho? A ako sa išlo najľahšie: nahlas, šeptom, alebo v hlave?",
+      "purpose": "Všimnúť si reč v hlave a porovnať jednotlivé kolá",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Hovorila čísla mojím hlasom. Nahlas to bolo ľahšie, lebo som sa počul.",
+          "why": "Dieťa opísalo svoju vnútornú reč a výber zdôvodnilo.",
+          "next": "Tvoj hlas ti pomáhal aj potichu. Kedy sa hodí hovoriť si nahlas a kedy radšej iba v hlave?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Dva, pozor, žaba! V hlave to bolo najlepšie, nič ma nerušilo.",
+          "why": "Dieťa presne zachytilo, čo si hovorilo, a kolá porovnalo.",
+          "next": "Hlava ťa varovala ešte pred žabou. Ako vedela, že žaba je už blízko?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Šeptom.",
+          "why": "Dieťa si vybralo, dôvod zatiaľ chýba.",
+          "next": "Šeptom. Čo bolo pri šepkaní iné ako vtedy, keď bolo úplné ticho?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Počítala.",
+          "why": "Dieťa vie, čo hlava robila, porovnanie ešte chýba.",
+          "next": "Hlava potichu počítala. Bolo to ľahšie ako počítať nahlas, alebo ťažšie?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nič. Hlava nemá ústa.",
+          "why": "Všimnúť si vlastnú reč v hlave je ťažké aj pre dospelých.",
+          "next": "Ústa nemá, to je pravda. Skúsme to obaja: zavrime ústa a v hlave si povedzme svoje meno. Aké to bolo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Už neviem.",
+          "why": "To, čo si hovoríme v hlave, rýchlo uletí.",
+          "next": "Také veci rýchlo uletia. Prejdime spolu ešte raz od jednotky po štvorku, celkom potichu. Čo sa v hlave ozvalo?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Kde doma alebo v škole treba ísť pekne po poradí? Čo si tam môžeš pošepkať?",
+      "purpose": "Preniesť slová pre seba do bežného dňa",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Keď ideme na sneh. Najprv otepľovačky, potom topánky. Pošepkám si: teraz topánky.",
+          "why": "Dieťa našlo vlastnú situáciu, poradie aj slová, ktoré si povie.",
+          "next": "Máš poradie aj slová. Čo si pošepkáš, keď ťa pri obliekaní niekto vyruší?"
+        },
+        {
+          "tier": "strong",
+          "quote": "V škole, keď máme tri úlohy. Poviem si: hotovo, teraz druhá.",
+          "why": "Dieťa vie, čo si povie, keď prechádza z jedného kroku na ďalší.",
+          "next": "Najprv „hotovo“, potom ďalšia. Podľa čoho spoznáš, že prvá je naozaj hotová?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Ráno.",
+          "why": "Situácia je dobrá, kroky ešte chýbajú.",
+          "next": "Ráno je samé poradie. Čo ide úplne prvé a čo hneď potom?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Keď staviam lego.",
+          "why": "Dieťa našlo príklad, slová k nemu zatiaľ nie.",
+          "next": "Pri legu je návod ako ježkova mapa. Čo si môžeš pošepkať, keď hľadáš správnu kocku?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nikde, my nemáme potok.",
+          "why": "Dieťa zostalo v príbehu a súvis so svojím dňom ešte nevidí.",
+          "next": "Potok našťastie nemáme. Skúsme spolu večer v kúpeľni. Keď si ideš umyť zuby, čo je prvé?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nechcem si šepkať, budú sa mi smiať.",
+          "why": "Dieťa myslí na to, čo by povedali ostatní.",
+          "next": "To chápem, nemusíš. V hlave to nikto nepočuje. Vyberieme spolu jedno miesto, kde to takto potichu skúsiš?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Ježko je doma a pichliače má suché. Čísla sme si najprv hovorili nahlas, potom šeptom a nakoniec iba v hlave. Tie slová máš stále so sebou, aj keď ich nikto nepočuje. Keď bude zajtra treba ísť po poradí, môžeš si ich zavolať na pomoc.",
+  "takeaway": "Keď robíš niečo po poradí, pošepni si: „Teraz ide toto.“",
+  "research": "Prácu s číselným radom opísala T. Achutinová (1997) ako spôsob, ako s deťmi cvičiť plánovanie. Skúšala ju v skupinách 5- až 8-ročných detí s mentálnym postihnutím, preto z nej nemožno vyvodiť, ako pôsobí na iné deti alebo doma. V jednom z dvoch laboratórnych pokusov deti vo veku 7 až 10 rokov plánovali horšie, keď si pri tom nemohli hovoriť samy pre seba (Lidstone, Meins a Fernyhough, 2010); ukazuje to, že deti takúto reč pri plánovaní používajú, nie že sa jej nácvikom plánovanie zlepší.",
+  "stimulusKind": "parent"
+}

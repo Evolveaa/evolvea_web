@@ -102,7 +102,8 @@
       "feelings": "Sich und andere verstehen",
       "sounds": "Mit Wörtern und Lauten spielen",
       "thinking": "Was ich weiß, was ich rate, was mir hilft"
-    }
+    },
+    "week": "Ein Satz für diese Woche"
   },
   "progress": {
     "kicker": "Fortschritt · {name}",
@@ -247,7 +248,7 @@
     "tiersTitle": "Das ist keine Note.",
     "qtypesLabel": "Fragen",
     "researchLabel": "Worauf es beruht",
-    "researchTitle": "Bewährte Methoden",
+    "researchTitle": "Was die Forschung sagt",
     "sourcesOpen": "Alle Quellen anzeigen",
     "why": "Worauf es beruht",
     "pillar1": "Das Kind erzählt, Sie fragen.",

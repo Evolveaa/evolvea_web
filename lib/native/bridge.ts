@@ -79,9 +79,12 @@ export function hideSplash(): void {
   void call("SplashScreen", "hide", { fadeOutDuration: 250 });
 }
 
-/** iOS: no web-style "‹ › Done" accessory bar above the keyboard; tapping outside or dragging closes it (lib/ui/keyboard.ts). */
-export function hideKeyboardAccessoryBar(): void {
-  if (nativePlatform() === "ios") void call("Keyboard", "setAccessoryBarVisible", { isVisible: false });
+/**
+ * iOS: the system bar above the keyboard ("‹ › Done"). Capacitor hides it by default, which left parents with no visible
+ * way to close the keyboard; tapping outside or dragging the page works too (lib/ui/keyboard.ts).
+ */
+export function showKeyboardAccessoryBar(): void {
+  if (nativePlatform() === "ios") void call("Keyboard", "setAccessoryBarVisible", { isVisible: true });
 }
 
 /** Close the on-screen keyboard natively too (a blur alone is ignored by some Android web views). */
@@ -156,7 +159,7 @@ export function installNativeBridge(): () => void {
   const html = document.documentElement;
   html.classList.add("native", `native-${nativePlatform()}`);
   // pinch zoom is switched off natively (WKWebView pinch recogniser, Android WebSettings); touch-action in native.css stops double-tap zoom
-  hideKeyboardAccessoryBar();
+  showKeyboardAccessoryBar();
   // WKWebView only applies :active (press feedback) when the page has a touch listener
   document.addEventListener("touchstart", () => {}, { passive: true });
   // the page has mounted: lift the splash after the first paint

@@ -1,0 +1,300 @@
+{
+  "slug": "cv-38",
+  "n": 38,
+  "lang": "en",
+  "area": "thinking",
+  "title": "Battle of the Two Tricks",
+  "format": "Memory game",
+  "ageMin": 8,
+  "ageMax": 11,
+  "time": "12–15 min",
+  "frameworks": [
+    "Metacognitive reflective questioning",
+    "Zone of Proximal Development & scaffolding"
+  ],
+  "skills": [
+    "Comparing two strategies",
+    "Remembering with mental pictures",
+    "Looking for the cause of a result"
+  ],
+  "materials": "Paper and a pencil for writing down two numbers",
+  "setup": "Today you're going to be the judge of a battle. Two memory tricks both claim to be the best, and you'll find out which one helps you more. We're not testing you, we're testing the tricks.",
+  "stimulusLabel": "Story and rules",
+  "stimulus": "STORY (read aloud)\nOnce upon a time, two memory tricks lived inside the same head. They were called Parrot and Painter, and they never stopped arguing.\n\n\"Just repeat everything! Repeat! Repeat!\" squawked Parrot.\n\n\"Nonsense,\" said Painter, who was covered in paint, and he shook his head. \"You need to paint a picture. And the sillier, the better.\"\n\n\"The best one is me! Me! Me!\" cried Parrot, three times over, because he didn't know any other way.\n\n\"You don't remember things, you just shout them,\" snapped Painter.\n\nIt went on like this from morning till night, until the head had a headache. \"Enough!\" it said. \"You're going to have a battle. You'll each get five pairs of words. And the judge will be someone who isn't friends with either of you.\"\n\nHOW TO PLAY (for you)\nYour child learns five pairs of words with Parrot and then five different pairs with Painter. You then say the first word of a pair and your child fills in the second. You'll find the pairs and the steps with the questions. Write down two numbers, one for each trick. They aren't your child's score, they're evidence for the verdict.",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Parrot repeats things out loud, Painter paints silly pictures in his head. Which trick do you think will help you more, and why?",
+      "purpose": "Predicting which trick will help more and giving a reason",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Parrot. That's how I always learn poems, and then I know them.",
+          "why": "The child bases the guess on their own experience.",
+          "next": "You're basing your guess on what you know from poems. We'll see whether pairs of words are like a poem or something else entirely."
+        },
+        {
+          "tier": "strong",
+          "quote": "Painter, because when something's funny I can still see it in bed at night.",
+          "why": "The child explains the guess by how their own memory works.",
+          "next": "You notice what stays in your head for a long time. Which funny picture is still in there today?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Painter.",
+          "why": "The child has chosen, the reason is still missing.",
+          "next": "You're going for Painter. What do you think he's got that Parrot hasn't?"
+        },
+        {
+          "tier": "partial",
+          "quote": "They'll probably be the same.",
+          "why": "A draw is a guess too, it just needs a reason.",
+          "next": "A draw is possible too. What do you think makes them equally good?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know, we haven't tried it yet.",
+          "why": "The child is waiting to be certain, and guessing without that feels odd.",
+          "next": "True, neither of us knows. Let's make a guess together. What do you usually do when you need to remember something?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I've got a bad memory, nothing helps me.",
+          "why": "The child expects to fail and sees the battle as a test of themselves.",
+          "next": "It sounds as if your memory has given you some trouble before. Today it's the tricks' turn, not yours. Which one shall we both cheer for?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Here comes Parrot! Repeat each pair out loud three times. Then I'll say the first word and you fill in the second. And at the end: how many pairs stayed in your head, and which one kept slipping away the most?",
+      "aid": {
+        "kind": "parent",
+        "text": "PARROT\nRead one pair at a time and let your child repeat it three times.\nowl – hat\nspoon – tree\nbook – cloud\nshoe – fish\ntractor – melon\n\nThen clap ten times together.\nSay only the first word and wait, the second is in brackets:\nbook (cloud), owl (hat), shoe (fish), tractor (melon), spoon (tree)\nIf the word doesn't come, just move calmly on.\nWrite down how many pairs your child filled in."
+      },
+      "purpose": "Trying out repetition and noticing what stayed and what didn't",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Three. I lost the tree, because I was already repeating the next pair.",
+          "why": "The child knows the number and also the point where the pair got lost.",
+          "next": "You even know when the tree got away. I'm writing down three for Parrot. Which pair held on the tightest?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Four. Tractor, melon sounded like a song. But I had to hunt for the owl one for ages.",
+          "why": "The child noticed when repeating helped and when it helped less.",
+          "next": "One pair sounded like a song and the other didn't. What was different about them?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Four.",
+          "why": "The number is clear, but we don't know yet what was going on in their head.",
+          "next": "Four, I'm writing that down for Parrot. Which pair came straight away, and which one did we have to wait for?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Quite a lot. But it was boring.",
+          "why": "The child is judging whether the trick was fun. They haven't given the result yet.",
+          "next": "Let's remember that it was boring, we'll come back to it. How many pairs was it? Let's count them on our fingers."
+        },
+        {
+          "tier": "needs",
+          "quote": "Book... hat? It's all mixed up.",
+          "why": "The words did stay in the child's head, they just swapped into different pairs.",
+          "next": "There really was a hat, it just belonged to someone else. Let's try together: whose could it be?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know any. I'm rubbish at this.",
+          "why": "The child takes the result as a message about themselves, not about the trick.",
+          "next": "I can see you're upset about it. We're testing Parrot, not you. I'll read two of the pairs again and we'll repeat them together, all right?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Here comes Painter! For each pair, imagine the two things doing something funny together, and tell me what it is. And at the end: how many pairs stayed this time, and which picture held on best?",
+      "aid": {
+        "kind": "parent",
+        "text": "PAINTER\nRead one pair at a time and wait until your child has told you their picture.\ncrocodile – umbrella\nlamp – cheese\nbear – guitar\nglove – rocket\nclock – frog\n\nThen clap ten times together.\nSay only the first word and wait, the second is in brackets:\nbear (guitar), crocodile (umbrella), glove (rocket), clock (frog), lamp (cheese)\nIf the word doesn't come, just move calmly on.\nWrite down how many pairs your child filled in."
+      },
+      "purpose": "Trying out mental pictures and noticing what makes them stick",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Four. The crocodile was swimming with an umbrella so he wouldn't get wet. You can't forget that!",
+          "why": "The child joined both things into one little scene.",
+          "next": "In your picture, the crocodile and the umbrella had an adventure together. What was the picture that disappeared?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Three. The lamp and the cheese were just standing next to each other, so I lost the cheese.",
+          "why": "The child worked out why one picture didn't hold.",
+          "next": "They stood side by side and did nothing, that's the difference. What could they do together so the cheese doesn't get away?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The bear was playing the guitar and singing out of tune!",
+          "why": "The picture is lively, but the child hasn't given the result yet.",
+          "next": "I can almost hear that bear. How many other pairs came back to you? Let's count them."
+        },
+        {
+          "tier": "partial",
+          "quote": "Five.",
+          "why": "The number is clear, but we don't know anything about the pictures yet.",
+          "next": "Five, I'm writing that down for Painter. Which picture popped up first, and what was happening in it?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I couldn't think of anything funny.",
+          "why": "Making up funny pictures on demand is hard.",
+          "next": "It's hard to do on demand. Let's try one together: a glove and a rocket. Which one's flying, and which one's along for the ride?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I can't see anything in my head.",
+          "why": "Not everyone can picture things in their mind, and some people find words more helpful.",
+          "next": "Some grown-ups don't see pictures in their heads either. Let's try it together as a story: a frog sat down on the clock and... What happened?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Look at both numbers and think back to your guess. Did it turn out much the same, or different? And what do you think made the difference: the trick, the words, or something else?",
+      "aid": {
+        "kind": "parent",
+        "text": "Either trick can end up with more pairs, and it can be a draw too.\nAt home this isn't a precise experiment. The order matters, so does being tired, and some words are easier to remember than others.\nIf you play again another time, make up new pairs and start with Painter."
+      },
+      "purpose": "Comparing the result with the guess and looking for what caused it",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I guessed Parrot and Painter's got more. Probably because the pictures were so crazy.",
+          "why": "The child compared the guess with the result and is looking for the cause in the trick.",
+          "next": "You've put your guess and the result side by side, and you're adding a reason. How could we find out whether Painter just got easier words?"
+        },
+        {
+          "tier": "strong",
+          "quote": "They got the same. But I was already tired when we did Painter, so I don't know.",
+          "why": "The child is thinking about causes other than the trick.",
+          "next": "You're thinking about being tired too, and that's something to allow for. What could we do differently next time to make it equal for both tricks?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Painter's got more.",
+          "why": "The child read the result, the cause is still missing.",
+          "next": "Painter has more. What was your head doing with Painter that it wasn't doing with Parrot?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The words were easier.",
+          "why": "The child found a possible cause, but it needs an example.",
+          "next": "That's possible too. Which word was that easy, and what made it easy?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I knew that from the start.",
+          "why": "Once we know a result, it's easy to feel we expected it.",
+          "next": "Now that we can see the numbers, it seems obvious. Let's go back to the beginning together. What was your guess, and why?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I won!",
+          "why": "The child is counting the numbers as their own, not the tricks'.",
+          "next": "The tricks were competing and you're the judge. Let's look together: which number is Parrot's and which is Painter's?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "A friend says, \"Parrot is more fun, so he's better.\" What would you say to that?",
+      "purpose": "Telling a trick that's fun from a trick that helps",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "That more fun doesn't mean you remember more. He should count it up.",
+          "why": "The child separated what's enjoyable from what helps.",
+          "next": "You're sending him to look at the result. And what if Parrot really does come out better for him?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Maybe it helps him. Painter helped me more. He's got to try it himself.",
+          "why": "The child allows for different things helping different people.",
+          "next": "You're allowing for a different head having a different trick. How could your friend try it out?"
+        },
+        {
+          "tier": "partial",
+          "quote": "He's wrong.",
+          "why": "The child has an opinion, the reason is still missing.",
+          "next": "You don't agree with him. How could he tell that a trick is really helping him?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I had more fun with Parrot too.",
+          "why": "The child is talking about what was fun, not yet about what helped.",
+          "next": "You had fun with Parrot. And what do our two numbers say about how much he helped you?"
+        },
+        {
+          "tier": "needs",
+          "quote": "He's right. If it's fun, it works.",
+          "why": "For the child, fun and help are still the same thing.",
+          "next": "That sounds logical. Let's check it together with our numbers: which trick was more fun for you, and how many pairs did it get?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't care.",
+          "why": "The friend's opinion feels far away to the child for now.",
+          "next": "All right. Let's try something from the kitchen: what's more fun for lunch, a sweet or a bowl of soup? And which one fills you up better?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "What do you need to learn this week? Which trick will you try, and how will you find out whether it worked?",
+      "purpose": "Choosing a trick for a real task and planning how to check it",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "My French words, with Painter. You test me in the evening and then again in the morning.",
+          "why": "The child has a task, a trick and a way to check it.",
+          "next": "You've got a trick and two tests to go with it. What will you do if half the words are missing in the morning?"
+        },
+        {
+          "tier": "strong",
+          "quote": "My poem, with Parrot. I'll cover it up and say it from memory.",
+          "why": "The child knows that the real check is bringing it back from memory.",
+          "next": "You'll cover it up and see straight away what's stayed in your head. What will you do about the bit where you get stuck?"
+        },
+        {
+          "tier": "partial",
+          "quote": "My spellings.",
+          "why": "The task is clear, the trick still needs choosing.",
+          "next": "Spellings. Which trick will you set to work on them first, and why that one?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Painter again!",
+          "why": "The trick is chosen, the task is missing.",
+          "next": "Painter's getting a new job. What exactly will you send him to do this week?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nothing, we haven't got any homework.",
+          "why": "The child connects learning only with homework.",
+          "next": "An easy week, then. Let's try something outside school together: a joke, a song or your teammates' names. Which of those would be handy to know?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I just need to read it.",
+          "why": "After reading, something feels familiar, although we may not be able to recall it yet.",
+          "next": "Reading is where it starts. Let's try it together with one sentence: you read it, we cover it up and you tell me what stayed. Shall we?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Today we weren't testing you, we were testing two tricks. First came a guess, then a trial, and finally we asked what made the difference. You can check any learning trick this way. Don't choose one only because it's fun, but also because it helps you.",
+  "takeaway": "When you're learning something, cover it up and try saying it from memory.",
+  "research": "In an experiment with second-graders (Ghatala, Levin, Pressley and Lodico, 1985), some of the children learned to check which way of learning really helped them. They then stuck with the effective way for longer than children who only noticed whether it was enjoyable, or who weren't taught to check. This is one older experiment with one type of memory task: it doesn't show that pictures in the head will win in your home too, and a single comparison at home may not be enough.",
+  "stimulusKind": "parent"
+}

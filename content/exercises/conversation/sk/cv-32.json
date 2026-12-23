@@ -1,0 +1,300 @@
+{
+  "slug": "cv-32",
+  "n": 32,
+  "lang": "sk",
+  "area": "stories",
+  "title": "Tajné znaky medveďa Bruma",
+  "format": "Príbeh s kreslením znakov",
+  "ageMin": 6,
+  "ageMax": 9,
+  "time": "10–15 min",
+  "frameworks": [
+    "Gramatika príbehu",
+    "Zóna najbližšieho vývinu a postupná opora"
+  ],
+  "skills": [
+    "Prerozprávanie príbehu",
+    "Výber toho dôležitého",
+    "Vlastná pomôcka na zapamätanie"
+  ],
+  "materials": "Papier a ceruzka",
+  "setup": "Prečítam ti krátky príbeh a potom si k nemu nakreslíme tajné znaky. Znak nie je obrázok, stačí naň pár čiar. Podľa znakov mi potom príbeh porozprávaš ty. Pri počúvaní si všímaj, kto v ňom je a čo dôležité sa stane.",
+  "stimulusLabel": "Príbeh na čítanie nahlas",
+  "stimulus": "Medveď Brumo našiel v lese hrniec s medom. Strčil dnu hlavu a vylízal ho do poslednej kvapky. Lenže potom hlavu nemohol vytiahnuť.\n\n„Pomóóóc!“ zadunelo z hrnca.\n\nPribehol zajac. Chytil hrniec a ťahal, až mu uši viali. Nič. Zaprel sa nohami o medveďa a ťahal ešte viac. Zase nič.\n\n„Pustite ma k nemu,“ ozvalo sa zo zeme. Bol to mravec.\n\nZajac sa rozosmial: „Teba? Veď si menší než moja labka!“\n\nMravec sa nehádal. Vyliezol medveďovi na brucho a začal ho štekliť. Brumo sa zachichotal. Potom sa zasmial. A potom sa rozrehotal tak, že sa celý triasol. Hrniec mu odletel z hlavy a čľup, rovno do potoka.\n\n„Vidíš,“ povedal mravec zajacovi. „Niekedy netreba ťahať. Treba štekliť.“\n\nBrumo si oblizol ňufák: „A nemáte ešte jeden hrniec?“",
+  "questions": [
+    {
+      "type": "open",
+      "text": "V príbehu je medveď, zajac a mravec. Aký tajný znak dáš každému z nich? Prečo práve taký?",
+      "purpose": "Vymyslieť jednoduché znaky, ktoré niečo pripomenú",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Medveď je veľký kruh, zajac dve čiarky ako uši a mravec bodka, lebo je maličký.",
+          "why": "Každý znak má dôvod, ktorý sa dá ľahko vybaviť.",
+          "next": "Každý znak má niečo z toho zvieraťa. Spoznal by ich aj niekto, kto príbeh nepočul?"
+        },
+        {
+          "tier": "strong",
+          "quote": "M ako medveď, Z ako zajac. Mravec je tiež na M, tak bude malé m.",
+          "why": "Dieťa zbadalo, že by sa dva znaky mohli pliesť, a vyriešilo to.",
+          "next": "Dve rovnaké M by sa plietli a ty to vieš vopred. Čo ešte ti malé m o mravcovi pripomenie?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Medveď kruh, zajac štvorec, mravec trojuholník.",
+          "why": "Znaky sa dajú rozoznať, s postavami však zatiaľ nesúvisia.",
+          "next": "Sú to tri rôzne znaky, to sa nám hodí. Podľa čoho si potom spomenieš, že štvorec je práve zajac?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nakreslím medveďa s labkami, s pazúrmi a s hrncom.",
+          "why": "Dieťa plánuje celý obrázok, znak má byť rýchlejší.",
+          "next": "To by bol celý obrázok. Na znak máme len chvíľku. Čo z medveďa stačí nechať, aby sme ho spoznali?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ja neviem kresliť.",
+          "why": "Dieťa čaká, že výsledok má byť pekný.",
+          "next": "Na toto stačí čiara alebo bodka. Začnime spolu mravcom. Čo najmenšie sa dá spraviť ceruzkou?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nechcem kresliť.",
+          "why": "Dieťa odmieta kreslenie, nie príbeh.",
+          "next": "Dobre, kresliť môžem ja a ty mi hovor čo. Bude medveďov znak veľký, alebo malý?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Čo dôležité sa v príbehu stalo? Na každú dôležitú vec nakresli jeden znak, najviac štyri.",
+      "purpose": "Vybrať z príbehu to podstatné",
+      "aid": {
+        "kind": "parent",
+        "text": "Štyri dôležité veci:\n1. Brumo uviazne v hrnci.\n2. Zajac ťahá a nejde to.\n3. Mravec šteklí.\n4. Hrniec odletí.\n\nIný výber je v poriadku, ak sa podľa neho dá príbeh povedať."
+      },
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Uviazol v hrnci, zajac ťahal, mravec šteklil a hrniec odletel. To sú štyri!",
+          "why": "Dieťa zachytilo problém, márny pokus, nápad aj koniec.",
+          "next": "Celý príbeh sa ti zmestil do štyroch znakov. Čo zostalo bez znaku a prečo to nevadí?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Potok nekreslím, ten nie je dôležitý. Kreslím hrniec, uši, mravca a ha-ha.",
+          "why": "Dieťa vie povedať aj to, čo vynecháva.",
+          "next": "Potok zostal vonku. Podľa čoho rozoznáš, čo je v príbehu dôležité a čo tam je len tak navyše?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Mravec ho šteklil a hrniec odletel.",
+          "why": "Riešenie je zachytené, chýba problém na začiatku.",
+          "next": "Koniec príbehu už máš. Čo sa Brumovi stalo predtým, že ho mravec musel štekliť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Štyri mi nestačia, potrebujem aspoň desať.",
+          "why": "Dieťa si pamätá veľa a ťažko sa mu vyberá.",
+          "next": "Toho si pamätáš naozaj veľa. Skús to takto: bez ktorej veci by príbeh nedával zmysel? Tou začni."
+        },
+        {
+          "tier": "needs",
+          "quote": "Med.",
+          "why": "Dieťa zachytilo vec, ktorou sa všetko začalo.",
+          "next": "Medom sa to celé začalo. Nakresli ho a poďme spolu ďalej: čo sa stalo, keď ho Brumo vylízal?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, čo je dôležité.",
+          "why": "Vyberať z celého príbehu naraz je ťažké.",
+          "next": "Nájdeme to spolu. Zavri oči. Čo z príbehu vidíš ako prvé? To nakresli a potom pridáme, čo bolo predtým."
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Teraz mi porozprávaj celý príbeh len podľa svojich znakov.",
+      "purpose": "Prerozprávať príbeh s oporou o znaky",
+      "aid": {
+        "kind": "parent",
+        "text": "Papier nechajte pred dieťaťom. Keď sa zastaví, ukážte na ďalší znak a chvíľu počkajte."
+      },
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Medveď mal hlavu v hrnci. Zajac ťahal a nič. Potom ho mravec pošteklil a hrniec, fíííí, letel do potoka.",
+          "why": "Dieťa premenilo každý znak na kus deja a dodržalo poradie.",
+          "next": "Príbeh máš celý, od prvého znaku po posledný. Pri ktorom znaku ti napadlo najviac slov?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Tu ho šteklil… počkaj, to má byť naopak. Najprv zajac a až potom mravec.",
+          "why": "Dieťa si samo všimlo, že poradie nesedí, a opravilo ho.",
+          "next": "Poradie sa ti podarilo opraviť ešte počas rozprávania. Čo ti prezradilo, že niečo nesedí?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Medveď, zajac, mravec, hrniec.",
+          "why": "Dieťa znaky pomenovalo, dej ešte nerozpráva.",
+          "next": "Znaky máš prečítané. Teraz pridajme, čo kto robil. Začni prvým: čo sa medveďovi stalo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Zajac ťahal a potom to odletelo.",
+          "why": "Jeden krok z príbehu vypadol a s ním aj vysvetlenie.",
+          "next": "Ťahanie aj letiaci hrniec tam sú. Pozri sa na znak medzi nimi. Kto prišiel, keď to zajacovi nešlo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Už neviem, čo som tým znakom myslel.",
+          "why": "Znak dieťaťu nič nepripomenul. To je užitočné zistenie, nie chyba.",
+          "next": "Aj to sa znakom stáva. Preskočme ho spolu. Čo je pred ním a čo za ním? Možno sa ešte ozve."
+        },
+        {
+          "tier": "needs",
+          "quote": "Rozprávaj ty.",
+          "why": "Dieťa si nie je isté začiatkom.",
+          "next": "Dobre, začnem ja a ty ukazuj na znaky. „Medveď Brumo našiel v lese hrniec s medom a…“ Čo ukážeš teraz?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Teraz jeden znak zakryjem. Čo je pod mojou rukou? Ako to vieš, keď ho nevidíš?",
+      "purpose": "Vybaviť si časť príbehu aj bez opory",
+      "aid": {
+        "kind": "parent",
+        "text": "Zakryte rukou jeden znak, najlepšie niektorý zo stredu. Ak to ide ľahko, zakryte aj druhý."
+      },
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Zajac, ako ťahá. Keby sa mu to podarilo, mravec by nemusel prísť.",
+          "why": "Dieťa si chýbajúci krok odvodilo z toho, čo nasledovalo.",
+          "next": "Prezradilo ti to, čo prišlo potom. Vyšlo by to aj s dvoma zakrytými znakmi?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Mravec. Stále ho tam vidím, v hlave.",
+          "why": "Znak sa z papiera presunul do predstavy.",
+          "next": "Papier je zakrytý a ty ho vidíš ďalej. Čo presne vidíš v hlave: svoj znak, alebo živého mravca?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Mravec.",
+          "why": "Odpoveď sedí, cesta k nej ešte nie je povedaná.",
+          "next": "Áno, mravec. Čo ti pomohlo: obrázok v hlave, alebo znaky, ktoré vidno vedľa?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Niečo s hrncom.",
+          "why": "Dieťa vie, o čo asi ide, no nie presne.",
+          "next": "Hrniec je takmer všade, to je pravda. Čo sa s ním dialo práve tu, medzi týmito dvoma znakmi?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ale veď to nevidím!",
+          "why": "Dieťa sa zatiaľ spolieha na papier.",
+          "next": "Nevidíš, to je tá ťažšia časť. Poďme spolu prstom od prvého znaku. Keď prídeme k ruke, povedz, čo by malo nasledovať."
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem.",
+          "why": "Bez znaku sa dej dieťaťu prerušil.",
+          "next": "Trochu ruku odsuniem, nech kúsok vykukne. Čo sa stalo tesne predtým?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Ktorý znak ti pomohol najviac? A je tam taký, ktorý by potreboval opraviť?",
+      "purpose": "Posúdiť, ako vlastná pomôcka fungovala",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Tie uši, hneď som vedela, že je to zajac. Ale hrniec vyzerá ako klobúk, ten treba opraviť.",
+          "why": "Dieťa znaky posudzuje podľa toho, či plnia svoju úlohu.",
+          "next": "Jeden znak funguje hneď a druhý sa pletie. Čo treba hrncu dokresliť, aby už nevyzeral ako klobúk?"
+        },
+        {
+          "tier": "strong",
+          "quote": "To ha-ha. Pripomenulo mi všetko, čo bolo potom.",
+          "why": "Dieťa si všimlo, že jeden znak vie vybaviť celý kus deja.",
+          "next": "Jeden malý znak vytiahol celý kus príbehu. Čím to asi je, že práve tento?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Medveď.",
+          "why": "Výber je jasný, dôvod chýba.",
+          "next": "Medveď teda. Čo je na jeho znaku také, že si podľa neho hneď spomenieš?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Žiadny, pamätal som si to aj bez nich.",
+          "why": "Dieťa poctivo zistilo, že pri krátkom príbehu pomôcku nepotrebovalo.",
+          "next": "Aj to je dobré vedieť. Krátky príbeh sa do hlavy zmestí celý. Pri čom dlhšom by sa ti znaky hodili?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Všetky sú škaredé.",
+          "why": "Dieťa posudzuje, aké sú znaky pekné, nie či pomáhajú.",
+          "next": "Tajný znak nemusí byť pekný, stačí, že niečo pripomenie. Nájdime spolu jeden, pri ktorom hneď vieš, čo znamená."
+        },
+        {
+          "tier": "needs",
+          "quote": "Všetky boli rovnaké.",
+          "why": "Dieťa znaky zatiaľ neporovnáva.",
+          "next": "Prejdime ich spolu prstom ešte raz, celkom rýchlo. Pri ktorom sa prst na chvíľu zastaví?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Znaky necháme, ale medveďom budeš teraz ty. Porozprávaj mi, ako sa ti raz niečo zaseklo alebo nedarilo. Kto alebo čo ti pomohlo a ako sa to skončilo?",
+      "purpose": "Použiť tú istú osnovu na príbeh zo svojho života",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Zasekol sa mi zips. Ocko ťahal a nič. Potom ho sestra natrela mydlom a išlo to.",
+          "why": "Dieťa dodržalo celú osnovu: problém, márny pokus, nápad a koniec.",
+          "next": "Je tam problém, pokus, ktorý nevyšiel, aj nápad, ktorý pomohol. Aký znak by dostalo mydlo?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Nešla mi básnička. Mama ju čítala dookola a potom sme ju zaspievali a už som ju vedela.",
+          "why": "Dieťa prenieslo osnovu aj na niečo, čo sa nedá chytiť do ruky.",
+          "next": "Čítať dookola bolo ako ťahať a spievať ako štekliť. Kde ešte by sa dalo menej ťahať a viac štekliť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Spadol som z bicykla a mama mi pomohla.",
+          "why": "Problém aj pomocník sú tu, chýba, čo sa dialo medzi tým.",
+          "next": "Vieme, čo sa stalo, aj kto prišiel. Čo ste skúsili najprv a čo nakoniec pomohlo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Ja som uviazol v hrnci a prišiel drak.",
+          "why": "Dieťa vymenilo postavy, dej zostal z pôvodného príbehu.",
+          "next": "Drak a hrniec, to by bolo dymu. Vymeňme ešte ten hrniec. Čo sa zasekáva tebe, napríklad ráno pred školou?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mne sa nič nezaseklo.",
+          "why": "Dieťa si na nič také práve nespomenulo.",
+          "next": "To sa dobre počúva. Tak si to spolu vymyslíme. Čo by sa mohlo zaseknúť: zips, dvere, alebo domáca úloha?"
+        },
+        {
+          "tier": "needs",
+          "quote": "O sebe nechcem.",
+          "why": "Dieťa si chráni súkromie a má na to právo.",
+          "next": "Nemusí to byť o tebe. Komu inému by ten znak pristal? A čo sa mu mohlo zaseknúť?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Z pár malých znakov sa dal vyrozprávať celý príbeh. Znak nemusí byť pekný, stačí, že ti niečo pripomenie. Keď si zajtra budeš chcieť niečo zapamätať, nakresli si k tomu jeden malý znak.",
+  "takeaway": "Keď si chceš niečo zapamätať, nakresli si k tomu jeden malý znak.",
+  "research": "S. L. Gillamová a kol. (2023) učili malé skupinky žiakov 1. až 4. ročníka s rizikom ťažkostí v jazyku a čítaní rozprávať príbehy, okrem iného aj pomocou obrázkových symbolov. Päť mesiacov po skončení tieto deti rozprávali príbehy lepšie než deti s bežnou výučbou, merané úlohami samotných výskumníkov. V štandardných testoch čítania s porozumením sa celkovo viac nezlepšili a štúdia neukazuje, koľko pomohli samotné symboly ani ako by to fungovalo doma s rodičom.",
+  "stimulusKind": "read"
+}

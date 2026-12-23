@@ -102,7 +102,8 @@
       "feelings": "Rozumieť sebe aj druhým",
       "sounds": "Hrať sa so slovami a hláskami",
       "thinking": "Čo viem, čo tipujem a čo mi pomáha"
-    }
+    },
+    "week": "Veta na tento týždeň"
   },
   "progress": {
     "kicker": "Pokrok · {name}",
@@ -247,7 +248,7 @@
     "tiersTitle": "Nie je to známka.",
     "qtypesLabel": "Otázky",
     "researchLabel": "Na čom stojí",
-    "researchTitle": "Overené metódy",
+    "researchTitle": "Čo hovorí výskum",
     "sourcesOpen": "Zobraziť všetky zdroje",
     "why": "Z čoho vychádza",
     "pillar1": "Dieťa rozpráva, vy sa pýtate.",

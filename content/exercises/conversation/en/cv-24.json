@@ -1,0 +1,306 @@
+{
+  "slug": "cv-24",
+  "n": 24,
+  "lang": "en",
+  "area": "logic",
+  "title": "Guess What I'm Thinking Of",
+  "format": "Guessing game",
+  "ageMin": 7,
+  "ageMax": 11,
+  "time": "8–12 min",
+  "frameworks": [
+    "Metacognitive reflective questioning",
+    "Zone of Proximal Development & scaffolding"
+  ],
+  "skills": [
+    "Asking good questions",
+    "Ruling things out",
+    "Planning what to do"
+  ],
+  "materials": "None",
+  "setup": "I'm thinking of one thing in the picture. Can you find out which one it is? You can ask me questions, but I'll only answer \"yes\" or \"no\". Let's try to do it in as few questions as we can.",
+  "stimulusLabel": "Picture",
+  "stimulus": "There are eight things in the picture: an apple, a banana, a dog, a fish, a car, a ball, a hat and a shoe. Choose one in your head and don't give it away. Answer your child's questions only with \"yes\" or \"no\". If the answer isn't clear, for example whether you can eat the fish, agree on it together.",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Look at the picture. What would your first question be, and why that one?",
+      "purpose": "Planning the first question before the game starts",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Can you eat it? Because if you can't, I can get rid of a few things in one go.",
+          "why": "The question splits the things into groups, and the child knows why.",
+          "next": "One question and several things disappear. How many would be left if I said \"no\"?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Did people make it? If it's yes, that leaves the car, the ball, the hat and the shoe. If it's no, it's the others.",
+          "why": "The child is thinking about what they'd learn from either answer. This question splits the picture exactly in half.",
+          "next": "You've thought about \"yes\" and about \"no\". How many things are left if I say \"yes\"?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Is it red?",
+          "why": "The question splits the things up, but the child hasn't said why they chose it.",
+          "next": "You're asking about colour. Which things look red to you, and how many would be left if I said \"no\"?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Is it an animal?",
+          "why": "The question works well, the reason is missing.",
+          "next": "That question covers more than one thing. What will you know if I say \"no\"?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Is it the dog?",
+          "why": "The child is trying one thing at a time. Younger children very often start like this.",
+          "next": "It could be, but if it isn't, how many things are still left? Let's look for a question that covers several at once."
+        },
+        {
+          "tier": "needs",
+          "quote": "What is it?",
+          "why": "The child is asking for the answer straight out.",
+          "next": "That would give the whole thing away, and I can only say \"yes\" or \"no\"! Let's look together: which things in the picture are alike in some way?"
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Let's play. Ask me questions, and after each answer tell me which things we can cross out.",
+      "purpose": "Keeping track of what we know as we go along",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "It's not an animal, so the dog and the fish are out. That leaves six.",
+          "why": "The child rules things out correctly and is keeping track.",
+          "next": "Two out, six left, you're keeping count. What question would get rid of at least two more in one go?"
+        },
+        {
+          "tier": "strong",
+          "quote": "You can't eat it, so it's not the apple or the banana... or the fish, actually.",
+          "why": "The child noticed the tricky case without any help.",
+          "next": "You stopped to think about the fish. How shall we count it, as food or not?"
+        },
+        {
+          "tier": "partial",
+          "quote": "It's not an animal, so the dog's out.",
+          "why": "The child ruled out one thing and forgot about the others.",
+          "next": "The dog's out, I agree. Can you see any other animals in the picture?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I don't know yet, I'll just ask another one.",
+          "why": "The child is playing, but isn't putting the answers together.",
+          "next": "Let's stop for a second first. Can you cover up everything it can't be any more?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Is it the car? Is it the ball? Is it the hat?",
+          "why": "The child is guessing one by one, without a plan.",
+          "next": "That's three guesses, one after another. What do the hat and the shoe have in common, and could we make one question out of it?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I've forgotten what we know.",
+          "why": "Holding several answers in your head at once is hard work.",
+          "next": "That's easily done. I'll tell you again what we know so far, and you cover up everything it can't be."
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Which of your questions helped you most? How can you tell?",
+      "aid": {
+        "kind": "parent",
+        "text": "If every question crosses out half, eight things become four, then two and finally one. So three questions are enough."
+      },
+      "purpose": "Judging how well your own strategy worked",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "If you can wear it, because after that there were only two left.",
+          "why": "The child judges the question by how many possibilities it ruled out.",
+          "next": "You're measuring a question by how many things disappear. Which one helped you least?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The first one, because half the picture went.",
+          "why": "The child sees the power of splitting things in half.",
+          "next": "Half of it in one go! If every question crossed out half, how many questions would you need?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The last one, because I got it right.",
+          "why": "The child values the success, not the way there.",
+          "next": "The last one got you the answer. But why weren't there still eight things left by then?"
+        },
+        {
+          "tier": "partial",
+          "quote": "If it's an animal.",
+          "why": "The question is chosen, the reason is missing.",
+          "next": "You've picked the animal one. How many things went after that question?"
+        },
+        {
+          "tier": "needs",
+          "quote": "They were all the same.",
+          "why": "The child isn't comparing the questions yet.",
+          "next": "Let's compare two: \"Is it the dog?\" and \"Did people make it?\" If I say \"no\" to each, which one gets rid of more?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I was just lucky.",
+          "why": "The child puts the success down to chance.",
+          "next": "A bit of luck comes in handy, but you asked questions as well. What was your first one?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Let's play again with a different thing. What will you do differently this time, so you need fewer questions?",
+      "aid": {
+        "kind": "parent",
+        "text": "One question that splits the picture in half is \"Did people make it?\"\nYes: car, ball, hat, shoe\nNo: apple, banana, dog, fish"
+      },
+      "purpose": "Adjusting the strategy to what worked",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "First I'll ask if people made it, and then if you can wear it. I won't start guessing straight away.",
+          "why": "The child has an order for the questions and knows what to avoid.",
+          "next": "You've got your questions lined up. Off we go, and after each answer, tell me how many things are left."
+        },
+        {
+          "tier": "strong",
+          "quote": "I'll pick a question that gets rid of half. Last time I went straight for the dog and that was a waste.",
+          "why": "The child learned from the first game and put a rule into words.",
+          "next": "You know what didn't work last time. Which question will split the picture in half now?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'll ask better questions.",
+          "why": "The direction is right, but what \"better\" means is missing.",
+          "next": "Better ones, all right. Think of the question that crossed out the most last time: what was it like?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'll ask if it's red.",
+          "why": "The child has a definite question, but hasn't said yet why that one.",
+          "next": "Let's test it before we start. Which things look red to you, and how many are left if I say \"no\"?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'll guess faster.",
+          "why": "The child sees speed as a strategy. Comparing two questions will help.",
+          "next": "Fast is fun, but let's compare. How many things are left after a \"no\" to \"Is it the dog?\", and how many after a \"no\" to \"Did people make it?\""
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know, nothing probably.",
+          "why": "The child doesn't see yet what could be changed. Go back to one question from the first game.",
+          "next": "Then let's start together. Find two things in the picture that have something in common, and we'll make our first question out of that."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Now let's swap: you think of one thing and I'll ask the questions. Then tell me whether my questions were any good.",
+      "aid": {
+        "kind": "parent",
+        "text": "Ask one weak question on purpose, for example \"Is it the dog?\" That gives your child something to compare."
+      },
+      "purpose": "Judging someone else's strategy",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The first one was good, but the next one was only about one thing, and that was a waste.",
+          "why": "The child can tell a strong question from a weak one and knows why.",
+          "next": "You caught me! What should I have asked instead?"
+        },
+        {
+          "tier": "strong",
+          "quote": "They were good, because you only needed three.",
+          "why": "The child judges by the number of questions.",
+          "next": "Eight things and three questions. Could two ever be enough?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Good.",
+          "why": "The verdict is kind, but there's no reason with it.",
+          "next": "Thank you! Which one did you like best, and why?"
+        },
+        {
+          "tier": "partial",
+          "quote": "There were too many.",
+          "why": "The child notices how many there were, not how good they were.",
+          "next": "I did ask quite a few. Which one could I have done without?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I win! You'll never get it!",
+          "why": "The child is enjoying the win and has forgotten about the questions.",
+          "next": "You kept your secret right to the end! Now let me in on it: what question would have led me there?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know, I wasn't listening.",
+          "why": "The child was concentrating on their secret thing.",
+          "next": "Keeping a secret takes some doing. I'll tell you two of my questions again, and you pick the better one."
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "When could a good question come in handy, at school or at home?",
+      "purpose": "Taking the skill of asking questions into everyday situations",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "When I lose something, I can ask myself which room I had it in last, and not look everywhere.",
+          "why": "The child moved the idea of ruling things out to a different problem.",
+          "next": "It's the same trick, only with the whole house instead of a picture. What would your second question be?"
+        },
+        {
+          "tier": "strong",
+          "quote": "In maths I can ask if I've added up wrong or if I've read the question wrong.",
+          "why": "The child splits the problem into two parts.",
+          "next": "Then you know straight away where to look. When could you try that out this week?"
+        },
+        {
+          "tier": "partial",
+          "quote": "When I don't understand something.",
+          "why": "The situation is good, but an actual question is still missing.",
+          "next": "That's a time when a question helps. How would you ask, so your teacher knows which bit to explain?"
+        },
+        {
+          "tier": "partial",
+          "quote": "When I'm looking for a toy.",
+          "why": "A good example that can be taken further.",
+          "next": "Toys are good at hiding. What question would rule out half the house?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Never, I don't ask questions.",
+          "why": "The child may see questions as a sign of not knowing.",
+          "next": "You asked me some today, and they helped you guess. What would you like to ask me right now?"
+        },
+        {
+          "tier": "needs",
+          "quote": "In guessing games.",
+          "why": "The child is staying with the game.",
+          "next": "In guessing games, for sure. Now let's say we're looking for a lost glove: what shall we ask first?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Today we found out that it isn't about asking a lot of questions, it's about asking good ones. A good question crosses out lots of possibilities at once. Next time you're looking for something or working something out, try asking yourself, \"Which question would cross out the most?\"",
+  "takeaway": "When you're finding something out, start with the question that rules out the most.",
+  "research": "A. Ruggeri and T. Lombrozo (2015) found that younger schoolchildren (aged 7–8) more often try one possibility after another, while older ones (aged 9–11) tend to ask questions that rule out several possibilities at once. But the younger children could adapt their questions too. The study doesn't tell us whether a child asks questions differently at school after a single game.",
+  "stimulusKind": "pictures",
+  "pictures": [
+    {
+      "src": "/illustrations/cv/ex24-1.svg",
+      "alt": "Eight pictures: an apple, a banana, a dog, a fish, a car, a ball, a hat and a shoe."
+    }
+  ]
+}

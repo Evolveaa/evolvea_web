@@ -1,0 +1,308 @@
+{
+  "slug": "cv-39",
+  "n": 39,
+  "lang": "en",
+  "area": "stories",
+  "title": "Who Flies in the Dark?",
+  "format": "Non-fiction text",
+  "ageMin": 9,
+  "ageMax": 12,
+  "time": "12–15 min",
+  "frameworks": [
+    "Metacognitive reflective questioning",
+    "Dialogic reading (CROWD/PEER)"
+  ],
+  "skills": [
+    "Connecting the new with the familiar",
+    "Listening with your own question in mind",
+    "Correcting a first idea"
+  ],
+  "materials": "Paper and a pencil",
+  "setup": "Today it won't be a made-up story. Everything I read to you really happens. First we'll say what you already know, then you'll choose one question, and only then comes the text. You'll do the talking and I'll do the writing. Let's start with a riddle.",
+  "stimulusLabel": "Riddle to read aloud",
+  "stimulus": "I sleep through the day, and I like it best upside down. When it gets dark I fly out, and I don't need a torch.\n\nSome of my family weigh less than a one-euro coin, and yet lots of people are afraid of us. People say all sorts of things about us. Some are true, and some aren't true at all.\n\nWho am I?",
+  "questions": [
+    {
+      "type": "open",
+      "text": "The answer to the riddle is a bat. What do you already know about bats? What do you know for certain, and what do you only think?",
+      "aid": {
+        "kind": "parent",
+        "text": "Divide the paper into three columns: I know, I want to know, We found out.\nMake short notes in the first one. Put a full stop after the things your child is sure of and a question mark after the unsure ones.\nDon't correct anything inaccurate yet. You'll come back to it together in question 4."
+      },
+      "purpose": "Recalling what I already know and telling certainty from guesswork",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "They're mammals, I know that. And I think they're blind, but I don't know for certain.",
+          "why": "The child separated what they know from what they only think. The text will show whether they're right.",
+          "next": "You're separating what you know from what you think. I'm putting a question mark next to them being blind. And how do you know they're mammals?"
+        },
+        {
+          "tier": "strong",
+          "quote": "They fly at night, I saw one by a street lamp. And people say they get tangled in your hair, but I really don't know about that.",
+          "why": "The child tells apart what they saw themselves and what they only heard.",
+          "next": "One thing you saw with your own eyes, the other you've only heard. That second one gets a question mark. What else have you only heard about?"
+        },
+        {
+          "tier": "partial",
+          "quote": "They fly, they sleep upside down and they drink blood.",
+          "why": "The child knows several things but isn't yet saying how sure they are of each.",
+          "next": "I've got three things on the paper. Let's go through them one by one. Which gets a full stop because it's certain, and which gets a question mark?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Batman's based on them.",
+          "why": "The child picked a familiar character, and it's only a small step from there to the animal.",
+          "next": "Batman borrowed something from bats. What do you think it could be?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know anything about them.",
+          "why": "Nothing has come to mind yet, or the child doesn't want to say something inaccurate.",
+          "next": "Never mind, we'll start the column together. I'm writing: they have wings. What else do you see when you picture one?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Yuck, they're disgusting.",
+          "why": "The child is talking about a feeling. That's a good place to start too.",
+          "next": "Lots of people feel like that. Let's find out where it comes from. What exactly is yucky about them?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "What would you like to know about bats? Choose one question, and listen out for the answer while I read.",
+      "purpose": "Deciding what I want to find out by listening",
+      "aid": {
+        "kind": "parent",
+        "text": "Write the question in the second column in your child's own words.\nThe text doesn't come until the next question. It may not contain the answer, and that's a finding too."
+      },
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "How they don't crash into trees in the dark. That's what I want to know most.",
+          "why": "The child chose one clear question.",
+          "next": "Out of all those things you've picked one, and I'm writing it in the second column. Which words will tell you that the answer is coming?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Whether they really drink blood. My brother says so, but he makes things up.",
+          "why": "The child wants to check a claim they've only heard.",
+          "next": "You want to check something you've only heard. What would the text have to say to convince you?"
+        },
+        {
+          "tier": "partial",
+          "quote": "What they eat, where they live, how long they live and why they hang upside down.",
+          "why": "The child is curious, but that's a lot of questions to listen for at once.",
+          "next": "Four questions, I'll write them all down. Which one will you listen out for first?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Something interesting.",
+          "why": "The interest is there, the question is still too wide.",
+          "next": "Something interesting, all right. More about how they fly, what they hunt, or where they sleep?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'm not interested in anything.",
+          "why": "The topic hasn't caught the child yet, and it doesn't have to.",
+          "next": "That can happen. I'll lend you my question: \"Can bats see anything?\" We can listen out for the answer together."
+        },
+        {
+          "tier": "needs",
+          "quote": "I already know everything.",
+          "why": "The child doesn't see what else there could be to learn.",
+          "next": "Then we'll keep an eye on the text together. Let's choose one thing from the first column and listen for whether the text agrees with it. Which one?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Now listen, and watch out for your answer. When I've finished reading, tell me whether it was in the text and what it was.",
+      "aid": {
+        "kind": "read",
+        "text": "When it gets dark, bats fly out to hunt. They aren't birds but mammals, and the only mammals that can truly fly. Their wings are really hands. Thin skin is stretched between their long fingers.\n\nPeople say \"as blind as a bat\". But bats can see. And in the dark, the bats of Slovakia use sound to help them too. They make very high sounds, which we mostly can't hear, and listen to them coming back. The echo tells them where there's a wall and where their dinner is flying right now.\n\nSlovakia is home to 28 species of bat, and they feed on insects. The smaller ones catch mosquitoes and little moths, the bigger ones will even take on a large beetle.\n\nIn winter there are no insects flying about, so the bats hibernate, in caves for example. We mustn't disturb them then. In Slovakia, every species is protected."
+      },
+      "purpose": "Finding the answer to your own question in the text",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Yes! They squeak and listen to it coming back. That's how they know where the wall is.",
+          "why": "The child found the answer and said it in their own words.",
+          "next": "You've got the answer and an explanation, and in your own words too. How can we shorten it to fit in the third column?"
+        },
+        {
+          "tier": "strong",
+          "quote": "There wasn't anything about blood. Only that the ones in Slovakia hunt insects.",
+          "why": "The child told apart what the text said and what it left open.",
+          "next": "You're separating what was in the text from what wasn't. What do we know now about the bats in Slovakia, and what about those in other countries?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Yes, it was in there.",
+          "why": "The child noticed the answer but hasn't said it yet.",
+          "next": "So it didn't get past you. Tell it to me in one sentence and I'll write it down. What did the text say?"
+        },
+        {
+          "tier": "partial",
+          "quote": "That they eat mosquitoes and there are twenty-eight kinds.",
+          "why": "The child remembered some facts but hasn't gone back to their own question yet.",
+          "next": "That's two things I can write down already. Now look at your question on the paper. Which bit of the text goes with it?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I forgot what I asked.",
+          "why": "Listening and holding a question in your head is a lot at once.",
+          "next": "It happens, that's why we've got it on paper. I'll read you your question and then a bit of the text. We'll find out together whether they belong together."
+        },
+        {
+          "tier": "needs",
+          "quote": "It was long.",
+          "why": "The child needs the text in smaller parts.",
+          "next": "Yes, that was a lot at once. I'll read it bit by bit, and after each bit we'll look at your question together."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Let's go back to the first column. What did the text confirm, and what should we correct or add?",
+      "aid": {
+        "kind": "parent",
+        "text": "Read the first column one item at a time. Don't cross out the old sentence, write the new one next to it.\nThe part about sight: \"But bats can see. And in the dark, the bats of Slovakia use sound to help them too.\"\nThe text also says that they're mammals, not birds, that their wings are really hands, and that the species in Slovakia hunt insects and sleep through the winter.\nIt says nothing about blood, hair or how many years they live. Save those for the next question."
+      },
+      "purpose": "Comparing a first idea with what I know now",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I thought they were blind, but they can see. It's just that in the dark they listen as well.",
+          "why": "The child found a sentence that doesn't fit and replaced it with a more accurate one.",
+          "next": "Your question mark has turned into a correction and an explanation. Why do you think so many people believe they're blind?"
+        },
+        {
+          "tier": "strong",
+          "quote": "That they fly at night, that's right. And I'd add that their wings are made out of hands.",
+          "why": "The child confirmed one thing and added another.",
+          "next": "One thing confirmed, one thing added. What in the first column still has a question mark?"
+        },
+        {
+          "tier": "partial",
+          "quote": "They're not blind.",
+          "why": "The child knows what isn't true, but hasn't said the new sentence yet.",
+          "next": "Then let's write a new sentence next to the old one. So how do bats manage in the dark?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Everything fits.",
+          "why": "The child is judging the whole column at once and hasn't checked the separate items yet.",
+          "next": "Let's check that with one thing, you choose which. What exactly did the text say about it?"
+        },
+        {
+          "tier": "needs",
+          "quote": "So I got it wrong.",
+          "why": "The child sees a correction as a failure.",
+          "next": "It's not nice when something doesn't fit. We know more about it now than we did a moment ago. Let's find one thing together that was right."
+        },
+        {
+          "tier": "needs",
+          "quote": "But my friend said they're blind!",
+          "why": "The child is holding on to something they heard from someone they trust.",
+          "next": "Lots of people say it, so it's easy to believe. I'll read you that part again and we'll find out together what it says about their eyes."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "What didn't the text answer? Where could we find out, and how will we know we can trust it?",
+      "aid": {
+        "kind": "parent",
+        "text": "Where to start: at the library, or on the Slovak website netopiere.sk, run by the Slovak Bat Conservation Society. If you live in another country, look for a bat conservation organisation there.\nIf your child is curious about blood: only three species feed on it, and they live in the Americas, from Mexico southwards. Don't give it away at once, let your child search first.\nIf you ever find a bat on the ground, your child shouldn't touch it, and you shouldn't pick it up with bare hands either. Contact details for experts are on netopiere.sk."
+      },
+      "purpose": "Planning the next search and weighing up who to trust",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "How many years they live. I'd look in a book and then online, to see if they say the same.",
+          "why": "The child wants to compare two sources.",
+          "next": "One source will check the other for you. And what shall we do if they say different things?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Whether they get tangled in your hair. I'd ask someone who studies them, not someone in my class.",
+          "why": "The child is thinking about who really knows something about it.",
+          "next": "You're looking for a person who knows them close up. What could we ask to find out how they know?"
+        },
+        {
+          "tier": "partial",
+          "quote": "On the internet.",
+          "why": "It's a good place to look, but it needs narrowing down.",
+          "next": "The internet is a big place. Who should be writing a page like that for us to trust it?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The blood thing.",
+          "why": "The child knows what they don't know yet. Where to look is missing.",
+          "next": "So blood is still an open question. Where could we start looking?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'll ask you.",
+          "why": "The child relies on an adult, which is natural.",
+          "next": "You can. And then we'll check it somewhere else together. Shall we start at the library, or with the people who protect bats?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't feel like looking anything up.",
+          "why": "The child has had enough for today and is allowed to say so.",
+          "next": "All right, no searching today. The question won't run away from our paper. Would you like us to add one place where the answer might be?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "What's the next thing you'll be learning about at school? What do you already know about it, and what would you like to find out?",
+      "purpose": "Starting school learning in the same way",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Space. I know the Earth goes round the Sun, and I want to know if you can sneeze up there.",
+          "why": "The child used both columns for a new topic.",
+          "next": "You've already got the first two columns about space. When shall we come back to them to fill in the third?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The Romans. I think all they ever did was fight, but I want to check that.",
+          "why": "The child found an idea of their own that needs checking.",
+          "next": "You're saying what you think, and you want to check it straight away. What would convince you that the Romans did other things too?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Fractions.",
+          "why": "The topic is clear, the columns are still empty.",
+          "next": "Fractions, I'm writing that down. What do you already know about them, even if it's only from sharing out a pizza?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Something in science.",
+          "why": "The child knows the subject, but not the topic yet.",
+          "next": "Science. What did you do last, and what might come after that?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know what we're doing next.",
+          "why": "The child can't see yet what's coming.",
+          "next": "You often don't know in advance. We could peek at the next page of your textbook together. Which subject?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't want to talk about school.",
+          "why": "The child has had enough of school for today.",
+          "next": "All right, we'll leave school alone. It works with anything else too. Is there something we could find out more about together, just for fun?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Now our paper shows what turned out to be right, what we corrected and what we still don't know. Correcting what we used to think is part of learning. When a new topic comes along, start with two questions: \"What do I already know? And what do I want to find out?\"",
+  "takeaway": "Before you start something new, say what you already know and what you want to find out.",
+  "research": "A review of 54 studies (Hattan, Alexander and Lupo, 2024) says that recalling what we already know about a topic can help us understand a text, but the results vary. In an experiment with 51 children aged 9 to 12 (Brod and colleagues, 2020), the only ones who learned from a wrong guess were those who were better at holding back their first reaction, which is why you go back to the first column together. The three columns themselves have been studied very little with children of this age, and these studies don't tell us whether they work the same way in a conversation at home.",
+  "stimulusKind": "read"
+}

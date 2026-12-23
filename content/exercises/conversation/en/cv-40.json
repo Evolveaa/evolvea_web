@@ -1,0 +1,308 @@
+{
+  "slug": "cv-40",
+  "n": 40,
+  "lang": "en",
+  "area": "feelings",
+  "title": "The Fly on the Ceiling",
+  "format": "Story from two points of view",
+  "ageMin": 10,
+  "ageMax": 12,
+  "time": "10–12 min",
+  "frameworks": [
+    "Perspective-taking",
+    "Metacognitive reflective questioning"
+  ],
+  "skills": [
+    "Looking from a distance",
+    "Telling a fact from an assumption",
+    "Talking about your own anger"
+  ],
+  "materials": "None",
+  "setup": "I'm going to read you what happened to Thomas. He tells it himself, and he's really angry. Then we'll look at the same thing from somewhere else. We won't be working out who's right, but what you can see from each place.",
+  "stimulusLabel": "Thomas's story to read aloud",
+  "stimulus": "Mum came home, and Thomas didn't even let her take her shoes off.\n\n\"Sarah always ruins everything! I spent two hours building a tower out of blocks. Two hours! It had twenty-eight floors and a helicopter pad on top. And she just comes running along and knocks it down. On purpose! She doesn't care about me at all!\"\n\nMum stood in the hall with one shoe on and listened. Thomas's sister Sarah stood in the bedroom doorway and said nothing.\n\nBut there was one more witness, and nobody had thought of her. A fly had been sitting on the bedroom ceiling the whole time. She saw everything from the start, and she wasn't on anyone's side.",
+  "questions": [
+    {
+      "type": "open",
+      "text": "What do you think the fly saw from the ceiling that Thomas didn't mention?",
+      "purpose": "Working out what can be seen from somewhere else",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "That Sarah was running somewhere and wasn't looking where she was going. You can see the whole room from up there.",
+          "why": "The child is thinking about where the fly is looking from.",
+          "next": "You're picturing what you can see from the ceiling itself. What else could the fly have noticed from up there?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Maybe he built the tower right in the way. He probably wouldn't tell Mum that.",
+          "why": "The child is thinking about what a person leaves out when they're angry.",
+          "next": "You're looking for what's missing from Thomas's story. Would he leave it out on purpose, or would it not even occur to him just then?"
+        },
+        {
+          "tier": "partial",
+          "quote": "That it wasn't on purpose.",
+          "why": "It's a possible guess, but for now it's a conclusion, not something you can see.",
+          "next": "That's possible. What would the fly have to see with her own eyes to think that?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She saw the tower fall down.",
+          "why": "The fly certainly saw that, but Thomas mentioned the fall too.",
+          "next": "She definitely saw it fall. Rewind a little. What could have been happening in the room just before that?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Flies can't talk.",
+          "why": "The child is taking the game literally, or finds it too babyish.",
+          "next": "That's true. So let's imagine a camera up there instead. What would be on the recording that Thomas didn't mention?"
+        },
+        {
+          "tier": "needs",
+          "quote": "How should I know? I wasn't there.",
+          "why": "The child doesn't want to guess without being sure.",
+          "next": "Nor was I. Let's try to picture it from the ceiling together: where do you think the tower was, and where was Sarah?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Listen to the fly, and then to Thomas once more. How are their stories different? And which words tell you that Thomas is angry?",
+      "aid": {
+        "kind": "read",
+        "text": "The fly says:\n\"I saw a tall tower. It stood on the floor, right by the door. The boy spent a very long time building it. Then the doorbell rang. The girl jumped up and ran for the door. She was looking at the hall, not at the floor. Her foot caught the tower and the blocks flew all over the room. The girl put her hand over her mouth. The boy shouted. Then they both stood there and nobody said anything. The doorbell rang again.\"\n\nThomas said:\n\"Sarah always ruins everything! And she just comes running along and knocks it down. On purpose! She doesn't care about me at all!\""
+      },
+      "purpose": "Telling what happened from what someone thinks about it",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The fly only says what she saw. Thomas says what he thinks as well, like that it was on purpose.",
+          "why": "The child told apart what can be seen and what Thomas assumed.",
+          "next": "You're separating what could be seen from what Thomas assumed. Which of his sentences could the fly have said too?"
+        },
+        {
+          "tier": "strong",
+          "quote": "He says always, everything, at all. And he completely forgot about the doorbell.",
+          "why": "The child found the strong words and also the information missing from Thomas's story.",
+          "next": "You've got his strong words and also what's missing from his story. What changed for you when the doorbell rang?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Thomas is shouting and the fly's just chilled.",
+          "why": "The child caught the tone, but not the exact words yet.",
+          "next": "They really do sound different. Find one word Thomas uses where you can hear the anger most."
+        },
+        {
+          "tier": "partial",
+          "quote": "The fly said more.",
+          "why": "The child noticed the amount, but not yet what the difference is.",
+          "next": "Yes, there are some new things. Which of them do you think is important? And what does only Thomas say?"
+        },
+        {
+          "tier": "needs",
+          "quote": "It's the same. The tower fell down.",
+          "why": "The child is holding on to what the two stories have in common.",
+          "next": "The tower fell in both. Let's take one of Thomas's sentences together: \"She doesn't care about me at all!\" How much of that could you see from the ceiling?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Thomas is lying.",
+          "why": "The child is looking for who's right. But Thomas isn't lying, he's saying how it looks to him when he's angry.",
+          "next": "It does sound different from the fly's story. Let's go through it together: what did Thomas see, and what did he think?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Do you think Thomas has a reason to be angry, even after what the fly told us? Why?",
+      "aid": {
+        "kind": "parent",
+        "text": "The fly doesn't decide who's right, and she doesn't take Thomas's anger away. The tower is down and two hours of work are gone. Both things can be true at once."
+      },
+      "purpose": "Accepting a feeling even when the view of the event changes",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Yes, he worked on it for two hours. But he shouldn't say she doesn't care about him. He doesn't know that.",
+          "why": "The child accepted the anger and also noticed what Thomas can't know.",
+          "next": "You're letting him be angry, and you're also noticing that he doesn't know Sarah's thoughts. How could he find out what they are?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Of course. Even if it was an accident, I'd be annoyed. I just wouldn't scream at her.",
+          "why": "The child separated the feeling from what a person does with it.",
+          "next": "Being angry, yes, screaming, no. What could Thomas say to Sarah to tell her he's angry without shouting?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Yes, he does.",
+          "why": "The child accepts the anger but hasn't given a reason yet.",
+          "next": "So you're letting him be angry. What do you think he's most upset about?"
+        },
+        {
+          "tier": "partial",
+          "quote": "No, because it wasn't on purpose.",
+          "why": "The child used the new information but forgot about Thomas's feelings along the way.",
+          "next": "The fact that she tripped changes a lot. And what about those two hours of building? How do you think someone feels when they lose them?"
+        },
+        {
+          "tier": "needs",
+          "quote": "He shouldn't have built it by the door.",
+          "why": "The child went straight to advice and to who's to blame.",
+          "next": "That advice will be useful next time. For now, let's stand in Thomas's place for a moment. There are blocks everywhere. What do you think is going on inside him?"
+        },
+        {
+          "tier": "needs",
+          "quote": "They're only blocks.",
+          "why": "The damage seems small to the child, so Thomas's anger is hard to understand.",
+          "next": "For some people they're only blocks. Let's find something of yours together: what would you be upset about if it got spoiled after two hours of work?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Think of a little thing that made you angry this week and is over now. How would the fly tell it?",
+      "aid": {
+        "kind": "parent",
+        "text": "You can go first, with a little thing of your own in two or three sentences.\nIf your child brings up something serious (someone hurting them, fear, a loss), put the fly aside and listen."
+      },
+      "purpose": "Telling your own experience from a distance",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The fly saw a girl open the fridge. Her brother was finishing off the last pudding. The girl slammed the door.",
+          "why": "The child talks about themselves as a character and sticks to what could be seen.",
+          "next": "You're telling it from the outside, and you're not blaming anyone. What was the brother doing when the door slammed? Did the fly notice?"
+        },
+        {
+          "tier": "strong",
+          "quote": "A boy texted his friend. The friend didn't text back. The boy looked at his phone about ten times and threw it on the bed.",
+          "why": "The child described their own behaviour too, not only what the other person did.",
+          "next": "You've put in what the boy did too, not just the friend. And what was going on inside him that the fly couldn't see from the ceiling?"
+        },
+        {
+          "tier": "partial",
+          "quote": "My brother ate my pudding on purpose.",
+          "why": "The child found a suitable little thing, but is still telling it from their own place.",
+          "next": "The pudding is just right for this. Which words in that sentence wouldn't the fly say? And what would she say instead?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The fly saw us having an argument.",
+          "why": "The child is already looking from above, the details are still missing.",
+          "next": "You're already looking at it from above. Rewind a little. What was the very first thing the fly saw?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nothing's made me angry.",
+          "why": "The child can't remember anything or doesn't feel like going into it.",
+          "next": "Some weeks are like that. I can lend you a little thing of mine and you can be the fly. Shall we try?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't want to talk about it.",
+          "why": "The child wants to keep something to themselves and has a right to.",
+          "next": "All right, you keep it. If you like, I'll tell you about something the fly saw me do, and you just listen."
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "What looked different from above? Or was it the same?",
+      "aid": {
+        "kind": "parent",
+        "text": "\"It was the same\" is a complete answer.\nIf your child didn't want to talk about themselves, ask about Thomas or about your own story."
+      },
+      "purpose": "Comparing two views of the same experience",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "That my brother probably didn't even know I wanted that pudding. I didn't think of that at the time.",
+          "why": "The child found something that was missing from the first view.",
+          "next": "You've found something that didn't occur to you at the time. What could you say to your brother now?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I didn't see anything new. It still annoys me, but not as much.",
+          "why": "The child described exactly what changed and what stayed.",
+          "next": "You're telling apart what stayed and what's different. How can you tell that it annoys you less?"
+        },
+        {
+          "tier": "partial",
+          "quote": "It was different.",
+          "why": "The child senses a difference but hasn't named it yet.",
+          "next": "So something has moved. Did what happened change, or what you think about it?"
+        },
+        {
+          "tier": "partial",
+          "quote": "It was pretty funny from above.",
+          "why": "The child got some distance through humour but hasn't described it yet.",
+          "next": "Some things really do look funny from above. What exactly was it? And is there anything about it that still upsets you?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know.",
+          "why": "Holding two views in your head at once is demanding.",
+          "next": "It's hard to compare them in your head. Let's say it out loud together: one sentence from you, one from the fly. Which one will you say?"
+        },
+        {
+          "tier": "needs",
+          "quote": "So I was angry for no reason at all.",
+          "why": "The child has concluded that their anger wasn't all right.",
+          "next": "There was a reason for it, and the fly isn't taking it away from you. Let's work out together what was important to you at the time."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "When is it worth being the fly, and when is it better to go straight to a grown-up?",
+      "aid": {
+        "kind": "parent",
+        "text": "The fly is for little things that are already over.\nStraight to a grown-up: when someone is hurting somebody, when your child is afraid, or when it keeps happening."
+      },
+      "purpose": "Deciding when the view from above isn't enough",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The fly's for arguments about silly things. If someone's hurting me or I'm scared, I go to Mum.",
+          "why": "The child found the line between a little thing and something serious.",
+          "next": "You're telling an argument apart from someone hurting you. Who can you go to at school, when Mum isn't nearby?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Only be the fly later, when I've cooled down. And if it keeps on happening, you've got to tell someone.",
+          "why": "The child is thinking about the right moment and also about things that keep happening.",
+          "next": "You're thinking about timing, and about things that keep happening. How can you tell that your anger has cooled down?"
+        },
+        {
+          "tier": "partial",
+          "quote": "If it's serious, go to a grown-up.",
+          "why": "The child knows the line, but still needs to say what counts as serious.",
+          "next": "Serious things go to a grown-up, yes. How can you tell that something's serious? Give me one example."
+        },
+        {
+          "tier": "partial",
+          "quote": "Be the fly when my brother's annoying me.",
+          "why": "The child answered the first half of the question.",
+          "next": "The fly is handy for an argument with your brother. And when wouldn't it be enough to look from above, even if the fly saw everything?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Always be the fly.",
+          "why": "The child took the tool as a rule for everything, so the line needs finding together.",
+          "next": "It's often handy for little things. Let's take something harder together: someone takes a classmate's snack every single day. What needs to be done?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'm not going to a grown-up, that's telling tales.",
+          "why": "The child doesn't want to tell tales and doesn't see the difference between that and asking for help.",
+          "next": "You don't want to tell tales, I understand that. Let's look for the difference together: when does someone want to get another person into trouble, and when do they need help?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "You can be angry and still take a look from above. The fly won't take your anger away, she might just notice something extra. If some little thing makes you angry tomorrow, ask yourself: \"What would the fly see?\" And with big things, come straight to me.",
+  "takeaway": "When a little thing makes you angry, ask: \"What would a fly on the ceiling see?\"",
+  "research": "In an American study (Kross and colleagues, 2011), fifth-graders thought back to a recent event that had made them angry and looked at it either through their own eyes or from a distance. Those who looked from a distance blamed the other person less, and this was linked to their also saying they were less upset. It was a single written exercise, so it doesn't show a long-term effect or how well a conversation at home would work.",
+  "stimulusKind": "read"
+}

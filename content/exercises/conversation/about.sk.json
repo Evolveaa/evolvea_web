@@ -1,5 +1,5 @@
 {
-  "intro": "Evolvea vás krok za krokom prevedie krátkymi rozhovormi s dieťaťom od 6 do 12 rokov. Cvičenia vychádzajú z overeného výskumu o tom, ako sa deti učia rozprávať, rozumieť a premýšľať.",
+  "intro": "Evolvea vás krok za krokom prevedie krátkymi rozhovormi s dieťaťom od 6 do 12 rokov. Cvičenia vychádzajú z výskumu o tom, ako sa deti učia rozprávať, rozumieť a premýšľať. Samotná Evolvea zatiaľ štúdiou overená nebola.",
   "howItWorks": [
     {
       "title": "Prečítajte",
@@ -27,14 +27,20 @@
         2,
         3,
         23,
-        18
+        18,
+        41,
+        42,
+        43,
+        44
       ]
     },
     {
       "title": "Gramatika príbehu",
       "body": "Deti si z príbehu najlepšie pamätajú časti, ktoré tvoria jeho kostru: kto v ňom vystupuje, čo sa stalo a ako to dopadlo. Otázky preto idú v tomto poradí, od „Čo sa deje?“ až po „Ako sa to vyriešilo a ako sa všetci cítili?“.",
       "refs": [
-        4
+        4,
+        39,
+        40
       ]
     },
     {
@@ -42,7 +48,10 @@
       "body": "Medzi tým, čo dieťa zvládne samo, a tým, čo zvládne s malou pomocou, je priestor, v ktorom sa učí najviac. Preto má každá otázka niekoľko príkladov odpovedí, nie jednu správnu. Keď dieťa potrebuje oporu, ponúknete mu menšiu nápovedu, nie hotovú odpoveď.",
       "refs": [
         5,
-        6
+        6,
+        36,
+        37,
+        38
       ]
     },
     {
@@ -60,7 +69,19 @@
         20,
         15,
         16,
-        7
+        7,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
       ]
     },
     {
@@ -69,7 +90,9 @@
       "refs": [
         11,
         12,
-        13
+        13,
+        45,
+        46
       ]
     }
   ],
@@ -101,7 +124,30 @@
     "Karpicke, J. D., Blunt, J. R., & Smith, M. A. (2016). Retrieval-based learning: Positive effects of retrieval practice in elementary school children. Frontiers in Psychology, 7, 350.",
     "van Loon, M. H., & Roebers, C. M. (2017). Effects of feedback on self-evaluations and self-regulation in elementary school. Applied Cognitive Psychology, 31(5), 508–519.",
     "de Boer, H., Donker, A. S., Kostons, D. D. N. M., & van der Werf, G. P. C. (2018). Long-term effects of metacognitive strategy instruction on student academic performance: A meta-analysis. Educational Research Review, 24, 98–115.",
-    "Urban, K. (Ed.). (2023). Development of Key Literacy Skills in Early Childhood Education. Peter Lang."
+    "Urban, K. (Ed.). (2023). Development of Key Literacy Skills in Early Childhood Education. Peter Lang.",
+    "Ghatala, E. S., Levin, J. R., Pressley, M., & Lodico, M. G. (1985). Training cognitive strategy-monitoring in children. American Educational Research Journal, 22(2), 199-215.",
+    "Eberhart, J., Schäfer, F., & Bryce, D. (2025). Are metacognition interventions in young children effective? Evidence from a series of meta-analyses. Metacognition and Learning, 20(1), 7.",
+    "Janssen, N. P., & Lazonder, A. W. (2024). Meta-analysis of interventions for monitoring accuracy in problem solving. Educational Psychology Review, 36(3), 96.",
+    "Brod, G., Breitwieser, J., Hasselhorn, M., & Bunge, S. A. (2020). Being proven wrong elicits learning in children – but only in those with higher executive function skills. Developmental Science, 23(3), e12916.",
+    "Lidstone, J. S. M., Meins, E., & Fernyhough, C. (2010). The roles of private speech and inner speech in planning during middle childhood: Evidence from a dual task paradigm. Journal of Experimental Child Psychology, 107(4), 438-451.",
+    "Kray, J., Eber, J., & Karbach, J. (2008). Verbal self-instructions in task switching: A compensatory tool for action-control deficits in childhood and old age? Developmental Science, 11(2), 223-236.",
+    "Akhutina, T. V. (1997). The remediation of executive functions in children with cognitive disorders: The Vygotsky-Luria neuropsychological approach. Journal of Intellectual Disability Research, 41(2), 144-151.",
+    "Kross, E., Duckworth, A., Ayduk, O., Tsukayama, E., & Mischel, W. (2011). The effect of self-distancing on adaptive versus maladaptive self-reflection in children. Emotion, 11(5), 1032-1039.",
+    "Davis, E. L., Levine, L. J., Lench, H. C., & Quas, J. A. (2010). Metacognitive emotion regulation: Children's awareness that changing thoughts and goals can alleviate negative emotions. Emotion, 10(4), 498-510.",
+    "Ornaghi, V., Brockmeier, J., & Grazzani, I. (2014). Enhancing social cognition by training children in emotion understanding: A primary school study. Journal of Experimental Child Psychology, 119, 26-39.",
+    "Engle, J., & Walker, C. M. (2021). Thinking counterfactually supports children's evidence evaluation in causal learning. Child Development, 92(4), 1636-1651.",
+    "Nyhout, A., Iannuzziello, A., Walker, C. M., & Ganea, P. A. (2019). Thinking counterfactually supports children's ability to conduct a controlled test of a hypothesis. Proceedings of the 41st Annual Meeting of the Cognitive Science Society, 2488-2494.",
+    "Rowe, M. B. (1974). Wait-time and rewards as instructional variables, their influence on language, logic, and fate control: Part one – Wait-time. Journal of Research in Science Teaching, 11(2), 81-94.",
+    "Brummelman, E., Thomaes, S., Orobio de Castro, B., Overbeek, G., & Bushman, B. J. (2014). \"That's not just beautiful—that's incredibly beautiful!\": The adverse impact of inflated praise on children with low self-esteem. Psychological Science, 25(3), 728-735.",
+    "Leonard, J. A., Martinez, D. N., Dashineau, S. C., Park, A. T., & Mackey, A. P. (2021). Children persist less when adults take over. Child Development, 92(4), 1325-1336.",
+    "Paris, A. H., & Paris, S. G. (2007). Teaching narrative comprehension strategies to first graders. Cognition and Instruction, 25(1), 1-44.",
+    "Gillam, S. L., Vaughn, S., Roberts, G., Capin, P., Fall, A.-M., Israelsen-Augenstein, M., Holbrook, S., Wada, R., Hancock, A., Fox, C., Dille, J., Magimairaj, B. M., & Gillam, R. B. (2023). Improving oral and written narration and reading comprehension of children at-risk for language and literacy difficulties: Results of a randomized clinical trial. Journal of Educational Psychology, 115(1), 99-117.",
+    "Spörer, N., Brunstein, J. C., & Kieschke, U. (2009). Improving students' reading comprehension skills: Effects of strategy instruction and reciprocal teaching. Learning and Instruction, 19(3), 272-286.",
+    "Peng, P., Wang, W., Filderman, M. J., Zhang, W., & Lin, L. (2024). The active ingredient in reading comprehension strategy intervention for struggling readers: A Bayesian network meta-analysis. Review of Educational Research, 94(2), 228-267.",
+    "Hattan, C., Alexander, P. A., & Lupo, S. M. (2024). Leveraging what students know to make sense of texts: What the research says about prior knowledge activation. Review of Educational Research, 94(1), 73-111.",
+    "Kovalčíková, I., Veerbeek, J., Vogelaar, B., Klimovič, M., & Gogová, E. (2024). Tracing progress in children's executive functioning and language abilities related to reading comprehension via ExeFun-READ intervention. Education Sciences, 14(3), 237.",
+    "Caravolas, M., Lervåg, A., Mikulajová, M., Defior, S., Seidlová-Málková, G., & Hulme, C. (2019). A cross-linguistic, longitudinal study of the foundations of decoding and reading comprehension ability. Scientific Studies of Reading, 23(5), 386-402.",
+    "Schneider, W., Visé, M., Reimers, P., & Blaesser, B. (1994). Auswirkungen eines Trainings der sprachlichen Bewußtheit auf den Schriftspracherwerb in der Schule. Zeitschrift für Pädagogische Psychologie, 8(3/4), 177–188."
   ],
   "privacy": "O dieťati ukladáme len krstné meno, rok narodenia a avatar. Údaje sú uložené na serveroch v Európskej únii a vidíte ich len vy a logopéd, s ktorým ste prepojení. Všetky údaje dieťaťa môžete kedykoľvek natrvalo vymazať v Profile. Hlas dieťaťa nenahrávame, kým na to v Profile výslovne nedáte súhlas.",
   "disclaimer": "Evolvea podporuje rozvoj reči a myslenia doma, no nenahrádza logopéda ani psychológa. Ak máte o vývin svojho dieťaťa obavy, poraďte sa s odborníkom."

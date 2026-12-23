@@ -352,5 +352,354 @@
       "en": "Slovak research on shared reading and early literacy in preschoolers.",
       "de": "Slowakische Forschung zu gemeinsamem Lesen und früher Literalität bei Vorschulkindern."
     }
+  },
+  {
+    "key": "ghatala1985",
+    "authors": "Ghatala a kol.",
+    "year": 1985,
+    "title": "Training cognitive strategy-monitoring in children",
+    "venue": "American Educational Research Journal, 22(2), 199–215",
+    "url": "https://doi.org/10.3102/00028312022002199",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Druháci, ktorí si overovali, či stratégia zaberá, sa účinnej držali dlhšie.",
+      "en": "Second graders who checked whether a strategy worked kept the effective one longer.",
+      "de": "Zweitklässler, die prüften, ob eine Strategie hilft, blieben länger bei der wirksamen."
+    }
+  },
+  {
+    "key": "eberhart2025",
+    "authors": "Eberhart a kol.",
+    "year": 2025,
+    "title": "Are metacognition interventions in young children effective? Evidence from a series of meta-analyses",
+    "venue": "Metacognition and Learning, 20(1), 7",
+    "url": "https://doi.org/10.1007/s11409-024-09405-x",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "67 štúdií, väčšinou zo škôl: tréning premýšľania o myslení deťom v priemere mierne až stredne pomohol.",
+      "en": "67 studies, mostly in schools: metacognition training gave children a small-to-moderate benefit on average.",
+      "de": "67 Studien, meist an Schulen: Metakognitionstraining half Kindern im Schnitt leicht bis mäßig."
+    }
+  },
+  {
+    "key": "janssen2024",
+    "authors": "Janssen a Lazonder",
+    "year": 2024,
+    "title": "Meta-analysis of interventions for monitoring accuracy in problem solving",
+    "venue": "Educational Psychology Review, 36(3), 96",
+    "url": "https://doi.org/10.1007/s10648-024-09936-4",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Tréning mierne spresnil, ako ľudia odhadujú vlastné riešenie úloh.",
+      "en": "Training slightly improved how accurately people judged their own problem solving.",
+      "de": "Training verbesserte leicht, wie genau Menschen ihre eigenen Lösungen einschätzen."
+    }
+  },
+  {
+    "key": "brod2020",
+    "authors": "Brod a kol.",
+    "year": 2020,
+    "title": "Being proven wrong elicits learning in children – but only in those with higher executive function skills",
+    "venue": "Developmental Science, 23(3), e12916",
+    "url": "https://doi.org/10.1111/desc.12916",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Deti od 9 do 12 rokov sa z nesprávneho odhadu učili, len ak mali silnejšiu sebakontrolu.",
+      "en": "Children aged 9–12 learned from wrong predictions only if they had stronger self-control.",
+      "de": "9- bis 12-Jährige lernten aus falschen Vorhersagen nur bei stärkerer Selbstkontrolle."
+    }
+  },
+  {
+    "key": "lidstone2010",
+    "authors": "Lidstone, Meins a Fernyhough",
+    "year": 2010,
+    "title": "The roles of private speech and inner speech in planning during middle childhood: Evidence from a dual task paradigm",
+    "venue": "Journal of Experimental Child Psychology, 107(4), 438–451",
+    "url": "https://doi.org/10.1016/j.jecp.2010.06.002",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "V jednom z dvoch pokusov deti od 7 do 10 rokov plánovali horšie, keď si nemohli hovoriť pre seba.",
+      "en": "In one of two experiments, children aged 7–10 planned worse when self-talk was blocked.",
+      "de": "In einem von zwei Experimenten planten 7- bis 10-Jährige schlechter, wenn Selbstgespräche nicht möglich waren."
+    }
+  },
+  {
+    "key": "kray2008",
+    "authors": "Kray, Eber a Karbach",
+    "year": 2008,
+    "title": "Verbal self-instructions in task switching: A compensatory tool for action-control deficits in childhood and old age?",
+    "venue": "Developmental Science, 11(2), 223–236",
+    "url": "https://doi.org/10.1111/j.1467-7687.2008.00673.x",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Keď si ľudia nahlas pomenovali ďalšiu úlohu, ľahšie medzi dvoma úlohami prepínali.",
+      "en": "Naming the next task aloud made switching between two tasks easier.",
+      "de": "Die nächste Aufgabe laut zu benennen erleichterte den Wechsel zwischen zwei Aufgaben."
+    }
+  },
+  {
+    "key": "akhutina1997",
+    "authors": "Achutinová",
+    "year": 1997,
+    "title": "The remediation of executive functions in children with cognitive disorders: The Vygotsky-Luria neuropsychological approach",
+    "venue": "Journal of Intellectual Disability Research, 41(2), 144–151",
+    "url": "https://doi.org/10.1111/j.1365-2788.1997.tb00691.x",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Opisuje číselný rad ako oporu pri plánovaní; skúšali ho deti s mentálnym postihnutím.",
+      "en": "Describes the number row as a support for planning, tried with children with intellectual disability.",
+      "de": "Beschreibt die Zahlenreihe als Planungshilfe, erprobt mit Kindern mit geistiger Behinderung."
+    },
+    "authorsLocal": {
+      "en": "Akhutina",
+      "de": "Achutina"
+    }
+  },
+  {
+    "key": "kross2011",
+    "authors": "Kross a kol.",
+    "year": 2011,
+    "title": "The effect of self-distancing on adaptive versus maladaptive self-reflection in children",
+    "venue": "Emotion, 11(5), 1032–1039",
+    "url": "https://doi.org/10.1037/a0021787",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Piataci, ktorí sa na hnev pozreli z odstupu, menej obviňovali a cítili sa pokojnejšie.",
+      "en": "Fifth graders who looked back on an angry event from a distance blamed less and felt less upset.",
+      "de": "Fünftklässler, die ein ärgerliches Erlebnis mit Abstand betrachteten, gaben weniger Schuld und waren weniger aufgebracht."
+    }
+  },
+  {
+    "key": "davis2010",
+    "authors": "Davis a kol.",
+    "year": 2010,
+    "title": "Metacognitive emotion regulation: Children's awareness that changing thoughts and goals can alleviate negative emotions",
+    "venue": "Emotion, 10(4), 498–510",
+    "url": "https://doi.org/10.1037/a0018428",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Viac ako polovica 5- až 6-ročných vedela navrhnúť, že pomôže zmeniť myšlienku alebo cieľ.",
+      "en": "Over half of 5–6-year-olds could suggest changing thoughts or goals to ease a bad feeling.",
+      "de": "Mehr als die Hälfte der 5- bis 6-Jährigen schlug vor, Gedanken oder Ziele zu ändern."
+    }
+  },
+  {
+    "key": "ornaghi2014",
+    "authors": "Ornaghi, Brockmeier a Grazzani",
+    "year": 2014,
+    "title": "Enhancing social cognition by training children in emotion understanding: A primary school study",
+    "venue": "Journal of Experimental Child Psychology, 119, 26–39",
+    "url": "https://doi.org/10.1016/j.jecp.2013.10.005",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Sedemročné deti, ktoré sa po príbehoch rozprávali o emóciách, im potom rozumeli lepšie.",
+      "en": "Seven-year-olds who talked about emotions after stories came to understand emotions better.",
+      "de": "Siebenjährige, die nach Geschichten über Gefühle sprachen, verstanden Gefühle danach besser."
+    }
+  },
+  {
+    "key": "engle2021",
+    "authors": "Engle a Walker",
+    "year": 2021,
+    "title": "Thinking counterfactually supports children's evidence evaluation in causal learning",
+    "venue": "Child Development, 92(4), 1636–1651",
+    "url": "https://doi.org/10.1111/cdev.13518",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Päťročné deti lepšie zvážili nečakaný dôkaz, keď si predstavili iné možnosti.",
+      "en": "Five-year-olds weighed surprising evidence better after imagining other outcomes.",
+      "de": "Fünfjährige werteten überraschende Belege besser aus, wenn sie sich andere Ausgänge vorstellten."
+    }
+  },
+  {
+    "key": "nyhout2019",
+    "authors": "Nyhout a kol.",
+    "year": 2019,
+    "title": "Thinking counterfactually supports children's ability to conduct a controlled test of a hypothesis",
+    "venue": "Proceedings of the 41st Annual Meeting of the Cognitive Science Society, 2488–2494",
+    "url": "https://kar.kent.ac.uk/81942",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Predbežná štúdia: otázka „čo keby?“ trochu pomohla deťom navrhnúť spravodlivý pokus.",
+      "en": "Preliminary study: a “what if?” prompt helped children set up a fair test somewhat better.",
+      "de": "Vorläufige Studie: Die Frage „Was wäre, wenn?“ half Kindern etwas, einen fairen Versuch aufzubauen."
+    }
+  },
+  {
+    "key": "rowe1974",
+    "authors": "Rowe",
+    "year": 1974,
+    "title": "Wait-time and rewards as instructional variables, their influence on language, logic, and fate control: Part one – Wait-time",
+    "venue": "Journal of Research in Science Teaching, 11(2), 81–94",
+    "url": "https://doi.org/10.1002/tea.3660110202",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Keď učitelia po otázke čakali tri až päť sekúnd, deti odpovedali dlhšie a viac zdôvodňovali.",
+      "en": "When teachers waited three to five seconds, children gave longer, better supported answers.",
+      "de": "Warteten Lehrkräfte drei bis fünf Sekunden, antworteten Kinder länger und begründeten mehr."
+    }
+  },
+  {
+    "key": "brummelman2014",
+    "authors": "Brummelman a kol.",
+    "year": 2014,
+    "title": "\"That's not just beautiful—that's incredibly beautiful!\": The adverse impact of inflated praise on children with low self-esteem",
+    "venue": "Psychological Science, 25(3), 728–735",
+    "url": "https://doi.org/10.1177/0956797613514251",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Prehnaná chvála viedla deti s nízkym sebavedomím k tomu, že sa vyhýbali náročným úlohám.",
+      "en": "Inflated praise led children with low self-esteem to avoid challenges.",
+      "de": "Übertriebenes Lob führte dazu, dass Kinder mit geringem Selbstwert Herausforderungen mieden."
+    }
+  },
+  {
+    "key": "leonard2021",
+    "authors": "Leonard a kol.",
+    "year": 2021,
+    "title": "Children persist less when adults take over",
+    "venue": "Child Development, 92(4), 1325–1336",
+    "url": "https://doi.org/10.1111/cdev.13492",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Štvor- a päťročné deti sa vzdali skôr, keď za ne dospelý dokončil skladačku.",
+      "en": "Children aged 4–5 gave up sooner after an adult finished a puzzle for them.",
+      "de": "4- bis 5-Jährige gaben früher auf, nachdem ein Erwachsener ein Puzzle für sie beendet hatte."
+    }
+  },
+  {
+    "key": "paris2007",
+    "authors": "Paris a Paris",
+    "year": 2007,
+    "title": "Teaching narrative comprehension strategies to first graders",
+    "venue": "Cognition and Instruction, 25(1), 1–44",
+    "url": "https://doi.org/10.1080/07370000709336701",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Päť týždňov hodín o stavbe príbehu pomohlo prvákom príbehom lepšie rozumieť a rozprávať ich.",
+      "en": "Five weeks of lessons on story structure helped first graders understand and tell stories.",
+      "de": "Fünf Wochen Unterricht zum Aufbau von Geschichten halfen Erstklässlern beim Verstehen und Erzählen."
+    }
+  },
+  {
+    "key": "gillam2023",
+    "authors": "Gillam a kol.",
+    "year": 2023,
+    "title": "Improving oral and written narration and reading comprehension of children at-risk for language and literacy difficulties: Results of a randomized clinical trial",
+    "venue": "Journal of Educational Psychology, 115(1), 99–117",
+    "url": "https://doi.org/10.1037/edu0000766",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Deti s ťažkosťami v reči po školskom programe lepšie rozprávali príbehy aj po piatich mesiacoch.",
+      "en": "At-risk pupils told better stories five months after a school storytelling programme.",
+      "de": "Kinder mit Risiko erzählten noch fünf Monate nach einem Schulprogramm bessere Geschichten."
+    }
+  },
+  {
+    "key": "sporer2009",
+    "authors": "Spörer, Brunstein a Kieschke",
+    "year": 2009,
+    "title": "Improving students' reading comprehension skills: Effects of strategy instruction and reciprocal teaching",
+    "venue": "Learning and Instruction, 19(3), 272–286",
+    "url": "https://doi.org/10.1016/j.learninstruc.2008.05.003",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Žiaci, ktorí zhrnuli, pýtali sa, objasňovali a predpovedali, rozumeli textom lepšie.",
+      "en": "Pupils who summarised, questioned, clarified and predicted understood texts better.",
+      "de": "Schüler, die zusammenfassten, fragten, klärten und vorhersagten, verstanden Texte besser."
+    }
+  },
+  {
+    "key": "peng2023",
+    "authors": "Peng a kol.",
+    "year": 2024,
+    "title": "The active ingredient in reading comprehension strategy intervention for struggling readers: A Bayesian network meta-analysis",
+    "venue": "Review of Educational Research, 94(2), 228–267",
+    "url": "https://doi.org/10.3102/00346543231171345",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Učiť slabších čitateľov viac stratégií naraz nemusí byť lepšie.",
+      "en": "Teaching struggling readers more strategies at once was not necessarily better.",
+      "de": "Schwachen Lesern mehr Strategien auf einmal beizubringen war nicht unbedingt besser."
+    }
+  },
+  {
+    "key": "hattan2024",
+    "authors": "Hattan, Alexander a Lupo",
+    "year": 2024,
+    "title": "Leveraging what students know to make sense of texts: What the research says about prior knowledge activation",
+    "venue": "Review of Educational Research, 94(1), 73–111",
+    "url": "https://doi.org/10.3102/00346543221148478",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Pripomenúť si, čo už viem, môže pomôcť porozumeniu, výsledky sa však líšia.",
+      "en": "Recalling what you already know can support understanding, though results vary.",
+      "de": "Vorwissen zu aktivieren kann das Verstehen stützen, die Ergebnisse schwanken aber."
+    }
+  },
+  {
+    "key": "kovalcikova2024",
+    "authors": "Kovalčíková a kol.",
+    "year": 2024,
+    "title": "Tracing progress in children's executive functioning and language abilities related to reading comprehension via ExeFun-READ intervention",
+    "venue": "Education Sciences, 14(3), 237",
+    "url": "https://doi.org/10.3390/educsci14030237",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Slovenskí štvrtáci dobehli po 30 stretnutiach slovnú zásobu; čítanie s porozumením sa nemeralo.",
+      "en": "Slovak fourth graders caught up in vocabulary after 30 sessions; reading comprehension was not measured.",
+      "de": "Slowakische Viertklässler holten nach 30 Sitzungen beim Wortschatz auf; Leseverständnis wurde nicht gemessen."
+    }
+  },
+  {
+    "key": "caravolas2019",
+    "authors": "Caravolas a kol.",
+    "year": 2019,
+    "title": "A cross-linguistic, longitudinal study of the foundations of decoding and reading comprehension ability",
+    "venue": "Scientific Studies of Reading, 23(5), 386–402",
+    "url": "https://doi.org/10.1080/10888438.2019.1580284",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "U slovenských detí súvisela reč v škôlke s čítaním s porozumením v druhej triede.",
+      "en": "In Slovak children, spoken language in kindergarten predicted reading comprehension in second grade.",
+      "de": "Bei slowakischen Kindern sagte die Sprache im Kindergarten das Leseverständnis in Klasse 2 voraus."
+    }
+  },
+  {
+    "key": "schneider1994",
+    "authors": "Schneider a kol.",
+    "year": 1994,
+    "title": "Auswirkungen eines Trainings der sprachlichen Bewußtheit auf den Schriftspracherwerb in der Schule",
+    "venue": "Zeitschrift für Pädagogische Psychologie, 8(3/4), 177–188",
+    "url": "https://opus.bibliothek.uni-wuerzburg.de/opus4-wuerzburg/files/7020/Schneider_W_OPUS_7020.pdf",
+    "kind": "article",
+    "verified": true,
+    "claim": {
+      "sk": "Deti z nemeckých škôlok po polroku jazykových hier lepšie pracovali s hláskami a neskôr písali o niečo presnejšie.",
+      "en": "After half a year of language games, German kindergarteners worked better with sounds and later spelled slightly better.",
+      "de": "Nach einem halben Jahr Sprachspielen gingen Kindergartenkinder besser mit Lauten um und schrieben später etwas richtiger."
+    }
   }
 ]

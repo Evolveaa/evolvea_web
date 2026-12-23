@@ -26,6 +26,10 @@
       "type": "open",
       "text": "Kto má podľa teba pravdu, Tomáš, alebo Ema? Vysvetli mi prečo.",
       "purpose": "Rozhodnúť sa a rozhodnutie zdôvodniť",
+      "aid": {
+        "kind": "parent",
+        "text": "Správne sú tri autá: v dvoch pôjde po päť detí a v treťom dve.\nTomáš delil dobre, len zabudol na dve deti, ktoré zvýšili."
+      },
       "answers": [
         {
           "tier": "strong",
@@ -74,7 +78,7 @@
           "tier": "strong",
           "quote": "Počítal dobre, ale zabudol, že tie dve deti tiež musia ísť.",
           "why": "Dieťa ocenilo správnu časť a presne určilo miesto chyby.",
-          "next": "To je práca skutočného detektíva, toto je presné miesto chyby. Čím to asi je, že sa na tie dve deti dá tak ľahko zabudnúť?"
+          "next": "Toto je presné miesto chyby. Čím to asi je, že sa na tie dve deti dá tak ľahko zabudnúť?"
         },
         {
           "tier": "strong",
@@ -117,7 +121,7 @@
           "tier": "strong",
           "quote": "Spýtala by som sa ho: „A kde budú sedieť tie dve deti, čo zvýšili?“",
           "why": "Dieťa vymyslelo otázku, ktorá mieri presne na miesto chyby.",
-          "next": "Skvelá otázka, nič neprezradí, a predsa ukáže smer. Čo by asi Tomáš odpovedal?"
+          "next": "Tá otázka nič neprezradí, a predsa ukáže smer. Čo by asi Tomáš odpovedal?"
         },
         {
           "tier": "strong",
@@ -160,13 +164,13 @@
           "tier": "strong",
           "quote": "Keby išlo desať detí, tak by stačili dve autá a nikto by nezvýšil.",
           "why": "Zmenilo zadanie tak, aby delenie vyšlo bez zvyšku.",
-          "next": "Výborne, stačilo zmeniť jedno číslo! A od koľkých detí by už dve autá nestačili?"
+          "next": "Stačilo zmeniť jedno číslo. A od koľkých detí by už dve autá nestačili?"
         },
         {
           "tier": "strong",
           "quote": "Spýtal by som sa, koľko áut bude úplne plných. To sú dve.",
           "why": "Nechalo čísla a zmenilo otázku. Rozumie, že odpoveď závisí od otázky.",
-          "next": "To je geniálne, čísla zostali a zmenila sa len otázka! Čo z toho vyplýva pre Tomáša, na čo si má dať nabudúce pozor?"
+          "next": "Čísla zostali a zmenila sa len otázka! Čo z toho vyplýva pre Tomáša, na čo si má dať nabudúce pozor?"
         },
         {
           "tier": "partial",
@@ -178,7 +182,7 @@
           "tier": "partial",
           "quote": "Že by boli väčšie autá.",
           "why": "Dobrý nápad, treba ho overiť výpočtom.",
-          "next": "Dobrý nápad, tak zväčšime autá. Koľko detí by sa muselo zmestiť do jedného, aby na dvanásť stačili dve?"
+          "next": "Tak zväčšime autá. Koľko detí by sa muselo zmestiť do jedného, aby na dvanásť stačili dve?"
         },
         {
           "tier": "needs",
@@ -203,13 +207,13 @@
           "tier": "strong",
           "quote": "Mám sedem vajíčok a do krabičky idú štyri. Koľko krabičiek potrebujem?",
           "why": "Dieťa pochopilo stavbu úlohy a prenieslo ju na nový príklad.",
-          "next": "Tá je dobrá! Akú nesprávnu odpoveď by niekto určite povedal a prečo?"
+          "next": "Vajíčka sú tu ako deti v autách. Akú nesprávnu odpoveď by niekto určite povedal a prečo?"
         },
         {
           "tier": "strong",
           "quote": "Desať ľudí ide výťahom a zmestia sa štyria. Koľkokrát musí ísť?",
           "why": "Dieťa zmenilo situáciu, princíp zostal.",
-          "next": "Výťah je výborný nápad. Koľkí pôjdu pri poslednej jazde?"
+          "next": "S výťahom je to tá istá pasca. Koľkí pôjdu pri poslednej jazde?"
         },
         {
           "tier": "partial",
@@ -233,7 +237,7 @@
           "tier": "needs",
           "quote": "Koľko je tisíc krát tisíc?",
           "why": "Dieťa si pod pascou predstavuje ťažký výpočet.",
-          "next": "To je poriadne číslo! Naša pasca je iná: počítanie je ľahké a chyba sa schová inde. Na jednu tácku sa zmestí šesť pohárov. Koľko pohárov zvolíš, aby jedna tácka nestačila?"
+          "next": "To je poriadne číslo! Skúsme však spolu ľahké počítanie s pascou: na tácku sa zmestí šesť pohárov. Koľko ich má byť, aby jedna nestačila?"
         }
       ]
     },
@@ -282,6 +286,7 @@
     }
   ],
   "wrapup": "Dnes sme nehľadali vinníka, ale miesto, kde chyba vznikla. Keď sa niečo nepodarí, skús sa spýtať: „Čo sa mi podarilo a kde presne sa to pokazilo?“ Potom ti aj chyba poradí.",
-  "research": "B. Rittle-Johnsonová (2006) skúmala 85 detí vo veku 8 až 11 rokov. Tie, ktoré vysvetľovali, prečo je jedna odpoveď správna a iná nesprávna, neskôr lepšie riešili aj nové typy úloh a rozdiel vydržal približne dva týždne. Preto dieťa vysvetľuje cudziu chybu a až potom hovorí o vlastnej.",
+  "takeaway": "Keď sa niečo nepodarí, spýtaj sa: „Kde presne sa to pokazilo?“",
+  "research": "B. Rittle-Johnsonová (2006) skúmala 85 detí vo veku 8 až 11 rokov. Tie, ktoré vysvetľovali, prečo je jedna odpoveď správna a iná nesprávna, neskôr lepšie riešili aj nové typy úloh a rozdiel vydržal približne dva týždne. Išlo o úlohy z matematiky, chyby v bežnom živote štúdia neskúmala.",
   "stimulusKind": "read"
 }

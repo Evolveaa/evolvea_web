@@ -1,0 +1,300 @@
+{
+  "slug": "cv-38",
+  "n": 38,
+  "lang": "sk",
+  "area": "thinking",
+  "title": "Súboj dvoch trikov",
+  "format": "Hra na pamäť",
+  "ageMin": 8,
+  "ageMax": 11,
+  "time": "12–15 min",
+  "frameworks": [
+    "Metakognitívne reflexívne otázky",
+    "Zóna najbližšieho vývinu a postupná opora"
+  ],
+  "skills": [
+    "Porovnanie dvoch stratégií",
+    "Zapamätanie pomocou predstáv",
+    "Hľadanie príčiny výsledku"
+  ],
+  "materials": "Papier a ceruzka na zapísanie dvoch čísel",
+  "setup": "Dnes budeš rozhodovať súboj. Dva triky na pamätanie tvrdia, že sú najlepšie, a ty zistíš, ktorý viac pomáha tebe. Neskúšame teba, skúšame tie triky.",
+  "stimulusLabel": "Príbeh a pravidlá",
+  "stimulus": "PRÍBEH (prečítajte nahlas)\nV jednej hlave bývali dva triky na pamätanie, Papagáj a Maliar, a stále sa hádali.\n\n„Stačí všetko opakovať! Opakovať! Opakovať!“ škriekal Papagáj.\n\n„Kdeže,“ krútil hlavou Maliar, celý od farby. „Treba si nakresliť obrázok. A čím bláznivejší, tým lepší.“\n\n„Najlepší som ja! Ja! Ja!“ zvolal Papagáj trikrát, lebo inak to nevedel.\n\n„Ty si to nezapamätáš, ty to len vykrikuješ,“ odsekol Maliar.\n\nTakto to išlo od rána do večera, až z toho hlavu rozbolela hlava. „Dosť!“ povedala. „Dáte si súboj. Každý dostane päť dvojíc slov. A rozhodne niekto, kto sa ani s jedným z vás nekamaráti.“\n\nAKO SA HRÁ (pre vás)\nDieťa sa päť dvojíc slov učí Papagájom a potom päť iných Maliarom. Vy potom poviete prvé slovo z dvojice a dieťa doplní druhé. Dvojice aj postup nájdete pri otázkach. Zapíšte si dve čísla, jedno pre každý trik. Nie sú to body dieťaťa, sú to dôkazy pre rozhodnutie.",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Papagáj opakuje nahlas, Maliar si v hlave kreslí bláznivé obrázky. Ktorý trik ti podľa teba pomôže viac a prečo?",
+      "purpose": "Predpovedať, ktorý trik pomôže viac, a uviesť dôvod",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Papagáj. Básničky sa tak učím stále a potom ich viem.",
+          "why": "Dieťa opiera tip o vlastnú skúsenosť.",
+          "next": "Svoj tip opieraš o to, čo poznáš z básničiek. Uvidíme, či sú dvojice slov ako básnička, alebo niečo celkom iné."
+        },
+        {
+          "tier": "strong",
+          "quote": "Maliar, lebo keď je niečo smiešne, tak to vidím ešte aj večer v posteli.",
+          "why": "Dieťa vysvetľuje tip tým, ako mu funguje pamäť.",
+          "next": "Všímaš si, čo sa ti v hlave drží dlho. Aký smiešny obrázok sa tam drží ešte aj dnes?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Maliar.",
+          "why": "Dieťa si vybralo, dôvod zatiaľ chýba.",
+          "next": "Tipuješ Maliara. Čo má podľa teba navyše oproti Papagájovi?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Asi budú rovnakí.",
+          "why": "Aj remíza je tip, chýba k nemu dôvod.",
+          "next": "Aj remíza je možná. V čom sú podľa teba rovnako dobrí?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, veď sme to ešte neskúšali.",
+          "why": "Dieťa čaká na istotu, tip bez nej sa mu zdá zvláštny.",
+          "next": "Pravda, nevieme to ani jeden. Skúsme to spolu odhadnúť. Ako si zvyčajne pomáhaš, keď si máš niečo zapamätať?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ja mám zlú pamäť, mne nepomôže nič.",
+          "why": "Dieťa čaká neúspech a berie súboj ako skúšku seba.",
+          "next": "Pamäť ťa už asi niekedy potrápila. Dnes sú na rade triky, nie ty. Ktorému budeme spolu držať palce?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Ide Papagáj! Každú dvojicu trikrát zopakuj nahlas. Potom poviem prvé slovo a ty doplníš druhé. A na konci: koľko dvojíc ti zostalo v hlave a ktorá sa najviac strácala?",
+      "aid": {
+        "kind": "parent",
+        "text": "PAPAGÁJ\nPrečítajte vždy jednu dvojicu a dieťa ju trikrát zopakuje.\nsova – klobúk\nlyžica – strom\nkniha – mrak\ntopánka – ryba\ntraktor – melón\n\nPotom spolu desaťkrát tlesknite.\nHovorte len prvé slovo a počkajte, druhé je v zátvorke:\nkniha (mrak), sova (klobúk), topánka (ryba), traktor (melón), lyžica (strom)\nKeď slovo nepríde, pokojne choďte ďalej.\nZapíšte, koľko dvojíc dieťa doplnilo."
+      },
+      "purpose": "Vyskúšať opakovanie a všimnúť si, čo zostalo a čo nie",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Tri. Strom mi ušiel, lebo som už opakoval ďalšiu dvojicu.",
+          "why": "Dieťa pozná počet aj miesto, kde sa dvojica stratila.",
+          "next": "Vieš aj to, kedy ti strom ušiel. Papagájovi píšem tri. Ktorá dvojica držala najpevnejšie?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Štyri. Traktor, melón mi znelo ako pesnička. Ale sovu som musela dlho hľadať.",
+          "why": "Dieťa si všimlo, kedy opakovanie pomohlo a kedy menej.",
+          "next": "Jedna dvojica znela ako pesnička a druhá nie. V čom boli iné?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Štyri.",
+          "why": "Počet je jasný, ešte nevieme, ako to v hlave prebiehalo.",
+          "next": "Štyri, píšem Papagájovi. Ktorá dvojica prišla hneď a na ktorú sa čakalo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Dosť. Ale bola to nuda.",
+          "why": "Dieťa hodnotí, či ho trik bavil. Výsledok ešte nepovedalo.",
+          "next": "Tú nudu si zapamätajme, ešte sa k nej vrátime. Koľko dvojíc to bolo? Spočítajme ich na prstoch."
+        },
+        {
+          "tier": "needs",
+          "quote": "Kniha… klobúk? Všetko sa mi pomiešalo.",
+          "why": "Slová v hlave zostali, len sa poprehadzovali do iných dvojíc.",
+          "next": "Klobúk tam naozaj bol, len ho mal niekto iný. Skúsme to spolu: komu by mohol patriť?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nič neviem. Som v tom zlá.",
+          "why": "Dieťa berie výsledok ako správu o sebe, nie o triku.",
+          "next": "Mrzí ťa to, vidím. Skúšame Papagája, nie teba. Prečítam ešte raz dve dvojice a zopakujeme ich spolu, dobre?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Ide Maliar! Pri každej dvojici si predstav, ako tie dve veci robia spolu niečo smiešne, a povedz mi čo. A na konci: koľko dvojíc ti zostalo teraz a ktorý obrázok držal najlepšie?",
+      "aid": {
+        "kind": "parent",
+        "text": "MALIAR\nPrečítajte vždy jednu dvojicu a počkajte, kým dieťa povie svoj obrázok.\nkrokodíl – dáždnik\nlampa – syr\nmedveď – gitara\nponožka – raketa\nhodiny – žaba\n\nPotom spolu desaťkrát tlesknite.\nHovorte len prvé slovo a počkajte, druhé je v zátvorke:\nmedveď (gitara), krokodíl (dáždnik), ponožka (raketa), hodiny (žaba), lampa (syr)\nKeď slovo nepríde, pokojne choďte ďalej.\nZapíšte, koľko dvojíc dieťa doplnilo."
+      },
+      "purpose": "Vyskúšať predstavy a všimnúť si, čo ich drží v pamäti",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Štyri. Krokodíl plával s dáždnikom, aby nezmokol. To sa nedá zabudnúť!",
+          "why": "Dieťa spojilo obe veci do jedného deja.",
+          "next": "Krokodíl a dáždnik mali v tvojom obrázku spoločnú príhodu. Aký bol obrázok, ktorý zmizol?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Tri. Lampa a syr len tak stáli vedľa seba, preto mi syr ušiel.",
+          "why": "Dieťa zistilo, prečo jeden obrázok nedržal.",
+          "next": "Stáli vedľa seba a nič nerobili, to je ten rozdiel. Čo by mohli robiť spolu, aby syr neušiel?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Medveď hral na gitare a spieval falošne!",
+          "why": "Obrázok je živý, výsledok ešte dieťa nepovedalo.",
+          "next": "Toho medveďa skoro počujem. Koľko ďalších dvojíc sa ti vrátilo? Spočítajme ich."
+        },
+        {
+          "tier": "partial",
+          "quote": "Päť.",
+          "why": "Počet je jasný, o obrázkoch ešte nevieme nič.",
+          "next": "Päť, píšem Maliarovi. Ktorý obrázok sa ti ukázal prvý a čo sa na ňom dialo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nič smiešne mi nenapadlo.",
+          "why": "Vymýšľať vtipné obrázky na povel je ťažké.",
+          "next": "Na povel to ide ťažko. Skúsme jeden spolu: ponožka a raketa. Ktorá z nich letí a ktorá sa vezie?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ja v hlave nič nevidím.",
+          "why": "Nie každý si vie predstaviť obrázok, niekomu viac pomôžu slová.",
+          "next": "Obrázky v hlave nevidí ani každý dospelý. Skúsme to spolu ako príbeh: na hodiny si sadla žaba a… Čo sa stalo?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Pozri sa na obe čísla a spomeň si na svoj tip. Vyšlo to podobne, alebo inak? A čím to asi bolo: trikom, slovami, alebo ešte niečím?",
+      "aid": {
+        "kind": "parent",
+        "text": "Viac dvojíc môže mať ktorýkoľvek trik a môže to byť aj remíza.\nDoma to nie je presný pokus. Zaváži aj poradie, únava a to, že niektoré slová sa pamätajú ľahšie.\nKeď si zahráte inokedy, vymyslite nové dvojice a začnite Maliarom."
+      },
+      "purpose": "Porovnať výsledok s tipom a hľadať, čím to bolo",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Tipovala som Papagája a viac má Maliar. Asi preto, že tie obrázky boli šialené.",
+          "why": "Dieťa porovnalo tip s výsledkom a hľadá príčinu v triku.",
+          "next": "Tip aj výsledok máš vedľa seba a pridávaš dôvod. Ako by sme zistili, či Maliar nedostal len ľahšie slová?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Majú rovnako. Ale pri Maliarovi som už bol unavený, tak neviem.",
+          "why": "Dieťa myslí aj na iné príčiny než na trik.",
+          "next": "Myslíš aj na únavu, s tou treba rátať. Čo by sme nabudúce urobili inak, aby to mali triky rovnaké?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Viac má Maliar.",
+          "why": "Dieťa prečítalo výsledok, príčina zatiaľ chýba.",
+          "next": "Maliar má viac. Čo robila hlava pri Maliarovi inak ako pri Papagájovi?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Boli tam ľahšie slová.",
+          "why": "Dieťa našlo možnú príčinu, chýba k nej príklad.",
+          "next": "Aj to je možné. Ktoré slovo bolo také ľahké a čím?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ja som to vedel od začiatku.",
+          "why": "Keď výsledok poznáme, ľahko sa nám zdá, že sme ho čakali.",
+          "next": "Keď už čísla vidíme, zdá sa to jasné. Vráťme sa spolu na začiatok. Aký bol tvoj tip a prečo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Vyhrala som ja!",
+          "why": "Dieťa počíta čísla sebe, nie trikom.",
+          "next": "Súperili triky a ty rozhoduješ. Pozrime sa spolu: ktoré číslo patrí Papagájovi a ktoré Maliarovi?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Kamarát tvrdí: „Papagáj je zábavnejší, takže je lepší.“ Čo mu na to povieš?",
+      "purpose": "Odlíšiť trik, ktorý baví, od triku, ktorý pomáha",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Že zábavnejší neznamená, že si viac zapamätáš. Nech si to spočíta.",
+          "why": "Dieťa rozlíšilo, čo je príjemné a čo pomáha.",
+          "next": "Posielaš ho pozrieť sa na výsledok. A čo ak mu potom naozaj vyjde lepšie Papagáj?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Možno jemu pomáha. Mne viac pomohol Maliar. Musí si to vyskúšať.",
+          "why": "Dieťa počíta s tým, že každému môže pomáhať niečo iné.",
+          "next": "Rátaš s tým, že iná hlava môže mať iný trik. Ako by si to mohol kamarát vyskúšať?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nemá pravdu.",
+          "why": "Dieťa má názor, dôvod zatiaľ chýba.",
+          "next": "Nesúhlasíš s ním. Podľa čoho by mohol spoznať, že mu trik naozaj pomáha?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Aj mňa viac bavil Papagáj.",
+          "why": "Dieťa hovorí o tom, čo ho bavilo, ešte nie o tom, čo pomohlo.",
+          "next": "Bavil ťa Papagáj. A čo hovoria naše dve čísla o tom, koľko ti pomohol?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Má pravdu. Keď je to zábava, tak to funguje.",
+          "why": "Zábava a pomoc dieťaťu zatiaľ splývajú.",
+          "next": "Znie to logicky. Overme si to spolu na našich číslach: ktorý trik ťa bavil viac a koľko dvojíc má?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mne je to jedno.",
+          "why": "Kamarátov názor je pre dieťa zatiaľ ďaleko.",
+          "next": "Dobre. Skúsme spolu niečo z kuchyne: čo je na obed zábavnejšie, cukrík, alebo polievka? A čo ťa lepšie zasýti?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Čo sa potrebuješ naučiť tento týždeň? Ktorý trik na to skúsiš a ako zistíš, či zabral?",
+      "purpose": "Vybrať si trik na skutočnú úlohu a naplánovať, ako ho overiť",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Slovíčka z angličtiny Maliarom. Večer ma vyskúšaš a ráno ešte raz.",
+          "why": "Dieťa má úlohu, trik aj spôsob, ako ho overiť.",
+          "next": "Máš trik a k nemu dve skúšky. Čo urobíš, ak ti ráno polovica slovíčok bude chýbať?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Básničku Papagájom. Zakryjem si ju a poviem ju spamäti.",
+          "why": "Dieťa vie, že trik preverí až vybavenie z pamäti.",
+          "next": "Zakryješ si ju a hneď uvidíš, čo drží. Čo spravíš s miestom, na ktorom sa zasekneš?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Vybrané slová.",
+          "why": "Úloha je jasná, trik ešte treba vybrať.",
+          "next": "Vybrané slová. Ktorý trik na ne pustíš ako prvý a prečo práve ten?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Zase Maliara!",
+          "why": "Trik je vybraný, chýba úloha.",
+          "next": "Maliar dostane novú prácu. Na čo konkrétne ho tento týždeň pošleš?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nič, nemáme úlohy.",
+          "why": "Dieťa si učenie spája iba s domácimi úlohami.",
+          "next": "Pohodový týždeň. Skúsme spolu niečo mimo školy: vtip, pesničku alebo mená spoluhráčov. Čo z toho by sa ti zišlo vedieť?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Stačí, keď si to prečítam.",
+          "why": "Po prečítaní sa nám vec zdá známa, hoci si ju ešte nemusíme vybaviť.",
+          "next": "Čítaním sa začína. Vyskúšajme to spolu na jednej vete: prečítaš ju, zakryjeme ju a povieš, čo zostalo. Môže byť?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Dnes sme neskúšali teba, ale dva triky. Najprv prišiel tip, potom skúška a nakoniec otázka, čím to bolo. Takto si môžeš preveriť každý trik na učenie. Nevyberaj si ho len podľa toho, či ťa baví, ale aj podľa toho, či ti pomáha.",
+  "takeaway": "Keď sa niečo učíš, zakry si to a skús to povedať spamäti.",
+  "research": "V pokuse s druhákmi (Ghatala, Levin, Pressley a Lodico, 1985) sa časť detí učila overovať si, ktorý spôsob učenia im naozaj pomáha. Účinného spôsobu sa potom držali dlhšie než deti, ktoré si všímali iba to, či je príjemný, alebo sa overovať neučili. Je to jeden starší pokus s jedným typom úlohy na pamäť: neukazuje, že obrázky v hlave vyhrajú aj u vás, a jedno domáce porovnanie nemusí stačiť.",
+  "stimulusKind": "parent"
+}

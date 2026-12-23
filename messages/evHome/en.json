@@ -81,11 +81,11 @@
     "soundsD": "Ready for reading and writing.",
     "thinking": "Thinking",
     "thinkingD": "Plan, estimate, look back.",
-    "altStories": "A girl with a red balloon in a park",
-    "altLogic": "A treasure map with a volcano, a pond and a shipwreck",
-    "altFeelings": "Two children on a bench, one handing the other half an apple",
-    "altSounds": "A waterfall with the words WATER and FALL",
-    "altThinking": "A child pointing on a scale from 1 to 10 to show how sure they are",
+    "altStories": "A girl reaching for a red balloon",
+    "altLogic": "A treasure map with a volcano and a chest",
+    "altFeelings": "A girl next to a birthday cake with a finger on her lips",
+    "altSounds": "A mouse nibbling on an open book",
+    "altThinking": "Memory cards, two mushrooms turned face up",
     "ages": "Ages {lo}–{hi}"
   },
   "how": {

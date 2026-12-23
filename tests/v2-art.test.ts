@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { COVER_MARKS, METHOD_ART, SPOT_ART, STATE_ART } from "../lib/v2/art-files";
 import { ICON_FILES, ICONS, avatarInner } from "../lib/v2/art";
@@ -16,7 +16,8 @@ test("v2 art: files, generated module and exports are in sync and follow the ASS
 });
 
 test("v2 art: every drawing is reachable from a component", () => {
-  assert.deepEqual(Object.keys(COVER_MARKS), Array.from({ length: 30 }, (_, i) => `cv-${String(i + 1).padStart(2, "0")}`));
+  assert.deepEqual(Object.keys(COVER_MARKS), Array.from({ length: 40 }, (_, i) => `cv-${String(i + 1).padStart(2, "0")}`));
+  for (const cv of Object.keys(COVER_MARKS)) assert.ok(existsSync(join(ROOT, `public/illustrations/v2/scene/${cv}.svg`)), `scene ${cv}`);
   for (const a of AREA_KEYS) assert.ok(SPOT_ART[a], `spot ${a}`);
   assert.equal(Object.keys(STATE_ART).length, 6);
   assert.equal(Object.keys(METHOD_ART).length, 7);

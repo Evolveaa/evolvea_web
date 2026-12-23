@@ -1,3 +1,4 @@
+import { conversationNumber } from "@/lib/v2/areas";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
@@ -154,6 +155,7 @@ export default async function ProgressPage({
                   <ProgressSheetRow
                     key={s.id}
                     area={conv.area as AreaKind}
+                    n={conversationNumber(conv.slug)}
                     title={rowTitle}
                     when={whenOf(iso)}
                     label={tv("progress.sheet.open", { title: rowTitle })}

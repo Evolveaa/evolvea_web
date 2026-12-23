@@ -497,6 +497,7 @@ const AREA_DOMAIN = {
 const QTYPES = ["completion", "recall", "open", "wh", "distancing"];
 const TIERS = ["strong", "partial", "needs"];
 const STIMULUS_KINDS = ["pictures", "read", "parent"];
+const AID_KINDS = ["read", "parent"];
 const DESCRIPTOR_KEYS = ["area", "pictureCount", "questionCount", "slug", "stimulusKind", "type"];
 const BUNDLE_TEXT = ["title", "format", "time", "setup", "stimulusLabel", "stimulus", "wrapup", "research"];
 
@@ -532,7 +533,7 @@ function convShape(ex) {
   return JSON.stringify({
     slug: ex.slug, n: ex.n, area: ex.area, ageMin: ex.ageMin, ageMax: ex.ageMax,
     f: ex.frameworks?.length, s: ex.skills?.length, kind: ex.stimulusKind, pics: ex.pictures?.length ?? 0,
-    q: (ex.questions ?? []).map((q) => [q.type, (q.answers ?? []).map((a) => a.tier).join(",")]),
+    q: (ex.questions ?? []).map((q) => [q.type, q.aid?.kind, (q.answers ?? []).map((a) => a.tier).join(",")]),
   });
 }
 
@@ -562,11 +563,15 @@ function checkBundle(ex, at, slug, n, lang) {
       const k = q.answers.filter((a) => a?.tier === t).length;
       if (k !== 2) err(w, `${k} answers of tier ${t} (expected 2)`);
     }
+    if (q.aid !== undefined && (!AID_KINDS.includes(q.aid?.kind) || !isStr(q.aid?.text?.trim?.()))) err(w, "aid needs kind read|parent and text");
     q.answers.forEach((a, j) => {
       if (!TIERS.includes(a?.tier)) err(`${w}A${j + 1}`, `bad tier ${a?.tier}`);
       for (const f of ["quote", "why", "next"]) if (!isStr(a?.[f]?.trim?.())) err(`${w}A${j + 1}`, `empty ${f}`);
     });
   });
+  // "Veta na tento týždeň": one sentence that stands alone on a card
+  if (!isStr(ex.takeaway?.trim?.())) err(at, "missing takeaway");
+  else if (ex.takeaway.length > 90) err(at, `takeaway has ${ex.takeaway.length} characters (max 90)`);
   if (!STIMULUS_KINDS.includes(ex.stimulusKind)) err(at, `bad stimulusKind ${ex.stimulusKind}`);
   const pics = ex.pictures;
   if (ex.stimulusKind === "pictures") {

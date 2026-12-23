@@ -1,0 +1,308 @@
+{
+  "slug": "cv-34",
+  "n": 34,
+  "lang": "sk",
+  "area": "feelings",
+  "title": "Tri Eline starosti",
+  "format": "Príbeh o emóciách a vzťahoch",
+  "ageMin": 6,
+  "ageMax": 9,
+  "time": "8–10 min",
+  "frameworks": [
+    "Metakognitívne reflexívne otázky",
+    "Dialogické čítanie (CROWD/PEER)"
+  ],
+  "skills": [
+    "Pomenovanie pocitov",
+    "Voľba pomôcky podľa situácie",
+    "Reč o tom, čo mi pomáha"
+  ],
+  "materials": "Žiadne",
+  "setup": "Prečítam ti príbeh o Ele. Má deň, keď sa pokazí hneď niekoľko vecí. Najprv budeme hádať, ako sa cíti, a potom jej skúsime poradiť. Nakoniec ti prečítam, ako to dopadlo. Prezradím len, že dobre.",
+  "stimulusLabel": "Príbeh na čítanie nahlas",
+  "stimulus": "Ela mala zvláštny deň. Prišli na ňu hneď tri starosti, pekne jedna za druhou.\n\nRáno v škole vytiahla z tašky peračník. Bol modrý ako ten jej, ale vnútri boli cudzie ceruzky a pol rožka. „Tento nie je môj,“ zamračila sa Ela. Ten jej mal určite niekto iný.\n\nPo obede mala ísť celá trieda do zoo. Ela sa tešila celý týždeň. Lenže začalo liať ako z krhly. „Do zoo dnes nepôjdeme,“ povedala pani učiteľka. Elu zaštípali oči.\n\nVečer ležala v posteli a na stene zrazu uvidela veľký čierny tieň s dlhými rukami. Tieň sa ani nepohol. Ela sa tiež ani nepohla. Len srdce jej búchalo ako bubon.",
+  "questions": [
+    {
+      "type": "wh",
+      "text": "Ako sa Ela cítila pri peračníku, ako pri daždi a ako pri tieni? Podľa čoho to vieš?",
+      "aid": {
+        "kind": "parent",
+        "text": "Stopy v príbehu:\nPeračník: zamračila sa.\nZoo: zaštípali ju oči.\nTieň: srdce jej búchalo ako bubon.\nPocitov môže byť aj viac naraz."
+      },
+      "purpose": "Pomenovať pocity a nájsť k nim stopy",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Pri peračníku bola nahnevaná, lebo sa zamračila. Pri zoo smutná, skoro plakala. A pri tieni sa bála, búchalo jej srdce.",
+          "why": "Dieťa pomenovalo tri pocity a ku každému našlo stopu v príbehu.",
+          "next": "Ku každému pocitu máš aj stopu z príbehu. Ktorá z tých troch starostí bola podľa teba pre Elu najťažšia?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Pri tom rožku sa aj čudovala, aj hnevala. Potom bola smutná a večer sa bála, že tam niekto je.",
+          "why": "Dieťa si všimlo, že pri jednej veci môžu byť aj dva pocity naraz.",
+          "next": "Pri peračníku máš hneď dva pocity naraz. Ktorý z nich bol asi väčší? A čo ti to prezradilo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nahnevaná, smutná a bála sa.",
+          "why": "Pocity k príbehu sedia, chýba, podľa čoho ich dieťa spoznalo.",
+          "next": "Tri starosti a tri rôzne pocity. Vyber si jeden z nich. Čo v príbehu ti ho prezradilo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Večer sa bála, lebo tam bol ten tieň.",
+          "why": "Dieťa vysvetlilo jeden pocit, dva ešte zostávajú.",
+          "next": "Pri tieni vieš aj to, prečo sa bála. A čo sa v nej asi dialo, keď ju zaštípali oči?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Zle.",
+          "why": "Dieťa cíti, že to bolo nepríjemné, presnejšie slovo ešte hľadá.",
+          "next": "Áno, dobre jej nebolo. Zahrajme si to: spolu sa zamračme ako Ela pri peračníku. Čo asi cíti človek s takou tvárou?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem. Ja mám peračník s drakom.",
+          "why": "Dieťa sa chytilo veci, ktorú pozná. Od nej sa dá pokračovať.",
+          "next": "S drakom! Predstav si, že ráno otvoríš tašku a drak tam nie je. Je tam cudzí peračník. Čo by to s tebou urobilo?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Vypočuj si tri pomôcky. Ktorá by sa Ele hodila k peračníku, ktorá k dažďu a ktorá k tieňu?",
+      "aid": {
+        "kind": "read",
+        "text": "Prvá: Pozriem sa na to ešte raz a poviem si to inak.\nDruhá: Opravím to.\nTretia: Opraviť sa to nedá, tak si vymyslím nový plán."
+      },
+      "purpose": "Vybrať pomôcku podľa situácie",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Peračník sa dá opraviť, len si ho vymenia. Pri daždi treba nový plán. A na tieň sa pozrie ešte raz.",
+          "why": "Dieťa vybralo pomôcku podľa toho, čo sa v danej situácii dá urobiť.",
+          "next": "Ku každej starosti hľadáš inú pomôcku. Podľa čoho spoznáš, že sa niečo opraviť nedá?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Na tieň tú prvú, lebo možno je to len skriňa. A na dážď tretiu, nech idú do kina.",
+          "why": "Dieťa si pomôcky hneď predstavilo v praxi.",
+          "next": "Hneď si aj predstavuješ, ako by to vyzeralo. A ktorá pomôcka by sa hodila k cudziemu peračníku?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Opraviť sa dá peračník.",
+          "why": "Dieťa našlo jednu dvojicu, dve ešte čakajú.",
+          "next": "Peračník máme. Zostali nám dážď a tieň. Vyber si jedno z nich. Čo by sa k nemu hodilo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Na všetko nový plán.",
+          "why": "Nový plán sa dá použiť často, dieťa zatiaľ situácie nerozlišuje.",
+          "next": "Nový plán sa dá vymyslieť skoro vždy. Skúsme tieň. Čo by Ela potrebovala zistiť, skôr než začne plánovať?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Už som zabudla, aké boli.",
+          "why": "Udržať v hlave tri pomôcky naraz je ťažké.",
+          "next": "Tri naraz je veľa. Poviem ich znova a každú si spolu ukážeme na jednom prste. Potom začneme len peračníkom."
+        },
+        {
+          "tier": "needs",
+          "quote": "Jej už nič nepomôže.",
+          "why": "Dieťaťu sa tri starosti naraz zdajú priveľké.",
+          "next": "V taký deň sa to tak môže zdať. Vezmime si spolu len jednu vec: peračník má niekto iný. Čo by sa s tým dalo robiť?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Vyber si jednu Elinu starosť. Čo presne by mala Ela urobiť alebo si povedať?",
+      "aid": {
+        "kind": "parent",
+        "text": "Ak dnes skončíte už tu, prečítajte ešte koniec príbehu z ďalšej otázky, aby tieň nezostal bez vysvetlenia."
+      },
+      "purpose": "Vymyslieť konkrétny krok alebo vetu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Tieň. Povie si: možno je to len bunda. A zasvieti.",
+          "why": "Dieťa našlo novú myšlienku aj krok, ktorým sa dá overiť.",
+          "next": "Máš vetu pre Elu aj krok, ktorým si ju overí. A čo keby sa bála siahnuť na lampu?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Spýta sa v triede: Kto má môj peračník? Ja mám tvoj rožok.",
+          "why": "Dieťa vymyslelo vetu, ktorú môže Ela naozaj povedať.",
+          "next": "Takú vetu môže Ela povedať hneď. Čo urobí, keď sa nikto neprihlási?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nech robia niečo iné.",
+          "why": "Smer je jasný, chýba konkrétny krok.",
+          "next": "Niečo iné, to už je začiatok nového plánu. Čo napríklad? Vymysli jednu vec, ktorá sa dá robiť, aj keď leje."
+        },
+        {
+          "tier": "partial",
+          "quote": "Má sa upokojiť.",
+          "why": "Dieťa povedalo, kam sa má Ela dostať, ešte nie ako.",
+          "next": "Vtedy by jej bolo ľahšie. Čo by si mohla v posteli potichu povedať, aby srdce búchalo pomalšie?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem.",
+          "why": "Dieťa potrebuje menší začiatok.",
+          "next": "Nie je to ľahké. Začnime spolu tieňom: aká obyčajná vec v izbe môže mať v noci tieň s dlhými rukami?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nakričí na toho, kto jej ho vzal!",
+          "why": "Dieťa sa vžilo do Elinho hnevu, krok k náprave ešte chýba.",
+          "next": "Hnevať sa pri tom môže. Skúsme spolu vetu, po ktorej by sa peračník k Ele vrátil. Ako by mohla začať?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Vypočuj si, ako to dopadlo. Čo z tvojich nápadov skúsila aj Ela a čo urobila inak?",
+      "aid": {
+        "kind": "read",
+        "text": "Peračník mala Nina. Vymenili si ich a Nina dostala späť aj svoj rožok.\nDážď sa zastaviť nedal. Ela bola chvíľu smutná a potom s ockom postavili doma zoo z plyšákov. Lev býval v koši na bielizeň.\nA tieň? Ela zavolala mamu a spolu zažali lampu. Na stoličke visel sveter. „Ty si ma ale vystrašil,“ povedala mu Ela."
+      },
+      "purpose": "Porovnať vlastný nápad s príbehom",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "To svetlo mala ako ja. Ale zavolať mamu, to mi nenapadlo.",
+          "why": "Dieťa našlo zhodu aj rozdiel medzi svojím nápadom a príbehom.",
+          "next": "Máš jednu vec rovnakú a jednu inú. Čo sa pre Elu zmenilo, keď pri tieni nebola sama?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Ja som chcela kino a ona spravila zoo doma. Oboje je nový plán.",
+          "why": "Dieťa si všimlo, že dva rôzne nápady patria k tej istej pomôcke.",
+          "next": "Kino aj zoo z plyšákov dávaš k jednej pomôcke. Aký ďalší plán by sa ešte hodil na taký daždivý deň?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Ja som to povedal tiež tak.",
+          "why": "Dieťa vidí zhodu, ešte nehovorí v čom.",
+          "next": "Niečo máte rovnaké. Ktorá časť to bola? A nájde sa aj jeden malý rozdiel?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bol to len sveter!",
+          "why": "Dieťa zaujalo rozuzlenie, k porovnaniu sa ešte len dostane.",
+          "next": "Sveter s dlhými rukávmi! Čo Ela urobila, aby na to prišla? A akú radu máš pre ňu ty?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Takže ja som to mal zle.",
+          "why": "Dieťa berie rozdiel ako chybu.",
+          "next": "Iný nápad nie je zlý nápad. Položme ich spolu vedľa seba: čo radíš ty a čo skúsila Ela?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ja už neviem, čo som hovorila.",
+          "why": "Medzitým zaznelo veľa nového a vlastný nápad sa stratil.",
+          "next": "To sa stáva, bolo toho veľa. Vráťme sa spolu len k jednej starosti. Ktorú si pamätáš najlepšie?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Mohla by Ela opraviť dážď tak ako peračník? Prečo?",
+      "purpose": "Vysvetliť, prečo jedna pomôcka nestačí na všetko",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Nie. Od Niny si peračník vypýta, ale od dažďa si nevypýta nič.",
+          "why": "Dieťa vysvetlilo, čím sa tie dve situácie líšia.",
+          "next": "Porovnávaš, čo Ela zmeniť môže a čo nie. Čo ďalšie sa nedá zmeniť, ani keby sme veľmi chceli?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Dážď nie, ale mohli si zobrať dáždniky a ísť aj tak. Zvieratá tam sú aj v daždi.",
+          "why": "Dieťa oddelilo to, čo sa zmeniť nedá, od toho, čo sa zmeniť dá.",
+          "next": "Dážď necháš dažďom a meníš to, čo sa zmeniť dá. Je to skôr oprava, alebo nový plán?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nie, lebo prší.",
+          "why": "Odpoveď k príbehu sedí, dôvod sa dá ešte rozvinúť.",
+          "next": "Prší a prší. Čím je dážď iný než vymenený peračník?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Môže počkať, kým prestane.",
+          "why": "Dieťa našlo ďalšiu možnosť, od opravy ju ešte neodlíšilo.",
+          "next": "Počkať sa dá. Kto rozhoduje o tom, kedy prestane pršať? A kto o tom, kedy si vymenia peračníky?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Áno.",
+          "why": "Dieťa ešte nerozlišuje, na čo má Ela vplyv.",
+          "next": "Vyskúšajme to. Povedzme spolu nahlas: „Dážď, prestaň!“ Čo sa stane? A čo by sa stalo, keby Ela poprosila Ninu o peračník?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Už sa mi nechce.",
+          "why": "Aj to je poctivá odpoveď, otázok už bolo dosť.",
+          "next": "Dobre, túto otázku môžeme nechať tak. Chceš ešte jednu poslednú, alebo si ju necháme na zajtra?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Čo pomáha tebe, keď sa niečo pokazí a nedá sa to opraviť? A za kým ideš, keď nepomáha nič?",
+      "aid": {
+        "kind": "parent",
+        "text": "Ak dieťa spomenie niečo vážne alebo niečo, čo sa opakuje, pomôcky odložte a počúvajte. Smútok netreba hneď opravovať."
+      },
+      "purpose": "Nájsť vlastnú pomôcku a blízkeho človeka",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Keď nám zrušili zápas, hrali sme doma s loptou z ponožiek. A inak idem za babkou, tá vie počúvať.",
+          "why": "Dieťa našlo vlastný nový plán aj človeka, ktorý mu pomáha.",
+          "next": "Máš loptu z ponožiek aj babku, ktorá počúva. Podľa čoho spoznáš, že je čas ísť za ňou?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Najprv si poplačem a potom kreslím. A keď to nejde, idem za mamou.",
+          "why": "Dieťa pozná svoj postup a necháva miesto aj smútku.",
+          "next": "Najprv plač, potom kreslenie a potom mama. Čo by ti pomohlo tam, kde nemáš papier ani pastelky?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Idem za ockom.",
+          "why": "Dieťa vie, za kým ísť, vlastnú pomôcku ešte nespomenulo.",
+          "next": "Vieš, za kým ísť. Čo ti pri ňom pomáha najviac: keď počúva, keď ťa objíme, alebo keď spolu niečo vymyslíte?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Pozerám telku.",
+          "why": "Dieťa vie, čo mu odvedie pozornosť. Čo potom, to ešte nepovedalo.",
+          "next": "Pri telke sa na chvíľu myslí na iné. A keď sa vypne a starosť je stále tu, čo ti pomáha potom?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nechcem o tom hovoriť.",
+          "why": "Dieťa si chce niečo nechať pre seba a má na to právo.",
+          "next": "Dobre, nemusíš. Keby sa ti niekedy chcelo, som tu. Chceš teraz objatie, alebo radšej chvíľu ticha?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nič.",
+          "why": "Dieťa si na nič nespomenulo alebo mu je naozaj ťažko. Oplatí sa spomaliť.",
+          "next": "Aj tak to niekedy býva. Nemusíme na to prísť hneď. Čo by sme mohli nabudúce skúsiť spolu ako prvé?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Pocit príde sám, ten si nevyberáme. Vybrať si však môžeš, čo skúsiš potom. Keď sa najbližšie niečo pokazí, spolu sa spýtame: „Dá sa to opraviť, treba nový plán, alebo sa pozrieme ešte raz?“ A zavolať si niekoho na pomoc môžeš vždy.",
+  "takeaway": "Keď sa niečo pokazí, spýtaj sa: „Dá sa to opraviť, alebo treba nový plán?“",
+  "research": "V americkej štúdii (Davis a kol., 2010) vedela viac než polovica päť- a šesťročných detí navrhnúť, že sa postave z príbehu uľaví, keď zmení to, na čo myslí alebo čo chce. V inej štúdii (Ornaghi a kol., 2014) sa deti okolo siedmich rokov dva mesiace v škole rozprávali o pocitoch z príbehov a rozumeli emóciám lepšie než deti, ktoré po príbehu kreslili. Ani jedna neukazuje, že stačí jeden rozhovor alebo že rada zaberie priamo v ťažkej chvíli, preto si na cvičenie vyberte pokojný čas.",
+  "stimulusKind": "read"
+}

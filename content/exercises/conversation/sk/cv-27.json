@@ -203,7 +203,7 @@
           "tier": "strong",
           "quote": "Keď budem večer unavený, tak si prečítam aspoň dve strany. Dve zvládnem vždy.",
           "why": "Dieťa pozná svoju prekážku a má na ňu malý, splniteľný krok.",
-          "next": "„Dve zvládnem vždy“, to je múdre. Kam si ten plán zapíšeme, aby bol večer na očiach?"
+          "next": "Dve strany sa dajú zvládnuť aj v únave, na to je tvoj plán pripravený. Kam si ho zapíšeme, aby bol večer na očiach?"
         },
         {
           "tier": "strong",
@@ -221,7 +221,7 @@
           "tier": "partial",
           "quote": "Keď sa mi nebude chcieť, tak to aj tak urobím.",
           "why": "Tvar vety je správny, krok je však príliš veľký.",
-          "next": "Skvelý začiatok vety! Čo by bol taký malý kúsok, že ho zvládneš, aj keď sa ti nechce?"
+          "next": "Začiatok vety už máš. Čo by bol taký malý kúsok, že ho zvládneš, aj keď sa ti nechce?"
         },
         {
           "tier": "needs",
@@ -282,6 +282,7 @@
     }
   ],
   "wrapup": "Teraz máš niečo lepšie ako predsavzatie. Máš plán. Povedzme si ho ešte raz spolu nahlas: „Keď…, tak…“ O týždeň sa pozrieme, ako fungoval. Ak nebude fungovať, opravíme plán, nie teba.",
+  "takeaway": "Povedz si plán na ťažkú chvíľu: „Keď sa mi nebude chcieť, tak…“",
   "research": "Cvičenie vychádza z postupu, ktorý spája predstavu cieľa, pomenovanie prekážky a plán „keď – tak“. A. Duckworthová a kolegovia (2013) ho vyskúšali so 77 piatakmi. Skupina s plánom mala na konci štvrťroka lepšie známky, dochádzku aj správanie, v ďalšom štvrťroku sa však rozdiel zmenšil a už nebol štatisticky preukázateľný. Preto sa k plánu treba vracať a upravovať ho.",
   "stimulusKind": "read"
 }

@@ -20,7 +20,7 @@
   "materials": "Žiadne",
   "setup": "Dnes budeme skúmať tvoju pamäť. Nie je to skúška. Budeme ako vedci, ktorí chcú zistiť, aký trik pomáha hlave pamätať si viac.",
   "stimulusLabel": "Hra",
-  "stimulus": "ZOZNAM 1 (prečítajte pri otázke 2, pomaly, jedno slovo za sekundu)\njablko, pes, stolička, hruška, mačka, stôl, slivka, kôň, posteľ\n\nZOZNAM 2 (prečítajte pri otázke 5)\nmrkva, vlak, čiapka, uhorka, auto, šál, paprika, lietadlo, rukavice\n\nSlová dieťaťu neukazujte, len ich čítajte. V každom zozname sa skrývajú tri skupiny po troch. Neprezrádzajte to hneď, pri otázke 4 ich budete hľadať spolu.",
+  "stimulus": "Dieťa dnes skúma vlastnú pamäť. Dvakrát mu prečítate deväť slov. Pred každým čítaním odhadne, koľko si ich zapamätá, a potom to porovná so skutočnosťou. Medzitým spolu nájdete trik, ktorý pamäti pomáha.\n\nSlová len čítajte, pomaly, jedno za sekundu. Neukazujte ich. Zobrazia sa vám priamo pri otázkach.",
   "questions": [
     {
       "type": "open",
@@ -31,13 +31,13 @@
           "tier": "strong",
           "quote": "Asi päť, lebo deväť je veľa a niektoré zabudnem.",
           "why": "Dieťa odhaduje a odhad zdôvodňuje tým, ako pamäť funguje.",
-          "next": "To je premyslený odhad. Zapamätajme si číslo päť a za chvíľu ho porovnáme so skutočnosťou."
+          "next": "Rátaš aj s tým, že niečo zabudneš. Zapamätajme si číslo päť a za chvíľu ho porovnáme so skutočnosťou."
         },
         {
           "tier": "strong",
           "quote": "Šesť, lebo keď sme hrali pexeso, tiež som si veľa pamätala.",
           "why": "Dieťa opiera odhad o vlastnú skúsenosť.",
-          "next": "Výborne, pomohla ti spomienka na pexeso. Uvidíme, či sú slová ľahšie, alebo ťažšie ako obrázky."
+          "next": "Pomohla ti spomienka na pexeso. Uvidíme, či sú slová ľahšie, alebo ťažšie ako obrázky."
         },
         {
           "tier": "partial",
@@ -67,8 +67,12 @@
     },
     {
       "type": "recall",
-      "text": "Teraz počúvaj. (Prečítajte zoznam 1.) Povedz mi všetky slová, ktoré ti zostali v hlave. Koľko ich je a sedí to s tvojím odhadom?",
+      "text": "Teraz počúvaj. Potom mi povedz všetky slová, ktoré ti zostali v hlave. Koľko ich je a sedí to s tvojím odhadom?",
       "purpose": "Porovnať odhad so skutočnosťou",
+      "aid": {
+        "kind": "read",
+        "text": "jablko, pes, stolička, hruška, mačka, stôl, slivka, kôň, posteľ"
+      },
       "answers": [
         {
           "tier": "strong",
@@ -86,7 +90,7 @@
           "tier": "partial",
           "quote": "Jablko, pes, stôl a… mačka.",
           "why": "Dieťa si vybavilo slová, ale neporovnalo ich s odhadom.",
-          "next": "Pekne! Spočítajme ich spolu na prstoch. Aké číslo sme si povedali na začiatku?"
+          "next": "Spočítajme ich spolu na prstoch. Aké číslo sme si povedali na začiatku?"
         },
         {
           "tier": "partial",
@@ -123,7 +127,7 @@
           "tier": "strong",
           "quote": "Predstavila som si psa, ako sedí na stoličke a je jablko.",
           "why": "Dieťa slová spojilo do jedného obrazu.",
-          "next": "To je kúzelný trik! Tri slová v jednom obrázku. Vošiel by sa tam ešte aj kôň?"
+          "next": "Tri slová v jednom obrázku! Vošiel by sa tam ešte aj kôň?"
         },
         {
           "tier": "partial",
@@ -155,6 +159,10 @@
       "type": "open",
       "text": "Prečítam ti tie slová ešte raz. Ktoré by išli k sebe a prečo?",
       "purpose": "Objaviť triedenie do skupín ako pomôcku pamäti",
+      "aid": {
+        "kind": "read",
+        "text": "jablko, pes, stolička, hruška, mačka, stôl, slivka, kôň, posteľ"
+      },
       "answers": [
         {
           "tier": "strong",
@@ -196,8 +204,12 @@
     },
     {
       "type": "open",
-      "text": "Máme trik: slová, ktoré patria k sebe, dávaj v hlave na jednu kôpku. Koľko z deviatich nových slov si tipneš? (Prečítajte zoznam 2.) Koľko ich máš a pomohli kôpky?",
+      "text": "Máme trik: slová, ktoré patria k sebe, dávaj v hlave na jednu kôpku. Koľko z deviatich nových slov si tipneš? Teraz počúvaj. Koľko ich máš a pomohli kôpky?",
       "purpose": "Znova odhadnúť, vyskúšať trik a posúdiť, či pomohol",
+      "aid": {
+        "kind": "read",
+        "text": "mrkva, vlak, čiapka, uhorka, auto, šál, paprika, lietadlo, rukavice"
+      },
       "answers": [
         {
           "tier": "strong",
@@ -246,13 +258,13 @@
           "tier": "strong",
           "quote": "Keď sa budem učiť slovíčka z angličtiny, dám si ich do skupín, napríklad jedlo a zvieratá.",
           "why": "Dieťa prenieslo trik na konkrétnu úlohu.",
-          "next": "To je presne ono. Koľko slovíčok máš a aké kôpky by z nich vyšli?"
+          "next": "Trik máš hneď na čo použiť. Koľko slovíčok sa učíš a aké kôpky by z nich vyšli?"
         },
         {
           "tier": "strong",
           "quote": "Čo si mám zbaliť na plávanie. Veci do vody a veci po vode.",
           "why": "Dieťa vymyslelo vlastné skupiny pre vlastnú potrebu.",
-          "next": "Do vody a po vode, to je vynikajúce triedenie! Čo všetko bude v druhej kôpke?"
+          "next": "Do vody a po vode, to sa bude ľahko pamätať. Čo všetko bude v druhej kôpke?"
         },
         {
           "tier": "partial",
@@ -282,6 +294,7 @@
     }
   ],
   "wrapup": "Dnes sa podarilo niečo dôležité: najprv odhadnúť, čo si zapamätáš, potom to vyskúšať a nakoniec nájsť trik. Pamäť nie je len to, s čím sa narodíme. Dá sa jej pomôcť. Keď bude vecí veľa, hľadaj kôpky.",
-  "research": "Deti v mladšom školskom veku často odhadujú, že si zapamätajú viac, než sa im naozaj podarí. Žiaci okolo 10 a 12 rokov hodnotili svoje odpovede presnejšie, keď ich mohli porovnať so správnym riešením (van Loon a Roebers, 2017). Desaťročné deti si zapamätali viac slov, keď si ich s nápovedou vybavovali, než keď ich znova študovali (Karpicke, Blunt a Smith, 2016). Dieťa preto najprv odhadne, potom si slová vybaví a výsledok porovná. Triedenie do skupín hľadáte spolu, lebo mladšie deti ho samy od seba často nepoužijú.",
+  "takeaway": "Keď si máš zapamätať veľa vecí, rozdeľ si ich na kôpky.",
+  "research": "Deti v mladšom školskom veku často čakajú, že si zapamätajú viac, než sa im naozaj podarí. Štvrtáci a šiestaci hodnotili svoje odpovede presnejšie, keď ich mohli porovnať so správnym riešením (van Loon a Roebers, 2017). Preto dieťa najprv odhadne a potom porovná. Že by jedna hra pamäť natrvalo zlepšila, z výskumu nevyplýva.",
   "stimulusKind": "parent"
 }

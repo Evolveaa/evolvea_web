@@ -1,0 +1,300 @@
+{
+  "slug": "cv-36",
+  "n": 36,
+  "lang": "en",
+  "area": "stories",
+  "title": "A Message in Ten Words",
+  "format": "Story to sum up",
+  "ageMin": 8,
+  "ageMax": 12,
+  "time": "10–12 min",
+  "frameworks": [
+    "Story grammar",
+    "Metacognitive reflective questioning"
+  ],
+  "skills": [
+    "Finding the main idea",
+    "Summing up in your own words",
+    "Checking through the listener's eyes"
+  ],
+  "materials": "Optional: paper and a pencil to write the message down",
+  "setup": "Imagine Grandma is on a ship in the middle of the sea. We can send her just one message, and only ten words will fit in it. Grandma wants to know what happened in our block of flats. I'll read it to you, and while you listen, think about what she definitely needs to know.",
+  "stimulusLabel": "Story to read aloud",
+  "stimulus": "On Saturday the lift broke down in our block of flats. And that was just when Mr Kovac came home. He was wearing a purple hat with a feather and carrying a three-tier cake. It was his daughter Lucy's birthday. But they lived on the eighth floor.\n\nMr Kovac looked at the stairs. Then at the cake. Then he rang his neighbours' doorbells.\n\nEight of them came. The first carried the cake to the first floor, the second to the second, the third to the third, and so it travelled higher and higher. Mrs Mala sang along the way. On the fifth floor a sausage dog called Freddie barked at them, and then he came along too, to keep an eye on things, of course.\n\nOn the eighth floor Lucy opened the door. The cake was in one piece, only a bit of cream was missing from the side. Everyone looked at Freddie. Freddie looked at the ceiling.\n\nThen they all ate the cake together, the Kovacs and all the neighbours. And the lift? That didn't get mended until Monday.",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Only ten words will fit in the message. How will you choose what goes in and what doesn't?",
+      "purpose": "Planning how to pick out the main things",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I'll put in what broke and how it ended. Grandma can live without the rest.",
+          "why": "The child has a rule: the problem and the ending.",
+          "next": "You've got a rule: what broke and how it ended. Will Grandma also be able to tell what happened in between?"
+        },
+        {
+          "tier": "strong",
+          "quote": "For each thing I'll ask if Grandma would get it without that bit. If she would, I'll chuck it out.",
+          "why": "The child is choosing through the eyes of the person who gets the message.",
+          "next": "You're looking at it through Grandma's eyes. Try it on one thing from the story. What will you throw out first?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'll put the most important thing.",
+          "why": "The direction is good, but a way to spot the most important thing is missing.",
+          "next": "The most important thing, all right. How will you spot it in this story?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'll use short words.",
+          "why": "The child wants to save space, but so far by the length of the words, not by choosing events.",
+          "next": "Saving will come in handy. But we're counting words, not letters. What shouldn't we waste them on?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ten words isn't enough, you can't do it.",
+          "why": "The task seems too big to the child all at once.",
+          "next": "It isn't many, you're right. We don't have to put the message together yet. Let's start with one thing together: what broke in the block of flats?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'll write her everything.",
+          "why": "The child isn't deciding what to choose yet.",
+          "next": "Grandma would be reading till bedtime. I'll read you just the first sentence of the story, and together we'll pick what to send her from it. What would it be?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Which three things have to be in the message so that Grandma can understand what happened?",
+      "aid": {
+        "kind": "parent",
+        "text": "The story rests on three things: the lift wasn't working, the cake had to get to the eighth floor, the neighbours carried it up together.\nYour child may put them differently, or choose the birthday instead of the floor."
+      },
+      "purpose": "Finding what the story rests on",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The broken lift, the cake, and that the neighbours carried it up.",
+          "why": "The child found the obstacle, what was at stake and the solution.",
+          "next": "You've got the problem and how they solved it. What would Grandma think if we left out the lift?"
+        },
+        {
+          "tier": "strong",
+          "quote": "That the lift wasn't working, that it was Lucy's birthday and that the neighbours helped them.",
+          "why": "The child chose the reason, the obstacle and the help.",
+          "next": "You've picked why they did it and who helped. Will Grandma be able to guess from that what the neighbours were carrying?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The cake and the neighbours.",
+          "why": "Two important things are chosen, but the obstacle is missing.",
+          "next": "The cake and the neighbours, that's two. But Grandma will ask: \"And why did they take it up the stairs?\""
+        },
+        {
+          "tier": "partial",
+          "quote": "Mr Kovac, Lucy and Freddie.",
+          "why": "The child listed the characters, but not the events yet.",
+          "next": "Now we know who was there. What happened to them? Tell me one thing the story couldn't even start without."
+        },
+        {
+          "tier": "needs",
+          "quote": "The hat, the feather and that dog.",
+          "why": "The child chose the funniest things. Those are easy to remember.",
+          "next": "You can't miss those. Let's imagine together that Mr Kovac left his hat at home. What would change in the story?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I can't remember it any more.",
+          "why": "The child needs to hear the story again.",
+          "next": "There was a lot of it. I'll read you the beginning again, and together we'll find what made Mr Kovac's day difficult."
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "What was funny in the story, but we don't need to send it to Grandma? How can you tell?",
+      "purpose": "Telling what's important from what's interesting",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The hat. If he'd had a baseball cap on, the same thing would've happened.",
+          "why": "The child invented a test: they swapped one thing and the story stayed the same.",
+          "next": "You've got a test for it: swap one thing and see if the story changes. How would Mrs Mala and her singing do in that test?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Freddie and the cream. It's funny, but they'd have got the cake up without him.",
+          "why": "The child told apart what makes us laugh and what moves the story on.",
+          "next": "The story carries on without Freddie, and you've got a reason for that. So why do you think he's in it anyway?"
+        },
+        {
+          "tier": "partial",
+          "quote": "That lady singing.",
+          "why": "It fits, but the reason is missing.",
+          "next": "So the singing stays on dry land. How do you know Grandma will understand without it?"
+        },
+        {
+          "tier": "partial",
+          "quote": "All the funny bits.",
+          "why": "The rule is close, but it needs trying out on a particular thing.",
+          "next": "Funny things can often be left out. Let's try it on the hat. What happens to the story when it isn't there?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nothing, it's all important.",
+          "why": "The child is sorry to leave anything out, or doesn't see the difference yet.",
+          "next": "I'd be sorry to throw anything out too. I'll tell you the beginning without the hat, and together we'll find out if anything's missing."
+        },
+        {
+          "tier": "needs",
+          "quote": "The lift.",
+          "why": "The child chose something the story rests on. That's easy to test.",
+          "next": "All right, let's try it without the lift together. The lift works, and Mr Kovac gets in with the cake. What would happen next?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Tell me your message and count the words on your fingers. Would Grandma understand it, even though she wasn't there?",
+      "aid": {
+        "kind": "parent",
+        "text": "Write the message down just as it was said. That makes it easier to change afterwards. Every word counts, even the little ones.\nIf you'd like an example for yourself: \"Lift broken, so neighbours carried the cake up eight floors.\"\nEleven words isn't a mistake. Ten is just the rule of the game."
+      },
+      "purpose": "Summing up the story, checking the message and changing it",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The lift broke. Neighbours carried Lucy's cake up eight floors.",
+          "why": "The message has exactly ten words, and it has both the problem and the solution.",
+          "next": "It says what broke and how they managed. If the ship allowed one more word, what would it be?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Lift broke, so neighbours carried cake upstairs. Wait, Grandma doesn't know it was for a birthday. Birthday cake, then.",
+          "why": "The child checked the message and corrected it without help.",
+          "next": "First the message, then a check and a fix. How many words have you got left, and what will you do with them?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Mr Kovac had a cake and the lift was broken and everyone helped him and then they ate it.",
+          "why": "The main things are there, but there are more words than will fit for now.",
+          "next": "The important part is already in the message, it just won't all fit on the ship. Which words could go, and Grandma would still understand?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Neighbours carried cake.",
+          "why": "The message is short and true, but Grandma wouldn't know why.",
+          "next": "Three words, so you've got seven left. What would Grandma ask straight away?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Hi Grandma, we're all fine, we had cake here.",
+          "why": "The greeting used up half the words, and there weren't many left for the story.",
+          "next": "Grandma would love the greeting. Now let's try giving all the words to the story, you and me. I'll start: \"The lift…\" How does it go on?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't feel like counting.",
+          "why": "Counting and building a sentence at the same time is a lot at once.",
+          "next": "You don't have to, I'll do the counting. Tell it to Grandma just as it comes to you, and then we'll look at the message together."
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "I'm going to read you three titles. Which one suits the story best, and what doesn't fit about the others?",
+      "aid": {
+        "kind": "read",
+        "text": "The Purple Hat\nLife in a Block of Flats\nHow the Cake Got to the Eighth Floor"
+      },
+      "purpose": "Judging whether a title captures the whole story",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The cake one. The hat's just a little thing, and life in a block of flats could be about anything.",
+          "why": "The child sees that one title is too narrow and another is too wide.",
+          "next": "One title's too small and one's too big. What would your own title be, one that fits just right?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The cake, because it's about that from start to finish. The hat's only at the beginning.",
+          "why": "The child compared the title with the whole story.",
+          "next": "You're measuring the title against the whole story. We've still got \"Life in a Block of Flats\". What doesn't fit about that one?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The last one.",
+          "why": "The choice fits, but the reason is missing.",
+          "next": "The one with the cake. And what would someone expect if I told them the story was called \"The Purple Hat\"?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The Purple Hat, because it's the most interesting.",
+          "why": "The child chose a title that draws you in. They haven't checked yet whether it says what the story is about.",
+          "next": "A title like that would make anyone curious. What should a story with that name be about? And was it about that?"
+        },
+        {
+          "tier": "needs",
+          "quote": "They're all good.",
+          "why": "The child isn't comparing the titles yet.",
+          "next": "Each one has something to do with the story. Let's imagine a book together called \"Life in a Block of Flats\". What sort of things could be in it?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'd call it Freddie.",
+          "why": "The child chose a favourite character, but the title doesn't cover the whole story yet.",
+          "next": "Freddie would definitely agree. Let's test that title together. What had already happened before Freddie turned up?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "What happened to you today? Tell me in one sentence. What will you leave out, and why?",
+      "purpose": "Picking out the main thing from their own day",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I scored a goal. I'll leave out that it took me three tries, because a goal's a goal.",
+          "why": "The child chose the main thing and knows why the rest dropped out.",
+          "next": "You know what stayed in and why something dropped out. Who would think that third try was the important bit?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Me and Jake fell out, but we're friends again now. I'm leaving out lunch, it was lentils and that's got nothing to do with it.",
+          "why": "The child has both the problem and the ending, and left the unrelated thing aside.",
+          "next": "You've got the falling out and the making up in one sentence. What would be lost if only the falling out was left in it?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I was at school.",
+          "why": "The sentence is short, but so far it's about a place, not something that happened.",
+          "next": "At school. And what was different there today from yesterday?"
+        },
+        {
+          "tier": "partial",
+          "quote": "First we had maths, then PE, then it was lunch, then I went home…",
+          "why": "The child is telling the day in order, and the choosing is still to come.",
+          "next": "I can see your whole day in front of me. If Grandma on her ship could find out just one thing about it, what would it be?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nothing.",
+          "why": "It may have been an ordinary day, or the child is tired.",
+          "next": "Some days are like that. I'll go first: I'll tell you one sentence about my day, and you guess what's missing from it."
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't want to talk about it.",
+          "why": "The child is protecting their privacy and has every right to.",
+          "next": "All right, you don't have to. I'm here if you want to later. Instead, we could squeeze a fairy tale into one sentence together."
+        }
+      ]
+    }
+  ],
+  "wrapup": "Only a few words were left of the whole story today, and Grandma would still know what happened. One question helped us: \"Would she understand it without this?\" It's handy whenever you want to say something long in a short way.",
+  "takeaway": "When you've read something, try telling someone about it in ten words.",
+  "research": "A review of 52 studies with pupils in grades 3 to 12 who had reading difficulties (Peng et al., 2024) suggested that what helped them most was combining three things: finding the main idea, noticing how a text is built, and retelling it. In a study of 210 pupils (Spörer et al., 2009), those who learned to summarise, ask questions, clarify and predict did better on a text comprehension task than pupils in their usual lessons. Both come from school, not from a conversation at home, and according to its authors, the findings of the first may not apply to languages that are spelled much as they sound (Slovak, for example, is close to these).",
+  "stimulusKind": "read"
+}

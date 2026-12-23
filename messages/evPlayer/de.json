@@ -51,7 +51,9 @@
       "a4": "Was ist dir heute Neues eingefallen?",
       "a5": "Wo könntest du das morgen brauchen?"
     },
-    "askLabel": "Fragen Sie noch"
+    "askLabel": "Fragen Sie noch",
+    "weekLabel": "Ein Satz für diese Woche",
+    "weekFoot": "Sie finden ihn auch auf dem Bildschirm Übungen."
   },
   "record": {
     "label": "Aufnahme starten",
@@ -59,5 +61,10 @@
     "toast": "Aufnahme und Auswertung der Antworten sind in Vorbereitung.",
     "aria": "Aufnahme starten – in Vorbereitung"
   },
-  "goal": "Ziel: {what}"
+  "goal": "Ziel: {what}",
+  "heard": "Mein Kind hat geantwortet",
+  "wait": "Lassen Sie ihm Zeit. Zählen Sie leise bis fünf.",
+  "pickToolbar": "Wählen Sie die passendste Antwort",
+  "aidAgain": "Noch einmal lesen",
+  "aidParentAgain": "Für Sie"
 }

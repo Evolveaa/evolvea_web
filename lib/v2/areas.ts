@@ -40,11 +40,11 @@ export interface AreaInfo {
 }
 
 export const AREAS_V2: readonly AreaInfo[] = [
-  { key: "stories", icon: "book", ids: [1, 6, 7, 9, 16, 29] },
-  { key: "logic", icon: "shapes", ids: [2, 8, 13, 14, 15, 19, 24] },
-  { key: "feelings", icon: "heart", ids: [3, 10, 12, 17, 25] },
-  { key: "sounds", icon: "sounds", ids: [4, 11, 18, 23] },
-  { key: "thinking", icon: "bulb", ids: [5, 20, 21, 22, 26, 27, 28, 30] },
+  { key: "stories", icon: "book", ids: [1, 6, 7, 9, 16, 29, 32, 36, 39] },
+  { key: "logic", icon: "shapes", ids: [2, 8, 13, 14, 15, 19, 24, 37] },
+  { key: "feelings", icon: "heart", ids: [3, 10, 12, 17, 25, 34, 40] },
+  { key: "sounds", icon: "sounds", ids: [4, 11, 18, 23, 31, 35] },
+  { key: "thinking", icon: "bulb", ids: [5, 20, 21, 22, 26, 27, 28, 30, 33, 38] },
 ];
 
 export const AREA_INFO: Record<AreaKey, AreaInfo> = Object.fromEntries(AREAS_V2.map((a) => [a.key, a])) as Record<
@@ -91,3 +91,6 @@ export function conversationNumber(slugOrN: string | number): number {
   const m = /(\d+)\s*$/.exec(slugOrN);
   return m ? Number(m[1]) : 0;
 }
+
+/** 7 → `cv-07` */
+export const conversationSlug = (n: number): string => `cv-${String(n).padStart(2, "0")}`;

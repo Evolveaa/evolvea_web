@@ -35,7 +35,7 @@ export interface HomeData {
   /** the ideas of "Why it works" with their works, and the full list (verified entries only, authors in the UI locale) */
   sources: { why: WhyCard[]; all: HomeSource[] };
   disclaimer: string;
-  /** the illustration of each area card (logic / sounds / thinking carry words, so they follow the language) */
+  /** the illustration of each area card */
   art: Record<Area, string>;
 }
 
@@ -85,11 +85,12 @@ export async function loadHomeData(locale: string): Promise<HomeData> {
     sources: { why: whyCards(all, locale), all },
     disclaimer: about.disclaimer,
     art: {
-      stories: "/illustrations/cv/ex06-1.svg",
-      logic: `/illustrations/cv/ex19-1.${lang}.svg`,
-      feelings: "/home/pocity.svg",
-      sounds: `/illustrations/cv/ex18-1.${lang}.svg`,
-      thinking: `/home/premyslanie.${lang === "sk" ? "sk" : "en"}.svg`,
+      // the same scenes the parent sees on the cards in the app (no words in them, one set for every language)
+      stories: "/illustrations/v2/scene/cv-06.svg",
+      logic: "/illustrations/v2/scene/cv-19.svg",
+      feelings: "/illustrations/v2/scene/cv-25.svg",
+      sounds: "/illustrations/v2/scene/cv-31.svg",
+      thinking: "/illustrations/v2/scene/cv-22.svg",
     },
   };
 }

@@ -5,17 +5,19 @@ import { useTranslations } from "next-intl";
 import { useState, useTransition, type ReactNode } from "react";
 import { showToast } from "@/components/ds/Toasts";
 import { ApAlert, ApSheet } from "@/components/ios/Overlays";
-import { AreaSquare, Chevron, Mark, type AreaKind } from "@/components/ios/ui";
+import { ApCover } from "@/components/ios/Cover";
+import { Chevron, Mark, type AreaKind } from "@/components/ios/ui";
 import { deleteSessionAction } from "@/lib/parent/session-actions";
 
 /**
- * A Pokrok record row: the area square, the title, the time (today, yesterday) or the day (older), a chevron. It opens
+ * A Pokrok record row: the picture, the title, the time (today, yesterday) or the day (older), a chevron. It opens
  * the record as a sheet whose body is rendered by the server and passed in as `children`: header, legend, the answers,
  * "Zopakovať rozhovor" and, in its own group, the red "Vymazať záznam" (an alert asks first, then the server action).
  * `preview` (non-production preview switch only) closes without calling the action.
  */
 export function ProgressSheetRow({
   area,
+  n,
   title,
   when,
   label,
@@ -29,6 +31,8 @@ export function ProgressSheetRow({
   children,
 }: {
   area: AreaKind;
+  /** exercise number: names the picture */
+  n: number;
   title: string;
   /** trailing text of the row: "19:42", "Št", "28. 11." */
   when: string;
@@ -70,8 +74,8 @@ export function ProgressSheetRow({
 
   return (
     <>
-      <button type="button" className="ap-row ap-row--one" style={{ ["--inset" as string]: "58px" }} onClick={() => setOpen(true)} aria-label={label} aria-haspopup="dialog">
-        <AreaSquare area={area} size={30} />
+      <button type="button" className="ap-row ap-row--one" style={{ ["--inset" as string]: "76px" }} onClick={() => setOpen(true)} aria-label={label} aria-haspopup="dialog">
+        <ApCover area={area} n={n} className="ap-cover--thumb" />
         <span className="ap-grow" lang={lang}>
           {title}
         </span>
@@ -85,7 +89,7 @@ export function ProgressSheetRow({
       </button>
       <ApSheet open={open} onClose={() => setOpen(false)} title={title} floatingClose>
         <div style={{ display: "flex", gap: 14, alignItems: "center", paddingRight: 44, paddingTop: 4 }}>
-          <AreaSquare area={area} size={44} />
+          <ApCover area={area} n={n} className="ap-cover--thumb ap-cover--thumb-l" />
           <div style={{ minWidth: 0 }}>
             <h3 className="ap-title2" lang={lang} aria-hidden="true">
               {title}

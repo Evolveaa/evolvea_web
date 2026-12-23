@@ -1,0 +1,300 @@
+{
+  "slug": "cv-21",
+  "n": 21,
+  "lang": "en",
+  "area": "thinking",
+  "title": "Something Doesn't Fit",
+  "format": "Story with mistakes",
+  "ageMin": 7,
+  "ageMax": 10,
+  "time": "10–12 min",
+  "frameworks": [
+    "Metacognitive reflective questioning",
+    "Dialogic reading (CROWD/PEER)"
+  ],
+  "skills": [
+    "Keeping track of your own understanding",
+    "Careful listening",
+    "Explaining a contradiction"
+  ],
+  "materials": "None",
+  "setup": "I'm going to read you a story with some nonsense hidden in it on purpose. I won't tell you how much. When something doesn't sound right, quietly put your hand up. After the story, you can tell me what didn't fit.",
+  "stimulusLabel": "Story to read aloud",
+  "stimulus": "It was a bitterly cold winter, and the pond outside the village had frozen right down to the bottom. Oliver packed his skates and some tea in his rucksack and went skating with his dad and his cousin Hannah.\n\nThere was nobody on the ice, so they had the whole pond to themselves. Hannah took a run-up, tugged Oliver by the sleeve, and they both burst out laughing. Then they had to spend a while dodging the other skaters, because the ice was packed.\n\nWhen they got tired, they sat down on the bank. Oliver took the tea out of his rucksack. It was so hot that steam was coming off it. \"Careful, don't burn yourself,\" said Hannah, and Oliver drank the whole lot in one gulp, because it was ice cold.\n\nJust then, something moved near the bank. A duck was swimming happily in the pond, with five little ducklings behind her. Hannah gave them a wave.\n\nIt was dark by the time they got home. Mum opened the door and asked, \"So, how was the skating?\" \"Really fun,\" said Oliver. \"We had the whole pond to ourselves!\"",
+  "questions": [
+    {
+      "type": "recall",
+      "text": "What didn't sound right in the story? Tell me one place that doesn't fit.",
+      "aid": {
+        "kind": "parent",
+        "text": "What doesn't fit in the story:\nthere's nobody on the ice, yet they're dodging other skaters (and at the end they're on their own again)\nthe tea is steaming, and a moment later it's ice cold\nthe pond is frozen right to the bottom, yet a duck is swimming in it\nducklings hatch in spring, not in the middle of winter"
+      },
+      "purpose": "Noticing that something in a text doesn't make sense",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "First there was nobody there and then they had to dodge the skaters. It can't be both.",
+          "why": "The child found the contradiction and put the two clashing sentences side by side.",
+          "next": "Those two sentences can't both be true. Did you notice straight away, or did it take a moment?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The pond was frozen right to the bottom, so how could a duck swim in it?",
+          "why": "The child linked a fact from the beginning with a sentence near the end of the story.",
+          "next": "You kept the beginning in your head right to the end. Did you find anything else?"
+        },
+        {
+          "tier": "partial",
+          "quote": "That tea was a bit weird.",
+          "why": "The child senses a problem in the right place, but can't yet say what exactly doesn't fit.",
+          "next": "You stopped at the tea. What was it like at first, and what was it like when Oliver drank it?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Something about the duck.",
+          "why": "The place is right, but what it clashes with is missing.",
+          "next": "Something's not right with that duck. What did we find out about the pond at the very beginning?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nothing, it was all fine.",
+          "why": "The child followed the story but didn't check whether the sentences go together. That's common at this age.",
+          "next": "Nonsense hides well, even grown-ups miss it. I'll read just the bit about the tea again, and you put your hand up if something's odd, all right?"
+        },
+        {
+          "tier": "needs",
+          "quote": "They went out in the cold, and you shouldn't.",
+          "why": "The child is judging what's right to do, not whether sentences in the story clash.",
+          "next": "You do need to wrap up warm. Now let's look for two things that can't both be true: was the pond empty, or full of people?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "I'll read you the story again, more slowly this time. Can you find another place that doesn't fit?",
+      "aid": {
+        "kind": "parent",
+        "text": "What doesn't fit in the story:\nthere's nobody on the ice, yet they're dodging other skaters (and at the end they're on their own again)\nthe tea is steaming, and a moment later it's ice cold\nthe pond is frozen right to the bottom, yet a duck is swimming in it\nducklings hatch in spring, not in the middle of winter"
+      },
+      "purpose": "Going back to the text and checking understanding on purpose",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The pond was frozen right to the bottom and there was still a duck swimming in it. It can't, there wasn't any water.",
+          "why": "The child linked two places that are far apart and explained why they rule each other out.",
+          "next": "Those two sentences are a long way apart, and you put them together. How did you manage to remember the beginning?"
+        },
+        {
+          "tier": "strong",
+          "quote": "There was nobody there at the start, but then they were dodging people. And at the end he says they were on their own again!",
+          "why": "The child named the contradiction precisely and noticed that it comes back.",
+          "next": "You found it at the beginning and at the end. What would we have to change in the story to make it fit?"
+        },
+        {
+          "tier": "partial",
+          "quote": "That duck's weird.",
+          "why": "The child found the right place, but didn't say what it clashes with.",
+          "next": "The duck again, you're on its trail. What did the very first sentence tell us about the pond?"
+        },
+        {
+          "tier": "partial",
+          "quote": "You get ducklings in spring, not in winter.",
+          "why": "The child found real nonsense using what they know about the world. The next step is finding two sentences in the story that clash.",
+          "next": "You know when ducklings hatch, and it isn't now. And what was that duck swimming in, if the pond was frozen right to the bottom?"
+        },
+        {
+          "tier": "needs",
+          "quote": "There's nothing else in there.",
+          "why": "The child stopped searching early. A shorter piece will help.",
+          "next": "Let's take just one little bit: \"There was nobody on the ice.\" And then: \"They had to dodge the other skaters.\" What do you make of that?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know, there was loads of it.",
+          "why": "The text is long for one listen. It needs splitting up.",
+          "next": "It is a lot, so here are just two bits: \"The pond had frozen right down to the bottom\" and \"A duck was swimming in the pond.\" Can both be true?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Let's take the tea. Why can't it be steaming hot and ice cold?",
+      "aid": {
+        "kind": "read",
+        "text": "It was so hot that steam was coming off it.\nOliver drank the whole lot in one gulp, because it was ice cold."
+      },
+      "purpose": "Explaining why two statements can't both be true at once",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Because if it's steaming it's hot, and it can't be ice cold a minute later. It'd have to stand outside for ages.",
+          "why": "The child explains the contradiction and offers a condition that would make it true.",
+          "next": "You even know what would have to happen for it to fit. How could we change that sentence to put it right?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Hot's the opposite of ice cold. It's one or the other.",
+          "why": "The child says clearly that these are opposites.",
+          "next": "One or the other. Which of the two should we keep, so that the story makes sense?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Because he'd burn himself.",
+          "why": "The child is thinking about what hot tea does, but doesn't mention the other sentence.",
+          "next": "Hot tea would burn him, yes. And what does it say a moment later, how could he drink it so fast?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Because it's silly.",
+          "why": "The child knows it doesn't fit, but hasn't given the reason yet.",
+          "next": "It sounds odd to me too, so help me say why. What's tea like when there's steam coming off it?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Tea can be cold. I like iced tea.",
+          "why": "The child is drawing on their own experience and missed that it's the same tea in the story.",
+          "next": "Iced tea does exist, you're right. But Oliver only had one lot of tea with him, so what sort of tea has steam coming off it?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know.",
+          "why": "The child needs to hear the two sentences one right after the other.",
+          "next": "Here are just those two bits: \"It was so hot that steam was coming off it\" and \"it was ice cold\". What goes through your mind?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Think back to the moment when something in the story stopped making sense. What went through your head?",
+      "purpose": "Noticing your own \"I don't understand\" signal",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I was just listening normally and then I thought, hang on, there wasn't anybody there. And I had to go back.",
+          "why": "The child describes the moment they noticed the problem and what they did about it.",
+          "next": "That \"hang on\" was you checking whether you understood. Where else could it come in handy?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I was imagining it and the picture didn't go together.",
+          "why": "The child describes a strategy: a mental picture used to check the text.",
+          "next": "So the film in your head got stuck. Which bit did it get stuck on?"
+        },
+        {
+          "tier": "partial",
+          "quote": "It felt weird.",
+          "why": "The child caught the feeling but can't describe it more closely.",
+          "next": "\"Weird\" is just the signal we're looking for. What was it more like: a question mark, a red light, or something else?"
+        },
+        {
+          "tier": "partial",
+          "quote": "When the duck came.",
+          "why": "The child knows when it happened, but not yet what was going on in their head.",
+          "next": "So it was at the duck. What did you think right then, if you say it out loud?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know, I just did.",
+          "why": "Watching your own thinking is new and difficult.",
+          "next": "Thoughts are quick, so let's try and catch one. I'll read the sentence about the duck, and you say the first thing that pops into your head."
+        },
+        {
+          "tier": "needs",
+          "quote": "You told me.",
+          "why": "The child gives the discovery to the parent, not to their own thinking.",
+          "next": "I only said the words, the thinking was yours. If I say \"steam was coming off it\" and then \"it was ice cold\", when do you think \"hang on\"?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Why do you think people often don't notice nonsense like this at all?",
+      "purpose": "Thinking about how attention and understanding work",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Because they just keep listening and don't think if it goes with what came before.",
+          "why": "The child got to the heart of it: new information has to be compared with the old.",
+          "next": "So you have to compare it with what came before. What tip would you give someone who wants to spot a mistake?"
+        },
+        {
+          "tier": "strong",
+          "quote": "They think if somebody's reading it out, it must be true.",
+          "why": "The child sees that trusting the storyteller switches the checking off.",
+          "next": "It's easy to believe whoever's reading. Could a book or a grown-up get it wrong too, and how would you find out?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Because they're not paying attention.",
+          "why": "The answer is heading the right way, but it's general.",
+          "next": "Paying attention, then. But what to: every single word, or whether the sentences go together?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Because it's long.",
+          "why": "The child names the load on memory, but hasn't finished saying why.",
+          "next": "In a long story it's easy to lose the beginning. What would help us remember how it started?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Because they're stupid.",
+          "why": "The child is judging people instead of explaining what happens when we listen.",
+          "next": "It happens to everyone, me included. What do you think your head's busy with when you just want to know what happens next?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know, I notice everything.",
+          "why": "The child is confident, but isn't thinking about the reason yet.",
+          "next": "Let's try it out together, then. What did Oliver tell Mum when they got home, and does it fit with the middle of the story?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Are there times at school when you're listening but you don't understand? What can you do when that happens?",
+      "purpose": "Taking the skill to school: noticing you don't understand and doing something about it",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "In maths. Next time I can put my hand up and say exactly which bit I got lost at.",
+          "why": "The child has a real situation and a definite step.",
+          "next": "\"I got lost at this bit\" shows your teacher where to start. How would you say it in that maths lesson?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Yeah, I go back and read it again, slower.",
+          "why": "The child knows a strategy that works: going back and slowing down.",
+          "next": "Going back and slowing down, that's two steps. How can you tell when it's time to go back?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Yes, in English.",
+          "why": "The child remembered a situation, but what to do about it is missing.",
+          "next": "Thanks for telling me. What wasn't clear, one word or the whole task?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I ask.",
+          "why": "The step is good and can be made more exact.",
+          "next": "You ask, and that can take courage. Who will you ask, and what's the first thing you'll say?"
+        },
+        {
+          "tier": "needs",
+          "quote": "No, I always understand.",
+          "why": "The child may not want to admit to not understanding something, or hasn't noticed it.",
+          "next": "It still happens to me sometimes, and then I say, \"Could you explain that again, please?\" What could someone say at school?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nothing, I just wait till it's over.",
+          "why": "The child has no strategy yet and waits.",
+          "next": "Lots of people do that. Let's pick one small thing to try next time: putting your hand up, or drawing a question mark in the margin?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Today we were listening out for the moment when your head says, \"Hang on, that doesn't fit.\" When you hear it, you haven't done anything wrong. It's your head checking whether it understands. Tomorrow, tell me if you heard it at school too.",
+  "takeaway": "When something doesn't fit, say \"hang on\" and go back a little way.",
+  "research": "E. Markman (1979) found that schoolchildren missed even obvious contradictions in a text, although they knew all the facts they needed. When they were told beforehand that there might be a problem in the text, more of them noticed the contradiction, especially the sixth-graders. That's why you tell your child in advance that something won't fit. The study doesn't show whether children then start noticing mistakes on their own.",
+  "stimulusKind": "read"
+}

@@ -1,0 +1,300 @@
+{
+  "slug": "cv-35",
+  "n": 35,
+  "lang": "sk",
+  "area": "sounds",
+  "title": "Reportér Rudo a popletené správy",
+  "format": "Hra s vetami",
+  "ageMin": 8,
+  "ageMax": 11,
+  "time": "10–12 min",
+  "frameworks": [
+    "Metakognitívne reflexívne otázky",
+    "Zóna najbližšieho vývinu a postupná opora"
+  ],
+  "skills": [
+    "Porozumenie vetám",
+    "Povedať to vlastnými slovami",
+    "Overovanie významu"
+  ],
+  "materials": "Žiadne",
+  "setup": "Reportér Rudo píše správy zo sídliska. Každú napíše dvakrát: najprv rýchlo a potom krajšie, lebo chce byť slávny. Lenže pri tom krášlení občas zmení aj to, čo sa naozaj stalo. Minule mu vyšlo, že poštár pohrýzol psa. Poštár sa potom dva dni hanbil vyjsť z domu.\n\nDnes šéfuješ novinám ty. Ja budem čítať a ty strážiš, či krajšia správa hovorí to isté ako tá prvá.",
+  "stimulusLabel": "Ako hrať",
+  "stimulus": "Rudove správy nájdete vždy pri otázke, ku ktorej patria. Čítajte ich obyčajným hlasom a žiadne slovo nezdôraznite. Dôraz by odpoveď prezradil.\n\nV slovenčine zvyčajne nerozhoduje o tom, kto komu čo urobil, poradie slov, ale ich tvar (pes a psa, mačka a mačku). Vopred to neprezrádzajte, dieťa na to môže prísť samo.\n\nDieťaťu okolo ôsmich rokov stačia prvé štyri otázky a posledná. Chyták v piatej si nechajte na inokedy.",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Šéfuješ novinám. Čo si budeš v Rudových správach všímať, aby bolo jasné, či obe hovoria to isté?",
+      "purpose": "Naplánovať si, podľa čoho porovnať dve vety",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Kto to urobil a komu. Aby to neotočil ako s tým poštárom.",
+          "why": "Dieťa sa chystá sledovať, kto čo robí, nie len slová.",
+          "next": "Budeš strážiť, kto komu čo urobil. Podľa čoho to vo vete spoznáš?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Predstavím si to ako film a pozriem sa, či sú oba filmy rovnaké.",
+          "why": "Dieťa chce porovnávať to, čo sa stalo, nie to, ako veta vyzerá.",
+          "next": "Dva filmy vedľa seba. Na čo sa v nich pozrieš najprv?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Či sú tam rovnaké slová.",
+          "why": "Slová sú dobrý začiatok, samy však o význame nerozhodnú.",
+          "next": "Slová sa porovnať dajú. A môžu mať dve vety rovnaké slová, a predsa hovoriť niečo iné?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Či je to pravda.",
+          "why": "Dieťa myslí na pravdivosť správy, my porovnávame dve vety.",
+          "next": "To má šéf novín strážiť vždy. My sme pri tom však neboli, máme len dve vety. Ako ich porovnáš?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, ja noviny nečítam.",
+          "why": "Úloha je pre dieťa zatiaľ príliš vzdialená.",
+          "next": "Ani netreba. Skúsme spolu toho poštára. Stalo sa: „Pes pohrýzol poštára.“ Rudo napísal: „Poštár pohrýzol psa.“ Čo sa zmenilo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Či tam nemá chyby.",
+          "why": "Dieťa myslí na pravopis, nie na význam.",
+          "next": "Čiarky sa dajú opraviť potom. Nás zaujíma, čo sa stalo. Skúsme to spolu: čo sa môže v správe popliesť, aj keď je bez chybičky?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Túto správu napísal Rudo až trikrát. Ktoré dve verzie hovoria to isté? Ako to vieš?",
+      "purpose": "Porovnať vety podľa významu, nie podľa poradia slov",
+      "aid": {
+        "kind": "read",
+        "text": "1. Pes naháňal mačku.\n2. Mačku naháňal pes.\n3. Mačka naháňala psa."
+      },
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Prvá a druhá. V oboch je mačku, takže ju naháňajú. V tretej je mačka a naháňa ona.",
+          "why": "Dieťa si všimlo tvar slova a vie, čo prezrádza.",
+          "next": "Pomohol ti rozdiel medzi mačka a mačku. A čo sa v tretej správe stalo so slovom pes?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Prvé dve. Uteká v nich mačka a v tretej pes. Je jedno, kto je vo vete prvý.",
+          "why": "Dieťa porovnalo dej a zistilo, že poradie slov ho nezmenilo.",
+          "next": "Poradie o tom teda nerozhoduje. Čo potom vo vete prezradí, kto koho naháňa?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Prvá a druhá.",
+          "why": "Dvojica sedí, vysvetlenie chýba.",
+          "next": "Áno, tieto dve. Kto v nich uteká a podľa čoho to vieš?"
+        },
+        {
+          "tier": "partial",
+          "quote": "V tretej naháňa mačka psa. To je divné.",
+          "why": "Dieťa presne rozumie tretej správe, s ostatnými ju ešte neporovnalo.",
+          "next": "Aj také mačky sa nájdu. V tretej teda uteká pes. A kto uteká v prvej a kto v druhej?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Všetky tri. Naháňajú sa tam pes a mačka.",
+          "why": "Dieťa počúva, kto v správe je, ešte nie, kto čo robí.",
+          "next": "Sú tam stále tí istí dvaja, to áno. Zahrajme si prvú správu rukami: jedna je pes, druhá mačka. Ktorá uteká?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Druhá a tretia, lebo sa začínajú mačkou.",
+          "why": "Dieťa sa opiera o to, čo stojí vo vete na začiatku.",
+          "next": "Začínajú sa naozaj podobne. Vypočujme si spolu ešte raz len druhú: „Mačku naháňal pes.“ Kto v nej uteká?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Ďalšie tri správy, tentoraz o koláči. Kto má koláč na konci v každej z nich?",
+      "purpose": "Sledovať, kto dáva a kto dostáva, aj keď sa zmení poradie slov",
+      "aid": {
+        "kind": "read",
+        "text": "1. Babka dala susedke koláč.\n2. Susedke dala koláč babka.\n3. Babke dala koláč susedka."
+      },
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "V prvej a druhej susedka, v tretej babka. Keď je tam susedke, tak ho dostala ona.",
+          "why": "Dieťa našlo v slove znamenie, kto dostáva, a použilo ho vo všetkých správach.",
+          "next": "Slovo susedke ti prezradilo, kto dostáva. Ktoré slovo to prezradí v tretej správe?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Susedka, susedka, babka. Stále som sa pýtal: komu dala?",
+          "why": "Dieťa si vymyslelo kontrolnú otázku a držalo sa jej.",
+          "next": "Otázka „komu?“ ti správy roztriedila. Aká otázka by pomohla pri psovi a mačke?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Susedka.",
+          "why": "Platí to pre prvé dve správy, tretia je iná.",
+          "next": "V prvej určite. Vypočuj si ešte raz tretiu: „Babke dala koláč susedka.“ U koho je koláč teraz?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Raz susedka a raz babka.",
+          "why": "Dieťa vie, že sa to mení, ešte nepovedalo kde.",
+          "next": "Áno, koláč cestuje. V ktorej správe skončí u babky? Podľa čoho to spoznáš?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Babka, lebo babky pečú koláče.",
+          "why": "Dieťa odpovedá podľa skúsenosti, nie podľa vety.",
+          "next": "To babky robia. Teraz však počúvajme len Ruda: „Babka dala susedke koláč.“ Zahrajme si to, ty si babka. Komu ho podávaš?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Už sa v tom strácam.",
+          "why": "Tri podobné vety za sebou sú veľa naraz.",
+          "next": "Nečudujem sa, veľmi sa podobajú. Vezmime spolu len jednu: „Susedke dala koláč babka.“ Kto v nej čaká s prázdnym tanierom?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Rudo napísal: „Kým sa Eva obula, autobus odišiel.“ Povedz to svojimi slovami. A teraz moja verzia: „Eva stihla autobus.“ Sedí?",
+      "purpose": "Povedať vetu inak a overiť, či význam zostal",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Eva sa obúvala a autobus jej zatiaľ ušiel. Tvoja verzia nesedí, nestihla ho.",
+          "why": "Dieťa zmenilo slová, dej zachovalo a cudziu verziu s ním porovnalo.",
+          "next": "Iné slová a ten istý dej. Ktoré slovo v Rudovej vete prezradilo, že autobus bol rýchlejší?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Nesedí! Keď sa doobúvala, autobus už bol preč. V novinách by ťa vyhodili.",
+          "why": "Dieťa si zoradilo, čo sa stalo skôr a čo neskôr.",
+          "next": "Usvedčilo ma to, čo bolo skôr a čo potom. Ako mám svoju vetu opraviť, aby ma nevyhodili?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Nesedí.",
+          "why": "Úsudok je správny, chýba, o čo sa opiera.",
+          "next": "Súhlasím, nesedí. Čo sa podľa Ruda stalo skôr: obula sa Eva, alebo odišiel autobus?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Kým sa Eva obula, autobus odišiel preč.",
+          "why": "Dieťa vetu takmer zopakovalo, vlastné slová ešte nenašlo.",
+          "next": "Dej zostal, slová skoro tiež. Čo by Eva povedala v škole, keby vysvetľovala, prečo mešká?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Sedí. Obula sa a išla autobusom.",
+          "why": "Dieťa si dej doplnilo podľa toho, ako to zvyčajne býva.",
+          "next": "Tak to väčšinou býva. Zahrajme si to: ty si Eva a obúvaš sa, ja som autobus a odchádzam. Kde som, keď vstaneš?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Čo znamená kým?",
+          "why": "Dieťa presne ukázalo na slovo, ktorému nerozumie.",
+          "next": "To slovo je tu dôležité. Skúsme ho spolu inde: „Kým Peter prišiel, polievka vychladla.“ Akú polievku Peter jedol?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Pozor, chyták: „Mačiatko hľadalo dievča.“ Kto koho hľadal? Ako by to mal Rudo napísať, aby to bolo každému jasné?",
+      "purpose": "Zistiť, že pravidlo niekedy nestačí, a vetu spresniť",
+      "aid": {
+        "kind": "parent",
+        "text": "Veta sa dá pochopiť oboma spôsobmi. Slová dievča a mačiatko v nej majú rovnaký tvar, či hľadajú, alebo ich niekto hľadá.\nJasné by to bolo napríklad takto: „Mačiatko sa stratilo a dievča ho hľadalo.“"
+      },
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Môže to byť aj tak, aj tak. Mačiatko sa nemení ako mačka a mačku.",
+          "why": "Dieťa našlo dôvod, prečo sa pravidlo tentoraz nedá použiť.",
+          "next": "Tvar slova tu nepomôže a ty vieš prečo. Čo by mal Rudo do vety pridať?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Asi dievča hľadalo. Mal napísať: Dievča išlo hľadať svoje mačiatko.",
+          "why": "Dieťa vybralo pravdepodobnejší význam a vetu spresnilo.",
+          "next": "V tvojej vete je hneď jasné, kto hľadá. Čo v nej urobilo poriadok?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hľadá mačiatko, lebo je prvé.",
+          "why": "Dieťa siahlo po poradí slov. Je to jedna z dvoch možností.",
+          "next": "Môže to tak byť. Pri psovi a mačke však poradie nerozhodovalo. Dá sa táto veta pochopiť aj naopak?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Dievča. Mačiatka nikoho nehľadajú.",
+          "why": "Dieťa sa oprelo o skúsenosť, druhú možnosť zatiaľ nevidí.",
+          "next": "Poradila ti skúsenosť. A keby to bolo veľmi verné mačiatko? Mohla by tá istá veta platiť aj opačne?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, je to divné.",
+          "why": "Dieťa cíti, že niečo nesedí, ale nevie čo.",
+          "next": "Aj mne príde divná. Predstavme si dva obrázky: na jednom hľadá dievča, na druhom mačiatko. Ku ktorému sa veta hodí?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Hľadali sa navzájom.",
+          "why": "Dieťa nejasnú vetu vyriešilo tak, že obe možnosti spojilo.",
+          "next": "To by bol pekný koniec. Rudo však videl hľadať len jedného. Skúsme to spolu: kto všetko by to mohol byť?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Čo ti dnes pri Rudových správach najviac pomáhalo? A ako si v škole overíš, že správne rozumieš dlhému pokynu?",
+      "purpose": "Pomenovať, čo pomohlo, a použiť to v škole",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Povedať si to po svojom. Aj pokyn si tak poviem v hlave, a keď mi kúsok chýba, opýtam sa.",
+          "why": "Dieťa pomenovalo, čo mu pomohlo, a vie, ako to využije v škole.",
+          "next": "Povieš si to po svojom a hneď vidno, čo chýba. Pri ktorom predmete by sa to zišlo najviac?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Porovnávať tie vety. V škole poviem Lene, ako som to pochopila, a ona mi povie, či to má rovnako.",
+          "why": "Dieťa si význam overuje porovnaním dvoch verzií.",
+          "next": "Porovnáte si dve verzie ako dnes Rudove správy. Čo urobíte, keď nebudú rovnaké?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Spýtam sa pani učiteľky.",
+          "why": "Opýtať sa pomáha, otázka však môže byť presnejšia.",
+          "next": "To sa dá vždy. Ako sa jej spýtaš, aby vedela, ktorej časti nerozumieš?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Že som dobre počúval. V škole budem tiež.",
+          "why": "Dieťa myslí na počúvanie, kontrola po ňom ešte chýba.",
+          "next": "Tým sa to začína. A podľa čoho potom zistíš, či ti niečo neušlo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Pozriem sa, čo robia ostatní.",
+          "why": "Dieťa sa spolieha na druhých, vlastná kontrola zatiaľ chýba.",
+          "next": "To robia aj dospelí. Skúsme spolu ešte iný spôsob. „Po večeri odlož tanier a priprav si tašku.“ Ako to povieš po svojom?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ja vždy všetko pochopím.",
+          "why": "Dieťa si je isté a kontrolu nepovažuje za potrebnú.",
+          "next": "Niekedy je popletený aj pokyn. Skúsme jeden: „Prines mi tú vec odtiaľ.“ Na čo by sa bolo treba spýtať?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Dnes sa ukázalo, že dve vety môžu mať skoro rovnaké slová, a predsa hovoriť niečo iné. A že iné slová môžu povedať to isté. Šéf novín sa preto pýta: „Čo sa vlastne stalo?“ Aj dlhý pokyn si môžeš povedať ešte raz svojimi slovami.",
+  "takeaway": "Keď dostaneš dlhý pokyn, povedz si ho ešte raz svojimi slovami.",
+  "research": "V slovenskom výskume absolvovalo 50 štvrtákov so slabšími výsledkami 30 stretnutí vo dvojiciach, ktoré viedol vyškolený dospelý. Okrem iného na nich hovorili vety inými slovami (Kovalčíková a kol., 2024). V slovnej zásobe a dopĺňaní viet urobili väčší pokrok než deti v dvoch porovnávaných skupinách, no začínali nižšie, takže ich možno len dobiehali. Čítanie s porozumením výskum nemeral a neskúšal ani túto hru, ani rozhovor s rodičom.",
+  "stimulusKind": "parent"
+}

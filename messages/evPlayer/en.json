@@ -51,7 +51,9 @@
       "a4": "What new idea did you have today?",
       "a5": "Where could you use this tomorrow?"
     },
-    "askLabel": "One more question to ask"
+    "askLabel": "One more question to ask",
+    "weekLabel": "A sentence for this week",
+    "weekFoot": "You will also find it on the Exercises screen."
   },
   "record": {
     "label": "Start recording",
@@ -59,5 +61,10 @@
     "toast": "We are preparing recording and evaluation of the answers.",
     "aria": "Start recording – coming soon"
   },
-  "goal": "Goal: {what}"
+  "goal": "Goal: {what}",
+  "heard": "My child answered",
+  "wait": "Give them time. Count to five in your head.",
+  "pickToolbar": "Choose the closest answer",
+  "aidAgain": "Read it again",
+  "aidParentAgain": "For you"
 }

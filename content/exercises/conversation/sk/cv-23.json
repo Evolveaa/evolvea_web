@@ -20,12 +20,16 @@
   "materials": "Žiadne",
   "setup": "Niektoré slová sú ako herci, ktorí hrajú dve postavy: vyzerajú stále rovnako, a predsa zakaždým znamenajú niečo iné. Dnes budeme hľadať obe ich tváre a zistíme, prečo sú vtipy vtipné.",
   "stimulusLabel": "Hra",
-  "stimulus": "SLOVÁ S DVOMA TVÁRAMI (pre vás, nech viete, čo hľadáte)\nzámok: veľké sídlo, v ktorom býval kráľ alebo gróf; aj vec na dverách\nlist: rastie na strome; aj posiela sa poštou\nkoruna: na hlave kráľa; aj konáre a listy stromu; aj peniaze v Česku\noko: vidíme ním; aj na pančuche, keď sa zatrhne\nhlava: časť tela; aj hlava kapusty\n\nDVA VTIPY\n1. Prečo išiel strom na poštu? Lebo mal veľa listov.\n2. „Ocko, nefunguje mi myš!“ – „Tak jej daj kúsok syra.“",
+  "stimulus": "Budete hľadať slová, ktoré znejú rovnako, a predsa znamenajú dve rôzne veci. Začnete jedným slovom a jednou vetou, potom prídu dva vtipy a nakoniec dieťa vymyslí vlastné vety.\n\nVýznamy slov nájdete vždy pri otázke. Druhý význam hneď neprezrádzajte, dieťa naň často príde samo.",
   "questions": [
     {
       "type": "open",
       "text": "Poviem ti slovo „zámok“. Čo všetko to môže byť?",
       "purpose": "Uvedomiť si, že jedno slovo môže mať viac významov",
+      "aid": {
+        "kind": "parent",
+        "text": "Zámok je veľké sídlo, v ktorom býval kráľ alebo gróf.\nZámok je aj na dverách alebo na bicykli."
+      },
       "answers": [
         {
           "tier": "strong",
@@ -61,7 +65,7 @@
           "tier": "needs",
           "quote": "Neviem, čo to je.",
           "why": "Slovo je pre dieťa nové.",
-          "next": "Nevadí. Čo je na dverách, aby k nám nikto nevošiel? A v akom veľkom dome býva princezná z rozprávky? Obe veci sa volajú rovnako: zámok."
+          "next": "Nevadí, nájdime to spolu. Čo je na dverách, aby k nám nikto nevošiel? A v akom veľkom dome býva princezná z rozprávky?"
         }
       ]
     },
@@ -69,6 +73,10 @@
       "type": "open",
       "text": "Počúvaj vetu: „Janko našiel krásny list.“ Aký list našiel? Ako to môžeme zistiť?",
       "purpose": "Všimnúť si nejednoznačnosť a hľadať súvislosti",
+      "aid": {
+        "kind": "parent",
+        "text": "List rastie na strome.\nList sa aj posiela poštou."
+      },
       "answers": [
         {
           "tier": "strong",
@@ -104,7 +112,7 @@
           "tier": "needs",
           "quote": "Neviem, nebol som tam.",
           "why": "Dieťa berie otázku ako otázku na fakt.",
-          "next": "To je vlastne veľmi dobrá odpoveď, naozaj to nevieme. Aké dva rôzne listy to však mohli byť?"
+          "next": "Máš pravdu, naozaj to nevieme. Skúsme spolu vymyslieť, aké dva rôzne listy to mohli byť."
         }
       ]
     },
@@ -117,7 +125,7 @@
           "tier": "strong",
           "quote": "Lebo listy má na konároch, ale na poštu sa nosia tie papierové. Je to to isté slovo.",
           "why": "Dieťa drží v hlave oba významy a vysvetlí, ako sa stretli.",
-          "next": "Krásne vysvetlené! Vtip skočí z jednej tváre slova na druhú. Skúsme spolu ďalší: zavolali zámočníka opraviť zámok a on priviezol tehly. Čo si poplietol?"
+          "next": "Vidíš oba listy naraz. Skúsme ďalší vtip: zámočníka zavolali opraviť zámok a on priviezol tehly. Čo si poplietol?"
         },
         {
           "tier": "strong",
@@ -198,6 +206,10 @@
       "type": "open",
       "text": "Teraz ty: vyber si slovo „koruna“, „oko“ alebo „hlava“ a povedz dve vety, v každej nech znamená niečo iné.",
       "purpose": "Samostatne použiť dva významy",
+      "aid": {
+        "kind": "parent",
+        "text": "koruna: na hlave kráľa, konáre a listy stromu, peniaze v Česku\noko: vidíme ním, a beží aj na pančuche\nhlava: časť tela, a aj hlava kapusty"
+      },
       "answers": [
         {
           "tier": "strong",
@@ -209,7 +221,7 @@
           "tier": "strong",
           "quote": "Bolí ma hlava. V obchode sme kúpili hlavu kapusty.",
           "why": "Dieťa našlo menej zjavný druhý význam.",
-          "next": "Hlava kapusty, výborne! Čo majú tieto dve hlavy spoločné, že sa volajú rovnako?"
+          "next": "Hlavu má aj kapusta! Čo majú tieto dve hlavy spoločné, že sa volajú rovnako?"
         },
         {
           "tier": "partial",
@@ -241,6 +253,10 @@
       "type": "distancing",
       "text": "Stalo sa ti už nedorozumenie, lebo nejaké slovo malo dva významy? Ako to bolo?",
       "purpose": "Prepojiť hru so skutočným nedorozumením",
+      "aid": {
+        "kind": "parent",
+        "text": "Hádanka do zálohy: Čo má zuby, ale nehryzie?\nRiešenie: hrebeň alebo píla"
+      },
       "answers": [
         {
           "tier": "strong",
@@ -252,7 +268,7 @@
           "tier": "strong",
           "quote": "Áno, a vtedy som sa spýtal: „Aký myslíš?“",
           "why": "Dieťa pozná účinný spôsob, ako nedorozumenie vyriešiť.",
-          "next": "„Aký myslíš?“ je výborná otázka. Kedy by sa ti zišla v škole?"
+          "next": "„Aký myslíš?“ je krátka otázka a hneď je jasno. Kedy by sa ti zišla v škole?"
         },
         {
           "tier": "partial",
@@ -275,13 +291,14 @@
         {
           "tier": "needs",
           "quote": "Ja rozumiem všetkému.",
-          "why": "Dieťa si nepochopenie možno nevšimlo. (Riešenie hádanky: hrebeň alebo píla.)",
+          "why": "Dieťa si nepochopenie možno nevšimlo. Pomôže hádanka, ktorú máte pri otázke.",
           "next": "Tak ťa vyskúšam: čo má zuby, ale nehryzie? A aké zuby to sú?"
         }
       ]
     }
   ],
   "wrapup": "Slová nám dnes ukázali obe svoje tváre. Keď niečomu nebudeš rozumieť, skús si povedať: „Nemá to slovo ešte jeden význam?“ A zajtra mi povedz jedno slovo s dvoma tvárami, ktoré objavíš.",
-  "research": "N. Yuillová (2009) nechala sedem- až deväťročné deti vo dvojiciach rozoberať hádanky a vtipy s dvojakým významom. Ich čítanie s porozumením sa zlepšilo viac než u detí bez tréningu, a to tým viac, čím častejšie počas stretnutí vysvetľovali oba významy naraz. Preto otázky vedú k vysvetleniu, prečo je vtip vtipný.",
+  "takeaway": "Keď ti nejaké slovo nesedí, spýtaj sa: „Ako to myslíš?“",
+  "research": "N. Yuillová (2009) nechala sedem- až deväťročné deti vo dvojiciach rozoberať hádanky a vtipy s dvojakým významom. Ich čítanie s porozumením sa zlepšilo viac než u detí bez tréningu, a to tým viac, čím častejšie počas stretnutí vysvetľovali oba významy naraz. Bolo to viac stretnutí so spolužiakom, jedna hra doma taký výsledok sľúbiť nemôže.",
   "stimulusKind": "parent"
 }

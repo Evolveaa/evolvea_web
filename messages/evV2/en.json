@@ -102,7 +102,8 @@
       "feelings": "Understanding yourself and others",
       "sounds": "Playing with words and sounds",
       "thinking": "What I know, what I guess, what helps me"
-    }
+    },
+    "week": "A sentence for this week"
   },
   "progress": {
     "kicker": "Progress · {name}",
@@ -247,7 +248,7 @@
     "tiersTitle": "It is not a grade.",
     "qtypesLabel": "Questions",
     "researchLabel": "What it stands on",
-    "researchTitle": "Proven methods",
+    "researchTitle": "What the research says",
     "sourcesOpen": "Show all references",
     "why": "What it is based on",
     "pillar1": "Your child talks, you ask.",

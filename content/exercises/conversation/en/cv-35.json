@@ -1,0 +1,300 @@
+{
+  "slug": "cv-35",
+  "n": 35,
+  "lang": "en",
+  "area": "sounds",
+  "title": "Rory the Reporter and the Muddled News",
+  "format": "Sentence game",
+  "ageMin": 8,
+  "ageMax": 11,
+  "time": "10–12 min",
+  "frameworks": [
+    "Metacognitive reflective questioning",
+    "Zone of Proximal Development & scaffolding"
+  ],
+  "skills": [
+    "Understanding sentences",
+    "Saying it in your own words",
+    "Checking meaning"
+  ],
+  "materials": "None",
+  "setup": "Rory the reporter writes the local news. He writes every story twice: quickly first, and then more grandly, because he wants to be famous. The trouble is that while he's making it grand, he sometimes changes what really happened. Last time he reported that the postman had bitten the dog. The postman was too embarrassed to leave the house for two days.\n\nToday you're the editor of the newspaper. I'll read, and you check whether the grand version says the same thing as the first one.",
+  "stimulusLabel": "How to play",
+  "stimulus": "You'll find Rory's stories next to the question they belong to. Read them in your normal voice and don't stress any word. Stress would give the answer away.\n\nIn English the order of the words usually tells us who did what to whom, but little words such as \"was\" and \"by\" can turn it round. Don't explain this first; your child may work it out alone.\n\nFor a child of about eight, the first four questions and the last one are enough. Save the trick in question five for another time.",
+  "questions": [
+    {
+      "type": "open",
+      "text": "You're the editor. What will you look out for in Rory's stories, so we know whether both say the same thing?",
+      "purpose": "Planning how to compare two sentences",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Who did it and who to. So he doesn't turn it round like with the postman.",
+          "why": "The child is getting ready to follow who does what, not just the words.",
+          "next": "You'll be checking who did what to whom. How will you spot that in a sentence?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I'll imagine it like a film and see if both films are the same.",
+          "why": "The child wants to compare what happened, not what the sentence looks like.",
+          "next": "Two films side by side. What will you look at first in them?"
+        },
+        {
+          "tier": "partial",
+          "quote": "If the same words are there.",
+          "why": "Words are a good start, but on their own they don't decide the meaning.",
+          "next": "We can compare the words. And can two sentences have the same words and still say something different?"
+        },
+        {
+          "tier": "partial",
+          "quote": "If it's true.",
+          "why": "The child is thinking about whether the news is true; we're comparing two sentences.",
+          "next": "An editor should always watch for that. But we weren't there, we only have two sentences. How will you compare them?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know, I don't read newspapers.",
+          "why": "The task is still too far away for the child.",
+          "next": "You don't need to. Let's try the postman together. What happened: \"The dog bit the postman.\" Rory wrote: \"The postman bit the dog.\" What changed?"
+        },
+        {
+          "tier": "needs",
+          "quote": "If there are any mistakes in it.",
+          "why": "The child is thinking of spelling, not meaning.",
+          "next": "We can fix the commas later. We want to know what happened. Let's try together: what could get muddled in a story even when the spelling is perfect?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Rory wrote this story three times. Which two versions say the same thing? How do you know?",
+      "purpose": "Comparing sentences by meaning, not by which words come first",
+      "aid": {
+        "kind": "read",
+        "text": "1. The dog chased the cat.\n2. The cat was chased by the dog.\n3. The cat chased the dog."
+      },
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "One and two. In the second one it says was chased by, so the cat is running away.",
+          "why": "The child noticed the little words and knows what they give away.",
+          "next": "The words \"was\" and \"by\" helped you. What would happen to the second story if they fell out?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The first two. The cat's running away in them, and in the third it's the dog. It doesn't matter who comes first.",
+          "why": "The child compared what happened and found that starting with the cat didn't change it.",
+          "next": "So coming first doesn't decide it. What does tell you in the sentence who is chasing whom?"
+        },
+        {
+          "tier": "partial",
+          "quote": "One and two.",
+          "why": "The pair is right, the explanation is missing.",
+          "next": "Yes, those two. Who's running away in them, and how do you know?"
+        },
+        {
+          "tier": "partial",
+          "quote": "In the third one the cat chases the dog. That's weird.",
+          "why": "The child understands the third story exactly, but hasn't compared it with the others yet.",
+          "next": "There are cats like that. So in the third one the dog is running away. Who's running away in the first, and who in the second?"
+        },
+        {
+          "tier": "needs",
+          "quote": "All three. They've all got a dog and a cat chasing.",
+          "why": "The child hears who is in the story, not yet who does what.",
+          "next": "It's always the same two, that's right. Let's act out the first story with our hands: one's the dog, one's the cat. Which one runs away?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Two and three, because they start with the cat.",
+          "why": "The child is leaning on what comes first in the sentence.",
+          "next": "They do start the same way. Let's listen to just the second one again together: \"The cat was chased by the dog.\" Who's running away in it?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Three more stories, this time about a cake. Who has the cake at the end of each one?",
+      "purpose": "Following who gives and who gets, even when the sentence is turned round",
+      "aid": {
+        "kind": "read",
+        "text": "1. Grandma gave the neighbour a cake.\n2. The neighbour was given a cake by Grandma.\n3. The neighbour gave Grandma a cake."
+      },
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The neighbour in the first and second, Grandma in the third. Was given means she got it.",
+          "why": "The child found a sign of who receives, and used it across the stories.",
+          "next": "The words \"was given\" told you who gets it. How do you know who gets it in the third story?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Neighbour, neighbour, Grandma. I kept asking: who did it go to?",
+          "why": "The child invented a checking question and stuck with it.",
+          "next": "The question \"who to?\" sorted the stories for you. Which question would help with the dog and the cat?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The neighbour.",
+          "why": "That's true of the first two stories; the third is different.",
+          "next": "In the first one, definitely. Listen to the third one again: \"The neighbour gave Grandma a cake.\" Who has the cake now?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Sometimes the neighbour and sometimes Grandma.",
+          "why": "The child knows it changes, but hasn't said where yet.",
+          "next": "Yes, the cake travels. In which story does it end up with Grandma? How can you tell?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Grandma, because grandmas bake cakes.",
+          "why": "The child is answering from experience, not from the sentence.",
+          "next": "Grandmas do that. But let's listen only to Rory now: \"Grandma gave the neighbour a cake.\" Let's act it out, you're Grandma. Who do you hand it to?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'm getting lost in this.",
+          "why": "Three similar sentences in a row are a lot at once.",
+          "next": "I'm not surprised, they're very alike. Let's take just one together: \"The neighbour was given a cake by Grandma.\" Who's waiting there with an empty plate?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Rory wrote: \"By the time Eva had put her shoes on, the bus had left.\" Say it in your own words. And now my version: \"Eva caught the bus.\" Is that right?",
+      "purpose": "Saying a sentence differently and checking that the meaning stayed",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Eva was putting her shoes on and the bus went without her. Yours is wrong, she missed it.",
+          "why": "The child changed the words, kept what happened and compared someone else's version with it.",
+          "next": "Different words, same story. Which words in Rory's sentence gave away that the bus was quicker?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Wrong! When she'd finished her shoes, the bus was gone. They'd sack you from the paper.",
+          "why": "The child put in order what happened earlier and what later.",
+          "next": "What came first and what came next caught me out. How should I fix my sentence so they don't sack me?"
+        },
+        {
+          "tier": "partial",
+          "quote": "It's not right.",
+          "why": "The judgement is correct; what it rests on is missing.",
+          "next": "I agree, it isn't. According to Rory, what happened first: Eva had her shoes on, or the bus left?"
+        },
+        {
+          "tier": "partial",
+          "quote": "By the time Eva had her shoes on, the bus had left.",
+          "why": "The child nearly repeated the sentence and hasn't found their own words yet.",
+          "next": "The story stayed the same, and so did nearly all the words. What would Eva say at school to explain why she's late?"
+        },
+        {
+          "tier": "needs",
+          "quote": "It's right. She put her shoes on and went by bus.",
+          "why": "The child filled in the story the way it usually goes.",
+          "next": "That's how it usually goes. Let's act it out: you're Eva putting your shoes on, I'm the bus and I'm leaving. Where am I when you stand up?"
+        },
+        {
+          "tier": "needs",
+          "quote": "What does by the time mean?",
+          "why": "The child pointed to exactly the words they don't understand.",
+          "next": "Those words matter here. Let's try them somewhere else together: \"By the time Peter came, the soup had gone cold.\" What kind of soup did Peter eat?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Careful, a trick one: \"Lily tickled the monkey with the feather.\" Who had the feather? How should Rory write it so that everyone can tell?",
+      "purpose": "Finding out that a sentence can have two meanings, and making it clear",
+      "aid": {
+        "kind": "parent",
+        "text": "The sentence can be understood both ways. Lily may be tickling with the feather, or the monkey may be the one holding it.\nIt would be clear like this, for example: \"Lily picked up a feather and tickled the monkey with it.\""
+      },
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "It could be either. Lily could be tickling with it, or the monkey could be holding it.",
+          "why": "The child found both meanings in one sentence.",
+          "next": "Two pictures from one sentence. What should Rory add to it?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Probably Lily. He should have written: Lily took a feather and tickled the monkey.",
+          "why": "The child chose the more likely meaning and made the sentence clearer.",
+          "next": "In your sentence it's clear straight away who has the feather. What sorted it out?"
+        },
+        {
+          "tier": "partial",
+          "quote": "The monkey, because it's next to the feather.",
+          "why": "The child went by which words stand together. That's one of the two possibilities.",
+          "next": "It could be. Can the sentence be understood the other way too?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Lily. Monkeys don't have feathers.",
+          "why": "The child relied on experience and doesn't see the other possibility yet.",
+          "next": "Experience helped you there. And what if this monkey had just found one? Could the same sentence be about that?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know, it's weird.",
+          "why": "The child feels that something isn't right, but not what.",
+          "next": "It seems weird to me too. Let's imagine two pictures: in one Lily has the feather, in the other the monkey does. Which one does the sentence fit?"
+        },
+        {
+          "tier": "needs",
+          "quote": "They both had one.",
+          "why": "The child solved the unclear sentence by joining both possibilities.",
+          "next": "That would be a proper tickling match. But Rory saw only one feather. Let's work it out together: who could have been holding it?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "What helped you most with Rory's stories today? And at school, how will you check that you've understood a long instruction?",
+      "purpose": "Naming what helped and using it at school",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Saying it my own way. I'll do that with an instruction in my head, and if there's a bit missing, I'll ask.",
+          "why": "The child named what helped them and knows how to use it at school.",
+          "next": "You say it your own way and you can see straight away what's missing. In which subject would that be most useful?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Comparing the sentences. At school I'll tell Lena how I understood it and she'll say if she got the same.",
+          "why": "The child checks meaning by comparing two versions.",
+          "next": "You'll compare two versions, like Rory's stories today. What will you do if they aren't the same?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'll ask the teacher.",
+          "why": "Asking helps, but the question could be more exact.",
+          "next": "You can always do that. How will you ask, so she knows which part you don't understand?"
+        },
+        {
+          "tier": "partial",
+          "quote": "That I listened well. I'll do that at school too.",
+          "why": "The child is thinking of listening; the check afterwards is still missing.",
+          "next": "That's where it starts. And how will you find out afterwards whether you missed something?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'll look at what the others are doing.",
+          "why": "The child relies on others; their own check isn't there yet.",
+          "next": "Grown-ups do that too. Let's try another way together. \"After dinner, put your plate away and pack your bag.\" How would you say that your own way?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I always understand everything.",
+          "why": "The child feels sure and sees no need to check.",
+          "next": "Sometimes the instruction itself is muddled. Let's try one: \"Bring me that thing from over there.\" What would we need to ask?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Today we saw that two sentences can have nearly the same words and still say something different. And that different words can say the same thing. That's why an editor asks: \"What actually happened?\" You can say a long instruction again in your own words too.",
+  "takeaway": "When you get a long instruction, say it again in your own words.",
+  "research": "In a Slovak study, 50 fourth graders with weaker results had 30 sessions in pairs, led by a trained adult. Among other things, they practised saying sentences in different words (Kovalčíková et al., 2024). In vocabulary and sentence completion they made more progress than children in two comparison groups, but they started lower, so they may only have been catching up. The study didn't measure reading comprehension, and it didn't test this game or a conversation with a parent.",
+  "stimulusKind": "parent"
+}

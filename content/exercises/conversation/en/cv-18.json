@@ -13,364 +13,397 @@
     "Story grammar"
   ],
   "skills": [
-    "Syllable segmentation and blending",
-    "Morphological awareness (compounds)",
-    "Phonemic manipulation",
-    "Vocabulary expansion",
-    "Narrative structure (before/after understanding)"
+    "Splitting words into syllables and joining them",
+    "Morphological awareness (compound words)",
+    "Working with sounds and syllables",
+    "Building vocabulary",
+    "Story structure (understanding what came before and after)"
   ],
-  "materials": "Picture cards or printed word blocks showing: sun, flower, rain, bow, star, fish, butter, cup, snow, man, moon, light. Optional: coloured tokens or counters to mark syllables.",
-  "setup": "Today we're word builders! We're going to take two small words and push them together to make brand-new words. First I'll show you how, then you'll have a turn to be the builder.",
-  "stimulusLabel": "Picture sequence (for the illustrator)",
-  "stimulus": "Panel 1: A bright yellow sun shining in a blue sky above a colourful flower in green grass. Label: SUN and FLOWER separately at the bottom. Panel 2: An arrow pointing right, showing the two words sliding together. Panel 3: A smiling character holding a sign that reads SUNFLOWER. Speech bubble: \"One word! Two words became one!\" Panel 4: A grey rain cloud above a curved rainbow stretching across the scene. Label: RAIN and BOW separately. Panel 5: An arrow showing them joining. Panel 6: The completed RAINBOW with the same smiling character pointing at it, saying \"Look what we made!\"",
+  "materials": "Picture cards or printed word cards: sun, flower, rain, bow, star, fish, butter, cup, snow, man, moon, light. Optional: coloured counters or pebbles to mark the syllables.",
+  "setup": "Today we're going to be word builders! We'll take two small words and join them into a brand-new one. First I'll show you how it works, and then you'll be the builder.",
+  "stimulusLabel": "Picture story",
+  "stimulus": "Picture 1: A yellow sun shines above a colourful flower in the grass. Below are two separate labels, SUN and FLOWER.\nPicture 2: An arrow pointing right shows the two words sliding together.\nPicture 3: A smiling character holds a sign that says SUNFLOWER. Speech bubble: \"One word! Two words became one!\"\nPicture 4: A grey rain cloud above a curved rainbow. Below are two separate labels, RAIN and BOW.\nPicture 5: An arrow shows the words joining.\nPicture 6: The finished word RAINBOW, with the same smiling character pointing at it and saying: \"Look what we made!\"\n\nPictures 3 and 6 already show the finished word. Only show them once your child has put the word together.",
   "questions": [
     {
       "type": "completion",
-      "text": "Look at the first picture. I can see the word SUN and the word FLOWER. If I push them together, what new word do I get?",
-      "purpose": "Identify the compound word product through phonological blending",
+      "text": "Look at the first picture. I can see the word SUN and the word FLOWER. If I join them together, what new word do I get?",
+      "aid": {
+        "kind": "parent",
+        "text": "Solution: sunflower\nBoth words stay the same: sun-flower.\nPicture 3 shows the finished word, so only move on to it after the answer."
+      },
+      "purpose": "Joining two words into one",
       "answers": [
         {
           "tier": "strong",
           "quote": "Sunflower!",
-          "why": "Child immediately recognizes and says the blended compound with confidence.",
-          "next": "Brilliant! You pushed SUN and FLOWER together and made SUNFLOWER. Say it again slowly with me: sun-flower. Hear the two parts?"
+          "why": "The child says the right compound word straight away and with confidence.",
+          "next": "Two words, and now you've got one. Say it slowly: can you still hear both of them?"
         },
         {
           "tier": "strong",
-          "quote": "Sunflower. That's… um… the yellow flower thing.",
-          "why": "Child produces the correct compound and shows semantic understanding by describing the referent.",
-          "next": "Yes! SUN and FLOWER made SUNFLOWER. Now let's slow it down: sun-FLOWER. Can you clap when I say each part?"
+          "quote": "Sunflower. That's... um... that really tall yellow flower.",
+          "why": "The child says the right compound word and shows by describing it that they know what it means.",
+          "next": "You join the words and you can say what it is too. Which word do you hear first in sunflower, and which second?"
         },
         {
           "tier": "partial",
-          "quote": "Uh… sunflo… sunflower?",
-          "why": "Child hesitates but ultimately arrives at the correct word, showing some phonological uncertainty.",
-          "next": "You've got it — sunflower. Let me help you hear it as two bits: SUN (clap), FLOWER (clap). Both words inside the big word!"
+          "quote": "Um... sunflo... sunflower?",
+          "why": "The child hesitates but gets to the right word. Putting the sounds together isn't steady yet.",
+          "next": "Yes, sunflower. Say it once more and clap for each of the two words."
         },
         {
           "tier": "partial",
-          "quote": "The flower word… Sun-thing?",
-          "why": "Child shows understanding of the compound structure but cannot retrieve or blend the full word confidently.",
-          "next": "Good thinking — you know it's sun and flower together. The word is SUNFLOWER. Let's say it in slow parts: SUN (pause) FLOWER. Now fast: sunflower!"
+          "quote": "It's that flower... sun-something?",
+          "why": "The child understands that two words are being joined, but can't find or put together the whole word yet.",
+          "next": "Sun is in there, and you said flower as well. What happens when you put flower right after \"sun...\"?"
         },
         {
           "tier": "needs",
-          "quote": "I dunno… maybe sunshine?",
-          "why": "Child offers a phonologically related but incorrect compound, indicating weak morphological anchoring.",
-          "next": "I see why you thought that — both have SUN in them! But this one is SUN and FLOWER. Say it with me: sun-flow-er. What does it look like?"
+          "quote": "I dunno... maybe sunshine?",
+          "why": "The word starts the same way, but the child hasn't joined on the second part yet.",
+          "next": "Sunshine starts with SUN too. Let's try ours together: I'll say \"sun...\" and you add the second card."
         },
         {
           "tier": "needs",
-          "quote": "Um… flower?",
-          "why": "Child repeats only one morpheme, missing the compound concept; may indicate attention or phonological processing difficulty.",
-          "next": "You heard FLOWER, which is one part. But there's another word too — SUN. Together they make SUNFLOWER. Let me show you: I say SUN, you say FLOWER, then we say them fast together."
+          "quote": "Um... flower?",
+          "why": "The child said the second part, the first is still missing.",
+          "next": "Flower belongs there, it's at the end. Let's try it together: I'll start with \"sun...\" and you finish it."
         }
       ]
     },
     {
       "type": "completion",
-      "text": "Now look at the second picture. You see RAIN and BOW. If I blend those two words together, what compound word do we make?",
-      "purpose": "Apply the blending strategy to a new compound and consolidate phonological production",
+      "text": "Now look at the fourth picture. You can see the words RAIN and BOW. When we join them, what one word do we get?",
+      "aid": {
+        "kind": "parent",
+        "text": "Solution: rainbow\nBoth words stay the same: rain-bow.\nRead BOW so that it rhymes with \"go\", not with \"cow\".\nPicture 6 shows the finished word, so only move on to it after the answer."
+      },
+      "purpose": "Using the same idea on a new word",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Rainbow! Like the colours in the sky after it rains.",
-          "why": "Child accurately blends the compound and demonstrates semantic knowledge of the referent.",
-          "next": "Perfect! RAIN and BOW make RAINBOW. And you're right — when it rains and the sun comes back, we see a rainbow. Can you say it in two slow chunks?"
+          "quote": "Rainbow! Like the colours in the sky when it's been raining.",
+          "why": "The child joins the words correctly and shows that they know what the word means.",
+          "next": "You can join it and explain it too. A bow is something curved, so where can you see the bow in the picture?"
         },
         {
           "tier": "strong",
           "quote": "Rainbow.",
-          "why": "Child produces the correct compound with no hesitation.",
-          "next": "Yes! You made RAINBOW. Now listen: RAIN (point), BOW (point). Two words hiding in one big word."
+          "why": "The child says the right compound word without hesitating.",
+          "next": "Yes, rainbow. How would you explain to a younger child what that word means?"
         },
         {
           "tier": "partial",
-          "quote": "Um… rainbow, I think?",
-          "why": "Child arrives at the correct word but with some uncertainty.",
-          "next": "That's right — rainbow. Let's freeze and hear both bits: RAIN-BOW. Can you clap twice for the two parts?"
+          "quote": "Um... rainbow, I think?",
+          "why": "The child gets to the right word, but isn't sure.",
+          "next": "Yes, rainbow. Which word do you hear first in it, and which second?"
         },
         {
           "tier": "partial",
-          "quote": "The… the coloured thing? Is it… bow?",
-          "why": "Child recognizes the semantic referent but struggles to assemble or articulate the full compound.",
-          "next": "You know what it is — that's great! It's called a RAINBOW. RAIN (point to the cloud) and BOW (trace the arc). Rain-bow. Say it slow with me."
+          "quote": "The... the colours thing? Is it... bow?",
+          "why": "The child knows what it is, but can't put together or say the whole compound word yet.",
+          "next": "The colours in the sky, that's the one. You've got bow, so which word on the cards comes before it?"
         },
         {
           "tier": "needs",
-          "quote": "I don't know. Rain… something rain?",
-          "why": "Child identifies one morpheme but cannot retrieve or blend the full compound.",
-          "next": "You've got RAIN. The other word is BOW — like a curved bow-shape. Put them together: RAIN (slow), BOW (slow). Now say it fast: RAINBOW."
+          "quote": "I don't know. Rain... rain something?",
+          "why": "The child finds one part, but can't read or join on the second word yet.",
+          "next": "You've got rain. Let's look at the other card together and join it on: \"rain...\""
         },
         {
           "tier": "needs",
-          "quote": "Bow… like a bow and arrow?",
-          "why": "Child has retrieved BOW but in the wrong semantic sense; shows phonological awareness but weak morphological targeting.",
-          "next": "BOW has two meanings — a bow-and-arrow, and also a curved shape like this (trace arc). Here we use the curved-shape BOW. RAIN-BOW. They make RAINBOW together."
+          "quote": "Bow... like a bow and arrow?",
+          "why": "The child took hold of the second word and its meaning, but hasn't joined on the first one yet.",
+          "next": "It's curved just like that one. Let's put the first card in front of it together: \"rain...\""
         }
       ]
     },
     {
       "type": "completion",
-      "text": "Now I'm going to say two words slowly, and I want you to push them together like you did with sun-flower and rain-bow. Ready? STAR and FISH. What new word do we make?",
-      "purpose": "Extend blending skill to a novel compound with less scaffolding",
+      "text": "Now without a picture. I'll say two words and you join them: STAR and FISH. What new word do we get?",
+      "aid": {
+        "kind": "parent",
+        "text": "Solution: starfish\nBoth words stay the same: star-fish.\nA starfish isn't really a fish, it just has \"fish\" in its name."
+      },
+      "purpose": "Joining words just by listening",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Starfish! That's like a sea creature with points.",
-          "why": "Child accurately blends and demonstrates strong semantic/conceptual knowledge of the product.",
-          "next": "Brilliant! STAR and FISH became STARFISH. And yes, it's a funny creature — it lives in the ocean and has a star shape. You found two words hiding in one!"
+          "quote": "Starfish! They live in the sea and they've got pointy arms.",
+          "why": "The child joins the words correctly and has a firm grasp of what the word means.",
+          "next": "You know where it lives and what it looks like. So why do you think it has STAR in its name?"
         },
         {
           "tier": "strong",
           "quote": "Starfish.",
-          "why": "Child produces the correct compound confidently with no hesitation.",
-          "next": "Exactly! You heard STAR, you heard FISH, and you pushed them together — STARFISH. Can you say just the first part? Just the second part?"
+          "why": "The child says the right compound word with confidence and without hesitating.",
+          "next": "This time it worked without a picture. What do you think a starfish looks like, just going by its name?"
         },
         {
           "tier": "partial",
-          "quote": "Um… star-fish… starfish?",
-          "why": "Child shows the blending process aloud but with some hesitation in the retrieval.",
-          "next": "You're blending them — I heard you say star and then fish! That makes STARFISH. Say it one more time, proud and fast."
+          "quote": "Um... star... starfish?",
+          "why": "The child puts the word together out loud, with a little hesitation.",
+          "next": "Yes, starfish. What helped you get from the two bits to the whole word?"
         },
         {
           "tier": "partial",
-          "quote": "Starfish… I think. Is that right?",
-          "why": "Child produces the correct compound but seeks confirmation, indicating some phonological uncertainty.",
-          "next": "Yes! That's exactly right. STAR and FISH came together and made STARFISH. You don't need to doubt yourself — you got it!"
+          "quote": "Starfish... I think? Is that right?",
+          "why": "The child says the right word but looks for confirmation, so they aren't quite sure.",
+          "next": "Yes, that's it. How could you check it by yourself next time?"
         },
         {
           "tier": "needs",
-          "quote": "Um… fish?",
-          "why": "Child recalls only the second morpheme, missing the blending instruction or phonological integration.",
-          "next": "You heard FISH — that's the second word. But there was another word first: STAR. Together: STAR (clap) FISH (clap). Now fast: STARFISH. Say it!"
+          "quote": "Um... fish?",
+          "why": "The child repeats only the second part and doesn't join it to the first word.",
+          "next": "Fish is in there. Let's try it together: I'll say \"star...\" and you finish it."
         },
         {
           "tier": "needs",
-          "quote": "Is it… starlight?",
-          "why": "Child offers a phonologically related compound but with incorrect second morpheme; weak phonological coupling.",
-          "next": "I see STAR in both — good ear! But this one is STAR and FISH. Not light, but fish. STARFISH. It's an ocean animal. Say it with me: STAR-FISH."
+          "quote": "Is it starlight?",
+          "why": "The word starts the same way, but the child swapped the second part for a different one.",
+          "next": "Starlight starts with STAR too. Our second word is FISH, so let's join it on together: \"star...\""
         }
       ]
     },
     {
       "type": "completion",
-      "text": "You're doing great! Now let's try BUTTER and CUP. Can you push those two words together?",
-      "purpose": "Reinforce blending with a high-frequency compound and prepare for child-generated invention",
+      "text": "Now try BUTTER and CUP. What word do they make?",
+      "aid": {
+        "kind": "parent",
+        "text": "Solution: buttercup\nBoth words stay the same: butter-cup.\nIt's a small yellow wild flower. If your child doesn't know it, just tell them."
+      },
+      "purpose": "Getting surer at joining words",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Buttercup! That's a little yellow flower — my mum showed me one in the garden.",
-          "why": "Child blends accurately and anchors with personal memory/semantic knowledge.",
-          "next": "Perfect! BUTTER and CUP made BUTTERCUP. And what a lovely connection — you've seen one! They really are tiny and yellow. Two words inside that word: BUT-TER-CUP."
+          "quote": "Buttercup! It's a little yellow flower. My mum showed me one in the park.",
+          "why": "The child joins the words correctly and draws on a memory and on what the word means.",
+          "next": "You've even got a memory to go with the word. Why do you think that flower has butter in its name?"
         },
         {
           "tier": "strong",
           "quote": "Buttercup.",
-          "why": "Child produces the compound cleanly and confidently.",
-          "next": "Yes! You made BUTTERCUP. It's a flower. Let me ask you: which word came first, and which came second?"
+          "why": "The child says the compound word clearly and with confidence.",
+          "next": "Yes, buttercup. It isn't butter and it isn't a cup, so what do you think it is?"
         },
         {
           "tier": "partial",
-          "quote": "Um… buttercup? Is it… butter-cup?",
-          "why": "Child blends with some working-aloud but arrives at the correct product.",
-          "next": "Exactly! BUT-TER-CUP. You heard it — butter is the first part, cup is the second. Say both parts again."
+          "quote": "Um... buttercup? Is it butter-cup?",
+          "why": "The child puts it together out loud, but gets the right result.",
+          "next": "Yes, first in bits and then together. Now say it in one go: what could a word like that mean?"
         },
         {
           "tier": "partial",
-          "quote": "Butter… and the cup thing… buttercup?",
-          "why": "Child vocalizes both morphemes but somewhat hesitantly; shows morphological awareness but weaker automaticity.",
-          "next": "Good — you're thinking about both pieces. It's BUTTERCUP. Butter-cup. One flower name made from two words."
+          "quote": "Butter... and that thing you drink from... buttercup?",
+          "why": "The child first remembered what the second word means and got to the whole word through that.",
+          "next": "First the meaning and then the word, that's one way to get there. Which two words can you hear in it?"
         },
         {
           "tier": "needs",
           "quote": "I don't know. Cup?",
-          "why": "Child retrieves only the second morpheme; shows limited phonological blending or integration.",
-          "next": "You found CUP. The first word is BUTTER. Butter… cup… Put them together: BUTTERCUP. It's a tiny flower. Can you say it?"
+          "why": "The child said the second part, the first is still missing.",
+          "next": "Cup is in there. Let's try it together: I'll start with \"butter...\" and you finish it."
         },
         {
           "tier": "needs",
-          "quote": "Butter… butterfly?",
-          "why": "Child identifies first morpheme but replaces second with a phonologically similar but incorrect word.",
-          "next": "I hear why — BUTTER is right at the start! But the second word is CUP, not fly. But-ter-cup. BUTTERCUP. Let's say it together three times slowly."
+          "quote": "Butter... butterfly?",
+          "why": "The child finds the first part, but then says a word they know better, with a different second part.",
+          "next": "Butter at the start fits. The second word is CUP, so let's join it on together: \"butter...\""
         }
       ]
     },
     {
       "type": "open",
-      "text": "Now here's a question to make you think about how these words work. I'm going to say two words: SNOW and MAN. What do you think those two words make when we push them together?",
-      "purpose": "Assess child's productive understanding of the compound-formation rule and invite invention/prediction",
+      "text": "I'll say two words: SNOW and MAN. What do they make, and what do you think it means?",
+      "aid": {
+        "kind": "parent",
+        "text": "Solution: snowman\nBoth words stay the same: snow-man."
+      },
+      "purpose": "Linking a compound word with its meaning",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Snowman! That's like what you build when it snows — with the round balls and the carrot nose!",
-          "why": "Child predicts the compound correctly, applies phonological rule, and demonstrates rich semantic/experiential anchoring.",
-          "next": "Brilliant! SNOW and MAN made SNOWMAN. You didn't just blend the sounds — you knew what it would be. And yes, we build them in winter! Do you see how each word is hiding inside the big word?"
+          "quote": "Snowman! We made one with a carrot nose and Dad's hat.",
+          "why": "The child works out the word, uses the joining rule and links it to their own experience.",
+          "next": "You know straight away what it is, and what goes on it. Which of the two words tells you what he's made of?"
         },
         {
           "tier": "strong",
           "quote": "Snowman. You build them in winter.",
-          "why": "Child accurately predicts and blends, showing productive rule understanding and semantic knowledge.",
-          "next": "Perfect! You predicted SNOWMAN. How did you know? Did you think about what the words meant?"
+          "why": "The child works out the word and knows what it means.",
+          "next": "You build them in winter, yes. Did it help you join the words that you know what a snowman is?"
         },
         {
           "tier": "partial",
-          "quote": "Um… snow-man… snowman? Is that right?",
-          "why": "Child produces the correct blend but seeks confirmation, showing hesitation despite correct output.",
-          "next": "Yes, snowman is right! You blended them correctly. Say it fast again — snowman. Why do you think we call it that?"
+          "quote": "Snow... man... snowman? Is that right?",
+          "why": "The child says the right word but looks for confirmation.",
+          "next": "Yes, snowman. Why do you think it's called that?"
         },
         {
           "tier": "partial",
-          "quote": "Snowman? Maybe? It has snow in it…",
-          "why": "Child attempts the compound with partial confidence; shows some rule-following but weak morphological automaticity.",
-          "next": "Good guess — yes, it has SNOW in it! And MAN. SNOW-MAN. That's what you build when it snows and piles up."
+          "quote": "Snowman? Maybe? It's got snow in it...",
+          "why": "The child tries the word out, only partly sure. They know the rule, but joining isn't automatic yet.",
+          "next": "Snow is in there, and so is man. So what is it?"
         },
         {
           "tier": "needs",
-          "quote": "Snow… something? Is it snow… snow-thing?",
-          "why": "Child identifies first morpheme but cannot retrieve or confidently blend the second; shows phonological hesitation.",
-          "next": "You've got SNOW — great start. The second word is MAN. Snow-man. We build them outside in winter when there's lots of snow. Can you say it?"
+          "quote": "Snow... something? Snow-something?",
+          "why": "The child finds the first part, but can't remember or join on the second word yet.",
+          "next": "You've got snow. Let's join the second word, MAN, onto it together and say it in one go: \"snow...\""
         },
         {
           "tier": "needs",
-          "quote": "Um… is it snowflake? Because snow falls?",
-          "why": "Child offers a semantically related but incorrect compound, showing weak morphological anchoring to the second word.",
-          "next": "Snowflake is a real word — good thinking! But this one is SNOW and MAN. Snowman. You build it with your hands. Say it: SNOW-MAN."
+          "quote": "Is it snowflake? Because snow falls?",
+          "why": "Snowflake is a real compound word with the same beginning, but the second part is different.",
+          "next": "Snowflake is made of two words too. Our second word is MAN, so let's swap it in together: \"snow...\""
         }
       ]
     },
     {
       "type": "open",
-      "text": "Let's try one more together. Say MOON and LIGHT. What do you think happens when we push those words together?",
-      "purpose": "Consolidate productive compounding rule; assess semantic reasoning and phonological confidence",
+      "text": "Let's try one more together. Say MOON and LIGHT. What happens when we join those two words?",
+      "aid": {
+        "kind": "parent",
+        "text": "Solution: moonlight\nBoth words stay the same: moon-light.\nThe second word usually tells you what the thing is, the first tells you which kind. Moonlight is a kind of light."
+      },
+      "purpose": "Noticing what each word does in the new one",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Moonlight! It's the light from the moon at night — like when you can see outside because the moon is bright.",
-          "why": "Child predicts accurately, blends confidently, and provides rich semantic elaboration grounded in observation.",
-          "next": "Exactly! MOON and LIGHT made MOONLIGHT. What wonderful thinking — you know what it really is. It's that silvery glow you see in the night sky when the moon is up. Can you imagine two words hiding in that one word?"
+          "quote": "Moonlight! It's when it's night but you can still see a bit outside, because of the moon.",
+          "why": "The child works out the word, joins it with confidence and explains it from something they've noticed themselves.",
+          "next": "You've seen it for yourself. What other kinds of light do we know that have light in their name?"
         },
         {
           "tier": "strong",
-          "quote": "Moonlight. That's the shine from the moon.",
-          "why": "Child produces correct blend and demonstrates solid semantic grounding.",
-          "next": "Perfect! You made MOONLIGHT. Two words: MOON and LIGHT. Say them separately, then say them as one big word."
+          "quote": "Moonlight. It's the light from the moon.",
+          "why": "The child makes the right word and has a firm grasp of what it means.",
+          "next": "Light from the moon, that's in the name. What would light from the sun be called?"
         },
         {
           "tier": "partial",
-          "quote": "Um… moonlight? Is that a word?",
-          "why": "Child produces the correct blend but seeks validation, showing rule-following with some confidence hesitation.",
-          "next": "Yes, it's a real word! MOON and LIGHT pushed together make MOONLIGHT. It's that beautiful glow you see from the moon at night."
+          "quote": "Um... moonlight? Is that even a word?",
+          "why": "The child says the right word but looks for confirmation. They use the rule, but hesitate.",
+          "next": "It's a real word. When could you see moonlight?"
         },
         {
           "tier": "partial",
-          "quote": "Moon… and… light… moonlight?",
-          "why": "Child articulates the blending process aloud with some hesitation but arrives at the correct product.",
-          "next": "You're doing it — you're pushing them together! Moonlight. That's right. Say it fast now without the pauses."
+          "quote": "Moon... and... light... moonlight?",
+          "why": "The child joins the words out loud, hesitating, but gets to the right one.",
+          "next": "You went from two words to one. Say it without a pause now: is it a kind of moon, or a kind of light?"
         },
         {
           "tier": "needs",
-          "quote": "Moon… something? Is it moon-shine?",
-          "why": "Child identifies first morpheme and offers a plausible but incorrect second morpheme; shows phonological approximation.",
-          "next": "MOON is right — good! But the second word is LIGHT, not shine. Moon-light. MOONLIGHT. The light that comes from the moon."
+          "quote": "Moon... shine? Moonshine?",
+          "why": "The child finds the first part, but swaps the second for a word with a similar meaning.",
+          "next": "The moon does shine, that fits. Our second word is LIGHT, so let's join it on together: \"moon...\""
         },
         {
           "tier": "needs",
           "quote": "I don't know. Moon?",
-          "why": "Child retrieves first morpheme only; shows limited blending integration or morphological targeting.",
-          "next": "You've got MOON. Now the next word — LIGHT. Put them together: MOON (pause) LIGHT. Now say them fast: MOONLIGHT. It glows from the moon at night!"
+          "why": "The child finds only the first part and can't join the words yet.",
+          "next": "You've got moon. Let's try it together: I'll say \"moon...\" and you add the second word."
         }
       ]
     },
     {
       "type": "open",
-      "text": "Now let's make our own compound words! Can you think of two words that might make a new compound together? Tell me the two words, and then try to say them as one.",
-      "purpose": "Assess generative/creative morphological rule application and phonological independence",
+      "text": "Now make up a compound word of your own. Tell me two words, and then try to join them into one.",
+      "aid": {
+        "kind": "parent",
+        "text": "If nothing comes to mind, offer the first word and leave the second to your child:\ncup (for example, cupcake)\ntree (for example, treetop)\nMade-up words are fine too."
+      },
+      "purpose": "Making up their own compound word",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Um… RAIN and DROP! Raindrop! That falls when it rains.",
-          "why": "Child independently generates a morphologically sound compound, blends it correctly, and provides semantic grounding.",
-          "next": "Fantastic! You made up RAINDROP all by yourself! Rain and drop — yes, those are the two words hiding inside. Do you know if raindrop is a real word that grown-ups use?"
+          "quote": "Um... RAIN and DROP! Raindrop! They run down the window.",
+          "why": "The child thinks of a real compound word, joins it and knows what it means.",
+          "next": "Raindrop is a real word. What did you think of first: rain, or the whole word at once?"
         },
         {
           "tier": "strong",
-          "quote": "FOOT and BALL — football. That's a game we play.",
-          "why": "Child selects two words, blends them correctly, and shows conceptual knowledge of the referent.",
-          "next": "Brilliant! FOOT and BALL make FOOTBALL. That's a real word that grown-ups use for a sport. You found a real compound!"
+          "quote": "FOOT and BALL, football! We play it at break.",
+          "why": "The child picks two words, joins them correctly and knows what the word means.",
+          "next": "Foot and ball, and the name tells you how to play. Which other games have ball in their name?"
         },
         {
           "tier": "partial",
-          "quote": "Um… BIRD and… HOUSE? Birdhouse?",
-          "why": "Child generates two words and produces a plausible blend, though articulation shows some hesitation.",
-          "next": "Good thinking! BIRD and HOUSE make BIRDHOUSE. That's a place where birds live. You blended two words together — well done!"
+          "quote": "Um... BIRD and... SONG? Birdsong?",
+          "why": "The child thinks of two words and makes a real compound word, but hesitantly.",
+          "next": "I can hear both words in it. Where could we go to hear some birdsong?"
         },
         {
           "tier": "partial",
-          "quote": "FIRE… and… truck? Firetruck.",
-          "why": "Child selects morphemes and produces a blend, though with some hesitation in execution; shows creative engagement.",
-          "next": "Yes! FIRE and TRUCK make FIRETRUCK. That's a vehicle that helps put out fires. Say both parts again — can you hear them?"
+          "quote": "FIRE... and... WORK? Firework.",
+          "why": "The child picks the words and joins them, but hesitantly. They're enjoying trying things out.",
+          "next": "Fire and work in one word. What does a firework have to do with fire?"
         },
         {
           "tier": "needs",
-          "quote": "Um… CUP and… something. Cup… CUP and… I dunno.",
-          "why": "Child attempts to generate but cannot retrieve or fully articulate a paired morpheme; shows limited independent word-finding.",
-          "next": "Let's help. You said CUP. What's another word you like? Maybe… CAKE? Cup-cake. Does that sound like a real word?"
+          "quote": "Um... CUP and... something. CUP and... I dunno.",
+          "why": "The first word is there, the second is still missing.",
+          "next": "Cup will do for a start. Let's find it a partner together: what do you bake and put icing on? \"Cup...\""
         },
         {
           "tier": "needs",
-          "quote": "I don't know what words go together. Um… TREE?",
-          "why": "Child shows uncertainty about compound formation; retrieves single word but cannot proceed to pairing or blending.",
-          "next": "TREE is a great word! Let's find a partner for it. How about HOUSE? Tree-house. That's a real compound — a house built in a tree. Say it with me."
+          "quote": "I don't know which words go together. Um... TREE?",
+          "why": "The child isn't sure how compound words are made. They find one word, but can't join it to another.",
+          "next": "We can use tree. Let's find it a partner together: what do we call the highest part of it? \"Tree...\""
         }
       ]
     },
     {
       "type": "distancing",
-      "text": "Let's think about a word you know from a story. In 'Goldilocks and the Three Bears,' the main character is looking for a place to sleep. Why do you think we might call that a BEDROOM? What two words might be hiding inside?",
-      "purpose": "Connect compound-word structure to narrative/lived meaning; integrate phonological and semantic reasoning across a story context",
+      "text": "Let's think about a word from a story. In Goldilocks and the Three Bears, Goldilocks goes upstairs and finds three beds. Why do you think a room like that is called a bedroom? Which two words are hiding in it?",
+      "aid": {
+        "kind": "parent",
+        "text": "Solution: bed and room"
+      },
+      "purpose": "Finding the two words hidden in a longer one",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Because it's a room where you sleep in bed! BED and ROOM — that makes sense because beds are for sleeping!",
-          "why": "Child segments the compound correctly, identifies both morphemes, and explains the semantic logic with reference to the story and experience.",
-          "next": "Perfect! BED and ROOM — you found both words hiding inside BEDROOM. And you're right — it's called that because that's where the bed is and where you sleep. In the story, Goldilocks found three bedrooms in the bears' house!"
+          "quote": "Because it's a room with a bed in it! BED and ROOM. And she fell asleep in the little one!",
+          "why": "The child takes the word apart correctly, finds both parts and explains it with the story.",
+          "next": "The name tells you what's in the room. What would you call a room that was full of toys?"
         },
         {
           "tier": "strong",
-          "quote": "BED and ROOM. That's where you sleep at night.",
-          "why": "Child segments correctly and anchors with functional knowledge.",
-          "next": "Exactly! BED and ROOM make BEDROOM. It's the room where the bed lives. That's where Goldilocks wanted to rest!"
+          "quote": "BED and ROOM. It's where you sleep.",
+          "why": "The child takes the word apart correctly and knows what it means.",
+          "next": "Yes, the name tells you what the room is for. Which other rooms have a name like that?"
         },
         {
           "tier": "partial",
-          "quote": "Um… BED? And… room? Bedroom?",
-          "why": "Child identifies both morphemes with some hesitation but shows correct segmentation.",
-          "next": "Yes! BED and ROOM. You found them. It's a room with a bed in it, where people sleep. In 'Goldilocks,' there were three bedrooms."
+          "quote": "Um... BED? And... room? Bedroom?",
+          "why": "The child finds both parts hesitantly, but takes the word apart correctly.",
+          "next": "Yes, they're both in there. What does the name tell us about the room?"
         },
         {
           "tier": "partial",
-          "quote": "I think… it has bed in it? Because… beds?",
-          "why": "Child identifies one morpheme and offers partial semantic reasoning but cannot articulate the full compound structure.",
-          "next": "Good thinking — yes, BED is in there! And the other word is ROOM. Bed-room. A room with a bed. Where do you sleep in your house?"
+          "quote": "I think it's got bed in it... because there are beds?",
+          "why": "The child finds one part and explains only some of it. They don't name the other half yet.",
+          "next": "Bed really is in there, and you know why. What's left of the word when you take bed away?"
         },
         {
           "tier": "needs",
-          "quote": "Um… I don't know. Maybe because bears sleep?",
-          "why": "Child attempts semantic reasoning but misses the morphological structure entirely; focused on narrative rather than word structure.",
-          "next": "That's an interesting thought — bears do sleep! But let me help you hear the words. The word is BEDROOM. Listen: BED-ROOM. Two words together. Where do you sleep at home?"
+          "quote": "Um... I don't know. Maybe because bears get sleepy?",
+          "why": "The child is thinking about the story, but doesn't see how the word is made yet.",
+          "next": "The beds did belong to the bears. Let's say the word slowly together, \"bed\", \"room\": what does the first part make you think of?"
         },
         {
           "tier": "needs",
-          "quote": "Because she needed to sleep somewhere? In the house?",
-          "why": "Child offers narrative/contextual reasoning but has not grasped the morphological question; misses compound structure.",
-          "next": "Good — she did need a place to sleep! But let's look at the word itself. Listen carefully: BED-ROOM. Do you hear two words? BED (clap) and ROOM (clap). Say it!"
+          "quote": "Because she went in the house? And ate the porridge?",
+          "why": "The child is talking about what happens in the story and missed the question about how the word is made.",
+          "next": "She did eat the porridge. Now let's say just the word together, \"bed\", \"room\": which words can you hear in it?"
         }
       ]
     }
   ],
-  "wrapup": "You're word builders now! You learned how to take two small words and push them together to make a brand-new big word. Every time you see a long word, you can listen for the two (or more!) smaller words hiding inside. Tomorrow, when you're reading a story or playing outside, listen for compound words — sunlight, raincoat, playground — and see if you can spot the two words that live together. That's how we grow as readers and writers!",
-  "research": "This exercise operationalizes the Mikulajová phonemic-awareness framework through explicit syllable and morpheme segmentation (Eľkonin method): children clap, isolate, and blend phonemic/syllabic units, progressing from adult-modeled segmentation to child-generated compounding. Story grammar is embedded in Questions 5, 6, and 8, which anchor compounds to narrative contexts (Goldilocks sleeping, moonlight in stories) and lived experience, supporting the child's understanding that word structure carries semantic meaning tied to the world and to narrative logic.",
+  "wrapup": "Today we built big words out of two smaller ones. The two words stayed the same, but together they meant something new. Next time you meet a long word, like raincoat or playground, see if you can find the smaller ones inside. Where will we spot one first: in a book or out in the street?",
+  "takeaway": "When you meet a long word, see if you can find two smaller ones inside it.",
+  "research": "Games where children put words together and take them apart are part of getting ready to read. For Slovak, M. Mikulajová and colleagues (2023) developed similar games with syllables and sounds into a longer programme, based on the work of D. B. Elkonin. This is one short game in the same spirit, so don't expect it to improve your child's reading.",
   "stimulusKind": "pictures",
   "pictures": [
     {
@@ -383,7 +416,7 @@
     },
     {
       "src": "/illustrations/cv/ex18-3.en.svg",
-      "alt": "A smiling person holds a sign reading SUNFLOWER and says: “One word! Two words became one!”"
+      "alt": "A smiling person holds a sign reading SUNFLOWER and says: \"One word! Two words became one!\""
     },
     {
       "src": "/illustrations/cv/ex18-4.en.svg",
@@ -395,7 +428,7 @@
     },
     {
       "src": "/illustrations/cv/ex18-6.en.svg",
-      "alt": "The smiling person points at the rainbow picture with the finished word RAINBOW and says: “Look what we made!”"
+      "alt": "The smiling person points at the rainbow picture with the finished word RAINBOW and says: \"Look what we made!\""
     }
   ]
 }

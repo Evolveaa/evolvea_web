@@ -4,7 +4,7 @@
   "lang": "sk",
   "area": "logic",
   "title": "Hádanka o počasí",
-  "format": "Predpoveď a vyvodzovanie",
+  "format": "Predpoveď a vyvodzovanie",
   "ageMin": 8,
   "ageMax": 10,
   "time": "10–15 min",
@@ -22,24 +22,24 @@
   "materials": "Žiadne",
   "setup": "Prezradím ti niekoľko stôp o tom, čo sa práve deje v prírode. Tvojou úlohou je byť detektívom počasia: dobre počúvaj a zisti, aké počasie asi príde. Môžeš sa v duchu pýtať: čo viem o zvieratách a oblohe, čo by mi mohlo pomôcť?",
   "stimulusLabel": "Text na čítanie nahlas",
-  "stimulus": "Predstav si, že je ráno. Všimneš si, že mravce v záhrade sa veľmi ponáhľajú. Idú v dlhých radoch na vyššie položené miesta a pracujú rýchlejšie ako inokedy. Lastovičky, ktoré zvyčajne poletujú vysoko na oblohe, teraz lietajú nízko, takmer tesne nad zemou, a lovia hmyz. Vzduch je ťažký a vlhký, cítiš ho na koži. Keď sa pozrieš hore, obloha už nie je jasne modrá. Je sivá, zatiahnutá a mraky tmavnú. Zdvihol sa vietor a mení smer. Susedov pes sa stále nepokojne ukladá a vstáva, akoby ho niečo trápilo. Vonku je na túto hodinu trochu šero.",
+  "stimulus": "Predstav si, že je ráno. Všimneš si, že mravce v záhrade sa veľmi ponáhľajú. Idú v dlhých radoch na vyššie položené miesta a pracujú rýchlejšie ako inokedy.\n\nLastovičky, ktoré zvyčajne poletujú vysoko na oblohe, teraz lietajú nízko, takmer tesne nad zemou, a lovia hmyz.\n\nVzduch je ťažký a vlhký, cítiš ho na koži. Keď sa pozrieš hore, obloha už nie je jasne modrá. Je sivá, zatiahnutá a mraky tmavnú.\n\nZdvihol sa vietor a mení smer. Susedov pes sa stále nepokojne ukladá a vstáva, akoby ho niečo trápilo. Vonku je na túto hodinu trochu šero.",
   "questions": [
     {
       "type": "open",
-      "text": "Keď si dáš dokopy všetky tieto stopy (mravce, lastovičky, sivú oblohu a ťažký vzduch), čo myslíš, aké bude počasie?",
-      "purpose": "Vytvorenie a vyslovenie hypotézy na základe viacerých pozorovaní",
+      "text": "Keď si dáš dokopy všetky stopy z príbehu, aké bude podľa teba počasie? Podľa čoho tak myslíš?",
+      "purpose": "Vysloviť predpoveď podľa viacerých stôp",
       "answers": [
         {
           "tier": "strong",
           "quote": "Myslím, že čoskoro bude pršať. Obloha je sivá a lastovičky lietajú nízko, a to znamená, že príde dážď. Učili sme sa to.",
           "why": "Jasne vysloví predpoveď a opiera ju aspoň o dva dôkazy.",
-          "next": "Výborne! Všimol si si dve veľmi dôležité stopy. Prečo si myslíš, že keď lastovičky lietajú nízko, môže to znamenať, že príde dážď?"
+          "next": "Opieraš sa o dve stopy naraz, o oblohu aj o lastovičky. Prečo asi lastovičky pred dažďom lietajú nízko?"
         },
         {
           "tier": "strong",
           "quote": "Bude búrka s dažďom, lebo mravce utekajú a obloha je tmavá.",
           "why": "Predpovedá a pomenúva dve rôzne pozorovania; ukazuje, že vie uvažovať o správaní zvierat aj o tom, čo vidí na oblohe.",
-          "next": "Páči sa mi, že si si všimol, ako sa správajú mravce. Čo myslíš, čo robia a kam idú?"
+          "next": "Všímaš si zvieratá aj oblohu. Čo asi mravce robia a kam sa tak ponáhľajú?"
         },
         {
           "tier": "partial",
@@ -56,33 +56,37 @@
         {
           "tier": "needs",
           "quote": "Obloha je tmavá, takže asi bude čoskoro noc.",
-          "why": "Tmavú oblohu si vysvetľuje dennou dobou, nie počasím; stopu z príbehu nepochopilo.",
-          "next": "Obloha je naozaj tmavá, však? Ale pamätaj, že je stále ráno. Čo zvyčajne znamená sivá obloha ráno? Nemyslím, koľko je hodín, ale aké bude počasie."
+          "why": "Tmavú oblohu si vysvetľuje dennou hodinou, nie počasím.",
+          "next": "Obloha je naozaj tmavá. V príbehu je však ešte ráno. Pozrime sa spolu na mraky: čo nám asi chcú povedať?"
         },
         {
           "tier": "needs",
           "quote": "Neviem, možno bude horúco?",
           "why": "Predpoveď je tip bez opory v dôkazoch a protirečí stope o ťažkom, vlhkom vzduchu.",
-          "next": "Vráťme sa k stopám. Ako cítiš vzduch na koži? Je ľahký a horúci, alebo iný?"
+          "next": "Vráťme sa spolu k jednej stope: vzduch je ťažký a vlhký. Kedy býva vonku takýto vzduch?"
         }
       ]
     },
     {
       "type": "distancing",
-      "text": "A teraz mi povedz: ktorá stopa ti pri hádaní pomohla najviac? Prečo bola práve tá taká dôležitá?",
-      "purpose": "Zamyslenie nad vlastným uvažovaním; výber a zdôvodnenie dôkazu, ktorý je pre dieťa najdôležitejší",
+      "text": "Ktorá stopa ti pri hádaní pomohla najviac? Prečo práve tá?",
+      "purpose": "Vybrať najdôležitejšiu stopu a zdôvodniť výber",
+      "aid": {
+        "kind": "read",
+        "text": "Stopy z príbehu:\nmravce sa ponáhľajú vyššie\nlastovičky lietajú nízko\nvzduch je ťažký a vlhký\nobloha je sivá a tmavne\nvietor mení smer\npes je nepokojný\nje šero"
+      },
       "answers": [
         {
           "tier": "strong",
           "quote": "Najviac mi pomohla sivá obloha, lebo ju poznám z dní, keď pršalo. Keď je obloha takto sivá, väčšinou potom prší.",
           "why": "Vyberie konkrétnu stopu, vysvetlí, prečo je dôležitá, a opiera sa o vlastnú skúsenosť.",
-          "next": "To je šikovné: pri rozmýšľaní si pomáhaš vlastnou pamäťou. Všimol si si, že to tak býva aj inokedy?"
+          "next": "Spájaš stopu s dňami, ktoré už poznáš. Stalo sa ti aj to, že bola obloha sivá, a predsa nepršalo?"
         },
         {
           "tier": "strong",
           "quote": "Najdôležitejšia stopa bola, že mravce utekajú, lebo zvieratá vedia, keď sa blíži zlé počasie.",
           "why": "Vyberie stopu a dá dôvod (inštinkt zvierat); ukazuje príčinné myslenie.",
-          "next": "Máš pravdu, zvieratá vycítia veci, ktoré my ešte nevnímame. Čo myslíš, čo mravce cítia, čo my ešte necítime?"
+          "next": "Zvieratá si naozaj všimnú veci, ktoré my nie. Čo asi mravce cítia skôr ako my?"
         },
         {
           "tier": "partial",
@@ -100,50 +104,54 @@
           "tier": "needs",
           "quote": "Všetky mi pomohli.",
           "why": "Vyhne sa výberu; neukazuje, že vie jednu stopu zvážiť oproti iným.",
-          "next": "Je pravda, že všetky do seba zapadajú. Ale keby si to mal vysvetliť kamarátovi a mohol vybrať len jednu stopu, ktorú by si povedal ako prvú?"
+          "next": "Všetky k sebe zapadajú, to je pravda. Skúsme to spolu inak: keby sme kamarátovi mohli prezradiť len jednu, ktorá by to bola?"
         },
         {
           "tier": "needs",
-          "quote": "Nepokojný pes, lebo môj pes to robí, keď hrmí.",
-          "why": "Vyberie rozumnú stopu, ale pletie si búrku (hrmenie) s dažďom všeobecne a opiera sa len o jeden príklad.",
-          "next": "Tvoj pes naozaj niečo vie! Ale hrmí pri každom daždi? Zamyslime sa, čo pes v skutočnosti cíti."
+          "quote": "Pes, lebo psy sú najlepšie.",
+          "why": "Dieťa vyberá podľa toho, čo má rado, nie podľa toho, čo stopa hovorí o počasí.",
+          "next": "Psa máš zo stôp najradšej. Skúsme spolu: čo nám mohol ten nepokojný pes povedať o počasí?"
         }
       ]
     },
     {
       "type": "wh",
-      "text": "V knihe je napísané, že keď hmyz letí nízko, môže to byť preto, že sa mení tlak vzduchu. Vieš vysvetliť, čo to môže znamenať? Prečo by nízko lietajúci hmyz mohol byť znamením, že sa blíži dážď?",
-      "purpose": "Pochopenie príčinných mechanizmov; spojenie pozorovateľného správania s neviditeľnými fyzikálnymi zmenami",
+      "text": "Prečo asi hmyz lieta pred dažďom nízko a lastovičky s ním? Vypočuj si, čo sa píše v knihe, a povedz to svojimi slovami.",
+      "purpose": "Hľadať príčinu za tým, čo vidíme",
+      "aid": {
+        "kind": "read",
+        "text": "V jednej knihe o počasí sa píše: Pred dažďom sa mení tlak vzduchu a vzduch je vlhkejší. Drobný hmyz vtedy často letí nízko nad zemou."
+      },
       "answers": [
         {
           "tier": "strong",
-          "quote": "Keď sa zmení tlak vzduchu, vzduch je ťažší alebo ľahší, a to ovplyvňuje, ako hmyz letí. Keď tlak pred dažďom klesne, hmyz nemôže lietať tak vysoko, lebo vzduch je redší alebo iný, a tak musí letieť nižšie, aby chytil potravu.",
+          "quote": "Pred dažďom sa zmení tlak a vzduch je iný. Hmyz v ňom nevie letieť tak vysoko, a tak letí nižšie. A lastovičky idú za ním.",
           "why": "Chápe mechanizmus (zmena tlaku vzduchu), vysvetlí jeho vplyv na hmyz a spojí ho s jeho správaním.",
-          "next": "Výborne, chápeš, že za všetkým je zmena samotného vzduchu. Myslíš, že hmyz vie, že bude pršať, alebo len reaguje na to, že sa vzduch mení?"
+          "next": "Vysvetľuješ to krok za krokom, od vzduchu až k lastovičkám. Vie hmyz, že bude pršať, alebo len cíti, že sa vzduch mení?"
         },
         {
           "tier": "strong",
           "quote": "Pred dažďom sa vzduch zmení a ťažšie sa v ňom letí, tak hmyz zostane nižšie, kde je to ľahšie.",
           "why": "Rozumie, že sa vlastnosti vzduchu menia a hmyz sa im prispôsobuje; príčinný reťazec je jasný.",
-          "next": "Áno! Vzduch im niečo prezrádza. Myslíš, že hmyz cíti túto zmenu podobne, ako ty cítiš vietor na tvári?"
+          "next": "Áno. Vzduch im niečo prezrádza. Myslíš, že hmyz cíti túto zmenu podobne, ako ty cítiš vietor na tvári?"
         },
         {
           "tier": "partial",
           "quote": "Mení sa tlak a ťažšie sa im lieta, tak letia nižšie.",
           "why": "Správne spojí tlak s náročnejším letom; vysvetlenie je správne, ale stručné.",
-          "next": "Presne, máš to. Čo vlastne je tlak? Vieš opísať, čo robí nízky tlak?"
+          "next": "Spájaš tlak s tým, ako sa hmyzu letí. Ako by sa dalo mladšiemu kamarátovi vysvetliť, čo je tlak vzduchu?"
         },
         {
           "tier": "partial",
           "quote": "Pred dažďom je vzduch iný a chrobáky nemôžu lietať vysoko.",
           "why": "Chápe základnú príčinu a následok, ale nevie pomenovať mechanizmus (tlak) ani prečo to tak je.",
-          "next": "Vzduch je iný, to je pravda. V knihe bolo slovo „tlak“. Už si niekedy počul o tlaku vzduchu? Je to, akoby vzduch tlačil zhora nadol svojou váhou."
+          "next": "Vzduch je iný, to je pravda. V knihe sa píše o tlaku: vzduch na nás zo všetkých strán trochu tlačí. Čo asi cíti drobný hmyz, keď sa to zmení?"
         },
         {
           "tier": "needs",
           "quote": "Dážď spôsobí, že hmyz letí nízko, lebo sa nechce zmočiť.",
-          "why": "Obráti príčinu a následok (následok berie ako príčinu); predpokladá, že hmyz vie dážď predvídať a vyhnúť sa mu.",
-          "next": "Aj tak sa na to dá pozerať, ale túto stopu sme videli ešte pred dažďom. Hmyz letí nízko už teraz, kým ešte nezačalo pršať. Čo môže cítiť?"
+          "why": "Dážď berie ako príčinu, hoci v príbehu ešte neprší. Treba sa pozrieť na to, čo sa mení ešte pred ním.",
+          "next": "Aj tak sa na to dá pozerať. V príbehu však ešte neprší. Skúsme spolu vymyslieť, čo sa vo vzduchu mohlo zmeniť už teraz."
         },
         {
           "tier": "needs",
@@ -155,63 +163,67 @@
     },
     {
       "type": "open",
-      "text": "Teraz rozmýšľaj ako vedec. Na stupnici od 1 do 10: nakoľko si istý, že naozaj bude pršať? Povedz mi, prečo si vybral práve toto číslo.",
-      "purpose": "Metakognitívne posúdenie vlastnej istoty; zamyslenie nad silou dôkazov",
+      "text": "Ako veľmi isté je podľa teba, že naozaj bude pršať? Povedz číslo od 1 do 10. Prečo práve toto?",
+      "purpose": "Odhadnúť vlastnú istotu a povedať, o čo sa opiera",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Dám 8, lebo sivá obloha, mravce aj lastovičky ukazujú to isté. Na 10 nie som preto, že ešte nepadá skutočný dážď, takže si nemôžem byť úplne istý.",
+          "quote": "Dám 8, lebo obloha, mravce aj lastovičky ukazujú to isté. Ale desiatku nie, veď ešte neprší.",
           "why": "Dá odôvodnené hodnotenie istoty, vysvetlí zhodu viacerých dôkazov a primerane pripustí neistotu.",
-          "next": "To je šikovné rozmýšľanie. Hovoríš, že keď viaceré stopy ukazujú rovnakým smerom, si si istejší. Čo by sa muselo stať, aby si z 8 prešiel na 9 alebo 10?"
+          "next": "Dávaš dokopy viac stôp, ktoré ukazujú to isté. Čo by sa muselo stať, aby sa z osmičky stala deviatka?"
         },
         {
           "tier": "strong",
-          "quote": "Dám 9, lebo skoro všetky stopy hovoria, že bude pršať: zvieratá, obloha, vzduch. Ale na sto percent si nemôžem byť istý, kým sa to nestane.",
+          "quote": "Dávam 9, skoro všetko hovorí, že bude pršať. Ale na sto percent to človek nevie, kým to nepríde.",
           "why": "Vysoká istota opretá o viaceré dôkazy; dieťa uznáva hranice poznania.",
-          "next": "Naozaj si to dobre premyslel. Keď hovoríš, že si nemôžeš byť istý, kým sa to nestane, čo ak nezaprší? Znamenalo by to, že stopy boli zlé?"
+          "next": "Nechávaš miesto aj pre prekvapenie. Ktorá stopa ťa dostala tak vysoko, že je to až deviatka?"
         },
         {
           "tier": "partial",
           "quote": "Dám 7, lebo obloha je tmavá a mravce bežia, ale nie som úplne istý.",
           "why": "Dá rozumné hodnotenie a odvolá sa na dôkazy, ale nevysvetlí, prečo tieto stopy zodpovedajú práve 7 a nie inému číslu.",
-          "next": "Číslo 7 je pomerne veľká istota. Čo by sa muselo stať, aby si si bol ešte istejší?"
+          "next": "Sedem je dosť veľa. Čo by ešte muselo pribudnúť, aby bolo číslo vyššie?"
         },
         {
           "tier": "partial",
           "quote": "Tak 6, lebo mraky môžu byť len mraky a nemusia znamenať dážď.",
           "why": "Priznáva neistotu a pomenuje stopu, ale istota je nízka vzhľadom na všetky stopy dohromady.",
-          "next": "Mraky môžu byť len mraky, to je pravda. Pamätáš si však aj na ostatné stopy: mravce, lastovičky, ťažký vzduch? Mení to, nakoľko si istý?"
+          "next": "Mraky môžu byť len mraky, to je pravda. A čo mravce, lastovičky a ťažký vzduch? Pohnú tvojím číslom, alebo zostane?"
         },
         {
           "tier": "needs",
           "quote": "Dám 10, lebo obloha je sivá.",
           "why": "Extrémna istota založená na jedinej stope; dieťa neuznáva neistotu a nezvažuje dôkazy.",
-          "next": "Si si dosť istý! Ale pamätaj, že obloha môže byť sivá a dážď nemusí prísť hneď. Chceš svoje číslo trochu upraviť?"
+          "next": "Desať, to je úplne naisto. Preverme to spolu: bola už niekedy obloha sivá, a nezapršalo?"
         },
         {
           "tier": "needs",
           "quote": "Hm, možno 5? Naozaj neviem.",
           "why": "Nízka istota napriek rozumným stopám; dieťa asi nespojilo dôkazy dokopy alebo si ich nevie vysvetliť.",
-          "next": "Premyslime si to spolu. Predtým si spomenul, že mravce, lastovičky aj obloha ukazujú na dážď. Si si potom o niečo istejší?"
+          "next": "Päťka je presne v strede. Prejdime si stopy spolu po jednej. Pri ktorej by číslo trochu stúplo?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Je nejaká stopa, ktorá ti veľmi nepomohla alebo pri ktorej váhaš? Prečo nebola taká dôležitá?",
-      "purpose": "Kritické hodnotenie dôkazov; rozlišovanie silných a slabých či nejasných stôp",
+      "text": "Ktorá stopa ti veľmi nepomohla alebo pri nej váhaš? Prečo?",
+      "purpose": "Rozlíšiť silné a slabé stopy",
+      "aid": {
+        "kind": "read",
+        "text": "Stopy z príbehu:\nmravce sa ponáhľajú vyššie\nlastovičky lietajú nízko\nvzduch je ťažký a vlhký\nobloha je sivá a tmavne\nvietor mení smer\npes je nepokojný\nje šero"
+      },
       "answers": [
         {
           "tier": "strong",
           "quote": "Nepokojný pes mi tak nepomohol, lebo psy môžu byť nepokojné aj z iných dôvodov, možno sa len nudia alebo sa chcú hrať. Obloha a mravce sú jasnejšie znamenia.",
           "why": "Určí stopu a vysvetlí, prečo je menej spoľahlivá ako ostatné; ukazuje kritické myslenie o iných vysvetleniach.",
-          "next": "Presne tak, jedna stopa môže znamenať viac vecí. Keď si detektív, ktorým stopám viac veríš: tým, ktoré môžu znamenať veľa vecí, alebo tým, ktoré ukazujú na jednu vec?"
+          "next": "Hľadáš aj iné vysvetlenia, prečo je pes nepokojný. Ako by sa dalo zistiť, ktoré z nich platí?"
         },
         {
           "tier": "strong",
           "quote": "Zmena vetra mi veľmi nepomohla, lebo vietor sa mení často a len podľa neho sa nedá povedať, či bude pršať.",
           "why": "Správne usúdi, že samotný vietor nie je jednoznačný; chápe, že niektoré stopy treba posudzovať v súvislostiach.",
-          "next": "Máš pravdu, vietor sám osebe veľa neprezradí. A čo ak sa vietor spojí so sivou oblohou? Je to potom silnejšia stopa?"
+          "next": "Vietor sám veľa neprezradí. A čo keď sa spojí so sivou oblohou? Je potom silnejšou stopou?"
         },
         {
           "tier": "partial",
@@ -223,81 +235,81 @@
           "tier": "partial",
           "quote": "Šero mi nepomohlo, lebo neviem, či je to od mrakov, alebo len preto, že je ešte ráno.",
           "why": "Rozpozná nejednoznačnosť medzi dvoma vysvetleniami; ukazuje kritické myslenie, ale nejednoznačnosť nevyrieši.",
-          "next": "To je dobrý postreh, pýtaš sa, ako rozlíšiť tieto dve veci. Keby bolo sivé ráno, ale dážď by neprichádzal, bolo by svetlo aj tak také tlmené?"
+          "next": "Rozlišuješ šero od mrakov a šero preto, že je ráno. Ktorá iná stopa by ti to pomohla rozhodnúť?"
         },
         {
           "tier": "needs",
           "quote": "Myslím, že žiadna nebola zbytočná.",
           "why": "Vyhne sa otázke; neukazuje porovnávanie dôkazov.",
-          "next": "Spýtam sa inak: keby si kamarátovi o počasí mohol povedať len jednu stopu, ktorá by bola tá najlepšia?"
+          "next": "Všetky sa ti zdali užitočné. Skúsme spolu jednu zakryť. Bez ktorej by sme dážď uhádli aj tak?"
         },
         {
           "tier": "needs",
           "quote": "Pes, lebo ten možno len tak vystrája. Psy sú niekedy čudné.",
-          "why": "Stopu odmietne na základe zovšeobecnenia („psy sú čudné“), nie podľa logiky predpovede; dôkazy nepoužije na určenie dôležitosti.",
-          "next": "Psy vedia byť zvláštne, to je pravda. Ale zamysli sa: keď sa zmení tlak vzduchu, ako by to mohol pes cítiť ušami alebo nosom?"
+          "why": "Stopu odmieta preto, že psy bývajú čudné, ešte ju neporovnáva s ostatnými.",
+          "next": "Psy vedia byť čudné, to je pravda. Vymyslime spolu aspoň dve veci, ktoré mohli tohto psa znepokojiť."
         }
       ]
     },
     {
       "type": "distancing",
-      "text": "Keby v najbližších hodinách nezapršalo, čo by si sa z toho dozvedel? Boli by stopy zlé?",
-      "purpose": "Rozlišovanie predpovede a istoty; zamyslenie nad vyvrátením hypotézy a hranicami vyvodzovania",
+      "text": "Predstav si, že napokon nezaprší. Čo by sme sa z toho dozvedeli? Boli by stopy zlé?",
+      "purpose": "Rozlíšiť stopy od toho, čo sa nakoniec stane",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Keby nezapršalo, neznamenalo by to, že stopy boli zlé. Možno sa počasie vydalo iným smerom, alebo bol dážď ďalej. Stopy boli skutočné, len tentoraz k dažďu nepriviedli.",
-          "why": "Vyspelo chápe, že stopy môžu byť pravdivé a predpoveď sa aj tak nemusí splniť; rozlišuje platnosť stopy a výsledok.",
-          "next": "To je veľmi premyslené. Hovoríš, že znamenia, ktoré sme videli, boli pravdivé, ale príroda išla inou cestou. Ako často sa to podľa teba stáva skutočným meteorológom?"
+          "quote": "Neboli by zlé. Mraky mohli odísť inam. Tie stopy tam boli naozaj, len tentoraz z nich dážď nebol.",
+          "why": "Rozumie, že stopy môžu byť pravdivé, a predpoveď sa aj tak nemusí splniť.",
+          "next": "Oddeľuješ stopy od toho, čo sa nakoniec stane. Ako často sa to asi stáva ľuďom, ktorí hlásia počasie v televízii?"
         },
         {
           "tier": "strong",
           "quote": "Stopy by neboli úplne zlé, ale nemusia znamenať, že dážď príde práve teraz. Možno príde až neskôr počas dňa.",
           "why": "Uvedomuje si, že stopy môžu platiť, ale čas sa môže líšiť; ukazuje jemné myslenie o predpovedaní.",
-          "next": "Dobre rozmýšľaš: stopy môžu mať pravdu v tom, čo príde, ale nie v tom, kedy. Všimol si si to už niekedy pri počasí?"
+          "next": "Stopy môžu mať pravdu v tom, čo príde, ale nie v tom, kedy. Kde inde vieme, že niečo príde, len nevieme presne kedy?"
         },
         {
           "tier": "partial",
           "quote": "Možno boli stopy správne, ale niečo sa zmenilo, napríklad vietor odfúkol dažďové mraky.",
           "why": "Navrhne vierohodnú alternatívu; ukazuje pružné myslenie, ale vysvetlenie je len domnienka.",
-          "next": "To sa môže stať! Takže hovoríš, že stopy boli skutočné, ale výsledok závisí aj od iných vecí. Čo by to mohli byť za veci?"
+          "next": "Vietor by to naozaj mohol zmeniť. Čo ešte by mohlo dážď zdržať alebo poslať inam?"
         },
         {
           "tier": "partial",
-          "quote": "Stopy by boli tak trochu zlé, lebo som si myslel, že bude pršať, a nepršalo.",
+          "quote": "Stopy by boli tak trochu zlé, lebo som si myslela, že bude pršať, a nepršalo.",
           "why": "Pletie si presnosť stôp s presnosťou predpovede; nerozlišuje pozorovanie od vyvodenia.",
-          "next": "Samotné stopy (mravce, obloha, lastovičky) sa naozaj stali, však? Alebo sme si ich vymysleli?"
+          "next": "Dážď sa čakal a neprišiel. A čo mravce a sivá obloha? Boli naozaj, alebo sme si ich vymysleli?"
         },
         {
           "tier": "needs",
           "quote": "Stopy by boli zlé a ja som sa v počasí pomýlil.",
           "why": "Nesplnenú predpoveď stotožňuje so zlými stopami; uvažuje čiernobielo, všetko alebo nič.",
-          "next": "Spýtam sa ťa: mravce naozaj pochodovali a lastovičky naozaj lietali nízko. Tie veci sa stali. Čo ak tieto znamenia neohlasujú vždy dážď a niekedy znamenajú aj niečo iné?"
+          "next": "Taký pocit poznám. Pozrime sa na to spolu: mravce naozaj pochodovali. Čo iné okrem dažďa mohli tieto stopy znamenať?"
         },
         {
           "tier": "needs",
           "quote": "Neviem, asi sme stopy prečítali zle.",
           "why": "Predpokladá, že jasné pozorovania sa zle vyložili; nepočíta s tým, že pri predpovedaní môže byť aj skutočná neistota.",
-          "next": "Stopy boli dosť jasné, však? Obloha bola naozaj sivá, mravce naozaj usilovne pracovali. Čo ak boli stopy správne, len dážď neprišiel? Mohlo by sa to stať?"
+          "next": "Možno. Prejdime si ich spolu. Bola obloha naozaj sivá? Ponáhľali sa mravce? Čo ak je v poriadku stopa, a dážď aj tak nepríde?"
         }
       ]
     },
     {
       "type": "open",
-      "text": "Teraz, keď sme o tom všetkom hovorili, zmenilo sa tvoje číslo? Si si istejší, menej istý, alebo zhruba rovnako istý ako na začiatku?",
-      "purpose": "Metakognitívna syntéza; všímanie si, ako rozhovor a uvažovanie ovplyvňujú istotu",
+      "text": "Čo teraz tvoje číslo? Je vyššie, nižšie, alebo rovnaké ako predtým? Prečo?",
+      "purpose": "Všimnúť si, čo rozhovor zmenil na vlastnej istote",
       "answers": [
         {
           "tier": "strong",
-          "quote": "Teraz som si istejší, asi na 9, lebo keď sme hovorili o tlaku a o tom, prečo hmyz lieta nízko, dáva mi to zmysel. Stopám už rozumiem lepšie.",
+          "quote": "Teraz už 9, lebo viem, prečo hmyz lieta nízko. Predtým som to len tak tipoval.",
           "why": "Istota stúpla z jasného dôvodu; dieťa vie povedať, čo mu nové poznanie dalo.",
-          "next": "To je skvelé, nadviazal si na to, čo si už vedel. Myslíš, že takto pracujú aj skutoční vedci? Rozprávajú sa, skúšajú a dozvedajú sa viac?"
+          "next": "Číslo stúplo, lebo stopám viac rozumieš. Ktorá časť rozhovoru s ním pohla najviac?"
         },
         {
           "tier": "strong",
-          "quote": "Mám to asi rovnako, stále okolo 7 alebo 8, lebo som už vedel, že stopy ukazujú na dážď. Ale teraz chápem, prečo to tak je.",
+          "quote": "Asi rovnako, 7 alebo 8. Že bude pršať, to som vedela aj predtým. Ale teraz viem aj prečo.",
           "why": "Istota je stabilná; dieťa rozlišuje medzi istotou predpovede a hĺbkou porozumenia.",
-          "next": "To dáva zmysel. Už predtým si si bol dosť istý, ale teraz už vieš aj to, prečo to tak je. To je skutočné učenie."
+          "next": "Číslo zostalo a pribudlo k nemu „prečo“. Ako by to tvoje „prečo“ znelo jednou vetou?"
         },
         {
           "tier": "partial",
@@ -309,24 +321,25 @@
           "tier": "partial",
           "quote": "Stále si nie som veľmi istý, možno 6, lebo sa môže pokaziť veľa vecí.",
           "why": "Dieťa zostáva opatrné; svoju úvahu však nerozvinie.",
-          "next": "Je múdre myslieť aj na to, čo sa môže pokaziť. Ukazujú však stopy stále na dážď, aj keď sa niečo môže zmeniť?"
+          "next": "Rátaš s tým, že sa niečo môže zmeniť. Čo by bolo dobré najbližšiu hodinu sledovať, aby sa číslo pohlo?"
         },
         {
           "tier": "needs",
-          "quote": "Teraz som si menej istý, lebo už viem, že stopy nie vždy fungujú.",
-          "why": "Rozhovor o neistote mu neprimerane znížil istotu; dieťa si mýli možnosť neúspechu s pravdepodobným neúspechom.",
-          "next": "To je pravda: stopy výsledok nezaručujú. Ale znamená to, že sú stopy zlé, alebo že príroda je len zložitá?"
+          "quote": "Teraz menej, lebo stopy aj tak nefungujú.",
+          "why": "Z toho, že stopy nie sú istota, dieťa vyvodilo, že nefungujú vôbec.",
+          "next": "Stopy dážď nezaručia, to je pravda. Skúsme spolu nájsť jednu, ktorej sa dá aj tak dosť veriť."
         },
         {
           "tier": "needs",
           "quote": "Rovnako, stále tak 5, lebo tomu stále nerozumiem.",
-          "why": "Dieťa sa do rozhovoru poriadne nezapojilo; zostáva neisté a zmätené.",
-          "next": "Skúsme to ešte raz: keby si videl, že obloha sivie, mravce utekajú a lastovičky lietajú nízko, vzal by si si dáždnik? Prečo áno, alebo prečo nie?"
+          "why": "Číslo sa nepohlo a dieťa hovorí, že tomu ešte nerozumie. To je užitočná informácia, od ktorej sa dá začať.",
+          "next": "Je v poriadku povedať, že to ešte nie je jasné. Skúsme to spolu inak: ideme teraz von. Vezmeme si dáždnik? Prečo?"
         }
       ]
     }
   ],
-  "wrapup": "Dnes si výborne rozmýšľal ako vedec a detektív. Skúmal si stopy, urobil si predpoveď a potom si poriadne premýšľal, prečo tomu veríš a nakoľko si si naozaj istý. Počasie je zložité a aj dospelí meteorológovia sa občas pomýlia, lebo príroda je plná prekvapení. Ale teraz už vieš, že keď sa mení obloha a zvieratá sa správajú inak, sú to skutočné znamenia. Až si nabudúce všimneš pochodujúce mravce alebo nízko lietajúce lastovičky, spomeň si na tento rozhovor a sleduj, či naozaj zaprší. Takto sa učíme o svete: pozorujeme, hádame a potom si overíme, čo sa naozaj stalo.",
-  "research": "Toto cvičenie uplatňuje dialogické čítanie v cykle PEER cez sedem otázok za sebou: vyzvanie (Prompt, otázky 1–2), vyhodnotenie (Evaluate, otázky 4–5) a rozšírenie (Expand, otázky 3, 6 a 7). Každá otázka je označená typom podľa CROWD, aby ste dieťa systematicky viedli k zmene uhla pohľadu. Metakognitívna reflexia (otázky 4 a 7) výslovne vedie dieťa k posúdeniu vlastnej istoty a k jej prehodnoteniu po rozhovore, čo zodpovedá novším poznatkom o vývine epistemického myslenia u detí (Sodian, Krips). Modelové odpovede majú tri úrovne a znejú ako skutočné detské vyjadrenia; vaše reakcie predstavujú citlivú postupnú oporu v zóne najbližšieho vývinu, nie priame opravovanie.",
+  "wrapup": "Dnes sme pozorovali stopy, urobili sme predpoveď a povedali si, nakoľko je istá. Počasie nás vie prekvapiť, aj meteorológovia sa občas pomýlia. Keď nabudúce uvidíš tmavú oblohu alebo lastovičky nízko nad zemou, povedz, čo podľa teba príde, a potom sa pozri, ako to dopadlo. Kedy to spolu skúsime?",
+  "takeaway": "Keď niečo tipuješ, povedz aj podľa čoho. Potom sa pozri, ako to dopadlo.",
+  "research": "M. van Loonová a C. Roebersová (2017) ukázali, že štvrtáci a šiestaci odhadovali svoje odpovede presnejšie, keď ich porovnali so správnym riešením. Preto tu dieťa povie predpoveď aj číslo istoty a neskôr si overí, ako to dopadlo. O predpovedaní počasia ani o mladších deťoch štúdia nehovorí.",
   "stimulusKind": "read"
 }

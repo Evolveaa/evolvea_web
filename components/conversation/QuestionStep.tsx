@@ -9,11 +9,16 @@ import { Ic, Mark } from "@/components/ios/ui";
 import { pickableAnswers, type ExampleIndex } from "@/lib/conversation/session";
 import { TIERS, type ContentLang, type ConversationQuestion, type Tier } from "@/lib/conversation/types";
 import { quote } from "./text";
+import { RichText } from "./RichText";
 
 /** a "Povedzte" text longer than this is set as body text (ap-say--long) */
 export const LONG_SAY = 180;
 
+/** ask = only the question (read it, then wait) · listen = which answer was closest · the pick then shows what to say */
+export type QuestionPhase = "ask" | "listen";
+
 export interface QuestionStepProps {
+  phase: QuestionPhase;
   question: ConversationQuestion;
   /** "Otázka 2 z 8" */
   position: string;
@@ -51,13 +56,14 @@ export function RecordingButton() {
 }
 
 /**
- * Question step: the question to read aloud and its goal, then the six model answers, two under each tier name. The
- * parent LISTENS and taps the answer closest to what the child said; the row tints for a moment, the other five
+ * Question step, one thing at a time. First ONLY the question, with whatever the parent needs to read for it: no answers
+ * are visible, so the parent looks at the child, not at the phone, and waits. "Dieťa odpovedalo" (the player's button)
+ * then shrinks the question and brings the six model answers, two under each tier name. The parent taps the answer closest to what the child said; the row tints for a moment, the other five
  * disappear and what is left is the chosen answer ("Dieťa povedalo" + "Zmeniť"), what it shows and the "Povedzte" card. "Zmeniť"
  * brings the six back; tapping the chosen row again clears the choice. Keyed per question by the player, so every
  * question starts with nothing chosen.
  */
-export function QuestionStep({ question, position, contentLang, lang, tier, example, onPick, other, onOther, headingRef, picture }: QuestionStepProps) {
+export function QuestionStep({ phase, question, position, contentLang, lang, tier, example, onPick, other, onOther, headingRef, picture }: QuestionStepProps) {
   const t = useTranslations("ev");
   const ti = useTranslations("evV2.ios");
   const tp = useTranslations("evPlayer");
@@ -112,21 +118,50 @@ export function QuestionStep({ question, position, contentLang, lang, tier, exam
   }, [open]);
 
   const collapsed = !!selected && !open;
+  /* a question that already has an answer (going back, resuming) never hides it behind the first phase */
+  const asking = phase === "ask" && !selected;
+  const answerHead = useRef<HTMLHeadingElement>(null);
+  const wasAsking = useRef(asking);
+  useEffect(() => {
+    if (wasAsking.current && !asking && !selected) answerHead.current?.focus({ preventScroll: true });
+    wasAsking.current = asking;
+  }, [asking, selected]);
+  const aid = question.aid;
   const pickedName = { viewTransitionName: "ap-picked" } as CSSProperties;
   return (
     <div>
       <p className="ap-foot ap-sec" style={{ padding: "0 4px" }}>
         {position}
       </p>
-      <h1 ref={headingRef} tabIndex={-1} className="ap-q" lang={lang} style={{ outline: "none" }}>
+      <h1 ref={headingRef} tabIndex={-1} className={asking ? "ap-q ap-q--ask" : "ap-q ap-q--small"} lang={lang}>
         {question.text}
       </h1>
-      <p className="ap-sub ap-sec ap-goal" lang={lang}>
-        {tp("goal", { what: question.purpose.charAt(0).toLocaleLowerCase() + question.purpose.slice(1) })}
-      </p>
+      {asking && (
+        <p className="ap-sub ap-sec ap-goal" lang={lang}>
+          {tp("goal", { what: question.purpose.charAt(0).toLocaleLowerCase() + question.purpose.slice(1) })}
+        </p>
+      )}
       {picture && <div style={{ marginTop: 16 }}>{picture}</div>}
+      {aid &&
+        (asking ? (
+          <section className={`ap-aid ap-aid--${aid.kind}`} aria-label={t(aid.kind === "read" ? "player.readAloud" : "player.forParent")}>
+            <p className="ap-aid__k">
+              {aid.kind === "read" ? <Ic.speaker size={14} /> : <Ic.eye size={14} />}
+              {t(aid.kind === "read" ? "player.readAloud" : "player.forParent")}
+            </p>
+            <RichText text={aid.text} className="ap-aid__t" lang={lang} />
+          </section>
+        ) : (
+          <details className="ap-aid ap-aid--closed">
+            <summary>
+              {tp(aid.kind === "read" ? "aidAgain" : "aidParentAgain")}
+              <Ic.chevR />
+            </summary>
+            <RichText text={aid.text} className="ap-aid__t" lang={lang} />
+          </details>
+        ))}
 
-      {collapsed && selected ? (
+      {asking ? null : collapsed && selected ? (
         <>
           <div className="ap-gh-row">
             <h2 className="ap-gh">{ti("childSaid")}</h2>
@@ -174,7 +209,7 @@ export function QuestionStep({ question, position, contentLang, lang, tier, exam
       ) : (
         <>
           <div className="ap-ans-head">
-            <h2 className="ap-title3" id="ap-ans-label">
+            <h2 className="ap-title2" id="ap-ans-label" ref={answerHead} tabIndex={-1} style={{ outline: "none" }}>
               {ti("answerHeader")}
             </h2>
             <RecordingButton />

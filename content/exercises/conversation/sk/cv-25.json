@@ -37,7 +37,7 @@
           "tier": "strong",
           "quote": "Babka a Filip to vedia. Nina nevie nič, preto sa tak teší.",
           "why": "Dieťa spojilo to, čo Nina nevie, s tým, ako sa cíti.",
-          "next": "Výborné spojenie. Podľa čoho to zistil Filip?"
+          "next": "Nina sa teší práve preto, že to nevie. Podľa čoho to zistil Filip?"
         },
         {
           "tier": "partial",
@@ -241,6 +241,10 @@
       "type": "distancing",
       "text": "Spomeň si na chvíľu, keď iní nevedeli niečo, čo ty áno. Aké to bolo a ako to dopadlo?",
       "purpose": "Prepojiť príbeh s vlastnou skúsenosťou",
+      "aid": {
+        "kind": "parent",
+        "text": "Ak dieťa spomenie tajomstvo, pri ktorom sa niekto bojí, niekto niekomu ubližuje alebo je v nebezpečenstve, pokojne mu povedzte: „Také tajomstvo sa vždy hovorí dospelému, ktorému veríš.“"
+      },
       "answers": [
         {
           "tier": "strong",
@@ -251,7 +255,7 @@
         {
           "tier": "strong",
           "quote": "Kamarát mi povedal, že sa bojí tmy. Nikomu som to nepovedal.",
-          "why": "Dieťa rozumie dôvere. Pripomeňte mu, že tajomstvo, pri ktorom sa niekto bojí, niekto mu ubližuje alebo je v nebezpečenstve, treba vždy povedať dospelému.",
+          "why": "Dieťa rozumie dôvere a vie si nechať pre seba, čo mu niekto zveril.",
           "next": "To je veľký dar, vedieť niečo ochrániť. Je aj nejaké tajomstvo, ktoré si nemáme nechať pre seba?"
         },
         {
@@ -282,6 +286,7 @@
     }
   ],
   "wrapup": "Dnes sa nám podarilo pozrieť do troch hláv naraz: babkinej, Nininej a Filipovej. Každý vedel niečo iné, a preto sa každý správal inak. Keď ťa niekedy niekto prekvapí alebo nahnevá, skús sa spýtať: „Čo vie on a čo viem ja?“",
-  "research": "Cvičenie vychádza z programu S. Lecceovej a kolegov (2014) pre deväť- a desaťročné deti. 45 detí sa rozprávalo o tom, čo si postavy príbehov myslia a cítia, 46 detí malo porovnávací program. Prvá skupina sa v chápaní druhých zlepšila viac a rozdiel vydržal aj o dva mesiace. Preto sa pri príbehu pýtate hlavne na myšlienky postáv.",
+  "takeaway": "Keď ťa niekto nahnevá, povedz si: „Čo vie on a čo viem ja?“",
+  "research": "S. Lecceová a kolegovia (2014) sa s deväť- a desaťročnými deťmi rozprávali o tom, čo si postavy príbehov myslia a cítia. Týchto 45 detí sa v chápaní druhých zlepšilo viac než 46 detí s iným programom a rozdiel vydržal aj o dva mesiace. Bola to séria stretnutí, jeden príbeh doma ju nenahradí.",
   "stimulusKind": "read"
 }

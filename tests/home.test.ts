@@ -44,10 +44,10 @@ test("area stats: every conversation in one of 5 areas, each with its own age ra
   assert.equal(s.length, 5);
   assert.equal(s.reduce((n, a) => n + a.total, 0), cat.length);
   const by = Object.fromEntries(s.map((a) => [a.area, a]));
-  assert.deepEqual([by.stories.total, by.stories.lo, by.stories.hi], [6, 6, 12]);
-  assert.deepEqual([by.logic.total, by.logic.lo, by.logic.hi], [7, 6, 11]);
-  assert.deepEqual([by.feelings.total, by.feelings.lo, by.feelings.hi], [5, 7, 11]);
-  assert.deepEqual([by.thinking.total, by.thinking.lo, by.thinking.hi], [8, 6, 12], "thinking starts at 6");
+  assert.deepEqual([by.stories.total, by.stories.lo, by.stories.hi], [9, 6, 12]);
+  assert.deepEqual([by.logic.total, by.logic.lo, by.logic.hi], [8, 6, 12]);
+  assert.deepEqual([by.feelings.total, by.feelings.lo, by.feelings.hi], [7, 6, 12]);
+  assert.deepEqual([by.thinking.total, by.thinking.lo, by.thinking.hi], [10, 6, 12], "thinking starts at 6");
 });
 
 test("area cards list every conversation once, under its area, with the short title", () => {
@@ -63,7 +63,7 @@ test("area cards list every conversation once, under its area, with the short ti
   assert.equal(cards.reduce((n, c) => n + c.talks.length, 0), rows.length);
   for (const c of cards) assert.equal(c.talks.length, c.total, c.area);
   const sounds = cards.find((c) => c.area === "sounds")!;
-  assert.deepEqual(sounds.talks.map((x) => x.title), ["Slovná hra", "Hláskoví detektívi", "Stavitelia slov", "Slová s dvoma tvárami"]);
+  assert.deepEqual(sounds.talks.map((x) => x.title), ["Slovná hra", "Hláskoví detektívi", "Stavitelia slov", "Slová s dvoma tvárami", "Myška Hryzka a nahryznuté slová", "Reportér Rudo a popletené správy"]);
   assert.equal(sounds.talks[0].full, "Slovná hra: rýmy a slabiky");
 });
 
@@ -96,7 +96,7 @@ test("live exchange and the moment scene come straight from the exercise text", 
   assert.equal(live?.tier, "strong");
   // the "Povedzte" line is cut to two sentences, never rewritten
   assert.equal(live?.say.split(/(?<=[.!?…])\s+/).length, 2);
-  assert.ok(plain(live?.say)?.startsWith("Áno! Mačiatko uvidelo"));
+  assert.ok(plain(live?.say)?.startsWith("Spájaš motýľa so šplhaním."));
   assert.equal(liveAge([{ ageMin: 6, ageMax: 8 }, { ageMin: 7, ageMax: 9 }, { ageMin: 7, ageMax: 9 }]), 7);
   assert.equal(liveAge([{ ageMin: 6, ageMax: 7 }, { ageMin: 9, ageMax: 10 }]), null);
 });
@@ -121,38 +121,36 @@ test("evHome is a registered message namespace", () => {
 
 const raw = sources as RawSource[];
 
-test("sources.json: 23 works, each citable with an https link", () => {
-  assert.equal(raw.length, 23);
+test("sources.json: 46 works, each citable with an https link", () => {
+  assert.equal(raw.length, 46);
   for (const r of raw) {
     assert.ok(r.title && r.venue && r.year > 1900 && r.authors, r.key);
     assert.ok(toHomeSource(r, "sk").citation.includes(String(r.year)), r.key);
     assert.match(toHomeSource(r, "sk").url ?? "", /^https:\/\//, r.key);
   }
-  assert.equal(new Set(raw.map((r) => r.key)).size, 23);
+  assert.equal(new Set(raw.map((r) => r.key)).size, 46);
 });
 
-test("why it works: five ideas that cite every source once, with the corrected works", () => {
+test("why it works: five ideas that cite known sources, none twice, with the corrected works", () => {
   const keys = WHY.flatMap((w) => w.sources);
-  assert.deepEqual([...keys].sort(), raw.map((r) => r.key).sort());
+  assert.equal(new Set(keys).size, keys.length);
+  for (const k of keys) assert.ok(raw.some((r) => r.key === k), k);
   const cards = whyCards(homeSources(raw, "sk"), "sk");
   assert.deepEqual(cards.map((c) => c.topic), ["dialogic", "story", "scaffold", "meta", "sounds"]);
   const meta = cards.find((c) => c.topic === "meta")!.cites.map((c) => `${c.label} ${c.year}`);
   assert.deepEqual(meta, [
     "Flavell 1979",
     "Markman 1979",
-    "Rittle-Johnson 2006",
-    "Yuill 2009",
+    "Ghatala a kol. 1985",
     "Duckworth a kol. 2013",
-    "van Loon a kol. 2014",
-    "Ruggeri a Lombrozo 2015",
-    "Karpicke, Blunt a Smith 2016",
     "Roebers 2017",
-    "van Loon a Roebers 2017",
     "de Boer a kol. 2018",
+    "Brod a kol. 2020",
+    "Eberhart a kol. 2025",
     "EEF 2025",
   ]);
   const sounds = cards.find((c) => c.topic === "sounds")!.cites.map((c) => `${c.label} ${c.year}`);
-  assert.deepEqual(sounds, ["Eľkonin 1973", "Adams a kol. 1998", "Mikulajová a kol. 2023"]);
+  assert.deepEqual(sounds, ["Eľkonin 1973", "Adams a kol. 1998", "Caravolas a kol. 2019", "Mikulajová a kol. 2023"]);
   for (const c of cards.flatMap((x) => x.cites)) assert.match(c.url ?? "", /^https:\/\//, c.key);
   const en = whyCards(homeSources(raw, "en"), "en").flatMap((x) => x.cites.map((c) => c.label));
   assert.ok(en.includes("Mikulajová et al.") && en.includes("Vygotsky"), en.join(", "));
@@ -210,7 +208,7 @@ test("the German page has no Slovak author labels (UI locale, not content langua
     assert.ok(!/ a kol\.| a /.test(s.authors), s.authors);
     assert.ok(!/ a kol\.| a /.test(s.citation.split(" (")[0]), s.citation);
   }
-  assert.equal(d.sources.all.length, 23);
+  assert.equal(d.sources.all.length, 46);
 });
 
 test("the homepage copy makes no promise of other e-mails or opinion questions", () => {

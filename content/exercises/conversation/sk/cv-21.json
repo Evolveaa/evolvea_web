@@ -26,6 +26,10 @@
       "type": "recall",
       "text": "Čo sa ti v príbehu nezdalo? Povedz mi jedno miesto, ktoré nesedí.",
       "purpose": "Všimnúť si, že niečo v texte nedáva zmysel",
+      "aid": {
+        "kind": "parent",
+        "text": "Čo v príbehu nesedí:\nna ľade nebol nikto, a predsa sa vyhýbajú korčuliarom (na konci sú zase sami)\nz čaju sa parí, a vzápätí je ľadový\nrybník zamrzol až na dno, a pláva v ňom kačka\nkáčatká bývajú na jar, nie v zime"
+      },
       "answers": [
         {
           "tier": "strong",
@@ -37,7 +41,7 @@
           "tier": "strong",
           "quote": "Rybník zamrzol až na dno, tak ako v ňom mohla plávať kačka?",
           "why": "Dieťa spojilo informáciu zo začiatku s vetou z konca príbehu.",
-          "next": "Výborne! Začiatok príbehu ti zostal v hlave až do konca. Našlo sa ešte niečo ďalšie?"
+          "next": "Začiatok príbehu ti zostal v hlave až do konca. Našlo sa ešte niečo ďalšie?"
         },
         {
           "tier": "partial",
@@ -69,6 +73,10 @@
       "type": "recall",
       "text": "Prečítam ti príbeh ešte raz a pomalšie. Nájdeš aj ďalšie miesto, ktoré nesedí?",
       "purpose": "Vrátiť sa k textu a cielene si overiť porozumenie",
+      "aid": {
+        "kind": "parent",
+        "text": "Čo v príbehu nesedí:\nna ľade nebol nikto, a predsa sa vyhýbajú korčuliarom (na konci sú zase sami)\nz čaju sa parí, a vzápätí je ľadový\nrybník zamrzol až na dno, a pláva v ňom kačka\nkáčatká bývajú na jar, nie v zime"
+      },
       "answers": [
         {
           "tier": "strong",
@@ -80,7 +88,7 @@
           "tier": "strong",
           "quote": "Na začiatku tam nikto nebol, ale potom sa vyhýbali ostatným. A na konci zase hovorí, že boli sami!",
           "why": "Presne pomenovalo rozpor a všimlo si, že sa v príbehu vracia.",
-          "next": "Výborne, je to tam dokonca dvakrát, na začiatku aj na konci! Čo by sme museli v príbehu zmeniť, aby to sedelo?"
+          "next": "Je to tam dokonca dvakrát, na začiatku aj na konci. Čo by sme museli v príbehu zmeniť, aby to sedelo?"
         },
         {
           "tier": "partial",
@@ -92,7 +100,7 @@
           "tier": "partial",
           "quote": "Káčatká bývajú na jar, nie v zime.",
           "why": "Dieťa našlo skutočný nezmysel podľa toho, čo vie o svete. Ďalší krok je nájsť dve vety v príbehu, ktoré si odporujú.",
-          "next": "To je veľmi bystré, káčatká sú naozaj na jar! A je tam ešte jedna vec: v čom tá kačka plávala, keď bol rybník zamrznutý až na dno?"
+          "next": "Káčatká sú naozaj na jar. A je tam ešte jedna vec: v čom tá kačka plávala, keď bol rybník zamrznutý až na dno?"
         },
         {
           "tier": "needs",
@@ -112,12 +120,16 @@
       "type": "open",
       "text": "Vyberme si ten čaj. Prečo nemôže byť aj horúci, aj ľadový?",
       "purpose": "Vysvetliť, prečo dve tvrdenia nemôžu platiť súčasne",
+      "aid": {
+        "kind": "read",
+        "text": "Bol taký horúci, že sa z neho parilo.\nOliver ho na jeden dúšok vypil celý, lebo bol ľadový."
+      },
       "answers": [
         {
           "tier": "strong",
           "quote": "Lebo keď sa z neho parí, je horúci a o minútu nemôže byť ľadový. To by musel dlho stáť vonku.",
           "why": "Dieťa vysvetľuje rozpor a samo ponúka podmienku, za ktorej by to platilo.",
-          "next": "Super úvaha! Dokonca vieš, čo by v príbehu muselo byť, aby to sedelo. Ako by mala tá veta znieť, aby bola v poriadku?"
+          "next": "Vieš aj to, čo by sa v príbehu muselo stať, aby to sedelo. Ako by mala tá veta znieť, aby bola v poriadku?"
         },
         {
           "tier": "strong",
@@ -166,7 +178,7 @@
           "tier": "strong",
           "quote": "Predstavil som si to a na obrázku mi to nešlo dokopy.",
           "why": "Dieťa opisuje stratégiu: predstavu, ktorou si text overuje.",
-          "next": "Film v hlave, ktorý sa zasekne! To je skvelý spôsob, ako si všimnúť chybu. Na ktorom mieste sa zasekol?"
+          "next": "Film v hlave, ktorý sa zasekne! Aj tak sa dá chyba zbadať. Na ktorom mieste sa zasekol?"
         },
         {
           "tier": "partial",
@@ -190,7 +202,7 @@
           "tier": "needs",
           "quote": "To viem od teba.",
           "why": "Dieťa pripisuje objav rodičovi, nie vlastnému mysleniu.",
-          "next": "Odo mňa boli len slová, premýšľala tvoja hlava. Skúsme to ešte raz: „Z čaju sa parilo. Oliver ho vypil na jeden dúšok, lebo bol ľadový.“ Kedy sa v tebe ozvalo „počkať“?"
+          "next": "Odo mňa boli len slová, premýšľala tvoja hlava. Skúsme to spolu ešte raz: „Z čaju sa parilo.“ A potom: „Bol ľadový.“ Kedy sa v tebe ozvalo „počkať“?"
         }
       ]
     },
@@ -209,7 +221,7 @@
           "tier": "strong",
           "quote": "Myslia si, že keď to niekto číta, tak je to pravda.",
           "why": "Dieťa vidí, že dôvera v rozprávača vypína kontrolu.",
-          "next": "To je múdre. Môže sa pomýliť aj kniha alebo dospelý? Ako to potom zistíš?"
+          "next": "Tomu, kto číta, ľahko uveríme. Môže sa pomýliť aj kniha alebo dospelý? Ako to potom zistíš?"
         },
         {
           "tier": "partial",
@@ -227,7 +239,7 @@
           "tier": "needs",
           "quote": "Lebo sú hlúpi.",
           "why": "Dieťa hodnotí ľudí namiesto toho, aby vysvetľovalo, čo sa deje pri počúvaní.",
-          "next": "Kdeže, stáva sa to aj veľmi múdrym ľuďom, aj mne. Čo asi robí ich hlava, keď len počúva príbeh a teší sa, čo bude ďalej?"
+          "next": "Stáva sa to každému, aj mne. Čo asi robí hlava, keď len počúva príbeh a teší sa, čo bude ďalej?"
         },
         {
           "tier": "needs",
@@ -246,13 +258,13 @@
           "tier": "strong",
           "quote": "Na matematike. Nabudúce sa môžem prihlásiť a povedať presne, od ktorého miesta tomu nerozumiem.",
           "why": "Dieťa má konkrétnu situáciu aj konkrétny krok.",
-          "next": "„Od tohto miesta nerozumiem“ je jedna z najlepších viet, aké môže žiak povedať. Ako by znela pri tej matematike?"
+          "next": "„Od tohto miesta nerozumiem“ učiteľke hneď ukáže, kde začať. Ako by tá veta znela pri tej matematike?"
         },
         {
           "tier": "strong",
           "quote": "Áno, vrátim sa a prečítam si to ešte raz pomalšie.",
           "why": "Dieťa pozná účinnú stratégiu: vrátiť sa a spomaliť.",
-          "next": "Vrátiť sa nie je strata času, robia to najlepší čitatelia. Podľa čoho spoznáš, že sa treba vrátiť?"
+          "next": "Vrátiť sa a spomaliť, to sú hneď dva kroky. Podľa čoho spoznáš, že sa treba vrátiť?"
         },
         {
           "tier": "partial",
@@ -281,7 +293,8 @@
       ]
     }
   ],
-  "wrapup": "Dnes sme trénovali vnútorný signál, ktorý povie: „Počkať, toto nesedí.“ Pomáha všetkým dobrým čitateľom. Keď sa ti ozve, nie je to chyba, je to znak, že tvoja hlava pracuje. Zajtra mi povedz, či sa ti ozval aj v škole.",
-  "research": "Cvičenie vychádza z výskumu E. Markmanovej (1979): školáci prehliadli aj zjavné rozpory v texte, hoci všetky informácie poznali. Keď ich vopred upozornili, že v texte môže byť problém, rozpor si všimlo viac detí, najmä šiestaci. Aj vy preto dieťaťu vopred poviete, že v príbehu niečo nesedí. Mladším deťom pomáhajú kratšie úseky a návrat k textu.",
+  "wrapup": "Dnes sme počúvali, kedy sa v hlave ozve: „Počkať, toto nesedí.“ Keď sa ti ozve, nie je to chyba. Hlava si práve kontroluje, či rozumie. Zajtra mi povedz, či sa ti ozvala aj v škole.",
+  "takeaway": "Keď ti niečo nesedí, povedz „počkať“ a vráť sa o kúsok späť.",
+  "research": "E. Markmanová (1979) zistila, že školáci prehliadli aj zjavné rozpory v texte, hoci všetky informácie poznali. Keď ich vopred upozornili, že v texte môže byť problém, rozpor si všimlo viac detí, najmä šiestaci. Aj vy preto dieťaťu vopred poviete, že niečo nesedí. Či si potom chyby všímajú aj samy od seba, štúdia neukazuje.",
   "stimulusKind": "read"
 }

@@ -1,0 +1,172 @@
+##### en cv-18 keys=['slug', 'n', 'lang', 'area', 'title', 'format', 'ageMin', 'ageMax', 'time', 'frameworks', 'skills', 'materials', 'setup', 'stimulusLabel', 'stimulus', 'questions', 'wrapup', 'research', 'stimulusKind', 'pictures']
+slug: "cv-18"
+n: 18
+lang: "en"
+area: "sounds"
+title: "Build-a-Word Blocks"
+format: "Word game"
+ageMin: 7
+ageMax: 9
+time: "8–12 min"
+frameworks: ["Phonemic awareness (Eľkonin / Mikulajová)", "Story grammar"]
+skills: ["Syllable segmentation and blending", "Morphological awareness (compounds)", "Phonemic manipulation", "Vocabulary expansion", "Narrative structure (before/after understanding)"]
+materials: "Picture cards or printed word blocks showing: sun, flower, rain, bow, star, fish, butter, cup, snow, man, moon, light. Optional: coloured tokens or counters to mark syllables."
+setup: "Today we're word builders! We're going to take two small words and push them together to make brand-new words. First I'll show you how, then you'll have a turn to be the builder."
+stimulusLabel: "Picture sequence (for the illustrator)"
+stimulus: "Panel 1: A bright yellow sun shining in a blue sky above a colourful flower in green grass. Label: SUN and FLOWER separately at the bottom. Panel 2: An arrow pointing right, showing the two words sliding together. Panel 3: A smiling character holding a sign that reads SUNFLOWER. Speech bubble: \"One word! Two words became one!\" Panel 4: A grey rain cloud above a curved rainbow stretching across the scene. Label: RAIN and BOW separately. Panel 5: An arrow showing them joining. Panel 6: The completed RAINBOW with the same smiling character pointing at it, saying \"Look what we made!\""
+wrapup: "You're word builders now! You learned how to take two small words and push them together to make a brand-new big word. Every time you see a long word, you can listen for the two (or more!) smaller words hiding inside. Tomorrow, when you're reading a story or playing outside, listen for compound words — sunlight, raincoat, playground — and see if you can spot the two words that live together. That's how we grow as readers and writers!"
+research: "This exercise operationalizes the Mikulajová phonemic-awareness framework through explicit syllable and morpheme segmentation (Eľkonin method): children clap, isolate, and blend phonemic/syllabic units, progressing from adult-modeled segmentation to child-generated compounding. Story grammar is embedded in Questions 5, 6, and 8, which anchor compounds to narrative contexts (Goldilocks sleeping, moonlight in stories) and lived experience, supporting the child's understanding that word structure carries semantic meaning tied to the world and to narrative logic."
+stimulusKind: "pictures"
+pictures: [{"src": "/illustrations/cv/ex18-1.en.svg", "alt": "A yellow sun shines above a colourful flower in the grass; two separate word blocks read SUN and FLOWER."}, {"src": "/illustrations/cv/ex18-2.en.svg", "alt": "The blocks SUN and FLOWER and a right-pointing arrow show the two words sliding together into one block."}, {"src": "/illustrations/cv/ex18-3.en.svg", "alt": "A smiling person holds a sign reading SUNFLOWER and says: “One word! Two words became one!”"}, {"src": "/illustrations/cv/ex18-4.en.svg", "alt": "A grey rain cloud above a curved rainbow; two separate word blocks read RAIN and BOW."}, {"src": "/illustrations/cv/ex18-5.en.svg", "alt": "The blocks RAIN and BOW and a right-pointing arrow show the two words joining into one block."}, {"src": "/illustrations/cv/ex18-6.en.svg", "alt": "The smiling person points at the rainbow picture with the finished word RAINBOW and says: “Look what we made!”"}]
+--Q1 {"type": "completion", "text": "Look at the first picture. I can see the word SUN and the word FLOWER. If I push them together, what new word do I get?", "purpose": "Identify the compound word product through phonological blending"}
+  [strong] Q: Sunflower!
+     W: Child immediately recognizes and says the blended compound with confidence.
+     N: Brilliant! You pushed SUN and FLOWER together and made SUNFLOWER. Say it again slowly with me: sun-flower. Hear the two parts?
+  [strong] Q: Sunflower. That's… um… the yellow flower thing.
+     W: Child produces the correct compound and shows semantic understanding by describing the referent.
+     N: Yes! SUN and FLOWER made SUNFLOWER. Now let's slow it down: sun-FLOWER. Can you clap when I say each part?
+  [partial] Q: Uh… sunflo… sunflower?
+     W: Child hesitates but ultimately arrives at the correct word, showing some phonological uncertainty.
+     N: You've got it — sunflower. Let me help you hear it as two bits: SUN (clap), FLOWER (clap). Both words inside the big word!
+  [partial] Q: The flower word… Sun-thing?
+     W: Child shows understanding of the compound structure but cannot retrieve or blend the full word confidently.
+     N: Good thinking — you know it's sun and flower together. The word is SUNFLOWER. Let's say it in slow parts: SUN (pause) FLOWER. Now fast: sunflower!
+  [needs] Q: I dunno… maybe sunshine?
+     W: Child offers a phonologically related but incorrect compound, indicating weak morphological anchoring.
+     N: I see why you thought that — both have SUN in them! But this one is SUN and FLOWER. Say it with me: sun-flow-er. What does it look like?
+  [needs] Q: Um… flower?
+     W: Child repeats only one morpheme, missing the compound concept; may indicate attention or phonological processing difficulty.
+     N: You heard FLOWER, which is one part. But there's another word too — SUN. Together they make SUNFLOWER. Let me show you: I say SUN, you say FLOWER, then we say them fast together.
+--Q2 {"type": "completion", "text": "Now look at the second picture. You see RAIN and BOW. If I blend those two words together, what compound word do we make?", "purpose": "Apply the blending strategy to a new compound and consolidate phonological production"}
+  [strong] Q: Rainbow! Like the colours in the sky after it rains.
+     W: Child accurately blends the compound and demonstrates semantic knowledge of the referent.
+     N: Perfect! RAIN and BOW make RAINBOW. And you're right — when it rains and the sun comes back, we see a rainbow. Can you say it in two slow chunks?
+  [strong] Q: Rainbow.
+     W: Child produces the correct compound with no hesitation.
+     N: Yes! You made RAINBOW. Now listen: RAIN (point), BOW (point). Two words hiding in one big word.
+  [partial] Q: Um… rainbow, I think?
+     W: Child arrives at the correct word but with some uncertainty.
+     N: That's right — rainbow. Let's freeze and hear both bits: RAIN-BOW. Can you clap twice for the two parts?
+  [partial] Q: The… the coloured thing? Is it… bow?
+     W: Child recognizes the semantic referent but struggles to assemble or articulate the full compound.
+     N: You know what it is — that's great! It's called a RAINBOW. RAIN (point to the cloud) and BOW (trace the arc). Rain-bow. Say it slow with me.
+  [needs] Q: I don't know. Rain… something rain?
+     W: Child identifies one morpheme but cannot retrieve or blend the full compound.
+     N: You've got RAIN. The other word is BOW — like a curved bow-shape. Put them together: RAIN (slow), BOW (slow). Now say it fast: RAINBOW.
+  [needs] Q: Bow… like a bow and arrow?
+     W: Child has retrieved BOW but in the wrong semantic sense; shows phonological awareness but weak morphological targeting.
+     N: BOW has two meanings — a bow-and-arrow, and also a curved shape like this (trace arc). Here we use the curved-shape BOW. RAIN-BOW. They make RAINBOW together.
+--Q3 {"type": "completion", "text": "Now I'm going to say two words slowly, and I want you to push them together like you did with sun-flower and rain-bow. Ready? STAR and FISH. What new word do we make?", "purpose": "Extend blending skill to a novel compound with less scaffolding"}
+  [strong] Q: Starfish! That's like a sea creature with points.
+     W: Child accurately blends and demonstrates strong semantic/conceptual knowledge of the product.
+     N: Brilliant! STAR and FISH became STARFISH. And yes, it's a funny creature — it lives in the ocean and has a star shape. You found two words hiding in one!
+  [strong] Q: Starfish.
+     W: Child produces the correct compound confidently with no hesitation.
+     N: Exactly! You heard STAR, you heard FISH, and you pushed them together — STARFISH. Can you say just the first part? Just the second part?
+  [partial] Q: Um… star-fish… starfish?
+     W: Child shows the blending process aloud but with some hesitation in the retrieval.
+     N: You're blending them — I heard you say star and then fish! That makes STARFISH. Say it one more time, proud and fast.
+  [partial] Q: Starfish… I think. Is that right?
+     W: Child produces the correct compound but seeks confirmation, indicating some phonological uncertainty.
+     N: Yes! That's exactly right. STAR and FISH came together and made STARFISH. You don't need to doubt yourself — you got it!
+  [needs] Q: Um… fish?
+     W: Child recalls only the second morpheme, missing the blending instruction or phonological integration.
+     N: You heard FISH — that's the second word. But there was another word first: STAR. Together: STAR (clap) FISH (clap). Now fast: STARFISH. Say it!
+  [needs] Q: Is it… starlight?
+     W: Child offers a phonologically related compound but with incorrect second morpheme; weak phonological coupling.
+     N: I see STAR in both — good ear! But this one is STAR and FISH. Not light, but fish. STARFISH. It's an ocean animal. Say it with me: STAR-FISH.
+--Q4 {"type": "completion", "text": "You're doing great! Now let's try BUTTER and CUP. Can you push those two words together?", "purpose": "Reinforce blending with a high-frequency compound and prepare for child-generated invention"}
+  [strong] Q: Buttercup! That's a little yellow flower — my mum showed me one in the garden.
+     W: Child blends accurately and anchors with personal memory/semantic knowledge.
+     N: Perfect! BUTTER and CUP made BUTTERCUP. And what a lovely connection — you've seen one! They really are tiny and yellow. Two words inside that word: BUT-TER-CUP.
+  [strong] Q: Buttercup.
+     W: Child produces the compound cleanly and confidently.
+     N: Yes! You made BUTTERCUP. It's a flower. Let me ask you: which word came first, and which came second?
+  [partial] Q: Um… buttercup? Is it… butter-cup?
+     W: Child blends with some working-aloud but arrives at the correct product.
+     N: Exactly! BUT-TER-CUP. You heard it — butter is the first part, cup is the second. Say both parts again.
+  [partial] Q: Butter… and the cup thing… buttercup?
+     W: Child vocalizes both morphemes but somewhat hesitantly; shows morphological awareness but weaker automaticity.
+     N: Good — you're thinking about both pieces. It's BUTTERCUP. Butter-cup. One flower name made from two words.
+  [needs] Q: I don't know. Cup?
+     W: Child retrieves only the second morpheme; shows limited phonological blending or integration.
+     N: You found CUP. The first word is BUTTER. Butter… cup… Put them together: BUTTERCUP. It's a tiny flower. Can you say it?
+  [needs] Q: Butter… butterfly?
+     W: Child identifies first morpheme but replaces second with a phonologically similar but incorrect word.
+     N: I hear why — BUTTER is right at the start! But the second word is CUP, not fly. But-ter-cup. BUTTERCUP. Let's say it together three times slowly.
+--Q5 {"type": "open", "text": "Now here's a question to make you think about how these words work. I'm going to say two words: SNOW and MAN. What do you think those two words make when we push them together?", "purpose": "Assess child's productive understanding of the compound-formation rule and invite invention/prediction"}
+  [strong] Q: Snowman! That's like what you build when it snows — with the round balls and the carrot nose!
+     W: Child predicts the compound correctly, applies phonological rule, and demonstrates rich semantic/experiential anchoring.
+     N: Brilliant! SNOW and MAN made SNOWMAN. You didn't just blend the sounds — you knew what it would be. And yes, we build them in winter! Do you see how each word is hiding inside the big word?
+  [strong] Q: Snowman. You build them in winter.
+     W: Child accurately predicts and blends, showing productive rule understanding and semantic knowledge.
+     N: Perfect! You predicted SNOWMAN. How did you know? Did you think about what the words meant?
+  [partial] Q: Um… snow-man… snowman? Is that right?
+     W: Child produces the correct blend but seeks confirmation, showing hesitation despite correct output.
+     N: Yes, snowman is right! You blended them correctly. Say it fast again — snowman. Why do you think we call it that?
+  [partial] Q: Snowman? Maybe? It has snow in it…
+     W: Child attempts the compound with partial confidence; shows some rule-following but weak morphological automaticity.
+     N: Good guess — yes, it has SNOW in it! And MAN. SNOW-MAN. That's what you build when it snows and piles up.
+  [needs] Q: Snow… something? Is it snow… snow-thing?
+     W: Child identifies first morpheme but cannot retrieve or confidently blend the second; shows phonological hesitation.
+     N: You've got SNOW — great start. The second word is MAN. Snow-man. We build them outside in winter when there's lots of snow. Can you say it?
+  [needs] Q: Um… is it snowflake? Because snow falls?
+     W: Child offers a semantically related but incorrect compound, showing weak morphological anchoring to the second word.
+     N: Snowflake is a real word — good thinking! But this one is SNOW and MAN. Snowman. You build it with your hands. Say it: SNOW-MAN.
+--Q6 {"type": "open", "text": "Let's try one more together. Say MOON and LIGHT. What do you think happens when we push those words together?", "purpose": "Consolidate productive compounding rule; assess semantic reasoning and phonological confidence"}
+  [strong] Q: Moonlight! It's the light from the moon at night — like when you can see outside because the moon is bright.
+     W: Child predicts accurately, blends confidently, and provides rich semantic elaboration grounded in observation.
+     N: Exactly! MOON and LIGHT made MOONLIGHT. What wonderful thinking — you know what it really is. It's that silvery glow you see in the night sky when the moon is up. Can you imagine two words hiding in that one word?
+  [strong] Q: Moonlight. That's the shine from the moon.
+     W: Child produces correct blend and demonstrates solid semantic grounding.
+     N: Perfect! You made MOONLIGHT. Two words: MOON and LIGHT. Say them separately, then say them as one big word.
+  [partial] Q: Um… moonlight? Is that a word?
+     W: Child produces the correct blend but seeks validation, showing rule-following with some confidence hesitation.
+     N: Yes, it's a real word! MOON and LIGHT pushed together make MOONLIGHT. It's that beautiful glow you see from the moon at night.
+  [partial] Q: Moon… and… light… moonlight?
+     W: Child articulates the blending process aloud with some hesitation but arrives at the correct product.
+     N: You're doing it — you're pushing them together! Moonlight. That's right. Say it fast now without the pauses.
+  [needs] Q: Moon… something? Is it moon-shine?
+     W: Child identifies first morpheme and offers a plausible but incorrect second morpheme; shows phonological approximation.
+     N: MOON is right — good! But the second word is LIGHT, not shine. Moon-light. MOONLIGHT. The light that comes from the moon.
+  [needs] Q: I don't know. Moon?
+     W: Child retrieves first morpheme only; shows limited blending integration or morphological targeting.
+     N: You've got MOON. Now the next word — LIGHT. Put them together: MOON (pause) LIGHT. Now say them fast: MOONLIGHT. It glows from the moon at night!
+--Q7 {"type": "open", "text": "Now let's make our own compound words! Can you think of two words that might make a new compound together? Tell me the two words, and then try to say them as one.", "purpose": "Assess generative/creative morphological rule application and phonological independence"}
+  [strong] Q: Um… RAIN and DROP! Raindrop! That falls when it rains.
+     W: Child independently generates a morphologically sound compound, blends it correctly, and provides semantic grounding.
+     N: Fantastic! You made up RAINDROP all by yourself! Rain and drop — yes, those are the two words hiding inside. Do you know if raindrop is a real word that grown-ups use?
+  [strong] Q: FOOT and BALL — football. That's a game we play.
+     W: Child selects two words, blends them correctly, and shows conceptual knowledge of the referent.
+     N: Brilliant! FOOT and BALL make FOOTBALL. That's a real word that grown-ups use for a sport. You found a real compound!
+  [partial] Q: Um… BIRD and… HOUSE? Birdhouse?
+     W: Child generates two words and produces a plausible blend, though articulation shows some hesitation.
+     N: Good thinking! BIRD and HOUSE make BIRDHOUSE. That's a place where birds live. You blended two words together — well done!
+  [partial] Q: FIRE… and… truck? Firetruck.
+     W: Child selects morphemes and produces a blend, though with some hesitation in execution; shows creative engagement.
+     N: Yes! FIRE and TRUCK make FIRETRUCK. That's a vehicle that helps put out fires. Say both parts again — can you hear them?
+  [needs] Q: Um… CUP and… something. Cup… CUP and… I dunno.
+     W: Child attempts to generate but cannot retrieve or fully articulate a paired morpheme; shows limited independent word-finding.
+     N: Let's help. You said CUP. What's another word you like? Maybe… CAKE? Cup-cake. Does that sound like a real word?
+  [needs] Q: I don't know what words go together. Um… TREE?
+     W: Child shows uncertainty about compound formation; retrieves single word but cannot proceed to pairing or blending.
+     N: TREE is a great word! Let's find a partner for it. How about HOUSE? Tree-house. That's a real compound — a house built in a tree. Say it with me.
+--Q8 {"type": "distancing", "text": "Let's think about a word you know from a story. In 'Goldilocks and the Three Bears,' the main character is looking for a place to sleep. Why do you think we might call that a BEDROOM? What two words might be hiding inside?", "purpose": "Connect compound-word structure to narrative/lived meaning; integrate phonological and semantic reasoning across a story context"}
+  [strong] Q: Because it's a room where you sleep in bed! BED and ROOM — that makes sense because beds are for sleeping!
+     W: Child segments the compound correctly, identifies both morphemes, and explains the semantic logic with reference to the story and experience.
+     N: Perfect! BED and ROOM — you found both words hiding inside BEDROOM. And you're right — it's called that because that's where the bed is and where you sleep. In the story, Goldilocks found three bedrooms in the bears' house!
+  [strong] Q: BED and ROOM. That's where you sleep at night.
+     W: Child segments correctly and anchors with functional knowledge.
+     N: Exactly! BED and ROOM make BEDROOM. It's the room where the bed lives. That's where Goldilocks wanted to rest!
+  [partial] Q: Um… BED? And… room? Bedroom?
+     W: Child identifies both morphemes with some hesitation but shows correct segmentation.
+     N: Yes! BED and ROOM. You found them. It's a room with a bed in it, where people sleep. In 'Goldilocks,' there were three bedrooms.
+  [partial] Q: I think… it has bed in it? Because… beds?
+     W: Child identifies one morpheme and offers partial semantic reasoning but cannot articulate the full compound structure.
+     N: Good thinking — yes, BED is in there! And the other word is ROOM. Bed-room. A room with a bed. Where do you sleep in your house?
+  [needs] Q: Um… I don't know. Maybe because bears sleep?
+     W: Child attempts semantic reasoning but misses the morphological structure entirely; focused on narrative rather than word structure.
+     N: That's an interesting thought — bears do sleep! But let me help you hear the words. The word is BEDROOM. Listen: BED-ROOM. Two words together. Where do you sleep at home?
+  [needs] Q: Because she needed to sleep somewhere? In the house?
+     W: Child offers narrative/contextual reasoning but has not grasped the morphological question; misses compound structure.
+     N: Good — she did need a place to sleep! But let's look at the word itself. Listen carefully: BED-ROOM. Do you hear two words? BED (clap) and ROOM (clap). Say it!

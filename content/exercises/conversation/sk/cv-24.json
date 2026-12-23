@@ -37,19 +37,19 @@
           "tier": "strong",
           "quote": "Vyrobili to ľudia? Ak áno, zostane auto, lopta, čiapka a topánka. Ak nie, tie ostatné.",
           "why": "Dieťa premýšľa, čo sa dozvie pri oboch odpovediach. Táto otázka delí obrázok presne na polovicu.",
-          "next": "Myslíš na „áno“ aj na „nie“, to robia najlepší detektívi. Koľko vecí zostane, keď poviem „áno“?"
+          "next": "Myslíš na „áno“ aj na „nie“. Koľko vecí zostane, keď poviem „áno“?"
         },
         {
           "tier": "partial",
           "quote": "Je to červené?",
           "why": "Otázka delí veci, dieťa však nepovedalo prečo.",
-          "next": "Zaujímavá otázka. Ktoré veci sú podľa teba červené? A koľko ich zostane, keď poviem „nie“?"
+          "next": "Pýtaš sa na farbu, aj to sa dá. Ktoré veci sú podľa teba červené? A koľko ich zostane, keď poviem „nie“?"
         },
         {
           "tier": "partial",
           "quote": "Je to zviera?",
           "why": "Otázka je dobrá, chýba zdôvodnenie.",
-          "next": "Dobrá otázka! Čo budeš vedieť, keď poviem „nie“?"
+          "next": "Tou sa dá dobre začať. Čo budeš vedieť, keď poviem „nie“?"
         },
         {
           "tier": "needs",
@@ -112,6 +112,10 @@
       "type": "wh",
       "text": "Ktorá tvoja otázka ti pomohla najviac? Podľa čoho to vieš?",
       "purpose": "Posúdiť, ako dobre fungovala vlastná stratégia",
+      "aid": {
+        "kind": "parent",
+        "text": "Keď každá otázka vyškrtne polovicu, z ôsmich vecí zostanú štyri, potom dve a napokon jedna. Stačia teda tri otázky."
+      },
       "answers": [
         {
           "tier": "strong",
@@ -122,7 +126,7 @@
         {
           "tier": "strong",
           "quote": "Tá prvá, lebo zmizla polovica obrázka.",
-          "why": "Dieťa vidí silu delenia na polovice. (Z ôsmich vecí zostanú štyri, potom dve a napokon jedna. Stačia teda tri otázky.)",
+          "why": "Dieťa vidí silu delenia na polovice.",
           "next": "Polovica naraz! Čo by sa stalo, keby každá otázka vyškrtla polovicu? Koľko otázok by stačilo?"
         },
         {
@@ -155,17 +159,21 @@
       "type": "open",
       "text": "Zahrajme sa ešte raz s inou vecou. Čo urobíš tentoraz inak, aby ti stačilo menej otázok?",
       "purpose": "Upraviť stratégiu podľa toho, čo sa osvedčilo",
+      "aid": {
+        "kind": "parent",
+        "text": "Na polovicu delí obrázok napríklad otázka „Vyrobili to ľudia?“\nÁno: auto, lopta, čiapka, topánka\nNie: jablko, banán, pes, ryba"
+      },
       "answers": [
         {
           "tier": "strong",
           "quote": "Najprv sa spýtam, či to vyrobili ľudia, a potom, či sa to nosí na sebe. Nebudem hneď hádať.",
           "why": "Dieťa má poradie otázok a vie, čomu sa vyhne.",
-          "next": "To je naozajstná stratégia! Ideme na to. Po každej odpovedi mi povedz, koľko vecí ešte zostáva."
+          "next": "Poradie otázok máš premyslené dopredu. Ideme na to. Po každej odpovedi mi povedz, koľko vecí ešte zostáva."
         },
         {
           "tier": "strong",
           "quote": "Budem si vyberať otázku tak, aby vypadla polovica. Minule som sa hneď pýtal na psa a to bola škoda.",
-          "why": "Poučilo sa z prvej hry a sformulovalo pravidlo. (Na polovicu delí obrázok otázka „Vyrobili to ľudia?“.)",
+          "why": "Poučilo sa z prvej hry a sformulovalo pravidlo.",
           "next": "Páči sa mi, že vieš, čo minule nefungovalo. Ktorá otázka teraz rozdelí obrázok na polovicu?"
         },
         {
@@ -196,8 +204,12 @@
     },
     {
       "type": "open",
-      "text": "Teraz si vymeníme úlohy: ty mysli na jednu vec a ja sa budem pýtať. Potom mi povedz, či boli moje otázky dobré. (Jednu otázku položte schválne slabú, napríklad „Je to pes?“.)",
+      "text": "Teraz si vymeníme úlohy: ty mysli na jednu vec a ja sa budem pýtať. Potom mi povedz, či boli moje otázky dobré.",
       "purpose": "Zhodnotiť stratégiu niekoho iného",
+      "aid": {
+        "kind": "parent",
+        "text": "Jednu otázku položte schválne slabú, napríklad „Je to pes?“. Dieťa tak bude mať čo porovnávať."
+      },
       "answers": [
         {
           "tier": "strong",
@@ -227,7 +239,7 @@
           "tier": "needs",
           "quote": "Vyhrávam! Na to neprídeš!",
           "why": "Dieťa sa teší z výhry a na otázky zabudlo.",
-          "next": "Tak toto je tvoja výhra, gratulujem! Prezraď mi, aká otázka by ma k tomu priviedla."
+          "next": "Tajomstvo vydržalo až do konca! Prezraď mi, aká otázka by ma k nemu priviedla."
         },
         {
           "tier": "needs",
@@ -264,7 +276,7 @@
           "tier": "partial",
           "quote": "Keď hľadám hračku.",
           "why": "Dobrý príklad, dá sa rozvinúť.",
-          "next": "Hračka je výborný príklad. Akou otázkou by sa dala vylúčiť polovica bytu?"
+          "next": "Hračka sa vie dobre schovať. Akou otázkou by sa dala vylúčiť polovica bytu?"
         },
         {
           "tier": "needs",
@@ -282,7 +294,8 @@
     }
   ],
   "wrapup": "Dnes sme zistili, že nie je dôležité pýtať sa veľa, ale pýtať sa dobre. Dobrá otázka vyškrtne veľa možností naraz. Keď budeš nabudúce niečo hľadať alebo riešiť, skús si povedať: „Ktorá otázka vyškrtne čo najviac možností?“",
-  "research": "A. Ruggeri a T. Lombrozo (2015) zistili, že mladší školáci (7–8 rokov) častejšie skúšajú jednu možnosť po druhej, kým starší (9–11 rokov) kladú skôr otázky, ktoré vylúčia viac možností naraz. Aj mladšie deti však vedeli svoje otázky prispôsobiť. Cvičenie im pomáha všimnúť si rozdiel medzi oboma spôsobmi a posúdiť, ktorý funguje lepšie.",
+  "takeaway": "Keď niečo zisťuješ, polož najprv otázku, ktorá vyškrtne čo najviac možností.",
+  "research": "A. Ruggeri a T. Lombrozo (2015) zistili, že mladší školáci (7–8 rokov) častejšie skúšajú jednu možnosť po druhej, kým starší (9–11 rokov) kladú skôr otázky, ktoré vylúčia viac možností naraz. Aj mladšie deti však vedeli svoje otázky prispôsobiť. Či sa dieťa po jednej hre pýta inak aj v škole, štúdia nehovorí.",
   "stimulusKind": "pictures",
   "pictures": [
     {

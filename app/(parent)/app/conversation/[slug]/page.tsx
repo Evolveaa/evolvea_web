@@ -71,7 +71,7 @@ export default async function ConversationDetailPage({ params, searchParams }: P
       <NavBack href={fromProgress ? "/app/progress" : "/app"} label={fromProgress ? t("tabs.progress") : tp("back.exercises")} title={ex.title} />
 
       <div style={{ paddingTop: 6 }}>
-        <ApCover area={ex.area} n={ex.n} solid className="ap-cover--hero" />
+        <ApCover area={ex.area} n={ex.n} priority className="ap-cover--hero" />
         <h1 className="ap-large" style={{ marginTop: 18 }} lang={contentLang}>
           {nbspShort(ex.title)}
         </h1>

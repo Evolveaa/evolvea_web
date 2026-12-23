@@ -1,0 +1,292 @@
+{
+  "slug": "cv-26",
+  "n": 26,
+  "lang": "en",
+  "area": "thinking",
+  "title": "Where Did It Go Wrong?",
+  "format": "Mistake detective puzzle",
+  "ageMin": 8,
+  "ageMax": 11,
+  "time": "8–12 min",
+  "frameworks": [
+    "Metacognitive reflective questioning",
+    "Zone of Proximal Development & scaffolding"
+  ],
+  "skills": [
+    "Explaining how you worked it out",
+    "Finding the cause of a mistake",
+    "Checking the result"
+  ],
+  "materials": "Optional: paper and a pencil, or twelve buttons",
+  "setup": "Today we're going to be detectives and hunt for a mistake. We don't just want to know who's right, we want to find out how the mistake happened. There's always a reason behind a mistake.",
+  "stimulusLabel": "Puzzle to read aloud",
+  "stimulus": "Twelve children are going on a trip by car. Each big car has room for the driver and five children. How many cars do they need?\n\nThomas said, \"Twelve divided by five is two, with two children left over. So two cars.\"\n\nEmma said, \"Three cars.\"",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Who do you think is right, Thomas or Emma? Tell me why.",
+      "aid": {
+        "kind": "parent",
+        "text": "The answer is three cars: five children in each of the first two, and two in the third.\nThomas divided correctly, he just forgot about the two children who were left over."
+      },
+      "purpose": "Making a decision and giving a reason for it",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Emma. Two cars is ten children, and then two would get left behind. So they need another one.",
+          "why": "The child takes the result back to the story and checks it there.",
+          "next": "Those two would be left waving from the pavement. What made you think of checking on them?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Three, because there's only two children in the last one, but that doesn't matter.",
+          "why": "The child understands that a car doesn't have to be full.",
+          "next": "So a car doesn't have to be full for us to need it. Why do you think that didn't occur to Thomas?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Emma.",
+          "why": "The decision is correct, but the reason is missing.",
+          "next": "You're going with Emma. What could you draw to show Thomas why?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Three, because five and five and five is fifteen.",
+          "why": "The sum is correct, but the link to the twelve children is missing.",
+          "next": "You've counted fifteen seats. How does that fit with our twelve children?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Thomas, because he divided it.",
+          "why": "The child trusts the sum and doesn't go back to the story.",
+          "next": "His dividing works. Let's put five children in the first car and five in the second: who's still on the pavement?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know, we haven't done dividing.",
+          "why": "The word \"divided\" has put the child off.",
+          "next": "We can do it with twelve buttons instead: each pile is a car, with five children at most. How many cars do we get?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "There's a reason behind Thomas's answer. Which part did he get right, and where did it go wrong?",
+      "purpose": "Separating what works from where the mistake is",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "He did the sum right, but he forgot those two children have to come as well.",
+          "why": "The child gave credit for the part that works and found exactly where the mistake is.",
+          "next": "You've found the exact spot. What makes those two children so easy to forget?"
+        },
+        {
+          "tier": "strong",
+          "quote": "He stopped too soon. He got a number and then he didn't check it.",
+          "why": "The child sees the cause in the way it was done, not in the person.",
+          "next": "Stopping too soon happens to everyone. How can you tell when you're not finished yet?"
+        },
+        {
+          "tier": "partial",
+          "quote": "He got the sum wrong.",
+          "why": "The child knows there's a mistake, but is looking for it in a different place.",
+          "next": "Let's check: two cars of five makes ten, and two are left over, just as Thomas said. So what did he miss?"
+        },
+        {
+          "tier": "partial",
+          "quote": "He had two children left over.",
+          "why": "The child found an important clue, but hasn't explained it yet.",
+          "next": "Those two children are our main clue. What should Thomas have done about them?"
+        },
+        {
+          "tier": "needs",
+          "quote": "He wasn't paying attention.",
+          "why": "The explanation is general. It's about Thomas, not about what he did.",
+          "next": "He was while he did the dividing, and that part works. What did he forget when he said \"two cars\"?"
+        },
+        {
+          "tier": "needs",
+          "quote": "He did it all wrong.",
+          "why": "The child sees the mistake as the whole thing, not as one place.",
+          "next": "Let's look closer: ten children in two cars, that bit works. What happened to the rest of them?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "What hint could you give Thomas so he'd spot the mistake himself? You're not allowed to tell him the answer.",
+      "purpose": "Coming up with a hint that gets someone thinking",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I'd ask him, \"So where are those two left-over children going to sit?\"",
+          "why": "The child came up with a question that points straight at the mistake.",
+          "next": "Your question shows him where to look and doesn't give anything away. What do you think he'd say?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I'd tell him to draw it.",
+          "why": "The child is offering a strategy, not an answer.",
+          "next": "You'd give him a way to find out, not the answer. What would he see in his drawing?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'd tell him it's wrong.",
+          "why": "It's true, but it doesn't help him find the way.",
+          "next": "Then he'd know there's a mistake somewhere. What question would show him where to look?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I'd tell him to work it out again.",
+          "why": "Checking is a useful idea, but the sum was correct.",
+          "next": "He might get the very same numbers again. What should he look at apart from the sum?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I'd tell him it's three.",
+          "why": "The child wants to help quickly.",
+          "next": "That would help him today, but not with the next puzzle. What tiny hint could you give him instead?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I wouldn't help him.",
+          "why": "The child may not know how to help, or can't quite put themselves in Thomas's place.",
+          "next": "Let's say it happened to you instead. What would you want a friend to say?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Change the puzzle so that Thomas's answer, \"two\", is right.",
+      "purpose": "Understanding what makes an answer right or wrong",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "If there were ten children, two cars would be enough and nobody would be left over.",
+          "why": "The child changed the puzzle so that it divides with nothing left over.",
+          "next": "You only changed one number. How many children would be too many for two cars?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I'd ask how many cars are going to be completely full. That's two.",
+          "why": "The child kept the numbers and changed the question. They understand that the answer depends on what's being asked.",
+          "next": "You kept the numbers and changed the question. So what should Thomas watch out for next time?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Fewer children going.",
+          "why": "The direction is right, but an actual number is missing.",
+          "next": "Fewer children, then. How many exactly, so that they all fit into two cars?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bigger cars.",
+          "why": "The idea could work, it just needs checking with a sum.",
+          "next": "Let's make the cars bigger. How many children would each one have to hold, so that two are enough for twelve?"
+        },
+        {
+          "tier": "needs",
+          "quote": "You can't, two's wrong.",
+          "why": "The child thinks the answer is always wrong. A small example will help.",
+          "next": "In our puzzle it is. Let's try a smaller trip: how many cars do five children need, and how many do ten need?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know what to change.",
+          "why": "The task is too open. Offer a choice.",
+          "next": "We've got the number of children, the size of the cars and the question. Which one shall we change together?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Make up a puzzle like this one, where it's easy to slip up.",
+      "purpose": "Creating a puzzle and understanding where the mistake comes from",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I've got seven eggs and four fit in a box. How many boxes do I need?",
+          "why": "The child understood how the puzzle is built and moved it to a new example.",
+          "next": "Your eggs are like the children in the cars. What wrong answer would somebody give, and why?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Ten people are waiting for the lift and only four can fit. How many times does it have to go up?",
+          "why": "The child changed the situation and kept the idea behind it.",
+          "next": "There's the same trap in your lift. How many people will be in it on the last trip?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Something with a bus.",
+          "why": "The idea is there, but the numbers are missing.",
+          "next": "A bus, all right. How many people fit on it, and how many are waiting at the stop?"
+        },
+        {
+          "tier": "partial",
+          "quote": "What's twenty divided by five?",
+          "why": "The question works, but there's no trap in it.",
+          "next": "That one comes out with nothing left over. What could we have instead of twenty, so that something is?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I can't think of anything.",
+          "why": "Starting from nothing is hard.",
+          "next": "I'll start: we've got some books and a box that holds three. How many books shall we have, so that one won't fit?"
+        },
+        {
+          "tier": "needs",
+          "quote": "What's a thousand times a thousand?",
+          "why": "The child thinks a trap means a hard sum.",
+          "next": "That's a huge number! Let's try an easy sum with a trap: if a tray holds six glasses, how many glasses would need a second tray?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "I get things wrong sometimes too. Can you think of a mistake you've made in the last few days? What did it tell you?",
+      "purpose": "Seeing your own mistake as information",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "I got \"friend\" wrong in my spelling test. Now I know I've got to watch the i and the e when I'm writing fast.",
+          "why": "The child knows the mistake, its cause and what to do about it.",
+          "next": "That mistake told you exactly what to watch. What's the first thing you'll do in your next spelling test?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I scored an own goal. I've got to look where I am first.",
+          "why": "The child can talk about a mistake calmly and has learned from it.",
+          "next": "An own goal, and now you know to look first. When in a game is there time for that?"
+        },
+        {
+          "tier": "partial",
+          "quote": "In maths.",
+          "why": "We know where it happened, but not what the mistake was yet.",
+          "next": "In maths. Was it in the sum, or in what the question was really asking?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I forgot my snack.",
+          "why": "It's more a case of forgetting, but you can learn from that too.",
+          "next": "That counts too. Where could you put it next time, so it doesn't get left at home?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't make mistakes.",
+          "why": "The child is protecting a good picture of themselves.",
+          "next": "I do, plenty of them: when I chat on the phone while I'm cooking, things get burnt. What should that teach me?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't want to talk about it.",
+          "why": "The mistake still hurts.",
+          "next": "All right, you don't have to. If Thomas was upset about getting it wrong, what might he like to hear?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Today we weren't looking for someone to blame. We were looking for the place where the mistake happened. When something doesn't work out, try asking: \"Which part did I get right, and where exactly did it go wrong?\" Then even a mistake can tell you what to do next.",
+  "takeaway": "When something doesn't work out, ask: \"Where exactly did it go wrong?\"",
+  "research": "B. Rittle-Johnson (2006) studied 85 children aged 8 to 11. Those who explained why one answer was right and another was wrong were later better at solving new types of problems too, and the difference lasted for about two weeks. These were maths problems; the study didn't look at mistakes in everyday life.",
+  "stimulusKind": "read"
+}

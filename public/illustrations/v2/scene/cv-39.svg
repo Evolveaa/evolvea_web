@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+<defs><linearGradient id="cv39-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eba57f"/><stop offset="1" stop-color="#fcdcb0"/></linearGradient></defs><rect width="480" height="360" fill="url(#cv39-sky)"/>
+<circle cx="304" cy="156" r="104" fill="#fbe0b4" opacity=".45"/><circle cx="304" cy="156" r="80" fill="#fff3d3"/><g fill="#f6dfae"><circle cx="332" cy="126" r="14"/><circle cx="284" cy="190" r="10"/><circle cx="336" cy="186" r="7"/></g>
+<g fill="#fff3d3"><circle cx="420" cy="70" r="4"/><circle cx="446" cy="132" r="3"/><circle cx="252" cy="46" r="3.5"/><circle cx="368" cy="36" r="3"/><circle cx="24" cy="150" r="3.5"/></g>
+<ellipse cx="380" cy="330" rx="230" ry="72" fill="#cf8c70"/><ellipse cx="180" cy="366" rx="330" ry="66" fill="#a56b5c"/>
+<path d="M50,360 C84,320 84,220 70,150 C62,110 36,76 -10,52 V22 C40,42 74,66 92,92 C96,60 94,30 90,-4 H134 C130,34 134,60 144,84 C158,54 182,26 206,-4 H240 C212,36 188,90 188,150 C186,230 190,310 232,360 Z" fill="#84574f"/>
+<path d="M50,360 C84,320 84,220 70,150 C62,110 36,76 -10,52 V38 C50,62 88,110 94,160 C100,240 96,320 76,360 Z" fill="#6c453f"/>
+<ellipse cx="136" cy="176" rx="36" ry="43" fill="#a87565"/><ellipse cx="137" cy="178" rx="29" ry="36" fill="#40282c"/>
+<circle cx="124" cy="176" r="11.5" fill="#fff3d3"/><circle cx="150" cy="176" r="11.5" fill="#fff3d3"/><circle cx="127" cy="176" r="6" fill="#161f33"/><circle cx="153" cy="176" r="6" fill="#161f33"/><circle cx="129.5" cy="173.5" r="2.2" fill="#fff"/><circle cx="155.5" cy="173.5" r="2.2" fill="#fff"/><g fill="#e88f76" opacity=".7"><circle cx="117" cy="193" r="5"/><circle cx="157" cy="193" r="5"/></g><path d="M132,195 q5,5 10,0" fill="none" stroke="#fff3d3" stroke-width="3" stroke-linecap="round"/>
+<path d="M178,186 C228,232 268,214 278,176 C288,136 248,130 252,164 C256,204 330,196 356,150 C374,118 404,104 436,108" fill="none" stroke="#a8604f" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/>
+<g><path d="M368,268 V240 L394,220 L420,240 V268 Z" fill="#a56b5c"/><rect x="386" y="244" width="15" height="15" rx="2" fill="#ffe09a"/></g>
+</svg>

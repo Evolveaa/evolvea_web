@@ -81,11 +81,11 @@
     "soundsD": "Vorbereitung aufs Lesen und Schreiben.",
     "thinking": "Nachdenken",
     "thinkingD": "Planen, einschätzen, bewerten.",
-    "altStories": "Ein Mädchen mit rotem Luftballon im Park",
-    "altLogic": "Eine Schatzkarte mit Vulkan, Teich und Schiffswrack",
-    "altFeelings": "Zwei Kinder auf einer Bank, eines gibt dem anderen einen halben Apfel",
-    "altSounds": "Ein Wasserfall mit den Wörtern WASSER und FALL",
-    "altThinking": "Ein Kind zeigt auf einer Skala von 1 bis 10, wie sicher es sich ist",
+    "altStories": "Ein Mädchen greift nach einem roten Ballon",
+    "altLogic": "Eine Schatzkarte mit Vulkan und Truhe",
+    "altFeelings": "Ein Mädchen neben einer Geburtstagstorte legt den Finger an die Lippen",
+    "altSounds": "Eine Maus knabbert auf einem offenen Buch",
+    "altThinking": "Memory-Karten, zwei Pilze sind aufgedeckt",
     "ages": "{lo}–{hi} Jahre"
   },
   "how": {

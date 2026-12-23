@@ -1,0 +1,304 @@
+{
+  "slug": "cv-31",
+  "n": 31,
+  "lang": "sk",
+  "area": "sounds",
+  "title": "Myška Hryzka a nahryznuté slová",
+  "format": "Slovná hra s príbehom",
+  "ageMin": 6,
+  "ageMax": 8,
+  "time": "8–10 min",
+  "frameworks": [
+    "Fonematické uvedomovanie (Eľkonin – Mikulajová)",
+    "Metakognitívne reflexívne otázky"
+  ],
+  "skills": [
+    "Práca s hláskami",
+    "Kontrola porozumenia",
+    "Reč o vlastnom postupe"
+  ],
+  "materials": "Žiadne",
+  "setup": "Myška Hryzka nechrúme syr. Hryzka chrúme slová! Z každého odhryzne prvú hlásku a zvyšok nechá tak, lebo viac sa jej do bruška nezmestí.\n\nRaz v noci vliezla do knižky s rozprávkami. Ráno si babka nasadila okuliare, začala čítať a hneď sa zarazila: „Čo to tu, prosím vás, stojí?“\n\nPomôžeme babke nahryznuté slová opraviť. Pero netreba, stačia uši.",
+  "stimulusLabel": "Ako hrať",
+  "stimulus": "Vety z knižky nájdete vždy pri otázke, ku ktorej patria. Čítajte ich pomaly a obyčajným hlasom. Nahryznuté slovo nezdôrazňujte.\n\nHlásky hovorte krátko, teda „b“, nie „bé“.\n\nV knižke zostane z nahryznutého slova vždy iné skutočné slovo. Samo osebe znie dobre, len do vety nepatrí. Dieťa preto potrebuje uši aj zmysel vety.\n\nPri štvrtej otázke je päť viet. Ak je to veľa, stačia dve alebo tri.\n\nAk dieťa ešte nevie povedať, akou hláskou sa slovo začína, zahrajte si najprv Hláskových detektívov (cvičenie 11).",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Než začneme: podľa čoho asi spoznáš, že Hryzka nejaké slovo nahryzla?",
+      "purpose": "Naplánovať si, čo si pri počúvaní všímať",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Že to nebude dávať zmysel. Napríklad že niekto zje stoličku.",
+          "why": "Dieťa sa chystá sledovať zmysel celej vety.",
+          "next": "Budeš teda strážiť, či veta dáva zmysel. A keď nebude, čo urobíš potom?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Bude to znieť divne, lebo na začiatku niečo chýba.",
+          "why": "Dieťa sa chystá počúvať zvuk a vie, kde bude hláska chýbať.",
+          "next": "Budeš strážiť začiatky slov. A čo ak bude nahryznuté slovo znieť celkom obyčajne?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Budem dobre počúvať.",
+          "why": "Pozornosť treba, zatiaľ však nie je jasné, na čo ju upriamiť.",
+          "next": "Uši sa nám zídu. Čo majú chytiť: ako slovo znie, alebo čo veta hovorí?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bude kratšie.",
+          "why": "Je to pravda, chýba len spôsob, ako to zistiť.",
+          "next": "Áno, kratšie o jednu hlásku. A podľa čoho zistíš, že bolo predtým dlhšie?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem.",
+          "why": "Bez príkladu je to pre dieťa zatiaľ len hádanie.",
+          "next": "Skúsme si jedno spolu. „Na raňajky mám lieb s maslom.“ Čo ti v tej vete nesedí?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Že tam budú stopy od zubov.",
+          "why": "Dieťa si Hryzku živo predstavilo, slová však budeme len počúvať.",
+          "next": "V knižke by možno aj boli. My budeme len počúvať. Čo by mohlo ušiam prezradiť, že kúsok slova chýba?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Počúvaj: „Pri rieke staval hrádzu obor.“ Ktoré slovo je nahryznuté? Ako to vieš?",
+      "purpose": "Nájsť slovo, ktoré vo vete nesedí, a povedať prečo",
+      "aid": {
+        "kind": "parent",
+        "text": "Nahryznuté slovo: obor\nMalo tam byť: bobor"
+      },
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Obor. Hrádze predsa stavajú bobry.",
+          "why": "Dieťa porovnalo vetu s tým, čo vie o svete.",
+          "next": "Prezradilo ti to, čo vieš o bobroch. Čo by mohlo pomôcť niekomu, kto o nich nikdy nepočul?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Obor! Najprv som si myslela, že je to v poriadku, ale potom mi to nesedelo.",
+          "why": "Dieťa sa zastavilo a svoj prvý dojem si overilo.",
+          "next": "Oplatilo sa vrátiť k vete, ktorá sa najprv zdala v poriadku. Čo ťa na nej zastavilo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Obor.",
+          "why": "Slovo je nájdené, dôvod ešte chýba.",
+          "next": "Áno, obor. Čo ti na ňom v tejto vete nesedí?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hrádza. To slovo nepoznám.",
+          "why": "Dieťa si všimlo slovo, ktorému nerozumie. Aj to patrí k porozumeniu.",
+          "next": "Hrádza je múrik z konárov, ktorý zadrží vodu. To slovo je celé. A kto ju podľa vety stavia?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Žiadne. Obor je silný, ten postaví hocičo.",
+          "why": "Veta s obrom sa dá predstaviť, a tak dieťa nič nezastavilo.",
+          "next": "Obor by to zvládol, to je pravda. Hryzka tam však bola. Pozrime sa na to spolu: kto iný stavia hrádze pri rieke?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Povedz to ešte raz.",
+          "why": "Jedno vypočutie nestačilo a dieťa si vypýtalo druhé.",
+          "next": "Dobre, ešte raz a pomaly: „Pri rieke staval hrádzu obor.“ Zavri oči. Koho pri tej rieke vidíš?"
+        }
+      ]
+    },
+    {
+      "type": "completion",
+      "text": "Nahryznuté je teda slovo obor. Akú hlásku z neho Hryzka zjedla? Vráť ju na začiatok a povedz celú vetu znova. Už sedí?",
+      "purpose": "Doplniť prvú hlásku a overiť, či veta dáva zmysel",
+      "aid": {
+        "kind": "parent",
+        "text": "Chýba hláska b.\nCelá veta: Pri rieke staval hrádzu bobor."
+      },
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "B! Pri rieke staval hrádzu bobor. Už to sedí.",
+          "why": "Dieťa doplnilo hlásku a opravu vyskúšalo v celej vete.",
+          "next": "Hláska je späť a celú vetu máš vyskúšanú. Prečo je dobré povedať znova celú vetu, a nie len to jedno slovo?"
+        },
+        {
+          "tier": "strong",
+          "quote": "B. Bobor má dve b a to prvé mu zjedla.",
+          "why": "Dieťa počuje jednotlivé hlásky vnútri slova.",
+          "next": "Počuješ, že jedno b zmizlo a druhé zostalo. A čo celá veta, dáva už s bobrom zmysel?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bobor.",
+          "why": "Slovo je opravené, hláska ešte nie je pomenovaná.",
+          "next": "Bobor tam patrí. Povedz pomaly najprv „obor“ a potom „bobor“. Čo pribudlo na začiatku?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Bo.",
+          "why": "Dieťa oddelilo celú slabiku. To je prirodzený krok na ceste k jednej hláske.",
+          "next": "Tak sa bobor naozaj začína. Povedz to ešte raz úplne pomaly. Čo urobia pery ako prvé?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, čo tam má byť.",
+          "why": "Dieťa nevie nájsť hlásku, kým nemá celé slovo.",
+          "next": "Nájdime spolu najprv celé slovo. Pri rieke býva zviera s plochým chvostom a hryzie stromy. Kto to je?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Obor je veľký a bobor malý.",
+          "why": "Dieťa rozmýšľa o význame slov, nie o tom, ako znejú.",
+          "next": "To je pravda, obor by si bobra strčil do vrecka. A teraz len ušami, povedzme spolu: „obor, bobor“. Kde počuješ rozdiel?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Prečítam ti ďalšie vety. Keď začuješ nahryznuté slovo, zastav ma a oprav ho. Na konci mi povieš, pri ktorej vete to bolo najťažšie.",
+      "purpose": "Sledovať zmysel viet a všimnúť si, čo bolo ťažké",
+      "aid": {
+        "kind": "parent",
+        "text": "Čítajte po jednej vete. Oprava je v zátvorke.\n1. Na konári krákala rana. (vrana)\n2. Dievčatko si do vlasov uviazalo červenú tuhu. (stuhu)\n3. Rytier bojoval s trojhlavým rakom. (drakom)\n4. Babka pohladila Janku po lavičke. (hlavičke)\n5. Ráno išli všetky deti do koly. (školy)"
+      },
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Tá lavička. Babka mohla s Jankou sedieť na lavičke, tak som to skoro prepočula.",
+          "why": "Dieťa vie povedať, čím ho veta oklamala.",
+          "next": "Lavička sa k babke hodí, preto sa tak dobre schovala. Ktoré slovo ti nakoniec prezradilo, že niečo nesedí?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Rana, lebo som nevedel, čo to kráka. Potom mi napadla vrana.",
+          "why": "Dieťa opísalo, kde uviazlo a ako sa pohlo ďalej.",
+          "next": "Pomohlo ti spýtať sa, kto vlastne kráka. Aká otázka by pomohla pri rytierovi?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Rak. Ten bol smiešny.",
+          "why": "Dieťa hovorí, čo ho pobavilo. Čo bolo ťažké, ešte nepovedalo.",
+          "next": "Trojhlavý rak, to by bol pohľad. Našlo sa to slovo ľahko, alebo ťažko? Čím to bolo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Všetky boli ľahké.",
+          "why": "Dieťa vety ešte neporovnalo medzi sebou.",
+          "next": "Tak ich skúsme porovnať. Pri ktorej trvalo najdlhšie, kým ti oprava napadla?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mne tam všetko sedelo.",
+          "why": "Nahryznuté slová sú skutočné, takže sa ľahko prepočujú.",
+          "next": "Hryzka je prefíkaná. Zoberme spolu jednu vetu: „Rytier bojoval s trojhlavým rakom.“ Ako by to vyzeralo na obrázku?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Už nechcem.",
+          "why": "Dávať pozor na každé slovo unavuje.",
+          "next": "Dobre, vety môžu počkať. Hryzka má aj tak plné bruško. Ak chceš, povedz mi už len, ktorá bola najsmiešnejšia."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Spomeň si na svoj tip zo začiatku. Čo ti nakoniec pomáhalo viac: že veta nedávala zmysel, alebo že slovo znelo divne?",
+      "purpose": "Porovnať plán so skutočnosťou a pomenovať, čo pomohlo",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Zmysel. Myslel som, že to budem počuť, ale rak znie úplne normálne.",
+          "why": "Dieťa porovnalo svoj tip s tým, čo sa naozaj stalo.",
+          "next": "Tip bol zvuk, a nakoniec pomohol zmysel. Napadne ti slovo, ktoré by bez prvej hlásky znelo naozaj divne?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Oboje. Najprv mi niečo nesedelo a potom som skúšala hlásky, až to bolo dobre.",
+          "why": "Dieťa opísalo dva kroky svojho postupu v správnom poradí.",
+          "next": "To sú dva kroky: zmysel zbadá, že niečo chýba, a uši nájdu hlásku. Ktorý z nich bol ľahší?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Že to nedávalo zmysel.",
+          "why": "Pomôcka je pomenovaná, chýba príklad.",
+          "next": "Pomohol ti teda zmysel vety. Pri ktorej vete to bolo najviac vidieť?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Že som dával pozor.",
+          "why": "Dieťa pomenovalo pozornosť, ale nie to, čo mu ukázala.",
+          "next": "Bez toho by to nešlo. Vezmi si trojhlavého raka. Čo ti na ňom prišlo čudné ako prvé?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, proste mi to napadlo.",
+          "why": "Nápad prišiel rýchlo a dieťa si cestu k nemu nevšimlo.",
+          "next": "Niekedy je hlava rýchlejšia než my. Spomaľme ju spolu: „Ráno išli všetky deti do koly.“ Čo pri tom vidíš?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Veď sme to robili spolu.",
+          "why": "Dieťa si všimlo, že na to nebolo samo. Aj to je poctivé pozorovanie.",
+          "next": "Áno, niektoré slová sme hľadali spolu. Vyberme jedno z nich. Čo sme urobili ako prvé, keď nám nesedelo?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Teraz si Hryzka ty a chrúmeš slová u nás doma. Vyber si vec z izby alebo svoje meno a odhryzni prvú hlásku. Povedz mi s tým slovom vetu a ja budem hádať.",
+      "purpose": "Použiť hru na vlastné slová a dať druhému dobrú stopu",
+      "aid": {
+        "kind": "parent",
+        "text": "Keby ste potrebovali príklad:\nOcko si oholil radu. (bradu)\nNa veži zazvonil von. (zvon)"
+      },
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Mama si ráno čistila uby. Uhádneš to?",
+          "why": "Dieťa vybralo vetu, podľa ktorej sa dá chýbajúca hláska nájsť.",
+          "next": "Tvoja veta mi dala dobrú stopu. A čo urobíš ty, keď ti v škole nejaké slovo vo vete nebude sedieť?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Zo mňa zostane akub. To nie je slovo, to je kašeľ.",
+          "why": "Dieťa hlásku odobralo a hneď skontrolovalo, či zostalo skutočné slovo.",
+          "next": "Odhryznuté aj skontrolované. Nájdeš teraz niečo, z čoho zostane skutočné slovo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Tôl.",
+          "why": "Hláska je preč, chýba veta, podľa ktorej by sa dalo hádať.",
+          "next": "Prvá hláska je preč. Teraz mi daj stopu: čo sa s tou vecou robí? Povedz to celou vetou."
+        },
+        {
+          "tier": "partial",
+          "quote": "Z lampy zostane pa.",
+          "why": "Dieťa odhryzlo celý začiatok slova, nie jednu hlásku.",
+          "next": "To si Hryzka poriadne zahryzla. Ona však berie len jednu hlásku. Povedz pomaly „lampa“. Čo počuješ úplne prvé?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Mne nič nenapadá.",
+          "why": "Výber zo všetkých slov naraz je priveľký.",
+          "next": "Vyberieme spolu. Čo máš teraz na nohách? Povedz to slovo pomaly a zastav sa hneď po prvej hláske."
+        },
+        {
+          "tier": "needs",
+          "quote": "Moje meno hrýzť nebude!",
+          "why": "Dieťa si svoje meno stráži a má na to právo.",
+          "next": "Dobre, tvoje meno zostane celé. Nech si Hryzka dá niečo z kuchyne. Ktorú vec jej spolu vyberieme?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Dnes pracovali dve veci naraz. Uši počuli slovo a hlava sa pýtala, či do vety patrí. Keď ti zajtra nejaké slovo nebude sedieť, zastav sa a povedz si: „Čo tam asi malo byť?“",
+  "takeaway": "Keď ti nejaké slovo vo vete nesedí, zastav sa a spýtaj sa: „Čo tam malo byť?“",
+  "research": "V nemeckých škôlkach sa 205 detí asi pol roka každý deň štvrťhodinu hralo jazykové hry, ďalších 166 detí malo bežný program (W. Schneider a kol., 1994). Deti, ktoré sa hrali, potom lepšie pracovali s hláskami a na konci prvej triedy mali o niečo lepší pravopis, zreteľne najmä tam, kde učiteľky program viedli dôsledne. Boli to však dlhodobé hry v škôlke a v nemčine, takže štúdia nehovorí, čo urobí jedna hra doma s rodičom.",
+  "stimulusKind": "parent"
+}

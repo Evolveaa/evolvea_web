@@ -51,7 +51,9 @@
       "a4": "Čo nové ti dnes napadlo?",
       "a5": "Kde by sa ti to mohlo zajtra hodiť?"
     },
-    "askLabel": "Opýtajte sa ešte"
+    "askLabel": "Opýtajte sa ešte",
+    "weekLabel": "Veta na tento týždeň",
+    "weekFoot": "Nájdete ju aj na obrazovke Cvičenia."
   },
   "record": {
     "label": "Spustiť nahrávanie",
@@ -59,5 +61,10 @@
     "toast": "Nahrávanie a vyhodnotenie odpovedí pripravujeme.",
     "aria": "Spustiť nahrávanie – v príprave"
   },
-  "goal": "Cieľ: {what}"
+  "goal": "Cieľ: {what}",
+  "heard": "Dieťa odpovedalo",
+  "wait": "Dajte mu čas. Potichu napočítajte do päť.",
+  "pickToolbar": "Vyberte najbližšiu odpoveď",
+  "aidAgain": "Prečítať znova",
+  "aidParentAgain": "Pre vás"
 }

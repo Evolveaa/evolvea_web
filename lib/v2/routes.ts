@@ -13,4 +13,4 @@ export const PRIVACY_HREF = "/app/profile/privacy";
  * content/exercises/conversation/about.<locale>.json, `loadConversationAbout`) is not at hand, e.g. in the client
  * shell. tests/v2-routes.test.ts keeps it equal to the content.
  */
-export const METHOD_SOURCE_COUNT = 23;
+export const METHOD_SOURCE_COUNT = 46;

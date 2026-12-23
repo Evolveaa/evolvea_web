@@ -62,10 +62,18 @@ export interface ModelAnswer {
   next: string;
 }
 
+/** `read` = the parent reads it aloud (a word list, the next part of the story); `parent` = for the parent's eyes only. */
+export interface QuestionAid {
+  kind: "read" | "parent";
+  text: string;
+}
+
 export interface ConversationQuestion {
   type: QType;
   text: string;
   purpose: string;
+  /** What the parent needs at exactly this question, shown under it, so nobody has to go back to the start. */
+  aid?: QuestionAid;
   /** 6 model answers, exactly 2 per tier, in tier order. */
   answers: ModelAnswer[];
 }
@@ -99,6 +107,8 @@ export interface ConversationExercise {
   stimulus: string;
   questions: ConversationQuestion[];
   wrapup: string;
+  /** One sentence for real life this week ("Veta na tento týždeň"): the done screen and the home screen. */
+  takeaway?: string;
   research: string;
   stimulusKind: StimulusKind;
   pictures?: ConversationPicture[];
@@ -123,6 +133,7 @@ export interface ConversationSummary {
   stimulusKind: StimulusKind;
   questionCount: number;
   pictureCount: number;
+  takeaway?: string;
 }
 
 /** DB descriptor in `exercises.content`, member of `ExerciseContent`. */

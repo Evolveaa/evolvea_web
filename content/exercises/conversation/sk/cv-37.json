@@ -1,0 +1,304 @@
+{
+  "slug": "cv-37",
+  "n": 37,
+  "lang": "sk",
+  "area": "logic",
+  "title": "Je to naozaj tým papierom?",
+  "format": "Hádanka: hľadanie príčiny",
+  "ageMin": 9,
+  "ageMax": 12,
+  "time": "10–12 min",
+  "frameworks": [
+    "Metakognitívne reflexívne otázky",
+    "Zóna najbližšieho vývinu a postupná opora"
+  ],
+  "skills": [
+    "Hľadanie možných príčin",
+    "Návrh spravodlivého pokusu",
+    "Zmena názoru podľa dôkazov"
+  ],
+  "materials": "Voliteľne dve papierové lietadlá, jedno z tenkého papiera a druhé z hrubého výkresu",
+  "setup": "Prečítam ti krátky príbeh o dvoch papierových lietadlách. Na prvý pohľad je v ňom všetko jasné. My sa naň pozrieme ešte raz. Názor môžeš zmeniť, kedykoľvek budeš chcieť.",
+  "stimulusLabel": "Príbeh na čítanie nahlas",
+  "stimulus": "Ema a Jakub spolu poskladali dve papierové lietadlá, obe podľa toho istého návodu. Emino bolo z tenkého papiera, Jakubovo z hrubého výkresu.\n\nEma podala svoje lietadlo ockovi. Ocko vyliezol na pohovku, čo sa u nich inak nesmie, zahnal sa a hodil. Lietadlo preletelo celú obývačku a zapichlo sa do fikusu.\n\nPotom bol na rade Jakub. Postavil sa na koberec a hodil svoje lietadlo sám. Urobilo malý oblúčik a pristálo mu na papuči.\n\n„Jasné!“ zvolala Ema. „Tenký papier je lepší! Odteraz skladáme už len z tenkého.“\n\nJakub zdvihol lietadlo z papuče. Pozrel sa naň. Potom sa pozrel na ocka, ktorý ešte stále stál na pohovke a tváril sa ako majster sveta. A potom na svoj koberec.\n\n„Počkaj,“ povedal. „Ja si tým papierom nie som taký istý.“",
+  "questions": [
+    {
+      "type": "open",
+      "text": "Prečo podľa teba Emino lietadlo doletelo ďalej? Povedz prvé, čo ti napadne, a na prstoch ukáž, akú máš istotu. Jeden prst je len tip, päť je naisto.",
+      "purpose": "Vysloviť prvé vysvetlenie a odhadnúť, aké je isté",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Asi preto, že hádzal ocko. Tri prsty, lebo aj papier bol iný.",
+          "why": "Dieťa má vysvetlenie a necháva miesto aj inej možnosti.",
+          "next": "Máš jeden dôvod a druhý v zálohe. Tri prsty si zapamätám. Čo by sme museli zistiť, aby pribudol štvrtý?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Tenký papier je ľahší, tak dlhšie letí. Ale len dva prsty, neskúšala som to.",
+          "why": "Dieťa vie, že jeho vysvetlenie je zatiaľ neoverený nápad.",
+          "next": "Hovoríš nápad a aj to, že ešte nie je vyskúšaný. Dva prsty si zapamätám. Ako by sa to dalo vyskúšať?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Lebo bolo z tenkého papiera.",
+          "why": "Vysvetlenie je možné, istota zatiaľ chýba.",
+          "next": "To je možné vysvetlenie. Koľko prstov istoty mu dávaš a prečo práve toľko?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Päť prstov! Určite to bolo tým papierom.",
+          "why": "Dieťa má veľkú istotu, hoci v príbehu boli len dva hody.",
+          "next": "Päť prstov, zapamätám si ich. Ktoré miesto v príbehu ťa presvedčilo najviac?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Lebo Ema je šikovnejšia.",
+          "why": "Dieťa hovorí o tom, aká je Ema, nie o tom, čo sa dialo pri hode.",
+          "next": "Šikovná možno je. Vráťme sa spolu k prvému hodu. Čo všetko sa dialo, kým lietadlo vzlietlo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Neviem, nie som pilot.",
+          "why": "Dieťa si myslí, že na odpoveď treba odborníka.",
+          "next": "Pilota netreba, na začiatok stačí tip. Predstavme si spolu ten prvý hod. Čo mohlo lietadlu pomôcť?"
+        }
+      ]
+    },
+    {
+      "type": "recall",
+      "text": "Čo všetko bolo pri tých dvoch hodoch iné? Skús nájsť naozaj všetko.",
+      "aid": {
+        "kind": "parent",
+        "text": "Iné boli tri veci: papier, kto hádzal a odkiaľ hádzal.\nRovnaký bol návod.\nDieťa môže nájsť aj ďalšie možnosti, napríklad silu hodu alebo to, že každé lietadlo letelo len raz. Aj tie platia."
+      },
+      "purpose": "Nájsť všetky rozdiely, nielen ten prvý",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Papier, kto hádzal a že ocko stál na pohovke. Tri veci!",
+          "why": "Dieťa našlo všetky tri rozdiely, ktoré príbeh ukrýva.",
+          "next": "Tri rozdiely a každý mohol zavážiť. Ktorý z nich si všimla Ema a ktoré jej ušli?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Ocko je silnejší a stál vyššie, a papier bol iný. A hodili len raz, to je málo.",
+          "why": "Dieťa našlo rozdiely a všimlo si aj to, že hodov bolo málo.",
+          "next": "K rozdielom pridávaš aj počet hodov. Čo všetko sa môže prihodiť, keď hodíme iba raz?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Papier a to, že hádzal ocko.",
+          "why": "Dva rozdiely sú na svete, ešte jeden čaká.",
+          "next": "Papier aj ten, kto hádzal. Predstav si teraz fotku z oboch hodov. Čo ešte by na nej bolo iné?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Ocko bol na pohovke a Jakub na koberci.",
+          "why": "Dieťa našlo rozdiel, ktorý Ema prehliadla, ďalšie ešte nespomenulo.",
+          "next": "Miesto bolo iné, to Ema nespomenula. Čo ešte bolo iné, keď si predstavíš obe lietadlá zblízka?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Jedno letelo ďaleko a druhé spadlo.",
+          "why": "Dieťa opísalo výsledok, nie to, čo bolo pred ním.",
+          "next": "To sa ukázalo na konci. Predstavme si spolu chvíľu tesne pred hodom. Aká bola pri prvom lietadle a aká pri druhom?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nič, obe boli podľa návodu.",
+          "why": "Dieťa si všimlo, čo bolo rovnaké, rozdiely zatiaľ nie.",
+          "next": "Návod bol naozaj rovnaký, aj to je dôležité. Prečítam oba hody ešte raz a pri každom rozdiele spolu zdvihneme prst. Môže byť?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Čo keby ocko z pohovky hodil aj Jakubovo lietadlo? Čo všetko by sa mohlo stať a čo by nám to prezradilo?",
+      "aid": {
+        "kind": "parent",
+        "text": "Ak by hrubé lietadlo letelo tiež ďaleko, papier asi nebol hlavný dôvod.\nAk by spadlo hneď, Emin nápad by bol pravdepodobnejší.\nJeden hod je však málo, môže vyjsť náhodou."
+      },
+      "purpose": "Domyslieť rôzne výsledky a povedať, čo by znamenali",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Keby letelo ďaleko, tak to asi nebolo papierom. Keby spadlo, možno má Ema pravdu.",
+          "why": "Dieťa domyslelo dva výsledky a ku každému povedalo, čo znamená.",
+          "next": "Máš dva konce a ku každému vysvetlenie. A čo si pomyslíme, ak doletí len do polovice izby?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Potom by bol iný už len papier. Takže by sme videli, čo robí papier.",
+          "why": "Dieťa pochopilo, že pri jedinom rozdiele sa príčina hľadá ľahšie.",
+          "next": "Zostal jediný rozdiel a na ten sa môžeme pozrieť. Stačil by nám na to jeden hod?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Letelo by ďaleko, lebo ocko je silný.",
+          "why": "Dieťa má jednu možnosť aj s dôvodom, druhá zatiaľ chýba.",
+          "next": "Ocko by mu silu pridal. A keby predsa len spadlo hneď pri pohovke, čo by nám to prezradilo?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Spadlo by. Výkres je ťažký.",
+          "why": "Dieťa má jednu možnosť, opačnú ešte nedomyslelo.",
+          "next": "Aj to sa môže stať. A keby predsa len doletelo až k fikusu, čo by sme si pomysleli o papieri?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Zase by trafil fikus.",
+          "why": "Dieťa zaujala zábavná časť, čo by to znamenalo, zatiaľ nepovedalo.",
+          "next": "Chudák fikus! Predstavme si to spolu: trčí v ňom už aj Jakubovo lietadlo. Čo by na to povedala Ema?"
+        },
+        {
+          "tier": "needs",
+          "quote": "To sa nedá vedieť, keď ho nehodil.",
+          "why": "Dieťa má pravdu, výsledok nepoznáme. Ďalším krokom je domyslieť možnosti.",
+          "next": "Pravda, vedieť to nemôžeme. Môžeme si to však spolu predstaviť. Vyber si: letí ďaleko, alebo spadne?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Vymysli pokus, ktorý nám naozaj povie, či je to papierom. Čo musí zostať rovnaké a čo jediné zmeníš?",
+      "aid": {
+        "kind": "parent",
+        "text": "Spravodlivý pokus: hádže ten istý človek, z toho istého miesta, rovnako silno a každé lietadlo viackrát. Iný je len papier.\nAk máte chuť, poskladajte si lietadlá a pokus hneď urobte. Z podlahy, nie z pohovky."
+      },
+      "purpose": "Navrhnúť pokus, v ktorom sa mení len jedna vec",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Obe hodí ocko z pohovky, každé päťkrát. Iný bude len papier.",
+          "why": "Dieťa zmenilo jedinú vec a hody chce opakovať.",
+          "next": "Mení sa len papier a hodov je viac. Ako zistíme, ktoré lieta ďalej, keď každý hod vyjde trochu inak?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Hádzať budem ja, vždy od tej istej čiary a rovnako silno. A budem ich striedať: tenké, hrubé, tenké, hrubé.",
+          "why": "Dieťa necháva rovnaké miesto, človeka aj silu hodu a mení len papier.",
+          "next": "Rovnaká čiara, rovnaká ruka, rovnaká sila. Čo z toho sa bude strážiť najťažšie?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Hodíme ich ešte raz.",
+          "why": "Opakovať hody je dobrý začiatok, podmienky ešte treba určiť.",
+          "next": "Viac hodov nám pomôže. Kto bude hádzať a odkiaľ, aby to bolo spravodlivé?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Obe bude hádzať ocko.",
+          "why": "Jedna podmienka je rovnaká, ďalšie treba ešte domyslieť.",
+          "next": "Pre obe lietadlá ten istý človek. Čo ešte musí zostať rovnaké?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Spravíme obrovské lietadlo a hodíme ho z balkóna!",
+          "why": "Dieťa by zmenilo viac vecí naraz, a tak by sme príčinu nezistili.",
+          "next": "To by bol let! Chceme však vedieť len to, čo robí papier. Čo teda spolu necháme rovnaké?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nechce sa mi nič vymýšľať.",
+          "why": "Vymyslieť celý pokus naraz je veľká úloha.",
+          "next": "Nemusíš. Môžem vymýšľať ja a ty ma zastavíš, keď to nebude spravodlivé: tenké hodím ja a hrubé ty. Hráme?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Aký výsledok by ukázal, že sa Ema mýlila? A čo teraz hovoríš na svoju prvú odpoveď?",
+      "aid": {
+        "kind": "parent",
+        "text": "Ema by sa mýlila, keby pri spravodlivom pokuse hrubé lietadlo lietalo rovnako ďaleko alebo ďalej.\nMožno má aj pravdu. Z tých dvoch hodov to len nevieme."
+      },
+      "purpose": "Povedať, čo by nápad vyvrátilo, a vrátiť sa k vlastnému tipu",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Keby hrubé letelo rovnako ďaleko. Aj ja som tipovala papier, ale teraz dávam už len dva prsty.",
+          "why": "Dieťa vie, čo by nápad vyvrátilo, a upravilo vlastnú istotu.",
+          "next": "Tip zostal, ale istota sa zmenila. Čo ti tie prsty ubralo?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Keby hrubé vyhralo. Ja si stále myslím, že to bolo ockom, ale aj to treba vyskúšať.",
+          "why": "Dieťa chce preveriť aj svoj nápad, nielen Emin.",
+          "next": "Svoj nápad chceš preveriť rovnako ako Emin. Ako by vyzeral pokus na ocka?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Keby hrubé letelo ďalej.",
+          "why": "Dieťa vie, čo by Emin nápad vyvrátilo. K svojmu tipu sa ešte nevrátilo.",
+          "next": "To by Emu prekvapilo. A tvoja prvá odpoveď? Koľko prstov by dostala teraz?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Už si to nemyslím.",
+          "why": "Dieťa zmenilo názor, dôvod zatiaľ chýba.",
+          "next": "Tvoj názor sa pohol. Pri ktorej časti nášho rozhovoru sa to stalo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Ema sa mýlila a Jakub má pravdu.",
+          "why": "Dieťa už vybralo víťaza, hoci príbeh to ešte nerozhodol.",
+          "next": "Jakub nás prinútil premýšľať. Pripomeňme si spolu, čo povedal: že to papierom nie je, alebo že si nie je istý?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Takže som to mala na začiatku zle.",
+          "why": "Dieťa berie zmenu názoru ako chybu.",
+          "next": "Bol to prvý nápad a od neho sa dalo začať. Skúsme spolu nájsť jednu vec: čo vieme teraz a na začiatku sme ešte nevedeli?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "Kedy naposledy niekto povedal: „To je preto, že…“, a pritom to mohlo byť aj niečím iným? Ako by sa to dalo overiť?",
+      "purpose": "Hľadať viac príčin aj v bežnom živote",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "Brat vravel, že prehrali, lebo pršalo. Ale chýbal im aj brankár. Pozrel by som sa, ako hrajú bez dažďa.",
+          "why": "Dieťa našlo druhú možnú príčinu a vymyslelo, ako prvú overiť.",
+          "next": "Popri daždi ti napadol aj brankár. Čo by nám prezradil zápas v daždi, ale s brankárom?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Myslela som si, že Nina na mňa zazerá, lebo sa hnevá. A ona nemala okuliare. Stačilo sa opýtať.",
+          "why": "Dieťa vie, že prvé vysvetlenie nemusí sedieť ani pri ľuďoch.",
+          "next": "Niekedy je najlepší pokus jedna otázka. Ako sa dá na také niečo opýtať, aby to neznelo zle?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Babka vraví, že ma bolí hlava od mobilu.",
+          "why": "Dieťa našlo príklad, ďalšie možné príčiny ešte nehľadalo.",
+          "next": "Môže to byť mobilom. Čo ešte bolo iné v deň, keď ťa bolela?"
+        },
+        {
+          "tier": "partial",
+          "quote": "V škole to hovoria stále.",
+          "why": "Miesto je dobré, chýba konkrétna príhoda.",
+          "next": "V škole je toho asi veľa. Spomenieš si na jednu vec, ktorú niekto vysvetlil veľmi rýchlo?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nič také nebolo.",
+          "why": "Dieťa si na taký príklad zatiaľ nespomenulo.",
+          "next": "Nevadí, vymyslime si niečo spolu: ovládač na televízor nefunguje. Čím všetkým by to mohlo byť?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Dospelí majú vždy pravdu.",
+          "why": "Dieťa sa spolieha na vysvetlenie dospelých.",
+          "next": "Aj ja niekedy poviem prvé, čo mi napadne. Pomôž mi s jednou vecou: kvet na okne vädne. Čím všetkým to môže byť?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "Prvá odpoveď je dobrý začiatok, len pri nej netreba zostať. Dnes sme hľadali, čo všetko bolo iné, a vymysleli sme pokus, v ktorom sa mení jediná vec. Či má Ema pravdu, nevieme. Vieme však, ako by sa to dalo zistiť.",
+  "takeaway": "Keď niekto povie „to je tým“, spýtaj sa: „A čím ešte to mohlo byť?“",
+  "research": "V laboratórnych pokusoch s päťročnými deťmi (Engle a Walker, 2021) otázky, ako inak to mohlo dopadnúť, pomohli deťom viac sa držať toho, čo videli, aj keď to nesedelo s ich pôvodným názorom. V menšej štúdii v múzeu (Nyhout a kolegovia, 2019) deti vo veku 7 až 10 rokov po otázkach „čo keby“ zostavovali spravodlivé pokusy o niečo lepšie, výsledok však bol štatisticky na hranici. Ani jedna štúdia neskúmala rozhovor rodiča s dieťaťom doma, preto toto cvičenie berte ako hru na premýšľanie.",
+  "stimulusKind": "read"
+}

@@ -1,0 +1,308 @@
+{
+  "slug": "cv-34",
+  "n": 34,
+  "lang": "en",
+  "area": "feelings",
+  "title": "Ella's Three Troubles",
+  "format": "Social-emotional story",
+  "ageMin": 6,
+  "ageMax": 9,
+  "time": "8–10 min",
+  "frameworks": [
+    "Metacognitive reflective questioning",
+    "Dialogic reading (CROWD/PEER)"
+  ],
+  "skills": [
+    "Naming feelings",
+    "Choosing what helps in each situation",
+    "Talking about what helps me"
+  ],
+  "materials": "None",
+  "setup": "I'm going to read you a story about Ella. She's having a day when quite a few things go wrong. First we'll guess how she feels, and then we'll try to give her some advice. At the end I'll read you how it all turned out. All I'll say for now is that it ends well.",
+  "stimulusLabel": "Story to read aloud",
+  "stimulus": "Ella had a strange day. Three troubles came along, one right after the other.\n\nIn the morning at school she took a pencil case out of her bag. It was blue like hers, but inside were someone else's pencils and half a bread roll. \"This isn't mine,\" Ella frowned. Someone else must have hers.\n\nAfter lunch the whole class was going to the zoo. Ella had been looking forward to it all week. But then it started pouring with rain. \"We won't be going to the zoo today,\" said the teacher. Ella's eyes began to sting.\n\nIn the evening she was lying in bed when suddenly she saw a big black shadow with long arms on the wall. The shadow didn't move. Ella didn't move either. Only her heart was thumping like a drum.",
+  "questions": [
+    {
+      "type": "wh",
+      "text": "How did Ella feel about the pencil case, about the rain and about the shadow? How can you tell?",
+      "aid": {
+        "kind": "parent",
+        "text": "Clues in the story:\nPencil case: she frowned.\nZoo: her eyes began to sting.\nShadow: her heart was thumping like a drum.\nThere can be more than one feeling at once."
+      },
+      "purpose": "Naming feelings and finding the clues for them",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "She was cross about the pencil case, because she frowned. She was sad about the zoo, she nearly cried. And she was scared of the shadow, her heart was thumping.",
+          "why": "The child named three feelings and found a clue in the story for each one.",
+          "next": "You've got a clue from the story for every feeling. Which of the three troubles do you think was hardest for Ella?"
+        },
+        {
+          "tier": "strong",
+          "quote": "With that bread roll she was surprised and cross. Then she was sad, and at night she was scared somebody was there.",
+          "why": "The child noticed that one thing can bring two feelings at once.",
+          "next": "You've got two feelings at once for the pencil case. Which one do you think was bigger? And what told you?"
+        },
+        {
+          "tier": "partial",
+          "quote": "Cross, sad and scared.",
+          "why": "The feelings fit the story, but the child hasn't said how they could tell.",
+          "next": "Three troubles and three different feelings. Pick one of them. What in the story gave it away?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She was scared at night because of that shadow.",
+          "why": "The child explained one feeling, and there are two still to go.",
+          "next": "With the shadow, you even know why she was scared. And what do you think was going on inside her when her eyes began to sting?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Bad.",
+          "why": "The child senses it was unpleasant and is still looking for a more exact word.",
+          "next": "Yes, she wasn't feeling good. Let's act it out: we'll both frown like Ella did at the pencil case. What might someone with a face like that be feeling?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Don't know. My pencil case has got a dragon on it.",
+          "why": "The child has latched on to something familiar. You can carry on from there.",
+          "next": "A dragon! Imagine you open your bag in the morning and the dragon isn't there. It's somebody else's pencil case. How would that make you feel?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Here are three helpers, three things Ella could say to herself. Which one would suit the pencil case, which one the rain, and which one the shadow?",
+      "aid": {
+        "kind": "read",
+        "text": "The first: I'll take another look and tell myself something different.\nThe second: I'll fix it.\nThe third: It can't be fixed, so I'll think of a new plan."
+      },
+      "purpose": "Choosing what helps to match the situation",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "You can fix the pencil case, they just swap. The rain needs a new plan. And she should take another look at the shadow.",
+          "why": "The child chose each helper by what can actually be done in that situation.",
+          "next": "You're looking for a different helper for each trouble. How can you tell when something can't be fixed?"
+        },
+        {
+          "tier": "strong",
+          "quote": "The first one for the shadow, because maybe it's just the wardrobe. And the third one for the rain, they can go to the cinema.",
+          "why": "The child pictured straight away how the helpers would work in real life.",
+          "next": "You're already picturing what it would look like. And which helper would suit the wrong pencil case?"
+        },
+        {
+          "tier": "partial",
+          "quote": "You can fix the pencil case.",
+          "why": "The child found one pair, and two are still waiting.",
+          "next": "That's the pencil case sorted. We've still got the rain and the shadow. Pick one of them. What would suit it?"
+        },
+        {
+          "tier": "partial",
+          "quote": "A new plan for everything.",
+          "why": "A new plan is often useful, but the child isn't telling the situations apart yet.",
+          "next": "You can nearly always come up with a new plan. Let's try the shadow. What would Ella need to find out before she starts planning?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I've forgotten what they were.",
+          "why": "Keeping three helpers in mind at once is hard.",
+          "next": "Three at once is a lot. I'll say them again and we'll count each one on a finger together. Then we'll start with just the pencil case."
+        },
+        {
+          "tier": "needs",
+          "quote": "Nothing's going to help her now.",
+          "why": "Three troubles at once seem too big to the child.",
+          "next": "It can feel like that on a day like this. Let's take just one thing together: someone else has the pencil case. What could be done about that?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "text": "Pick one of Ella's troubles. What exactly should Ella do or say to herself?",
+      "aid": {
+        "kind": "parent",
+        "text": "If you're stopping here today, read the end of the story from the next question as well, so the shadow doesn't go unexplained."
+      },
+      "purpose": "Coming up with an actual step or sentence",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "The shadow. She says to herself: maybe it's just a coat. And she puts the light on.",
+          "why": "The child found a new thought and also a step to check it.",
+          "next": "You've got a sentence for Ella and a step to check it with. And what if she was too scared to reach for the lamp?"
+        },
+        {
+          "tier": "strong",
+          "quote": "She asks the class: Who's got my pencil case? I've got your roll.",
+          "why": "The child came up with a sentence Ella could really say.",
+          "next": "Ella could say that straight away. What will she do if nobody answers?"
+        },
+        {
+          "tier": "partial",
+          "quote": "They should do something else.",
+          "why": "The direction is clear, but an actual step is missing.",
+          "next": "Something else, that's already the start of a new plan. Like what? Think of one thing you can do even when it's pouring."
+        },
+        {
+          "tier": "partial",
+          "quote": "She should calm down.",
+          "why": "The child said where Ella needs to get to, but not how yet.",
+          "next": "That would make her feel better. What could she say to herself quietly in bed so her heart would thump more slowly?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't know.",
+          "why": "The child needs a smaller place to start.",
+          "next": "It isn't easy. Let's start with the shadow together: what ordinary thing in a bedroom could have a shadow with long arms at night?"
+        },
+        {
+          "tier": "needs",
+          "quote": "She should shout at whoever took it!",
+          "why": "The child has stepped into Ella's anger, but a step to put things right is still missing.",
+          "next": "She's allowed to be cross about it. Let's try to find a sentence together that would get the pencil case back to Ella. How could it start?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Listen to how it turned out. Which of your ideas did Ella try too, and what did she do differently?",
+      "aid": {
+        "kind": "read",
+        "text": "Nina had the pencil case. They swapped, and Nina got her bread roll back too.\nThere was no stopping the rain. Ella was sad for a while, and then she and her dad built a zoo at home out of cuddly toys. The lion lived in the laundry basket.\nAnd the shadow? Ella called her mum and they switched on the lamp together. There was a jumper hanging on the chair. \"You gave me such a fright,\" Ella told it."
+      },
+      "purpose": "Comparing their own idea with the story",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "She had the light like me. But calling her mum, I didn't think of that.",
+          "why": "The child found something the same and something different between their idea and the story.",
+          "next": "You've got one thing the same and one thing different. What changed for Ella when she wasn't alone with the shadow?"
+        },
+        {
+          "tier": "strong",
+          "quote": "I wanted the cinema and she made a zoo at home. They're both a new plan.",
+          "why": "The child noticed that two different ideas belong to the same helper.",
+          "next": "You're putting the cinema and the cuddly toy zoo under the same helper. What other plan would suit a rainy day like that?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I said that too.",
+          "why": "The child sees something the same but isn't saying what yet.",
+          "next": "Something matches. Which part was it? And can you find one little difference as well?"
+        },
+        {
+          "tier": "partial",
+          "quote": "It was just a jumper!",
+          "why": "The child is taken with how it turned out and will get to comparing in a moment.",
+          "next": "A jumper with long sleeves! What did Ella do to find that out? And what advice have you got for her?"
+        },
+        {
+          "tier": "needs",
+          "quote": "So I got it wrong.",
+          "why": "The child is taking a difference as a mistake.",
+          "next": "A different idea isn't a wrong idea. Let's put them side by side together: what's your advice, and what did Ella try?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I can't remember what I said.",
+          "why": "A lot of new things have come up since, and the child's own idea got lost.",
+          "next": "That happens, there was a lot of it. Let's go back to just one trouble together. Which one do you remember best?"
+        }
+      ]
+    },
+    {
+      "type": "wh",
+      "text": "Could Ella fix the rain the way she fixed the pencil case? Why?",
+      "purpose": "Explaining why one helper isn't enough for everything",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "No. She can ask Nina for the pencil case, but she can't ask the rain for anything.",
+          "why": "The child explained what makes the two situations different.",
+          "next": "You're comparing what Ella can change and what she can't. What else can't be changed, even if we really wanted it to?"
+        },
+        {
+          "tier": "strong",
+          "quote": "Not the rain, but they could've taken umbrellas and gone anyway. The animals are still there when it rains.",
+          "why": "The child separated what can't be changed from what can.",
+          "next": "You're leaving the rain as it is and changing what can be changed. Is that more like fixing it, or a new plan?"
+        },
+        {
+          "tier": "partial",
+          "quote": "No, because it's raining.",
+          "why": "The answer fits the story, but the reason could go a bit further.",
+          "next": "It just keeps on raining. How is rain different from a swapped pencil case?"
+        },
+        {
+          "tier": "partial",
+          "quote": "She can wait till it stops.",
+          "why": "The child found another option but hasn't told it apart from fixing yet.",
+          "next": "You can wait. Who decides when it stops raining? And who decides when they swap the pencil cases back?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Yes.",
+          "why": "The child isn't telling apart yet what Ella can and can't influence.",
+          "next": "Let's test it. Let's say it out loud together: \"Rain, stop!\" What happens? And what would happen if Ella asked Nina for the pencil case?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't want to do any more.",
+          "why": "That's an honest answer too, there have been plenty of questions.",
+          "next": "All right, we can leave this one. Would you like one last question, or shall we save it for tomorrow?"
+        }
+      ]
+    },
+    {
+      "type": "distancing",
+      "text": "What helps you when something goes wrong and it can't be fixed? And who do you go to when nothing helps?",
+      "aid": {
+        "kind": "parent",
+        "text": "If your child mentions something serious, or something that keeps happening, put the exercise aside and just listen. Sadness doesn't need fixing straight away."
+      },
+      "purpose": "Finding what helps them and someone close to turn to",
+      "answers": [
+        {
+          "tier": "strong",
+          "quote": "When our match got cancelled, we played at home with a ball made of socks. And otherwise I go to Grandma, she's good at listening.",
+          "why": "The child found their own new plan and also a person who helps them.",
+          "next": "You've got a sock ball and a grandma who listens. How do you know when it's time to go to her?"
+        },
+        {
+          "tier": "strong",
+          "quote": "First I have a cry and then I draw. And if that doesn't work, I go to Mum.",
+          "why": "The child knows their own way through it and leaves room for sadness too.",
+          "next": "First a cry, then drawing, and then Mum. What would help you somewhere with no paper or crayons?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I go to Daddy.",
+          "why": "The child knows who to go to but hasn't mentioned anything they do to help themselves yet.",
+          "next": "You know who to go to. What helps you most when you're with him: when he listens, when he gives you a hug, or when you work something out together?"
+        },
+        {
+          "tier": "partial",
+          "quote": "I watch telly.",
+          "why": "The child knows what takes their mind off it. They haven't said yet what comes after that.",
+          "next": "The telly takes your mind off it for a while. And when it goes off and the trouble's still there, what helps you then?"
+        },
+        {
+          "tier": "needs",
+          "quote": "I don't want to talk about it.",
+          "why": "The child wants to keep something private and has every right to.",
+          "next": "All right, you don't have to. If you ever feel like it, I'm here. Would you like a hug now, or a bit of quiet instead?"
+        },
+        {
+          "tier": "needs",
+          "quote": "Nothing.",
+          "why": "The child couldn't think of anything, or is really having a hard time. It's worth slowing down.",
+          "next": "It's like that sometimes. We don't have to work it out right now. What could we try together first next time?"
+        }
+      ]
+    }
+  ],
+  "wrapup": "A feeling comes all by itself, we don't get to choose it. But you can choose what to try next. Next time something goes wrong, we'll ask together: \"Can we fix it, do we need a new plan, or shall we take another look?\" And you can always call someone to help.",
+  "takeaway": "When something goes wrong, ask: \"Can I fix it, or do I need a new plan?\"",
+  "research": "In an American study (Davis et al., 2010), more than half of five- and six-year-olds could suggest that a character in a story would feel better by changing what they think about or what they want. In another study (Ornaghi et al., 2014), children of around seven spent two months at school talking about the feelings in stories, and they understood emotions better than children who drew pictures after the story. Neither study shows that a single conversation is enough, or that the advice works right in the middle of a hard moment, so choose a calm time for this exercise.",
+  "stimulusKind": "read"
+}

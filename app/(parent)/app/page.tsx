@@ -13,8 +13,8 @@ import { contentLangFor } from "@/lib/conversation/lang";
 import { draftHintCookie, parseDraftHint } from "@/lib/conversation/draftHint";
 import { getConversationProgress } from "@/lib/data/conversation";
 import { getActiveChild } from "@/lib/data/parent";
-import { isReflection } from "@/lib/conversation/meta";
-import { nbspShort } from "@/components/conversation/text";
+import { isReflection, weekSentence } from "@/lib/conversation/meta";
+import { nbspShort, quote } from "@/components/conversation/text";
 import { conversationCatalog } from "@/lib/parent/data";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -64,6 +64,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     questions: c.questionCount,
     lang: langOf(c),
   });
+  const week = weekSentence(catalog.list, progress);
   const drafts: Record<string, TodayData> = Object.fromEntries(catalog.list.map((c) => [c.slug, toToday(c)]));
   const draftHint = preview === "resume" ? { slug: "cv-15", step: 3 } : parseDraftHint(jar.get(draftHintCookie(child.id))?.value);
 
@@ -81,6 +82,17 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           <div style={{ paddingTop: 8 }}>
             <TodayCard childId={child.id} suggestion={rec ? toToday(rec) : null} drafts={drafts} hint={draftHint} />
           </div>
+          {week?.takeaway && (
+            <section className="ap-week" aria-labelledby="ap-week-t">
+              <h2 id="ap-week-t" className="ap-say__k">
+                <Ic.quote size={14} />
+                {tv("home.week")}
+              </h2>
+              <p className="ap-week__t" lang={langOf(week)}>
+                {quote(week.lang, week.takeaway)}
+              </p>
+            </section>
+          )}
           {AREA_PRIORITY.map((area) => {
             const items = visible.filter((c) => c.area === area).sort((a, b) => Number(b.lang === ownLang) - Number(a.lang === ownLang));
             if (items.length === 0) return null;
